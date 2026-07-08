@@ -1,7 +1,7 @@
 import { createApp } from 'vue'
-import VarletUI from '@maple-design/ui-vue'
+import VarletUI from '@maplejs/maple-ui'
 import App from './App.vue'
-import '@maple-design/ui-vue/es/style'
-import '@maple-design/touch-emulator-vue'
+import '@maplejs/maple-ui/es/style'
+import '@maplejs/maple-touch-emulator'
 
 createApp(App).use(VarletUI).mount('#app')

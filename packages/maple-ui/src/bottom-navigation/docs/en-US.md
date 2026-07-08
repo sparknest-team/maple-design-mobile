@@ -89,7 +89,7 @@ const active = ref(0)
 ```html
 <script setup>
 import { ref } from 'vue'
-import { Snackbar } from '@maple-design/ui-vue'
+import { Snackbar } from '@maplejs/maple-ui'
 
 const active = ref(0)
 
@@ -113,7 +113,7 @@ function handleChange(active) {
 ```html
 <script setup>
 import { ref } from 'vue'
-import { Snackbar } from '@maple-design/ui-vue'
+import { Snackbar } from '@maplejs/maple-ui'
 
 const active = ref(0)
 

@@ -158,7 +158,7 @@
 
 ```html
 <script setup>
-import { Snackbar } from '@maple-design/ui-vue'
+import { Snackbar } from '@maplejs/maple-ui'
 
 function handleClick() {
   Snackbar.success('点击成功')

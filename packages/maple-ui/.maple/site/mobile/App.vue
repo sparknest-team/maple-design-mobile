@@ -91,8 +91,8 @@
 <script lang="ts">
 import { computed, defineComponent, ref, watch, type ComputedRef, type Ref } from 'vue'
 import config from '@config'
-import { getBrowserTheme, getMobileIndex, setTheme, watchLang, watchTheme, type Theme } from '@maple-design/cli-vue/client'
-import { pascalCase } from '@maple-design/shared-vue'
+import { getBrowserTheme, getMobileIndex, setTheme, watchLang, watchTheme, type Theme } from '@maplejs/maple-cli/client'
+import { pascalCase } from '@maplejs/maple-shared'
 import { useRoute } from 'vue-router'
 import { inIframe, isPhone, removeEmpty } from '../utils'
 

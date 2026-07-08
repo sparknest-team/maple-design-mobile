@@ -178,7 +178,7 @@ Navigation buttons can be enabled by setting `navigation`, when `navigation` is 
 
 ```html
 <script setup>
-import { Snackbar } from '@maple-design/ui-vue'
+import { Snackbar } from '@maplejs/maple-ui'
 
 </script>
 

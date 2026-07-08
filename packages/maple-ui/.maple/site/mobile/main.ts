@@ -1,12 +1,12 @@
 import { createApp } from 'vue'
 import config from '@config'
+import Maple from '@maplejs/maple-ui'
 import routes from '@mobile-routes'
-import Maple from '@maple-design/ui-vue'
 import { createRouter, createWebHashHistory } from 'vue-router'
 import { inIframe, isPhone } from '../utils'
 import App from './App.vue'
-import '@maple-design/touch-emulator-vue'
-import '@maple-design/ui-vue/es/style'
+import '@maplejs/maple-touch-emulator'
+import '@maplejs/maple-ui/es/style'
 
 const redirect = config?.mobile?.redirect
 const defaultLanguage = config?.defaultLanguage

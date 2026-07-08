@@ -1,4 +1,4 @@
-import { type IContext } from '@maple-design/ui-vue'
+import { type IContext } from '@maplejs/maple-ui'
 
 export interface SiteContext extends IContext {
   showPlayground: boolean

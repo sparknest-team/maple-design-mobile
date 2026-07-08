@@ -42,9 +42,9 @@
 <script lang="ts">
 import { defineComponent, nextTick, onMounted, ref, type Ref } from 'vue'
 import config from '@config'
-import { getBrowserTheme, getPCLocationInfo } from '@maple-design/cli-vue/client'
-import { doubleRaf } from '@maple-design/shared-vue'
-import { Context, Snackbar } from '@maple-design/ui-vue'
+import { getBrowserTheme, getPCLocationInfo } from '@maplejs/maple-cli/client'
+import { doubleRaf } from '@maplejs/maple-shared'
+import { Context, Snackbar } from '@maplejs/maple-ui'
 import Clipboard from 'clipboard'
 import { type SiteContext } from '../../../types'
 import { utoa } from '../../../utils'

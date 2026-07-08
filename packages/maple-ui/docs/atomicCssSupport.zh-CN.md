@@ -11,11 +11,11 @@
 ```shell
 # playground-ignore
 # npm
-npm i @maple-design/preset-unocss-vue -D
+npm i @maplejs/maple-preset-unocss -D
 # yarn
-yarn add @maple-design/preset-unocss-vue -D
+yarn add @maplejs/maple-preset-unocss -D
 # pnpm
-pnpm add @maple-design/preset-unocss-vue -D
+pnpm add @maplejs/maple-preset-unocss -D
 ```
 
 #### 配置
@@ -24,7 +24,7 @@ pnpm add @maple-design/preset-unocss-vue -D
 // playground-ignore
 // uno.config.ts
 import { defineConfig, presetUno } from 'unocss'
-import { presetMaple } from '@maple-design/preset-unocss-vue'
+import { presetMaple } from '@maplejs/maple-preset-unocss'
 
 export default defineConfig({
   presets: [presetUno(), presetMaple()]
@@ -42,11 +42,11 @@ export default defineConfig({
 ```shell
 # playground-ignore
 # npm
-npm i @maple-design/preset-tailwindcss-vue -D
+npm i @maplejs/maple-preset-tailwindcss -D
 # yarn
-yarn add @maple-design/preset-tailwindcss-vue -D
+yarn add @maplejs/maple-preset-tailwindcss -D
 # pnpm
-pnpm add @maple-design/preset-tailwindcss-vue -D
+pnpm add @maplejs/maple-preset-tailwindcss -D
 ```
 
 #### Tailwindcss V3 配置
@@ -54,7 +54,7 @@ pnpm add @maple-design/preset-tailwindcss-vue -D
 ```js
 // playground-ignore
 // tailwind.config.js
-import { presetMaple } from '@maple-design/preset-tailwindcss-vue'
+import { presetMaple } from '@maplejs/maple-preset-tailwindcss'
 
 export default {
   content: [
@@ -70,7 +70,7 @@ export default {
 ```js
 // playground-ignore
 // tailwind.config.js
-import { presetMaple } from '@maple-design/preset-tailwindcss-vue'
+import { presetMaple } from '@maplejs/maple-preset-tailwindcss'
 
 export default {
   presets: [presetMaple()]

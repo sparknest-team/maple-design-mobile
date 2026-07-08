@@ -9,7 +9,7 @@
 ```html
 <script setup>
 import { ref } from 'vue'
-import { LoadingBar } from '@maple-design/ui-vue'
+import { LoadingBar } from '@maplejs/maple-ui'
 
 const hasCustomStyle = ref(false)
 

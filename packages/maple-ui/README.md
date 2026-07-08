@@ -9,10 +9,10 @@
     <a href="https://github.com/varletjs/varlet/blob/dev/README.zh-CN.md">中文介绍</a>
   </p>
   <p>
-    <img src="https://img.shields.io/npm/v/@maple-design/ui-vue?style=flat-square" alt="version">
+    <img src="https://img.shields.io/npm/v/@maplejs/maple-ui?style=flat-square" alt="version">
     <img src="https://img.shields.io/github/stars/varletjs/varlet" alt="stars">
     <img src="https://img.shields.io/badge/vue-v3.2.0%2B-%23407fbc" alt="vue">
-    <img src="https://img.shields.io/npm/l/@maple-design/ui-vue.svg" alt="licence">
+    <img src="https://img.shields.io/npm/l/@maplejs/maple-ui.svg" alt="licence">
     <img src="https://img.shields.io/codecov/c/github/varletjs/varlet" alt="coverage">
     <img src="https://github.com/varletjs/varlet/workflows/CI/badge.svg" alt="ci">
   </p>
@@ -52,8 +52,8 @@ Maple is a `Vue3` component library based on Material Design 2 and 3, supporting
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/vue"></script>
  <!-- Desktop Adaptation -->
-<script src="https://cdn.jsdelivr.net/npm/@maple-design/touch-emulator-vue/iife.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@maple-design/ui-vue/umd/varlet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@maplejs/maple-touch-emulator/iife.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@maplejs/maple-ui/umd/varlet.js"></script>
 <script>
   const app = Vue.createApp({
     template: '<mp-button>Button</mp-button>'
@@ -67,20 +67,20 @@ Maple is a `Vue3` component library based on Material Design 2 and 3, supporting
 # Install with npm or yarn or pnpm
 
 # npm
-npm i @maple-design/ui-vue -S
+npm i @maplejs/maple-ui -S
 
 # yarn
-yarn add @maple-design/ui-vue
+yarn add @maplejs/maple-ui
 
 # pnpm
-pnpm add @maple-design/ui-vue
+pnpm add @maplejs/maple-ui
 ```
 
 ```js
 import App from './App.vue'
-import Maple from '@maple-design/ui-vue'
+import Maple from '@maplejs/maple-ui'
 import { createApp } from 'vue'
-import '@maple-design/ui-vue/es/style'
+import '@maplejs/maple-ui/es/style'
 
 createApp(App).use(Maple).mount('#app')
 ```
@@ -91,12 +91,12 @@ The following projects are maintained by the official team for a long time.
 
 | Name | Description |
 |------------------------------------------------------------------------------------------------------|--------------------------------------|
-| [@maple-design/cli-vue](https://xxx/pe.frontend/materials/maplejs/maple-design-mobile/-/tree/master/packages/maple-cli) | `Vue3 component library rapid prototyping tool` |
-| [@maple-design/touch-emulator-vue](https://xxx/pe.frontend/materials/maplejs/maple-design-mobile/-/tree/master/packages/maple-touch-emulator) | `Desktop adapter, so that the mobile component library can run on the desktop` |
-| [@maple-design/ui-vue-playground](https://xxx/pe.frontend/materials/maplejs/maple-design-mobile/-/tree/master/packages/maple-ui-playground) | `Maple component library online editing tool` |
-| [@maple-design/resolver-vue](https://xxx/pe.frontend/materials/maplejs/maple-design-mobile/-/tree/master/packages/maple-import-resolver)  | `A resolver for` [unplugin-vue-components](https://github.com/unplugin/unplugin-vue-components) ` used to implement Maple and import it on demand`   |
-| [@maple-design/preset-unocss-vue](https://xxx/pe.frontend/materials/maplejs/maple-design-mobile/-/tree/master/packages/maple-preset-unocss)  | [UnoCss](https://unocss.dev/) `presets for maple` |
-| [@maple-design/preset-tailwindcss-vue](https://xxx/pe.frontend/materials/maplejs/maple-design-mobile/-/tree/master/packages/maple-preset-tailwindcss)  | [tailwindcss](https://tailwindcss.com/) `presets for maple` |
+| [@maplejs/maple-cli](https://xxx/pe.frontend/materials/maplejs/maple-design-mobile/-/tree/master/packages/maple-cli) | `Vue3 component library rapid prototyping tool` |
+| [@maplejs/maple-touch-emulator](https://xxx/pe.frontend/materials/maplejs/maple-design-mobile/-/tree/master/packages/maple-touch-emulator) | `Desktop adapter, so that the mobile component library can run on the desktop` |
+| [@maplejs/maple-ui-playground](https://xxx/pe.frontend/materials/maplejs/maple-design-mobile/-/tree/master/packages/maple-ui-playground) | `Maple component library online editing tool` |
+| [@maplejs/maple-import-resolver](https://xxx/pe.frontend/materials/maplejs/maple-design-mobile/-/tree/master/packages/maple-import-resolver)  | `A resolver for` [unplugin-vue-components](https://github.com/unplugin/unplugin-vue-components) ` used to implement Maple and import it on demand`   |
+| [@maplejs/maple-preset-unocss](https://xxx/pe.frontend/materials/maplejs/maple-design-mobile/-/tree/master/packages/maple-preset-unocss)  | [UnoCss](https://unocss.dev/) `presets for maple` |
+| [@maplejs/maple-preset-tailwindcss](https://xxx/pe.frontend/materials/maplejs/maple-design-mobile/-/tree/master/packages/maple-preset-tailwindcss)  | [tailwindcss](https://tailwindcss.com/) `presets for maple` |
 | [maple-theme-builder](https://github.com/maplejs/maple-theme-builder) | `Theme generator for generating theme variables for maple Material Design 3` | 
 | [maple-vscode-extension](https://xxx/pe.frontend/materials/maplejs/maple-design-mobile/-/tree/master/packages/maple-vscode-extension) | `Maple Component Library VSCode Plugin` |
 | [vscode-theme-maple](https://github.com/maplejs/vscode-theme-maple)  | `Maple VSCode Theme`   |

@@ -14,7 +14,7 @@
 <!-- playground-ignore -->
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/vue"></script>
-<script src="https://cdn.jsdelivr.net/npm/@maple-design/ui-vue/umd/maple.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@maplejs/maple-ui/umd/maple.js"></script>
 <script>
   const app = Vue.createApp({
     template: '<mp-button>按钮</mp-button>'
@@ -30,21 +30,21 @@
 # 通过 npm、yarn 或 pnpm 安装
 
 # npm
-npm i @maple-design/ui-vue -S
+npm i @maplejs/maple-ui -S
 
 # yarn
-yarn add @maple-design/ui-vue
+yarn add @maplejs/maple-ui
 
 # pnpm
-pnpm add @maple-design/ui-vue
+pnpm add @maplejs/maple-ui
 ```
 
 ```js
 // playground-ignore
 import App from './App.vue'
-import Maple from '@maple-design/ui-vue'
+import Maple from '@maplejs/maple-ui'
 import { createApp } from 'vue'
-import '@maple-design/ui-vue/es/style'
+import '@maplejs/maple-ui/es/style'
 
 createApp(App).use(Maple).mount('#app')
 ```
@@ -60,7 +60,7 @@ createApp(App).use(Maple).mount('#app')
 ```js
 // playground-ignore
 // Maple 默认为 Material Design 2 亮色模式
-import { Themes, StyleProvider } from '@maple-design/ui-vue'
+import { Themes, StyleProvider } from '@maplejs/maple-ui'
 
 // Material Design 2 暗色模式
 StyleProvider(Themes.dark)

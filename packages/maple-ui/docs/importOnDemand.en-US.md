@@ -16,13 +16,13 @@ Implement components to automatically import on demand, This is our most recomme
 ```shell
 # playground-ignore
 # npm
-npm i @maple-design/resolver-vue unplugin-vue-components unplugin-auto-import -D
+npm i @maplejs/maple-import-resolver unplugin-vue-components unplugin-auto-import -D
 
 # yarn
-yarn add @maple-design/resolver-vue unplugin-vue-components unplugin-auto-import -D
+yarn add @maplejs/maple-import-resolver unplugin-vue-components unplugin-auto-import -D
 
 # pnpm
-pnpm add @maple-design/resolver-vue unplugin-vue-components unplugin-auto-import -D
+pnpm add @maplejs/maple-import-resolver unplugin-vue-components unplugin-auto-import -D
 ```
 
 #### Vite
@@ -33,7 +33,7 @@ pnpm add @maple-design/resolver-vue unplugin-vue-components unplugin-auto-import
 import vue from '@vitejs/plugin-vue'
 import components from 'unplugin-vue-components/vite'
 import autoImport from 'unplugin-auto-import/vite'
-import { MapleImportResolver } from '@maple-design/resolver-vue'
+import { MapleImportResolver } from '@maplejs/maple-import-resolver'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
@@ -55,7 +55,7 @@ export default defineConfig({
 // vue.config.js
 const Components = require('unplugin-vue-components/webpack')
 const AutoImport = require('unplugin-auto-import/webpack')
-const { MapleImportResolver } = require('@maple-design/resolver-vue')
+const { MapleImportResolver } = require('@maplejs/maple-import-resolver')
 
 module.exports = {
   configureWebpack: {
@@ -92,8 +92,8 @@ Each component is a `Vue plugin` and consists of `component logic` and `style fi
 // playground-ignore
 import App from './App.vue'
 import { createApp } from 'vue'
-import { Button } from '@maple-design/ui-vue'
-import '@maple-design/ui-vue/es/button/style/index'
+import { Button } from '@maplejs/maple-ui'
+import '@maplejs/maple-ui/es/button/style/index'
 
 createApp(App).use(Button)
 ```
@@ -103,8 +103,8 @@ OR
 ```html
 // playground-ignore
 <script setup>
-import { Button as VarButton } from '@maple-design/ui-vue'
-import '@maple-design/ui-vue/es/button/style/index'
+import { Button as VarButton } from '@maplejs/maple-ui'
+import '@maplejs/maple-ui/es/button/style/index'
 </script>
 
 <template>
@@ -119,9 +119,9 @@ Manual import
 ```html
 // playground-ignore
 <script setup>
-import { Button as VarButton, Snackbar } from '@maple-design/ui-vue'
-import '@maple-design/ui-vue/es/button/style/index'
-import '@maple-design/ui-vue/es/snackbar/style/index'
+import { Button as VarButton, Snackbar } from '@maplejs/maple-ui'
+import '@maplejs/maple-ui/es/button/style/index'
+import '@maplejs/maple-ui/es/snackbar/style/index'
 
 function handleClick() {
   Snackbar('Hello!')

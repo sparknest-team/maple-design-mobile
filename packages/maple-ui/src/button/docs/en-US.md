@@ -116,7 +116,7 @@ Button component for triggering actions.
 
 ```html
 <script setup>
-import { Snackbar } from '@maple-design/ui-vue'
+import { Snackbar } from '@maplejs/maple-ui'
 
 function handleClick() {
   Snackbar.success('Click Success')
