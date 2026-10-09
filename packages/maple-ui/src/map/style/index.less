@@ -1,0 +1,121 @@
+@import './token.less';
+
+// ---- 移动端 BottomSheet 样式 ----
+.mp-map-select-sheet {
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px 16px 0 0;
+  overflow: hidden;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--mp-map-sheet-header-padding, 12px 16px);
+    border-bottom: 1px solid var(--mp-color-border-2, #e5e6eb);
+    // 安全区适配
+    padding-top: calc(var(--mp-map-sheet-header-padding, 12px) + env(safe-area-inset-top, 0px));
+  }
+
+  &__title {
+    font-size: var(--mp-font-size-title, 16px);
+    font-weight: 600;
+    color: var(--mp-color-text-1, #1d2129);
+  }
+
+  &__body {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+}
+
+// ---- 搜索面板：全宽置顶 ----
+.mp-map-select-search {
+  position: relative;
+  z-index: 10;
+  padding: var(--mp-map-search-padding, 8px 16px);
+
+  .mp-input {
+    height: 44px; // 移动端触摸目标最小值
+    font-size: 15px;
+  }
+
+  &__results {
+    max-height: 200px;
+    overflow-y: auto;
+    margin-top: 4px;
+    border-radius: 8px;
+    background: var(--mp-color-bg-white, #fff);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+
+  &__item {
+    min-height: 52px; // 列表项触摸目标
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8px 16px;
+    cursor: pointer;
+
+    &:active {
+      background: var(--mp-color-fill-2, #f2f3f5);
+    }
+
+    &-name {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--mp-color-text-1, #1d2129);
+      line-height: 1.4;
+    }
+
+    &-addr {
+      font-size: 13px;
+      color: var(--mp-color-text-3, #86909c);
+      line-height: 1.4;
+      margin-top: 2px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+}
+
+// ---- 地图画布 ----
+.mp-map-select-canvas {
+  flex: 1;
+  min-height: 240px;
+}
+
+// ---- 加载提示 ----
+.mp-map-select-loading {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  z-index: 20;
+  transform: translate(-50%, -16px);
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  font-size: 14px;
+  color: var(--mp-color-text-2, #4e5969);
+  pointer-events: none;
+}
+
+// ---- 触发器 ----
+.mp-map-select {
+  cursor: pointer;
+
+  .mp-input {
+    height: 44px;
+    font-size: 15px;
+  }
+
+  &__icon {
+    font-size: 18px;
+    opacity: 0.6;
+  }
+}

@@ -76,12 +76,13 @@
     "test:watch": "maple-cli test -w -cov"
   },
   "dependencies": {
-    "rattail": "1.0.17",
+    "@maplejs/icons-vue": "workspace:*",
     "@maplejs/maple-shared": "workspace:*",
     "@maplejs/maple-use": "workspace:*",
-    "@maplejs/icons-vue": "workspace:*",
+    "@nexivo/map-core": "0.2.0-beta.1",
     "dayjs": "^1.11.13",
-    "decimal.js": "^10.6.0"
+    "decimal.js": "^10.6.0",
+    "rattail": "1.0.17"
   },
   "devDependencies": {
     "@types/node": "catalog:",

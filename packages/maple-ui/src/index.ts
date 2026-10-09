@@ -718,6 +718,9 @@ export type {
   TriggerPopupTranslate,
   TriggerStrategy,
 } from './trigger'
+export { mapSelectProps, DEFAULT_POI_SCOPE, DEFAULT_POI_ALIAS } from './map'
+export type { MapSelectInstance, PoiKey, MapVendor, MapSearchConfig, MapGeocoderConfig } from './map'
+export { useMap, useMapStatus, useMapEventBridge, useMapContext } from './map'
 export { uploadProps } from './upload'
 export type { UploadFileItem, UploadStatus, UploadResolveType, UploadInstance, UploadProps } from './upload'
 export { verificationCodeProps } from './verification-code'

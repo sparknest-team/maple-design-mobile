@@ -6,6 +6,12 @@ export default {
   'common.clear': '清空',
   'common.showPassword': '显示密码',
   'common.hidePassword': '隐藏密码',
+  'common.placeholderSelect': '请选择',
+  'map.title': '选择位置',
+  'map.searchPlaceholder': '搜索地址',
+  'map.noData': '暂无数据',
+  'map.confirm': '确定',
+  // Map
   // Dialog
   dialogTitle: '提示',
   dialogConfirmButtonText: '确认',

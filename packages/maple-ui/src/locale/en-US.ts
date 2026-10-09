@@ -6,6 +6,12 @@ export default {
   'common.clear': 'Clear',
   'common.showPassword': 'Show password',
   'common.hidePassword': 'Hide password',
+  'common.placeholderSelect': 'Please select',
+  'map.title': 'Select Location',
+  'map.searchPlaceholder': 'Search address',
+  'map.noData': 'No data',
+  'map.confirm': 'OK',
+  // Map
   // Dialog
   dialogTitle: 'Hint',
   dialogConfirmButtonText: 'Confirm',
