@@ -383,6 +383,14 @@ export default defineConfig({
       },
       {
         text: {
+          'zh-CN': 'MapSelect 地图选点',
+          'en-US': 'MapSelect',
+        },
+        doc: 'map',
+        type: 2,
+      },
+      {
+        text: {
           'zh-CN': 'Pagination 分页',
           'en-US': 'Pagination',
         },
