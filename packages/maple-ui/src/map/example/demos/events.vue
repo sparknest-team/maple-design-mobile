@@ -1,6 +1,6 @@
 <template>
   <div>
-    <var-cell>事件时间线（打开弹层/拖动/选点观察）</var-cell>
+    <p class="demo-label">&</p>
     <MapSelect
       v-model="value"
       vendor="amap"
@@ -41,6 +41,11 @@ function onEvent(name: string, ...args: any[]) {
 }
 </script>
 <style scoped>
+.demo-label {
+  font-size: 13px;
+  color: #4e5969;
+  margin: 0 0 8px;
+}
 .event-log {
   margin-top: 12px;
   max-height: 180px;

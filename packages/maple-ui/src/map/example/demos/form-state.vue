@@ -1,6 +1,6 @@
 <template>
   <div>
-    <var-cell>禁用态 / 可清空 / 自定义高度</var-cell>
+    <p class="demo-label">&</p>
     <div class="form-row">
       <span class="form-label">禁用：</span>
       <MapSelect v-model="disabledValue" vendor="amap" disabled />
@@ -34,6 +34,11 @@ onMounted(() => {
 })
 </script>
 <style scoped>
+.demo-label {
+  font-size: 13px;
+  color: #4e5969;
+  margin: 0 0 8px;
+}
 .form-row {
   margin-bottom: 16px;
 }

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <var-cell>业务字段映射为 lng / lat / poiName / addr</var-cell>
+    <p class="demo-label">&</p>
     <MapSelect
       v-model="value"
       vendor="amap"
@@ -27,9 +27,14 @@ const alias = ref({
   address: 'addr',
   name: 'poiName',
 })
-const scope = ref(['longitude', 'latitude', 'address', 'name'])
+const scope = ref<any>(['longitude', 'latitude', 'address', 'name'])
 </script>
 <style scoped>
+.demo-label {
+  font-size: 13px;
+  color: #4e5969;
+  margin: 0 0 8px;
+}
 .alias-output {
   margin-top: 12px;
   padding: 12px;

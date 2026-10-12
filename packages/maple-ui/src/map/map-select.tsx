@@ -3,7 +3,7 @@
  * 逻辑与 Cedar MapSelect 共享（纯 emit + vendor + search/geocoder 对象化），
  * UI：BottomSheet（底部滑出）+ 全宽搜索 + 44px 触摸目标 + 安全区适配。
  */
-import { computed, defineComponent, h, onUnmounted, provide, ref, toRaw, watch } from 'vue'
+import { computed, defineComponent, h, nextTick, onUnmounted, provide, ref, toRaw, watch } from 'vue'
 import { createMapContext } from '@nexivo/map-core'
 import type { ISearchService, MapContext } from '@nexivo/map-core'
 import Button from '../button'
@@ -252,12 +252,19 @@ const _MapSelect = defineComponent({
       { immediate: true, deep: true },
     )
 
-    // 弹层打开 → 初始化引擎
+    // 弹层打开 → 等 Popup 动画完成、containerRef 挂到 DOM 后再初始化引擎
     watch(show, (open) => {
       if (open) {
-        requestAnimationFrame(() => {
-          initEngine()
+        nextTick(() => {
+          setTimeout(() => initEngine(), 200)
         })
+      }
+    })
+
+    // 兜底：containerRef 变为可用时重试
+    watch(containerRef, (el) => {
+      if (el && show.value && !ctx && !engineLoadFailed) {
+        initEngine()
       }
     })
 
@@ -283,7 +290,7 @@ const _MapSelect = defineComponent({
 
     return () => (
       <>
-        <div class="mp-map-select" onClick={openSheet}>
+        <div style={{ cursor: 'pointer', minHeight: '44px' }} onClick={openSheet}>
           <Input
             modelValue={address.value}
             placeholder={t('common.placeholderSelect') as string}
@@ -301,17 +308,54 @@ const _MapSelect = defineComponent({
             },
           }}
           placement="bottom"
-          class="mp-map-select-sheet"
-          style={{ height: (props.mapStyle as any)?.height ?? '60vh' }}
+          style={{
+            height: (props.mapStyle as any)?.height ?? '60vh',
+            borderRadius: '16px 16px 0 0',
+            overflow: 'hidden',
+            display: 'flex',
+            flexDirection: 'column',
+            background: '#fff',
+            boxShadow: '0 -4px 24px rgba(0,0,0,0.12)',
+            paddingBottom: 'env(safe-area-inset-bottom, 0px)',
+          }}
         >
-          <div class="mp-map-select-sheet__header">
-            <span class="mp-map-select-sheet__title">{t('map.title') as string}</span>
-            <Button size="sm" status="primary" disabled={confirmDisabled.value} onClick={handleConfirm}>
+          {/* 顶栏：标题 + 确认按钮 */}
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              padding: '12px 16px',
+              borderBottom: '1px solid #f0f0f0',
+              flexShrink: 0,
+            }}
+          >
+            <span style={{ fontSize: '16px', fontWeight: 600, color: '#1d2129' }}>{t('map.title') as string}</span>
+            <Button status="primary" size="sm" disabled={confirmDisabled.value} onClick={handleConfirm}>
               {t('map.confirm') as string}
             </Button>
           </div>
-          <div class="mp-map-select-sheet__body">
-            <div class="mp-map-select-search">
+
+          {/* 主体：搜索 + 地图 */}
+          <div
+            style={{
+              position: 'relative',
+              flex: 1,
+              display: 'flex',
+              flexDirection: 'column',
+              overflow: 'hidden',
+            }}
+          >
+            {/* 搜索栏 */}
+            <div
+              style={{
+                position: 'relative',
+                zIndex: 10,
+                padding: '8px 16px',
+                flexShrink: 0,
+                background: '#fff',
+              }}
+            >
               <Input
                 modelValue={searchVal.value}
                 {...{
@@ -322,23 +366,102 @@ const _MapSelect = defineComponent({
                 }}
                 placeholder={t('map.searchPlaceholder') as string}
                 clearable
+                style={{ height: '44px', fontSize: '15px' }}
               />
               {searchRes.value.list.length > 0 && (
-                <div class="mp-map-select-search__results">
+                <div
+                  style={{
+                    maxHeight: '200px',
+                    overflowY: 'auto',
+                    marginTop: '4px',
+                    borderRadius: '8px',
+                    background: '#fff',
+                    boxShadow: '0 4px 12px rgba(0,0,0,0.12)',
+                  }}
+                >
                   {searchRes.value.list.map((item: any, i: number) => (
-                    <div key={i} class="mp-map-select-search__item" onClick={() => selectPoi(item)}>
-                      <div class="mp-map-select-search__item-name">{item.name}</div>
-                      <div class="mp-map-select-search__item-addr">{item.address}</div>
+                    <div
+                      key={i}
+                      style={{
+                        minHeight: '52px',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        justifyContent: 'center',
+                        padding: '8px 16px',
+                        cursor: 'pointer',
+                      }}
+                      onClick={() => selectPoi(item)}
+                    >
+                      <div style={{ fontSize: '15px', fontWeight: 500, color: '#1d2129', lineHeight: '1.4' }}>
+                        {item.name}
+                      </div>
+                      <div
+                        style={{
+                          fontSize: '13px',
+                          color: '#86909c',
+                          lineHeight: '1.4',
+                          marginTop: '2px',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                          whiteSpace: 'nowrap',
+                        }}
+                      >
+                        {item.address}
+                      </div>
                     </div>
                   ))}
                 </div>
               )}
               {isInited.value && searchRes.value.list.length === 0 && searchVal.value && (
-                <div class="mp-map-select-search__empty">{t('map.noData') as string}</div>
+                <div
+                  style={{
+                    padding: '16px',
+                    textAlign: 'center',
+                    fontSize: '14px',
+                    color: '#86909c',
+                    background: '#fff',
+                    borderRadius: '8px',
+                    marginTop: '4px',
+                  }}
+                >
+                  {t('map.noData') as string}
+                </div>
               )}
             </div>
-            <div ref={containerRef} class="mp-map-select-canvas" />
-            {isLoading.value && <div class="mp-map-select-loading">解析中…</div>}
+
+            {/* 地图画布容器 */}
+            <div
+              ref={containerRef}
+              style={{
+                flex: 1,
+                minHeight: '200px',
+                position: 'relative',
+                overflow: 'hidden',
+              }}
+            />
+
+            {/* 逆地理解析中提示 */}
+            {isLoading.value && (
+              <div
+                style={{
+                  position: 'absolute',
+                  bottom: '50%',
+                  left: '50%',
+                  zIndex: 20,
+                  transform: 'translate(-50%, -20px)',
+                  padding: '8px 16px',
+                  borderRadius: '8px',
+                  background: 'rgba(255,255,255,0.94)',
+                  backdropFilter: 'blur(8px)',
+                  fontSize: '14px',
+                  color: '#4e5969',
+                  pointerEvents: 'none',
+                  boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+                }}
+              >
+                地址解析中…
+              </div>
+            )}
           </div>
         </Popup>
       </>
