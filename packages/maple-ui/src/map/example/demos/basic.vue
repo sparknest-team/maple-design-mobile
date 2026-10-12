@@ -1,7 +1,7 @@
 <template>
   <div>
     <var-cell>点击输入框打开底部弹层选点</var-cell>
-    <mp-map-select
+    <MapSelect
       v-model="value"
       vendor="amap"
       :geocoder="{ handler: geocoderHandler }"
@@ -14,6 +14,7 @@
 </template>
 <script lang="ts" setup>
 import { onMounted, ref } from 'vue'
+import MapSelect from '../../map-select'
 import { createAmapGeocoderHandler } from './common'
 
 const geocoderHandler = createAmapGeocoderHandler()

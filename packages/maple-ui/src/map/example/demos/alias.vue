@@ -1,7 +1,7 @@
 <template>
   <div>
     <var-cell>业务字段映射为 lng / lat / poiName / addr</var-cell>
-    <mp-map-select
+    <MapSelect
       v-model="value"
       vendor="amap"
       :geocoder="{ handler: geocoderHandler }"
@@ -16,6 +16,7 @@
 </template>
 <script lang="ts" setup>
 import { ref } from 'vue'
+import MapSelect from '../../map-select'
 import { createAmapGeocoderHandler } from './common'
 
 const geocoderHandler = createAmapGeocoderHandler()

@@ -2,7 +2,39 @@
 
 移动端地图选点表单器：底部弹层（BottomSheet）+ 搜索建议 + 逆地理回填 + 字段别名映射。引擎基于 `@nexivo/map-core`（多厂商适配）。
 
-## 案例
+## 厂商与 key 配置
+
+```demo
+../example/demos/config.vue
+```
+
+## 基础用法
+
+通过 `v-model` 绑定选点结果（纯 emit，标准受控）。点击输入框打开底部弹层。
+
+```demo
+../example/demos/basic.vue
+```
+
+## 字段别名映射
+
+`value-key-alias` 把 POI 字段映射为业务字段名，`value-key-scope` 指定参与同步的子集。
+
+```demo
+../example/demos/alias.vue
+```
+
+## 事件监听
+
+```demo
+../example/demos/events.vue
+```
+
+## 表单状态
+
+```demo
+../example/demos/form-state.vue
+```
 
 ## API
 
@@ -22,9 +54,6 @@
 | disabled | 禁用 | `boolean` | `false` |
 | clearable | 可清空 | `boolean` | `false` |
 | map-style | 弹层内地图样式 | `object` | `{ height: '60vh' }` |
-| show-name | 展示 POI 名称 | `boolean` | `false` |
-| show-locate-me-button | 展示定位按钮 | `boolean` | `false` |
-| show-map-tips | 展示顶部提示 | `boolean` | `false` |
 
 ### Events
 

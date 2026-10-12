@@ -3,11 +3,11 @@
     <var-cell>禁用态 / 可清空 / 自定义高度</var-cell>
     <div class="form-row">
       <span class="form-label">禁用：</span>
-      <mp-map-select v-model="disabledValue" vendor="amap" disabled />
+      <MapSelect v-model="disabledValue" vendor="amap" disabled />
     </div>
     <div class="form-row">
       <span class="form-label">可清空+70vh：</span>
-      <mp-map-select
+      <MapSelect
         v-model="normalValue"
         vendor="amap"
         :geocoder="{ handler: geocoderHandler }"
@@ -19,6 +19,7 @@
 </template>
 <script lang="ts" setup>
 import { onMounted, ref } from 'vue'
+import MapSelect from '../../map-select'
 import { createAmapGeocoderHandler } from './common'
 
 const geocoderHandler = createAmapGeocoderHandler()

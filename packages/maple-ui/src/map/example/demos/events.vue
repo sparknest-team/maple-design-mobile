@@ -1,7 +1,7 @@
 <template>
   <div>
     <var-cell>事件时间线（打开弹层/拖动/选点观察）</var-cell>
-    <mp-map-select
+    <MapSelect
       v-model="value"
       vendor="amap"
       :geocoder="{ handler: geocoderHandler }"
@@ -23,6 +23,7 @@
 </template>
 <script lang="ts" setup>
 import { ref } from 'vue'
+import MapSelect from '../../map-select'
 import { createAmapGeocoderHandler } from './common'
 
 const geocoderHandler = createAmapGeocoderHandler()
