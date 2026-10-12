@@ -66,6 +66,7 @@ const _MapSelect = defineComponent({
     const mapStatus = ref<MapStatus>({ phase: 'loading' })
     let isUnmounted = false
     let engineLoadFailed = false
+    let geocodeSeq = 0
 
     provide(mapStatusKey, mapStatus)
 
@@ -74,6 +75,47 @@ const _MapSelect = defineComponent({
       const data = dataToScope({ origin: value_.value, scope: valueKeyScope.value, alias: valueKeyAlias.value })
       emit('update:modelValue', data)
       emit('change', data, toRaw(value_.value))
+    }
+
+    /**
+     * 反查补全 value_ 中缺失的 scope 字段（名称/地址等）。
+     * 外部只给坐标时（如 demo 的 3s 赋值），moveend 被抑制且坐标未变守卫跳过，
+     * 名称/地址永远为空——这里显式反查。
+     */
+    async function fillMissingFields() {
+      if (
+        !service ||
+        typeof value_.value?.[valueKeyAlias.value.longitude] !== 'number' ||
+        typeof value_.value?.[valueKeyAlias.value.latitude] !== 'number'
+      ) {
+        return
+      }
+      const missing = valueKeyScope.value.some(
+        (key) =>
+          key !== 'longitude' && key !== 'latitude' && typeof value_.value?.[valueKeyAlias.value[key]] === 'undefined',
+      )
+      if (!missing) {
+        return
+      }
+      const seq = ++geocodeSeq
+      try {
+        const res = await service.geocoder(
+          value_.value[valueKeyAlias.value.longitude],
+          value_.value[valueKeyAlias.value.latitude],
+        )
+        if (isUnmounted || seq !== geocodeSeq) {
+          return
+        }
+        const data = realTransformAlias(res as any, valueKeyAlias.value) as Record<string, any>
+        Object.keys(data).forEach((key) => {
+          if (data[key] !== undefined && value_.value[key] === undefined) {
+            value_.value[key] = data[key]
+          }
+        })
+        updateModelValue()
+      } catch (e) {
+        console.warn('[mp-map] fillMissingFields failed:', e)
+      }
     }
 
     // ---- 引擎初始化（弹层打开时才加载 SDK）----
@@ -138,14 +180,18 @@ const _MapSelect = defineComponent({
           if (typeof lng !== 'number' || typeof lat !== 'number') {
             return
           }
-          if (value_.value?.[valueKeyAlias.value.longitude] === lng) {
+          if (
+            value_.value?.[valueKeyAlias.value.longitude] === lng &&
+            value_.value?.[valueKeyAlias.value.latitude] === lat
+          ) {
             return
           }
+          const seq = ++geocodeSeq
           isLoading.value = true
           emit('geocoding')
           try {
             const res = await service.geocoder(lng, lat)
-            if (isUnmounted) {
+            if (isUnmounted || seq !== geocodeSeq) {
               return
             }
             const data = realTransformAlias(res as any, valueKeyAlias.value) as Record<string, any>
@@ -156,12 +202,17 @@ const _MapSelect = defineComponent({
           } catch (e) {
             console.warn('[mp-map] reverse geocode failed:', e)
           } finally {
-            isLoading.value = false
-            emit('geocoded')
+            if (seq === geocodeSeq) {
+              isLoading.value = false
+              emit('geocoded')
+            }
           }
         },
         null,
       )
+
+      // 初始反查补全（外部只给坐标时，反显名称/地址）
+      await fillMissingFields()
 
       mapStatus.value = { phase: 'ready' }
     }
@@ -248,6 +299,10 @@ const _MapSelect = defineComponent({
       (v) => {
         value_.value = v ? { ...v } : {}
         address.value = v?.[valueKeyAlias.value.address] ?? ''
+        // 外部赋值后，如果弹层已打开且引擎就绪，反查补全缺失字段
+        if (show.value && ctx && service) {
+          fillMissingFields()
+        }
       },
       { immediate: true, deep: true },
     )
@@ -429,7 +484,7 @@ const _MapSelect = defineComponent({
               )}
             </div>
 
-            {/* 地图画布容器 */}
+            {/* 地图画布容器 + 中心锚点 + POI 卡片 */}
             <div
               ref={containerRef}
               style={{
@@ -438,7 +493,90 @@ const _MapSelect = defineComponent({
                 position: 'relative',
                 overflow: 'hidden',
               }}
-            />
+            >
+              {/* 中心锚点：十字准星（与 Cedar 一致的 SVG） */}
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                style={{
+                  position: 'absolute',
+                  top: '50%',
+                  left: '50%',
+                  zIndex: 100,
+                  width: '36px',
+                  height: '36px',
+                  margin: '-18px 0 0 -18px',
+                  color: '#165DFF',
+                  pointerEvents: 'none',
+                  filter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.24))',
+                }}
+              >
+                <path
+                  d="M12 2v4M12 18v4M2 12h4M18 12h4"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  fill="none"
+                />
+                <circle cx="12" cy="12" r="3.5" fill="currentColor" />
+              </svg>
+
+              {/* POI 信息卡：显示当前选中位置名称/地址 */}
+              {!isLoading.value &&
+                (value_.value?.[valueKeyAlias.value.address] || value_.value?.[valueKeyAlias.value.name]) && (
+                  <div
+                    style={{
+                      position: 'absolute',
+                      bottom: '50%',
+                      left: '50%',
+                      zIndex: 100,
+                      maxWidth: 'calc(100% - 32px)',
+                      padding: '10px 16px',
+                      background: 'rgba(255,255,255,0.96)',
+                      backdropFilter: 'blur(10px)',
+                      border: '1px solid rgba(255,255,255,0.6)',
+                      borderRadius: '10px',
+                      boxShadow: '0 8px 32px rgba(0,0,0,0.16), 0 2px 8px rgba(0,0,0,0.1)',
+                      transform: 'translate(-50%, -16px)',
+                      transformOrigin: '50% 100%',
+                      pointerEvents: 'none',
+                    }}
+                  >
+                    {props.showName && value_.value[valueKeyAlias.value.name] && (
+                      <div
+                        style={{
+                          fontSize: '14px',
+                          fontWeight: 500,
+                          color: '#1d2129',
+                          lineHeight: '1.4',
+                          marginBottom: value_.value[valueKeyAlias.value.address] ? '2px' : 0,
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                          whiteSpace: 'nowrap',
+                        }}
+                      >
+                        {value_.value[valueKeyAlias.value.name]}
+                      </div>
+                    )}
+                    {value_.value[valueKeyAlias.value.address] && (
+                      <div
+                        style={{
+                          fontSize: '12px',
+                          color: '#86909c',
+                          lineHeight: '1.5',
+                          display: '-webkit-box',
+                          WebkitLineClamp: 2,
+                          WebkitBoxOrient: 'vertical',
+                          overflow: 'hidden',
+                          wordBreak: 'break-all',
+                        }}
+                      >
+                        {value_.value[valueKeyAlias.value.address]}
+                      </div>
+                    )}
+                  </div>
+                )}
+            </div>
 
             {/* 逆地理解析中提示 */}
             {isLoading.value && (
