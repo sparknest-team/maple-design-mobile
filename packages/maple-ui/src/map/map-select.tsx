@@ -484,9 +484,8 @@ const _MapSelect = defineComponent({
               )}
             </div>
 
-            {/* 地图画布容器 + 中心锚点 + POI 卡片 */}
+            {/* 地图区域：SDK 容器 + 覆盖层（必须在容器外部，防止被 SDK 清除） */}
             <div
-              ref={containerRef}
               style={{
                 flex: 1,
                 minHeight: '200px',
@@ -494,6 +493,8 @@ const _MapSelect = defineComponent({
                 overflow: 'hidden',
               }}
             >
+              {/* SDK 画布容器（AMap 会接管此 div 的内容） */}
+              <div ref={containerRef} style={{ position: 'absolute', inset: 0 }} />
               {/* 中心锚点：十字准星（与 Cedar 一致的 SVG） */}
               <svg
                 viewBox="0 0 24 24"
