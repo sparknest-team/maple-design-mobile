@@ -5,35 +5,67 @@
         n(),
         formatElevation(elevation, 2),
         [showTime, n('--with-time')],
+        [byPart, n('--by-part')],
         [resolvedPresentation !== 'picker', n('--calendar')],
       )
     "
     @keydown="onColumnsKeydown"
   >
     <div :class="n('summaries')">
-      <button
-        v-for="(display, index) in summaryDisplays"
-        :key="index"
-        type="button"
-        :aria-describedby="`${summaryId}-${index}`"
-        :aria-pressed="activeIndex === index"
-        :disabled="disabledParts()[index]"
-        :class="classes(n('summary'), [activeIndex === index, n('summary--active')])"
-        @click="selectEndpoint(index)"
-      >
-        <span :id="`${summaryId}-${index}`" :class="n('summary-label')" hidden>{{ summaryLabels[index] }}</span>
-        <span :class="n('summary-date')">{{ display.date }}</span>
-        <span v-if="showTime && display.time" :class="n('summary-time')">{{ display.time }}</span>
-      </button>
+      <div v-if="showTime" :class="n('grouping')">
+        <button
+          v-for="mode in groupingModes"
+          :key="mode"
+          type="button"
+          :aria-pressed="grouping === mode"
+          @click="setGrouping(mode)"
+        >
+          {{ translate(mode === 'endpoint' ? 'dateRangeByEndpoint' : 'dateRangeByPart') }}
+        </button>
+      </div>
+      <template v-if="byPart">
+        <button
+          v-for="kind in viewKinds"
+          :key="kind"
+          type="button"
+          :aria-pressed="focusKind === kind"
+          :class="classes(n('summary'), [focusKind === kind, n('summary--active')])"
+          @click="selectView(kind)"
+        >
+          <span>{{ translate(kind === 'date' ? 'datePickerHint' : 'timePickerHint') }}</span>
+          <span :class="n('part-values')"
+            >{{ summaryDisplays[0][kind] || '—' }} ~ {{ summaryDisplays[1][kind] || '—' }}</span
+          >
+        </button>
+      </template>
+      <template v-else>
+        <button
+          v-for="(display, index) in summaryDisplays"
+          :key="index"
+          type="button"
+          :aria-describedby="`${summaryId}-${index}`"
+          :aria-pressed="activeIndex === index"
+          :disabled="disabledParts()[index]"
+          :class="classes(n('summary'), [activeIndex === index, n('summary--active')])"
+          @click="selectEndpoint(index)"
+        >
+          <span :id="`${summaryId}-${index}`" :class="n('summary-label')" hidden>{{ summaryLabels[index] }}</span>
+          <span :class="n('summary-date')">{{ display.date }}</span>
+          <span v-if="showTime && display.time" :class="n('summary-time')">{{ display.time }}</span>
+        </button>
+      </template>
     </div>
 
     <DateRangeQuickPanel v-if="quick?.open.value" />
     <div
       v-if="!quick?.open.value && focusKind === 'date'"
-      :class="classes(n('date-content'), [showTime, n('date-content--with-time')])"
+      :class="classes(n('date-content'), [showTime && !byPart, n('date-content--with-time')])"
     >
       <div :class="n('date-main')">
-        <template v-if="resolvedPresentation === 'picker'">
+        <span v-if="byPart" :class="n('time-label')" aria-live="polite">{{
+          translate(activeIndex === 0 ? 'dateRangeStart' : 'dateRangeEnd')
+        }}</span>
+        <template v-if="resolvedPresentation === 'picker' && !byPart">
           <div :class="n('column-labels')">
             <span v-for="label in dateColumnLabels" :key="label" :class="n('column-label')">{{ label }}</span>
           </div>
@@ -53,10 +85,10 @@
           :locale="calendarLocale"
           :mode="interactiveMode"
           :use-virtual-scroll="useVirtualScroll"
-          :model-value="endpointEditor ? calendarValues[activeIndex] : calendarValues"
+          :model-value="singleEndpoint ? calendarValues[activeIndex] : calendarValues"
           :picker-value="pickerValue"
-          :range="!endpointEditor"
-          :range-endpoint="endpointEditor ? undefined : activeIndex === 1 ? 1 : 0"
+          :range="!singleEndpoint"
+          :range-endpoint="singleEndpoint ? undefined : activeIndex === 1 ? 1 : 0"
           :min="min"
           :max="max"
           :day-start-of-week="dayStartOfWeek"
@@ -69,24 +101,25 @@
         <CalendarContent
           v-else
           ref="calendar"
+          :highlight-range="byPart"
           v-bind="datePickerBindingProps"
-          :range="!endpointEditor"
-          :range-endpoint="endpointEditor ? undefined : activeIndex === 1 ? 1 : 0"
-          :model-value="endpointEditor ? calendarValues[activeIndex] : calendarValues"
+          :range="!singleEndpoint"
+          :range-endpoint="singleEndpoint ? undefined : activeIndex === 1 ? 1 : 0"
+          :model-value="singleEndpoint ? calendarValues[activeIndex] : calendarValues"
           :picker-value="pickerValue"
           :type="type"
-          :empty-selection="endpointEditor && !calendarValues[activeIndex]"
+          :empty-selection="singleEndpoint && !calendarValues[activeIndex]"
           :min="min"
           :max="max"
           :disabled-date="currentDisabledDate"
           :readonly="readonly || currentLocked"
           :elevation="false"
           @endpoint-candidate="handleCalendarEndpoint"
-          @change="endpointEditor && handleCalendarEndpoint($event)"
+          @change="singleEndpoint && handleCalendarEndpoint($event)"
           @update:picker-value="emitPickerViewport"
         />
       </div>
-      <div v-if="showTime" :class="[n('quick-time'), customTimeFields && n('quick-time--fields')]">
+      <div v-if="showTime && !byPart" :class="[n('quick-time'), customTimeFields && n('quick-time--fields')]">
         <div v-if="customTimeFields" :class="n('column-labels')">
           <span v-for="label in timeColumnLabels" :key="label" :class="n('column-label')">{{ label }}</span>
         </div>
@@ -110,23 +143,32 @@
     </div>
 
     <div v-if="!quick?.open.value && showTime && focusKind === 'time'" :class="n('datetime-picker')">
-      <div :class="n('column-labels')">
-        <span v-for="label in timeColumnLabels" :key="label" :class="n('column-label')">{{ label }}</span>
+      <div
+        v-for="index in byPart ? [0, 1] : [activeIndex]"
+        :key="index"
+        :class="n('time-group')"
+        role="group"
+        :aria-label="summaryLabels[index]"
+      >
+        <span v-if="byPart" :class="n('time-label')">{{ summaryLabels[index] }}</span>
+        <div :class="n('column-labels')">
+          <span v-for="label in timeColumnLabels" :key="label" :class="n('column-label')">{{ label }}</span>
+        </div>
+        <mp-picker
+          :key="`detail-${index}-${timeFields?.join()}`"
+          :class="n('time-wheel')"
+          v-bind="pickerBindingProps"
+          :toolbar="false"
+          :disabled="readonly || disabledParts()[index]"
+          :columns="timeEditors[index].columns"
+          :model-value="timeEditors[index].value"
+          @change="handleTimePickerChange($event, index)"
+        />
       </div>
-      <mp-picker
-        :key="`detail-${activeIndex}-${timeFields?.join()}`"
-        :class="n('time-wheel')"
-        v-bind="pickerBindingProps"
-        :toolbar="false"
-        :disabled="readonly || currentLocked"
-        :columns="timeColumns"
-        :model-value="timePickerValue"
-        @change="handleTimePickerChange"
-      />
     </div>
 
     <TemporalCurrent
-      v-if="!quick?.open.value"
+      v-if="!quick?.open.value && !byPart"
       prefix="date-range-picker"
       :label="summaryLabels[activeIndex]"
       :date="summaryDisplays[activeIndex].date"
@@ -190,7 +232,7 @@ export default defineComponent({
   emits: ['change', 'update:modelValue', 'update:pickerValue'],
   setup(props, { emit }) {
     const { t: pt } = injectLocaleProvider()
-    const translate = (key: string) => (pt ?? t)(key as any)
+    const translate = (key: string) => pt?.(key) ?? t(key)
     const quick = useRangeQuickPanel()
     const disabledParts = useRangeDisabledParts()
     const activeIndex = useRangeFieldIndex()
@@ -204,11 +246,31 @@ export default defineComponent({
         }
       },
     )
+    const groupingModes = ['endpoint', 'part'] as const
+    const viewKinds = ['date', 'time'] as const
+    const grouping = ref<(typeof groupingModes)[number]>('endpoint')
+    const byPart = computed(() => props.showTime && grouping.value === 'part')
+    const singleEndpoint = computed(() => props.endpointEditor && !byPart.value)
+    function setGrouping(mode: (typeof groupingModes)[number]) {
+      grouping.value = mode
+      if (quick) {
+        quick.open.value = false
+      }
+    }
     const calendar = shallowRef<CalendarSummary>()
     const summaryId = useId()
     const resolvedPresentation = computed(() => (props.presentation === 'picker' ? 'picker' : 'calendar'))
     const fallbackValue = () => (props.showTime ? defaultDateTime(true) : defaultDate(props.type))
     const endpointValues = computed(() => [0, 1].map((index) => props.modelValue[index] || ''))
+    const pendingEndTime = ref('')
+    watch(
+      () => [byPart.value, focusKind.value, ...endpointValues.value] as const,
+      () => {
+        if (byPart.value && focusKind.value === 'date') {
+          activeIndex.value = endpointValues.value[0] && !endpointValues.value[1] ? 1 : disabledParts()[0] ? 1 : 0
+        }
+      },
+    )
     const currentValue = computed(() => endpointValues.value[activeIndex.value] || fallbackValue())
     const currentDisplay = computed(() => splitDateTimeDisplay(currentValue.value, true))
     const summaryDisplays = computed(() =>
@@ -274,20 +336,26 @@ export default defineComponent({
       ]
       return timeFieldIndexes.value.map((index) => labels[index])
     })
-    const timePickerValue = computed(() => {
-      const parts = parseTimeParts(currentDisplay.value.time, true)
-      return timeFieldIndexes.value.map((index) => parts[index])
-    })
-    const timeColumns = computed(() => {
-      const rules = currentTimeRules.value
-      const values = parseTimeParts(currentDisplay.value.time, true)
-      const columns = buildTimeOnlyColumns(true, {
-        hours: rules?.hours,
-        minutes: (minute) => Boolean(rules?.minutes?.(minute, Number(values[0]))),
-        seconds: (second) => Boolean(rules?.seconds?.(second, Number(values[0]), Number(values[1]))),
-      })
-      return timeFieldIndexes.value.map((index) => columns[index])
-    })
+    const timeEditors = computed(() =>
+      endpointValues.value.map((value, index) => {
+        const display = splitDateTimeDisplay(value || fallbackValue(), true)
+        const parts = parseTimeParts(display.time, true)
+        const rules = props.rangeDisabledTime?.[index] ?? props.disabledTime
+        const columns = buildTimeOnlyColumns(true, {
+          hours: rules?.hours,
+          minutes: (minute) => Boolean(rules?.minutes?.(minute, Number(parts[0]))),
+          seconds: (second) => Boolean(rules?.seconds?.(second, Number(parts[0]), Number(parts[1]))),
+        })
+        return {
+          display,
+          parts,
+          columns: timeFieldIndexes.value.map((i) => columns[i]),
+          value: timeFieldIndexes.value.map((i) => parts[i]),
+        }
+      }),
+    )
+    const timeColumns = computed(() => timeEditors.value[activeIndex.value].columns)
+    const timePickerValue = computed(() => timeEditors.value[activeIndex.value].value)
     const {
       options: quickTimeOptions,
       columns: quickTimeColumns,
@@ -338,16 +406,22 @@ export default defineComponent({
       }
     }
     function selectView(kind: 'date' | 'time') {
+      if (quick) {
+        quick.open.value = false
+      }
       focusKind.value = kind
       if (kind === 'date') {
         navigateToEndpoint()
       }
     }
-    function updateEndpoint(value: string) {
+    function updateEndpoint(value: string, restartRange = false) {
       if (props.readonly || currentLocked.value) {
         return
       }
       const next = [...endpointValues.value]
+      if (restartRange) {
+        next[1] = ''
+      }
       next[activeIndex.value] = value
 
       if (disabledParts().some((locked, index) => locked && next[index] !== endpointValues.value[index])) {
@@ -365,7 +439,15 @@ export default defineComponent({
       if (currentDisabledDate.value?.(date)) {
         return
       }
-      updateEndpoint(props.showTime ? combineDateAndTime(date, currentDisplay.value.time, true) : date)
+      const restart = byPart.value && activeIndex.value === 0 && !disabledParts()[1]
+      if (restart) {
+        pendingEndTime.value = endpointValues.value[1] ? splitDateTimeDisplay(endpointValues.value[1], true).time : ''
+      }
+      const time =
+        byPart.value && activeIndex.value === 1 && !endpointValues.value[1]
+          ? pendingEndTime.value || currentDisplay.value.time
+          : currentDisplay.value.time
+      updateEndpoint(props.showTime ? combineDateAndTime(date, time, true) : date, restart)
     }
     function handleDatePickerChange(values: (string | number)[]) {
       const parts = mergeDateWheelFields(
@@ -375,14 +457,16 @@ export default defineComponent({
       )
       handleCalendarEndpoint(joinDateParts(parts, dateType.value))
     }
-    function handleTimePickerChange(values: (string | number)[]) {
+    function handleTimePickerChange(values: (string | number)[], index = activeIndex.value) {
+      if (disabledParts()[index]) {
+        return
+      }
+      activeIndex.value = index
+      const { display, parts } = timeEditors.value[index]
       updateEndpoint(
         combineDateAndTime(
-          currentDisplay.value.date,
-          joinTimeParts(
-            mergePickerFields(parseTimeParts(currentDisplay.value.time, true), timeFieldIndexes.value, values),
-            true,
-          ),
+          display.date,
+          joinTimeParts(mergePickerFields(parts, timeFieldIndexes.value, values), true),
           true,
         ),
       )
@@ -404,6 +488,13 @@ export default defineComponent({
       activeIndex,
       currentLocked,
       disabledParts,
+      groupingModes,
+      viewKinds,
+      grouping,
+      byPart,
+      singleEndpoint,
+      setGrouping,
+      timeEditors,
       focusKind,
       calendar,
       summaryId,

@@ -37,6 +37,8 @@ const defaults: Record<string, ReturnType<typeof t>> = {
   datePickerSelected: defaultDateTextDatePickerSelected,
   dateRangeOrderError: defaultDateTextDateRangeOrderError,
   dateTimeRangeOrderError: defaultDateTextDateTimeRangeOrderError,
+  dateRangeByEndpoint: '按起止',
+  dateRangeByPart: '按日期和时间',
   datePickerHint: defaultDateTextDatePickerHint,
   datePickerColumnYear: defaultDateTextDatePickerColumnYear,
   datePickerColumnMonth: defaultDateTextDatePickerColumnMonth,

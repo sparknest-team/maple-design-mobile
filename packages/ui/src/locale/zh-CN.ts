@@ -306,6 +306,8 @@ export default {
   dateTimeRangeOrderError: defaultDateTextDateTimeRangeOrderError,
   timeRangeOrderError: defaultTemporalOrderError,
   datePickerNowButtonText: defaultTemporalNow,
+  dateRangeByEndpoint: '按起止',
+  dateRangeByPart: '按日期和时间',
   datePickerHint: defaultDateTextDatePickerHint,
   datePickerColumnYear: defaultDateTextDatePickerColumnYear,
   datePickerColumnMonth: defaultDateTextDatePickerColumnMonth,

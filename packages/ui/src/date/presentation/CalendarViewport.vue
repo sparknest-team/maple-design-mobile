@@ -55,7 +55,7 @@
           }}</span>
           <template v-for="day in month.days" :key="day.format('YYYY-MM-DD')">
             <button v-if="day.month() === month.date.month()" type="button" v-bind="dayAttrs(day)" @click="choose(day)">
-              {{ day.date() }}
+              <span class="mp-calendar-viewport__day-value">{{ day.date() }}</span>
             </button>
             <span v-else aria-hidden="true" />
           </template>
@@ -147,20 +147,20 @@ const months = computed(() => {
 const selected = computed(
   () => (Array.isArray(props.modelValue) ? props.modelValue : [props.modelValue]).filter(Boolean) as string[],
 )
+const rangeBounds = computed(() => (props.range ? selected.value.map((date) => date.slice(0, 10)).sort() : []))
 function dayAttrs(day: Dayjs) {
   const text = day.format('YYYY-MM-DD')
   const chosen = selected.value.some((value) => value.slice(0, 10) === text)
-  const between =
-    props.range &&
-    selected.value.length === 2 &&
-    text > selected.value[0].slice(0, 10) &&
-    text < selected.value[1].slice(0, 10)
+  const [start, end] = rangeBounds.value
+  const between = start && end && text > start && text < end
   return {
     'aria-label': text,
     'aria-pressed': chosen,
     'aria-current':
       props.showCurrent !== false && text === civil(props.today).format('YYYY-MM-DD') ? ('date' as const) : undefined,
     'data-in-range': between || undefined,
+    'data-range-start': (start !== end && end && text === start) || undefined,
+    'data-range-end': (start !== end && text === end) || undefined,
     disabled:
       props.readonly ||
       day.isBefore(minimum.value, 'day') ||

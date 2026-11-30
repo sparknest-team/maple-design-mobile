@@ -180,6 +180,8 @@ export default {
   dateTimeRangeOrderError: '結束時間不能早於開始時間，請調整起止時間',
   timeRangeOrderError: '結束時間不能早於開始時間，請調整起止時間',
   datePickerNowButtonText: '此刻',
+  dateRangeByEndpoint: '依起訖',
+  dateRangeByPart: '依日期和時間',
   datePickerHint: '選擇日期',
   datePickerColumnYear: '年',
   datePickerColumnMonth: '月',

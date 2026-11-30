@@ -72,7 +72,7 @@ test('canceling a clear restores the original range and rejecting a guard keeps 
   owner.getComponent(FieldPresentation).vm.$emit('cancel')
   await flushPromises()
   expect(owner.emitted('update:modelValue')).toBeUndefined()
-  await owner.get('input[aria-haspopup=dialog]').trigger('click')
+  await owner.get('input[aria-haspopup=dialog], .mp-picker-field__reference-text').trigger('click')
   await flushPromises()
   expect(button(owner, '确认').attributes('disabled')).toBeUndefined()
   await button(owner, '确认').trigger('click')

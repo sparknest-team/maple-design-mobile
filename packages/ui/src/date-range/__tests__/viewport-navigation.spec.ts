@@ -22,7 +22,7 @@ for (const editMode of ['direct', 'popup'] as const) {
           },
         })
         try {
-          await owner.findAll('input[role="combobox"]')[0].trigger('click')
+          await owner.findAll('input[role="combobox"], .mp-picker-field__reference-text')[0].trigger('click')
           await flushPromises()
           const calendar = owner.getComponent(CalendarViewport)
           if (interactiveMode === 'scroll') {

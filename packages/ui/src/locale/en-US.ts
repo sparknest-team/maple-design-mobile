@@ -187,6 +187,8 @@ export default {
   dateTimeRangeOrderError: 'The end time cannot be earlier than the start time. Adjust the range.',
   timeRangeOrderError: 'The end time cannot be earlier than the start time. Adjust the range.',
   datePickerNowButtonText: 'Now',
+  dateRangeByEndpoint: 'By endpoint',
+  dateRangeByPart: 'By date and time',
   datePickerHint: 'SELECT DATE',
   datePickerColumnYear: 'Y',
   datePickerColumnMonth: 'M',

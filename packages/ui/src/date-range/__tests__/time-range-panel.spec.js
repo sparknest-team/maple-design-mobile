@@ -83,3 +83,48 @@ it('keeps endpoint selection when switching from detailed time back to the calen
     wrapper.unmount()
   }
 })
+
+for (const presentation of ['calendarPicker', 'picker']) {
+  it(`selects both dates on one calendar and keeps both times when grouped by part (${presentation})`, async () => {
+    const wrapper = mount(DateRangePicker, {
+      props: {
+        showTime: true,
+        disableConfirm: false,
+        presentation,
+        modelValue: ['2026-10-20 09:30:12', '2026-10-25 18:45:56'],
+      },
+    })
+    try {
+      const group = () => wrapper.findAll('.mp-date-range-picker__grouping button')
+      const tabs = () => wrapper.findAll('.mp-date-range-picker__summary')
+      const day = (n) => wrapper.findAll('.mp-day-picker__body button').find((button) => button.text() === n)
+      const confirm = () => wrapper.get('.mp-date-panel-actions .mp-button:last-child')
+      await group()[1].trigger('click')
+      const highlightedDays = () => wrapper.findAll('.mp-day-picker__range').map((cell) => cell.text())
+      expect(highlightedDays()).toEqual(['20', '21', '22', '23', '24', '25'])
+      await day('21').trigger('click')
+      expect(highlightedDays()).toEqual(['21'])
+      expect(confirm().attributes('disabled')).toBeDefined()
+      await day('24').trigger('click')
+      expect(highlightedDays()).toEqual(['21', '22', '23', '24'])
+      expect(wrapper.get('.mp-day-picker__range--start').text()).toBe('21')
+      expect(wrapper.get('.mp-day-picker__range--end').text()).toBe('24')
+      expect(confirm().attributes('disabled')).toBeUndefined()
+      await tabs()[1].trigger('click')
+      const wheels = wrapper.findAllComponents(Picker)
+      expect(wheels).toHaveLength(2)
+      expect(wheels.map((wheel) => wheel.props('modelValue'))).toEqual([
+        ['09', '30', '12'],
+        ['18', '45', '56'],
+      ])
+      wheels[1].vm.$emit('change', ['19', '10', '44'])
+      await wrapper.vm.$nextTick()
+      await group()[0].trigger('click')
+      expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+      await confirm().trigger('click')
+      expect(wrapper.emitted('update:modelValue').at(-1)[0]).toEqual(['2026-10-21 09:30:12', '2026-10-24 19:10:44'])
+    } finally {
+      wrapper.unmount()
+    }
+  })
+}

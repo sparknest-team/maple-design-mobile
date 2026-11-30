@@ -20,7 +20,7 @@ for (const editMode of ['direct', 'popup'] as const) {
       })
       try {
         for (const index of [first, first ^ 1]) {
-          await owner.findAll('input[role="combobox"]')[index].trigger('click')
+          await owner.findAll('input[role="combobox"], .mp-picker-field__reference-text')[index].trigger('click')
           await flushPromises()
           if (index === 1) {
             await owner.findAll('.mp-date-range-picker__summary')[1].trigger('click')
@@ -74,7 +74,7 @@ for (const editMode of ['direct', 'popup'] as const) {
             },
           })
           try {
-            await owner.findAll('input[role="combobox"]')[endpoint].trigger('click')
+            await owner.findAll('input[role="combobox"], .mp-picker-field__reference-text')[endpoint].trigger('click')
             await flushPromises()
             expect(owner.find('.mp-date-range-picker__summaries').exists()).toBe(true)
             expect(owner.findAll('.mp-date-range-picker__summary')[0].attributes('aria-pressed')).toBe('true')
@@ -130,7 +130,7 @@ for (const editMode of ['direct', 'popup'] as const) {
     })
     try {
       for (let attempt = 0; attempt < 2; attempt++) {
-        await owner.findAll('input[role="combobox"]')[1].trigger('click')
+        await owner.findAll('input[role="combobox"], .mp-picker-field__reference-text')[1].trigger('click')
         await flushPromises()
         expect(owner.findAll('.mp-date-range-picker__summary-date').map((node) => node.text())).toEqual([
           '2026-09-12',
@@ -143,7 +143,9 @@ for (const editMode of ['direct', 'popup'] as const) {
         expect(owner.get('.mp-date-picker-header__value').text()).toBe('2026 十一月')
         expect(owner.emitted('update:modelValue')).toBeUndefined()
         if (editMode === 'direct') {
-          await owner.findAll('input[role="combobox"]')[1].trigger('keydown', { key: 'Escape' })
+          await owner
+            .findAll('input[role="combobox"], .mp-picker-field__reference-text')[1]
+            .trigger('keydown', { key: 'Escape' })
         } else {
           await owner
             .findAll('button')
@@ -157,4 +159,44 @@ for (const editMode of ['direct', 'popup'] as const) {
       document.body.innerHTML = ''
     }
   }, 15000)
+}
+
+for (const interactiveMode of ['page', 'scroll', 'line'] as const) {
+  it(`popup/${interactiveMode}: picks start then end on the same calendar before submitting`, async () => {
+    const owner = mount(DateRange, {
+      attachTo: document.body,
+      props: {
+        modelValue: ['2026-10-05 08:30:00', '2026-10-09 17:45:00'],
+        interactiveMode,
+        showTime: true,
+        editMode: 'popup',
+        popupContainer: false,
+        disableConfirm: false,
+      },
+    })
+    try {
+      await owner.get('.mp-picker-field__reference-text').trigger('click')
+      await flushPromises()
+      await owner.findAll('.mp-date-range-picker__grouping button')[1].trigger('click')
+      for (const day of ['6', '8']) {
+        const button =
+          interactiveMode === 'page'
+            ? owner.findAll('.mp-day-picker__body button').find((button) => button.text() === day)!
+            : owner.get(`button[aria-label="2026-10-0${day}"]`)
+        await button.trigger('click')
+        await flushPromises()
+        expect(owner.emitted('update:modelValue')).toBeUndefined()
+        const confirm = owner.findAll('button').find((button) => button.text() === '确认')!
+        if (day === '6') {
+          expect(confirm.attributes('disabled')).toBeDefined()
+        } else {
+          await confirm.trigger('click')
+        }
+      }
+      await flushPromises()
+      expect(owner.emitted('update:modelValue')?.at(-1)?.[0]).toEqual(['2026-10-06 08:30:00', '2026-10-08 17:45:00'])
+    } finally {
+      owner.unmount()
+    }
+  })
 }

@@ -38,7 +38,7 @@ for (const mode of ['standalone', 'direct', 'popup'] as const) {
         })
         wrappers.push(wrapper)
         if (mode === 'popup') {
-          await wrapper.get('[aria-haspopup=dialog]:not(:disabled)').trigger('click')
+          await wrapper.get('[aria-haspopup=dialog]:not(:disabled):not([aria-disabled=true])').trigger('click')
         }
         expect(action(wrapper, '此刻').attributes('disabled')).toBeUndefined()
         await action(wrapper, '此刻').trigger('click')
@@ -102,7 +102,7 @@ describe('endpoint-only range edits', () => {
       })
       wrappers.push(wrapper)
       if (mode === 'popup') {
-        await wrapper.get('[aria-haspopup=dialog]:not(:disabled)').trigger('click')
+        await wrapper.get('[aria-haspopup=dialog]:not(:disabled):not([aria-disabled=true])').trigger('click')
       }
       expect(action(wrapper, '此刻').attributes('disabled')).toBeUndefined()
       await action(wrapper, '此刻').trigger('click')
@@ -142,13 +142,13 @@ it('cancels a reversed Now draft and restores the committed range on reopen', as
     global,
   })
   wrappers.push(wrapper)
-  await wrapper.get('[aria-haspopup=dialog]:not(:disabled)').trigger('click')
+  await wrapper.get('[aria-haspopup=dialog]:not(:disabled):not([aria-disabled=true])').trigger('click')
   await action(wrapper, '此刻').trigger('click')
   expect(wrapper.find('[role=alert]').exists()).toBe(true)
   await wrapper.get('.mp-field-presentation__close').trigger('click')
   await flushPromises()
   expect(wrapper.emitted('update:modelValue')).toBeUndefined()
-  await wrapper.get('[aria-haspopup=dialog]:not(:disabled)').trigger('click')
+  await wrapper.get('[aria-haspopup=dialog]:not(:disabled):not([aria-disabled=true])').trigger('click')
   expect(wrapper.find('[role=alert]').exists()).toBe(false)
   expect(wrapper.get('.mp-temporal-current__value').text()).toBe('2026-10-20')
   expect(wrapper.find('.mp-date-range-picker__summaries').exists()).toBe(true)

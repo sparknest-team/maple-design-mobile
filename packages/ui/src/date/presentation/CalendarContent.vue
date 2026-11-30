@@ -289,6 +289,7 @@ export default defineComponent({
     calendarLocale: String,
     rangeEndpoint: Number as PropType<0 | 1>,
     emptySelection: Boolean,
+    highlightRange: Boolean,
   },
   emits: ['change', 'update:modelValue', 'preview', 'range-candidate', 'endpoint-candidate', 'update:pickerValue'],
   setup(props, { emit }) {
@@ -328,7 +329,7 @@ export default defineComponent({
       abbreviation: props.abbreviation,
       showCurrent: showCurrent.value,
       multiple: props.multiple,
-      range: props.range && props.rangeEndpoint === undefined,
+      range: props.range && (props.rangeEndpoint === undefined || props.highlightRange),
       buttonElevation: props.buttonElevation,
     }))
     const emptyEndpoint = computed(
@@ -348,7 +349,8 @@ export default defineComponent({
       chooseDays: chooseDays.value,
       chooseRangeYear: chooseRangeYear.value,
       chooseRangeMonth: chooseRangeMonth.value,
-      chooseRangeDay: chooseRangeDay.value,
+      chooseRangeDay:
+        props.highlightRange && isArray(props.modelValue) ? props.modelValue.filter(Boolean) : chooseRangeDay.value,
     }))
     const getPreview = computed<Preview>(() => ({
       previewMonth: previewMonth.value,
