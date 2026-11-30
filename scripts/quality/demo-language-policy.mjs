@@ -1,13 +1,25 @@
-import { createRequire } from 'node:module'
+import {
+  getChildren,
+  isAsExpression,
+  isBinaryExpression,
+  isCallExpression,
+  isIdentifier,
+  isImportDeclaration,
+  isNoSubstitutionTemplateLiteral,
+  isParenthesizedExpression,
+  isPropertyAccessExpression,
+  isStringLiteral,
+  SyntaxKind,
+} from 'typescript/ast'
+import { API } from 'typescript/sync'
 
-const require = createRequire(new URL('../../packages/ui/package.json', import.meta.url))
-const ts = require('typescript-js')
+const isStringLiteralLike = (node) => isStringLiteral(node) || isNoSubstitutionTemplateLiteral(node)
 const localeCode = /^(?:en-US|zh-CN)$/
 const equality = new Set([
-  ts.SyntaxKind.EqualsEqualsToken,
-  ts.SyntaxKind.EqualsEqualsEqualsToken,
-  ts.SyntaxKind.ExclamationEqualsToken,
-  ts.SyntaxKind.ExclamationEqualsEqualsToken,
+  SyntaxKind.EqualsEqualsToken,
+  SyntaxKind.EqualsEqualsEqualsToken,
+  SyntaxKind.ExclamationEqualsToken,
+  SyntaxKind.ExclamationEqualsEqualsToken,
 ])
 const diagnostic =
   'The site selects the language. Use literal text in public examples and keep demoEnglish in the preview entry.'
@@ -16,11 +28,13 @@ export function checkDemoLanguage(code) {
   if (!/watchLang|en-US|zh-CN|currentMessage|demoEnglish|english|language|\.lang\b/i.test(code)) {
     return
   }
-  const tree = ts.createSourceFile('demo.ts', code, ts.ScriptTarget.Latest, true)
+  using api = new API()
+  using source = api.createSourceFile('demo.ts', code)
+  const tree = source.sourceFile
   const refNames = new Set(['ref', 'shallowRef'])
   const globalReads = new Set(['currentMessage', 'demoEnglish'])
   for (const statement of tree.statements) {
-    if (!ts.isImportDeclaration(statement)) {
+    if (!isImportDeclaration(statement)) {
       continue
     }
     const imports = statement.importClause?.namedBindings
@@ -34,37 +48,35 @@ export function checkDemoLanguage(code) {
       }
     }
   }
-  const isCode = (node) => ts.isStringLiteralLike(node) && localeCode.test(node.text)
+  const isCode = (node) => isStringLiteralLike(node) && localeCode.test(node.text)
   function readsLanguage(node) {
-    if (ts.isParenthesizedExpression(node) || ts.isAsExpression(node)) {
+    if (isParenthesizedExpression(node) || isAsExpression(node)) {
       return readsLanguage(node.expression)
     }
-    if (ts.isPropertyAccessExpression(node)) {
+    if (isPropertyAccessExpression(node)) {
       return globalReads.has(node.name.text) || readsLanguage(node.expression)
     }
-    return isCode(node) || (ts.isIdentifier(node) && globalReads.has(node.text))
+    return isCode(node) || (isIdentifier(node) && globalReads.has(node.text))
   }
   function visit(node) {
-    if (ts.isIdentifier(node) && ['watchLang', 'getSavedLanguage', 'resolveDemoLanguage'].includes(node.text)) {
+    if (isIdentifier(node) && ['watchLang', 'getSavedLanguage', 'resolveDemoLanguage'].includes(node.text)) {
       throw new Error(diagnostic)
     }
     if (
-      ts.isCallExpression(node) &&
-      ts.isPropertyAccessExpression(node.expression) &&
+      isCallExpression(node) &&
+      isPropertyAccessExpression(node.expression) &&
       ['startsWith', 'includes', 'get'].includes(node.expression.name.text) &&
       /(?:location|route|query|hash|search)/i.test(node.expression.expression.getText()) &&
-      node.arguments.some(
-        (arg) => ts.isStringLiteralLike(arg) && /^(?:language=?|\/(?:en-US|zh-CN)\/?)$/.test(arg.text),
-      )
+      node.arguments.some((arg) => isStringLiteralLike(arg) && /^(?:language=?|\/(?:en-US|zh-CN)\/?)$/.test(arg.text))
     ) {
       throw new Error(diagnostic)
     }
-    if (ts.isBinaryExpression(node)) {
+    if (isBinaryExpression(node)) {
       if (equality.has(node.operatorToken.kind) && [node.left, node.right].some(isCode)) {
         throw new Error(diagnostic)
       }
       if (
-        node.operatorToken.kind === ts.SyntaxKind.EqualsToken &&
+        node.operatorToken.kind === SyntaxKind.EqualsToken &&
         node.left.getText().endsWith('.value') &&
         readsLanguage(node.right)
       ) {
@@ -72,29 +84,29 @@ export function checkDemoLanguage(code) {
       }
     }
     if (
-      ts.isCallExpression(node) &&
+      isCallExpression(node) &&
       refNames.has(
-        ts.isPropertyAccessExpression(node.expression) ? node.expression.name.text : node.expression.getText(),
+        isPropertyAccessExpression(node.expression) ? node.expression.name.text : node.expression.getText(),
       ) &&
       node.arguments.some(readsLanguage)
     ) {
       throw new Error(diagnostic)
     }
     if (
-      ts.isCallExpression(node) &&
+      isCallExpression(node) &&
       node.expression.getText() === 'defineProps' &&
       /\b(?:english|isEnglish)\b/.test(node.getText())
     ) {
       throw new Error(diagnostic)
     }
     if (
-      ts.isPropertyAccessExpression(node) &&
+      isPropertyAccessExpression(node) &&
       ((node.name.text === 'language' && node.expression.getText().endsWith('.query')) ||
         (node.name.text === 'lang' && node.expression.getText().endsWith('documentElement')))
     ) {
       throw new Error(diagnostic)
     }
-    ts.forEachChild(node, visit)
+    getChildren(node).forEach(visit)
   }
   visit(tree)
 }

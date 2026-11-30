@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import { readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { pascalCase } from '@maple-design/shared-vue'
-import ts from 'typescript-js'
+import { API, JsxEmit, ModuleKind, ModuleResolutionKind, SymbolFlags } from 'typescript/sync'
 import { SRC_DIR } from '../shared/constant.js'
 import { getPublicDirs, getVersion } from '../shared/fsUtils.js'
 
@@ -25,58 +25,71 @@ export function publicContractExports(dirs: string[]) {
       existsSync,
     ),
   }))
-  const program = ts.createProgram([...entries, ...optionalExports.flatMap((item) => (item.file ? [item.file] : []))], {
-    moduleResolution: ts.ModuleResolutionKind.NodeJs,
-    jsx: ts.JsxEmit.Preserve,
-    skipLibCheck: true,
-  })
-  const checker = program.getTypeChecker()
-  const used = new Set<string>(['LoadingDirectiveOptions', ...dirs.map(pascalCase)])
-  const contracts = entries.flatMap((file) => {
-    const source = program.getSourceFile(file)
-    const symbol = source && checker.getSymbolAtLocation(source)
-    if (!symbol) {
-      return []
-    }
-    const runtime: string[] = [],
-      types: string[] = []
-    for (const exported of checker.getExportsOfModule(symbol)) {
-      const name = exported.name
-      if (used.has(name)) {
+  const files = [...entries, ...optionalExports.flatMap((item) => (item.file ? [item.file] : []))]
+  const api = new API()
+  try {
+    const snapshot = api.createSnapshot({
+      createPrograms: [
+        {
+          rootFiles: files,
+          compilerOptions: {
+            module: ModuleKind.CommonJS,
+            moduleResolution: ModuleResolutionKind.Node10,
+            jsx: JsxEmit.Preserve,
+            skipLibCheck: true,
+          },
+        },
+      ],
+    })
+    const [program] = snapshot.operation.createdPrograms
+    const { checker } = snapshot.getProject(program.id)!
+    const used = new Set<string>(['LoadingDirectiveOptions', ...dirs.map(pascalCase)])
+    const contracts = entries.flatMap((file) => {
+      const symbol = checker.getSymbolOfSourceFile(file)
+      if (!symbol) {
+        return []
+      }
+      const runtime: string[] = [],
+        types: string[] = []
+      for (const exported of checker.getExportsOfModule(symbol)) {
+        const name = exported.name
+        if (used.has(name)) {
+          continue
+        }
+        const original = exported.flags & SymbolFlags.Alias ? checker.getAliasedSymbol(exported) : exported
+        if (/^[a-z].*Props$/.test(name)) {
+          runtime.push(name)
+          used.add(name)
+        } else if (original.flags & SymbolFlags.Type && /^[A-Z]/.test(name) && !['Props', 'Instance'].includes(name)) {
+          types.push(name)
+          used.add(name)
+        }
+      }
+      const dir = dirs.find((dir) => INDEX_FILES.some((index) => resolve(SRC_DIR, dir, index) === file))!
+      return [
+        runtime.length ? `export { ${runtime.join(', ')} } from './${dir}'` : '',
+        types.length ? `export type { ${types.join(', ')} } from './${dir}'` : '',
+      ].filter(Boolean)
+    })
+    for (const item of optionalExports) {
+      const symbol = item.file && checker.getSymbolOfSourceFile(item.file)
+      if (!symbol) {
         continue
       }
-      const original = exported.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(exported) : exported
-      if (/^[a-z].*Props$/.test(name)) {
-        runtime.push(name)
-        used.add(name)
-      } else if (original.flags & ts.SymbolFlags.Type && /^[A-Z]/.test(name) && !['Props', 'Instance'].includes(name)) {
-        types.push(name)
-        used.add(name)
+      const available = new Set(checker.getExportsOfModule(symbol).map((value) => value.name))
+      const runtime = item.runtime.filter((name) => available.has(name))
+      const types = item.types.filter((name) => available.has(name))
+      if (runtime.length) {
+        contracts.push(`export { ${runtime.join(', ')} } from './${item.path}'`)
+      }
+      if (types.length) {
+        contracts.push(`export type { ${types.join(', ')} } from './${item.path}'`)
       }
     }
-    const dir = dirs.find((dir) => INDEX_FILES.some((index) => resolve(SRC_DIR, dir, index) === file))!
-    return [
-      runtime.length ? `export { ${runtime.join(', ')} } from './${dir}'` : '',
-      types.length ? `export type { ${types.join(', ')} } from './${dir}'` : '',
-    ].filter(Boolean)
-  })
-  for (const item of optionalExports) {
-    const source = item.file && program.getSourceFile(item.file)
-    const symbol = source && checker.getSymbolAtLocation(source)
-    if (!symbol) {
-      continue
-    }
-    const available = new Set(checker.getExportsOfModule(symbol).map((value) => value.name))
-    const runtime = item.runtime.filter((name) => available.has(name))
-    const types = item.types.filter((name) => available.has(name))
-    if (runtime.length) {
-      contracts.push(`export { ${runtime.join(', ')} } from './${item.path}'`)
-    }
-    if (types.length) {
-      contracts.push(`export type { ${types.join(', ')} } from './${item.path}'`)
-    }
+    return contracts
+  } finally {
+    api.close()
   }
-  return contracts
 }
 
 const INDEX_FILES = ['index.ts', 'index.tsx', 'index.js']

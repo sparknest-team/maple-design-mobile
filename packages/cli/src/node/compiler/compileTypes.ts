@@ -59,6 +59,6 @@ export async function compileTypes() {
   const entry = resolve(declarationsDir, 'index.d.ts')
   await fse.appendFile(entry, "\nimport './global'\n")
   // ui-build 1.6 起声明降级要求 TypeScript 7 原生 API（createSnapshot / createSourceFile），
-  // AST 谓词另从 typescript/ast 取，不能再用 typescript-js（TS 6）实例。
+  // AST 谓词另从 typescript/ast 取。
   downlevelVueDeclarations(CWD, 'types-generated', new API())
 }

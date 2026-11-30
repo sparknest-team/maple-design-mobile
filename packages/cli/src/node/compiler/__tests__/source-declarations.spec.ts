@@ -1,7 +1,8 @@
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import ts from 'typescript-js'
+import { ScriptTarget } from 'typescript/ast'
+import { API, ModuleKind, ModuleResolutionKind } from 'typescript/sync'
 import { expect, test } from 'vitest'
 import { copySourceDeclarations } from '../copySourceDeclarations.js'
 
@@ -29,16 +30,23 @@ test('generated public declarations take priority over adjacent legacy stubs', a
     expect(readFileSync(join(output, 'Button.vue.d.ts'), 'utf8')).toContain('generated')
     expect(readFileSync(join(output, 'ambient.d.ts'), 'utf8')).toContain("module '*.css'")
     const files = ['convert', 'toRem', 'toViewport'].map((name) => join(output, `themes/${name}.d.ts`))
-    const program = ts.createProgram(files, {
+    using api = new API()
+    using program = api.createProgram(files, {
       strict: true,
       noEmit: true,
       skipLibCheck: false,
       types: [],
-      target: ts.ScriptTarget.ES2022,
-      moduleResolution: ts.ModuleResolutionKind.Bundler,
-      module: ts.ModuleKind.ESNext,
+      target: ScriptTarget.ES2022,
+      moduleResolution: ModuleResolutionKind.Bundler,
+      module: ModuleKind.ESNext,
     })
-    expect(ts.getPreEmitDiagnostics(program)).toEqual([])
+    expect([
+      ...program.getSyntacticDiagnostics(),
+      ...program.getSemanticDiagnostics(),
+      ...program.getConfigFileParsingDiagnostics(),
+      ...program.getProgramDiagnostics(),
+      ...program.getGlobalDiagnostics(),
+    ]).toEqual([])
   } finally {
     rmSync(root, { recursive: true, force: true })
   }
