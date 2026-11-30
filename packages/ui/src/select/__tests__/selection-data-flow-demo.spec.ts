@@ -64,7 +64,12 @@ describe('Select data flow demo', () => {
     await settle()
     expect(select.emitted('update:modelValue')).toBeUndefined()
     expect(wrapper.text()).toContain('form.panelCity = undefined')
-    const confirm = document.querySelector<HTMLButtonElement>('.mp-field-presentation__footer button')
+    const footer = document.querySelector('.mp-field-presentation__footer')
+    expect(footer).toBeTruthy()
+    // 面板 footer 里第一个按钮是「清空」（`--clear`），确认按钮是其后那个 primary 按钮。
+    const confirm = Array.from(footer!.querySelectorAll<HTMLButtonElement>('button')).find(
+      (button) => !button.className.includes('__clear'),
+    )
     expect(confirm).toBeTruthy()
     confirm!.click()
     await settle()

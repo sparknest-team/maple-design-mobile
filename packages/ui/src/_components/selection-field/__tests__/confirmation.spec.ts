@@ -5,8 +5,6 @@ import Cascader from '../../../cascader'
 import PeopleSelect from '../../../people-select'
 import Select, { Option } from '../../../select'
 import FieldPresentation from '../../field-presentation/FieldPresentation.vue'
-import SelectedOptions from '../../selected-options/SelectedOptions.vue'
-import SelectionField from '../SelectionField.vue'
 
 test('a new confirmation attempt clears an earlier exception while preserving the draft', async () => {
   let resolve!: (value: boolean) => void
@@ -135,12 +133,13 @@ for (const [name, component] of [
   test(`${name} immediate clear still commits its configured empty value`, async () => {
     const wrapper = await mountEditor(component, { modelValue: 'a', clearable: true, emptyValue: null })
     if (name === 'Select') {
-      const summary = wrapper.findComponent(SelectedOptions)
-      if (summary.exists()) {
-        summary.vm.$emit('clear', new MouseEvent('click'))
-      } else {
-        wrapper.findComponent(SelectionField).vm.$emit('clear', new MouseEvent('click'))
-      }
+      // Select 的清空按钮由字段自身渲染（`--clear` 修饰类）；直接点击它才是用户真实路径。
+      // 之前对内层 selected-options 实例 `$emit('clear')` 只会在那个子会话里提交，根实例收不到。
+      const clearButton = wrapper
+        .findAll('button')
+        .find((button) => button.classes().some((token) => token.includes('clear')))
+      expect(clearButton).toBeTruthy()
+      await clearButton!.trigger('click')
     } else {
       wrapper.findComponent(FieldPresentation).vm.$emit('clear')
     }
