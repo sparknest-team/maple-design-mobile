@@ -4,29 +4,41 @@ import DateRange from '..'
 
 const initial = ['2026-11-03', '2026-11-05']
 describe('DateRange native reference contract', () => {
+  test('popup uses a borderless range reference with a chevron and keeps clearing inside the editor', async () => {
+    const w = mount(DateRange, { props: { editMode: 'popup', modelValue: initial, clearable: true } })
+    try {
+      expect(w.find('.mp-field-decorator__border').exists()).toBe(false)
+      expect(w.find('.mp-field-decorator__clear-btn').exists()).toBe(false)
+      expect(w.findComponent({ name: 'MIconRight' }).exists()).toBe(true)
+      expect(w.findAll('input')).toHaveLength(0)
+      expect(w.findAll('.mp-picker-field__reference-text').map((item) => item.text())).toEqual(initial)
+      await w.find('.mp-picker-field__reference-text').trigger('click')
+      expect(w.emitted('update:open')).toEqual([[true]])
+      await w.setProps({ editMode: 'direct' })
+      expect(w.find('.mp-field-decorator__border').exists()).toBe(true)
+    } finally {
+      w.unmount()
+    }
+  })
   test('string and empty placeholders apply to both endpoints, arrays retain their positions', async () => {
     const warnings = []
     const w = mount(DateRange, {
       global: { config: { warnHandler: (message) => warnings.push(message) } },
       props: {
         editMode: 'popup',
-        modelValue: initial,
         valueFormat: 'YYYY-MM-DD',
         hint: false,
         placeholder: 'Explicit range placeholder',
       },
     })
     try {
-      const inputs = () => w.findAll('input')
-      expect(inputs().map((input) => input.attributes('placeholder'))).toEqual([
-        'Explicit range placeholder',
-        'Explicit range placeholder',
-      ])
+      const placeholdersText = () => w.findAll('.mp-picker-field__reference-text').map((item) => item.text())
+      expect(placeholdersText()).toEqual(['Explicit range placeholder', 'Explicit range placeholder'])
       await w.setProps({ placeholder: '' })
-      expect(inputs().map((input) => input.attributes('placeholder'))).toEqual(['', ''])
+      expect(placeholdersText()).toEqual(['', ''])
       const placeholders = Object.freeze(['From', 'Until'])
       await w.setProps({ placeholder: placeholders })
-      expect(inputs().map((input) => input.attributes('placeholder'))).toEqual(['From', 'Until'])
+      expect(placeholdersText()).toEqual(['From', 'Until'])
       expect(placeholders).toEqual(['From', 'Until'])
       expect(warnings).toEqual([])
       expect(w.emitted('update:modelValue')).toBeUndefined()
@@ -34,7 +46,7 @@ describe('DateRange native reference contract', () => {
       w.unmount()
     }
   })
-  test('readonly native fields remain focusable without allowing activation or editing', async () => {
+  test('readonly range references remain focusable without allowing activation', async () => {
     const w = mount(DateRange, {
       attachTo: document.body,
       props: {
@@ -47,11 +59,10 @@ describe('DateRange native reference contract', () => {
       },
     })
     try {
-      const inputs = w.findAll('input')
+      const inputs = w.findAll('.mp-picker-field__reference-text')
       expect(inputs).toHaveLength(2)
       for (const input of inputs) {
-        expect(input.element.disabled).toBe(false)
-        expect(input.element.readOnly).toBe(true)
+        expect(input.attributes('aria-disabled')).toBe('true')
         input.element.focus()
         expect(document.activeElement).toBe(input.element)
         await input.trigger('click')
@@ -61,12 +72,12 @@ describe('DateRange native reference contract', () => {
       expect(w.emitted('update:modelValue')).toBeUndefined()
       expect(w.find('[class*="field-decorator__clear-btn"]').exists()).toBe(false)
       await w.setProps({ disabled: [true, false] })
-      expect(inputs[0].element.disabled).toBe(true)
-      expect(inputs[1].element.disabled).toBe(false)
+      expect(inputs[0].attributes('tabindex')).toBeUndefined()
+      expect(inputs[1].attributes('tabindex')).toBe('0')
       inputs[1].element.focus()
       expect(document.activeElement).toBe(inputs[1].element)
       await w.setProps({ disabled: true })
-      expect(inputs.every((input) => input.element.disabled)).toBe(true)
+      expect(inputs.every((input) => input.attributes('tabindex') === undefined)).toBe(true)
     } finally {
       w.unmount()
     }

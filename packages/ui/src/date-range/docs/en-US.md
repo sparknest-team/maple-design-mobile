@@ -234,6 +234,8 @@ Standalone panels use `presentation="calendar | picker"` to switch between calen
 
 ### Date Time Range
 
+The panel initially groups values by endpoint. Choose **By date and time**, then tap the start and end dates on the same calendar. Open the time tab to adjust both times.
+
 ```demo
 ../example/demos/en-US/picker-date-time.vue
 ```
@@ -584,6 +586,8 @@ Arrays must be nonempty and unique; explicit arrays strictly determine column vi
 Date/DateRange time areas apply only with show-time. `format` controls input text; `value-format` controls saved representation; neither determines panel columns. Unspecified datetime formats save seconds by default. For minute strings, configure both formats explicitly. Hiding year still uses the complete draft year. MM-DD alone cannot represent cross-year ranges; save complete dates for leap-year/cross-year workflows.
 
 Public focus/blur methods are callable from initial mount. Focus opens an editable deferred editor and targets it after readiness; disabled, readonly, or reading fields do not open. Blur only blurs the current target without reopening. Stored methods never bind an old editor; closure, mode changes, deactivation, or unmount cancel queued calls.
+
+The popup trigger displays the start and end dates as compact text with a separator. Direct editing uses two native inputs.
 
 Native range-input references apply string placeholders, including empty strings, to both endpoints and retain array labels by endpoint. Input placeholder visibility still follows hint. Readonly native inputs remain focusable and copyable while editing, opening and clearing are blocked. Global or endpoint disabled states take precedence over readonly. Existing omitted-placeholder defaults for each editing mode are preserved.
 

@@ -103,6 +103,8 @@ export type Message = {
   dateTimeRangeOrderError: string
   timeRangeOrderError: string
   datePickerNowButtonText: string
+  dateRangeByEndpoint?: string
+  dateRangeByPart?: string
   datePickerHint: string
   datePickerColumnYear: string
   datePickerColumnMonth: string

@@ -117,7 +117,7 @@ Display and select the content through the drop-down menu.
 
 ### Manage selected items
 
-Multi-select panels include a selection summary and Clear. Cedar shows removable tags above list options. Maple opens selected-item details from the count row, with per-item removal and a way back to options. Popup/popover and dialog use the same behavior. Removal and Clear edit the draft; Cancel restores the value and Confirm publishes it. Disabled items remain selected, and confirmation locks selection actions. The panel Clear action is independent of the field clear icon.
+In a multi-select popup, tap the selected count in the footer to open a second popup. Remove items individually or use the clear icon at the bottom left when `clearable` is enabled. Locked items stay selected. Close the popup to keep editing the draft, or confirm to submit the field.
 
 ### Option declarations and selection
 

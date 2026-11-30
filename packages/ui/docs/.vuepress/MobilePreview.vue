@@ -119,24 +119,51 @@ onBeforeUnmount(() => {
   box-shadow: 0 4px 16px #0002;
 }
 @media (min-width: 1150px) {
+  :global(body:has(.maple-phone)) {
+    --mp-doc-panel-width: clamp(300px, 27vw, 375px);
+    --mp-doc-panel-inset: clamp(12px, 2.5vw, 38px);
+    --mp-doc-panel-top: calc(var(--navbar-height, 3.75rem) + 1rem);
+    --mp-doc-toolbar-height: 3rem;
+  }
   .maple-phone {
-    right: clamp(12px, 2.5vw, 38px);
-    top: calc(var(--navbar-height, 3.75rem) + 1rem);
+    right: auto;
+    inset-inline-end: var(--mp-doc-panel-inset);
+    top: var(--mp-doc-panel-top);
     bottom: auto;
-    width: clamp(300px, 27vw, 375px);
+    width: var(--mp-doc-panel-width);
+  }
+  .maple-phone-toolbar {
+    box-sizing: border-box;
+    block-size: var(--mp-doc-toolbar-height);
   }
   .maple-phone iframe {
     width: 100%;
-    height: calc(100dvh - var(--navbar-height, 3.75rem) - 5rem);
+    height: calc(100dvh - var(--mp-doc-panel-top) - var(--mp-doc-toolbar-height) - 1rem);
   }
-  :global(body:has(.maple-phone--open) .vp-page) {
-    padding-inline-end: calc(clamp(300px, 27vw, 375px) + 3rem);
+  :global(body:has(.maple-phone--open) .vp-page),
+  :global(body:has(.maple-phone) .has-toc .vp-page) {
+    padding-inline-end: calc(var(--mp-doc-panel-width) + var(--mp-doc-panel-inset) + 1rem);
   }
   :global(body:has(.maple-phone--open) .vp-toc-placeholder) {
     display: none;
   }
   :global(body:has(.maple-phone) .vp-toc-placeholder) {
-    margin-top: 3.5rem;
+    position: fixed;
+    inset-inline: auto var(--mp-doc-panel-inset);
+    top: calc(var(--mp-doc-panel-top) + var(--mp-doc-toolbar-height));
+    box-sizing: border-box;
+    width: var(--mp-doc-panel-width);
+    margin: 0;
+    padding: 0;
+    background: var(--vp-c-bg);
+  }
+  :global(body:has(.maple-phone) .vp-toc-placeholder #toc) {
+    position: static;
+    min-width: 0;
+    max-width: none;
+  }
+  :global(body:has(.maple-phone) .vp-toc-wrapper) {
+    max-height: max(0px, calc(100dvh - var(--mp-doc-panel-top) - var(--mp-doc-toolbar-height) - 3rem));
   }
 }
 </style>

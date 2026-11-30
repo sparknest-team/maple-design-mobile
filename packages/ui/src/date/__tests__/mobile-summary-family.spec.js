@@ -77,7 +77,7 @@ for (const [Field, Panel, props, selector] of cases) {
           expect(summary.exists()).toBe(false)
         } else {
           expect(summary.element.parentElement.firstElementChild).toBe(summary.element)
-          expect(summary.findAll('button')).toHaveLength(Field === DateRange ? 2 : 0)
+          expect(summary.findAll('button.mp-date-range-picker__summary')).toHaveLength(2)
           const initialPickers = wrapper.findAllComponents(Picker).length
           await summary.trigger('click')
           expect(wrapper.findAllComponents(Picker)).toHaveLength(initialPickers)

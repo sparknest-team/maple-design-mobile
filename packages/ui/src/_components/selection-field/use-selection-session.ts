@@ -17,7 +17,7 @@ export interface SelectionSession<T> {
   pending: Ref<boolean>
   error: Ref<string>
   update: (value: T) => void
-  commit: (event?: Event) => boolean | Promise<boolean>
+  commit: (event?: Event, action?: 'clear') => boolean | Promise<boolean>
   cancel: () => void
   reset: () => void
 }
@@ -26,12 +26,12 @@ export function useSelectionSession<T>(options: {
   open: Ref<boolean>
   deferred: () => boolean
   blocked: () => boolean
-  valid?: (value: T) => boolean
+  valid?: (value: T, action?: 'clear') => boolean
   same?: (left: T, right: T) => boolean
   clone: (value: T) => T
   publish: (value: T, event?: Event) => void
   close: () => void
-  beforeCommit?: (value: T, signal: AbortSignal) => void | boolean | Promise<void | boolean>
+  beforeCommit?: (value: T, signal: AbortSignal, action?: 'clear') => void | boolean | Promise<void | boolean>
   cancelOnExternalChange?: boolean
 }): SelectionSession<T> {
   const draft = shallowRef<T>(options.clone(options.value()))
@@ -80,13 +80,13 @@ export function useSelectionSession<T>(options: {
       options.publish(options.clone(next))
     }
   }
-  function commit(event?: Event) {
+  function commit(event?: Event, action?: 'clear') {
     if (
       options.blocked() ||
       settled.value ||
       pending.value ||
       !options.open.value ||
-      options.valid?.(draft.value) === false
+      options.valid?.(draft.value, action) === false
     ) {
       return false
     }
@@ -126,7 +126,7 @@ export function useSelectionSession<T>(options: {
       stopWaiting = () => resolve(false)
       signal.addEventListener('abort', stopWaiting, { once: true })
     })
-    const work = Promise.resolve().then(() => (run === epoch ? options.beforeCommit?.(next, signal) : false))
+    const work = Promise.resolve().then(() => (run === epoch ? options.beforeCommit?.(next, signal, action) : false))
     return Promise.race([work, cancelled])
       .then(finish)
       .catch((cause) => {

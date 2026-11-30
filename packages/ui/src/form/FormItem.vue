@@ -5,6 +5,7 @@
     :wrap="layoutWrap"
     :class="[
       rowClass,
+      itemDivider && !noStyle && n('--divided'),
       classes(n(), n('$--box'), n(`--${mergedLayout}`), [noStyle, n('--no-style')], [showLabel, n('--with-label')]),
     ]"
     :gutter="0"
@@ -453,6 +454,7 @@ export default defineComponent({
     })
 
     return {
+      itemDivider: form?.itemDivider,
       presentationState,
       resolvedLabelAttrs,
       nativeGroup,

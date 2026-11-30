@@ -71,10 +71,6 @@
       color: var(--mp-date-range-picker-value-active-color);
       background: var(--mp-date-range-picker-summary-active-background);
     }
-    &:focus-visible {
-      outline: var(--mp-internal-temporal-panel-summary-separator-stroke) solid var(--mp-sys-color-action-primary);
-      outline-offset: var(--mp-sys-space-1);
-    }
   }
   &__date-content {
     display: flex;
@@ -147,4 +143,98 @@
   > .mp-date-range-picker__date-main {
   flex: 1 1 var(--mp-date-picker-panel-date-width);
   min-width: ~'min(100%, var(--mp-date-picker-panel-date-width))';
+}
+
+.mp-date-range-picker {
+  &__grouping {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    gap: var(--mp-sys-space-2);
+    padding-bottom: var(--mp-sys-space-2);
+    button {
+      border: 0;
+      border-radius: var(--mp-sys-radius-lg);
+      padding: var(--mp-sys-space-2) var(--mp-sys-space-3);
+      background: transparent;
+      color: var(--mp-color-text-2);
+      font: inherit;
+      cursor: pointer;
+      &[aria-pressed='true'] {
+        background: var(--mp-date-range-picker-summary-active-background);
+        color: var(--mp-date-range-picker-value-active-color);
+      }
+    }
+  }
+  &__part-values,
+  &__time-label {
+    font-size: var(--mp-sys-font-size-sm);
+    color: var(--mp-color-text-2);
+  }
+  &__datetime-picker:has(> &__time-group + &__time-group) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--mp-sys-space-2);
+  }
+  &__time-group {
+    min-width: 0;
+  }
+  &__time-label {
+    display: block;
+    text-align: center;
+  }
+}
+
+// The band spans each grid cell; its rounded caps surround the smaller endpoint circles.
+.mp-date-range-picker--by-part {
+  .mp-calendar-viewport__grid button:is([data-in-range], [data-range-start], [data-range-end])::before {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    inset-inline: 0;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    height: var(--mp-day-picker-content-item-button-height);
+    background: var(--mp-date-picker-range-background);
+  }
+  .mp-day-picker__body li.mp-day-picker__range--start::before,
+  .mp-calendar-viewport__grid button[data-range-start]::before {
+    inset-inline-start: ~'max(0px, calc(50% - var(--mp-day-picker-content-item-button-height) / 2))';
+    border-start-start-radius: 999px;
+    border-end-start-radius: 999px;
+  }
+  .mp-day-picker__body li.mp-day-picker__range--end::before,
+  .mp-calendar-viewport__grid button[data-range-end]::before {
+    inset-inline-end: ~'max(0px, calc(50% - var(--mp-day-picker-content-item-button-height) / 2))';
+    border-start-end-radius: 999px;
+    border-end-end-radius: 999px;
+  }
+  .mp-day-picker__range--start .mp-day-picker__button,
+  .mp-day-picker__range--end .mp-day-picker__button {
+    border: var(--mp-sys-space-2) solid transparent;
+    // The button supplies the selected color through an inline background shorthand.
+    background-clip: padding-box !important;
+    box-shadow: none;
+    border-radius: 50%;
+    box-sizing: border-box;
+  }
+  .mp-calendar-viewport__grid button {
+    display: grid;
+    place-items: center;
+    position: relative;
+    background: transparent;
+  }
+  .mp-calendar-viewport__grid .mp-calendar-viewport__day-value {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: ~'min(100%, calc(var(--mp-day-picker-content-item-button-height) - 2 * var(--mp-sys-space-2)))';
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+  .mp-calendar-viewport__grid button[aria-pressed='true'] .mp-calendar-viewport__day-value {
+    background: var(--mp-date-calendar-selected-background);
+    color: var(--mp-date-calendar-selected-color);
+  }
 }

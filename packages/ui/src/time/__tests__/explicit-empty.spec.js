@@ -7,7 +7,8 @@ import TimeRangePicker from '../../time-range/TimeRangePicker.vue'
 import TimePicker from '../TimePicker.vue'
 import { panelState } from './panel-test-utils'
 
-const action = (panel, pattern) => panel.findAll('footer button').find((button) => pattern.test(button.text()))
+const action = (panel, pattern) =>
+  panel.findAll('footer button').find((button) => pattern.test(button.attributes('aria-label') ?? button.text()))
 describe('Explicit empty time draft survives visible panel initialization', () => {
   for (const [name, Field, initial] of [
     ['single', Time, '09:30'],

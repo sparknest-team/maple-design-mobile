@@ -23,13 +23,12 @@ const global = {
     teleport: true,
   },
 }
-const dismissible = (wrapper: ReturnType<typeof mount>) =>
-  wrapper.findAll('button').filter((button) => button.text() === '×')
+const dismissible = (wrapper: ReturnType<typeof mount>) => wrapper.findAll('.mp-selected-options__remove')
 
 describe('selected options presentation', () => {
   it('uses distinct keys for duplicate labels and keeps locked items', async () => {
     const wrapper = mount(SelectedOptions, {
-      global: { provide: { [selectionEditorSurface as symbol]: { mobile } } },
+      global: { ...global, provide: { [selectionEditorSurface as symbol]: { mobile } } },
       props: {
         multiple: true,
         items: [
@@ -51,16 +50,18 @@ describe('selected options presentation', () => {
   })
   it('returns to options when an editor panel closes, without mutating the options slot', async () => {
     const wrapper = mount(SelectedOptions, {
-      global: { provide: { [selectionEditorSurface as symbol]: { mobile } } },
+      global: { ...global, provide: { [selectionEditorSurface as symbol]: { mobile } } },
       props: { multiple: true, open: true, items: [] },
       slots: { default: '<input value="search" />' },
       attachTo: document.body,
     })
     if (mobile) {
       await wrapper.find('[aria-expanded]').trigger('click')
-      expect(wrapper.find('input').isVisible()).toBe(false)
+      expect(wrapper.find('.mp-selected-options__details').exists()).toBe(true)
+      expect(wrapper.find('input').element.value).toBe('search')
       await wrapper.setProps({ open: false })
       await flushPromises()
+      expect(wrapper.find('.mp-selected-options__details').exists()).toBe(false)
       expect(wrapper.find('input').isVisible()).toBe(true)
       expect(wrapper.find('input').element.value).toBe('search')
     }
@@ -77,7 +78,7 @@ for (const editMode of ['popup' as FieldEditMode] as const) {
           multiple: true,
           defaultOpen: true,
           modelValue: [1, 2],
-          clearable: false,
+          clearable: true,
           options: [
             { value: 1, label: 'A' },
             { value: 2, label: 'B', disabled: true },
@@ -92,15 +93,20 @@ for (const editMode of ['popup' as FieldEditMode] as const) {
       if (!mobile) {
         expect(wrapper.find('[class$="-checkbox"]').exists()).toBe(false)
       }
-      manager.vm.$emit('remove', manager.props('items')[0].key)
+      const toggle = wrapper.getComponent(EditorPanel).get('footer .mp-selected-options__toggle')
+      expect(toggle.text()).toContain('2')
+      await toggle.trigger('click')
+      await manager.get('.mp-selected-options__remove').trigger('click')
       await flushPromises()
       expect(manager.props('items')).toHaveLength(1)
       expect(wrapper.emitted('update:modelValue')).toBeUndefined()
-      manager.vm.$emit('clear', new MouseEvent('click'))
+      expect(manager.find('.mp-selected-options__clear').exists()).toBe(false)
+      const detailsPanel = manager.getComponent(EditorPanel)
+      await detailsPanel.get('footer [aria-label="清空"]').trigger('click')
       await flushPromises()
       expect(manager.props('items')).toHaveLength(1)
-      const controller = wrapper.getComponent(SelectMenu).props('controller')
-      await controller.session.commit()
+      await detailsPanel.get('footer .mp-button--status-primary').trigger('click')
+      await flushPromises()
       expect(wrapper.emitted('update:modelValue')).toEqual([[[2]]])
       wrapper.unmount()
     })
@@ -154,7 +160,7 @@ for (const editMode of ['popup' as FieldEditMode] as const) {
           editMode,
           multiple: true,
           modelValue: ['a', 'b'],
-          clearable: !mobile,
+          clearable: true,
           options: [
             {
               value: 'p',
@@ -174,11 +180,8 @@ for (const editMode of ['popup' as FieldEditMode] as const) {
         const panel = () => wrapper.getComponent(EditorPanel)
         const selected = () => panel().getComponent(SelectedOptions)
         expect(selected().props('items')).toHaveLength(2)
-        if (mobile) {
-          await selected().get('button.mp-selected-options__clear').trigger('click')
-        } else {
-          await panel().get('.mp-field-presentation__footer button').trigger('click')
-        }
+        expect(selected().find('.mp-selected-options__clear').exists()).toBe(false)
+        await panel().get('footer > button.mp-button--variant-text').trigger('click')
         await flushPromises()
         expect(selected().props('items')).toHaveLength(0)
         expect(wrapper.emitted('update:modelValue')).toBeUndefined()
@@ -194,3 +197,45 @@ for (const editMode of ['popup' as FieldEditMode] as const) {
     })
   })
 }
+
+it('opens a second dialog, returns to the same options, and submits the shared draft from details', async () => {
+  const wrapper = mount(Select, {
+    attachTo: document.body,
+    props: {
+      editMode: 'popup',
+      multiple: true,
+      clearable: true,
+      defaultOpen: true,
+      modelValue: [1, 2],
+      options: [
+        { value: 1, label: 'A' },
+        { value: 2, label: 'B' },
+      ],
+    },
+  })
+  try {
+    await flushPromises()
+    const manager = wrapper.getComponent(SelectedOptions)
+    const outer = wrapper.getComponent(EditorPanel)
+    const options = manager.get('.mp-selected-options__options').element
+    await outer.get('.mp-selected-options__toggle').trigger('click')
+    await flushPromises()
+    expect(document.querySelectorAll('[role="dialog"][aria-modal="true"]')).toHaveLength(2)
+    await manager.getComponent(EditorPanel).get('.mp-selected-options__remove').trigger('click')
+    await manager.getComponent(EditorPanel).get('[aria-label="关闭"]').trigger('click')
+    expect(manager.findComponent(EditorPanel).exists()).toBe(false)
+    expect(manager.get('.mp-selected-options__options').element).toBe(options)
+    expect(manager.props('items')).toHaveLength(1)
+    await outer.get('.mp-selected-options__toggle').trigger('click')
+    await flushPromises()
+    const details = manager.getComponent(EditorPanel)
+    await details.get('footer [aria-label="清空"]').trigger('click')
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    await details.get('footer .mp-button--status-primary').trigger('click')
+    await flushPromises()
+    expect(wrapper.emitted('update:modelValue')).toEqual([[[]]])
+    expect(wrapper.get('[aria-haspopup="dialog"]').attributes('aria-expanded')).toBe('false')
+  } finally {
+    wrapper.unmount()
+  }
+})

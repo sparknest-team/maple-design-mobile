@@ -30,8 +30,11 @@ export default defineClientConfig({
     if (location.pathname.endsWith('-iframe.html')) {
       return
     }
-    if (window.frameElement?.id === 'mobile' && !('ontouchstart' in window)) {
-      void import('@maple-design/touch-emulator-vue')
+    if (window.frameElement?.id === 'mobile') {
+      document.documentElement.classList.add('maple-mobile-preview')
+      if (!('ontouchstart' in window)) {
+        void import('@maple-design/touch-emulator-vue')
+      }
     }
     router.beforeEach((to) => {
       const path = legacyRoute(to.hash)

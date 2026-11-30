@@ -7,6 +7,7 @@ import type { FormLayoutOptions } from './use-form-item-layout'
 import type { FormLabelRegistry } from './use-form-label-width'
 
 export interface FormProvider extends FormLabelRegistry {
+  itemDivider: ComputedRef<boolean>
   id: ComputedRef<string | undefined>
   layoutOptions: ComputedRef<FormLayoutOptions>
   disabled: ComputedRef<boolean | undefined>
