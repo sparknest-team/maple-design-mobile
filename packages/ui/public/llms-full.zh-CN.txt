@@ -10045,7 +10045,7 @@ inline 即选即提交；弹层单选默认即选即提交，多选或显式开�
 
 ### 管理已选项
 
-多选面板顶部提供已选数量与清空。Cedar 在列表上方显示可删除标签；Maple 点击数量查看已选明细，支持逐项移除并返回可选项。popup/popover 与 dialog 共用该内容。移除和清空先修改草稿，关闭取消会恢复原值，确认后才提交；禁用项保留，异步确认期间禁用操作。面板的清空入口独立于字段清空图标。
+多选 popup 底部的「已选」按钮会打开第二层弹窗，可查看和移除已选项。启用 `clearable` 时，左下角的清空图标可移除所有可移除项。关闭已选弹窗可继续挑选，确认则直接提交整个字段。
 
 ### 非路径模式
 
@@ -16222,6 +16222,8 @@ const range = computed({
 
 ### 日期时间范围
 
+面板顶部默认按起止编辑。切换到「按日期和时间」后，在同一张日历先点开始日期，再点结束日期；切换到时间页可分别调整两端的时间。
+
 Example source: src/date-range/example/demos/picker-date-time.vue
 
 ```vue
@@ -16864,6 +16866,8 @@ function beforeCommit(
 Date/DateRange 的时间区域仅在 show-time 开启时生效。`format` 控制输入显示，`value-format` 控制保存格式，均不决定面板列。未指定格式时日期时间默认保存到秒；只需分钟字符串时，另行设置 format 与 value-format。隐藏年份仍使用完整草稿中的年份；仅保存 MM-DD 无法表达跨年范围，闰年和跨年业务应保存完整日期。
 
 公共 focus/blur 从首次挂载即可调用。focus 会打开可编辑的延迟编辑器，等待其就绪后定位；禁用、只读或纯阅读时不因此打开。blur 只失焦当前目标，不重新打开。保存的方法不会绑定旧编辑器，关闭、切换模式、停用或卸载会取消排队调用。
+
+弹窗模式的触发区将起止日期和分隔符紧凑地显示为文本。直接输入模式保留两个原生输入框。
 
 原生范围输入入口将字符串 placeholder（包括空字符串）应用到两端，数组则按端点保留文案；是否在输入框显示仍遵循 hint。只读原生输入保持可聚焦和复制，但不允许修改、展开或清空。disabled 的全局或单端禁用优先于只读；不改变各编辑模式省略 placeholder 时已有的默认文案。
 
@@ -28706,77 +28710,145 @@ import { computed, reactive, ref } from 'vue'
 import type { SectionVariant } from '@maple-design/ui-vue'
 
 const variants = { 'heading-line': '标题线', plain: '仅标题', outline: '描边分区' }
+const sizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const
+const sizeOptions = sizes.map((value) => ({ value, label: value.toUpperCase() }))
+const size = ref<(typeof sizes)[number]>('md')
+const editModeOptions = [
+  { value: 'direct' as const, label: '直接编辑' },
+  { value: 'popup' as const, label: '弹窗编辑' },
+]
+const editMode = ref<(typeof editModeOptions)[number]['value']>('direct')
 const variant = ref<SectionVariant>('heading-line')
+const itemDivider = ref(true)
+const showDetails = ref(true)
 const showMarker = ref(true)
 const variantOptions = computed(() =>
   (['heading-line', 'plain', 'outline'] as const).map((value) => ({ value, label: variants[value] })),
 )
 const model = reactive({
-  event: 'abnormal',
+  event: '',
   level: '3',
   tags: [],
   remote: ['review'],
   onsite: ['review'],
-  safety: '1',
+  safety: '',
   points: '1',
   skill: 'L3',
   certificates: ['electric', 'entry', 'height', 'high'],
 })
+const eventOptions = [
+  { value: 'abnormal', label: '多元异常' },
+  { value: 'equipment', label: '设备故障' },
+  { value: 'network', label: '网络中断' },
+  { value: 'power', label: '电力中断' },
+  { value: 'sensor', label: '传感器告警' },
+]
+const levelOptions = [
+  { value: '1', label: '一级' },
+  { value: '2', label: '二级' },
+  { value: '3', label: '三级' },
+  { value: '4', label: '四级' },
+  { value: '5', label: '五级' },
+]
+const tagsOptions = [
+  { value: 'review', label: '待审核' },
+  { value: 'urgent', label: '紧急' },
+  { value: 'repeat', label: '重复发生' },
+  { value: 'external', label: '外部协作' },
+  { value: 'followup', label: '待回访' },
+]
+const remoteOptions = [
+  { value: 'review', label: '复核告警' },
+  { value: 'logs', label: '检查日志' },
+  { value: 'metrics', label: '核对指标' },
+  { value: 'contact', label: '联系值班员' },
+  { value: 'dispatch', label: '派发工单' },
+]
+const onsiteOptions = [
+  { value: 'review', label: '现场核验' },
+  { value: 'inspect', label: '巡检设备' },
+  { value: 'isolate', label: '隔离故障' },
+  { value: 'replace', label: '更换部件' },
+  { value: 'retest', label: '恢复测试' },
+]
+const skillOptions = ['L1', 'L2', 'L3', 'L4', 'L5'].map((value) => ({ value, label: value }))
 const certificateOptions = computed(() => [
   { value: 'electric', label: '低压电工证' },
   { value: 'entry', label: '进仓许可' },
   { value: 'height', label: '登高证' },
   { value: 'high', label: '高压电工证' },
+  { value: 'welding', label: '焊接作业证' },
 ])
 </script>
 
 <template>
   <div data-section-demo="variants">
     <mp-form layout="vertical">
+      <mp-form-item label="表单尺寸">
+        <mp-radio-group v-model="size" :options="sizeOptions" aria-label="表单尺寸" />
+      </mp-form-item>
+      <mp-form-item label="编辑模式">
+        <mp-radio-group v-model="editMode" :options="editModeOptions" aria-label="编辑模式" />
+      </mp-form-item>
       <mp-form-item label="分组风格">
         <mp-radio-group v-model="variant" :options="variantOptions" aria-label="分组风格" />
       </mp-form-item>
       <mp-form-item label="展示选项">
         <mp-space wrap>
+          <mp-checkbox v-model="itemDivider">字段分割线</mp-checkbox>
+          <mp-checkbox v-model="showDetails">显示处置要点</mp-checkbox>
           <mp-checkbox v-model="showMarker">显示标题标记</mp-checkbox>
         </mp-space>
       </mp-form-item>
     </mp-form>
     <p>切换风格会保留已填内容。描边分区使用外框表示分组范围。</p>
 
-    <mp-form :model="model" layout="horizontal" label-col-flex="7rem" edit-mode="direct">
-      <mp-form-item field="event" label="事件类型" required>
-        <mp-select v-model="model.event" :options="[{ value: 'abnormal', label: '多元异常' }]" />
+    <mp-form
+      :size="size"
+      :item-divider="itemDivider"
+      :model="model"
+      layout="horizontal"
+      label-col-flex="7rem"
+      :edit-mode="editMode"
+    >
+      <mp-form-item field="event" :rules="[(value: unknown) => !!value || '请选择事件类型']" label="事件类型" required>
+        <mp-select v-model="model.event" clearable :options="eventOptions" />
       </mp-form-item>
-      <mp-form-item field="level" label="事件级别" required>
-        <mp-select v-model="model.level" :options="[{ value: '3', label: '三级' }]" />
+      <mp-form-item field="level" :rules="[(value: unknown) => !!value || '请选择事件级别']" label="事件级别" required>
+        <mp-select v-model="model.level" :options="levelOptions" />
       </mp-form-item>
       <mp-form-item field="tags" label="标签">
-        <mp-select v-model="model.tags" multiple :options="[{ value: 'review', label: '审核' }]" />
+        <mp-select v-model="model.tags" multiple :options="tagsOptions" />
       </mp-form-item>
       <mp-form-item field="remote" label="远程处置SOP">
-        <mp-select v-model="model.remote" multiple :options="[{ value: 'review', label: '审核' }]" />
+        <mp-select v-model="model.remote" clearable multiple :options="remoteOptions" />
       </mp-form-item>
 
       <mp-section title="现场处置" :variant="variant" :show-marker="showMarker">
         <mp-form-item field="onsite" label="现场处置SOP">
-          <mp-select v-model="model.onsite" multiple :options="[{ value: 'review', label: '审核' }]" />
+          <mp-select v-model="model.onsite" multiple :options="onsiteOptions" />
         </mp-form-item>
-        <mp-form-item field="safety" label="安全须知">
+        <mp-form-item
+          field="safety"
+          required
+          :rules="[(value: string) => !!value?.trim() || '请填写安全须知']"
+          label="安全须知"
+        >
           <mp-textarea v-model="model.safety" :max-length="200" show-word-limit />
         </mp-form-item>
-        <mp-form-item field="points" label="处置要点">
+        <mp-form-item v-if="showDetails" field="points" label="处置要点">
           <mp-textarea v-model="model.points" :max-length="200" show-word-limit />
         </mp-form-item>
       </mp-section>
       <mp-divider v-if="variant !== 'outline'" />
 
       <mp-form-item field="skill" label="技能等级">
-        <mp-select v-model="model.skill" :options="[{ value: 'L3', label: 'L3' }]" />
+        <mp-select v-model="model.skill" :options="skillOptions" />
       </mp-form-item>
       <mp-form-item field="certificates" label="作业证">
         <mp-select v-model="model.certificates" multiple :options="certificateOptions" />
       </mp-form-item>
+      <mp-button html-type="submit" status="primary">提交</mp-button>
     </mp-form>
   </div>
 </template>
@@ -28810,7 +28882,7 @@ function clearSection() {
 </script>
 <template>
   <div data-section-demo="actions">
-    <mp-form :model="model" layout="horizontal" label-col-flex="7rem" edit-mode="direct">
+    <mp-form item-divider :model="model" layout="horizontal" label-col-flex="7rem" edit-mode="direct">
       <mp-section show-marker title="现场处置" description="引用模板填充本分区；清空后，分区外的技能等级保持不变。">
         <template #extra>
           <mp-space size="sm" wrap>
@@ -28827,7 +28899,7 @@ function clearSection() {
         /></mp-form-item>
       </mp-section>
       <mp-divider />
-      <mp-form-item field="skill" label="技能等级"><mp-input v-model="model.skill" /></mp-form-item>
+      <mp-form-item edit-mode="popup" field="skill" label="技能等级"><mp-input v-model="model.skill" /></mp-form-item>
     </mp-form>
     <p v-if="feedback" role="status">{{ feedbackMessages[feedback] }}</p>
   </div>
@@ -31002,6 +31074,7 @@ Form / FormItem 通过 `empty-values` 提供空值识别策略；字段自己的
 | `label-align`              | 标签对齐                                                                                                | _'start' \| 'end' \| 'left' \| 'right'_                      | `'end'`                 |
 | `content-align`            | 内容对齐，统一控制 direct 字段、弹出入口及 readPretty；与 label-align 独立                              | `'start' \| 'end' \| 'left' \| 'center' \| 'right'`          | `'start'`                  |
 | `read-pretty`              | 独立的阅读开关；为 true 时展示已保存的值，关闭后恢复当前 edit-mode 的编辑方式；FormItem 未传时继承 Form | `boolean`                                | `-`                       |
+| `item-divider` | 在同一组相邻的表单项之间显示分割线 | `boolean` | `false` |
 | `edit-mode`                | 表单内字段的统一编辑模式；未设置时保留各字段默认值                                                      | `'direct' \| 'popup'`                    | `-`                       |
 | `label-col-props`          | 横向标签 Col 参数，支持响应式断点                                                                       | _FormColProps_                           | `{ span: 5, offset: 0 }`  |
 | `wrapper-col-props`        | 横向内容 Col 参数                                                                                       | _FormColProps_                           | `{ span: 19, offset: 0 }` |
@@ -54238,7 +54311,7 @@ watch(multiple, (next) => {
 
 ### 管理已选项
 
-多选面板顶部提供已选数量与清空。Cedar 在列表上方显示可删除标签；Maple 点击数量查看已选明细，支持逐项移除并返回可选项。popup/popover 与 dialog 共用该内容。移除和清空先修改草稿，关闭取消会恢复原值，确认后才提交；禁用项保留，异步确认期间禁用操作。面板的清空入口独立于字段清空图标。
+多选 popup 底部的「已选」按钮会打开第二层弹窗，可查看和移除已选项。启用 `clearable` 时，左下角的清空图标可移除所有可移除项。关闭已选弹窗可继续挑选，确认则直接提交整个字段。
 
 单选和多选的已选行右侧均显示主色对勾；仅候选高亮时不显示对勾。确认式编辑面板内的对勾表示当前草稿选择，确认后提交表单；禁用已选项保持禁用外观。
 

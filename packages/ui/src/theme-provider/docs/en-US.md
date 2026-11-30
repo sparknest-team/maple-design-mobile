@@ -6,6 +6,20 @@ redirectTo: /en-US/themes/
 
 See [Theme Customization](#/en-US/themes) for presets, local themes, popup inheritance and the complete ThemeProvider API.
 
+## Basic examples
+
+### Toggling local variables
+
+```demo
+../example/demos/basic.vue
+```
+
+### Local theme
+
+```demo
+../example/demos/local-theme.vue
+```
+
 ## CSS Variables
 
 <!-- component-css-variables:start -->

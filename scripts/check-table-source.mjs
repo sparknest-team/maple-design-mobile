@@ -6,7 +6,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { ESLint } from 'eslint'
+import * as prettier from 'prettier'
 
 const source = new URL('../../cedar-design-web/packages/ui/src/', import.meta.url)
 const target = new URL('../packages/ui/src/', import.meta.url)
@@ -39,15 +39,16 @@ try {
     ['apply', '--whitespace=nowarn', fileURLToPath(new URL('./table-source/mobile.patch', import.meta.url))],
     { cwd: temporary },
   )
-  const lint = new ESLint({ cwd: fileURLToPath(new URL('../', import.meta.url)), fix: true })
   const generated = new Map()
   for (const { target: name } of Object.values(files)) {
     const file = new URL(name, target)
     let text = await readFile(join(temporary, name), 'utf8')
     if (/\.(?:tsx?|vue)$/.test(name)) {
-      const [result] = await lint.lintText(text, { filePath: fileURLToPath(file) })
-      assert.ok(result && !result.errorCount, name + ': ' + JSON.stringify(result?.messages))
-      text = result.output ?? text
+      // The port is formatted the same way the rest of the repo is: prettier is
+      // the single formatting authority. Lint rules themselves are enforced by
+      // `pnpm lint:check` over the committed files, so this script only keeps
+      // the generated source byte-identical to what prettier would write.
+      text = await prettier.format(text, { filepath: fileURLToPath(file) })
     }
     if (write) {
       generated.set(file, text)

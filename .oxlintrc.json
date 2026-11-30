@@ -1,0 +1,125 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "oxc", "vue", "import", "vitest"],
+  "env": {
+    "es2022": true,
+    "browser": true,
+    "node": true
+  },
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "no-debugger": "error",
+    "no-unused-expressions": [
+      "error",
+      {
+        "allowShortCircuit": true,
+        "allowTaggedTemplates": true,
+        "allowTernary": true
+      }
+    ],
+    "eqeqeq": ["error", "always", { "null": "ignore" }],
+    "curly": "error",
+    "yoda": "error",
+    "default-param-last": "error",
+    "no-caller": "error",
+    "no-empty": ["error", { "allowEmptyCatch": true }],
+    "prefer-const": "error",
+    "prefer-rest-params": "error",
+    "prefer-spread": "error",
+    "no-var": "error",
+    "symbol-description": "error",
+    "no-unused-vars": "warn",
+    "import/first": "error",
+    "import/no-duplicates": "error",
+    "import/no-mutable-exports": "error",
+    "import/no-self-import": "error",
+    "import/default": "off",
+    "import/namespace": "off",
+    "typescript/no-explicit-any": "off",
+    "typescript/no-empty-object-type": "off",
+    "typescript/triple-slash-reference": "off",
+    "typescript/no-non-null-asserted-nullish-coalescing": "error",
+    "typescript/prefer-literal-enum-member": "error",
+    "typescript/no-unused-vars": "off",
+    "typescript/unified-signatures": "off",
+    "vue/no-multiple-slot-args": "warn",
+    "vitest/no-commented-out-tests": "warn",
+    "vitest/no-identical-title": "error",
+    "vitest/no-import-node-test": "warn",
+    "vitest/require-local-test-context-for-concurrent-snapshots": "warn",
+    "vitest/valid-describe-callback": "error",
+    "vitest/valid-expect": "off",
+    "vitest/valid-title": "error",
+    "vitest/expect-expect": "off",
+    "vitest/no-conditional-expect": "off",
+    "vitest/no-conditional-tests": "off",
+    "vitest/no-standalone-expect": "off",
+    "vitest/prefer-snapshot-hint": "off",
+    "vitest/require-mock-type-parameters": "off",
+    "vitest/require-to-throw-message": "off"
+  },
+  "ignorePatterns": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/output/**",
+    "**/coverage/**",
+    "**/temp/**",
+    "**/.temp/**",
+    "**/tmp/**",
+    "**/.cache/**",
+    "**/.maple/**",
+    "**/.changeset/**",
+    "**/__snapshots__/**",
+    "**/*.min.*",
+    "**/CHANGELOG*.md",
+    "packages/ui/src/index.ts",
+    "packages/ui/src/maple-vue.ts",
+    "packages/icons/src/**",
+    "packages/icons/es/**",
+    "packages/icons/lib/**",
+    "packages/icons/types/**",
+    "packages/ui/types-generated/**",
+    "packages/ui/types/**",
+    "packages/ui/lib/**",
+    "packages/ui/es/**",
+    "packages/ui/umd/**",
+    "packages/ui/site/**",
+    "packages/ui/public/**",
+    "packages/ui/highlight/**",
+    "packages/cli/lib/**",
+    "packages/cli/template/**",
+    "packages/cli/client.js",
+    "packages/cli/client.d.ts",
+    "packages/vite-plugins/lib/**",
+    "packages/vscode-extension/dist/**",
+    "packages/ui-playground/public/**",
+    "packages/ui-playground/site/**",
+    "packages/shared/lib/**",
+    "packages/use/lib/**",
+    "packages/preset-tailwindcss/lib/**",
+    "packages/preset-unocss/lib/**",
+    "packages/resolver/lib/**",
+    "packages/touch-emulator/iife.js"
+  ],
+  "overrides": [
+    {
+      "files": ["**/__tests__/**", "**/__demos__/**", "**/*.test.*", "**/*.spec.*"],
+      "rules": {
+        "no-console": "off",
+        "no-unsafe-optional-chaining": "off",
+        "no-useless-escape": "off",
+        "no-setter-return": "off",
+        "no-dupe-keys": "off",
+        "import/namespace": "off"
+      }
+    },
+    {
+      "files": ["scripts/quality/*.test.mjs", "scripts/browser/*.test.mjs", "packages/resolver/test/*.test.mjs"],
+      "rules": {
+        "vitest/no-import-node-test": "off"
+      }
+    }
+  ]
+}
