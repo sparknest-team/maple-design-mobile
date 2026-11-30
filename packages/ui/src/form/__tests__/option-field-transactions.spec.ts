@@ -80,7 +80,7 @@ function fixture(
     await flushPromises()
   }
   const confirm = async () => {
-    await panel().get('footer button').trigger('click')
+    await panel().get('.mp-field-presentation__footer button:not(.mp-field-presentation__clear)').trigger('click')
     await flushPromises()
   }
   return { wrapper, model, state, panel, open, change, confirm }

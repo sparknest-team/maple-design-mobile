@@ -88,7 +88,7 @@ for (const item of required) {
   }
 }
 
-// 顺序不变量：`pnpm test` 在 packages/ui 里走 `maple-cli test`，而 CLI 入口
+// 顺序不变量：`pnpm test`（或等价的分片 `pnpm test:shard`）在 packages/ui 里走 `maple-cli test`，而 CLI 入口
 // （packages/cli/bin/cli.mjs）依赖 build:lib 产出的 packages/cli/lib/node/bin.js。
 // 顺序颠倒会直接 ERR_MODULE_NOT_FOUND，所以必须显式校验。
 function collectRunOrder(filename) {
@@ -98,7 +98,7 @@ function collectRunOrder(filename) {
 
 const publishOrder = collectRunOrder('publish.yml')
 const buildIndex = publishOrder.findIndex((command) => /\bbuild:lib$/.test(command))
-const testIndex = publishOrder.findIndex((command) => /^pnpm test$/.test(command))
+const testIndex = publishOrder.findIndex((command) => /^pnpm test(?::shard)?$/.test(command))
 
 if (buildIndex === -1 || testIndex === -1) {
   console.log('FAIL publish.yml 未找到 build:lib 或 test 步骤，无法校验构建顺序')
