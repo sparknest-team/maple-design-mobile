@@ -3,8 +3,8 @@ import { mkdirSync, mkdtempSync, readdirSync, rmSync, symlinkSync } from 'node:f
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
-import { fileURLToPath } from 'node:url'
-import ts from 'typescript-js'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { API, ModuleKind, ModuleResolutionKind } from 'typescript/sync'
 
 const iconRoot = fileURLToPath(new URL('../../packages/icons/', import.meta.url))
 
@@ -22,17 +22,15 @@ test('published icon declarations resolve without consumer paths in legacy and m
     .map((entry) => entry.name)
   assert.ok(icons.length > 0, 'Build the icon package before running this check')
 
+  using api = new API()
   for (const mode of ['Node10', 'Bundler', 'NodeNext']) {
+    using resolver = api.createModuleResolver({ moduleResolution: ModuleResolutionKind[mode] })
     for (const subpath of ['', ...icons]) {
       const name = `@maple-design/icons-vue${subpath ? `/${subpath}` : ''}`
-      const result = ts.resolveModuleName(
+      const result = resolver.resolveModuleName(
         name,
-        join(fixture, 'components.d.ts'),
-        { moduleResolution: ts.ModuleResolutionKind[mode] },
-        ts.sys,
-        undefined,
-        undefined,
-        ts.ModuleKind.ESNext,
+        { uri: pathToFileURL(fixture).href },
+        ModuleKind.ESNext,
       ).resolvedModule
       const expected = subpath ? `/types/${subpath}/index.d.ts` : '/types/index.d.ts'
       assert.ok(result?.resolvedFileName.endsWith(expected), `${mode}: ${name} must resolve to ${expected}`)

@@ -14,8 +14,10 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, resolve } from 'node:path'
 import test from 'node:test'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { gzipSync } from 'node:zlib'
+import { ScriptTarget } from 'typescript/ast'
+import { API, ModuleKind, ModuleResolutionKind } from 'typescript/sync'
 
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const isCedar = JSON.parse(readFileSync(resolve(root, 'packages/shared/package.json'), 'utf8')).name.startsWith(
@@ -27,7 +29,6 @@ const brand = isCedar ? 'Cedar' : 'Maple'
 const sharedRoot = resolve(root, 'packages', sharedDirectory)
 const require = createRequire(resolve(sharedRoot, 'package.json'))
 const esbuild = createRequire(require.resolve('tsup/package.json'))('esbuild')
-const ts = require('typescript-js')
 
 // Deliberate public surface: keep repository consumers, remove the old wholesale re-export.
 const expectedExports = [
@@ -146,18 +147,18 @@ test('local shared utilities: published runtime, types, behavior and bundle size
       for (const file of ['index.d.ts', 'index.d.cts']) {
         copyFileSync(resolve(output, file), resolve(packageRoot, 'lib', file))
       }
-      const options = { module: ts.ModuleKind.NodeNext, moduleResolution: ts.ModuleResolutionKind.NodeNext }
-      for (const [extension, mode, expected] of [
-        ['mts', ts.ModuleKind.ESNext, 'index.d.ts'],
-        ['cts', ts.ModuleKind.CommonJS, 'index.d.cts'],
+      using api = new API()
+      using resolver = api.createModuleResolver({
+        module: ModuleKind.NodeNext,
+        moduleResolution: ModuleResolutionKind.NodeNext,
+      })
+      for (const [mode, expected] of [
+        [ModuleKind.ESNext, 'index.d.ts'],
+        [ModuleKind.CommonJS, 'index.d.cts'],
       ]) {
-        const resolved = ts.resolveModuleName(
+        const resolved = resolver.resolveModuleName(
           manifest.name,
-          resolve(consumer, `entry.${extension}`),
-          options,
-          ts.sys,
-          undefined,
-          undefined,
+          { uri: pathToFileURL(consumer).href },
           mode,
         ).resolvedModule
         assert.ok(resolved)
@@ -193,18 +194,25 @@ test('local shared utilities: published runtime, types, behavior and bundle size
         import { createStorage } from './index.js'
       `,
       )
-      const program = ts.createProgram([contract], {
+      using api = new API()
+      using program = api.createProgram([contract], {
         strict: true,
         noEmit: true,
         skipLibCheck: true,
         types: [],
-        target: ts.ScriptTarget.ESNext,
-        module: ts.ModuleKind.ESNext,
-        moduleResolution: ts.ModuleResolutionKind.Bundler,
+        target: ScriptTarget.ESNext,
+        module: ModuleKind.ESNext,
+        moduleResolution: ModuleResolutionKind.Bundler,
       })
-      const errors = ts.getPreEmitDiagnostics(program)
+      const errors = [
+        ...program.getSyntacticDiagnostics(),
+        ...program.getSemanticDiagnostics(),
+        ...program.getConfigFileParsingDiagnostics(),
+        ...program.getProgramDiagnostics(),
+        ...program.getGlobalDiagnostics(),
+      ]
       assert.deepEqual(
-        errors.map((error) => ts.flattenDiagnosticMessageText(error.messageText, '\n')),
+        errors.map((error) => error.text),
         [],
       )
     })

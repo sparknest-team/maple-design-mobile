@@ -2,29 +2,30 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { isExportDeclaration, isNamedExports } from 'typescript/ast'
+import { API } from 'typescript/sync'
 import { demoFilesForLanguage } from './demo-language-files.mjs'
 import { checkCopyableDemo, checkDemoLanguage } from './demo-language-policy.mjs'
 
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const require = createRequire(resolve(root, 'packages/ui/package.json'))
 const { parse, compileScript, compileTemplate } = require('vue/compiler-sfc')
-const ts = require('typescript-js')
 const source = resolve(root, 'packages/ui/src')
-const rootEntry = ts.createSourceFile(
-  'index.ts',
-  readFileSync(join(source, 'index.ts'), 'utf8'),
-  ts.ScriptTarget.Latest,
-)
-const publicRuntimeExports = new Set(
-  rootEntry.statements.flatMap((statement) =>
-    ts.isExportDeclaration(statement) &&
-    !statement.isTypeOnly &&
-    statement.exportClause &&
-    ts.isNamedExports(statement.exportClause)
-      ? statement.exportClause.elements.filter((item) => !item.isTypeOnly).map((item) => item.name.text)
-      : [],
-  ),
-)
+function readPublicRuntimeExports() {
+  using api = new API()
+  using entry = api.createSourceFile('index.ts', readFileSync(join(source, 'index.ts'), 'utf8'))
+  return new Set(
+    entry.sourceFile.statements.flatMap((statement) =>
+      isExportDeclaration(statement) &&
+      !statement.isTypeOnly &&
+      statement.exportClause &&
+      isNamedExports(statement.exportClause)
+        ? statement.exportClause.elements.filter((item) => !item.isTypeOnly).map((item) => item.name.text)
+        : [],
+    ),
+  )
+}
+const publicRuntimeExports = readPublicRuntimeExports()
 const programmaticApis = new Set([
   'ImagePreview',
   'imagePreview',

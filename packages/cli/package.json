@@ -72,7 +72,7 @@
     "picocolors": "^1.1.1",
     "semver": "^7.8.6",
     "tinyexec": "1.4.0",
-    "typescript-js": "npm:typescript@6.0.3",
+    "typescript": "catalog:",
     "unplugin-auto-import": "^21.1.0",
     "unplugin-vue-components": "^32.1.0",
     "vite": "catalog:",
@@ -94,7 +94,6 @@
     "@vue/compiler-sfc": "catalog:",
     "esbuild": "^0.28.2",
     "rimraf": "catalog:",
-    "typescript": "catalog:",
     "vue-router": "catalog:"
   },
   "peerDependencies": {

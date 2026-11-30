@@ -1,7 +1,15 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { MapleResolver, type MapleResolverOptions } from '@maple-design/resolver-vue'
-import ts from 'typescript-js'
+import {
+  isExportDeclaration,
+  isImportDeclaration,
+  isNamedExports,
+  isNamedImports,
+  isStringLiteral,
+  SyntaxKind,
+} from 'typescript/ast'
+import { API, ScriptKind } from 'typescript/sync'
 import type { Plugin } from 'vite'
 
 /** Browser dev must not depend on directories removed by a parallel package build. */
@@ -20,52 +28,52 @@ export function getWorkspaceSourceAliases(sourceDir: string) {
 /** Resolve documentation templates without re-entering the library barrel. */
 function readPublicModules(sourceDir: string) {
   const entry = resolve(sourceDir, 'index.ts')
-  const source = ts.createSourceFile(entry, readFileSync(entry, 'utf8'), ts.ScriptTarget.Latest, true)
-  const modules = new Map<string, { from: string; name: string }>()
-  const aggregate = ts.createSourceFile(
-    'maple-vue.ts',
-    readFileSync(resolve(sourceDir, 'maple-vue.ts'), 'utf8'),
-    ts.ScriptTarget.Latest,
-    true,
-  )
-  const defaults = new Map<string, string>()
-  for (const statement of aggregate.statements) {
-    if (
-      ts.isImportDeclaration(statement) &&
-      ts.isStringLiteral(statement.moduleSpecifier) &&
-      statement.importClause?.name
-    ) {
-      defaults.set(statement.importClause.name.text, resolve(sourceDir, statement.moduleSpecifier.text))
+  const api = new API()
+  try {
+    const source = api.createSourceFile(entry, readFileSync(entry, 'utf8'))
+    const modules = new Map<string, { from: string; name: string }>()
+    const aggregate = api.createSourceFile('maple-vue.ts', readFileSync(resolve(sourceDir, 'maple-vue.ts'), 'utf8'))
+    const defaults = new Map<string, string>()
+    for (const statement of aggregate.sourceFile.statements) {
+      if (
+        isImportDeclaration(statement) &&
+        isStringLiteral(statement.moduleSpecifier) &&
+        statement.importClause?.name
+      ) {
+        defaults.set(statement.importClause.name.text, resolve(sourceDir, statement.moduleSpecifier.text))
+      }
     }
-  }
 
-  for (const statement of source.statements) {
-    if (
-      !ts.isExportDeclaration(statement) ||
-      statement.isTypeOnly ||
-      !statement.moduleSpecifier ||
-      !ts.isStringLiteral(statement.moduleSpecifier) ||
-      !statement.exportClause ||
-      !ts.isNamedExports(statement.exportClause)
-    ) {
-      continue
-    }
-    for (const item of statement.exportClause.elements) {
-      if (item.isTypeOnly) {
+    for (const statement of source.sourceFile.statements) {
+      if (
+        !isExportDeclaration(statement) ||
+        statement.isTypeOnly ||
+        !statement.moduleSpecifier ||
+        !isStringLiteral(statement.moduleSpecifier) ||
+        !statement.exportClause ||
+        !isNamedExports(statement.exportClause)
+      ) {
         continue
       }
-      const original = (item.propertyName ?? item.name).text
-      if (statement.moduleSpecifier.text === './maple-vue') {
-        const from = defaults.get(original)
-        if (from) {
-          modules.set(item.name.text, { from, name: 'default' })
+      for (const item of statement.exportClause.elements) {
+        if (item.isTypeOnly) {
+          continue
         }
-      } else {
-        modules.set(item.name.text, { from: resolve(sourceDir, statement.moduleSpecifier.text), name: original })
+        const original = (item.propertyName ?? item.name).text
+        if (statement.moduleSpecifier.text === './maple-vue') {
+          const from = defaults.get(original)
+          if (from) {
+            modules.set(item.name.text, { from, name: 'default' })
+          }
+        } else {
+          modules.set(item.name.text, { from: resolve(sourceDir, statement.moduleSpecifier.text), name: original })
+        }
       }
     }
+    return modules
+  } finally {
+    api.close()
   }
-  return modules
 }
 
 export function getSiteComponentExcludes(sourceDir: string) {
@@ -127,50 +135,58 @@ export function createSiteImportPlugin(sourceDir: string): Plugin {
       if (!/\.(?:[cm]?[jt]sx?|vue|md)(?:\?|$)/.test(id) || !code.includes('@maple-design/ui-vue')) {
         return
       }
-      const source = ts.createSourceFile(id, code, ts.ScriptTarget.Latest, true)
-      const replacements: Array<{ start: number; end: number; value: string }> = []
-      for (const statement of source.statements) {
-        if (
-          !ts.isImportDeclaration(statement) ||
-          !ts.isStringLiteral(statement.moduleSpecifier) ||
-          statement.moduleSpecifier.text !== '@maple-design/ui-vue' ||
-          !statement.importClause ||
-          statement.importClause.isTypeOnly ||
-          statement.importClause.name ||
-          !statement.importClause.namedBindings ||
-          !ts.isNamedImports(statement.importClause.namedBindings)
-        ) {
-          continue
-        }
-        const items = statement.importClause.namedBindings.elements
-        if (items.some((item) => item.isTypeOnly)) {
-          continue
-        }
-        const targets = items.map((item) => modules.get((item.propertyName ?? item.name).text))
-        if (!targets.length || targets.some((target) => !target)) {
-          continue
-        }
-        replacements.push({
-          start: statement.getStart(source),
-          end: statement.end,
-          value: items
-            .map((item, index) => {
-              const target = targets[index]!
-              const local = item.name.text
-              const specifier = target.name === local ? local : `${target.name} as ${local}`
-              return `import { ${specifier} } from ${JSON.stringify(target.from.replaceAll('\\', '/'))};`
-            })
-            .join('\n'),
+      const api = new API()
+      try {
+        const file = id.split('?')[0]
+        const source = api.createSourceFile(file, code, {
+          scriptKind: /\.[jt]sx$/.test(file) ? ScriptKind.TSX : ScriptKind.TS,
         })
+        const replacements: Array<{ start: number; end: number; value: string }> = []
+        for (const statement of source.sourceFile.statements) {
+          if (
+            !isImportDeclaration(statement) ||
+            !isStringLiteral(statement.moduleSpecifier) ||
+            statement.moduleSpecifier.text !== '@maple-design/ui-vue' ||
+            !statement.importClause ||
+            statement.importClause.phaseModifier === SyntaxKind.TypeKeyword ||
+            statement.importClause.name ||
+            !statement.importClause.namedBindings ||
+            !isNamedImports(statement.importClause.namedBindings)
+          ) {
+            continue
+          }
+          const items = statement.importClause.namedBindings.elements
+          if (items.some((item) => item.isTypeOnly)) {
+            continue
+          }
+          const targets = items.map((item) => modules.get((item.propertyName ?? item.name).text))
+          if (!targets.length || targets.some((target) => !target)) {
+            continue
+          }
+          replacements.push({
+            start: statement.getStart(source.sourceFile),
+            end: statement.end,
+            value: items
+              .map((item, index) => {
+                const target = targets[index]!
+                const local = item.name.text
+                const specifier = target.name === local ? local : `${target.name} as ${local}`
+                return `import { ${specifier} } from ${JSON.stringify(target.from.replaceAll('\\', '/'))};`
+              })
+              .join('\n'),
+          })
+        }
+        if (!replacements.length) {
+          return
+        }
+        let result = code
+        for (const replacement of replacements.reverse()) {
+          result = result.slice(0, replacement.start) + replacement.value + result.slice(replacement.end)
+        }
+        return { code: result, map: null }
+      } finally {
+        api.close()
       }
-      if (!replacements.length) {
-        return
-      }
-      let result = code
-      for (const replacement of replacements.reverse()) {
-        result = result.slice(0, replacement.start) + replacement.value + result.slice(replacement.end)
-      }
-      return { code: result, map: null }
     },
   }
 }
