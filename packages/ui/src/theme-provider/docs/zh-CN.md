@@ -6,6 +6,20 @@ redirectTo: /zh-CN/themes/
 
 预设、局部主题、弹层继承与完整 ThemeProvider API 统一见[主题定制](#/zh-CN/themes)。
 
+## 基础示例
+
+### 局部变量切换
+
+```demo
+../example/demos/basic.vue
+```
+
+### 局部主题
+
+```demo
+../example/demos/local-theme.vue
+```
+
 ## CSS Variables
 
 <!-- component-css-variables:start -->

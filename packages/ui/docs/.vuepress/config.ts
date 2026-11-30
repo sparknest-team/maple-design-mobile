@@ -1,4 +1,5 @@
 import { prepareDocsBuild } from '@sparknest/vuepress-plugins-vue/docs-build'
+import { existsSync, readFileSync, realpathSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {
   documentationRedirect,
@@ -22,6 +23,28 @@ const base = process.env.FX_BASE || '/'
 const logo = /^https?:\/\//.test(maple.logo) ? maple.logo : '/' + maple.logo.replace(/^\/+/, '')
 const favicon = logo.startsWith('/') ? base + logo.slice(1) : logo
 const temp = resolve('docs/.vuepress', process.argv.includes('build') ? '.temp-build' : '.temp')
+
+// `@vue/compiler-sfc` 解析 `defineProps<ImportedType>()` / `defineEmits<ImportedType>()`
+// 这类导入类型时需要读文件，它的默认实现是 `typescript.sys`。本仓库不再为
+// compiler-sfc 单独安装 TypeScript，因此改为通过 `@vitejs/plugin-vue` 的
+// `script.fs` 官方扩展点传入 Node 的 fs —— 行为等价且不需要 TypeScript。
+const sfcFs = {
+  fileExists: (file: string) => existsSync(file),
+  readFile: (file: string) => {
+    try {
+      return readFileSync(file, 'utf-8')
+    } catch {
+      return undefined
+    }
+  },
+  realpath: (file: string) => {
+    try {
+      return realpathSync(file)
+    } catch {
+      return file
+    }
+  },
+}
 const locales = ['zh-CN', 'en-US'] as const
 const sectionDocs = maple.pc.sections.flatMap((section) => section.docs ?? [])
 const themeLocales = Object.fromEntries(
@@ -135,6 +158,7 @@ export default defineDemoSite({
     },
   ],
   bundler: viteBundler({
+    vuePluginOptions: { script: { fs: sfcFs } },
     viteOptions: {
       root: resolve(temp, 'vite-root'),
       publicDir: resolve('public'),

@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from 'node:fs'
 import { cpus } from 'os'
 import { dirname as pathDirname, resolve } from 'path'
 import { fileURLToPath } from 'url'
@@ -9,6 +10,16 @@ import { SRC_DIR, VITE_RESOLVE_EXTENSIONS } from '../shared/constant.js'
 const configDir = pathDirname(fileURLToPath(import.meta.url))
 
 const cpuNum = Math.max(cpus().length - 1, 1)
+
+// @vue/compiler-sfc resolves imported types (e.g. `defineEmits<TagEmits>()`) through the
+// filesystem, falling back to TypeScript's `ts.sys` when no `fs` option is provided.
+// TypeScript 7 ships without `ts.sys`, so that fallback disappeared and every SFC using
+// an imported type failed to compile with "No fs option provided to `compileScript` in
+// non-Node environment". Supply the filesystem explicitly through `script.fs`.
+const vueScriptFs = {
+  fileExists: (file: string) => existsSync(file),
+  readFile: (file: string) => readFileSync(file, 'utf-8'),
+}
 
 const sharedVueDomRealm: Plugin = {
   name: 'maple:shared-vue-dom-realm',
@@ -38,7 +49,7 @@ export default defineConfig({
     alias: [{ find: /^@maple-design\/ui-vue$/, replacement: resolve(SRC_DIR, 'index.ts') }],
   },
 
-  plugins: [vue(), jsx(), sharedVueDomRealm],
+  plugins: [vue({ script: { fs: vueScriptFs } }), jsx(), sharedVueDomRealm],
 
   test: {
     // Large component suites create a jsdom per file; bound their memory/IO
