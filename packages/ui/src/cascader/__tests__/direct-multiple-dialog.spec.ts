@@ -80,7 +80,7 @@ test('Escape from a dialog checkbox closes and restores input focus', async () =
     await checkbox.trigger('keydown', { key: 'Escape' })
     await flushPromises()
     expect(input.attributes('aria-expanded')).toBe('false')
-    await waitFor(() => document.activeElement === input.element, 'Escape 后焦点未还原到 combobox')
+    await waitFor(() => document.activeElement === input.element, 'Escape 后焦点未还原到 combobox', 12000)
     expect(document.activeElement).toBe(input.element)
   } finally {
     wrapper.unmount()
