@@ -1,5 +1,13 @@
 # @maple-design/resolver-vue
 
+## 1.5.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @maple-design/icons-vue@1.5.0
+  - @maple-design/shared-vue@1.5.0
+
 ## 1.4.11
 
 ### Patch Changes
