@@ -1,5 +1,22 @@
 # @maple-design/ui-vue
 
+## 1.5.0
+
+### Minor Changes
+
+- [#69](https://github.com/sparknest-team/maple-design-mobile/pull/69) [`225c5d2`](https://github.com/sparknest-team/maple-design-mobile/commit/225c5d2bbad28956c850787904f792d0c76ce11a) Thanks [@sparknest-team](https://github.com/sparknest-team)! - date-range 新增「按起止 / 按日期和时间」双模式，form 新增相邻表单项分组分割线，并统一各组件 focus-visible 与 token。
+
+### Patch Changes
+
+- [#75](https://github.com/sparknest-team/maple-design-mobile/pull/75) [`5ca9ad2`](https://github.com/sparknest-team/maple-design-mobile/commit/5ca9ad2e89ddca98d3898b223a05fb41eefde320) Thanks [@sparknest-team](https://github.com/sparknest-team)! - 修复 TypeScript 7 下组件单测全面失败：`@vue/compiler-sfc` 解析 `defineEmits<T>()` 等导入类型时依赖 TypeScript 的 `ts.sys` 作为文件系统回退，而 TypeScript 7 不再提供该 API，导致 `script.fs` 缺失、所有使用导入类型的 SFC 编译报 "No fs option provided to `compileScript`"。现在通过 `@vitejs/plugin-vue` 的 `script.fs` 钩子显式注入 Node 文件系统。
+
+  同时把 `typecheck` 收敛到库源码（新增 `tsconfig.typecheck.json` 排除 `example` 与 `__tests__`），使文档示例的类型债与库 API 契约分开度量，并按 TS7 的双向 v-model 推断修正 `checkbox` 契约类型测试。
+
+- Updated dependencies []:
+  - @maple-design/icons-vue@1.5.0
+  - @maple-design/shared-vue@1.5.0
+  - @maple-design/use-vue@1.5.0
+
 ## 1.4.11
 
 ### Patch Changes
