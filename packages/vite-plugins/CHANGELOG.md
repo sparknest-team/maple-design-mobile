@@ -1,5 +1,12 @@
 # @maple-design/vite-plugins-vue
 
+## 1.5.1
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @maple-design/shared-vue@1.5.1
+
 ## 1.5.0
 
 ### Patch Changes

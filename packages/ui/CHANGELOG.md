@@ -1,5 +1,15 @@
 # @maple-design/ui-vue
 
+## 1.5.1
+
+### Patch Changes
+
+- [#76](https://github.com/sparknest-team/maple-design-mobile/pull/76) [`e9fe838`](https://github.com/sparknest-team/maple-design-mobile/commit/e9fe838313dc2abb85285fadf5cc766a6e30131f) Thanks [@sparknest-team](https://github.com/sparknest-team)! - 修复多选面板模式下点击选项触发 `<MpPopup>` 递归更新的问题：`SelectedOptions` 里用于注册 footer 切换按钮的 `watchEffect` 会在每次重跑时先清空再写回同一个函数，与 `EditorPanel` 的重渲染互相触发，直到撞上 Vue 的递归更新上限。改为 `computed` 布尔 + `watch(immediate)`，只在「是否提供切换按钮」真正变化时写入，清理逻辑收敛到 `onBeforeUnmount`。
+- Updated dependencies []:
+  - @maple-design/icons-vue@1.5.1
+  - @maple-design/shared-vue@1.5.1
+  - @maple-design/use-vue@1.5.1
+
 ## 1.5.0
 
 ### Minor Changes
