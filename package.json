@@ -67,7 +67,7 @@
     "test:coverage": "pnpm --dir ./packages/ui test:coverage",
     "test:shard": "NODE_ENV=test pnpm --dir ./packages/ui exec vitest run --config ../cli/lib/node/config/vitest.config.js --shard=\"${SHARD:?Set SHARD to a Vitest shard such as 1/4}\"",
     "test:watch": "pnpm --dir ./packages/ui test:watch",
-    "typecheck": "pnpm --dir packages/ui exec tsc --runExternalCode --noEmit --declaration false --rootDir ../../.. -p tsconfig.json && pnpm --dir packages/ui exec tsc --runExternalCode --noEmit -p tsconfig.p1-api.json",
+    "typecheck": "pnpm --dir packages/ui exec tsc --runExternalCode --noEmit --declaration false --rootDir ../../.. -p tsconfig.typecheck.json && pnpm --dir packages/ui exec tsc --runExternalCode --noEmit -p tsconfig.p1-api.json",
     "typecheck:playground": "pnpm --dir packages/ui exec tsc --runExternalCode --noEmit -p ../ui-playground/tsconfig.json",
     "verify:publish": "pnpm spec:check && pnpm lint:check && pnpm build:lib && pnpm package:check && pnpm test",
     "version-packages": "node ../design-ui/bin/check-major-release.mjs && changeset version && pnpm install --lockfile-only --ignore-scripts"
