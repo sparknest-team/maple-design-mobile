@@ -3,7 +3,7 @@ import { rm } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { downlevelVueDeclarations, normalizeVueTypeFiles, writeDualDeclarations } from '@sparknest/ui-build-vue'
 import vue from '@vitejs/plugin-vue'
-import ts from 'typescript-js'
+import { API } from 'typescript/sync'
 import { build } from 'vite'
 
 const root = resolve(import.meta.dirname, '..')
@@ -48,5 +48,8 @@ const modules = (format, outDir, extension) =>
 await runTypes()
 await Promise.all([modules('es', 'es', 'mjs'), modules('cjs', 'lib', 'cjs')])
 await normalizeVueTypeFiles(resolve(root, 'types'))
-downlevelVueDeclarations(root, 'types', ts)
-writeDualDeclarations(resolve(root, 'types'), ts)
+// ui-build 1.6 起声明降级要求 TypeScript 7 原生 API（createSnapshot / createSourceFile），
+// AST 谓词另从 typescript/ast 取，不能再用 typescript-js（TS 6）实例。
+const ts7 = new API()
+downlevelVueDeclarations(root, 'types', ts7)
+writeDualDeclarations(resolve(root, 'types'), ts7)
