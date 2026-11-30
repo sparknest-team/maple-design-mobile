@@ -121,8 +121,8 @@
     "@vue/runtime-core": "catalog:",
     "@vue/server-renderer": "catalog:",
     "@vue/test-utils": "catalog:",
-    "@vuepress/bundler-vite": "2.0.0-rc.32",
-    "@vuepress/plugin-prismjs": "2.0.0-rc.139",
+    "@vuepress/bundler-vite": "^2.0.0-rc.32",
+    "@vuepress/plugin-prismjs": "^2.0.0-rc.139",
     "clipboard": "^2.0.11",
     "jsdom": "catalog:",
     "live-server": "catalog:",
@@ -134,9 +134,9 @@
     "typescript": "catalog:",
     "vitest": "catalog:",
     "vue": "catalog:",
-    "vue-router": "5.5.1",
-    "vuepress": "2.0.0-rc.32",
-    "vuepress-theme-hope": "2.0.0-rc.111"
+    "vue-router": "^5.5.1",
+    "vuepress": "^2.0.0-rc.32",
+    "vuepress-theme-hope": "^2.0.0-rc.111"
   },
   "peerDependencies": {
     "vue": "3"
