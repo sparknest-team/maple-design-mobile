@@ -69,11 +69,6 @@
           text-decoration: none;
         }
       }
-
-      &:focus-visible {
-        outline: auto;
-        text-decoration: underline;
-      }
     }
 
     &__content[aria-current='page'] {
@@ -105,9 +100,6 @@
       font: inherit;
       background: transparent;
       cursor: pointer;
-      &:focus-visible {
-        outline: auto;
-      }
       @media (pointer: coarse) {
         min-width: var(~'--mp-breadcrumb-touch-target-size');
         min-height: var(~'--mp-breadcrumb-touch-target-size');

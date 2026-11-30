@@ -3,3 +3,9 @@
 @import '../safe-area/style/token.less';
 @import './common.less';
 @import './elevation.less';
+
+/* Suppress browser focus outlines on library controls. */
+[class^='mp-']:focus,
+[class*=' mp-']:focus {
+  outline: none;
+}
