@@ -1,14 +1,13 @@
 import assert from 'node:assert/strict'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
+import { ScriptTarget } from 'typescript/ast'
+import { API, formatDiagnosticsWithColorAndContext, ModuleKind, ModuleResolutionKind } from 'typescript/sync'
 
 const root = fileURLToPath(new URL('../../', import.meta.url))
-const require = createRequire(resolve(root, 'packages/ui/package.json'))
-const ts = require('typescript-js')
 
 test('generated style variables support optional and custom values in strict declarations', () => {
   const temp = mkdtempSync(join(tmpdir(), 'maple-style-vars-'))
@@ -25,20 +24,27 @@ test('generated style variables support optional and custom values in strict dec
       void [value, invalid]
     `,
     )
-    const program = ts.createProgram([consumer], {
+    using api = new API()
+    using program = api.createProgram([consumer], {
       strict: true,
       noEmit: true,
       skipLibCheck: false,
       types: [],
-      target: ts.ScriptTarget.ES2022,
-      module: ts.ModuleKind.ESNext,
-      moduleResolution: ts.ModuleResolutionKind.Bundler,
+      target: ScriptTarget.ES2022,
+      module: ModuleKind.ESNext,
+      moduleResolution: ModuleResolutionKind.Bundler,
     })
-    const diagnostics = ts.getPreEmitDiagnostics(program)
+    const diagnostics = [
+      ...program.getSyntacticDiagnostics(),
+      ...program.getSemanticDiagnostics(),
+      ...program.getConfigFileParsingDiagnostics(),
+      ...program.getProgramDiagnostics(),
+      ...program.getGlobalDiagnostics(),
+    ]
     assert.equal(
       diagnostics.length,
       0,
-      ts.formatDiagnosticsWithColorAndContext(diagnostics, {
+      formatDiagnosticsWithColorAndContext(diagnostics, {
         getCanonicalFileName: (file) => file,
         getCurrentDirectory: () => root,
         getNewLine: () => '\n',

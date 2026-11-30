@@ -108,7 +108,6 @@
     "simple-git-hooks": "^2.14.0",
     "tinyexec": "1.4.0",
     "typescript": "catalog:",
-    "typescript-js": "npm:typescript@6.0.3",
     "vue": "catalog:",
     "vue-compat-min": "npm:vue@3.2.47",
     "vue-eslint-parser": "^10.4.2",

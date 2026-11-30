@@ -2,6 +2,20 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import {
+  getChildren,
+  isCallExpression,
+  isExportDeclaration,
+  isExternalModuleReference,
+  isIdentifier,
+  isImportDeclaration,
+  isImportTypeNode,
+  isLiteralTypeNode,
+  isStringLiteral,
+  SyntaxKind,
+} from 'typescript/ast'
+import { createFileSystem } from 'typescript/fs'
+import { API, ScriptKind } from 'typescript/sync'
 
 const framework = 'vue'
 const internalScope = /^@(cedar-design|maple-design|sparknest)\//
@@ -117,8 +131,8 @@ function loadParserDependency(name, root) {
   }
   throw new Error(`Install repository dependencies before package checks: missing ${name}`)
 }
-function sourceImports(file, text, ts, root) {
-  let scripts = [{ content: text, kind: /\.[jt]sx$/.test(file) ? ts.ScriptKind.TSX : ts.ScriptKind.TS }]
+function sourceImports(file, text, api, root) {
+  let scripts = [{ content: text, kind: /\.[jt]sx$/.test(file) ? ScriptKind.TSX : ScriptKind.TS }]
   if (file.endsWith('.vue')) {
     if (framework !== 'vue') {
       throw new Error(`${file}: cross-framework Vue source file`)
@@ -129,50 +143,51 @@ function sourceImports(file, text, ts, root) {
     }
     scripts = [descriptor.script, descriptor.scriptSetup].filter(Boolean).map((script) => ({
       content: script.content,
-      kind: /^(?:t|j)sx$/.test(script.lang ?? '') ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+      kind: /^(?:t|j)sx$/.test(script.lang ?? '') ? ScriptKind.TSX : ScriptKind.TS,
     }))
     if (descriptor.script?.src) {
-      scripts.push({ content: `import ${JSON.stringify(descriptor.script.src)}`, kind: ts.ScriptKind.TS })
+      scripts.push({ content: `import ${JSON.stringify(descriptor.script.src)}`, kind: ScriptKind.TS })
     }
   }
   const imports = []
   for (const script of scripts) {
-    const ast = ts.createSourceFile(file, script.content, ts.ScriptTarget.Latest, true, script.kind)
-    if (ast.parseDiagnostics.length) {
-      throw new Error(
-        `${file}: source syntax error: ${ts.flattenDiagnosticMessageText(ast.parseDiagnostics[0].messageText, ' ')}`,
-      )
+    const extension = script.kind === ScriptKind.TSX ? 'tsx' : 'ts'
+    const filename = `${file}.${extension}`
+    using snapshot = api.createSnapshot({
+      fileSystem: createFileSystem([[filename, script.content]]),
+      createPrograms: [{ rootFiles: [filename], compilerOptions: { noLib: true, noResolve: true, types: [] } }],
+    })
+    const [program] = snapshot.operation.createdPrograms
+    const [diagnostic] = program.getSyntacticDiagnostics()
+    if (diagnostic) {
+      throw new Error(`${file}: source syntax error: ${diagnostic.text}`)
     }
     function visit(node) {
       if (
-        (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
+        (isImportDeclaration(node) || isExportDeclaration(node)) &&
         node.moduleSpecifier &&
-        ts.isStringLiteral(node.moduleSpecifier)
+        isStringLiteral(node.moduleSpecifier)
       ) {
         imports.push(node.moduleSpecifier.text)
       }
-      if (
-        ts.isImportTypeNode(node) &&
-        ts.isLiteralTypeNode(node.argument) &&
-        ts.isStringLiteral(node.argument.literal)
-      ) {
+      if (isImportTypeNode(node) && isLiteralTypeNode(node.argument) && isStringLiteral(node.argument.literal)) {
         imports.push(node.argument.literal.text)
       }
       if (
-        ts.isCallExpression(node) &&
-        (node.expression.kind === ts.SyntaxKind.ImportKeyword ||
-          (ts.isIdentifier(node.expression) && node.expression.text === 'require')) &&
+        isCallExpression(node) &&
+        (node.expression.kind === SyntaxKind.ImportKeyword ||
+          (isIdentifier(node.expression) && node.expression.text === 'require')) &&
         node.arguments[0] &&
-        ts.isStringLiteral(node.arguments[0])
+        isStringLiteral(node.arguments[0])
       ) {
         imports.push(node.arguments[0].text)
       }
-      if (ts.isExternalModuleReference(node) && ts.isStringLiteral(node.expression)) {
+      if (isExternalModuleReference(node) && isStringLiteral(node.expression)) {
         imports.push(node.expression.text)
       }
-      ts.forEachChild(node, visit)
+      getChildren(node).forEach(visit)
     }
-    visit(ast)
+    visit(program.getSourceFile(filename))
   }
   return imports
 }
@@ -302,7 +317,7 @@ export function auditPackages(root) {
     }
   }
   let sourceCount = 0
-  let ts
+  using api = new API()
   filesIn(root, (file) => {
     const label = relative(root, file)
     if (
@@ -313,8 +328,7 @@ export function auditPackages(root) {
       return
     }
     sourceCount++
-    ts ??= loadParserDependency('typescript-js', root)
-    for (const specifier of sourceImports(file, readFileSync(file, 'utf8'), ts, root)) {
+    for (const specifier of sourceImports(file, readFileSync(file, 'utf8'), api, root)) {
       validateDependency(specifier, label)
       validateFrameworkReference(specifier, label)
     }

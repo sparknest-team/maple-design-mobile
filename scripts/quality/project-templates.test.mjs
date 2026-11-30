@@ -6,14 +6,17 @@ import { tmpdir } from 'node:os'
 import { delimiter, resolve } from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
+import { ScriptTarget } from 'typescript/ast'
+import { API, ModuleKind } from 'typescript/sync'
 
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const require = createRequire(resolve(root, 'packages/ui-playground/package.json'))
-const ts = createRequire(resolve(root, 'packages/cli/package.json'))('typescript-js')
 const read = (path) => readFileSync(resolve(root, path), 'utf8')
 async function loadPureModule(path) {
-  const { outputText } = ts.transpileModule(read(path), {
-    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 },
+  using api = new API()
+  const { outputText } = api.transpileModule(read(path), {
+    fileName: path,
+    compilerOptions: { module: ModuleKind.ESNext, target: ScriptTarget.ES2020 },
   })
   return import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`)
 }
