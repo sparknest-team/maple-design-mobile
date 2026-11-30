@@ -53,7 +53,13 @@ jobs:
       - run: pnpm spec:check
       - run: pnpm lint:check
       - run: pnpm build:lib
-      - run: pnpm test
+      # 与 PR CI(quality.yml) 保持同一门禁：4 分片跑同一套用例。
+      # 单进程跑 1058 个 jsdom 文件时，焦点还原类用例会因长时间负载抖动，
+      # 而 PR 上分片全绿却无法发版；这里改为复现 PR 实际验证过的分片口径。
+      - run: |
+          for shard in 1 2 3 4; do
+            SHARD="$shard/4" pnpm test:shard
+          done
       - run: pnpm package:check
       # WARNING 临时放宽 2026-11-24，恢复时删除下方 continue-on-error 即可。
       - name: Require Quality for this main commit
