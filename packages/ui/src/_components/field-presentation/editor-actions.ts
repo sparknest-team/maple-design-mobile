@@ -1,6 +1,17 @@
 import { inject, onBeforeUnmount, watchEffect, type InjectionKey, type VNodeChild } from 'vue'
 import type { CompatibleShallowRef as ShallowRef } from '../../_utils/compatible-shallow-ref'
 
+/** Nested selection dialogs share the outer field's draft and commit lifecycle. */
+export const editorSelectionActions: InjectionKey<{
+  readonly popupContainer?: string | HTMLElement | false
+  readonly clearable?: boolean
+  readonly disabled?: boolean
+  readonly pending?: boolean
+  readonly error?: string
+  clear: (event: MouseEvent) => void
+  confirm: (event?: Event) => void
+}> = Symbol('editor-selection-actions')
+
 /** The editor host owns one footer; a field can contribute its auxiliary actions. */
 export const editorAuxiliaryActions: InjectionKey<ShallowRef<(() => VNodeChild) | undefined>> =
   Symbol('editor-auxiliary-actions')

@@ -99,13 +99,6 @@
     pointer-events: none;
   }
 
-  &.mp-field-decorator--focus:not(.mp-field-decorator--disabled) {
-    .@{cls}__tag.mp-tag--status-default.mp-tag--variant-default:not(.mp-tag--custom-color) {
-      background-color: var(~'--mp-input-tag-tag-color-bg-focus');
-      border-color: var(~'--mp-input-tag-tag-color-border-focus');
-    }
-  }
-
   &.mp-field-decorator--disabled {
     .@{cls}__tag.mp-tag--status-default.mp-tag--variant-default:not(.mp-tag--custom-color) {
       color: var(~'--mp-input-tag-color-text-disabled');

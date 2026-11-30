@@ -25,14 +25,14 @@ test('reversed ranges block confirmation until the active endpoint is corrected'
     props: { ...props, modelValue: [], dateRangePickerProps: { defaultPickerValue: initial } },
   })
   try {
-    await wrapper.get('input[aria-haspopup=dialog]').trigger('click')
+    await wrapper.get('input[aria-haspopup=dialog], .mp-picker-field__reference-text').trigger('click')
     await flushPromises()
     const panel = wrapper.getComponent(EditorPanel)
     await day(panel, '25').trigger('click')
     await flushPromises()
     expect(action(panel, ['确定', '确认']).attributes('disabled')).toBeDefined()
     expect(wrapper.emitted('update:modelValue')).toBeUndefined()
-    await wrapper.findAll('input[role=combobox]')[1].trigger('click')
+    await wrapper.findAll('input[role=combobox], .mp-picker-field__reference-text')[1].trigger('click')
     await day(panel, '20').trigger('click')
     await flushPromises()
     expect(action(panel, ['确定', '确认']).attributes('disabled')).toBeDefined()
@@ -54,14 +54,14 @@ test('reversed ranges block confirmation until the active endpoint is corrected'
 test('canceling a half-selected range restores the previous complete selection on reopen', async () => {
   const wrapper = mount(DateRange, { props })
   try {
-    await wrapper.get('input[aria-haspopup=dialog]').trigger('click')
+    await wrapper.get('input[aria-haspopup=dialog], .mp-picker-field__reference-text').trigger('click')
     await flushPromises()
     let panel = wrapper.getComponent(EditorPanel)
     await day(panel, '25').trigger('click')
     await action(panel, ['×']).trigger('click')
     await flushPromises()
     expect(wrapper.emitted('update:modelValue')).toBeUndefined()
-    await wrapper.get('input[aria-haspopup=dialog]').trigger('click')
+    await wrapper.get('input[aria-haspopup=dialog], .mp-picker-field__reference-text').trigger('click')
     await flushPromises()
     panel = wrapper.getComponent(EditorPanel)
     expect(action(panel, ['确定', '确认']).attributes('disabled')).toBeUndefined()
@@ -90,7 +90,7 @@ test('Form inheritance requires both endpoints before confirmation', async () =>
     },
   })
   try {
-    await wrapper.get('input[aria-haspopup=dialog]').trigger('click')
+    await wrapper.get('input[aria-haspopup=dialog], .mp-picker-field__reference-text').trigger('click')
     await flushPromises()
     const panel = wrapper.getComponent(EditorPanel)
     await day(panel, '25').trigger('click')
@@ -129,7 +129,7 @@ for (const editMode of ['direct', 'popup']) {
           global: { stubs: { MpTrigger: { template: '<div><slot /><slot name="content" /></div>' }, teleport: true } },
         })
         try {
-          await wrapper.get('input[aria-haspopup=dialog]').trigger('click')
+          await wrapper.get('input[aria-haspopup=dialog], .mp-picker-field__reference-text').trigger('click')
           await flushPromises()
           await rangeControls(wrapper)[endpoint].trigger('click')
           const dayText = endpoint === 0 ? '20' : '25'

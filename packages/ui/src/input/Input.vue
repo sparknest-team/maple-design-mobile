@@ -10,6 +10,7 @@
     <FieldPresentation
       :id="inputId"
       ref="presentationRef"
+      :size="mergedSize"
       :aria-describedby="nativeAttrs['aria-describedby']"
       :aria-labelledby="typeof nativeAttrs['aria-labelledby'] === 'string' ? nativeAttrs['aria-labelledby'] : undefined"
       :loading="loading"
@@ -33,6 +34,8 @@
       :pending="inputSession.pending.value"
       :error="inputSession.error.value || presentationItem?.message?.value"
       :commit="confirmEditor"
+      :clearable="clearable && !mergedDisabled && !mergedReadonly && !loading"
+      @clear="handleClear"
       @open="setEditorOpen"
       @cancel="cancelEditor"
       @confirm="confirmEditor"

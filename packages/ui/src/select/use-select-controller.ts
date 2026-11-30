@@ -173,8 +173,9 @@ export function useSelectController(
     clone: (value) => (Array.isArray(value) ? [...value] : value),
     publish,
     cancelOnExternalChange: true,
-    beforeCommit: async (next, signal) => {
-      if (presentationState.item?.validate && !(await presentationState.item.validate(next))) {
+    beforeCommit: async (next, signal, action) => {
+      // Immediate clear publishes the empty value and leaves validation feedback on the field.
+      if (presentationState.item?.validate && !(await presentationState.item.validate(next)) && action !== 'clear') {
         return false
       }
       if (signal.aborted) {
@@ -187,7 +188,7 @@ export function useSelectController(
         })
       }
     },
-    valid: () => canConfirm.value,
+    valid: (_value, action) => action === 'clear' || canConfirm.value,
     close: () => handleOpenChange(false),
   })
   watch(
@@ -507,7 +508,7 @@ export function useSelectController(
     }
     session.update(clearedValue)
     if (deferred.value && !needConfirm.value) {
-      void session.commit()
+      void session.commit(undefined, props.multiple ? undefined : 'clear')
     }
     updateInputValue('')
     if (!deferred.value) {

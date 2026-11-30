@@ -14,9 +14,20 @@
     cursor: pointer;
     box-sizing: border-box;
     min-width: 0;
-    padding: var(--mp-field-presentation-padding);
+    padding: 0 var(--mp-field-presentation-padding);
     text-align: var(--mp-form-content-align, start);
   }
+  .reference-size(@size) {
+    &__reference--size-@{size} {
+      min-height: var(~'--mp-field-size-@{size}-height');
+      font-size: var(~'--mp-field-size-@{size}-font-size');
+    }
+  }
+  .reference-size(xs);
+  .reference-size(sm);
+  .reference-size(md);
+  .reference-size(lg);
+  .reference-size(xl);
   &__reference:disabled {
     cursor: default;
   }
@@ -114,7 +125,7 @@
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: flex-start;
   gap: var(--mp-field-presentation-gap);
   padding-top: var(--mp-field-presentation-gap);
   margin-top: var(--mp-field-presentation-gap);
@@ -144,7 +155,10 @@
   margin-inline: calc(-1 * var(--mp-field-presentation-padding));
 }
 
-.mp-field-presentation__footer > .mp-button {
+.mp-field-presentation__clear {
+  --mp-button-default-foreground-color: var(--mp-color-text-3);
+}
+.mp-field-presentation__footer > .mp-button:not(.mp-field-presentation__clear) {
   flex: 1;
 }
 .mp-field-presentation__auxiliary:empty {

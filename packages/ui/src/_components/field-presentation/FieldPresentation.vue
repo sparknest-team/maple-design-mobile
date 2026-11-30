@@ -10,6 +10,7 @@
         v-bind="$attrs"
         :id="open && !retainReferenceIdWhenOpen ? undefined : ($attrs.id as string | undefined)"
         ref="reference"
+        :class="n(`reference--size-${size ?? 'md'}`)"
         :label="label || placeholder"
         :text="text"
         :placeholder="placeholder"
@@ -36,7 +37,7 @@
         :popup-container="popupContainer"
         :clearable="clearable"
         v-bind="panelProps"
-        @clear="$emit('clear')"
+        @clear="$emit('clear', $event)"
         @confirm="confirm"
         @cancel="$emit('cancel')"
         ><slot
@@ -45,6 +46,7 @@
   </template>
 </template>
 <script setup lang="ts">
+import type { ComponentSize } from '../../utils/constants'
 import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, ref, watch } from 'vue'
 import Popup from '../../popup'
 import { createNamespace } from '../../utils/components'
@@ -61,6 +63,7 @@ const props = defineProps<{
   commit?: (event?: Event) => unknown | Promise<unknown>
   referenceFocus?: () => void
   retainReferenceIdWhenOpen?: boolean
+  size?: ComponentSize
   openTriggerTarget?: 'field' | 'icon'
   editMode: FieldEditMode
   empty?: boolean
@@ -86,7 +89,7 @@ const emit = defineEmits<{
   open: [value: boolean]
   confirm: [event?: Event]
   cancel: []
-  clear: []
+  clear: [event: MouseEvent]
   'editor-ready': []
 }>()
 function confirm(event?: Event) {

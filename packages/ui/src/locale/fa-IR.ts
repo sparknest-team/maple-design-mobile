@@ -180,6 +180,8 @@ export default {
   dateTimeRangeOrderError: 'زمان پایان نباید قبل از زمان شروع باشد. بازه را تنظیم کنید.',
   timeRangeOrderError: 'زمان پایان نباید قبل از زمان شروع باشد. بازه را تنظیم کنید.',
   datePickerNowButtonText: 'اکنون',
+  dateRangeByEndpoint: 'بر اساس ابتدا و انتها',
+  dateRangeByPart: 'بر اساس تاریخ و زمان',
   datePickerHint: 'انتخاب تاریخ',
   datePickerColumnYear: 'سال',
   datePickerColumnMonth: 'ماه',

@@ -33,14 +33,23 @@
       {{ error || auxiliaryFeedback }}
     </p>
     <span v-if="localError && localError !== (error || auxiliaryFeedback)" :id="localId" hidden>{{ localError }}</span>
-    <footer v-if="needConfirm || auxiliaryActions" :class="n('footer')">
+    <footer v-if="clearable || needConfirm || auxiliaryActions" :class="n('footer')">
+      <Button
+        v-if="clearable"
+        :class="n('clear')"
+        variant="text"
+        :aria-label="clearText"
+        :title="clearText"
+        :disabled="disabled || pending"
+        @click="$emit('clear', $event)"
+      >
+        <template #icon><IconTrashCan aria-hidden="true" /></template>
+      </Button>
       <div :class="n('auxiliary')"><component :is="auxiliaryActions" v-if="auxiliaryActions" /></div>
-      <Button v-if="clearable" variant="text" :disabled="disabled || pending" @click="$emit('clear')">{{
-        clearText
-      }}</Button>
       <Button
         v-if="needConfirm"
         status="primary"
+        variant="default"
         :loading="pending"
         :disabled="disabled"
         @mousedown.prevent
@@ -52,6 +61,7 @@
 </template>
 <script setup lang="ts">
 import { computed, provide, ref, shallowRef } from 'vue'
+import { IconTrashCan } from '@maple-design/icons-vue'
 import ButtonComponent from '../../button/base'
 import type { WithNativeListeners } from '../../_utils/native-listener-types'
 import { provideEditorErrorDescription } from '../../form/error-description'
@@ -59,7 +69,7 @@ import { injectLocaleProvider } from '../../locale-provider/provide'
 import { createNamespace } from '../../utils/components'
 import { fieldEditorBoundary, fieldEditorPanel } from './context'
 import { fieldGlobalText as t } from './default-texts'
-import { editorAuxiliaryActions, editorAuxiliaryFeedback } from './editor-actions'
+import { editorAuxiliaryActions, editorAuxiliaryFeedback, editorSelectionActions } from './editor-actions'
 import { isolateEditorForm } from './form-bridge'
 import { useFieldTexts } from './texts'
 
@@ -79,7 +89,26 @@ const props = defineProps<{
   count?: number
   limit?: number
 }>()
-const emit = defineEmits<{ confirm: [event?: Event]; cancel: []; clear: [] }>()
+const emit = defineEmits<{ confirm: [event?: Event]; cancel: []; clear: [event: MouseEvent] }>()
+provide(editorSelectionActions, {
+  get popupContainer() {
+    return props.popupContainer
+  },
+  get clearable() {
+    return props.clearable
+  },
+  get disabled() {
+    return props.disabled
+  },
+  get pending() {
+    return props.pending
+  },
+  get error() {
+    return props.error
+  },
+  clear: (event) => emit('clear', event),
+  confirm: (event) => emit('confirm', event),
+})
 function handleKeydown(event: KeyboardEvent) {
   if (event.key !== 'Escape') {
     return

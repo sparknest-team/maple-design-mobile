@@ -1,5 +1,11 @@
 <template>
-  <form :id="id" ref="formElement" :class="n()" @submit="handleSubmit" @reset="handleReset">
+  <form
+    :id="id"
+    ref="formElement"
+    :class="[n(), itemDivider && size && n(`--size-${size}`)]"
+    @submit="handleSubmit"
+    @reset="handleReset"
+  >
     <slot />
   </form>
 </template>
@@ -265,6 +271,7 @@ export default defineComponent({
       })
     }
     const formProvider: FormProvider = {
+      itemDivider: computed(() => props.itemDivider),
       id,
       disabled,
       readonly,

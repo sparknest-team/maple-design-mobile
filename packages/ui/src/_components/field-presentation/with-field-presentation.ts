@@ -40,6 +40,7 @@ export interface FieldEditorContext {
   readonly: boolean
 }
 export interface FieldPresentationAdapter {
+  referenceClass?: string
   /** Component-specific clear value when an editor has no explicit emptyValue. */
   clearFallback?: (props: Record<string, any>) => unknown
   /** Selection editors commit on a completed choice when confirmation is disabled. */
@@ -713,6 +714,7 @@ export function withFieldPresentation<T extends Component>(Base: T, adapter: Fie
           FieldPresentation,
           {
             ...attrs,
+            class: [attrs.class, adapter.referenceClass],
             ...(props.textAlign
               ? {
                   style: [attrs.style, { '--mp-form-content-align': props.textAlign }],
@@ -721,6 +723,7 @@ export function withFieldPresentation<T extends Component>(Base: T, adapter: Fie
             ref: host,
             intent: adapter.intent,
             editMode: state.editMode.value,
+            size: form.mergedSize.value,
             openTriggerTarget: props.openTriggerTarget,
             readPretty: state.readPretty.value,
             empty: emptyPolicy.isEmpty(value.value),

@@ -22,7 +22,7 @@ function clearSection() {
 </script>
 <template>
   <div data-section-demo="actions">
-    <mp-form :model="model" layout="horizontal" label-col-flex="7rem" edit-mode="direct">
+    <mp-form item-divider :model="model" layout="horizontal" label-col-flex="7rem" edit-mode="direct">
       <mp-section
         show-marker
         title="Onsite handling"
@@ -43,7 +43,9 @@ function clearSection() {
         /></mp-form-item>
       </mp-section>
       <mp-divider />
-      <mp-form-item field="skill" label="Skill level"><mp-input v-model="model.skill" /></mp-form-item>
+      <mp-form-item edit-mode="popup" field="skill" label="Skill level"
+        ><mp-input v-model="model.skill"
+      /></mp-form-item>
     </mp-form>
     <p v-if="feedback" role="status">{{ feedbackMessages[feedback] }}</p>
   </div>

@@ -19,7 +19,7 @@ function clearSection() {
 </script>
 <template>
   <div data-section-demo="actions">
-    <mp-form :model="model" layout="horizontal" label-col-flex="7rem" edit-mode="direct">
+    <mp-form item-divider :model="model" layout="horizontal" label-col-flex="7rem" edit-mode="direct">
       <mp-section show-marker title="现场处置" description="引用模板填充本分区；清空后，分区外的技能等级保持不变。">
         <template #extra>
           <mp-space size="sm" wrap>
@@ -36,7 +36,7 @@ function clearSection() {
         /></mp-form-item>
       </mp-section>
       <mp-divider />
-      <mp-form-item field="skill" label="技能等级"><mp-input v-model="model.skill" /></mp-form-item>
+      <mp-form-item edit-mode="popup" field="skill" label="技能等级"><mp-input v-model="model.skill" /></mp-form-item>
     </mp-form>
     <p v-if="feedback" role="status">{{ feedbackMessages[feedback] }}</p>
   </div>

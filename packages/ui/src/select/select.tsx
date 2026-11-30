@@ -76,7 +76,6 @@ const Select = defineComponent({
         }
         limit={props.limit}
         onRemove={(key) => controller.handleRemove(String(key))}
-        onClear={controller.clearSelection}
       >
         {(props.filterable || props.creatable) && (
           <Input
@@ -136,6 +135,9 @@ const Select = defineComponent({
       if (controller.editMode !== 'direct' || controller.readPretty) {
         return (
           <FieldPresentation
+            size={controller.mergedSize}
+            clearable={props.clearable && !controller.loading}
+            onClear={controller.clearSelection}
             loading={controller.loading}
             ref={presentationRef}
             style={props.textAlign ? { '--mp-form-content-align': props.textAlign } : undefined}
@@ -190,7 +192,7 @@ const Select = defineComponent({
                             onChange: () => {},
                             onClear: () => {
                               if (!controller.needConfirm) {
-                                void controller.session.commit()
+                                void controller.session.commit(undefined, props.multiple ? undefined : 'clear')
                               }
                             },
                             onRemove: () => {
@@ -232,7 +234,6 @@ const Select = defineComponent({
                 }
                 limit={props.limit}
                 onRemove={(key) => controller.handleRemove(String(key))}
-                onClear={controller.clearSelection}
               >
                 <SelectMenu controller={controller} v-slots={slots} />
               </SelectedOptions>

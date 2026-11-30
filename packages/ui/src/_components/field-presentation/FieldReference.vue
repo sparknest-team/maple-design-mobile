@@ -19,7 +19,7 @@
       aria-haspopup="dialog"
       @click="$emit('open')"
     >
-      ›
+      <IconRight aria-hidden="true" />
     </button>
   </span>
   <button
@@ -37,12 +37,13 @@
     aria-haspopup="dialog"
     @click="$emit('open')"
   >
-    <PendingFeedback :loading="loading" /><span>{{ text || placeholder || '—' }}</span
-    ><span aria-hidden="true">›</span>
+    <PendingFeedback :loading="loading" /><span>{{ text || placeholder || '—' }}</span>
+    <IconRight aria-hidden="true" />
   </button>
 </template>
 <script setup lang="ts">
 import { ref } from 'vue'
+import { IconRight } from '@maple-design/icons-vue'
 import { useFormErrorDescription } from '../../form/error-description'
 import { createNamespace } from '../../utils/components'
 import PendingFeedback from '../pending-feedback/PendingFeedback.vue'

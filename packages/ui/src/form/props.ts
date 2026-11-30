@@ -13,6 +13,7 @@ export type { FormLayout, FormLabelAlign } from './layout-props'
 export type { FormRules } from './types'
 
 export const props = {
+  itemDivider: Boolean,
   /** 表单内字段的统一编辑模式；未设置时保留各字段默认值。 */
   editMode: fieldEditModeProp,
   readPretty: readPrettyProp,

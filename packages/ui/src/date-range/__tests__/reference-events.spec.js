@@ -41,7 +41,7 @@ describe('DateRange reference public and Form events', () => {
       )
       try {
         const field = w.getComponent(DateRange),
-          inputs = field.findAll('input')
+          inputs = field.findAll('.mp-picker-field__reference-text')
         for (const input of inputs) {
           input.element.focus()
           await nextTick()

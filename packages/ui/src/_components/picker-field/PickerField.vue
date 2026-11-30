@@ -20,10 +20,31 @@
           >
           <span v-if="index === 1 && endHint" :class="n('end-hint')">{{ endHint }}</span>
           <span v-if="explicitRangeLabel" :id="endpointLabelId(index)" hidden>{{ endpointLabels[index] }}</span>
+          <span
+            v-if="textReference"
+            v-bind="inputAttributes(index)"
+            :id="index === 0 ? controlId : controlId + '-' + index"
+            :ref="(element) => setControl(element, index)"
+            :class="[n('reference-text'), !values[index] && n('reference-text--placeholder')]"
+            :tabindex="disabled || disabledParts[index] ? undefined : 0"
+            :role="openTriggerTarget === 'icon' ? undefined : 'button'"
+            :data-field-open-trigger="openTriggerTarget === 'field' ? '' : undefined"
+            :aria-disabled="disabled || readonly || disabledParts[index] || undefined"
+            :aria-invalid="error ? true : inputAttributes(index)['aria-invalid']"
+            :aria-expanded="openTriggerTarget === 'icon' ? undefined : open"
+            :aria-haspopup="openTriggerTarget === 'icon' ? undefined : popupRole"
+            :aria-describedby="describeError(inputAttributes(index)['aria-describedby'])"
+            @focus="handleFocus($event, index)"
+            @blur="handleBlur($event, index)"
+            @click="clickReference($event, index)"
+            @keydown="keydownReference($event, index)"
+            >{{ values[index] || (!hint ? (placeholders[index] ?? placeholder) : '') }}</span
+          >
           <input
+            v-else
             v-bind="inputAttributes(index)"
             :id="props.inputAttrs?.[index]?.id ?? (index === 0 ? controlId : controlId + '-' + index)"
-            :ref="(element) => setInput(element, index)"
+            :ref="(element) => setControl(element, index)"
             :class="[n('input'), (hint || !placeholders[index]) && n('input--hide-placeholder')]"
             :value="editing[index] ?? ''"
             :placeholder="placeholders[index] || placeholder"
@@ -169,7 +190,8 @@ const groupLabelId = computed(() => {
 const explicitRangeLabel = computed(() => (props.range && formLabel?.value?.target ? groupLabelId.value : undefined))
 const endpointLabelId = (index: number) => `${generatedId}-range-endpoint-${index}`
 const endpointLabels = usePickerRangeLabels(() => props.kind)
-const inputs: (HTMLInputElement | undefined)[] = []
+const controls: (HTMLElement | undefined)[] = []
+const controlDisabled = (index: number) => props.disabled || props.disabledParts[index]
 const activeIndex = useRangeFieldIndex(() => props.disabledParts)
 const active = ref(false)
 watch(
@@ -212,8 +234,21 @@ const decoration = computed(() => ({
   focused: props.focused || props.open || active.value,
   composing: composing.value,
 }))
-function setInput(element: Element | ComponentPublicInstance | null, index: number) {
-  inputs[index] = element ? (element as HTMLInputElement) : undefined
+function setControl(element: Element | ComponentPublicInstance | null, index: number) {
+  controls[index] = element ? (element as HTMLElement) : undefined
+}
+function clickReference(event: MouseEvent, index: number) {
+  if (controlDisabled(index)) {
+    blockFieldOpenClick(event)
+    return
+  }
+  activate(index)
+}
+function keydownReference(event: KeyboardEvent, index: number) {
+  if (controlDisabled(index)) {
+    return
+  }
+  handleKeydown(event, index)
 }
 function activate(index: number) {
   if (!props.disabled && !props.readonly && !props.disabledParts[index]) {
@@ -222,11 +257,13 @@ function activate(index: number) {
 }
 function focus(index = activeIndex.value) {
   const target =
-    !inputs[index] || inputs[index]?.disabled ? inputs.find((input) => input && !input.disabled) : inputs[index]
+    !controls[index] || controlDisabled(index)
+      ? controls.find((control, index) => control && !controlDisabled(index))
+      : controls[index]
   target?.focus()
 }
 function blur() {
-  inputs.forEach((input) => input?.blur())
+  controls.forEach((control) => control?.blur())
 }
 function handleFocus(event: FocusEvent, index: number) {
   activate(index)
@@ -257,7 +294,7 @@ function commit(event: Event, index: number) {
   })
 }
 function handleBlur(event: FocusEvent, index: number) {
-  if (inputs.includes(event.relatedTarget as HTMLInputElement)) {
+  if (controls.includes(event.relatedTarget as HTMLElement)) {
     return
   }
   commit(event, index)

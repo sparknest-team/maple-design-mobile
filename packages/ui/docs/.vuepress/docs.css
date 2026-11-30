@@ -8,24 +8,42 @@ html:root,
   --content-width: 960px;
 }
 
+:root,
+.theme-container[vp-container] {
+  --mp-doc-scroll-thumb: var(--mp-sys-color-border-default);
+  --mp-doc-scroll-thumb-active: var(--mp-color-border-3);
+}
+
+/* Limit scrollbar styling to the viewport and document chrome. */
+:root,
+:where(.theme-container) :is(.vp-sidebar, .vp-toc-wrapper, .vp-nav-screen, .vp-dropdown, .vp-appearance-dropdown),
 .maple-docs-tools .docs-select__options,
-.theme-container .vp-sidebar {
-  --docs-scroll-thumb: color-mix(in srgb, var(--mp-color-text-3) 45%, transparent);
-  scrollbar-color: var(--docs-scroll-thumb) transparent;
+#markdown-content > :is(table, pre, div[class*='language-'] pre),
+.loca-doc-preview__source,
+.loca-doc-preview__source pre {
+  scrollbar-color: var(--mp-doc-scroll-thumb) transparent;
   scrollbar-width: thin;
+
+  &::-webkit-scrollbar-track-piece {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--mp-doc-scroll-thumb);
+  }
+
+  &::-webkit-scrollbar-thumb:active {
+    background: var(--mp-doc-scroll-thumb-active);
+  }
 }
 
-.maple-docs-tools .docs-select__options::-webkit-scrollbar-thumb,
-.vp-sidebar::-webkit-scrollbar-thumb {
-  background: var(--docs-scroll-thumb);
-}
-
-.maple-docs-tools .docs-select__options::-webkit-scrollbar-thumb:active,
-.vp-sidebar::-webkit-scrollbar-thumb:active {
-  background: var(--mp-color-text-3);
+/* Keep the preview width stable when a popup locks document scrolling. */
+html.maple-mobile-preview {
+  scrollbar-gutter: stable;
 }
 
 body {
+  scrollbar-color: var(--mp-doc-scroll-thumb) transparent;
   font-size: 14px;
 }
 

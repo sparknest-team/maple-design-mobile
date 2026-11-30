@@ -1,4 +1,5 @@
 import { h, type Component } from 'vue'
+import { IconRight } from '@maple-design/icons-vue'
 import type { FieldPresentationAdapter } from '../_components/field-presentation/with-field-presentation'
 import { isFieldOpenClick } from '../_components/picker-field/open-trigger'
 import PickerField from '../_components/picker-field/PickerField.vue'
@@ -42,15 +43,12 @@ export function dateFieldAdapter(range: boolean, renderer?: Component): FieldPre
               openTriggerTarget: props.openTriggerTarget,
               separator: props.separator,
               editable: false,
+              textReference: true,
               open,
               disabled,
               readonly,
-              clearable: Boolean(
-                props.clearable &&
-                !disabled &&
-                !readonly &&
-                !(Array.isArray(props.disabled) && props.disabled.some(Boolean)),
-              ),
+              line: false,
+              clearable: false,
               disabledParts: [0, 1].map((index) =>
                 Boolean(disabled || (Array.isArray(props.disabled) && props.disabled[index])),
               ),
@@ -84,7 +82,7 @@ export function dateFieldAdapter(range: boolean, renderer?: Component): FieldPre
                 return clear().then(() => emit('clear'))
               },
             },
-            slots,
+            { ...slots, 'arrow-icon': slots['arrow-icon'] ?? (() => h(IconRight, { 'aria-hidden': true })) },
           )
       : undefined,
     defaultPresentation: 'popup',

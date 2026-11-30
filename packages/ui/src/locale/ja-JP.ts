@@ -180,6 +180,8 @@ export default {
   dateTimeRangeOrderError: '終了時刻は開始時刻以降にしてください。',
   timeRangeOrderError: '終了時刻は開始時刻以降にしてください。',
   datePickerNowButtonText: '現在',
+  dateRangeByEndpoint: '開始・終了別',
+  dateRangeByPart: '日付・時刻別',
   datePickerHint: '日付を選択',
   datePickerColumnYear: '年',
   datePickerColumnMonth: '月',

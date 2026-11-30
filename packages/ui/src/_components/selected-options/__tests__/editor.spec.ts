@@ -59,7 +59,7 @@ for (const editMode of ['popup'] as FieldEditMode[]) {
         ).toEqual(['Beta'])
         await editor.get('[role=option]').trigger('click')
         expect(wrapper.emitted('update:modelValue')).toBeUndefined()
-        await wrapper.get(`.${p}-field-presentation__footer button`).trigger('click')
+        await wrapper.get(`.${p}-field-presentation__footer button.${p}-button--status-primary`).trigger('click')
         await flushPromises()
         expect(wrapper.emitted('update:modelValue')?.[0][0]).toBe('Beta')
       } finally {
@@ -89,7 +89,7 @@ for (const editMode of ['popup'] as FieldEditMode[]) {
           .find((option) => option.text() === 'B')!
           .trigger('click')
         expect(wrapper.emitted('update:modelValue')).toBeUndefined()
-        await wrapper.get(`.${p}-field-presentation__footer button`).trigger('click')
+        await wrapper.get(`.${p}-field-presentation__footer button.${p}-button--status-primary`).trigger('click')
         await flushPromises()
         expect(wrapper.emitted('update:modelValue')?.[0][0]).toEqual([1, 2])
       } finally {
@@ -125,7 +125,7 @@ for (const editMode of ['popup'] as FieldEditMode[]) {
         expect(wrapper.findAll(`.${p}-cascader-editor-panel__step`)).toHaveLength(3)
         await choose('宁波')
         expect(wrapper.emitted('update:modelValue')).toBeUndefined()
-        await wrapper.get(`.${p}-field-presentation__footer button`).trigger('click')
+        await wrapper.get(`.${p}-field-presentation__footer button.${p}-button--status-primary`).trigger('click')
         await flushPromises()
         expect(wrapper.emitted('update:modelValue')?.[0][0]).toBe('ningbo')
       } finally {

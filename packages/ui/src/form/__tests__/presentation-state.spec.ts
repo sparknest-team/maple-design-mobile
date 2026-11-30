@@ -262,3 +262,22 @@ describe('presentation state and validation transactions', () => {
     }
   }
 })
+
+test.each([false, true])('single popup clear commits and closes with a required rule = %s', async (required) => {
+  const f = fixture(
+    Select,
+    'popup',
+    { clearable: true, needConfirm: false },
+    required ? [(v: unknown) => !!v || '请选择事件类型'] : [],
+  )
+  try {
+    await f.open()
+    await f.panel().get('footer button').trigger('click')
+    await flushPromises()
+    expect(f.model.value).toBe('')
+    expect(f.wrapper.get('[aria-haspopup=dialog]').attributes('aria-expanded')).toBe('false')
+    expect(f.wrapper.text().includes('请选择事件类型')).toBe(required)
+  } finally {
+    f.wrapper.unmount()
+  }
+})

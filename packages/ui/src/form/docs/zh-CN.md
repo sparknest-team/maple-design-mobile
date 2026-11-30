@@ -486,6 +486,7 @@ Form / FormItem 通过 `empty-values` 提供空值识别策略；字段自己的
 | `label-align`              | 标签对齐                                                                                                | _'start' \| 'end' \| 'left' \| 'right'_                      | `'end'`                 |
 | `content-align`            | 内容对齐，统一控制 direct 字段、弹出入口及 readPretty；与 label-align 独立                              | `'start' \| 'end' \| 'left' \| 'center' \| 'right'`          | `'start'`                  |
 | `read-pretty`              | 独立的阅读开关；为 true 时展示已保存的值，关闭后恢复当前 edit-mode 的编辑方式；FormItem 未传时继承 Form | `boolean`                                | `-`                       |
+| `item-divider` | 在同一组相邻的表单项之间显示分割线 | `boolean` | `false` |
 | `edit-mode`                | 表单内字段的统一编辑模式；未设置时保留各字段默认值                                                      | `'direct' \| 'popup'`                    | `-`                       |
 | `label-col-props`          | 横向标签 Col 参数，支持响应式断点                                                                       | _FormColProps_                           | `{ span: 5, offset: 0 }`  |
 | `wrapper-col-props`        | 横向内容 Col 参数                                                                                       | _FormColProps_                           | `{ span: 19, offset: 0 }` |

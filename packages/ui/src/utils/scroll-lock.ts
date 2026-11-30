@@ -44,7 +44,13 @@ function lockOverflow(element: HTMLElement, state: LockState, reserveScrollBar: 
   const beforeWidth = element.clientWidth
   const beforeLeft = element.clientLeft
   const beforeRect = isRoot ? paddingTarget.getBoundingClientRect() : undefined
-  const bothEdges = styles.getPropertyValue('scrollbar-gutter').includes('both-edges')
+  const gutter = styles.getPropertyValue('scrollbar-gutter')
+  // The root clientWidth can grow even when a stable gutter still reserves layout space.
+  if (isRoot && gutter.includes('stable')) {
+    hide()
+    return
+  }
+  const bothEdges = gutter.includes('both-edges')
   const available = isRoot
     ? beforeWidth && view.innerWidth - beforeWidth
     : element.offsetWidth -
