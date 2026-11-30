@@ -85,7 +85,7 @@
     "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
     "@maple-design/cli-vue": "workspace:*",
     "@maple-design/icons-vue": "workspace:*",
-    "@sparknest/theme-contract-vue": "^1.6.0",
+    "@sparknest/theme-contract-vue": "^1.6.1",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.74.0",
     "@vitest/eslint-plugin": "^1.6.28",
