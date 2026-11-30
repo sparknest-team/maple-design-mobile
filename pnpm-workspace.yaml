@@ -35,11 +35,10 @@ packageExtensions:
       typescript: 6.0.3
 
 overrides:
-  # Use the tested release candidates until their versions are available from npm.
-  # @sparknest/ui-build-vue 已发布 1.5.0，改用 npm 正式版（提供 bundleFormats 开关）。
+  # 文档链路的这两个包仍用本地候选包：npm 1.6.0 带入的 vuepress 依赖会额外复制
+  # vue 运行时，待 design-ui 把 vuepress 依赖降为 peer 后再切 npm。
   '@sparknest/ui-doc-preview-vue': file:vendor/sparknest/ui-doc-preview-vue-candidate.tgz
   '@sparknest/vuepress-plugins-vue': file:vendor/sparknest/vuepress-plugins-vue-candidate.2.tgz
-  '@sparknest/ui-icons-vue': file:vendor/sparknest/ui-icons-vue-candidate.tgz
   array-includes: npm:@nolyfill/array-includes@latest
   array.prototype.flat: npm:@nolyfill/array.prototype.flat@latest
   array.prototype.flatmap: npm:@nolyfill/array.prototype.flatmap@latest
