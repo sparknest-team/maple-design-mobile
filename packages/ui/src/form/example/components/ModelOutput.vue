@@ -11,6 +11,8 @@
   margin: 0;
   padding: 12px;
   overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--mp-doc-scroll-thumb, var(--mp-sys-color-border-default)) transparent;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   border-radius: 6px;
@@ -18,5 +20,16 @@
   color: var(--mp-color-text-2);
   font-size: 12px;
   line-height: 1.6;
+}
+
+.form-model-output::-webkit-scrollbar-thumb {
+  background: var(--mp-doc-scroll-thumb, var(--mp-sys-color-border-default));
+}
+.form-model-output::-webkit-scrollbar-thumb:active {
+  background: var(--mp-doc-scroll-thumb-active, var(--mp-color-border-3));
+}
+.form-model-output::-webkit-scrollbar-track,
+.form-model-output::-webkit-scrollbar-track-piece {
+  background: transparent;
 }
 </style>

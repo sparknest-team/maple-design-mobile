@@ -492,6 +492,7 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | `label-align` | Label alignment | _'start' \| 'end' \| 'left' \| 'right'_ | `'end'` |
 | `content-align` | Content alignment shared by direct fields, editor triggers and readPretty output; independent of label-align | `'start' \| 'end' \| 'left' \| 'center' \| 'right'` | `'start'` |
 | `read-pretty` | Independent reading toggle. When true, displays the saved value; when false, restores the current edit-mode. FormItem inherits Form when unset | `boolean` | `-` |
+| `item-divider` | Show a divider between adjacent sibling form items within each group | `boolean` | `false` |
 | `edit-mode` | Shared editing mode for form fields; when unset, preserves each field default | `'direct' \| 'popup'` | `-` |
 | `label-col-props` | Horizontal label Col options, including breakpoints | _FormColProps_ | `{ span: 5, offset: 0 }` |
 | `wrapper-col-props` | Horizontal control Col options | _FormColProps_ | `{ span: 19, offset: 0 }` |
