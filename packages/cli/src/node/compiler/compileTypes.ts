@@ -3,7 +3,7 @@ import { relative, resolve } from 'node:path'
 import { promisify } from 'node:util'
 import { downlevelVueDeclarations, normalizeVueTypeFiles } from '@sparknest/ui-build-vue'
 import fse from 'fs-extra'
-import ts from 'typescript-js'
+import { API } from 'typescript/sync'
 import { getMapleConfig } from '../config/maple.config.js'
 import { CWD, SRC_DIR } from '../shared/constant.js'
 import { getPublicDirs } from '../shared/fsUtils.js'
@@ -58,5 +58,7 @@ export async function compileTypes() {
   )
   const entry = resolve(declarationsDir, 'index.d.ts')
   await fse.appendFile(entry, "\nimport './global'\n")
-  downlevelVueDeclarations(CWD, 'types-generated', ts)
+  // ui-build 1.6 起声明降级要求 TypeScript 7 原生 API（createSnapshot / createSourceFile），
+  // AST 谓词另从 typescript/ast 取，不能再用 typescript-js（TS 6）实例。
+  downlevelVueDeclarations(CWD, 'types-generated', new API())
 }
