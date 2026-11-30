@@ -7,7 +7,6 @@
       controller.mergedDisabled || controller.mergedReadonly || controller.loading || controller.session.pending
     "
     @remove="controller.handleRemove"
-    @clear="controller.clearSelection"
   >
     <Input
       v-if="searchable"

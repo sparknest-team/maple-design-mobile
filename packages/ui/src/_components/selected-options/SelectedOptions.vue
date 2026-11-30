@@ -1,42 +1,53 @@
 <template>
   <div v-if="multiple && editor" :class="n()">
-    <div :class="n('summary')">
-      <button
-        v-if="mobile"
-        type="button"
-        :class="n('toggle')"
-        :aria-expanded="showSelected"
-        :aria-controls="detailsId"
-        :aria-label="showSelected ? texts.selectionBack.value : countText"
-        @click="showSelected = !showSelected"
-      >
-        <span v-if="showSelected" aria-hidden="true">‹</span>
-        <span role="status">{{ countText }}</span>
-        <span v-if="!showSelected" aria-hidden="true">›</span>
-      </button>
+    <div v-if="!mobile || !hasFooter" :class="n('summary')">
+      <component :is="selectedToggle" v-if="mobile" />
       <span v-else role="status">{{ countText }}</span>
-      <button type="button" :class="n('clear')" :disabled="disabled || !removable" @click="$emit('clear', $event)">
-        {{ texts.clear.value }}
-      </button>
     </div>
-    <ul v-if="mobile && showSelected" :id="detailsId" :class="n('details')" :aria-label="countText">
-      <li v-for="item in items" :key="item.key" :class="n('item')">
-        <span :class="n('label')"
-          ><slot name="label" :item="item"><Label :value="item.label" /></slot
-        ></span>
-        <button
-          type="button"
-          :class="n('remove')"
-          :disabled="disabled || item.closable === false"
-          :aria-label="`${texts.selectionRemove.value} ${item.text ?? labelText(item)}`"
-          @click="$emit('remove', item.key)"
-        >
-          ×
-        </button>
-      </li>
-      <li v-if="!items.length" :class="n('empty')">{{ texts.selectionEmpty.value }}</li>
-    </ul>
-    <div v-else-if="!mobile && items.length" :class="n('tags')" :aria-label="countText">
+    <Popup
+      v-if="mobile && showSelected"
+      :id="detailsId"
+      :aria-label="countText"
+      :open="showSelected"
+      :popup-container="host?.popupContainer"
+      placement="bottom"
+      :overlay-closable="!host?.pending"
+      :esc-to-close="!host?.pending"
+      :swipe-to-close="!host?.pending"
+      @update:open="showSelected = $event"
+    >
+      <EditorPanel
+        :title="countText"
+        :popup-container="host?.popupContainer"
+        :clearable="host?.clearable"
+        :pending="host?.pending"
+        :disabled="disabled || host?.disabled"
+        :error="host?.error"
+        need-confirm
+        @clear="host?.clear($event)"
+        @confirm="host ? host.confirm($event) : (showSelected = false)"
+        @cancel="showSelected = false"
+      >
+        <ul :class="n('details')" :aria-label="countText">
+          <li v-for="item in items" :key="item.key" :class="n('item')">
+            <span :class="n('label')"
+              ><slot name="label" :item="item"><Label :value="item.label" /></slot
+            ></span>
+            <button
+              type="button"
+              :class="n('remove')"
+              :disabled="disabled || item.closable === false"
+              :aria-label="`${texts.selectionRemove.value} ${item.text ?? labelText(item)}`"
+              @click="$emit('remove', item.key)"
+            >
+              ×
+            </button>
+          </li>
+          <li v-if="!items.length" :class="n('empty')">{{ texts.selectionEmpty.value }}</li>
+        </ul>
+      </EditorPanel>
+    </Popup>
+    <div v-if="!mobile && items.length" :class="n('tags')" :aria-label="countText">
       <span v-for="item in items" :key="item.key" :class="n('tag')">
         <span :class="n('label')"
           ><slot name="label" :item="item"><Label :value="item.label" /></slot
@@ -52,14 +63,18 @@
         </button>
       </span>
     </div>
-    <div v-show="!mobile || !showSelected" :class="n('options')"><slot /></div>
+    <div :class="n('options')"><slot /></div>
   </div>
   <slot v-else />
 </template>
 <script setup lang="ts">
-import { computed, inject, provide, ref, watch, type VNodeChild } from 'vue'
+import { computed, h, inject, provide, ref, watch, watchEffect, type VNodeChild } from 'vue'
 import { createNamespace } from '../../utils/components'
 import { useId } from '../../utils/vue-compat'
+import Popup from '../../popup'
+import EditorPanel from '../field-presentation/EditorPanel.vue'
+import Button from '../../button/base'
+import { editorAuxiliaryActions, editorSelectionActions } from '../field-presentation/editor-actions'
 import { useFieldTexts } from '../field-presentation/texts'
 import { selectionEditorSurface, selectionListStyle, type SelectedOptionItem } from './context'
 import { mobile } from './platform'
@@ -72,7 +87,7 @@ const props = defineProps<{
   disabled?: boolean
   limit?: number
 }>()
-defineEmits<{ remove: [key: string | number | symbol]; clear: [event: MouseEvent] }>()
+defineEmits<{ remove: [key: string | number | symbol] }>()
 const { n } = createNamespace('selected-options')
 const texts = useFieldTexts()
 const showSelected = ref(false)
@@ -90,10 +105,39 @@ const countText = computed(
     (texts.selectionCount.value ?? '{count}').replace('{count}', String(props.items.length)) +
     (props.limit ? ` / ${props.limit}` : ''),
 )
-const removable = computed(() => props.items.some((item) => item.closable !== false))
 const labelText = (item: SelectedOptionItem) =>
   typeof item.label === 'string' || typeof item.label === 'number' ? String(item.label) : String(item.key)
 const Label = (labelProps: { value?: VNodeChild }) => labelProps.value
 const editor = inject(selectionEditorSurface, undefined)
+const footerActions = inject(editorAuxiliaryActions, undefined)
+const host = inject(editorSelectionActions, undefined)
+const hasFooter = Boolean(footerActions)
+const selectedToggle = () =>
+  h(
+    Button,
+    {
+      class: n('toggle'),
+      variant: 'text',
+      size: 'sm',
+      'aria-haspopup': 'dialog',
+      'aria-expanded': showSelected.value,
+      'aria-controls': showSelected.value ? detailsId : undefined,
+      onClick: () => {
+        showSelected.value = true
+      },
+    },
+    () => h('span', { role: 'status' }, countText.value),
+  )
+
+watchEffect((onCleanup) => {
+  if (footerActions && editor && mobile && props.multiple) {
+    footerActions.value = selectedToggle
+    onCleanup(() => {
+      if (footerActions.value === selectedToggle) {
+        footerActions.value = undefined
+      }
+    })
+  }
+})
 provide(selectionListStyle, !mobile || Boolean(editor))
 </script>
