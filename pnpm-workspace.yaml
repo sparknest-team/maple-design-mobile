@@ -25,16 +25,11 @@ catalog:
   '@vue/babel-plugin-jsx': 3.0.0
   '@vue/test-utils': 2.6.0
 
-# Vue's SFC resolver and these lint plugins consume the classic JS compiler API.
-packageExtensions:
-  '@vue/compiler-sfc@3.5.46':
-    dependencies:
-      typescript: 6.0.3
-  'vuepress-theme-hope@2.0.0-rc.111':
-    dependencies:
-      typescript: 6.0.3
-
 overrides:
+  # 全仓强制统一到 catalog 的 TypeScript 7.1.0-beta，不允许任何旧版本残留。
+  # vuepress 文档链对 typescript 是可选 peer，pnpm 会从历史 lock 里挑旧实例挂上，
+  # 导致锁文件里长期游荡一份 TS6；这里一律收敛到 catalog，不留例外。
+  typescript: 'catalog:'
   # @sparknest/* 四个包全部改用 npm 正式版，vendor 本地候选包已清空。
   array-includes: npm:@nolyfill/array-includes@latest
   array.prototype.flat: npm:@nolyfill/array.prototype.flat@latest
@@ -44,5 +39,4 @@ overrides:
   object.values: npm:@nolyfill/object.values@latest
 
 patchedDependencies:
-  vue@3.5.46: patches/vue-compiler-sfc-register-typescript.patch
   '@vuepress/bundler-vite@2.0.0-rc.32': patches/vuepress-bundler-vite-main-entry.patch

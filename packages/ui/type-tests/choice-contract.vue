@@ -2,7 +2,9 @@
 import { ref } from 'vue'
 import { Checkbox, CheckboxGroup, Radio, RadioGroup } from '@maple-design/ui-vue'
 
-const checked = ref<boolean | null>(null),
+// `Checkbox` 的受控值同时支持布尔与数组两种模式（见 checkboxValueProps.modelValue），
+// TS7 的 v-model 双向推断要求绑定目标能接收 `update:modelValue` 的完整联合类型。
+const checked = ref<boolean | (string | number | boolean)[] | null>(null),
   selected = ref<(string | number | boolean)[] | null>(null),
   radio = ref<string | number | boolean | null>(null)
 function failed(error: unknown) {
