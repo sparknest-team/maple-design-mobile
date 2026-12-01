@@ -14,6 +14,8 @@ See [Theme Customization](#/en-US/themes) for presets, local themes, popup inher
 ../example/demos/basic.vue
 ```
 
+## Local themes
+
 ### Local theme
 
 ```demo

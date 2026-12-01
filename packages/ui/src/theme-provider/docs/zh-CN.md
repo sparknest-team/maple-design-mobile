@@ -14,6 +14,8 @@ redirectTo: /zh-CN/themes/
 ../example/demos/basic.vue
 ```
 
+## 局部主题
+
 ### 局部主题
 
 ```demo
