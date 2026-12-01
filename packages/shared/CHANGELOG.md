@@ -1,5 +1,11 @@
 # @maple-design/shared-vue
 
+## 1.5.2
+
+### Patch Changes
+
+- [#78](https://github.com/sparknest-team/maple-design-mobile/pull/78) [`c690824`](https://github.com/sparknest-team/maple-design-mobile/commit/c6908247336b44598699feedc8b18adcc04ff0ff) Thanks [@sparknest-team](https://github.com/sparknest-team)! - perf: 还原 shared 里的紧凑实现（camelize / kebabCase / pascalCase / predicates / namespace.n / classes），修复图标入口 bundle 超出体积预算；与 Cedar 侧源码保持一致
+
 ## 1.5.1
 
 No changes in this release.
