@@ -24,23 +24,22 @@ export function createNamespaceFn<N extends string>(namespace: N) {
     return {
       name: pascalCase(componentName),
       n<S extends string | undefined = undefined>(suffix?: S): ScopedClass<N, `${N}-${C}`, S> {
-        let className: string = componentName
-        if (suffix) {
-          if (suffix.startsWith('$')) {
-            className = suffix.replace('$', namespace)
-          } else {
-            className += suffix.startsWith('--') ? suffix : '__' + suffix
-          }
-        }
-        return className as ScopedClass<N, `${N}-${C}`, S>
+        return (
+          !suffix
+            ? componentName
+            : suffix[0] === '$'
+              ? suffix.replace('$', namespace)
+              : suffix.startsWith('--')
+                ? componentName + suffix
+                : componentName + '__' + suffix
+        ) as ScopedClass<N, `${N}-${C}`, S>
       },
       classes(...names: (OptionalClass | ConditionalClass)[]): any[] {
-        return names.map((entry) => {
-          if (!Array.isArray(entry)) {
-            return entry
+        return names.map((name) => {
+          if (Array.isArray(name)) {
+            return name[0] ? name[1] : (name[2] ?? null)
           }
-          const [active, yes, no = null] = entry
-          return active ? yes : no
+          return name
         })
       },
     }

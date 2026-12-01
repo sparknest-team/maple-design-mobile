@@ -3,17 +3,11 @@ export function inBrowser(): boolean {
 }
 
 export function inMobile(): boolean {
-  if (!inBrowser()) {
-    return false
-  }
-  const agent = navigator.userAgent.toLowerCase()
-  return ['android', 'webos', 'iphone', 'ipad', 'ipod', 'blackberry', 'iemobile', 'opera mini'].some((name) =>
-    agent.includes(name),
-  )
+  return inBrowser() && /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
 }
 
 export function hasOwn<T extends object>(value: T, key: PropertyKey): key is keyof T {
-  return Object.getOwnPropertyDescriptor(value, key) !== undefined
+  return Object.prototype.hasOwnProperty.call(value, key)
 }
 
 export function isArray(value: unknown): value is any[] {
@@ -37,10 +31,7 @@ export function isString(value: unknown): value is string {
 }
 
 export function isNumeric(value: unknown): value is number | string {
-  if (isString(value)) {
-    return /^[+-]?[0-9]+$/.test(value)
-  }
-  return isNumber(value)
+  return typeof value === 'number' || (typeof value === 'string' && /^[-+]?\d+$/.test(value))
 }
 
 export function isObject(value: unknown): value is Record<string, any> {
@@ -52,14 +43,11 @@ export function toRawType(value: unknown): string {
 }
 
 export function isPlainObject(value: unknown): value is Record<string, any> {
-  return toRawType(value) === 'Object'
+  return Object.prototype.toString.call(value) === '[object Object]'
 }
 
 export function isEmpty(value: unknown): boolean {
-  if (Array.isArray(value)) {
-    return value.length === 0
-  }
-  return value === '' || value === null || value === undefined
+  return value === undefined || value === null || value === '' || (isArray(value) && !value.length)
 }
 
 export function isWindow(value: unknown): value is Window {
@@ -67,5 +55,5 @@ export function isWindow(value: unknown): value is Window {
 }
 
 export function supportTouch(): boolean {
-  return inBrowser() && Reflect.has(window, 'ontouchstart')
+  return inBrowser() && 'ontouchstart' in window
 }
