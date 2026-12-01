@@ -1,5 +1,15 @@
 # @maple-design/ui-vue
 
+## 1.5.2
+
+### Patch Changes
+
+- [#78](https://github.com/sparknest-team/maple-design-mobile/pull/78) [`c690824`](https://github.com/sparknest-team/maple-design-mobile/commit/c6908247336b44598699feedc8b18adcc04ff0ff) Thanks [@sparknest-team](https://github.com/sparknest-team)! - docs: 同步 slider 与 theme-provider 的行为说明段落位置，修复 public-docs-check 文档漂移
+- Updated dependencies [[`c690824`](https://github.com/sparknest-team/maple-design-mobile/commit/c6908247336b44598699feedc8b18adcc04ff0ff)]:
+  - @maple-design/shared-vue@1.5.2
+  - @maple-design/use-vue@1.5.2
+  - @maple-design/icons-vue@1.5.2
+
 ## 1.5.1
 
 ### Patch Changes
