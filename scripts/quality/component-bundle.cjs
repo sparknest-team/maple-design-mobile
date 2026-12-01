@@ -74,7 +74,10 @@ const plugin = {
           filename: filename + '.tsx',
           configFile: false,
           babelrc: false,
-          presets: [[req.resolve('@babel/preset-typescript'), { allExtensions: true, isTSX: true }]],
+          // Babel 8 的 @babel/preset-typescript 移除了 .allExtensions / .isTSX 选项，
+          // 改为按文件扩展名自动判断 JSX。这里 filename 已拼上 .tsx，
+          // 且 @vue/babel-plugin-jsx 本身会启用 JSX 语法，故不再传这两个选项。
+          presets: [req.resolve('@babel/preset-typescript')],
           plugins: [req.resolve('@vue/babel-plugin-jsx')],
         }).code
       }
