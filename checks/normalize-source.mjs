@@ -2,8 +2,10 @@ import { createRequire } from 'node:module'
 import { normalizeBoundImports } from './normalize-bound-imports.mjs'
 
 const require = createRequire(new URL('../packages/ui/package.json', import.meta.url))
-const ts = require('typescript')
 const prettier = require('prettier')
+const babelTypeScriptParser = require('prettier/plugins/babel').parsers['babel-ts']
+const typeScriptParser = require('prettier/plugins/typescript').parsers.typescript
+const { printers } = require('prettier/plugins/estree')
 const { parse } = require('vue/compiler-sfc')
 
 /** Preserve SFC structure and expressions while canonicalizing formatter and import grouping. */
@@ -18,7 +20,7 @@ export async function normalizeVueSource(source) {
     edits.push({
       start: block.loc.start.offset,
       end: block.loc.end.offset,
-      text: await normalizeTypeScript(block.content),
+      text: await formatTypeScript(block.content),
     })
   }
   const visit = (node) => {
@@ -50,84 +52,91 @@ export async function normalizeVueSource(source) {
   for (const edit of edits.sort((a, b) => b.start - a.start)) {
     source = source.slice(0, edit.start) + edit.text + source.slice(edit.end)
   }
-  return normalizeBoundImports(
-    await prettier.format(source, {
-      parser: 'vue',
-      singleQuote: true,
-      semi: false,
-      printWidth: 100,
-      objectWrap: 'collapse',
-    }),
-  )
+  const formatted = await prettier.format(source, {
+    parser: 'vue',
+    singleQuote: true,
+    semi: false,
+    printWidth: 100,
+    objectWrap: 'collapse',
+  })
+  return descriptor.script || descriptor.scriptSetup ? normalizeBoundImports(formatted) : '[]\n' + formatted.trim()
+}
+
+const typeScriptFormat = {
+  singleQuote: true,
+  semi: false,
+  printWidth: 100,
+  objectWrap: 'collapse',
+}
+
+function wrapSingleStatements(node) {
+  for (const value of Object.values(node)) {
+    const children = Array.isArray(value) ? value : [value]
+    for (const child of children) {
+      if (typeof child?.type === 'string') {
+        wrapSingleStatements(child)
+      }
+    }
+  }
+
+  const keys =
+    node.type === 'IfStatement'
+      ? ['consequent', 'alternate']
+      : ['ForStatement', 'ForOfStatement', 'ForInStatement'].includes(node.type)
+        ? ['body']
+        : []
+  for (const key of keys) {
+    const statement = node[key]
+    if (statement && statement.type !== 'BlockStatement') {
+      node[key] = { type: 'BlockStatement', body: [statement], range: statement.range }
+    }
+  }
+}
+
+const normalizationPlugin = {
+  parsers: {
+    'ts-normalized': {
+      ...typeScriptParser,
+      parse(source, options) {
+        const ast = typeScriptParser.parse(source, options)
+        ast.comments = []
+        wrapSingleStatements(ast)
+        return ast
+      },
+    },
+  },
+  printers,
+}
+
+function inferTypeScriptFilepath(source) {
+  for (const filepath of ['source.tsx', 'source.ts']) {
+    try {
+      babelTypeScriptParser.parse(source, { filepath })
+      // Babel can accept JSX even for .ts. Use the TS parser to enforce the mode.
+      typeScriptParser.parse(source, { filepath })
+      return filepath
+    } catch {
+      continue
+    }
+  }
+  throw new Error('Cannot compare invalid TypeScript source')
+}
+
+async function formatTypeScript(source) {
+  const filepath = inferTypeScriptFilepath(source)
+  const printed = await prettier.format(source, {
+    ...typeScriptFormat,
+    parser: 'ts-normalized',
+    filepath,
+    plugins: [normalizationPlugin],
+  })
+  return prettier.format(printed, { ...typeScriptFormat, parser: 'typescript', filepath })
 }
 
 /** Canonicalize formatter-only differences; retain literals, operators and control flow. */
 export async function normalizeTypeScript(source) {
-  let file = ts.createSourceFile('source.tsx', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
-  let tsx = true
-  if (file.parseDiagnostics.length) {
-    const plain = ts.createSourceFile('source.ts', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS)
-    if (!plain.parseDiagnostics.length) {
-      file = plain
-      tsx = false
-    }
-  }
-  if (file.parseDiagnostics.length) {
-    throw new Error('Cannot compare invalid TypeScript source')
-  }
-  const result = ts.transform(file, [
-    (context) => {
-      const block = (statement) => (ts.isBlock(statement) ? statement : ts.factory.createBlock([statement], true))
-      const visit = (node) => {
-        node = ts.visitEachChild(node, visit, context)
-        if (ts.isIfStatement(node)) {
-          return ts.factory.updateIfStatement(
-            node,
-            node.expression,
-            block(node.thenStatement),
-            node.elseStatement ? block(node.elseStatement) : undefined,
-          )
-        }
-        if (ts.isForStatement(node)) {
-          return ts.factory.updateForStatement(
-            node,
-            node.initializer,
-            node.condition,
-            node.incrementor,
-            block(node.statement),
-          )
-        }
-        if (ts.isForOfStatement(node)) {
-          return ts.factory.updateForOfStatement(
-            node,
-            node.awaitModifier,
-            node.initializer,
-            node.expression,
-            block(node.statement),
-          )
-        }
-        if (ts.isForInStatement(node)) {
-          return ts.factory.updateForInStatement(node, node.initializer, node.expression, block(node.statement))
-        }
-        return node
-      }
-      return (node) => ts.visitNode(node, visit)
-    },
-  ])
-  try {
-    const printed = ts.createPrinter({ removeComments: true }).printFile(result.transformed[0])
-    const formatted = await prettier.format(printed, {
-      parser: 'typescript',
-      filepath: tsx ? 'source.tsx' : 'source.ts',
-      singleQuote: true,
-      semi: false,
-      printWidth: 100,
-      objectWrap: 'collapse',
-    })
-    return normalizeBoundImports(formatted)
-  } finally {
-    result.dispose()
-  }
+  const formatted = await formatTypeScript(source)
+  return normalizeBoundImports(formatted)
 }
 
 export async function normalizeLessSource(source) {
