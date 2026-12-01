@@ -1,5 +1,12 @@
 # @maple-design/vite-plugins-vue
 
+## 1.5.2
+
+### Patch Changes
+
+- Updated dependencies [[`c690824`](https://github.com/sparknest-team/maple-design-mobile/commit/c6908247336b44598699feedc8b18adcc04ff0ff)]:
+  - @maple-design/shared-vue@1.5.2
+
 ## 1.5.1
 
 ### Patch Changes
