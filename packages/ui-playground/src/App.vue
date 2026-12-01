@@ -24,16 +24,16 @@ watchEffect(() => history.replaceState({}, '', store.serialize()))
 <template>
   <ThemeProvider :theme="themeMap[theme]">
     <Header v-model:theme="theme" :store="store" />
-    <Repl
-      :editor="Monaco"
-      :store="store"
-      :theme="theme?.toLowerCase().includes('dark') ? 'dark' : 'light'"
-      :show-compile-output="true"
-      :auto-resize="true"
-      :clear-console="false"
-      @keydown.ctrl.s.prevent
-      @keydown.meta.s.prevent
-    />
+    <div class="repl-shortcuts" @keydown.ctrl.s.prevent @keydown.meta.s.prevent>
+      <Repl
+        :editor="Monaco"
+        :store="store"
+        :theme="theme?.toLowerCase().includes('dark') ? 'dark' : 'light'"
+        :show-compile-output="true"
+        :auto-resize="true"
+        :clear-console="false"
+      />
+    </div>
   </ThemeProvider>
 </template>
 
@@ -52,6 +52,10 @@ body {
   --nav-height: 60px;
 
   color: var(--mp-sys-color-content-primary);
+}
+
+.repl-shortcuts {
+  display: contents;
 }
 
 .vue-repl {

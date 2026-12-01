@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { nextTick, onMounted, ref, watch } from 'vue'
-import { Message } from '@maple-design/ui-vue'
+import { Message, type SelectValue } from '@maple-design/ui-vue'
 import { downloadProject } from './download/download'
 import Close from './icons/Close.vue'
 import Download from './icons/Download.vue'
@@ -14,8 +14,8 @@ const siteLogo = import.meta.env.BASE_URL + 'maple_icon.png'
 const props = defineProps(['store', 'theme'])
 const emit = defineEmits(['update:theme'])
 const inIframe = ref(window.self !== window.top)
-const currentVueVersion = ref('')
-const currentMapleVersion = ref('')
+const currentVueVersion = ref<SelectValue>('')
+const currentMapleVersion = ref<SelectValue>('')
 const vueVersions = ref<string[]>([])
 const mapleVersions = ref<string[]>([])
 const currentTheme = ref(props.theme)
@@ -56,8 +56,16 @@ watch(
     emit('update:theme', currentTheme.value)
   },
 )
-watch(() => currentVueVersion.value, setVueVersion)
-watch(() => currentMapleVersion.value, setMapleVersion)
+watch(currentVueVersion, (version) => {
+  if (typeof version === 'string') {
+    return setVueVersion(version)
+  }
+})
+watch(currentMapleVersion, (version) => {
+  if (typeof version === 'string') {
+    return setMapleVersion(version)
+  }
+})
 
 async function copyLink() {
   await navigator.clipboard.writeText(location.href)
@@ -156,26 +164,18 @@ async function setMapleVersion(v: string) {
       <mp-select
         v-model="currentMapleVersion"
         style="width: 210px"
-        :offset-y="8"
         variant="outline"
         size="sm"
         placeholder="Maple Version"
       >
         <mp-option v-for="v in mapleVersions" :key="v" :label="`${v === 'preview' ? '' : 'v'}${v}`" :value="v" />
       </mp-select>
-      <mp-select
-        v-model="currentVueVersion"
-        style="width: 210px"
-        :offset-y="8"
-        variant="outline"
-        size="sm"
-        placeholder="Vue Version"
-      >
+      <mp-select v-model="currentVueVersion" style="width: 210px" variant="outline" size="sm" placeholder="Vue Version">
         <mp-option v-for="v in vueVersions" :key="v" :label="`v${v}`" :value="v" />
       </mp-select>
 
       <mp-menu v-model="currentTheme" placement="bottom" :offset-y="10">
-        <mp-button class="link-button" text round>
+        <mp-button class="link-button" round>
           <Palette />
         </mp-button>
         <template #content>
@@ -184,19 +184,19 @@ async function setMapleVersion(v: string) {
       </mp-menu>
 
       <mp-tooltip content="Copy Link">
-        <mp-button class="link-button" text round @click="copyLink">
+        <mp-button class="link-button" round @click="copyLink">
           <Share />
         </mp-button>
       </mp-tooltip>
 
       <mp-tooltip content="Download Project">
-        <mp-button class="link-button" text round @click="downloadProject(store)">
+        <mp-button class="link-button" round @click="downloadProject(store)">
           <Download />
         </mp-button>
       </mp-tooltip>
 
       <mp-tooltip content="Open Github" placement="bottom-end">
-        <mp-button class="link-button" text round @click="openGithub">
+        <mp-button class="link-button" round @click="openGithub">
           <GitHub />
         </mp-button>
       </mp-tooltip>
