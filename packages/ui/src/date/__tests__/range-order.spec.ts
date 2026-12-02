@@ -29,6 +29,7 @@ for (const mode of ['standalone', 'direct', 'popup'] as const) {
         const current = showTime ? '2026-10-22 10:45:12' : '2026-10-22'
         const wrapper = mount(mode === 'standalone' ? DateRangePicker : DateRange, {
           props: {
+            rangeGrouping: 'endpoint',
             modelValue: initial,
             showTime,
             disableConfirm,
@@ -121,6 +122,7 @@ describe('endpoint-only range edits', () => {
     freeze()
     const wrapper = mount(DateRangePicker, {
       props: {
+        rangeGrouping: 'endpoint',
         modelValue: ['2026-10-20 09:30:00', '2026-10-21 18:00:00'],
         showTime: true,
         ...options,
@@ -138,7 +140,7 @@ it('cancels a reversed Now draft and restores the committed range on reopen', as
   freeze()
   const initial = ['2026-10-20 09:30:00', '2026-10-21 18:00:00']
   const wrapper = mount(DateRange, {
-    props: { editMode: 'popup', modelValue: initial, showTime: true },
+    props: { rangeGrouping: 'endpoint', editMode: 'popup', modelValue: initial, showTime: true },
     global,
   })
   wrappers.push(wrapper)
@@ -150,7 +152,7 @@ it('cancels a reversed Now draft and restores the committed range on reopen', as
   expect(wrapper.emitted('update:modelValue')).toBeUndefined()
   await wrapper.get('[aria-haspopup=dialog]:not(:disabled):not([aria-disabled=true])').trigger('click')
   expect(wrapper.find('[role=alert]').exists()).toBe(false)
-  expect(wrapper.get('.mp-temporal-current__value').text()).toBe('2026-10-20')
+  expect(wrapper.get('.mp-temporal-current__value').text()).toBe(initial[0])
   expect(wrapper.find('.mp-date-range-picker__summaries').exists()).toBe(true)
   expect(action(wrapper, '确认').attributes('disabled')).toBeUndefined()
 })

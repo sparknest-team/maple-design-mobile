@@ -71,7 +71,7 @@ PNG keeps transparency. JPEG uses a white background, so white ink may be invisi
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](#/en-US/theme-provider).
+The following CSS variables support customization with [ThemeProvider](/en-US/theme-provider/).
 
 <!-- component-css-variables:start -->
 

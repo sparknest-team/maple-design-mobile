@@ -152,7 +152,7 @@ interface BreadcrumbRoute {
 
 ## CSS Variables
 
-以下为组件使用的 CSS 变量，可使用 [ThemeProvider 组件](#/zh-CN/theme-provider) 进行样式定制。
+以下为组件使用的 CSS 变量，可使用 [ThemeProvider 组件](/zh-CN/theme-provider/) 进行样式定制。
 
 <!-- component-css-variables:start -->
 

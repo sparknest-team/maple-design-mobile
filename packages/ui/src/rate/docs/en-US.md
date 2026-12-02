@@ -152,7 +152,7 @@ Use this example for rating feedback. Adjust disabled, read-only and compare the
 
 Other interaction logic is completed by calling the `change` event.
 
-> For form validation of the rate, please use the [FormItem component](#/en-US/form-item).
+> For form validation of the rate, please use the [FormItem component](/en-US/form-item/).
 
 ```demo
 ../example/demos/listen-event.vue
@@ -182,7 +182,7 @@ Inside FormItem, when `label-attrs.for` matches Rate's `id`, the rating control 
 
 ### Empty values and reading placeholders
 
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](#/en-US/emptyValues).
+`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en-US/emptyValues/).
 
 | Prop | Type | Default and scope |
 | ------------ | ------------------ | ----------------------------------------------------- |

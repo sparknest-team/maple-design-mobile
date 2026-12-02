@@ -11,49 +11,21 @@
     "
     @keydown="onColumnsKeydown"
   >
-    <div :class="n('summaries')">
-      <div v-if="showTime" :class="n('grouping')">
-        <button
-          v-for="mode in groupingModes"
-          :key="mode"
-          type="button"
-          :aria-pressed="grouping === mode"
-          @click="setGrouping(mode)"
-        >
-          {{ translate(mode === 'endpoint' ? 'dateRangeByEndpoint' : 'dateRangeByPart') }}
-        </button>
-      </div>
-      <template v-if="byPart">
-        <button
-          v-for="kind in viewKinds"
-          :key="kind"
-          type="button"
-          :aria-pressed="focusKind === kind"
-          :class="classes(n('summary'), [focusKind === kind, n('summary--active')])"
-          @click="selectView(kind)"
-        >
-          <span>{{ translate(kind === 'date' ? 'datePickerHint' : 'timePickerHint') }}</span>
-          <span :class="n('part-values')"
-            >{{ summaryDisplays[0][kind] || '—' }} ~ {{ summaryDisplays[1][kind] || '—' }}</span
-          >
-        </button>
-      </template>
-      <template v-else>
-        <button
-          v-for="(display, index) in summaryDisplays"
-          :key="index"
-          type="button"
-          :aria-describedby="`${summaryId}-${index}`"
-          :aria-pressed="activeIndex === index"
-          :disabled="disabledParts()[index]"
-          :class="classes(n('summary'), [activeIndex === index, n('summary--active')])"
-          @click="selectEndpoint(index)"
-        >
-          <span :id="`${summaryId}-${index}`" :class="n('summary-label')" hidden>{{ summaryLabels[index] }}</span>
-          <span :class="n('summary-date')">{{ display.date }}</span>
-          <span v-if="showTime && display.time" :class="n('summary-time')">{{ display.time }}</span>
-        </button>
-      </template>
+    <div v-if="singleEndpoint" :class="n('summaries')">
+      <MpButton
+        v-for="(display, index) in summaryDisplays"
+        :key="index"
+        variant="text"
+        :aria-describedby="`${summaryId}-${index}`"
+        :aria-pressed="activeIndex === index"
+        :disabled="disabledParts()[index]"
+        :class="classes(n('summary'), [activeIndex === index, n('summary--active')])"
+        @click="selectEndpoint(index)"
+      >
+        <span :id="`${summaryId}-${index}`" :class="n('summary-label')" hidden>{{ summaryLabels[index] }}</span>
+        <span :class="n('summary-date')">{{ display.date }}</span>
+        <span v-if="showTime && display.time" :class="n('summary-time')">{{ display.time }}</span>
+      </MpButton>
     </div>
 
     <DateRangeQuickPanel v-if="quick?.open.value" />
@@ -62,9 +34,6 @@
       :class="classes(n('date-content'), [showTime && !byPart, n('date-content--with-time')])"
     >
       <div :class="n('date-main')">
-        <span v-if="byPart" :class="n('time-label')" aria-live="polite">{{
-          translate(activeIndex === 0 ? 'dateRangeStart' : 'dateRangeEnd')
-        }}</span>
         <template v-if="resolvedPresentation === 'picker' && !byPart">
           <div :class="n('column-labels')">
             <span v-for="label in dateColumnLabels" :key="label" :class="n('column-label')">{{ label }}</span>
@@ -103,9 +72,9 @@
           ref="calendar"
           :highlight-range="byPart"
           v-bind="datePickerBindingProps"
-          :range="!singleEndpoint"
-          :range-endpoint="singleEndpoint ? undefined : activeIndex === 1 ? 1 : 0"
-          :model-value="singleEndpoint ? calendarValues[activeIndex] : calendarValues"
+          range
+          :range-endpoint="activeIndex === 1 ? 1 : 0"
+          :model-value="calendarValues"
           :picker-value="pickerValue"
           :type="type"
           :empty-selection="singleEndpoint && !calendarValues[activeIndex]"
@@ -115,14 +84,10 @@
           :readonly="readonly || currentLocked"
           :elevation="false"
           @endpoint-candidate="handleCalendarEndpoint"
-          @change="singleEndpoint && handleCalendarEndpoint($event)"
           @update:picker-value="emitPickerViewport"
         />
       </div>
-      <div v-if="showTime && !byPart" :class="[n('quick-time'), customTimeFields && n('quick-time--fields')]">
-        <div v-if="customTimeFields" :class="n('column-labels')">
-          <span v-for="label in timeColumnLabels" :key="label" :class="n('column-label')">{{ label }}</span>
-        </div>
+      <div v-if="showTime && !byPart" :class="n('quick-time')">
         <mp-picker
           :key="`quick-${activeIndex}`"
           :class="n('quick-time-wheel')"
@@ -130,47 +95,51 @@
           :toolbar="false"
           :title="translate('timePickerHint')"
           :option-count="pickerBindingProps.optionCount ?? 7"
-          :disabled="
-            readonly ||
-            currentLocked ||
-            (customTimeFields ? timeColumns.some((column) => !column.length) : !quickTimeOptions.length)
-          "
-          :columns="customTimeFields ? timeColumns : [quickTimeColumns]"
-          :model-value="customTimeFields ? timePickerValue : quickTimeValue"
-          @change="customTimeFields ? handleTimePickerChange($event) : handleQuickTimeChange($event)"
+          :disabled="readonly || currentLocked || !quickTimeOptions.length"
+          :columns="[quickTimeColumns]"
+          :model-value="quickTimeValue"
+          @change="handleQuickTimeChange"
         />
       </div>
     </div>
 
     <div v-if="!quick?.open.value && showTime && focusKind === 'time'" :class="n('datetime-picker')">
-      <div
-        v-for="index in byPart ? [0, 1] : [activeIndex]"
-        :key="index"
-        :class="n('time-group')"
-        role="group"
-        :aria-label="summaryLabels[index]"
-      >
-        <span v-if="byPart" :class="n('time-label')">{{ summaryLabels[index] }}</span>
+      <PairedTimeWheel
+        v-if="byPart"
+        :column-labels="timeColumnLabels"
+        :endpoint-labels="summaryLabels"
+        :active-index="activeIndex"
+        :disabled="readonly"
+        :locked="disabledParts()"
+        :picker-columns="pairedTimeColumns"
+        :picker-value="pairedTimeValue"
+        :picker-binding-props="pickerBindingProps"
+        @activate="activeIndex = $event"
+        @change="handlePairedTimeChange"
+      />
+      <div v-else :class="n('time-group')" role="group" :aria-label="summaryLabels[activeIndex]">
         <div :class="n('column-labels')">
           <span v-for="label in timeColumnLabels" :key="label" :class="n('column-label')">{{ label }}</span>
         </div>
         <mp-picker
-          :key="`detail-${index}-${timeFields?.join()}`"
+          :key="`detail-${activeIndex}-${timeFields?.join()}`"
           :class="n('time-wheel')"
           v-bind="pickerBindingProps"
           :toolbar="false"
-          :disabled="readonly || disabledParts()[index]"
-          :columns="timeEditors[index].columns"
-          :model-value="timeEditors[index].value"
-          @change="handleTimePickerChange($event, index)"
+          :disabled="readonly || currentLocked"
+          :columns="timeColumns"
+          :model-value="timePickerValue"
+          @change="handleTimePickerChange($event)"
         />
       </div>
     </div>
 
     <TemporalCurrent
-      v-if="!quick?.open.value && !byPart"
+      v-if="!quick?.open.value"
       prefix="date-range-picker"
+      inline-time
       :label="summaryLabels[activeIndex]"
+      :short-label="shortLabels[activeIndex]"
       :date="summaryDisplays[activeIndex].date"
       :time="summaryDisplays[activeIndex].time"
       :show-time="showTime"
@@ -182,10 +151,12 @@
 </template>
 
 <script lang="ts">
+import MpButton from '../../button/base'
 import { computed, defineComponent, ref, shallowRef, watch, type PropType } from 'vue'
 import dayjs from 'dayjs'
 import { mergePickerFields, pickerFieldIndexes, timeFields } from '../../_components/picker-field/fields'
 import { useRangeDisabledParts, useRangeFieldIndex } from '../../_components/picker-field/mobile-range-field-context'
+import PairedTimeWheel from '../../_components/temporal-panel/PairedTimeWheel.vue'
 import TemporalCurrent from '../../_components/picker-field/TemporalCurrent.vue'
 import { navigateTemporalColumns } from '../../_utils/temporal-keyboard'
 import { dateWheelFieldIndexes, mergeDateWheelFields } from '../../date/date-wheel-fields'
@@ -208,6 +179,7 @@ import { useQuickTime } from '../../date/quick-time'
 import { useRangeQuickPanel } from '../../date/range-quick-selection'
 import type { DisabledTime } from '../../date/time-constraints'
 import { dateWheelOptions } from '../../date/wheel-options'
+import { usePickerRangeLabels } from '../../_components/picker-field/range-labels'
 import { injectLocaleProvider } from '../../locale-provider/provide'
 import { dateText as t } from '../../locale/date-text'
 import MpPicker from '../../picker/base'
@@ -220,10 +192,17 @@ const { name, n, classes } = createNamespace('date-range-picker')
 type CalendarSummary = Pick<InstanceType<typeof CalendarContent>, 'showDateSummary'>
 export default defineComponent({
   name,
-  components: { MpPicker, CalendarContent, CalendarViewport, TemporalCurrent, DateRangeQuickPanel },
+  components: {
+    MpButton,
+    PairedTimeWheel,
+    MpPicker,
+    CalendarContent,
+    CalendarViewport,
+    TemporalCurrent,
+    DateRangeQuickPanel,
+  },
   props: {
     ...props,
-    endpointEditor: Boolean,
     calendarLocale: String,
     currentDate: String,
     rangeDisabledTime: Array as PropType<DisabledTime[]>,
@@ -246,17 +225,8 @@ export default defineComponent({
         }
       },
     )
-    const groupingModes = ['endpoint', 'part'] as const
-    const viewKinds = ['date', 'time'] as const
-    const grouping = ref<(typeof groupingModes)[number]>('endpoint')
-    const byPart = computed(() => props.showTime && grouping.value === 'part')
-    const singleEndpoint = computed(() => props.endpointEditor && !byPart.value)
-    function setGrouping(mode: (typeof groupingModes)[number]) {
-      grouping.value = mode
-      if (quick) {
-        quick.open.value = false
-      }
-    }
+    const byPart = computed(() => props.rangeGrouping === 'part')
+    const singleEndpoint = computed(() => props.rangeGrouping === 'endpoint')
     const calendar = shallowRef<CalendarSummary>()
     const summaryId = useId()
     const resolvedPresentation = computed(() => (props.presentation === 'picker' ? 'picker' : 'calendar'))
@@ -264,12 +234,13 @@ export default defineComponent({
     const endpointValues = computed(() => [0, 1].map((index) => props.modelValue[index] || ''))
     const pendingEndTime = ref('')
     watch(
-      () => [byPart.value, focusKind.value, ...endpointValues.value] as const,
+      () => [byPart.value, ...endpointValues.value] as const,
       () => {
         if (byPart.value && focusKind.value === 'date') {
           activeIndex.value = endpointValues.value[0] && !endpointValues.value[1] ? 1 : disabledParts()[0] ? 1 : 0
         }
       },
+      { immediate: true },
     )
     const currentValue = computed(() => endpointValues.value[activeIndex.value] || fallbackValue())
     const currentDisplay = computed(() => splitDateTimeDisplay(currentValue.value, true))
@@ -327,7 +298,6 @@ export default defineComponent({
     )
     const dateColumns = computed(() => dateFieldIndexes.value.map((index) => allDateColumns.value[index]))
     const timeFieldIndexes = computed(() => pickerFieldIndexes(props.timeFields, timeFields, [0, 1, 2]))
-    const customTimeFields = computed(() => props.timeFields !== undefined)
     const timeColumnLabels = computed(() => {
       const labels = [
         translate('datePickerColumnHour'),
@@ -354,6 +324,22 @@ export default defineComponent({
         }
       }),
     )
+    const pairedTimeValue = computed(() => timeEditors.value.flatMap((editor) => editor.value))
+    const pairedTimeColumns = computed(() =>
+      timeEditors.value.flatMap((editor, index) =>
+        disabledParts()[index] ? editor.value.map((value) => [{ text: value, value }]) : editor.columns,
+      ),
+    )
+    function handlePairedTimeChange(values: (string | number)[]) {
+      const count = timeFieldIndexes.value.length
+      for (const [index, editor] of timeEditors.value.entries()) {
+        const next = values.slice(index * count, (index + 1) * count)
+        if (!disabledParts()[index] && next.some((value, column) => value !== editor.value[column])) {
+          handleTimePickerChange(next, index)
+          return
+        }
+      }
+    }
     const timeColumns = computed(() => timeEditors.value[activeIndex.value].columns)
     const timePickerValue = computed(() => timeEditors.value[activeIndex.value].value)
     const {
@@ -363,6 +349,7 @@ export default defineComponent({
     } = useQuickTime(
       computed(() => currentDisplay.value.time),
       currentTimeRules,
+      handleQuickTimeChange,
     )
     function emitPickerViewport(value: string | string[]) {
       // The inner calendar emits dates; the range owner validates datetime viewports.
@@ -381,7 +368,7 @@ export default defineComponent({
       emit('update:pickerValue', values.map(viewport))
     }
     function navigateToEndpoint() {
-      if (resolvedPresentation.value === 'picker' || !endpointValues.value[activeIndex.value]) {
+      if ((resolvedPresentation.value === 'picker' && !byPart.value) || !endpointValues.value[activeIndex.value]) {
         return
       }
       calendar.value?.showDateSummary()
@@ -414,7 +401,7 @@ export default defineComponent({
         navigateToEndpoint()
       }
     }
-    function updateEndpoint(value: string, restartRange = false) {
+    function updateEndpoint(value: string, part: 'date' | 'time', restartRange = false) {
       if (props.readonly || currentLocked.value) {
         return
       }
@@ -427,7 +414,7 @@ export default defineComponent({
       if (disabledParts().some((locked, index) => locked && next[index] !== endpointValues.value[index])) {
         return
       }
-      emit('update:modelValue', next)
+      emit('update:modelValue', next, byPart.value ? part : undefined)
       emit('change', next)
     }
     function handleViewportEndpoint(date: string | string[]) {
@@ -447,7 +434,7 @@ export default defineComponent({
         byPart.value && activeIndex.value === 1 && !endpointValues.value[1]
           ? pendingEndTime.value || currentDisplay.value.time
           : currentDisplay.value.time
-      updateEndpoint(props.showTime ? combineDateAndTime(date, time, true) : date, restart)
+      updateEndpoint(props.showTime ? combineDateAndTime(date, time, true) : date, 'date', restart)
     }
     function handleDatePickerChange(values: (string | number)[]) {
       const parts = mergeDateWheelFields(
@@ -469,6 +456,7 @@ export default defineComponent({
           joinTimeParts(mergePickerFields(parts, timeFieldIndexes.value, values), true),
           true,
         ),
+        'time',
       )
     }
     function handleQuickTimeChange(values: (string | number)[]) {
@@ -476,7 +464,7 @@ export default defineComponent({
       if (!quickTimeOptions.value.some((option) => option.value === time)) {
         return
       }
-      handleTimePickerChange([...time.split(':'), '00'])
+      updateEndpoint(combineDateAndTime(currentDisplay.value.date, time + ':00', true), 'time')
     }
     return {
       onColumnsKeydown: (event: KeyboardEvent) => navigateTemporalColumns(event, '.mp-picker__column[role=listbox]'),
@@ -488,18 +476,17 @@ export default defineComponent({
       activeIndex,
       currentLocked,
       disabledParts,
-      groupingModes,
-      viewKinds,
-      grouping,
       byPart,
       singleEndpoint,
-      setGrouping,
-      timeEditors,
+      pairedTimeValue,
+      pairedTimeColumns,
+      handlePairedTimeChange,
       focusKind,
       calendar,
       summaryId,
       summaryDisplays,
       summaryLabels,
+      shortLabels: usePickerRangeLabels(() => 'time'),
       resolvedPresentation,
       calendarValues,
       currentDisabledDate,
@@ -509,7 +496,6 @@ export default defineComponent({
       dateColumns,
       datePickerValue,
       timeColumnLabels,
-      customTimeFields,
       timeColumns,
       timePickerValue,
       quickTimeOptions,

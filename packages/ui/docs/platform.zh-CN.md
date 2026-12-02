@@ -132,4 +132,4 @@ npx webpack --config webpack.config.cjs
 - 合并到已有工程时保留其入口、输出、扩展名和其他 loader/plugin。前缀 alias 不能替代所有 `exports`；若使用 `package.json` 或 Maple 的 `json/*`、`highlight/*` 等导出，需要按安装版本另配映射。
 - 这份配置只验证了上述最小应用；不构成 Webpack 4 的持续兼容承诺，也不提供旧浏览器运行时 API polyfill、CSS 降级或所有组件行为的保证。
 
-[LLM documentation](#/zh-CN/llms) · [Cedar](https://cedar.show) · [Maple](https://maple.show)
+[LLM documentation](/zh-CN/llms/) · [Cedar](https://cedar.show) · [Maple](https://maple.show)

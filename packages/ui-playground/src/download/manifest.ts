@@ -7,7 +7,7 @@ interface DownloadManifest {
 
 export function createDownloadManifest(
   template: DownloadManifest,
-  selected: { mapleVersion?: string; vueVersion?: string; typescriptVersion?: string },
+  selected: { mapleVersion?: string; vueVersion?: string },
   current: { mapleVersion: string; vueVersion: string; typescriptVersion: string },
 ) {
   const mapleVersion =
@@ -17,7 +17,7 @@ export function createDownloadManifest(
     private: true,
     devDependencies: {
       ...template.devDependencies,
-      typescript: selected.typescriptVersion || current.typescriptVersion,
+      typescript: current.typescriptVersion,
     },
     dependencies: {
       ...template.dependencies,

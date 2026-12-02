@@ -9,7 +9,9 @@ for (const [type, initial, next, expected, count] of [
   ['date', ['2026-10-20', '2026-10-25'], ['2026', '10', '21', '2026', '10', '26'], ['2026-10-21', '2026-10-26'], 3],
 ]) {
   it(`edits the selected ${type} endpoint from the summary`, async () => {
-    const wrapper = mount(DateRangePicker, { props: { type, modelValue: initial, presentation: 'picker' } })
+    const wrapper = mount(DateRangePicker, {
+      props: { rangeGrouping: 'endpoint', type, modelValue: initial, presentation: 'picker' },
+    })
     try {
       await wrapper.findAll('.mp-date-range-picker__summary')[1].trigger('click')
       const picker = wrapper.getComponent(Picker)
@@ -29,6 +31,7 @@ for (const [type, initial, next, expected, count] of [
 it('preserves a locked date and applies each endpoint date rule independently', async () => {
   const wrapper = mount(DateRangePicker, {
     props: {
+      rangeGrouping: 'endpoint',
       presentation: 'picker',
       modelValue: ['2026-10-20', '2026-10-25'],
       disabled: [true, false],

@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { browserProfile, contextOptions } from '@sparknest/vuepress-plugins-vue/quality/browser/compatibility.mjs'
+import { touchDrag } from '@sparknest/vuepress-plugins-vue/quality/browser/touch.mjs'
 import { chromium, devices, firefox, webkit } from 'playwright'
-import { browserProfile, contextOptions } from '../../../design-ui/browser/compatibility.mjs'
-import { touchDrag } from '../../../design-ui/browser/touch.mjs'
 
-const url = new URL('/mobile.html#/table?language=zh-CN', process.env.MAPLE_DOCS_URL ?? 'http://localhost:8080').href
+const url = new URL('/zh-CN/table/', process.env.MAPLE_DOCS_URL ?? 'http://localhost:8080').href
 
 async function settle(page) {
   await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))

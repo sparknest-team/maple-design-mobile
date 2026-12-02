@@ -162,14 +162,6 @@
       "initial": "{}"
     },
     {
-      "name": "date-range-picker-props",
-      "description": "透传给 mp-date-range-picker",
-      "type": "DateRangePickerOptions",
-      "defaultValue": "() => ({})",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
       "name": "popup-props",
       "description": "透传给弹窗的属性",
       "type": "Partial\\<PopupProps\\>",

@@ -33,12 +33,13 @@ export function dateFieldAdapter(range: boolean, renderer?: Component): FieldPre
               ref: referenceRef,
               class: ['mp-date-range', attrs.class],
               texts: [0, 1].map((index) => formatDateValue(value?.[index], props)),
-              placeholder: Array.isArray(props.placeholder) ? props.placeholder[0] : props.placeholder,
+              placeholder: Array.isArray(props.placeholder)
+                ? props.placeholder[0]
+                : (props.placeholder ?? t('dateRangePlaceholder')),
+              singleEmptyReference: !open && !Array.isArray(props.placeholder),
               placeholders: Array.isArray(props.placeholder)
                 ? props.placeholder
-                : typeof props.placeholder === 'string'
-                  ? [props.placeholder, props.placeholder]
-                  : [t('dateRangeStart'), t('dateRangeEnd')],
+                : [t('dateRangeStart'), t('dateRangeEnd')],
               range: true,
               openTriggerTarget: props.openTriggerTarget,
               separator: props.separator,

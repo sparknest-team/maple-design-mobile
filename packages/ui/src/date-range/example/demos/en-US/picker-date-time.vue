@@ -27,6 +27,7 @@ const picker = ref(['2025-01-15 10:29', '2025-01-16 11:29'])
     :time-fields="['hour', 'minute']"
     format="YYYY-MM-DD HH:mm"
     value-format="YYYY-MM-DD HH:mm"
+    range-grouping="endpoint"
     presentation="picker"
   />
 </template>

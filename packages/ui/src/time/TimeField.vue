@@ -3,6 +3,7 @@
     v-bind="$attrs"
     ref="content"
     :field-props="fieldProps"
+    :picker="picker"
     :range="range"
     :root-class="rootClass"
     :state="state"
@@ -12,7 +13,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, type PropType } from 'vue'
+import { computed, ref, type Component, type PropType } from 'vue'
 import { provideRangeField } from '../_components/picker-field/range-field-context'
 import { useFieldOpen } from '../_components/picker-field/use-field-open'
 import { cloneFieldValue, useFieldValue } from '../_components/picker-field/use-field-value'
@@ -30,6 +31,7 @@ import { useTimeFieldController } from './use-time-field-controller'
 
 defineOptions({ name: createNamespace('time-field').name, inheritAttrs: false })
 const props = defineProps({
+  picker: { type: Object as PropType<Component>, required: true },
   fieldProps: { type: Object as PropType<TimeFieldProps>, required: true },
   range: Boolean,
   rootClass: String,

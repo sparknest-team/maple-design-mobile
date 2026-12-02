@@ -743,7 +743,7 @@ VerificationCode 的公开变量 `--{p}-verification-code-cell-height`、`cell-m
 
 这些入口此前有声明但没有真实消费；现在局部覆盖会生效。普通错误提示文字仍使用 field-error-color，不因某个变体边框定制而跟着变化。禁用底线从错误的“文字禁用色”定义改为“弱边框”语义，默认渲染延续原有禁用边框颜色。公开 Token 的有效性必须同时验证声明、选择器消费和覆盖结果，不能只对齐名字。
 
-逐变量名称、值与消费位置见[组件 CSS 变量参考](#/zh-CN/designTokenReference)。
+逐变量名称、值与消费位置见[组件 CSS 变量参考](/zh-CN/designTokenReference/)。
 
 ## 完整收尾后的设计规则
 

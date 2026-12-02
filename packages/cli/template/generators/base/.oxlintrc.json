@@ -1,0 +1,5 @@
+{
+  "plugins": ["typescript", "vue"],
+  "categories": { "correctness": "error" },
+  "ignorePatterns": ["lib/**", "es/**", "umd/**", "site/**", "highlight/**", "types/**", "types-generated/**", ".maple/**", "docs/.vuepress/.*/**"]
+}

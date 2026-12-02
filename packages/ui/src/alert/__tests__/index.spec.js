@@ -26,17 +26,19 @@ describe('alert props', () => {
     })
   })
 
-  test('default type hides built-in icon', () => {
+  test('default status shows built-in icon', () => {
     const wrapper = mount(VarAlert, { props: { status: 'default' } })
-    expect(wrapper.find('.mp-alert__icon').exists()).toBe(false)
+    expect(wrapper.find('.mp-alert__icon svg').exists()).toBe(true)
   })
 
-  test('default type shows custom icon slot', () => {
+  test('showIcon controls the custom icon for default status', async () => {
     const wrapper = mount(VarAlert, {
       props: { status: 'default' },
       slots: { icon: '<i class="custom-icon" />' },
     })
     expect(wrapper.find('.mp-alert__icon .custom-icon').exists()).toBe(true)
+    await wrapper.setProps({ showIcon: false })
+    expect(wrapper.find('.mp-alert__icon').exists()).toBe(false)
   })
 
   test('showIcon=false hides icon', () => {

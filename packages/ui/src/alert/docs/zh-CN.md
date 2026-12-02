@@ -16,6 +16,8 @@
 
 ### 外观配置对比
 
+标题和正文分别使用主、次文本色，状态图标和 outline 描边使用强调色。standard 与 tonal 沿用 Section 的浅底色。content 变量同时控制根容器继承色，关闭图标及未显式设色的操作内容跟随它。Maple 暗色继承同一套颜色，但保留原有几何覆盖（内边距 16px、图标 22px、图标/关闭间距 12px、正文行高 1.5）。color 仅改背景，调用方须同时验证前景对比度。CSS 变量表列出 :root 默认值，不含主题覆盖值。
+
 选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。可切换其他配置检查组合效果；输入类预览共享一个值。
 
 <details>
@@ -31,7 +33,7 @@
 
 #### 类型
 
-`status` 可选值：`info` / `success` / `warning` / `danger` / `default`。`default` 不显示内置图标。
+`status` 可选值：`info` / `success` / `warning` / `danger` / `default`。所有状态默认显示图标；可用 `:show-icon="false"` 隐藏，或用 `#icon` 自定义。
 
 </details>
 
@@ -185,9 +187,7 @@ import type { AlertInstance, AlertProps, AlertStatus, AlertVariant } from 'ui'
 
 ## CSS Variables
 
-参见 `style/token.less` 中 `:root` 下的 `--mp-alert-*` 变量。所有变量统一以 `--mp-alert-` 前缀，可通过 [ThemeProvider 组件](#/zh-CN/theme-provider) 进行样式定制。
-
-彩色标题、正文、图标及 outline 描边使用可读 system content。standard 与 tonal 使用同一第 1 阶浅底，前者额外带弱装饰描边；默认标题为 content-primary，正文、图标为 content-secondary。content 变量同时控制根容器继承色，关闭图标及未显式设色的操作内容跟随它。Maple 暗色继承同一套颜色，但保留原有几何覆盖（内边距 16px、图标 22px、图标/关闭间距 12px、正文行高 1.5）。color 仅改背景，调用方须同时验证前景对比度。下表为 :root 默认值，不是主题覆盖值。
+参见 `style/token.less` 中 `:root` 下的 `--mp-alert-*` 变量。所有变量统一以 `--mp-alert-` 前缀，可通过 [ThemeProvider 组件](/zh-CN/theme-provider/) 进行样式定制。
 
 <!-- component-css-variables:start -->
 
@@ -209,76 +209,76 @@ import type { AlertInstance, AlertProps, AlertStatus, AlertVariant } from 'ui'
 | `--mp-alert-icon-size` | `16px` | `font-size` |
 | `--mp-alert-line-height` | `1.5715` | `line-height` |
 | `--mp-alert-line-height-title` | `1.5` | `line-height` |
-| `--mp-alert-outline-danger-border` | `var(--mp-sys-color-content-danger)` | `border-color` |
-| `--mp-alert-outline-danger-content` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-alert-outline-danger-icon` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-alert-outline-danger-title` | `var(--mp-sys-color-content-danger)` | `color` |
+| `--mp-alert-outline-danger-border` | `var(--mp-sys-color-status-danger)` | `border-color` |
+| `--mp-alert-outline-danger-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-outline-danger-icon` | `var(--mp-sys-color-status-danger)` | `color` |
+| `--mp-alert-outline-danger-title` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-alert-outline-default-border` | `var(--mp-sys-color-border-default)` | `border-color` |
 | `--mp-alert-outline-default-content` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-outline-default-icon` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-outline-default-title` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-alert-outline-info-border` | `var(--mp-sys-color-content-info)` | `border-color` |
-| `--mp-alert-outline-info-content` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-alert-outline-info-icon` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-alert-outline-info-title` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-alert-outline-success-border` | `var(--mp-sys-color-content-success)` | `border-color` |
-| `--mp-alert-outline-success-content` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-alert-outline-success-icon` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-alert-outline-success-title` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-alert-outline-warning-border` | `var(--mp-sys-color-content-warning)` | `border-color` |
-| `--mp-alert-outline-warning-content` | `var(--mp-sys-color-content-warning)` | `color` |
-| `--mp-alert-outline-warning-icon` | `var(--mp-sys-color-content-warning)` | `color` |
-| `--mp-alert-outline-warning-title` | `var(--mp-sys-color-content-warning)` | `color` |
+| `--mp-alert-outline-info-border` | `var(--mp-sys-color-status-info)` | `border-color` |
+| `--mp-alert-outline-info-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-outline-info-icon` | `var(--mp-sys-color-status-info)` | `color` |
+| `--mp-alert-outline-info-title` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-alert-outline-success-border` | `var(--mp-sys-color-status-success)` | `border-color` |
+| `--mp-alert-outline-success-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-outline-success-icon` | `var(--mp-sys-color-status-success)` | `color` |
+| `--mp-alert-outline-success-title` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-alert-outline-warning-border` | `var(--mp-sys-color-status-warning)` | `border-color` |
+| `--mp-alert-outline-warning-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-outline-warning-icon` | `var(--mp-sys-color-status-warning)` | `color` |
+| `--mp-alert-outline-warning-title` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-alert-padding-horizontal` | `var(--mp-sys-space-6)` | `padding` |
 | `--mp-alert-padding-horizontal-with-title` | `var(--mp-sys-space-6)` | `padding` |
 | `--mp-alert-padding-vertical` | `var(--mp-sys-space-4)` | `padding` |
 | `--mp-alert-padding-vertical-with-title` | `var(--mp-sys-space-6)` | `padding` |
-| `--mp-alert-standard-danger-bg` | `rgb(var(--mp-danger-1))` | `background-color` |
+| `--mp-alert-standard-danger-bg` | `color-mix(in srgb, rgb(var(--mp-danger-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
 | `--mp-alert-standard-danger-border` | `rgb(var(--mp-danger-3))` | `border-color` |
-| `--mp-alert-standard-danger-content` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-alert-standard-danger-icon` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-alert-standard-danger-title` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-alert-standard-default-bg` | `var(--mp-color-fill-2)` | `background-color` |
+| `--mp-alert-standard-danger-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-standard-danger-icon` | `var(--mp-sys-color-status-danger)` | `color` |
+| `--mp-alert-standard-danger-title` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-alert-standard-default-bg` | `color-mix(in srgb, var(--mp-sys-color-surface-muted) 60%, var(--mp-sys-color-surface-default))` | `background-color` |
 | `--mp-alert-standard-default-border` | `var(--mp-sys-color-border-default)` | `border-color` |
 | `--mp-alert-standard-default-content` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-standard-default-icon` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-standard-default-title` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-alert-standard-info-bg` | `rgb(var(--mp-blue-1))` | `background-color` |
+| `--mp-alert-standard-info-bg` | `color-mix(in srgb, rgb(var(--mp-blue-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
 | `--mp-alert-standard-info-border` | `rgb(var(--mp-blue-3))` | `border-color` |
-| `--mp-alert-standard-info-content` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-alert-standard-info-icon` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-alert-standard-info-title` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-alert-standard-success-bg` | `rgb(var(--mp-success-1))` | `background-color` |
+| `--mp-alert-standard-info-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-standard-info-icon` | `var(--mp-sys-color-status-info)` | `color` |
+| `--mp-alert-standard-info-title` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-alert-standard-success-bg` | `color-mix(in srgb, rgb(var(--mp-success-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
 | `--mp-alert-standard-success-border` | `rgb(var(--mp-success-3))` | `border-color` |
-| `--mp-alert-standard-success-content` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-alert-standard-success-icon` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-alert-standard-success-title` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-alert-standard-warning-bg` | `rgb(var(--mp-warning-1))` | `background-color` |
+| `--mp-alert-standard-success-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-standard-success-icon` | `var(--mp-sys-color-status-success)` | `color` |
+| `--mp-alert-standard-success-title` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-alert-standard-warning-bg` | `color-mix(in srgb, rgb(var(--mp-warning-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
 | `--mp-alert-standard-warning-border` | `rgb(var(--mp-warning-3))` | `border-color` |
-| `--mp-alert-standard-warning-content` | `var(--mp-sys-color-content-warning)` | `color` |
-| `--mp-alert-standard-warning-icon` | `var(--mp-sys-color-content-warning)` | `color` |
-| `--mp-alert-standard-warning-title` | `var(--mp-sys-color-content-warning)` | `color` |
-| `--mp-alert-title-margin-bottom` | `var(--mp-sys-space-2)` | `margin-bottom` |
-| `--mp-alert-tonal-danger-bg` | `rgb(var(--mp-danger-1))` | `background-color` |
-| `--mp-alert-tonal-danger-content` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-alert-tonal-danger-icon` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-alert-tonal-danger-title` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-alert-tonal-default-bg` | `var(--mp-color-fill-2)` | `background-color` |
+| `--mp-alert-standard-warning-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-standard-warning-icon` | `var(--mp-sys-color-status-warning)` | `color` |
+| `--mp-alert-standard-warning-title` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-alert-title-margin-bottom` | `var(--mp-sys-space-2)` | `margin-top` |
+| `--mp-alert-tonal-danger-bg` | `color-mix(in srgb, rgb(var(--mp-danger-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
+| `--mp-alert-tonal-danger-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-tonal-danger-icon` | `var(--mp-sys-color-status-danger)` | `color` |
+| `--mp-alert-tonal-danger-title` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-alert-tonal-default-bg` | `color-mix(in srgb, var(--mp-sys-color-surface-muted) 60%, var(--mp-sys-color-surface-default))` | `background-color` |
 | `--mp-alert-tonal-default-content` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-tonal-default-icon` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-tonal-default-title` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-alert-tonal-info-bg` | `rgb(var(--mp-blue-1))` | `background-color` |
-| `--mp-alert-tonal-info-content` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-alert-tonal-info-icon` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-alert-tonal-info-title` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-alert-tonal-success-bg` | `rgb(var(--mp-success-1))` | `background-color` |
-| `--mp-alert-tonal-success-content` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-alert-tonal-success-icon` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-alert-tonal-success-title` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-alert-tonal-warning-bg` | `rgb(var(--mp-warning-1))` | `background-color` |
-| `--mp-alert-tonal-warning-content` | `var(--mp-sys-color-content-warning)` | `color` |
-| `--mp-alert-tonal-warning-icon` | `var(--mp-sys-color-content-warning)` | `color` |
-| `--mp-alert-tonal-warning-title` | `var(--mp-sys-color-content-warning)` | `color` |
+| `--mp-alert-tonal-info-bg` | `color-mix(in srgb, rgb(var(--mp-blue-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
+| `--mp-alert-tonal-info-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-tonal-info-icon` | `var(--mp-sys-color-status-info)` | `color` |
+| `--mp-alert-tonal-info-title` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-alert-tonal-success-bg` | `color-mix(in srgb, rgb(var(--mp-success-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
+| `--mp-alert-tonal-success-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-tonal-success-icon` | `var(--mp-sys-color-status-success)` | `color` |
+| `--mp-alert-tonal-success-title` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-alert-tonal-warning-bg` | `color-mix(in srgb, rgb(var(--mp-warning-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
+| `--mp-alert-tonal-warning-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-tonal-warning-icon` | `var(--mp-sys-color-status-warning)` | `color` |
+| `--mp-alert-tonal-warning-title` | `var(--mp-sys-color-content-primary)` | `color` |
 
 </div>
 

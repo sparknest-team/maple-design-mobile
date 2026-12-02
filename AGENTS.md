@@ -12,6 +12,14 @@
 3. **[docs/practices/ai-collaboration.md](docs/practices/ai-collaboration.md)** —— AI 协作 / 入口文件机制说明（什么时候该更新哪个文件）。
 4. **[CHECKLIST.md](CHECKLIST.md)** —— 组件清单。
 
+## 页面按钮与双语 Demo
+
+- 文档示例模板直接使用 `<mp-button>`、`<mp-date-range>` 等带前缀的 kebab-case 标签，由文档站 resolver 自动导入。脚本只显式导入实际使用的组合式或函数式 API 与类型。
+
+- 页面和公开 Demo 的按钮使用本库的 `MpButton`（`<mp-button>`）。新增面板操作也复用 Button，并保留键盘操作、禁用状态和可访问名称。
+- 每次新增或修改 Demo，先从中英文 Markdown 定位对应示例，同步更新交互、属性、初始数据和界面状态。界面文案和 ARIA 文案分别写成当前语言。
+- 验收两种语言页面展示和复制出的完整 Vue 代码；复制后应能在已安装组件库的普通项目中运行。移动预览入口也要能打开对应语言的示例。
+
 ## 项目结构速览
 
 ```

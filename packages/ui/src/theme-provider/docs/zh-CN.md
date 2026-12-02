@@ -4,7 +4,7 @@ redirectTo: /zh-CN/themes/
 
 # ThemeProvider
 
-预设、局部主题、弹层继承与完整 ThemeProvider API 统一见[主题定制](#/zh-CN/themes)。
+预设、局部主题、弹层继承与完整 ThemeProvider API 统一见[主题定制](/zh-CN/themes/)。
 
 ## 基础示例
 

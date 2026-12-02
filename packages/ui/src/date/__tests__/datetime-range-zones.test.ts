@@ -68,6 +68,7 @@ it.each(['line', 'scroll'] as const)(
     const initial = [Date.parse('2026-10-31T14:30:00Z'), Date.parse('2026-11-02T15:00:00Z')]
     const owner = mount(DateRangePicker, {
       props: {
+        rangeGrouping: 'endpoint',
         modelValue: initial,
         valueFormat: 'timestamp',
         timeZone: 'America/New_York',
@@ -79,7 +80,7 @@ it.each(['line', 'scroll'] as const)(
       },
     })
     await flushPromises()
-    expect(owner.findComponent(CalendarViewport).props('rangeEndpoint')).toBe(1)
+    expect(owner.findComponent(CalendarViewport).props('range')).toBe(false)
     expect(owner.find('.mp-date-range-picker__quick-time').exists()).toBe(true)
     owner.findComponent(CalendarViewport).vm.$emit('select', '2026-11-03')
     await flushPromises()
@@ -89,7 +90,7 @@ it.each(['line', 'scroll'] as const)(
     expect(owner.emitted('update:modelValue')).toBeUndefined()
     await owner.findAll('.mp-date-range-picker__summary')[0].trigger('click')
     expect(owner.findAll('.mp-date-range-picker__summary')[0].attributes('disabled')).toBeDefined()
-    expect(owner.findComponent(CalendarViewport).props('rangeEndpoint')).toBe(1)
+    expect(owner.findComponent(CalendarViewport).props('range')).toBe(false)
     expect((owner.emitted('select')?.at(-1)?.[0] as number[])[0]).toBe(initial[0])
     await owner
       .findAll('button')
@@ -110,6 +111,7 @@ it('preserves a locked second-fold timestamp and hidden milliseconds when anothe
   ])
   const owner = mount(DateRangePicker, {
     props: {
+      rangeGrouping: 'endpoint',
       ...options,
       modelValue: initial,
       disabled: [true, false],
@@ -136,6 +138,7 @@ it.each(['line', 'scroll'] as const)(
     const initial = [Date.parse('2026-10-31T14:30:00Z'), Date.parse('2026-11-02T15:00:00Z')]
     const owner = mount(DateRangePicker, {
       props: {
+        rangeGrouping: 'endpoint',
         modelValue: initial,
         valueFormat: 'timestamp',
         timeZone: 'America/New_York',
@@ -146,7 +149,7 @@ it.each(['line', 'scroll'] as const)(
       },
     })
     await flushPromises()
-    expect(owner.findComponent(CalendarViewport).props('rangeEndpoint')).toBe(1)
+    expect(owner.findComponent(CalendarViewport).props('range')).toBe(false)
     owner.findComponent(CalendarViewport).vm.$emit('select', '2026-11-03')
     await flushPromises()
     expect(owner.emitted('select')?.at(-1)?.[0]).toEqual([initial[0], Date.parse('2026-11-03T05:00:00Z')])

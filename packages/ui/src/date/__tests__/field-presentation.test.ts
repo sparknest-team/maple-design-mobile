@@ -15,7 +15,12 @@ describe('mobile date presentation ownership', () => {
       const global = { stubs: { Trigger: Surface, MpTrigger: Surface, teleport: true } }
       const wrapper = range
         ? mount(DateRange, {
-            props: { defaultOpen: true, modelValue: ['2025-01-15', '2025-01-20'], dateRangePickerProps: nested },
+            props: {
+              rangeGrouping: 'endpoint',
+              defaultOpen: true,
+              modelValue: ['2025-01-15', '2025-01-20'],
+              ...nested,
+            },
             global,
           })
         : mount(DateInput, { props: { defaultOpen: true, modelValue: '2025-01-15', datePickerProps: nested }, global })
@@ -39,7 +44,7 @@ describe('mobile date presentation ownership', () => {
       const nested = { presentation: 'calendar' as const, dayStartOfWeek: 1 as const }
       const global = { stubs: { DatePanel: Panel, Trigger: Surface, MpTrigger: Surface, teleport: true } }
       const wrapper = range
-        ? mount(DateRange, { props: { defaultOpen: true, dateRangePickerProps: nested }, global })
+        ? mount(DateRange, { props: { rangeGrouping: 'endpoint', defaultOpen: true, ...nested }, global })
         : mount(DateInput, { props: { defaultOpen: true, datePickerProps: nested }, global })
       wrappers.push(wrapper)
       expect(wrapper.getComponent(Panel).props('options').presentation).toBe('calendar')

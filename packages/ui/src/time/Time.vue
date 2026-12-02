@@ -3,6 +3,7 @@
     v-bind="$attrs"
     ref="field"
     :field-props="props"
+    :picker="TimePicker"
     :root-class="n()"
     @update:model-value="emit('update:modelValue', $event)"
     @update:open="emit('update:open', $event)"
@@ -20,6 +21,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import TimePicker from './TimePicker.vue'
 import { createNamespace } from '../utils/components'
 import { props as timeProps } from './props'
 import type { TimeEmits } from './public-types'

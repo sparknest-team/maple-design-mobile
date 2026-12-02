@@ -46,13 +46,6 @@ jobs:
             await resolve({ github, context, core });
       - uses: actions/checkout@v4
         with:
-          repository: sparknest-team/design-ui
-          path: design-ui
-          ref: ${{ fromJSON(steps.linked.outputs.refs)['design-ui'] }}
-          token: ${{ secrets.DESIGN_SYSTEM_CI_TOKEN || github.token }}
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
           repository: sparknest-team/cedar-design-web
           path: cedar-design-web
           ref: ${{ fromJSON(steps.linked.outputs.refs)['cedar-design-web'] }}
@@ -68,19 +61,11 @@ jobs:
           cache-dependency-path: |
             maple-design-mobile/pnpm-lock.yaml
             cedar-design-web/pnpm-lock.yaml
-            design-ui/pnpm-lock.yaml
-      - run: corepack pnpm install --frozen-lockfile
-        working-directory: design-ui
       - run: pnpm install --frozen-lockfile
         working-directory: cedar-design-web
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium firefox webkit
-        if: github.event_name == 'merge_group'
-      - run: pnpm exec playwright install --with-deps chromium
-        if: github.event_name != 'merge_group'
-      - run: node ../design-ui/bin/ci-toolchain-check.mjs
-      - run: node ../design-ui/bin/case-paths-check.mjs
-      - run: node --test ../design-ui/bin/ci-contract.test.mjs ../design-ui/bin/ci-toolchain-check.test.mjs ../design-ui/bin/shared-source-contract.test.mjs ../design-ui/bin/case-paths-check.test.mjs ../design-ui/packages/ui-build/test/environment.test.mjs ../design-ui/browser/inventory.test.mjs ../design-ui/browser/navigation.test.mjs ../design-ui/browser/compatibility.test.mjs ../design-ui/browser/native-acceptance.test.mjs
+      - run: pnpm exec ui-build-check ci-toolchain-check
+      - run: pnpm exec ui-build-check case-paths-check
       - name: Check changeset coverage
         if: steps.linked.outputs.pr != '' && steps.linked.outputs.release != 'true'
         run: pnpm exec changeset status --since=origin/main
@@ -111,9 +96,6 @@ jobs:
       - name: spec:check
         if: github.event_name != 'merge_group'
         run: pnpm quality:fast --only spec:check
-      - name: check:style-vars
-        if: github.event_name != 'merge_group'
-        run: pnpm quality:fast --only check:style-vars
       - name: check:dev-boundary
         if: github.event_name != 'merge_group'
         run: pnpm quality:fast --only check:dev-boundary
@@ -150,13 +132,6 @@ jobs:
       - name: check:published-environment
         if: github.event_name != 'merge_group'
         run: pnpm quality:fast --only check:published-environment
-      - name: check:docs-components
-        if: github.event_name != 'merge_group'
-        run: pnpm quality:fast --only check:docs-components
-        env:
-          DOCS_COMPONENTS_BASE: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
-          DOCS_COMPONENTS_PR: ${{ steps.linked.outputs.pr }}
-          DOCS_COMPONENTS_LINKS: ${{ steps.linked.outputs.links }}
       - run: pnpm quality
         if: github.event_name == 'merge_group'
       - name: Verify linked PRs stayed unchanged
@@ -174,12 +149,6 @@ jobs:
           name: ci-linked-prs-maple-design-mobile
           path: ${{ runner.temp }}/linked-prs.json
           if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: maple-design-mobile-production-browser
-          path: maple-design-mobile/artifacts/docs-components
-          if-no-files-found: warn
   test-shards:
     runs-on: ubuntu-latest
     strategy:
@@ -208,13 +177,6 @@ jobs:
             await resolve({ github, context, core });
       - uses: actions/checkout@v4
         with:
-          repository: sparknest-team/design-ui
-          path: design-ui
-          ref: ${{ fromJSON(steps.linked.outputs.refs)['design-ui'] }}
-          token: ${{ secrets.DESIGN_SYSTEM_CI_TOKEN || github.token }}
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
           repository: sparknest-team/cedar-design-web
           path: cedar-design-web
           ref: ${{ fromJSON(steps.linked.outputs.refs)['cedar-design-web'] }}
@@ -230,10 +192,7 @@ jobs:
           cache-dependency-path: |
             maple-design-mobile/pnpm-lock.yaml
             cedar-design-web/pnpm-lock.yaml
-            design-ui/pnpm-lock.yaml
       # Keep frozen installs while preserving the shared contract's three canonical install commands in checks.
-      - run: corepack pnpm --config.frozen-lockfile=true install
-        working-directory: design-ui
       - run: pnpm --config.frozen-lockfile=true install
         working-directory: cedar-design-web
       - run: pnpm --config.frozen-lockfile=true install

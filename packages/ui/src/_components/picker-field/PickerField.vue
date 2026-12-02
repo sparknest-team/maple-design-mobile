@@ -14,8 +14,8 @@
       :aria-labelledby="range && !$slots.selected ? groupLabelId : undefined"
     >
       <slot name="selected">
-        <template v-for="(_, index) in values" :key="index">
-          <span v-if="index > 0" :class="n('separator')"
+        <template v-for="(index, position) in visibleIndexes" :key="index">
+          <span v-if="position > 0" :class="n('separator')"
             ><slot name="separator">{{ separator }}</slot></span
           >
           <span v-if="index === 1 && endHint" :class="n('end-hint')">{{ endHint }}</span>
@@ -38,7 +38,9 @@
             @blur="handleBlur($event, index)"
             @click="clickReference($event, index)"
             @keydown="keydownReference($event, index)"
-            >{{ values[index] || (!hint ? (placeholders[index] ?? placeholder) : '') }}</span
+            >{{
+              values[index] || (!hint ? (singleEmpty ? placeholder : (placeholders[index] ?? placeholder)) : '')
+            }}</span
           >
           <input
             v-else
@@ -215,6 +217,12 @@ watch(
   },
 )
 const values = computed(() => (props.range ? [props.texts[0] ?? '', props.texts[1] ?? ''] : [props.texts[0] ?? '']))
+const singleEmpty = computed(() => props.singleEmptyReference && props.textReference && !values.value.some(Boolean))
+const visibleIndexes = computed(() =>
+  singleEmpty.value
+    ? [props.disabledParts[0] && !props.disabledParts[1] ? 1 : 0]
+    : values.value.map((_, index) => index),
+)
 watch(
   () => props.texts,
   (value) => {

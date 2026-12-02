@@ -96,7 +96,7 @@ Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overri
 
 ## CSS Variables
 
-Customize these CSS variables through [ThemeProvider](#/en-US/theme-provider).
+Customize these CSS variables through [ThemeProvider](/en-US/theme-provider/).
 
 <!-- component-css-variables:start -->
 

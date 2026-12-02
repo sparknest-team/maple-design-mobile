@@ -203,7 +203,7 @@ Preset outline stays transparent; loading does not trigger preset fill hover. Da
 
 ## CSS Variables
 
-The complete public contract is the `--mp-tag-*` set in `style/token.less`. Customize it with [ThemeProvider](#/en-US/theme-provider). Cedar uses the same logical names with a different brand prefix.
+The complete public contract is the `--mp-tag-*` set in `style/token.less`. Customize it with [ThemeProvider](/en-US/theme-provider/). Cedar uses the same logical names with a different brand prefix.
 
 Status text and outline borders use the corresponding theme semantic colors with light colored fills. Unselected tags remain neutral; selected status colors take precedence over hover. The neutral background switches between fill-2 and fill-3. color takes precedence over status. Keep text readable on custom backgrounds and set text-color when needed.
 

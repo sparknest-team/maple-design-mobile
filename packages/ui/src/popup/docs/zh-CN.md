@@ -69,7 +69,7 @@ unmount-on-close=true 时关闭途中保留内容，完成回调后卸载；关�
 
 ### 横屏安全区
 
-通过 `safe-area-inset-left`、`safe-area-inset-right` 为左右两侧增加安全区留白，默认均为 `false`。宿主边距与嵌套容器的用法见 [SafeArea](#/zh-CN/safe-area)。
+通过 `safe-area-inset-left`、`safe-area-inset-right` 为左右两侧增加安全区留白，默认均为 `false`。宿主边距与嵌套容器的用法见 [SafeArea](/zh-CN/safe-area/)。
 
 ### 从头部下拉关闭
 

@@ -967,6 +967,7 @@ export default defineComponent({
     } = useQuickTime(
       computed(() => displayDateTimeParts.value.time),
       computed(() => props.disabledTime),
+      handleQuickTimeChange,
     )
     function handleQuickTimeChange(values: (string | number)[]) {
       const time = String(values[0])

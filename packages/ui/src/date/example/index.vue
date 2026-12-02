@@ -51,6 +51,7 @@ import PickerMultipleDemo from './demos/picker-multiple.vue'
 import PickerRangeDemo from './demos/picker-range.vue'
 import RejectedCloseDemo from './demos/rejected-close.vue'
 import OrganizedResponsivePanels from './demos/responsive-panels.vue'
+import EnglishResponsivePanels from './demos/en-US/responsive-panels.vue'
 import OrganizedStateLab from './demos/state-lab.vue'
 import ReviewRequestedDemo from './demos/string-values.vue'
 import TextEntryDemo from './demos/text-entry.vue'
@@ -165,7 +166,8 @@ onThemeChange()
 
   <section data-demo="responsive-panels">
     <app-type>{{ english ? 'responsive-panels' : '独立面板窄屏与组合布局' }}</app-type>
-    <OrganizedResponsivePanels />
+    <EnglishResponsivePanels v-if="english" />
+    <OrganizedResponsivePanels v-else />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="content-and-presentation">

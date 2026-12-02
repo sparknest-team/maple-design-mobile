@@ -20,7 +20,7 @@ describe('DateRange native reference contract', () => {
       w.unmount()
     }
   })
-  test('string and empty placeholders apply to both endpoints, arrays retain their positions', async () => {
+  test('empty popup shows one range prompt, arrays retain their endpoint positions', async () => {
     const warnings = []
     const w = mount(DateRange, {
       global: { config: { warnHandler: (message) => warnings.push(message) } },
@@ -33,9 +33,15 @@ describe('DateRange native reference contract', () => {
     })
     try {
       const placeholdersText = () => w.findAll('.mp-picker-field__reference-text').map((item) => item.text())
-      expect(placeholdersText()).toEqual(['Explicit range placeholder', 'Explicit range placeholder'])
-      await w.setProps({ placeholder: '' })
-      expect(placeholdersText()).toEqual(['', ''])
+      expect(placeholdersText()).toEqual(['Explicit range placeholder'])
+      expect(w.find('.mp-picker-field__separator').exists()).toBe(false)
+      await w.setProps({ placeholder: undefined })
+      expect(placeholdersText()).toEqual(['请选择日期范围'])
+      await w.setProps({ disabled: [true, false] })
+      expect(placeholdersText()).toEqual(['请选择日期范围'])
+      expect(w.get('.mp-picker-field__reference-text').attributes('tabindex')).toBe('0')
+      await w.setProps({ disabled: false, placeholder: '' })
+      expect(placeholdersText()).toEqual([''])
       const placeholders = Object.freeze(['From', 'Until'])
       await w.setProps({ placeholder: placeholders })
       expect(placeholdersText()).toEqual(['From', 'Until'])

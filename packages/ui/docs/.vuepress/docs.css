@@ -37,11 +37,6 @@ html:root,
   }
 }
 
-/* Keep the preview width stable when a popup locks document scrolling. */
-html.maple-mobile-preview {
-  scrollbar-gutter: stable;
-}
-
 body {
   scrollbar-color: var(--mp-doc-scroll-thumb) transparent;
   font-size: 14px;

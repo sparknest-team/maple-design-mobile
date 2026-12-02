@@ -65,14 +65,6 @@ export function useMobileRangePanel(
     confirmationRequired.value = true
     return select(next, false)
   }
-  function activateWheel(event: Event) {
-    const root = event.currentTarget as HTMLElement
-    const column = (event.target as HTMLElement).closest('[role="listbox"]')
-    const index = Array.from(root.querySelectorAll('[role="listbox"]')).indexOf(column as HTMLElement)
-    if (index >= 0) {
-      activeIndex.value = index >= pickerSplit.value ? 1 : 0
-    }
-  }
   function defaultTime() {
     return fromClockValue('00:00:00', props)!
   }
@@ -130,14 +122,12 @@ export function useMobileRangePanel(
     activeIndex,
     nowDisabled,
     selectNow,
-    activateWheel,
     startValue,
     endValue,
     showNextDayLabel,
     orderInvalid,
     pickerBindingProps,
     pickerColumns,
-    pickerSplit,
     pickerValue,
     handlePickerChange,
   }

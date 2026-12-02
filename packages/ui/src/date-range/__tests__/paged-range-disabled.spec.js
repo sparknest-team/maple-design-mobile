@@ -31,6 +31,7 @@ for (const [name, type, values, blocked, start, end, disabled] of cases) {
         props: {
           range: true,
           options: {
+            rangeGrouping: 'endpoint',
             modelValue: [],
             defaultPickerValue: values,
             type,

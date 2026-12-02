@@ -1,10 +1,10 @@
 import { h, nextTick } from 'vue'
 import { mount } from '@vue/test-utils'
 import { expect, test, vi } from 'vitest'
+import Card from '../../card/Card.vue'
+import Tag from '../../tag/Tag.vue'
 
 test('standalone Card and Tag update their close names when the locale loads later', async () => {
-  const Card = (await import('../../card/Card.vue')).default
-  const Tag = (await import('../../tag/Tag.vue')).default
   const state = await import('../state')
   expect(state.defaultLocaleReady.value).toBe(false)
   const wrapper = mount(

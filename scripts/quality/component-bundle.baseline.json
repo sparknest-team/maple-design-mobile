@@ -101,13 +101,13 @@
   },
   {
     "name": "date",
-    "bytes": 296775,
-    "gzip": 94326
+    "bytes": 302265,
+    "gzip": 96487
   },
   {
     "name": "date-range",
-    "bytes": 309197,
-    "gzip": 97868
+    "bytes": 319055,
+    "gzip": 101006
   },
   {
     "name": "dialog",
@@ -236,8 +236,8 @@
   },
   {
     "name": "locale",
-    "bytes": 35199,
-    "gzip": 7583
+    "bytes": 36094,
+    "gzip": 7485
   },
   {
     "name": "locale-provider",

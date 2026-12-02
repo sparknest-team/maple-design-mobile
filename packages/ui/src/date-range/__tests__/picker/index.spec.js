@@ -13,6 +13,7 @@ test('date-range-picker plugin', () => {
 test('date-range-picker calendar presentation', async () => {
   const wrapper = mount(VarDateRangePicker, {
     props: {
+      rangeGrouping: 'endpoint',
       modelValue: ['2024-01-01', '2024-01-15'],
       presentation: 'calendar',
     },
@@ -30,6 +31,7 @@ test('date-range-picker picker presentation', async () => {
   const onUpdateModelValue = vi.fn()
   const wrapper = mount(VarDateRangePicker, {
     props: {
+      rangeGrouping: 'endpoint',
       modelValue: ['2024-01-01', '2024-12-31'],
       presentation: 'picker',
       'onUpdate:modelValue': onUpdateModelValue,
@@ -53,6 +55,7 @@ test('date-range-picker picker presentation', async () => {
 test('date-range-picker picker year type', async () => {
   const wrapper = mount(VarDateRangePicker, {
     props: {
+      rangeGrouping: 'endpoint',
       modelValue: ['2020', '2024'],
       presentation: 'picker',
       type: 'year',
@@ -71,6 +74,7 @@ test('date-range-picker picker year type', async () => {
 test('date-range-picker show-time calendarPicker', async () => {
   const wrapper = mount(VarDateRangePicker, {
     props: {
+      rangeGrouping: 'endpoint',
       modelValue: ['2025-01-15 10:29', '2025-01-16 11:29'],
       showTime: true,
       timeFields: ['hour', 'minute'],
@@ -93,6 +97,7 @@ test('date-range-picker show-time calendarPicker', async () => {
 test('date-range-picker show-time picker', async () => {
   const wrapper = mount(VarDateRangePicker, {
     props: {
+      rangeGrouping: 'endpoint',
       modelValue: ['2025-01-15 10:29', '2025-01-16 11:29'],
       showTime: true,
       timeFields: ['hour', 'minute'],
@@ -108,7 +113,7 @@ test('date-range-picker show-time picker', async () => {
   expect(wrapper.find('.mp-date-range-picker__summary-date').exists()).toBeTruthy()
   expect(wrapper.find('.mp-date-range-picker__summary-time').exists()).toBeTruthy()
   expect(wrapper.find('.mp-picker').exists()).toBeTruthy()
-  expect(wrapper.findAll('.mp-date-range-picker__column-label').length).toBe(5)
+  expect(wrapper.findAll('.mp-date-range-picker__column-label').length).toBe(3)
   await wrapper.get('.mp-date-range-picker__view-toggle').trigger('click')
   expect(wrapper.findAll('.mp-date-range-picker__column-label').length).toBe(2)
   expect(wrapper.find('.mp-date-range-picker__summary-times').exists()).toBeFalsy()
@@ -120,7 +125,12 @@ test('date-range-picker show-time picker', async () => {
 
 test('range calendar forwards numeric week start and updates it reactively', async () => {
   const wrapper = mount(VarDateRangePicker, {
-    props: { modelValue: ['2024-01-01', '2024-01-15'], presentation: 'calendar', dayStartOfWeek: 1 },
+    props: {
+      rangeGrouping: 'endpoint',
+      modelValue: ['2024-01-01', '2024-01-15'],
+      presentation: 'calendar',
+      dayStartOfWeek: 1,
+    },
   })
   await delay(0)
   expect(wrapper.find('.mp-day-picker__head li').text()).toBe('一')

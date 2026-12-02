@@ -3,8 +3,6 @@ import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it } from 'vitest'
 import DateRange from '../../date-range/DateRange.vue'
 import DateInput from '../Date.vue'
-import DateField from '../DateField.vue'
-import DateShortcuts from '../DateShortcuts.vue'
 
 const Content = defineComponent({ props: ['pickerValue', 'value'], emits: ['navigate'], template: '<div />' })
 // Only floating surfaces and the platform renderer are stubbed; owners, tools,
@@ -13,7 +11,7 @@ const Surface = defineComponent({ template: '<div><slot /><slot name="content" /
 const wrappers: ReturnType<typeof mount>[] = []
 afterEach(() => wrappers.splice(0).forEach((wrapper) => wrapper.unmount()))
 
-function setup(range: boolean) {
+function setup(range: boolean, realContent = false) {
   const initial = range ? ['2025-01-01', '2025-02-01'] : '2025-01-01'
   const candidate = range ? ['2025-03-01', '2025-04-01'] : '2025-03-01'
   const selected = range ? ['2025-01-15', '2025-01-20'] : '2025-01-15'
@@ -21,11 +19,24 @@ function setup(range: boolean) {
   const nested = { pickerValue: initial, shortcuts: [{ label: 'next', value }], showNowButton: false }
   const common = { defaultOpen: true, format: 'DD/MM/YYYY' }
   const global = {
-    stubs: { DatePanelContent: Content, TemporalTrigger: Surface, Trigger: Surface, MpTrigger: Surface },
+    stubs: {
+      ...(realContent ? {} : { DatePanelContent: Content }),
+      TemporalTrigger: Surface,
+      Trigger: Surface,
+      MpTrigger: Surface,
+    },
   }
   const wrapper = range
-    ? mount(DateRange, { props: { ...common, modelValue: selected as string[], dateRangePickerProps: nested }, global })
-    : mount(DateInput, { props: { ...common, modelValue: selected as string, datePickerProps: nested }, global })
+    ? mount(DateRange, { props: { ...common, modelValue: selected as string[], ...nested }, global })
+    : mount(DateInput, {
+        props: {
+          ...common,
+          modelValue: selected as string,
+          datePickerProps: { pickerValue: initial },
+          shortcuts: nested.shortcuts,
+        },
+        global,
+      })
   wrappers.push(wrapper)
   return { wrapper, initial, candidate, selected, value, nested }
 }
@@ -50,7 +61,7 @@ describe('date field panel event chain', () => {
       expect(wrapper.emitted('update:modelValue')).toBeUndefined()
       expect(wrapper.emitted('select')).toBeUndefined()
       if (range) {
-        await wrapper.setProps({ dateRangePickerProps: { ...nested, pickerValue: candidate } })
+        await wrapper.setProps({ ...nested, pickerValue: candidate })
       } else {
         await wrapper.setProps({ datePickerProps: { ...nested, pickerValue: candidate } })
       }
@@ -58,16 +69,14 @@ describe('date field panel event chain', () => {
       expect(wrapper.emitted('picker-value-change')).toHaveLength(1)
     })
     it(`forwards the chosen shortcut once while keeping the field draft uncommitted (range=${range})`, async () => {
-      const { wrapper, value, selected } = setup(range)
-      const shortcuts = wrapper.getComponent(DateShortcuts)
-      const shortcut = shortcuts.props('shortcuts')[0]
-      await shortcuts.get('button').trigger('click')
+      const { wrapper, value, nested } = setup(range, true)
+      expect(wrapper.find('.mp-date-range-quick-panel').exists()).toBe(false)
+      await wrapper.get('.mp-date-panel-actions__quick').trigger('click')
+      const shortcut = nested.shortcuts[0]
+      await wrapper.get('.mp-date-range-quick-panel__item').trigger('click')
       expect(wrapper.emitted('select-shortcut')).toHaveLength(1)
-      expect(wrapper.emitted('select-shortcut')?.[0][0]).toBe(shortcut)
-      const endpointSelection = range && wrapper.getComponent(DateField).props('endpointSelection')
-      expect(wrapper.emitted('select')?.[0][0]).toEqual(
-        endpointSelection ? [(value as string[])[0], (selected as string[])[1]] : value,
-      )
+      expect(wrapper.emitted('select-shortcut')?.[0][0]).toEqual(shortcut)
+      expect(wrapper.emitted('select')?.[0][0]).toEqual(value)
       expect(wrapper.emitted('select')).toHaveLength(1)
       expect(wrapper.emitted('update:modelValue')).toBeUndefined()
       expect(wrapper.emitted('change')).toBeUndefined()

@@ -1,6 +1,17 @@
 <template>
+  <DateRangeQuickPanel v-if="quick?.open.value && !rendersRangeContent" />
+  <PeriodPicker
+    v-else-if="period"
+    :options="options"
+    :period="period"
+    :value="value"
+    :picker-value="pickerValue"
+    :range="range"
+    @select="(value, part) => emit('select', value, part)"
+    @navigate="emit('navigate', $event)"
+  />
   <CalendarViewport
-    v-if="
+    v-else-if="
       !('presentation' in options && options.presentation === 'picker') &&
       options.interactiveMode &&
       options.interactiveMode !== 'page' &&
@@ -25,9 +36,8 @@
   />
   <component
     :is="rangeRenderer"
-    v-else-if="range && !options.range && rangeRenderer"
+    v-else-if="rendersRangeContent"
     v-bind="{ ...$attrs, ...bindings }"
-    :endpoint-editor="endpointEditor"
     :model-value="rangeValue"
     @update:model-value="select"
     @update:picker-value="navigate"
@@ -62,12 +72,20 @@ import type { DatePanelContentProps } from '../panel-state'
 import { datePresentationOptions } from '../presentation-options'
 import { props as calendarProps } from '../presentation-props'
 import { useRangeRenderer } from '../range-renderer'
+import DateRangeQuickPanel from '../DateRangeQuickPanel.vue'
+import { useRangeQuickPanel } from '../range-quick-selection'
+import PeriodPicker from './PeriodPicker.vue'
 import CalendarContent from './CalendarContent.vue'
 import CalendarViewport from './CalendarViewport.vue'
 
 defineOptions({ name: createNamespace('date-panel-content').name, inheritAttrs: false })
-const props = defineProps<DatePanelContentProps & { endpointEditor?: boolean }>()
+const props = defineProps<DatePanelContentProps>()
+const quick = useRangeQuickPanel()
 const rangeRenderer = useRangeRenderer()
+const period = computed(() =>
+  props.options.type === 'week' || props.options.type === 'quarter' ? props.options.type : undefined,
+)
+const rendersRangeContent = computed(() => !period.value && props.range && !props.options.range && rangeRenderer)
 const { n } = createNamespace('date-picker')
 const slots = useSlots()
 const forwardedSlots = computed(() => Object.keys(slots).filter((name) => name !== 'actions'))
@@ -176,7 +194,7 @@ const bindings = computed(() => {
 function navigate(value: string | string[] | undefined) {
   emit('navigate', fromCalendarValue(value, valueOptions.value))
 }
-function select(value: string | string[] | undefined) {
-  emit('select', fromCalendarValue(value, valueOptions.value, props.value))
+function select(value: string | string[] | undefined, part?: 'date' | 'time') {
+  emit('select', fromCalendarValue(value, valueOptions.value, props.value), part)
 }
 </script>

@@ -11,6 +11,7 @@ export const rangeInputAttrsProp = { type: Array as PropType<RangeInputAttribute
 export const pickerFieldProps = {
   popupId: String,
   textReference: Boolean,
+  singleEmptyReference: Boolean,
   inputAttrs: rangeInputAttrsProp,
   openTriggerTarget: openTriggerTargetProp,
   ...fieldDecoratorProps,

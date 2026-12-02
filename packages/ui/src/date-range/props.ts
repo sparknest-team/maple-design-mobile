@@ -3,14 +3,13 @@ import { fieldPresentationProps } from '../_components/field-presentation/props'
 import { datePickerFieldsProp, timePickerFieldsProp } from '../_components/picker-field/fields'
 import { openTriggerTargetProp } from '../_components/picker-field/open-trigger'
 import { rangeInputAttrsProp } from '../_components/picker-field/props'
-import { calendarViewportProps } from '../date/calendar-viewport-props'
-import { dateRangeValueProps, dateRuleProps } from '../date/core-props'
+import { dateRangeValueProps } from '../date/core-props'
 import type { DateValue } from '../date/date-value'
+import { datePanelProps } from '../date/panel-props'
 import type { DateWheelOptions } from '../date/wheel-options'
 import { fieldDecoratorProps, fieldLoadingProps } from '../field-decorator/props'
 import { popupContainerProp, type PopupContainer } from '../utils/popup-container'
 import type { DateRangeCalendarOptions } from './calendar-options'
-import type { DateRangePickerOptions } from './picker-props'
 import { props as panelProps } from './picker-props'
 
 export const props = {
@@ -20,10 +19,12 @@ export const props = {
   dateFields: datePickerFieldsProp,
   timeFields: timePickerFieldsProp,
   ...fieldPresentationProps,
-  ...dateRuleProps,
-  ...calendarViewportProps,
+  ...datePanelProps,
+  elevation: panelProps.elevation,
   ...dateRangeValueProps,
   type: panelProps.type,
+  rangeGrouping: panelProps.rangeGrouping,
+  exchangeTime: panelProps.exchangeTime,
   showNowButton: panelProps.showNowButton,
   panelType: { ...panelProps.presentation, default: 'calendar' as const },
 
@@ -35,7 +36,6 @@ export const props = {
     type: Object as PropType<Record<string, unknown> & { popupContainer?: PopupContainer }>,
     default: () => ({}),
   },
-  dateRangePickerProps: { type: Object as PropType<DateRangePickerOptions>, default: () => ({}) },
   datePickerProps: { type: Object as PropType<DateRangeCalendarOptions>, default: () => ({}) },
   pickerProps: { type: Object as PropType<DateWheelOptions>, default: () => ({}) },
   inputEditable: { type: Boolean, default: true },

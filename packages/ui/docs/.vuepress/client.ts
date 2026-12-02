@@ -5,7 +5,6 @@ import { installScrollHash } from '@sparknest/vuepress-plugins-vue/scroll-hash'
 import './docs.css'
 import Locale from '../../src/locale'
 import Landing from './Landing.vue'
-import { legacyRoute } from './legacy-route'
 import MapleLayout from './MapleLayout.vue'
 import MapleThemeMenu from './MapleThemeMenu.vue'
 import MobilePreview from './MobilePreview.vue'
@@ -37,10 +36,6 @@ export default defineClientConfig({
       }
     }
     router.beforeEach((to) => {
-      const path = legacyRoute(to.hash)
-      if (path) {
-        return { ...router.resolve(path), replace: true }
-      }
       if (typeof to.meta.redirectTo === 'string') {
         return { path: to.meta.redirectTo.replace(/\/?$/, '/'), query: to.query, hash: to.hash }
       }

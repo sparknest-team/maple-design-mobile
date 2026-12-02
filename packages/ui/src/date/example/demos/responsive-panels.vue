@@ -3,25 +3,14 @@ import { ref } from 'vue'
 
 const selected = ref('2026-10-20 09:30:00')
 const selectedRange = ref(['2026-10-20 09:30:00', '2026-10-22 18:00:00'])
-const position = ref<'left' | 'right' | 'bottom'>('left')
-const positions = ['left', 'right', 'bottom'].map((value) => ({ label: value, value }))
 const types = ['date', 'month', 'year'] as const
 const shortcuts = [{ label: '本月工作日范围', value: '2026-10-20 09:30:00' }]
 const rangeShortcuts = [{ label: '本月工作日范围', value: ['2026-10-20 09:30:00', '2026-10-22 18:00:00'] }]
-const presentation = ref<'calendarPicker' | 'calendarPicker' | 'picker'>('calendarPicker')
-const presentations = ['calendarPicker', 'calendarPicker', 'picker'].map((value) => ({ label: value, value }))
+const presentation = ref<'calendar' | 'calendarPicker' | 'picker'>('calendarPicker')
+const presentations = ['calendar', 'calendarPicker', 'picker'].map((value) => ({ label: value, value }))
 </script>
 <template>
   <div>
-    <mp-form-item layout="vertical" size="sm" label="独立面板快捷位置">
-      <mp-radio-group
-        v-model="position"
-        aria-label="独立面板快捷位置"
-        :options="positions"
-        variant="button"
-        size="sm"
-      />
-    </mp-form-item>
     <mp-form-item layout="vertical" size="sm" label="独立面板时间形式">
       <mp-radio-group
         v-model="presentation"
@@ -42,7 +31,6 @@ const presentations = ['calendarPicker', 'calendarPicker', 'picker'].map((value)
         v-model="selected"
         show-time
         :shortcuts="shortcuts"
-        :shortcuts-position="position"
         :disable-confirm="false"
         :presentation="presentation"
       />
@@ -54,7 +42,6 @@ const presentations = ['calendarPicker', 'calendarPicker', 'picker'].map((value)
         v-model="selectedRange"
         show-time
         :shortcuts="rangeShortcuts"
-        :shortcuts-position="position"
         :disable-confirm="false"
         :presentation="presentation"
       />

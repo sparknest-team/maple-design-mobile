@@ -35,7 +35,12 @@ describe('inline date time controls', () => {
   it('switches a range between the calendar and the selected time endpoint without committing', async () => {
     const wrapper = mount(DateRange, {
       attachTo: document.body,
-      props: { defaultOpen: true, modelValue: ['2026-10-20 09:30:00', '2026-10-25 18:00:00'], showTime: true },
+      props: {
+        rangeGrouping: 'endpoint',
+        defaultOpen: true,
+        modelValue: ['2026-10-20 09:30:00', '2026-10-25 18:00:00'],
+        showTime: true,
+      },
       global: { stubs: { Trigger: Surface, MpTrigger: Surface, teleport: true } },
     })
     wrappers.push(wrapper)

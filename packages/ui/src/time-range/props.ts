@@ -24,6 +24,7 @@ export type TimeRangeEditMode = import('../_components/field-presentation/contex
 
 export const props = {
   ...fieldLoadingProps,
+  rangeGrouping: { type: String as PropType<'endpoint' | 'part'>, default: 'part' as const },
   inputAttrs: rangeInputAttrsProp,
   openTriggerTarget: openTriggerTargetProp,
   timeFields: timePickerFieldsProp,

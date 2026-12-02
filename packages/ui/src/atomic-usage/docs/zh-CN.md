@@ -1,6 +1,6 @@
 # 常用写法
 
-日常类名速查。接入 Uno / Tailwind、主题 token 怎么挂，见 [原子化 CSS](#/zh-CN/atomic-css)。
+日常类名速查。接入 Uno / Tailwind、主题 token 怎么挂，见 [原子化 CSS](/zh-CN/atomic-css/)。
 
 - 类名一律带 `mp-`，不提供无前缀别名
 - 数值间距 / 宽高：`1 = 1px`，如 `mp-p-8` 为 8px、`mp-h-40` 为 40px
@@ -91,7 +91,7 @@ UnoCSS 与 Tailwind **类名相同**，项目里二选一配置即可。
 | 文字 | `mp-text-primary` `mp-text-success` `mp-text-white` |
 | 边框色 | `mp-border-primary` `mp-border-danger` |
 
-语义层级色（`mp-text-1`、`mp-fill-2`、`mp-color-border-2`、`mp-bg-1`）见 [颜色 Color](#/zh-CN/color)，不走原子化生成。色阶变量见 [色板 Palette](#/zh-CN/palette)。
+语义层级色（`mp-text-1`、`mp-fill-2`、`mp-color-border-2`、`mp-bg-1`）见 [颜色 Color](/zh-CN/color/)，不走原子化生成。色阶变量见 [色板 Palette](/zh-CN/palette/)。
 
 ```html
 <!-- playground-ignore -->
@@ -128,10 +128,10 @@ UnoCSS 与 Tailwind **类名相同**，项目里二选一配置即可。
 
 | 能力 | 去哪 |
 | --- | --- |
-| 海拔阴影 | [海拔 Elevation](#/zh-CN/styles)，preset 已屏蔽 `mp-shadow-*` |
-| 语义色层级 | [颜色 Color](#/zh-CN/color) |
-| 色阶 | [色板 Palette](#/zh-CN/palette) |
-| 安装配置 | [原子化 CSS](#/zh-CN/atomic-css) |
+| 海拔阴影 | [海拔 Elevation](/zh-CN/style/)，preset 已屏蔽 `mp-shadow-*` |
+| 语义色层级 | [颜色 Color](/zh-CN/color/) |
+| 色阶 | [色板 Palette](/zh-CN/palette/) |
+| 安装配置 | [原子化 CSS](/zh-CN/atomic-css/) |
 
 ## 基础示例
 
