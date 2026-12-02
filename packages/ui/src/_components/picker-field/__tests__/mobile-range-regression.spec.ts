@@ -71,7 +71,9 @@ async function setup(config: RangeCase, entry: Entry, scenario: Scenario, showNe
     props: {
       modelValue: initial,
       disableConfirm: false,
-      ...(config.timeOnly ? { format: config.format, showNextDay } : { showTime: config.showTime }),
+      ...(config.timeOnly
+        ? { format: config.format, showNextDay }
+        : { showTime: config.showTime, rangeGrouping: 'endpoint' }),
       ...(entry === 'popup' ? { editMode: 'popup', popupContainer: false } : {}),
     },
   })

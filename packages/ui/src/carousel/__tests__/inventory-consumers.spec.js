@@ -29,6 +29,7 @@ test.each(['picker', 'calendar', 'calendarPicker'])(
       props: {
         modelValue: ['2025-01-15 10:00', '2025-01-16 11:00'],
         presentation,
+        rangeGrouping: 'endpoint',
         showTime: presentation === 'calendarPicker',
       },
     })

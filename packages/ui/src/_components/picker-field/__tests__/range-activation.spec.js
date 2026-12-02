@@ -15,7 +15,7 @@ describe('Maple range field activation', () => {
         modelValue: value,
         popupContainer: false,
         editMode: 'popup',
-        ...(name === 'time-range' ? { format: 'HH:mm' } : { panelType: 'picker' }),
+        ...(name === 'time-range' ? { format: 'HH:mm' } : { panelType: 'picker', rangeGrouping: 'endpoint' }),
       },
     })
     try {
