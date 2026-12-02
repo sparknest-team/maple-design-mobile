@@ -65,7 +65,7 @@ Setting child elements via the `options` prop.
 
 ### Vertical Direction
 
-> For form validation of radio and radio group, please use the [FormItem component](#/en-US/form-item).
+> For form validation of radio and radio group, please use the [FormItem component](/en-US/form-item/).
 
 ```demo
 ../example/demos/en-US/vertical.vue
@@ -269,7 +269,7 @@ Ordinary circular Radio icons do not scale with Group.size. The five sizes apply
 
 ### Empty values and reading placeholders
 
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](#/en-US/emptyValues).
+`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en-US/emptyValues/).
 
 | Prop | Type | Default and scope |
 | ------------ | ------------------ | ----------------------------------------------------- |

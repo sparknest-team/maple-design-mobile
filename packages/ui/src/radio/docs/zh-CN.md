@@ -69,7 +69,7 @@
 
 ### 垂直布局
 
-> 单选框及单选框组的表单校验请使用 [FormItem 组件](#/zh-CN/form-item)。
+> 单选框及单选框组的表单校验请使用 [FormItem 组件](/zh-CN/form-item/)。
 
 ```demo
 ../example/demos/vertical.vue
@@ -270,7 +270,7 @@ uninject-group-context 在挂载时决定是否接入分组；运行中修改不
 
 ### 空值识别与阅读空文案
 
-`empty-values` 用于空值识别，`empty-value` 保留原清空输出；`empty-text` 仅在 `read-pretty` 空内容下展示，默认 `'-'`，字段 > FormItem > Form，自定义 read 插槽优先。显式配置 empty-values 后，内置 required 接入该策略，自定义校验仍收到原值。详见[统一说明](#/zh-CN/emptyValues)。
+`empty-values` 用于空值识别，`empty-value` 保留原清空输出；`empty-text` 仅在 `read-pretty` 空内容下展示，默认 `'-'`，字段 > FormItem > Form，自定义 read 插槽优先。显式配置 empty-values 后，内置 required 接入该策略，自定义校验仍收到原值。详见[统一说明](/zh-CN/emptyValues/)。
 
 | 参数         | 类型               | 缺省与范围                                            |
 | ------------ | ------------------ | ----------------------------------------------------- |

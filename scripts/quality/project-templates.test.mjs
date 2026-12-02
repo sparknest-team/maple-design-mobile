@@ -8,6 +8,7 @@ import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { ScriptTarget } from 'typescript/ast'
 import { API, ModuleKind } from 'typescript/sync'
+import { parse } from 'yaml'
 
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const require = createRequire(resolve(root, 'packages/ui-playground/package.json'))
@@ -26,22 +27,22 @@ test('downloaded app is private and retains the selected UI/Vue dependency versi
   const { createDownloadManifest } = await loadPureModule('packages/ui-playground/src/download/manifest.ts')
   const pkg = createDownloadManifest(
     template,
-    { mapleVersion: '1.2.3', vueVersion: '3.5.14', typescriptVersion: '5.7.3' },
-    { mapleVersion: '1.1.0', vueVersion: '3.5.13', typescriptVersion: '5.6.3' },
+    { mapleVersion: '1.2.3', vueVersion: '3.5.14' },
+    { mapleVersion: '1.1.0', vueVersion: '3.5.13', typescriptVersion: '7.1.0-beta' },
   )
   assert.equal(pkg.private, true)
   assert.equal(pkg.name, 'maple-playground-demo-vue')
   assert.equal(pkg.dependencies['@maple-design/ui-vue'], '1.2.3')
   assert.equal(pkg.dependencies['@maple-design/touch-emulator-vue'], '1.2.3')
   assert.equal(pkg.dependencies.vue, '3.5.14')
-  assert.equal(pkg.devDependencies.typescript, '5.7.3')
+  assert.equal(pkg.devDependencies.typescript, '7.1.0-beta')
   const preview = createDownloadManifest(
     template,
     { mapleVersion: 'preview' },
-    { mapleVersion: '1.1.0', vueVersion: '3.5.13', typescriptVersion: '5.6.3' },
+    { mapleVersion: '1.1.0', vueVersion: '3.5.13', typescriptVersion: '7.1.0-beta' },
   )
   assert.equal(preview.dependencies['@maple-design/ui-vue'], '1.1.0')
-  assert.equal(preview.devDependencies.typescript, '5.6.3')
+  assert.equal(preview.devDependencies.typescript, '7.1.0-beta')
   assert.equal(template.dependencies['@maple-design/ui-vue'], 'latest')
 })
 test('downloaded imports and extension JSON files resolve through real package exports', () => {
@@ -80,6 +81,12 @@ test('real compiled CLI honors --locale and writes a standalone package with the
   assert.equal(result.status, 0, result.stderr)
   const pkg = JSON.parse(readFileSync(resolve(folder, 'example-ui-vue/package.json'), 'utf8'))
   assert.equal(pkg.name, 'example-ui-vue')
+  const workspace = parse(read('pnpm-workspace.yaml'))
+  assert.equal(pkg.devDependencies.typescript, workspace.catalog.typescript)
+  const generated = resolve(folder, 'example-ui-vue')
+  const config = parse(readFileSync(resolve(generated, 'pnpm-workspace.yaml'), 'utf8'))
+  assert.equal(config.overrides.typescript, '$typescript')
+  assert.ok(!existsSync(resolve(generated, '.pnpmfile.cjs')))
   assert.match(pkg.devDependencies['@maple-design/ui-vue'], /^\^\d/)
   assert.ok(
     Object.values(pkg.devDependencies).every(

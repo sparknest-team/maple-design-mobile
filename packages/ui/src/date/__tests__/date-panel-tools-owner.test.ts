@@ -1,8 +1,7 @@
 import { defineComponent, nextTick } from 'vue'
-import { shallowMount } from '@vue/test-utils'
+import { mount, shallowMount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import DatePanel from '../DatePanel.vue'
-import DateShortcuts from '../DateShortcuts.vue'
 
 const Content = defineComponent({
   props: ['value', 'pickerValue'],
@@ -12,22 +11,17 @@ const Content = defineComponent({
 describe('date panel tools owner wiring', () => {
   it('keeps shortcut preview out of model and commits only after confirmation', async () => {
     const shortcut = { label: 'next', value: '2025-02-01' }
-    const wrapper = shallowMount(DatePanel, {
+    const wrapper = mount(DatePanel, {
       props: { options: { modelValue: '2025-01-01', disableConfirm: false, shortcuts: [shortcut] } },
-      global: { stubs: { DatePanelContent: Content } },
     })
-    const shortcuts = wrapper.getComponent(DateShortcuts)
-    const content = wrapper.getComponent(Content)
-    shortcuts.vm.$emit('preview', shortcut)
-    await nextTick()
-    expect(content.props('value')).toBe('2025-02-01')
+    await wrapper.get('.mp-date-panel-actions__quick').trigger('click')
+    const item = wrapper.get('.mp-date-range-quick-panel__item')
+    await item.trigger('focus')
     expect(wrapper.emitted('select')).toBeUndefined()
-    expect(wrapper.emitted('change')).toBeUndefined()
-    shortcuts.vm.$emit('choose', shortcut)
-    await nextTick()
+    await item.trigger('click')
     expect(wrapper.emitted('select-shortcut')?.[0]).toEqual([shortcut])
     expect(wrapper.emitted('change')).toBeUndefined()
-    content.vm.$emit('confirm')
+    await wrapper.get('.mp-date-panel-actions .mp-button--status-primary:last-child').trigger('click')
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['2025-02-01'])
     wrapper.unmount()
   })
@@ -47,7 +41,7 @@ describe('date panel tools owner wiring', () => {
     wrapper.unmount()
   })
   it('rejects shortcuts changing a locked range endpoint', async () => {
-    const wrapper = shallowMount(DatePanel, {
+    const wrapper = mount(DatePanel, {
       props: {
         range: true,
         options: {
@@ -56,9 +50,9 @@ describe('date panel tools owner wiring', () => {
           shortcuts: [{ label: 'bad', value: ['2025-01-02', '2025-01-11'] }],
         },
       },
-      global: { stubs: { DatePanelContent: Content } },
     })
-    wrapper.getComponent(DateShortcuts).vm.$emit('choose', { label: 'bad', value: ['2025-01-02', '2025-01-11'] })
+    await wrapper.get('.mp-date-panel-actions__quick').trigger('click')
+    expect(wrapper.get('.mp-date-range-quick-panel__item').attributes('disabled')).toBeDefined()
     await nextTick()
     expect(wrapper.emitted('select-shortcut')).toBeUndefined()
     expect(wrapper.emitted('change')).toBeUndefined()

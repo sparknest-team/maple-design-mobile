@@ -73,7 +73,12 @@ overrides:
   object.entries: npm:@nolyfill/object.entries@latest
   object.values: npm:@nolyfill/object.values@latest
 
+packageExtensionsChecksum: sha256-UnMrLeXQUR4t1+r9cCNhce50fViC6MbSTBiiTrXYARo=
+
 patchedDependencies:
+  '@sparknest/vuepress-plugins-vue@1.8.2':
+    hash: c1695f7e595516dbdf58ee6e140e6347f3f22dbb858b724f80a448a2b1c69f87
+    path: patches/ui-docs-authored-check.patch
   '@vuepress/bundler-vite@2.0.0-rc.32':
     hash: 4fea65f3611ce57376a2064118cc8139b771a5d9ad7a45c43de9bec99ea9ea5d
     path: patches/vuepress-bundler-vite-main-entry.patch
@@ -101,8 +106,14 @@ importers:
         specifier: workspace:*
         version: link:packages/icons
       '@sparknest/theme-contract-vue':
-        specifier: ^1.7.1
-        version: 1.7.1
+        specifier: ^1.8.2
+        version: 1.8.2
+      '@sparknest/ui-build-vue':
+        specifier: 1.8.2
+        version: 1.8.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.22.4)(typescript@7.1.0-beta)(vue@3.5.46(typescript@7.1.0-beta))(yaml@2.9.1)
+      '@sparknest/vuepress-plugins-vue':
+        specifier: 1.8.2
+        version: 1.8.2(patch_hash=c1695f7e595516dbdf58ee6e140e6347f3f22dbb858b724f80a448a2b1c69f87)(635a4abfc4a680942b7a9b0f43c451eb)
       '@vue/compiler-sfc':
         specifier: 'catalog:'
         version: 3.5.46
@@ -173,11 +184,11 @@ importers:
         specifier: workspace:*
         version: link:../vite-plugins
       '@sparknest/ui-build-vue':
-        specifier: ^1.7.1
-        version: 1.7.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.22.4)(typescript@7.1.0-beta)(vue@3.5.46(typescript@7.1.0-beta))(yaml@2.9.1)
+        specifier: ^1.8.2
+        version: 1.8.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.22.4)(typescript@7.1.0-beta)(vue@3.5.46(typescript@7.1.0-beta))(yaml@2.9.1)
       '@sparknest/ui-doc-preview-vue':
-        specifier: ^1.7.1
-        version: 1.7.1(vue@3.5.46(typescript@7.1.0-beta))
+        specifier: ^1.8.2
+        version: 1.8.2(vue@3.5.46(typescript@7.1.0-beta))
       '@vitejs/plugin-vue':
         specifier: 'catalog:'
         version: 6.0.11(vite@8.3.8(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.22.4)(yaml@2.9.1))(vue@3.5.46(typescript@7.1.0-beta))
@@ -306,11 +317,11 @@ importers:
   packages/icons:
     devDependencies:
       '@sparknest/ui-build-vue':
-        specifier: ^1.7.1
-        version: 1.7.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.22.4)(typescript@7.1.0-beta)(vue@3.5.46(typescript@7.1.0-beta))(yaml@2.9.1)
+        specifier: ^1.8.2
+        version: 1.8.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.22.4)(typescript@7.1.0-beta)(vue@3.5.46(typescript@7.1.0-beta))(yaml@2.9.1)
       '@sparknest/ui-icons-vue':
-        specifier: ^1.7.1
-        version: 1.7.1
+        specifier: ^1.8.2
+        version: 1.8.2
       '@vitejs/plugin-vue':
         specifier: 'catalog:'
         version: 6.0.11(vite@8.3.8(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.22.4)(yaml@2.9.1))(vue@3.5.46(typescript@7.1.0-beta))
@@ -440,11 +451,11 @@ importers:
         specifier: ^4.0.0
         version: 4.0.0
       '@sparknest/ui-doc-preview-vue':
-        specifier: ^1.7.1
-        version: 1.7.1(vue@3.5.46(typescript@7.1.0-beta))
+        specifier: ^1.8.2
+        version: 1.8.2(vue@3.5.46(typescript@7.1.0-beta))
       '@sparknest/vuepress-plugins-vue':
-        specifier: ^1.7.1
-        version: 1.7.1(635a4abfc4a680942b7a9b0f43c451eb)
+        specifier: ^1.8.2
+        version: 1.8.2(patch_hash=c1695f7e595516dbdf58ee6e140e6347f3f22dbb858b724f80a448a2b1c69f87)(635a4abfc4a680942b7a9b0f43c451eb)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
@@ -562,8 +573,8 @@ importers:
         version: link:../shared
     devDependencies:
       '@sparknest/ui-build-vue':
-        specifier: ^1.7.1
-        version: 1.7.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.22.4)(typescript@7.1.0-beta)(vue@3.5.46(typescript@7.1.0-beta))(yaml@2.9.1)
+        specifier: ^1.8.2
+        version: 1.8.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.22.4)(typescript@7.1.0-beta)(vue@3.5.46(typescript@7.1.0-beta))(yaml@2.9.1)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
@@ -2599,13 +2610,13 @@ packages:
     resolution: {integrity: sha512-fCTuZK4QBa+39Oz9l4OGfJfz+GpwCp3AqO7Zch3to99xHPgstVsRFpeQ8LNd2o1Gv8raL2mCFwiaHh7bFSp5DQ==}
     engines: {node: '>=22'}
 
-  '@sparknest/theme-contract-vue@1.7.1':
-    resolution: {integrity: sha512-Ppbo059B7CtdOLs4XxywmGXr2GErwnV8SFJqnWTnQUegDeuHtgcLl8L8snQ1NTipil6A2WffH75ky3wwyl/Z3Q==}
+  '@sparknest/theme-contract-vue@1.8.2':
+    resolution: {integrity: sha512-LS0BeBUThHJ8JAR0twAgglrJAbGvHkR0EDQ9w/M2d5wpgZ/14DDeYG1BnoQhPmk9LoeDrKLmp5GtKKsJLXAXtw==}
     engines: {node: '>=20'}
     hasBin: true
 
-  '@sparknest/ui-build-vue@1.7.1':
-    resolution: {integrity: sha512-4pAiCEzwa8l7WqCLRVv6yNEtNbHz07wbDbPd+RE+XwlGBiA3XDJmM23zEcI7a3Ncb4D5/eIhdFp/Vs49fWUzng==}
+  '@sparknest/ui-build-vue@1.8.2':
+    resolution: {integrity: sha512-diQhWLhJvj6OtO8W8MpFw0kUov/yNvJNrRE4MCnyHUItAG2M5bjxx2YJG6z70yP2AK+UXeE6BPMDf8sZ+hSa7Q==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
@@ -2615,17 +2626,17 @@ packages:
       typescript:
         optional: true
 
-  '@sparknest/ui-doc-preview-vue@1.7.1':
-    resolution: {integrity: sha512-c687aJPm5Apcan1EMLCun8/apHN1uln2IuGXoP6Ia1Mi1SzlXIJS3OgeErvtZZik3SFY/VsMT8fYqnLGxP7z2w==}
+  '@sparknest/ui-doc-preview-vue@1.8.2':
+    resolution: {integrity: sha512-WFEDo2xpDQDhzZfY+VAWY8BQ8thwR4HOCLMqjAutsoetlwpAi8zS8PJgCCDSpjI9yxDEf/6cQnBvof26Rn/V7Q==}
     peerDependencies:
       vue: '>=3.2'
 
-  '@sparknest/ui-icons-vue@1.7.1':
-    resolution: {integrity: sha512-FzC9xliaJUPC87mj+NjL84EZsCQf02q+bNO2AWSVJ3Dh9Ec6EjKlrQLovuDigo5VCDmB7kb31aIrsezRirEsrA==}
+  '@sparknest/ui-icons-vue@1.8.2':
+    resolution: {integrity: sha512-6K8Vnp9XApzMEE+OZBB4zKbQtbA5CssuCqzKaC+4QWJHkkADNloMU5N65gWvHNMOPbTD7etdmexfiQEKAPNGaw==}
     engines: {node: '>=20'}
 
-  '@sparknest/vuepress-plugins-vue@1.7.1':
-    resolution: {integrity: sha512-OWlyx7s8hawauxKLpIYMFxPdJMW+wJJxrmUQ33/R7YcUm4Du5C1R+n9ZpYUM2sUng53+aYYky838arheYEW4Lg==}
+  '@sparknest/vuepress-plugins-vue@1.8.2':
+    resolution: {integrity: sha512-cWGqXyLBL/7c13RX9qEVlc4uX+z81quTytdxenGJmeQbHSJjPjJ/jkPclISFtGVX4oNurPOxjnOu/wefDk6B6w==}
     hasBin: true
     peerDependencies:
       vue: ^3.5.46
@@ -6042,10 +6053,6 @@ packages:
     engines: {node: '>=20.19.0'}
     hasBin: true
 
-  sax@1.6.0:
-    resolution: {integrity: sha512-6R3J5M4AcbtLUdZmRv2SygeVaM7IhrLXu9BmnOGmmACak8fiUtOsYNWUS4uK7upbmHIBbLBeFeI//477BKLBzA==}
-    engines: {node: '>=11.0.0'}
-
   sax@1.6.1:
     resolution: {integrity: sha512-42tBVwLWnaQvW5zc4HbZrTuWccECCZfBi92FDuwtqxasH+JbPB3/FOKb1m222K42R4WxuxzzMsTswfzgtSu64Q==}
     engines: {node: '>=11.0.0'}
@@ -7148,10 +7155,10 @@ snapshots:
       '@babel/helper-compilation-targets': 7.29.7
       '@babel/helper-module-transforms': 7.29.7(@babel/core@7.29.7)
       '@babel/helpers': 7.29.7
-      '@babel/parser': 7.29.14
+      '@babel/parser': 7.29.15
       '@babel/template': 7.29.7
       '@babel/traverse': 7.29.7
-      '@babel/types': 7.29.14
+      '@babel/types': 7.29.15
       '@jridgewell/remapping': 2.3.5
       convert-source-map: 2.0.0
       debug: 4.4.3
@@ -7183,8 +7190,8 @@ snapshots:
 
   '@babel/generator@7.29.7':
     dependencies:
-      '@babel/parser': 7.29.14
-      '@babel/types': 7.29.14
+      '@babel/parser': 7.29.15
+      '@babel/types': 7.29.15
       '@jridgewell/gen-mapping': 0.3.13
       '@jridgewell/trace-mapping': 0.3.31
       jsesc: 3.1.0
@@ -7200,7 +7207,7 @@ snapshots:
 
   '@babel/helper-annotate-as-pure@7.29.7':
     dependencies:
-      '@babel/types': 7.29.14
+      '@babel/types': 7.29.15
 
   '@babel/helper-annotate-as-pure@8.0.0':
     dependencies:
@@ -7253,7 +7260,7 @@ snapshots:
   '@babel/helper-member-expression-to-functions@7.29.7':
     dependencies:
       '@babel/traverse': 7.29.7
-      '@babel/types': 7.29.14
+      '@babel/types': 7.29.15
     transitivePeerDependencies:
       - supports-color
 
@@ -7266,7 +7273,7 @@ snapshots:
   '@babel/helper-module-imports@7.29.7':
     dependencies:
       '@babel/traverse': 7.29.7
-      '@babel/types': 7.29.14
+      '@babel/types': 7.29.15
     transitivePeerDependencies:
       - supports-color
 
@@ -7293,7 +7300,7 @@ snapshots:
 
   '@babel/helper-optimise-call-expression@7.29.7':
     dependencies:
-      '@babel/types': 7.29.14
+      '@babel/types': 7.29.15
 
   '@babel/helper-optimise-call-expression@8.0.0':
     dependencies:
@@ -7324,7 +7331,7 @@ snapshots:
   '@babel/helper-skip-transparent-expression-wrappers@7.29.7':
     dependencies:
       '@babel/traverse': 7.29.7
-      '@babel/types': 7.29.14
+      '@babel/types': 7.29.15
     transitivePeerDependencies:
       - supports-color
 
@@ -7350,7 +7357,7 @@ snapshots:
   '@babel/helpers@7.29.7':
     dependencies:
       '@babel/template': 7.29.7
-      '@babel/types': 7.29.14
+      '@babel/types': 7.29.15
 
   '@babel/helpers@8.1.3':
     dependencies:
@@ -7359,7 +7366,7 @@ snapshots:
 
   '@babel/parser@7.29.14':
     dependencies:
-      '@babel/types': 7.29.14
+      '@babel/types': 7.29.15
 
   '@babel/parser@7.29.15':
     dependencies:
@@ -7426,8 +7433,8 @@ snapshots:
   '@babel/template@7.29.7':
     dependencies:
       '@babel/code-frame': 7.29.7
-      '@babel/parser': 7.29.14
-      '@babel/types': 7.29.14
+      '@babel/parser': 7.29.15
+      '@babel/types': 7.29.15
 
   '@babel/template@8.1.2':
     dependencies:
@@ -7440,9 +7447,9 @@ snapshots:
       '@babel/code-frame': 7.29.7
       '@babel/generator': 7.29.7
       '@babel/helper-globals': 7.29.7
-      '@babel/parser': 7.29.14
+      '@babel/parser': 7.29.15
       '@babel/template': 7.29.7
-      '@babel/types': 7.29.14
+      '@babel/types': 7.29.15
       debug: 4.4.3
     transitivePeerDependencies:
       - supports-color
@@ -8666,9 +8673,9 @@ snapshots:
 
   '@simple-libs/stream-utils@2.0.0': {}
 
-  '@sparknest/theme-contract-vue@1.7.1': {}
+  '@sparknest/theme-contract-vue@1.8.2': {}
 
-  '@sparknest/ui-build-vue@1.7.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.22.4)(typescript@7.1.0-beta)(vue@3.5.46(typescript@7.1.0-beta))(yaml@2.9.1)':
+  '@sparknest/ui-build-vue@1.8.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.22.4)(typescript@7.1.0-beta)(vue@3.5.46(typescript@7.1.0-beta))(yaml@2.9.1)':
     dependencies:
       '@vitejs/plugin-vue': 6.0.11(vite@8.3.8(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.22.4)(yaml@2.9.1))(vue@3.5.46(typescript@7.1.0-beta))
       '@vitejs/plugin-vue-jsx': 5.1.6(vite@8.3.8(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.22.4)(yaml@2.9.1))(vue@3.5.46(typescript@7.1.0-beta))
@@ -8692,15 +8699,15 @@ snapshots:
       - tsx
       - yaml
 
-  '@sparknest/ui-doc-preview-vue@1.7.1(vue@3.5.46(typescript@7.1.0-beta))':
+  '@sparknest/ui-doc-preview-vue@1.8.2(vue@3.5.46(typescript@7.1.0-beta))':
     dependencies:
       vue: 3.5.46(typescript@7.1.0-beta)
 
-  '@sparknest/ui-icons-vue@1.7.1':
+  '@sparknest/ui-icons-vue@1.8.2':
     dependencies:
       svgo: 4.1.0
 
-  '@sparknest/vuepress-plugins-vue@1.7.1(635a4abfc4a680942b7a9b0f43c451eb)':
+  '@sparknest/vuepress-plugins-vue@1.8.2(patch_hash=c1695f7e595516dbdf58ee6e140e6347f3f22dbb858b724f80a448a2b1c69f87)(635a4abfc4a680942b7a9b0f43c451eb)':
     dependencies:
       '@mdit-vue/shared': 4.0.0
       '@vuepress/core': 2.0.0-rc.32(@types/markdown-it@14.2.0)(@vue/compiler-sfc@3.5.46)(esbuild@0.28.2)(rolldown@1.3.3)(rollup@4.68.4)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.22.4)(yaml@2.9.1))
@@ -9222,7 +9229,7 @@ snapshots:
       '@babel/plugin-syntax-jsx': 7.29.7(@babel/core@7.29.7)
       '@babel/template': 7.29.7
       '@babel/traverse': 7.29.7
-      '@babel/types': 7.29.14
+      '@babel/types': 7.29.15
       '@vue/babel-helper-vue-transform-on': 2.0.1
       '@vue/babel-plugin-resolve-type': 2.0.1(@babel/core@7.29.7)
       '@vue/shared': 3.5.46
@@ -9250,7 +9257,7 @@ snapshots:
       '@babel/core': 7.29.7
       '@babel/helper-module-imports': 7.29.7
       '@babel/helper-plugin-utils': 7.29.7
-      '@babel/parser': 7.29.14
+      '@babel/parser': 7.29.15
       '@vue/compiler-sfc': 3.5.46
     transitivePeerDependencies:
       - supports-color
@@ -9274,21 +9281,24 @@ snapshots:
 
   '@vue/compiler-core@3.2.47':
     dependencies:
-      '@babel/parser': 7.29.14
+      '@babel/parser': 7.29.15
+      '@babel/types': 7.29.14
       '@vue/shared': 3.2.47
       estree-walker: 2.0.2
       source-map: 0.6.1
 
   '@vue/compiler-core@3.3.13':
     dependencies:
-      '@babel/parser': 7.29.14
+      '@babel/parser': 7.29.15
+      '@babel/types': 7.29.14
       '@vue/shared': 3.3.13
       estree-walker: 2.0.2
       source-map-js: 1.2.4
 
   '@vue/compiler-core@3.4.38':
     dependencies:
-      '@babel/parser': 7.29.14
+      '@babel/parser': 7.29.15
+      '@babel/types': 7.29.14
       '@vue/shared': 3.4.38
       entities: 4.5.0
       estree-walker: 2.0.2
@@ -9296,7 +9306,8 @@ snapshots:
 
   '@vue/compiler-core@3.5.46':
     dependencies:
-      '@babel/parser': 7.29.14
+      '@babel/parser': 7.29.15
+      '@babel/types': 7.29.14
       '@vue/shared': 3.5.46
       entities: 7.0.1
       estree-walker: 2.0.2
@@ -9329,7 +9340,8 @@ snapshots:
 
   '@vue/compiler-sfc@3.2.47':
     dependencies:
-      '@babel/parser': 7.29.14
+      '@babel/parser': 7.29.15
+      '@babel/types': 7.29.14
       '@vue/compiler-core': 3.2.47
       '@vue/compiler-dom': 3.2.47
       '@vue/compiler-ssr': 3.2.47
@@ -9342,7 +9354,8 @@ snapshots:
 
   '@vue/compiler-sfc@3.3.13':
     dependencies:
-      '@babel/parser': 7.29.14
+      '@babel/parser': 7.29.15
+      '@babel/types': 7.29.14
       '@vue/compiler-core': 3.3.13
       '@vue/compiler-dom': 3.3.13
       '@vue/compiler-ssr': 3.3.13
@@ -9355,7 +9368,8 @@ snapshots:
 
   '@vue/compiler-sfc@3.4.38':
     dependencies:
-      '@babel/parser': 7.29.14
+      '@babel/parser': 7.29.15
+      '@babel/types': 7.29.14
       '@vue/compiler-core': 3.4.38
       '@vue/compiler-dom': 3.4.38
       '@vue/compiler-ssr': 3.4.38
@@ -9368,6 +9382,7 @@ snapshots:
   '@vue/compiler-sfc@3.5.46':
     dependencies:
       '@babel/parser': 7.29.14
+      '@babel/types': 7.29.14
       '@vue/compiler-core': 3.5.46
       '@vue/compiler-dom': 3.5.46
       '@vue/compiler-ssr': 3.5.46
@@ -9442,7 +9457,7 @@ snapshots:
 
   '@vue/reactivity-transform@3.2.47':
     dependencies:
-      '@babel/parser': 7.29.14
+      '@babel/parser': 7.29.15
       '@vue/compiler-core': 3.2.47
       '@vue/shared': 3.2.47
       estree-walker: 2.0.2
@@ -9450,7 +9465,7 @@ snapshots:
 
   '@vue/reactivity-transform@3.3.13':
     dependencies:
-      '@babel/parser': 7.29.14
+      '@babel/parser': 7.29.15
       '@vue/compiler-core': 3.3.13
       '@vue/shared': 3.3.13
       estree-walker: 2.0.2
@@ -10342,7 +10357,7 @@ snapshots:
 
   ast-kit@2.2.0:
     dependencies:
-      '@babel/parser': 7.29.14
+      '@babel/parser': 7.29.15
       pathe: 2.0.3
 
   ast-kit@3.0.1:
@@ -11960,7 +11975,7 @@ snapshots:
     dependencies:
       debug: 3.2.7
       iconv-lite: 0.4.24
-      sax: 1.6.0
+      sax: 1.6.1
     transitivePeerDependencies:
       - supports-color
     optional: true
@@ -11968,7 +11983,7 @@ snapshots:
   needle@3.5.0:
     dependencies:
       iconv-lite: 0.6.3
-      sax: 1.6.0
+      sax: 1.6.1
     optional: true
 
   negotiator@0.6.3: {}
@@ -12626,8 +12641,6 @@ snapshots:
     optionalDependencies:
       '@parcel/watcher': 2.5.6
     optional: true
-
-  sax@1.6.0: {}
 
   sax@1.6.1: {}
 
@@ -13684,7 +13697,7 @@ snapshots:
 
   xml2js@0.5.0:
     dependencies:
-      sax: 1.6.0
+      sax: 1.6.1
       xmlbuilder: 11.0.1
 
   xmlbuilder@11.0.1: {}

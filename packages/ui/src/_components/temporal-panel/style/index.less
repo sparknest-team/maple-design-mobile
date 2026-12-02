@@ -59,3 +59,35 @@
     cursor: pointer;
   }
 }
+
+.mp-temporal-current--inline-time {
+  container: mp-current / inline-size;
+  gap: var(--mp-sys-space-2);
+  .mp-temporal-current__date {
+    display: block;
+  }
+  .mp-temporal-current__short-label {
+    display: none;
+  }
+  :is(.mp-temporal-current__label, .mp-temporal-current__short-label) {
+    color: var(--mp-color-text-3);
+    font-size: var(--mp-sys-font-size-sm);
+    &::after {
+      content: ': ';
+    }
+    &:lang(zh)::after {
+      content: '：';
+    }
+  }
+  .mp-temporal-current__time {
+    flex-shrink: 0;
+  }
+}
+@container mp-current (max-width: 270px) {
+  .mp-temporal-current__date:has(.mp-temporal-current__short-label) .mp-temporal-current__label {
+    display: none;
+  }
+  .mp-temporal-current--inline-time .mp-temporal-current__short-label {
+    display: inline;
+  }
+}

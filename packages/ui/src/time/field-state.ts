@@ -26,9 +26,3 @@ export interface TimeFieldState {
   cancel: () => void
   commitText: (value: string[]) => void
 }
-export interface TimeFieldContentProps {
-  fieldProps: TimeFieldProps
-  range: boolean
-  rootClass?: string
-  state: TimeFieldState
-}

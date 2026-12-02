@@ -640,7 +640,7 @@ import { Picker, type PickerOptions, type PickerColumnOption,
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](#/en-US/theme-provider).
+The following CSS variables support customization with [ThemeProvider](/en-US/theme-provider/).
 
 <!-- component-css-variables:start -->
 

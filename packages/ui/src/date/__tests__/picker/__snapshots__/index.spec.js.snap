@@ -1,8 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`datePicker disabledDate 1`] = `
-"<div class="mp-date-panel__layout mp-date-panel__layout--bottom mp-date-panel__layout--standalone">
-  <!--v-if-->
+"<div class="mp-date-panel__layout mp-date-panel__layout--standalone">
   <div class="mp-date-panel__main">
     <div class="mp-date-picker">
       <div class="mp-date-picker__editor">
@@ -225,8 +224,7 @@ exports[`datePicker disabledDate 1`] = `
 `;
 
 exports[`datePicker rerender date panel when max or min changes 1`] = `
-"<div class="mp-date-panel__layout mp-date-panel__layout--bottom mp-date-panel__layout--standalone">
-  <!--v-if-->
+"<div class="mp-date-panel__layout mp-date-panel__layout--standalone">
   <div class="mp-date-panel__main">
     <div class="mp-date-picker">
       <div class="mp-date-picker__editor">
@@ -454,8 +452,7 @@ exports[`datePicker rerender date panel when max or min changes 1`] = `
 `;
 
 exports[`datePicker rerender date panel when max or min changes 2`] = `
-"<div class="mp-date-panel__layout mp-date-panel__layout--bottom mp-date-panel__layout--standalone">
-  <!--v-if-->
+"<div class="mp-date-panel__layout mp-date-panel__layout--standalone">
   <div class="mp-date-panel__main">
     <div class="mp-date-picker">
       <div class="mp-date-picker__editor">
@@ -683,8 +680,7 @@ exports[`datePicker rerender date panel when max or min changes 2`] = `
 `;
 
 exports[`datePicker style and type 1`] = `
-"<div class="mp-date-panel__layout mp-date-panel__layout--bottom mp-date-panel__layout--standalone">
-  <!--v-if-->
+"<div class="mp-date-panel__layout mp-date-panel__layout--standalone">
   <div class="mp-date-panel__main">
     <div class="mp-date-picker mp-elevation--2">
       <div class="mp-date-picker__editor">
@@ -796,8 +792,7 @@ exports[`datePicker style and type 1`] = `
 `;
 
 exports[`datePicker style and type 2`] = `
-"<div class="mp-date-panel__layout mp-date-panel__layout--bottom mp-date-panel__layout--standalone">
-  <!--v-if-->
+"<div class="mp-date-panel__layout mp-date-panel__layout--standalone">
   <div class="mp-date-panel__main">
     <div class="mp-date-picker mp-elevation--2">
       <div class="mp-date-picker__editor">
@@ -1045,8 +1040,7 @@ exports[`datePicker style and type 2`] = `
 `;
 
 exports[`test datePicker style and type > datePicker style and date 1`] = `
-"<div class="mp-date-panel__layout mp-date-panel__layout--bottom mp-date-panel__layout--standalone">
-  <!--v-if-->
+"<div class="mp-date-panel__layout mp-date-panel__layout--standalone">
   <div class="mp-date-panel__main">
     <div class="mp-date-picker mp-elevation--2">
       <div class="mp-date-picker__editor">
@@ -1279,8 +1273,7 @@ exports[`test datePicker style and type > datePicker style and date 1`] = `
 `;
 
 exports[`test datePicker style and type > datePicker style and month 1`] = `
-"<div class="mp-date-panel__layout mp-date-panel__layout--bottom mp-date-panel__layout--standalone">
-  <!--v-if-->
+"<div class="mp-date-panel__layout mp-date-panel__layout--standalone">
   <div class="mp-date-panel__main">
     <div class="mp-date-picker mp-elevation--2">
       <div class="mp-date-picker__editor">

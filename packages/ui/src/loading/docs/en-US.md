@@ -118,7 +118,7 @@ The `icon` slot replaces every built-in `type` animation instead of rendering al
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](#/en-US/theme-provider).
+The following CSS variables support customization with [ThemeProvider](/en-US/theme-provider/).
 
 <!-- component-css-variables:start -->
 

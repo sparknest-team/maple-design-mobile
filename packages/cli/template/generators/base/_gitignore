@@ -14,6 +14,5 @@ umd
 coverage
 highlight
 
-.eslintcache
 docs/.vuepress/.temp*/
 docs/.vuepress/.cache*/

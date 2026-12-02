@@ -32,6 +32,9 @@ import TextEntryDemo from './demos/text-entry.vue'
 import WheelLimitsDemo from './demos/wheel-limits.vue'
 import WithFormItemDemo from './demos/with-form-item.vue'
 
+import GroupedRange from './demos/range-grouping.vue'
+import EnGroupedRange from './demos/en-US/range-grouping.vue'
+
 onThemeChange()
 </script>
 
@@ -40,6 +43,12 @@ onThemeChange()
     <span lang="zh-CN">基础示例</span>
     <span lang="en-US">Basic examples</span>
   </h2>
+
+  <section data-demo="range-grouping">
+    <app-type>{{ english ? 'Range grouping' : '范围分组' }}</app-type>
+    <EnGroupedRange v-if="english" />
+    <GroupedRange v-else />
+  </section>
 
   <section data-demo="basic-usage">
     <app-type>{{ english ? 'Basic Usage' : '基本使用' }}</app-type>

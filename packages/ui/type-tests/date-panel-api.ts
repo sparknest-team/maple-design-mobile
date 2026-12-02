@@ -12,7 +12,6 @@ import type {
   DateRangePickerType,
   DateRangeProps,
   DateShortcut,
-  DateShortcutsPosition,
   DateWeekStart,
 } from '@maple-design/ui-vue'
 import { DatePicker } from '@maple-design/ui-vue/date'
@@ -21,10 +20,10 @@ import { DateRangePicker } from '@maple-design/ui-vue/date-range'
 import type { DateRangePickerProps as SubpathRange } from '@maple-design/ui-vue/date-range'
 
 const week: DateWeekStart = 1
-const type: DatePickerType = 'month'
-const rangeType: DateRangePickerType = 'date'
+const type: DatePickerType = 'week'
+const rangeType: DateRangePickerType = 'quarter'
 const field: DateProps = { open: true, variant: 'outline', datePickerProps: { dayStartOfWeek: week } }
-const range: DateRangeProps = { dateRangePickerProps: { dayStartOfWeek: week } }
+const range: DateRangeProps = { dayStartOfWeek: week }
 const panel: DatePickerProps = { type, dayStartOfWeek: week, disableConfirm: false, modelValue: new Date() }
 const rangePanel: DateRangePickerProps = {
   type: rangeType,
@@ -81,12 +80,11 @@ void [
 ]
 
 const shortcut: DateShortcut = { label: 'next', value: () => new Date(), disabled: false }
-const position: DateShortcutsPosition = 'bottom'
-const toolsPanel: DatePickerProps = { shortcuts: [shortcut], shortcutsPosition: position, pickerValue: new Date() }
+const toolsPanel: DatePickerProps = { shortcuts: [shortcut], pickerValue: new Date() }
 const navigate: DatePickerEmits['update:pickerValue'] = [new Date()]
 const shortcutEvent: DateRangePickerEmits['select-shortcut'] = [shortcut]
-// @ts-expect-error Shortcut position is a closed enum.
-const badPosition: DateShortcutsPosition = 'top'
+// @ts-expect-error Mobile shortcuts use the lightning button.
+const badPosition: DatePickerProps = { shortcutsPosition: 'left' }
 void [toolsPanel, navigate, shortcutEvent, badPosition]
 
 const currentPanel: DatePickerProps = { showCurrent: false, showNowButton: true }
@@ -94,7 +92,6 @@ const currentOptions: DatePickerOptions = { showNowButton: false }
 const rangeInteraction: DateRangePickerProps = { showCurrent: false, showNowButton: true }
 // @ts-expect-error Removed pre-release current action name.
 const oldNow: DatePickerProps = { showNowBtn: true }
-// @ts-expect-error Maple range panels do not expose Cedar's exchange policy.
 const rangeNow: DateRangePickerProps = { exchangeTime: false }
 void [currentPanel, currentOptions, rangeInteraction, oldNow, rangeNow]
 

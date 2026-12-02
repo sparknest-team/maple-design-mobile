@@ -48,6 +48,7 @@ for (const presentation of ['calendarPicker', 'picker']) {
   it(`keeps ${presentation} endpoint selection while switching views`, async () => {
     const wrapper = mount(DateRangePicker, {
       props: {
+        rangeGrouping: 'endpoint',
         presentation,
         showTime: true,
         timeFields: ['hour', 'minute'],
@@ -84,6 +85,7 @@ for (const presentation of ['calendarPicker', 'picker']) {
 it('preserves a pending first date while switching views and choosing the second date', async () => {
   const wrapper = mount(DateRangePicker, {
     props: {
+      rangeGrouping: 'endpoint',
       showTime: true,
       timeFields: ['hour', 'minute'],
       format: 'YYYY-MM-DD HH:mm',

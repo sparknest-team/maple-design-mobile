@@ -2,18 +2,13 @@ import assert from 'node:assert/strict'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { after, before, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
+import { chooseDemoOption } from '@sparknest/vuepress-plugins-vue/quality/browser/demo-control.mjs'
 import { chromium } from 'playwright'
-import { chooseDemoOption } from '../../../design-ui/browser/demo-control.mjs'
 import { createServer, jsx, vue } from '../../packages/cli/test-utils/browser-vite.mjs'
 
 const root = fileURLToPath(new URL('../../packages/ui/', import.meta.url))
 const output = fileURLToPath(new URL('../../artifacts/brand-form/', import.meta.url))
-const evidence = JSON.parse(
-  await readFile(
-    new URL('../../../design-ui/audits/evidence/horo-brand-tokens-2026-10-25.json', import.meta.url),
-    'utf8',
-  ),
-)
+const evidence = JSON.parse(await readFile(new URL('./fixtures/horo-brand-mappings.json', import.meta.url), 'utf8'))
 let server
 let browser
 const errors = []

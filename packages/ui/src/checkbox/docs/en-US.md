@@ -126,7 +126,7 @@ Customize the format of the data in `options` through the `field-names` attribut
 
 In a checkbox group, you can limit the maximum number of selections by setting `max`.
 
-> For form validation of checkbox and checkbox group, please use the [FormItem component](#/en-US/form-item).
+> For form validation of checkbox and checkbox group, please use the [FormItem component](/en-US/form-item/).
 
 ```demo
 ../example/demos/en-US/max.vue
@@ -264,7 +264,7 @@ During an explicit options request both group roots announce aria-busy and emit 
 
 ### Empty values and reading placeholders
 
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](#/en-US/emptyValues).
+`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en-US/emptyValues/).
 
 | Prop | Type | Default and scope |
 | ------------ | ------------------ | ----------------------------------------------------- |

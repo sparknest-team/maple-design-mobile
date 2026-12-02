@@ -1,5 +1,13 @@
 # TimeRange 时间范围
 
+## 范围分组
+
+`endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。
+
+```demo
+../example/demos/range-grouping.vue
+```
+
 ## 基础示例
 
 ### 基本使用
@@ -307,7 +315,7 @@ open/defaultOpen、disabled、trigger、closeOnClickReference、preventFocus 和
 
 ### 空值识别与阅读空文案
 
-`empty-values` 用于空值识别，`empty-value` 保留原清空输出；`empty-text` 仅在 `read-pretty` 空内容下展示，默认 `'-'`，字段 > FormItem > Form，自定义 read 插槽优先。显式配置 empty-values 后，内置 required 接入该策略，自定义校验仍收到原值。详见[统一说明](#/zh-CN/emptyValues)。
+`empty-values` 用于空值识别，`empty-value` 保留原清空输出；`empty-text` 仅在 `read-pretty` 空内容下展示，默认 `'-'`，字段 > FormItem > Form，自定义 read 插槽优先。显式配置 empty-values 后，内置 required 接入该策略，自定义校验仍收到原值。详见[统一说明](/zh-CN/emptyValues/)。
 
 | 参数         | 类型               | 缺省与范围                                            |
 | ------------ | ------------------ | ----------------------------------------------------- |
@@ -344,6 +352,7 @@ open/defaultOpen、disabled、trigger、closeOnClickReference、preventFocus 和
 
 | 参数 | 说明 | 类型 | 缺省说明 |
 | --- | --- | --- | --- |
+| `range-grouping` | `endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。 | `endpoint \| part` | `part` |
 | `before-commit` | 显式字段保存守卫，使用 payload、done、context | `BeforeFieldCommit` | `undefined` |
 | `blur-color` | 失焦时的颜色 | `string` | 主题缺省 |
 | `clearable` | 允许清除；不会绕过禁用、只读或等待状态 | `boolean` | `false` |
@@ -401,6 +410,7 @@ open/defaultOpen、disabled、trigger、closeOnClickReference、preventFocus 和
 
 | 参数 | 说明 | 类型 | 缺省说明 |
 | --- | --- | --- | --- |
+| `range-grouping` | `endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。 | `endpoint \| part` | `part` |
 | `default-value` | 非受控初始值，仅创建时读取 | `TimeValue[]` | `undefined` |
 | `disable-confirm` | 有效选择后立即提交；字段还请求关闭 | `boolean` | `false` |
 | `disabled` | 禁用面板选择和确认 | `boolean` | `false` |
@@ -629,7 +639,7 @@ import { TimeRange, TimeRangePicker, type TimeRangeProps, type TimeRangeEmits,
 
 ## CSS Variables
 
-以下为组件使用的 css 变量，可以使用 [ThemeProvider 组件](#/zh-CN/theme-provider) 进行样式定制。
+以下为组件使用的 css 变量，可以使用 [ThemeProvider 组件](/zh-CN/theme-provider/) 进行样式定制。
 
 <!-- component-css-variables:start -->
 

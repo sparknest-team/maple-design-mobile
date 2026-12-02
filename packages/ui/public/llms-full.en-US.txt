@@ -749,7 +749,7 @@ Programmatic notification callbacks do not control task completion. Service sele
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](#/en-US/theme-provider).
+The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
 
 <!-- component-css-variables:start -->
 
@@ -1165,7 +1165,7 @@ Document: llms/en-US/ai.md
 
 Give your assistant the official llms.txt index, target platform, installed version and task. Ask it to read relevant component and scenario documentation, check real APIs and verify success, empty, error and recovery states.
 
-[LLM documentation](#/en-US/llms) · [Cedar](https://cedar.show) · [Maple](https://maple.show)
+[LLM documentation](llms/en-US/llms.md) · [Cedar](https://cedar.show) · [Maple](https://maple.show)
 
 ---
 
@@ -1195,6 +1195,8 @@ Example source: src/alert/example/demos/basic.vue
 
 ### Appearance configuration comparison
 
+Titles and body text use primary and secondary text colors. Status icons and outline borders use accent colors. Standard and tonal alerts use the same tinted backgrounds as Section. The content variable also sets the root inherited color, used by close icons and actions without an explicit color. Maple dark mode inherits these colors while retaining its geometry overrides: 16px padding, 22px icons, 12px icon/close gaps and 1.5 body line height. color changes only the background; callers must also verify foreground contrast. The CSS variables table lists the :root defaults before theme overrides.
+
 Choose a dimension to compare all its values side by side while keeping other settings and content identical. Change the other settings to inspect combinations; input specimens share one model.
 
 <details>
@@ -1206,7 +1208,7 @@ Use this example for the emphasis of informational messages. Adjust variant, sta
 
 #### Type
 
-`type`: `info` / `success` / `warning` / `danger` / `default`. `default` has no built-in icon; use `#icon` to customize.
+`status`: `info` / `success` / `warning` / `danger` / `default`. Every status shows an icon by default. Use `:show-icon="false"` to hide it or `#icon` to customize it.
 
 </details>
 
@@ -1619,9 +1621,7 @@ The close control uses the shared `common.close` locale key and updates reactive
 
 ## CSS Variables
 
-See `--mp-alert-*` variables under `:root` in `style/token.less`. All use the `--mp-alert-` prefix and support customization through [ThemeProvider](#/en-US/theme-provider).
-
-Colored titles, content, icons and outline borders use readable system content colors. standard and tonal share the same level-1 background; standard adds a subtle decorative border. Default titles use content-primary; body text and icons use content-secondary. The content variable also sets the root inherited color, used by close icons and actions without an explicit color. Maple dark mode inherits these colors while retaining its geometry overrides: 16px padding, 22px icons, 12px icon/close gaps and 1.5 body line height. color changes only the background; callers must also verify foreground contrast. The table lists :root defaults, not theme overrides.
+See `--mp-alert-*` variables under `:root` in `style/token.less`. All use the `--mp-alert-` prefix and support customization through [ThemeProvider](llms/en-US/theme-provider.md).
 
 <!-- component-css-variables:start -->
 
@@ -1643,76 +1643,76 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-alert-icon-size` | `16px` | `font-size` |
 | `--mp-alert-line-height` | `1.5715` | `line-height` |
 | `--mp-alert-line-height-title` | `1.5` | `line-height` |
-| `--mp-alert-outline-danger-border` | `var(--mp-sys-color-content-danger)` | `border-color` |
-| `--mp-alert-outline-danger-content` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-alert-outline-danger-icon` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-alert-outline-danger-title` | `var(--mp-sys-color-content-danger)` | `color` |
+| `--mp-alert-outline-danger-border` | `var(--mp-sys-color-status-danger)` | `border-color` |
+| `--mp-alert-outline-danger-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-outline-danger-icon` | `var(--mp-sys-color-status-danger)` | `color` |
+| `--mp-alert-outline-danger-title` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-alert-outline-default-border` | `var(--mp-sys-color-border-default)` | `border-color` |
 | `--mp-alert-outline-default-content` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-outline-default-icon` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-outline-default-title` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-alert-outline-info-border` | `var(--mp-sys-color-content-info)` | `border-color` |
-| `--mp-alert-outline-info-content` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-alert-outline-info-icon` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-alert-outline-info-title` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-alert-outline-success-border` | `var(--mp-sys-color-content-success)` | `border-color` |
-| `--mp-alert-outline-success-content` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-alert-outline-success-icon` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-alert-outline-success-title` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-alert-outline-warning-border` | `var(--mp-sys-color-content-warning)` | `border-color` |
-| `--mp-alert-outline-warning-content` | `var(--mp-sys-color-content-warning)` | `color` |
-| `--mp-alert-outline-warning-icon` | `var(--mp-sys-color-content-warning)` | `color` |
-| `--mp-alert-outline-warning-title` | `var(--mp-sys-color-content-warning)` | `color` |
+| `--mp-alert-outline-info-border` | `var(--mp-sys-color-status-info)` | `border-color` |
+| `--mp-alert-outline-info-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-outline-info-icon` | `var(--mp-sys-color-status-info)` | `color` |
+| `--mp-alert-outline-info-title` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-alert-outline-success-border` | `var(--mp-sys-color-status-success)` | `border-color` |
+| `--mp-alert-outline-success-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-outline-success-icon` | `var(--mp-sys-color-status-success)` | `color` |
+| `--mp-alert-outline-success-title` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-alert-outline-warning-border` | `var(--mp-sys-color-status-warning)` | `border-color` |
+| `--mp-alert-outline-warning-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-outline-warning-icon` | `var(--mp-sys-color-status-warning)` | `color` |
+| `--mp-alert-outline-warning-title` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-alert-padding-horizontal` | `var(--mp-sys-space-6)` | `padding` |
 | `--mp-alert-padding-horizontal-with-title` | `var(--mp-sys-space-6)` | `padding` |
 | `--mp-alert-padding-vertical` | `var(--mp-sys-space-4)` | `padding` |
 | `--mp-alert-padding-vertical-with-title` | `var(--mp-sys-space-6)` | `padding` |
-| `--mp-alert-standard-danger-bg` | `rgb(var(--mp-danger-1))` | `background-color` |
+| `--mp-alert-standard-danger-bg` | `color-mix(in srgb, rgb(var(--mp-danger-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
 | `--mp-alert-standard-danger-border` | `rgb(var(--mp-danger-3))` | `border-color` |
-| `--mp-alert-standard-danger-content` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-alert-standard-danger-icon` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-alert-standard-danger-title` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-alert-standard-default-bg` | `var(--mp-color-fill-2)` | `background-color` |
+| `--mp-alert-standard-danger-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-standard-danger-icon` | `var(--mp-sys-color-status-danger)` | `color` |
+| `--mp-alert-standard-danger-title` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-alert-standard-default-bg` | `color-mix(in srgb, var(--mp-sys-color-surface-muted) 60%, var(--mp-sys-color-surface-default))` | `background-color` |
 | `--mp-alert-standard-default-border` | `var(--mp-sys-color-border-default)` | `border-color` |
 | `--mp-alert-standard-default-content` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-standard-default-icon` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-standard-default-title` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-alert-standard-info-bg` | `rgb(var(--mp-blue-1))` | `background-color` |
+| `--mp-alert-standard-info-bg` | `color-mix(in srgb, rgb(var(--mp-blue-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
 | `--mp-alert-standard-info-border` | `rgb(var(--mp-blue-3))` | `border-color` |
-| `--mp-alert-standard-info-content` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-alert-standard-info-icon` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-alert-standard-info-title` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-alert-standard-success-bg` | `rgb(var(--mp-success-1))` | `background-color` |
+| `--mp-alert-standard-info-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-standard-info-icon` | `var(--mp-sys-color-status-info)` | `color` |
+| `--mp-alert-standard-info-title` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-alert-standard-success-bg` | `color-mix(in srgb, rgb(var(--mp-success-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
 | `--mp-alert-standard-success-border` | `rgb(var(--mp-success-3))` | `border-color` |
-| `--mp-alert-standard-success-content` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-alert-standard-success-icon` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-alert-standard-success-title` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-alert-standard-warning-bg` | `rgb(var(--mp-warning-1))` | `background-color` |
+| `--mp-alert-standard-success-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-standard-success-icon` | `var(--mp-sys-color-status-success)` | `color` |
+| `--mp-alert-standard-success-title` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-alert-standard-warning-bg` | `color-mix(in srgb, rgb(var(--mp-warning-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
 | `--mp-alert-standard-warning-border` | `rgb(var(--mp-warning-3))` | `border-color` |
-| `--mp-alert-standard-warning-content` | `var(--mp-sys-color-content-warning)` | `color` |
-| `--mp-alert-standard-warning-icon` | `var(--mp-sys-color-content-warning)` | `color` |
-| `--mp-alert-standard-warning-title` | `var(--mp-sys-color-content-warning)` | `color` |
-| `--mp-alert-title-margin-bottom` | `var(--mp-sys-space-2)` | `margin-bottom` |
-| `--mp-alert-tonal-danger-bg` | `rgb(var(--mp-danger-1))` | `background-color` |
-| `--mp-alert-tonal-danger-content` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-alert-tonal-danger-icon` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-alert-tonal-danger-title` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-alert-tonal-default-bg` | `var(--mp-color-fill-2)` | `background-color` |
+| `--mp-alert-standard-warning-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-standard-warning-icon` | `var(--mp-sys-color-status-warning)` | `color` |
+| `--mp-alert-standard-warning-title` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-alert-title-margin-bottom` | `var(--mp-sys-space-2)` | `margin-top` |
+| `--mp-alert-tonal-danger-bg` | `color-mix(in srgb, rgb(var(--mp-danger-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
+| `--mp-alert-tonal-danger-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-tonal-danger-icon` | `var(--mp-sys-color-status-danger)` | `color` |
+| `--mp-alert-tonal-danger-title` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-alert-tonal-default-bg` | `color-mix(in srgb, var(--mp-sys-color-surface-muted) 60%, var(--mp-sys-color-surface-default))` | `background-color` |
 | `--mp-alert-tonal-default-content` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-tonal-default-icon` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-tonal-default-title` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-alert-tonal-info-bg` | `rgb(var(--mp-blue-1))` | `background-color` |
-| `--mp-alert-tonal-info-content` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-alert-tonal-info-icon` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-alert-tonal-info-title` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-alert-tonal-success-bg` | `rgb(var(--mp-success-1))` | `background-color` |
-| `--mp-alert-tonal-success-content` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-alert-tonal-success-icon` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-alert-tonal-success-title` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-alert-tonal-warning-bg` | `rgb(var(--mp-warning-1))` | `background-color` |
-| `--mp-alert-tonal-warning-content` | `var(--mp-sys-color-content-warning)` | `color` |
-| `--mp-alert-tonal-warning-icon` | `var(--mp-sys-color-content-warning)` | `color` |
-| `--mp-alert-tonal-warning-title` | `var(--mp-sys-color-content-warning)` | `color` |
+| `--mp-alert-tonal-info-bg` | `color-mix(in srgb, rgb(var(--mp-blue-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
+| `--mp-alert-tonal-info-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-tonal-info-icon` | `var(--mp-sys-color-status-info)` | `color` |
+| `--mp-alert-tonal-info-title` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-alert-tonal-success-bg` | `color-mix(in srgb, rgb(var(--mp-success-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
+| `--mp-alert-tonal-success-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-tonal-success-icon` | `var(--mp-sys-color-status-success)` | `color` |
+| `--mp-alert-tonal-success-title` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-alert-tonal-warning-bg` | `color-mix(in srgb, rgb(var(--mp-warning-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
+| `--mp-alert-tonal-warning-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-tonal-warning-icon` | `var(--mp-sys-color-status-warning)` | `color` |
+| `--mp-alert-tonal-warning-title` | `var(--mp-sys-color-content-primary)` | `color` |
 
 </div>
 
@@ -1753,7 +1753,7 @@ Tailwind's `prefix` is global, so one Tailwind instance cannot load the Cedar an
 
 Cedar: `@cedar-design/preset-unocss-vue` / `@cedar-design/preset-tailwindcss-vue` with `c-` prefix.
 
-Daily class cheat sheet: [Common Utilities](#/en-US/atomic-usage).
+Daily class cheat sheet: [Common Utilities](llms/en-US/atomic-usage.md).
 
 ```js
 // playground-ignore
@@ -2131,7 +2131,7 @@ Document: llms/en-US/atomic-usage.md
 
 # Common Utilities
 
-Daily class cheat sheet. Setup and theme tokens: [Atomic CSS](#/en-US/atomic-css).
+Daily class cheat sheet. Setup and theme tokens: [Atomic CSS](llms/en-US/atomic-css.md).
 
 - Always use the `mp-` prefix; no unprefixed aliases
 - Numeric spacing / size: `1 = 1px`, e.g. `mp-p-8` is 8px, `mp-h-40` is 40px
@@ -2222,7 +2222,7 @@ Theme color classes set only the matching property. Pair border color with a wid
 | Text | `mp-text-primary` `mp-text-success` `mp-text-white` |
 | Border color | `mp-border-primary` `mp-border-danger` |
 
-Semantic levels (`mp-text-1`, `mp-fill-2`, `mp-color-border-2`, `mp-bg-1`) live on [Color](#/en-US/color). Palette scales: [Palette](#/en-US/palette).
+Semantic levels (`mp-text-1`, `mp-fill-2`, `mp-color-border-2`, `mp-bg-1`) live on [Color](llms/en-US/color.md). Palette scales: [Palette](llms/en-US/palette.md).
 
 ```html
 <!-- playground-ignore -->
@@ -2259,10 +2259,10 @@ Do not interpolate class names such as `mp-bg-${status}`; Uno / TW only scans co
 
 | Topic | Where |
 | --- | --- |
-| Elevation / shadow | [Elevation](#/en-US/styles); `mp-shadow-*` is blocked |
-| Semantic color levels | [Color](#/en-US/color) |
-| Palette scales | [Palette](#/en-US/palette) |
-| Install / config | [Atomic CSS](#/en-US/atomic-css) |
+| Elevation / shadow | [Elevation](llms/en-US/style.md); `mp-shadow-*` is blocked |
+| Semantic color levels | [Color](llms/en-US/color.md) |
+| Palette scales | [Palette](llms/en-US/palette.md) |
+| Install / config | [Atomic CSS](llms/en-US/atomic-css.md) |
 
 ## Basic examples
 
@@ -2943,7 +2943,7 @@ Clearing does not emit search or reopen candidates, including when focus returns
 
 ### Empty values and reading placeholders
 
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](#/en-US/emptyValues).
+`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](llms/en-US/emptyValues.md).
 
 | Prop | Type | Default and scope |
 | ------------ | ------------------ | ----------------------------------------------------- |
@@ -5333,7 +5333,7 @@ interface BreadcrumbRoute {
 
 ## CSS Variables
 
-Customize these CSS variables through [ThemeProvider](#/en-US/theme-provider).
+Customize these CSS variables through [ThemeProvider](llms/en-US/theme-provider.md).
 
 <!-- component-css-variables:start -->
 
@@ -5512,7 +5512,7 @@ import '@maple-design/touch-emulator-vue'
 
 ## App / WebView safe area
 
-See [SafeArea and App Integration](#/en-US/safe-area) for native overrides, explicit zero, consumption boundaries, portals and keyboard limitations.
+See [SafeArea and App Integration](llms/en-US/safe-area.md) for native overrides, explicit zero, consumption boundaries, portals and keyboard limitations.
 
 ---
 
@@ -10576,7 +10576,7 @@ When options are added or removed at the end of a virtual column, options still 
 
 ### Empty values and reading placeholders
 
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](#/en-US/emptyValues).
+`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](llms/en-US/emptyValues.md).
 
 | Prop | Type | Default and scope |
 | ------------ | ------------------ | ----------------------------------------------------- |
@@ -10624,7 +10624,7 @@ Use `v-model`, `v-model:open` and `v-model:input-value` for controlled state. Cl
 | `tag-nowrap` | Keep tags on one line with ellipsis and preserved removal icons; overflow scrolls horizontally; hover, focus or tap truncated text to preview it | `boolean` | `false` |
 | `popup-container` | Selector, element, element resolver, or false for inline rendering | `PopupContainer` | `—` |
 | `trigger-props` | Menu Trigger props; field owns open state | `TriggerProps` | `—` |
-| `virtual-list-props` | Pass the virtual list attribute, pass in this parameter to turn on virtual scrolling [VirtualListProps](llms/en-US/table.md#virtuallistprops) | `VirtualListProps` | `—` |
+| `virtual-list-props` | Virtual list options for Menu and List | `VirtualListProps` | `—` |
 | `search-delay` | Finite nonnegative search debounce delay in milliseconds. | `number` | `500` |
 | `format-label` | Format selected labels; use label slot for VNodes | `function` | `—` |
 | `clearable` | Allow clearing; preserve disabled selections | `boolean` | `false` |
@@ -10980,7 +10980,7 @@ Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overri
 
 ## CSS Variables
 
-Customize these CSS variables through [ThemeProvider](#/en-US/theme-provider).
+Customize these CSS variables through [ThemeProvider](llms/en-US/theme-provider.md).
 
 <!-- component-css-variables:start -->
 
@@ -11604,7 +11604,7 @@ const selected = ref([])
 
 In a checkbox group, you can limit the maximum number of selections by setting `max`.
 
-> For form validation of checkbox and checkbox group, please use the [FormItem component](#/en-US/form-item).
+> For form validation of checkbox and checkbox group, please use the [FormItem component](en-US/form-item).
 
 Example source: src/checkbox/example/demos/en-US/max.vue
 
@@ -12134,7 +12134,7 @@ During an explicit options request both group roots announce aria-busy and emit 
 
 ### Empty values and reading placeholders
 
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](#/en-US/emptyValues).
+`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](llms/en-US/emptyValues.md).
 
 | Prop | Type | Default and scope |
 | ------------ | ------------------ | ----------------------------------------------------- |
@@ -12747,7 +12747,7 @@ Without a highlighter, or if highlighting fails, escaped source remains readable
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](#/en-US/theme-provider).
+The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
 
 <!-- component-css-variables:start -->
 
@@ -13732,7 +13732,7 @@ Document: llms/en-US/color.md
 ### Intro
 
 Semantic color utilities with prefix `mp-` (Cedar uses `c-*`), variables `--mp-*`.  
-Full scales: [Palette](#/en-US/palette).
+Full scales: [Palette](llms/en-US/palette.md).
 
 ```js
 // playground-ignore
@@ -13821,7 +13821,7 @@ const levels = [1, 2, 3, 4]
 
 ## Empty-value recognition and reading placeholders
 
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](#/en-US/emptyValues).
+`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](llms/en-US/emptyValues.md).
 
 | Prop | Type | Default and scope |
 | ------------ | ------------------ | ----------------------------------------------------- |
@@ -14887,7 +14887,7 @@ Animation pauses on unmount and KeepAlive deactivation and resumes on reactivati
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](#/en-US/theme-provider).
+The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
 
 <!-- component-css-variables:start -->
 
@@ -15280,7 +15280,7 @@ SSR renders the initial formatted time. Changing format while paused updates the
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](#/en-US/theme-provider).
+The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
 
 <!-- component-css-variables:start -->
 
@@ -15324,17 +15324,60 @@ Pure panels do not accept open/default-open, popup-container, placement, trigger
 
 Installing DateRange also registers DateRangePicker, which is available through the static member `DateRange.Picker`.
 
-Fields configure this through `dateRangePickerProps`.
+Set panel options directly on `DateRange`. The single-value `Date` field uses `date-picker-props`.
 
 `abbreviation` (boolean, default `true`) controls abbreviated month labels in the calendar month grid. Set it to `false` for full month names from the active Locale. It does not affect weekday labels, headers, wheel columns, or value formats. Range calendars use the top-level option; nested calendar options cannot override it.
 
 A selected range contains two endpoints. Each endpoint is a string for a format pattern, a `Date` for `value-format="Date"`, or a number for `value-format="timestamp"`. Clearing returns the configured empty value.
 
+## Range grouping
+
+The default is `part`. Only `endpoint` displays the start/end switcher.
+
+Use `endpoint` when the dates are far apart or you often change one end. For example, when extending an annual contract, select End and change the expiry date while keeping the original start date. Use the default `part` to select a range such as a weekend in two clicks.
+
+Choose an endpoint to edit with `endpoint`. With `part`, choose the start and end on one calendar. For a date-time range, use the clock below to edit both times.
+
+Example source: src/date-range/example/demos/en-US/range-grouping.vue
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const grouping = ref<'endpoint' | 'part'>('part')
+const withTime = ref(false)
+const dates = ref(['2026-12-02', '2026-12-05'])
+const datesWithTime = ref(['2026-12-02 09:00:00', '2026-12-05 18:00:00'])
+</script>
+
+<template>
+  <div class="grouping-example">
+    <div>
+      <mp-button size="sm" :variant="grouping === 'endpoint' ? 'tonal' : 'text'" :aria-pressed="grouping === 'endpoint'" @click="grouping = 'endpoint'">By endpoint</mp-button>
+      <mp-button size="sm" :variant="grouping === 'part' ? 'tonal' : 'text'" :aria-pressed="grouping === 'part'" @click="grouping = 'part'">Shared calendar</mp-button>
+    </div>
+    <mp-checkbox v-model="withTime" edit-mode="direct">Include time</mp-checkbox>
+    <template v-if="withTime">
+      <mp-date-range v-model="datesWithTime" :range-grouping="grouping" show-time />
+      <mp-date-range-picker v-model="datesWithTime" :range-grouping="grouping" show-time />
+    </template>
+    <template v-else>
+      <mp-date-range v-model="dates" :range-grouping="grouping" />
+      <mp-date-range-picker v-model="dates" :range-grouping="grouping" />
+    </template>
+  </div>
+</template>
+
+<style scoped>
+.grouping-example { display: grid; justify-items: start; gap: 12px; max-width: 100%; }
+</style>
+```
+
 ## Basic examples
 
 ### Basic Usage
 
-Keep both start/end summaries at the top; click either to switch the edited endpoint. The lower summary shows the current endpoint. Each opening selects the start endpoint (or the end when only the start is locked) and returns the calendar to the start date when available, clamped to date bounds; explicitly controlled picker-value remains owned by the caller. Confirm changes the edited endpoint and cancel preserves committed values.
+In `endpoint` mode, click either summary at the top to switch the edited endpoint. The lower summary shows the current endpoint. Each opening selects the start endpoint (or the end when only the start is locked) and returns the calendar to the start date when available, clamped to date bounds; explicitly controlled picker-value remains owned by the caller. Confirm changes the edited endpoint and cancel preserves committed values.
 
 Summary blocks have no visible start/end captions. The active endpoint is highlighted. Summary buttons and the footer view button support Tab, Enter and Space, with `aria-pressed` indicating selection. Switching views does not commit; cancel restores committed values.
 
@@ -15352,6 +15395,63 @@ const range = ref([])
     <mp-date-range v-model="range" placeholder="Select a date range" clearable />
   </mp-space>
 </template>
+```
+
+### Date-time grouping
+
+In `endpoint` mode, each endpoint shows its date above its time. The bottom row shows the active endpoint. Use its clock button to edit both times. The calendar button returns to date selection. Tap either endpoint at the top to edit it in the current view. Your selection is preserved.
+
+Example source: src/date-range/example/demos/en-US/datetime-grouping.vue
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const grouping = ref<'endpoint' | 'part'>('endpoint')
+const range = ref(['2026-12-02 09:00:00', '2026-12-05 18:00:00'])
+</script>
+
+<template>
+  <mp-space direction="column">
+    <mp-space>
+      <mp-button :aria-pressed="grouping === 'endpoint'" @click="grouping = 'endpoint'">By endpoint</mp-button>
+      <mp-button :aria-pressed="grouping === 'part'" @click="grouping = 'part'">By date and time</mp-button>
+    </mp-space>
+    <mp-date-range v-model="range" show-time :range-grouping="grouping" />
+  </mp-space>
+</template>
+```
+
+### Quarter range
+
+Edit one endpoint with `endpoint`, or select both quarters in sequence with the default `part` grouping. The arrows move one year at a time.
+
+Example source: src/date-range/example/demos/en-US/quarter-range.vue
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const grouping = ref<'endpoint' | 'part'>('part')
+const quarters = ref(['2026-01', '2026-07'])
+</script>
+
+<template>
+  <div class="quarter-range-example">
+    <div>
+      <mp-button size="sm" :variant="grouping === 'endpoint' ? 'tonal' : 'text'" :aria-pressed="grouping === 'endpoint'" @click="grouping = 'endpoint'">By endpoint</mp-button>
+      <mp-button size="sm" :variant="grouping === 'part' ? 'tonal' : 'text'" :aria-pressed="grouping === 'part'" @click="grouping = 'part'">Shared quarter panel</mp-button>
+    </div>
+    <mp-date-range v-model="quarters" type="quarter" :range-grouping="grouping" />
+    <mp-date-range-picker :disable-confirm="false" v-model="quarters" type="quarter" :range-grouping="grouping">
+      <template #extra><small>Reports use calendar quarters.</small></template>
+    </mp-date-range-picker>
+  </div>
+</template>
+
+<style scoped>
+.quarter-range-example { display: grid; justify-items: start; gap: 12px; max-width: 100%; }
+</style>
 ```
 
 ## Appearance and date presentation
@@ -15550,7 +15650,7 @@ const disabledDate = (date: Date, side: 'start' | 'end') => side === 'end' && da
 
 Date range selection **panel**. Embed alone when you only need the panel.
 
-The top summary displays start and end values in separate background blocks without captions or a chevron. Clicking a summary selects and highlights the endpoint. Existing endpoints navigate to their date; empty endpoints preserve the current calendar viewport.
+In `endpoint` mode, the top summary displays start and end values in separate background blocks without captions or a chevron. Clicking a summary selects and highlights the endpoint. Existing endpoints navigate to their date; empty endpoints preserve the current calendar viewport.
 
 - Default `calendarPicker` (`calendar` also applies): a single-selection calendar highlights only the active endpoint, without range bands. A half-hour quick time Picker appears on the right when `show-time` is enabled.
 - `presentation="picker"`: date columns for the selected endpoint, using 1/2/3 columns for year/month/date.
@@ -15631,16 +15731,17 @@ Example source: src/date-range/example/demos/en-US/date-time.vue
 
 ```vue
 <script setup>
-import { reactive, ref } from 'vue'
+import { ref } from 'vue'
 
-const range = ref([])
 const dateTimeRange = ref([])
 </script>
 
 <template>
   <mp-space direction="column" size="lg">
+    <p>Select Start or End above, then choose a half-hour time beside the calendar. Now sets that endpoint to the current date and time.</p>
     <mp-date-range
       v-model="dateTimeRange"
+      range-grouping="endpoint"
       show-time
       :time-fields="['hour', 'minute']"
       format="YYYY-MM-DD HH:mm"
@@ -15867,6 +15968,7 @@ const range = computed({
       modes.
     </p>
     <mp-date-range
+      range-grouping="endpoint"
       v-model="range"
       :date-fields="dateFields"
       :time-fields="['hour', 'minute']"
@@ -15967,7 +16069,7 @@ const selections = ref(0)
     <mp-checkbox v-model="lockStart">Lock start</mp-checkbox>
     <mp-checkbox v-model="lockEnd">Lock end</mp-checkbox>
     <mp-button html-type="button" @click="value = ['2026-09-18', '2026-09-22']">External range 18~22</mp-button>
-    <mp-date-range-picker
+    <mp-date-range-picker range-grouping="endpoint"
       v-model="value"
       presentation="calendar"
       :disable-confirm="false"
@@ -15987,7 +16089,7 @@ const selections = ref(0)
 
 Resize the preview container and compare the number and layout of calendar panels. Editing the start and end values remains independent of the responsive layout.
 
-Example source: src/date/example/demos/responsive-panels.vue
+Example source: src/date/example/demos/en-US/responsive-panels.vue
 
 ```vue
 <script setup lang="ts">
@@ -15995,63 +16097,50 @@ import { ref } from 'vue'
 
 const selected = ref('2026-10-20 09:30:00')
 const selectedRange = ref(['2026-10-20 09:30:00', '2026-10-22 18:00:00'])
-const position = ref<'left' | 'right' | 'bottom'>('left')
-const positions = ['left', 'right', 'bottom'].map((value) => ({ label: value, value }))
 const types = ['date', 'month', 'year'] as const
-const shortcuts = [{ label: '本月工作日范围', value: '2026-10-20 09:30:00' }]
-const rangeShortcuts = [{ label: '本月工作日范围', value: ['2026-10-20 09:30:00', '2026-10-22 18:00:00'] }]
-const presentation = ref<'calendarPicker' | 'calendarPicker' | 'picker'>('calendarPicker')
-const presentations = ['calendarPicker', 'calendarPicker', 'picker'].map((value) => ({ label: value, value }))
+const shortcuts = [{ label: 'Workdays this month', value: '2026-10-20 09:30:00' }]
+const rangeShortcuts = [{ label: 'Workdays this month', value: ['2026-10-20 09:30:00', '2026-10-22 18:00:00'] }]
+const presentation = ref<'calendar' | 'calendarPicker' | 'picker'>('calendarPicker')
+const presentations = ['calendar', 'calendarPicker', 'picker'].map((value) => ({ label: value, value }))
 </script>
 <template>
   <div>
-    <mp-form-item layout="vertical" size="sm" label="独立面板快捷位置">
-      <mp-radio-group
-        v-model="position"
-        aria-label="独立面板快捷位置"
-        :options="positions"
-        variant="button"
-        size="sm"
-      />
-    </mp-form-item>
-    <mp-form-item layout="vertical" size="sm" label="独立面板时间形式">
+    <mp-form-item layout="vertical" size="sm" label="Time presentation">
       <mp-radio-group
         v-model="presentation"
-        aria-label="独立面板时间形式"
+        aria-label="Time presentation"
         :options="presentations"
         variant="button"
         size="sm"
       />
     </mp-form-item>
-    <section v-for="type in types" :key="type" :aria-label="'独立 ' + type + ' 面板'">
+    <section v-for="type in types" :key="type" :aria-label="'Standalone ' + type + ' picker'">
       <h4>{{ type }} · DatePicker / DateRangePicker</h4>
       <mp-date-picker :type="type" :disable-confirm="false" presentation="calendar" />
       <mp-date-range-picker :type="type" :disable-confirm="false" presentation="calendar" />
     </section>
-    <section aria-label="独立日期时间面板">
-      <h4>DatePicker · 时间与快捷项</h4>
+    <section aria-label="Standalone date and time picker">
+      <h4>DatePicker · Time and shortcuts</h4>
       <mp-date-picker
         v-model="selected"
         show-time
         :shortcuts="shortcuts"
-        :shortcuts-position="position"
         :disable-confirm="false"
         :presentation="presentation"
       />
     </section>
-    <p role="status" aria-label="独立日期时间已提交">{{ selected }}</p>
-    <section aria-label="独立日期时间范围面板">
-      <h4>DateRangePicker · 时间与快捷项</h4>
+    <p role="status" aria-label="Committed date and time">{{ selected }}</p>
+    <section aria-label="Standalone date and time range picker">
+      <h4>DateRangePicker · Time and shortcuts</h4>
       <mp-date-range-picker
         v-model="selectedRange"
         show-time
         :shortcuts="rangeShortcuts"
-        :shortcuts-position="position"
         :disable-confirm="false"
         :presentation="presentation"
       />
     </section>
-    <p role="status" aria-label="独立日期时间范围已提交">{{ selectedRange }}</p>
+    <p role="status" aria-label="Committed date and time range">{{ selectedRange }}</p>
   </div>
 </template>
 ```
@@ -16150,6 +16239,7 @@ const range = computed({
       :time-fields="['hour', 'minute']"
       :format="showTime ? 'YYYY-MM-DD HH:mm' : 'YYYY-MM-DD'"
       :value-format="showTime ? 'YYYY-MM-DD HH:mm' : 'YYYY-MM-DD'"
+      range-grouping="endpoint"
       :presentation="mode"
       :show-time="showTime"
       :disable-confirm="false"
@@ -16160,7 +16250,7 @@ const range = computed({
 
 ### Date Time Range
 
-The panel initially groups values by endpoint. Choose **By date and time**, then tap the start and end dates on the same calendar. Open the time tab to adjust both times.
+The default grouping is `part`. Set `range-grouping="endpoint"` to switch endpoints at the top. Choose **By date and time**, then tap the start and end dates on the same calendar. Tap the clock button at the bottom to adjust both times.
 
 Example source: src/date-range/example/demos/en-US/picker-date-time.vue
 
@@ -16194,6 +16284,7 @@ const picker = ref(['2025-01-15 10:29', '2025-01-16 11:29'])
     :time-fields="['hour', 'minute']"
     format="YYYY-MM-DD HH:mm"
     value-format="YYYY-MM-DD HH:mm"
+    range-grouping="endpoint"
     presentation="picker"
   />
 </template>
@@ -16212,8 +16303,8 @@ const monthRange = ref(['2024-01', '2024-06'])
 </script>
 
 <template>
-  <mp-date-range-picker v-model="yearRange" presentation="picker" type="year" />
-  <mp-date-range-picker v-model="monthRange" presentation="picker" type="month" />
+  <mp-date-range-picker v-model="yearRange" range-grouping="endpoint" presentation="picker" type="year" />
+  <mp-date-range-picker v-model="monthRange" range-grouping="endpoint" presentation="picker" type="month" />
 </template>
 ```
 
@@ -16231,7 +16322,7 @@ const monthRange = ref(['2024-01', '2024-06'])
 | `presentation` | Panel mode: `calendar` `picker` `calendarPicker` | Field and embedded panel, Typed passthrough configuration, Copying and editing |
 | `open` | Controlled popup visibility | Rejected controlled close, Typed passthrough configuration |
 | `input-editable` | Allow text entry; function format/multiple stays readonly | Field viewport and shortcut events, Copying and editing |
-| `date-range-picker-props` | Props for `mp-date-range-picker` | Field viewport and shortcut events, Field and embedded panel |
+| `shortcuts` | Preset ranges | Field viewport and shortcut events, Field and embedded panel |
 | `value-format` | Model format, Date or timestamp | Interaction state comparison |
 
 <!-- demo-config-notes:end -->
@@ -16309,25 +16400,29 @@ function requestOpen(next) {
 
 ### Date value formats
 
-Year/month/day model formats default to `YYYY`, `YYYY-MM` and `YYYY-MM-DD`. Date-time values include seconds by default; use `time-fields="['hour', 'minute']"` for minute precision. `format` controls display and `value-format` controls models, supporting custom formats, `Date` and `timestamp`. Maple provides year/month/day panels and mobile calendars and wheels; week/quarter panels are only available in Cedar.
+Year/month/day model formats default to `YYYY`, `YYYY-MM` and `YYYY-MM-DD`. Date-time values include seconds by default; use `time-fields="['hour', 'minute']"` for minute precision. `format` controls display and `value-format` controls models, supporting custom formats, `Date` and `timestamp`. Weeks are grouped by month and respect day-start-of-week. The default model is the first day of the week (YYYY-MM-DD). Quarters are grouped by year and use their first month (YYYY-MM).
 
 ### Intro
 
 Form date-range **field** that opens DateRangePicker. Range panel demos are included below on this page; there is no separate date-range-picker documentation route. Same interaction as `Date`: Cancel discards draft; Confirm writes `v-model`.
 
-- Uses the calendar by default; `panel-type="picker"` selects date columns.
+- Uses the calendar by default; in `endpoint` mode, `panel-type="picker"` selects date columns.
 - `panel-type="calendar"`: calendar panel
 - `show-time`: a half-hour quick time Picker beside the calendar and a footer button for detailed time columns.
 
 ### Field viewport and shortcut events
 
-Configure `pickerValue`, `defaultPickerValue` and shortcuts through nested `datePickerProps` / `dateRangePickerProps`; listeners inside nested objects are filtered. Listen on the field and update the nested viewport. Controlled rejection keeps the previous month; navigation does not select or commit. A valid shortcut chooses a draft under the existing confirmation policy.
+Pass a nonempty `shortcuts` array to the field or standalone picker. Tap the lightning button to open the presets, choose a range, then confirm.
+
+Listen for `update:picker-value` on the field and write the requested viewport back to `picker-value`. Navigating leaves the selection intact.
 
 | Event | Description | Parameters |
 | --------------------- | -------------------------------------- | --------------------------------- |
 | `update:picker-value` | Request calendar viewport update | value: Date \| string \| number \| (Date \| string \| number \| null \| undefined)[] \| null \| undefined |
 | `picker-value-change` | Viewport request and formatted payload | value, date(s), formatted text(s) |
 | `select-shortcut` | Accepted shortcut object | shortcut: DateShortcut |
+
+Use the calendar arrows to change the displayed month. Choose a shortcut and confirm to apply it.
 
 Example source: src/date-range/example/demos/en-US/field-panel-tools.vue
 
@@ -16338,7 +16433,6 @@ import type { DateShortcut } from '@maple-design/ui-vue'
 
 const selected = ref(['2025-01-15', '2025-01-20'])
 const viewport = ref(['2025-01-01', '2025-02-01'])
-const acceptNavigation = ref(true)
 const notice = ref('')
 const shortcutNotice = ref('')
 const shortcuts: DateShortcut[] = [
@@ -16347,7 +16441,6 @@ const shortcuts: DateShortcut[] = [
 ]
 function navigate(value: unknown) {
   if (
-    acceptNavigation.value &&
     Array.isArray(value) &&
     value.length === 2 &&
     value.every((part) => typeof part === 'string')
@@ -16364,13 +16457,13 @@ function choose(shortcut: DateShortcut) {
 </script>
 
 <template>
-  <mp-checkbox v-model="acceptNavigation">Accept viewport requests</mp-checkbox>
   <mp-date-range
     v-model="selected"
     panel-type="calendar"
     :input-editable="false"
     format="DD/MM/YYYY"
-    :date-range-picker-props="{ pickerValue: viewport, shortcuts }"
+    :picker-value="viewport"
+    :shortcuts="shortcuts"
     @update:picker-value="navigate"
     @picker-value-change="observe"
     @select-shortcut="choose"
@@ -16378,7 +16471,7 @@ function choose(shortcut: DateShortcut) {
   <p>Selected model: {{ selected }}；Controlled viewport: {{ viewport }}</p>
   <p>Viewport event: {{ notice }}；Shortcut event: {{ shortcutNotice }}</p>
   <p>
-    Navigation does not change selection. Rejected requests keep the previous viewport. Shortcuts select a draft;
+    Navigation does not change selection. Shortcuts select a draft;
     Confirm commits it.
   </p>
 </template>
@@ -16386,11 +16479,11 @@ function choose(shortcut: DateShortcut) {
 
 ### Root-only presentation selection
 
-`Date` / `DateRange` fields select their content through root `panel-type`; standalone date panels use root `presentation`. Date and DateRange fields default to `calendar`, and standalone date panels to `calendarPicker`. Field `DatePickerOptions` / `DateRangePickerOptions` do not accept root-owned `presentation`; untyped nested selectors are filtered at runtime. Week start, viewport, shortcuts and valid appearance remain configurable. Single roots support picker/calendar/calendarPicker; ranges support picker/calendar/calendarPicker. Cedar only implements its desktop calendar and does not expose empty mobile modes.
+`Date` / `DateRange` fields select their content through root `panel-type`; standalone date panels use root `presentation`. Date and DateRange fields default to `calendar`, and standalone date panels to `calendarPicker`. Set the week start, viewport and shortcuts directly on the DateRange field. Single roots support picker/calendar/calendarPicker; ranges support picker/calendar/calendarPicker. Cedar only implements its desktop calendar and does not expose empty mobile modes.
 
 ### Reactive first weekday
 
-`dayStartOfWeek` updates the calendar headers and date columns together without changing the selected value or submitting a draft. Use the root prop on pure panels; on fields configure `datePickerProps` / `dateRangePickerProps`. The wheel view does not use weekday columns.
+`dayStartOfWeek` updates the calendar headers and date columns together without changing the selected value or submitting a draft. Set it directly on range fields and pure panels. Single-date fields use `datePickerProps`. The wheel view does not use weekday columns.
 
 ### Dynamic date limits
 
@@ -16418,7 +16511,7 @@ Standalone DatePicker / DateRangePicker panels and inline fields share a 265px c
 
 `read-pretty` is an independent boolean alongside `readonly` and `disabled`. It inherits from field to FormItem to Form; explicit `false` overrides the parent. The default is `false`. Reading mode renders no editor.
 
-The lightning button on date-time ranges opens a localized quick-range panel. Choosing an allowed preset updates the draft only. Click Confirm to submit through the regular validation and before-commit flow and close the editor. Custom shortcuts replace the built-in ranges. Now changes only the active endpoint without swapping. Even with `disable-confirm`, Now and subsequent edits require confirmation; cancelling discards the draft. Standalone panels, inline fields and popups behave consistently; reversed ranges show a red message and disable Confirm. Set `:show-now-button="false"` to hide Now.
+On the standalone `DateRangePicker` with `show-time`, the lightning button opens quick ranges such as Last 7 days. Choose a preset to stage both endpoints, then confirm. Custom `shortcuts` replace the built-in presets. In endpoint mode, the half-hour list beside the calendar changes only the active endpoint’s time.
 
 ### Field and embedded panel
 
@@ -16458,13 +16551,13 @@ const week = ref<0 | 1 | 6>(1)
         :min="limited ? '2025-02-01' : undefined"
         :max="limited ? '2025-02-28' : undefined"
         panel-type="calendar"
-        :date-range-picker-props="{ dayStartOfWeek: week }"
+        :day-start-of-week="week"
       />
     </div>
     <div>
       <p>Range panel: the selected first weekday; confirm to commit.</p>
       <mp-checkbox v-model="blockEnd20">Disable day 20 as the end (keep the committed value)</mp-checkbox>
-      <mp-date-range-picker
+      <mp-date-range-picker range-grouping="endpoint"
         v-model="panelValue"
         :min="limited ? '2025-02-01' : undefined"
         :max="limited ? '2025-02-28' : undefined"
@@ -16556,11 +16649,11 @@ p {
 
 ### Shortcuts and calendar viewport
 
-DateRangePicker also supports shortcuts, shortcuts-position, preview-shortcut and picker-value/default-picker-value. Range viewports have two dates; shortcuts cannot change locked endpoints and previews do not commit. Events: update:picker-value, picker-value-change(value, dates, texts), select-shortcut(shortcut). See [Date](../date/) shortcuts. DateRange fields configure/forward them through date-range-picker-props.
+DateRangePicker also supports shortcuts, preview-shortcut and picker-value/default-picker-value. Range viewports have two dates; shortcuts cannot change locked endpoints and previews do not commit. Events: update:picker-value, picker-value-change(value, dates, texts), select-shortcut(shortcut). See [Date](../date/) shortcuts. DateRange accepts these props and emits these events directly.
 
 ### Current endpoint selection
 
-show-current controls highlighting only. Range fields provide Now by default, controlled by top-level `show-now-button` and editing only the current top-summary endpoint. Reversed ranges show a red warning and disable confirmation; disabled-date/time violations disable Now. See Date's current-date/range-policy example.
+show-current controls highlighting only. Range fields provide Now by default, controlled by top-level `show-now-button` and editing only the active endpoint. Reversed ranges show a red warning and disable confirmation; disabled-date/time violations disable Now. See Date's current-date/range-policy example.
 
 Top-level show-current alone controls highlighting. Nested date-picker-props rejects showCurrent/showNowButton to avoid ineffective/conflicting settings.
 
@@ -16570,11 +16663,11 @@ Date labels, titles and actions use each library's global Locale/Provider. Cedar
 
 `DateRangePicker.datePickerProps` and `DateRange.datePickerProps` accept only `DateRangeCalendarOptions`: `hint`, `color`, `titleColor`, `buttonElevation`, `touchable`. Model, validation, viewport, presentation, elevation, abbreviation and action control stay at the range root. Unknown keys and event listeners are not forwarded. The calendar branches explicitly use calendar presentation.
 
-Field appearance merges with `dateRangePickerProps.datePickerProps`. Empty default objects preserve nested settings; explicitly supplied field keys take precedence.
+Use the range field’s `date-picker-props` to configure the appearance of its inner calendar.
 
 ### Actual platform capabilities
 
-Cedar does not expose `Date.pickerProps`, `DateRange.pickerProps` or `DateRange.datePickerProps`. PC fields use desktop calendar panels. Maple retains real extensions via DateWheelOptions/DateRangeCalendarOptions. Both configure complete panels with `Date.datePickerProps` / `DateRange.dateRangePickerProps`. Range time wheels use `picker-props`; initial datetime belongs in top-level `defaultValue`.
+Cedar does not expose `Date.pickerProps`, `DateRange.pickerProps` or `DateRange.datePickerProps`. PC fields use desktop calendar panels. Maple retains real extensions via DateWheelOptions/DateRangeCalendarOptions. Range fields accept panel options directly. Range time wheels use `picker-props`; initial datetime belongs in top-level `defaultValue`.
 
 ### Per-instance date locale isolation
 
@@ -16584,7 +16677,7 @@ Date components use the current library Locale/Provider configuration. Each inst
 
 ### Typed-input format boundaries
 
-Date input is parsed strictly according to `format`, serialized according to `value-format`, and checked against disabled rules and bounds. Manual entry is enabled by default. Clicking edits the input; the calendar button or ArrowDown opens the panel; Enter / blur commits. Set `input-editable=false` for panel-only selection. Multiple mode and function format do not support reverse parsing and keep the input readonly; disable `input-editable` with function format. Maple does not provide week/quarter presentation modes.
+Date input is parsed strictly according to `format`, serialized according to `value-format`, and checked against disabled rules and bounds. Manual entry is enabled by default. Clicking edits the input; the calendar button or ArrowDown opens the panel; Enter / blur commits. Set `input-editable=false` for panel-only selection. Multiple mode and function format do not support reverse parsing and keep the input readonly; disable `input-editable` with function format.
 
 ### Clearing a deferred range
 
@@ -16654,7 +16747,7 @@ function beforeCommit(
 
 ## Reading direction
 
-Range values remain `[start, end]`; changing reading direction does not swap endpoints or commit drafts. Calendar range connections and boundary radii follow reading direction. In paged grids, Left/Right moves focus visually and Up/Down preserves date-row order. Maple endpoint editing and continuous range highlighting use different rendering paths. Explicit `shortcuts-position="left|right"` remains physical; popovers inherit the field's source direction.
+Range values remain `[start, end]`; changing reading direction does not swap endpoints or commit drafts. Calendar range connections and boundary radii follow reading direction. In paged grids, Left/Right moves focus visually and Up/Down preserves date-row order. Maple endpoint editing and continuous range highlighting use different rendering paths. Popovers inherit the field's source direction.
 
 ## API
 
@@ -16685,13 +16778,14 @@ Range values remain `[start, end]`; changing reading direction does not swap end
 | `preview-shortcut` | Preview shortcuts on hover/focus without committing | `boolean` | `true` |
 | `readonly` | Readonly panel without candidate changes or commits | `boolean` | `false` |
 | `shortcuts` | Shortcuts with values or on-demand synchronous value factories, optional format/disabled | `DateShortcut[]` | `[]` |
-| `shortcuts-position` | Shortcut position | `left \| bottom \| right` | `bottom` |
 | `show-current` | Highlight the current date without changing selection or model | `boolean` | `true` |
 | `show-now-button` | Show the now action according to the actual panel range capabilities | `boolean` | `true` |
 | `show-time` | Enable time precision/selection, with visible precision controlled by format | `boolean` | `false` |
-| `time-fields` | Wheel columns and order; an explicit list controls visibility without changing format or model | `readonly TimePickerField[]`<br>`TimePickerField: 'hour' \| 'minute' \| 'second'` | Derived from format |
+| `time-fields` | Detailed time columns and their order. The calendar keeps one column of half-hour slots. | `readonly TimePickerField[]`<br>`TimePickerField: 'hour' \| 'minute' \| 'second'` | Derived from format |
 | `time-zone` | IANA time zone; an invalid zone does not fall back to a valid selectable value | `string` | System local time zone |
-| `type` | Date precision; Cedar includes week/quarter, while Maple supports date/month/year | `date \| month \| year` | `date` |
+| `range-grouping` | Date and date-time range grouping. endpoint edits the date and time of each endpoint. part selects both dates on one calendar and both times on one panel. The default is `part`. Only `endpoint` shows the start/end switcher. | `endpoint \| part` | `part` |
+| `exchange-time` | Swap reversed panel dates. True swaps times too; false retains endpoint times | `boolean` | Swap dates only on the shared calendar |
+| `type` | Date precision | `date \| month \| year \| week \| quarter` | `date` |
 | `use-virtual-scroll` | Use virtual rendering for the Maple scroll viewport | `boolean` | `true` |
 | `value-format` | Serialized model format: Date, timestamp or format tokens, independent of display format | `string` | From precision/time settings |
 
@@ -16707,7 +16801,7 @@ See the complete field and panel event lists on this page.
 
 ### Empty values and reading placeholders
 
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](#/en-US/emptyValues).
+`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](llms/en-US/emptyValues.md).
 
 | Prop | Type | Default and scope |
 | ------------ | ------------------ | ----------------------------------------------------- |
@@ -16716,7 +16810,7 @@ See the complete field and panel event lists on this page.
 
 These props belong to field presentation; pure panels do not gain reading mode. Form and FormItem provide inherited settings. The existing empty-value type and clear fallback remain component-specific.
 
-Date/date-time range fields edit only the currently selected endpoint. Neither manual selection nor Now swaps endpoints. Reversed complete ranges retain the draft, display a bottom warning and disable confirmation. Correct the current endpoint or switch through the top summary. Cancel discards unconfirmed drafts. A single endpoint in an empty form remains a draft until both endpoints are complete/valid. Bounds, disabled dates/times and endpoint locks still apply.
+In `endpoint` mode, date/date-time range fields edit only the currently selected endpoint. Neither manual selection nor Now swaps endpoints. Reversed complete ranges retain the draft, display a bottom warning and disable confirmation. Correct the current endpoint or switch through the top summary. Cancel discards unconfirmed drafts. A single endpoint in an empty form remains a draft until both endpoints are complete/valid. Bounds, disabled dates/times and endpoint locks still apply.
 
 ### Values and events
 
@@ -16737,7 +16831,14 @@ When FormItem's `label-attrs.for` explicitly targets one input, unnamed range en
 | `clearable` | Allow clearing with disabled, readonly and pending guards | `boolean` | `true` |
 | `date-fields` | Date wheel columns and order; an explicit list controls visibility | `readonly DatePickerField[]`<br>`DatePickerField: 'month' \| 'year' \| 'day'` | Derived from precision |
 | `date-picker-props` | Allowlisted internal range-calendar presentation, excluding owned root state | `DateRangeCalendarOptions` | `{}` |
-| `date-range-picker-props` | Range-panel presentation options, with model/rules/type owned by the field | `DateRangePickerOptions` | `{}` |
+| `shortcuts` | Shortcuts with values or on-demand synchronous value factories, optional format/disabled | `DateShortcut[]` | `[]` |
+| `preview-shortcut` | Preview shortcuts on hover/focus without committing | `boolean` | `true` |
+| `picker-value` | Controlled calendar viewport, separate from selection; range viewports contain two dates | `Date \| string \| number \| (Date \| string \| number \| null \| undefined)[] \| null \| undefined` | `undefined` |
+| `default-picker-value` | Initial calendar viewport, read once; selected values take precedence over the current date | `Date \| string \| number \| (Date \| string \| number \| null \| undefined)[] \| null \| undefined` | `undefined` |
+| `day-start-of-week` | First day of week for calendars, an integer from 0 to 6 | `DateWeekStart` | `0` |
+| `abbreviation` | Use abbreviated month-grid names; false uses full month names | `boolean` | `true` |
+| `show-current` | Highlight the current date without changing selection or model | `boolean` | `true` |
+| `elevation` | Panel elevation; false disables its shadow | `boolean \| number` | `false` |
 | `default-open` | Initial uncontrolled opening, read only at creation | `boolean` | `false` |
 | `default-value` | Initial uncontrolled value, read only at creation | `(DateValue \| undefined)[]` | `undefined` |
 | `disable-confirm` | Commit on selection; false retains draft for confirmation | `boolean` | `false` |
@@ -16765,7 +16866,7 @@ When FormItem's `label-attrs.for` explicitly targets one input, unnamed range en
 | `open-trigger-target` | Open by field or icon click, without restricting keyboard opening | `field \| icon` | field |
 | `panel-type` | Maple field panel presentation, independent of editMode | `calendar \| picker \| calendarPicker` | `calendar` |
 | `picker-props` | Maple date/time wheel presentation options, excluding the root model/rules | `DateWheelOptions` | `{}` |
-| `placeholder` | A range string applies to both endpoints, arrays configure each; omitted follows Locale | `string \| string[]` | `undefined` |
+| `placeholder` | An empty popup reference shows one string prompt. Arrays configure each endpoint. Defaults follow Locale | `string \| string[]` | `undefined` |
 | `popup-container` | Editor container; false renders in place | `PopupContainer` | Shared container default |
 | `popup-props` | Trigger presentation options, filtering owned state/model/rules/control listeners at runtime | `Record<string, unknown>` | `{}` |
 | `read-pretty` | Read-pretty presentation without an editor, independent of readonly | `boolean` | Inherited, finally false |
@@ -16775,9 +16876,11 @@ When FormItem's `label-attrs.for` explicitly targets one input, unnamed range en
 | `show-time` | Enable time precision/selection, with visible precision controlled by format | `boolean` | `false` |
 | `size` | Five sizes, following field Form inheritance | `ComponentSize`<br>`'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | Inherited, finally md |
 | `text-color` | Content text color | `string` | Theme default |
-| `time-fields` | Wheel columns and order; an explicit list controls visibility without changing format or model | `readonly TimePickerField[]`<br>`TimePickerField: 'hour' \| 'minute' \| 'second'` | Derived from format |
+| `time-fields` | Detailed time columns and their order. The calendar keeps one column of half-hour slots. | `readonly TimePickerField[]`<br>`TimePickerField: 'hour' \| 'minute' \| 'second'` | Derived from format |
 | `time-zone` | IANA time zone; an invalid zone does not fall back to a valid selectable value | `string` | System local time zone |
-| `type` | Date precision; Cedar includes week/quarter, while Maple supports date/month/year | `date \| month \| year` | `date` |
+| `range-grouping` | Date and date-time range grouping. endpoint edits the date and time of each endpoint. part selects both dates on one calendar and both times on one panel. The default is `part`. Only `endpoint` shows the start/end switcher. | `endpoint \| part` | `part` |
+| `exchange-time` | Swap reversed panel dates. True swaps times too; false retains endpoint times | `boolean` | Swap dates only on the shared calendar |
+| `type` | Date precision | `date \| month \| year \| week \| quarter` | `date` |
 | `use-virtual-scroll` | Use virtual rendering for the Maple scroll viewport | `boolean` | `true` |
 | `value-format` | Serialized model format: Date, timestamp or format tokens, independent of display format | `string` | From precision/time settings |
 | `variant` | Field appearance | `filled \| outline \| standard` | `outline` |
@@ -16808,7 +16911,7 @@ See the complete field and panel event lists on this page.
 | Prop | Type | Default | Description |
 | ------------- | -------------------------- | ------------------------ | ----------------------------------------------------------- |
 | `date-fields` | readonly DatePickerField[]<br>`DatePickerField: 'month' \| 'year' \| 'day'` | Generate year/month/day columns from type | year, month, day. Only date wheels are affected; the calendar grid is unchanged. |
-| `time-fields` | readonly TimePickerField[]<br>`TimePickerField: 'hour' \| 'minute' \| 'second'` | Hour/minute/second | Controls time wheels, including those embedded in calendars. |
+| `time-fields` | readonly TimePickerField[]<br>`TimePickerField: 'hour' \| 'minute' \| 'second'` | Hour/minute/second | Controls the detailed wheel opened by the clock button. The calendar keeps one column of half-hour slots. |
 
 Arrays must be nonempty and unique; explicit arrays strictly determine column visibility/order. Omission uses defaults. Date/time field groups validate separately and cannot mix. Hidden units retain existing values and merge back into the complete draft. Changing field configuration does not commit the model. Nested display options cannot override root props.
 
@@ -16880,15 +16983,15 @@ actions receives confirm/disabled/selectNow/nowDisabled, with both actions retur
 
 Now capabilities follow the actual panel: Cedar single panels support it, while Cedar range panels have no now action. Maple range panels stage now for the active endpoint, preserve the other endpoint and still require confirmation. The presence of selectNow in scope does not imply every mode supports the action.
 
-Cedar cell customizes a calendar cell with date and, for ranges, type=start/end; extra adds content. Maple Date/DatePicker page-calendar summaries support year({year}), month({year,month}), date({week,year,month,date}), range({choose}) and multiple({choose}) according to mode. Maple DateRange/DateRangePicker do not forward these single-panel summary slots, nor do scroll/line viewports promise them.
+Cedar cell customizes a calendar cell with date and, for ranges, type=start/end; both libraries accept `#extra` between the panel body and its actions. Maple Date/DatePicker page-calendar summaries support year({year}), month({year,month}), date({week,year,month,date}), range({choose}) and multiple({choose}) according to mode. Maple DateRange/DateRangePicker do not forward these single-panel summary slots, nor do scroll/line viewports promise them.
 
 loading-icon is not wired to date fields or pure panels and is not available merely because the underlying decorator supports it. Field focus(index?)/blur() delegate to real controls. Cedar/direct-field blur closes the field popup; Maple range persistent-reference blur only clears its focus, without pretending to close the outer Drawer. Pure panels expose no focus/blur methods.
 
 ### Presentation configuration and ranges
 
-datePickerProps/dateRangePickerProps configure presentation without overriding owned model/rules/type/control events; Maple internal range datePickerProps uses a calendar allowlist. popupProps retains a broad dictionary, with public DatePopupOptions/DateRangePopupOptions recommended and owner keys still filtered at runtime. Cedar timePickerProps configures embedded time presentation; Maple pickerProps configures wheels.
+Date.datePickerProps configure presentation without overriding owned model/rules/type/control events; Maple internal range datePickerProps uses a calendar allowlist. popupProps retains a broad dictionary, with public DatePopupOptions/DateRangePopupOptions recommended and owner keys still filtered at runtime. Cedar timePickerProps configures embedded time presentation; Maple pickerProps configures wheels.
 
-A range placeholder string applies to both endpoints; arrays configure each and missing entries are empty. readonly is separate from disabled; unset field state inherits Form. Cedar range-panel exchangeTime only handles reversed interactive candidates: true swaps their times, false retains endpoint times. It does not reorder external model/text/shortcut values. Maple does not expose this property.
+In popup mode an empty range shows one default or custom string prompt. An array configures the two endpoint prompts separately. readonly is separate from disabled; unset field state inherits Form. Maple range fields and panels accept `exchange-time`. For reversed panel selections, true swaps both endpoints with their times, and false swaps the dates while retaining each endpoint’s time. When omitted, the shared calendar swaps reversed dates while keeping each endpoint’s time. Reversed times on the same day swap in the paired wheels. Endpoint mode keeps the reversed draft for correction. Locked endpoints, typed values, shortcuts, Now and external models retain their order.
 
 ### Type imports
 
@@ -17457,7 +17560,7 @@ function resetSelections() {
 
 ### Date value formats
 
-Year/month/day model formats default to `YYYY`, `YYYY-MM` and `YYYY-MM-DD`. Date-time values include seconds by default; use `time-fields="['hour', 'minute']"` for minute precision. `format` controls display and `value-format` controls models, supporting custom formats, `Date` and `timestamp`. Maple provides year/month/day panels and mobile calendars and wheels; week/quarter panels are only available in Cedar.
+Year/month/day model formats default to `YYYY`, `YYYY-MM` and `YYYY-MM-DD`. Date-time values include seconds by default; use `time-fields="['hour', 'minute']"` for minute precision. `format` controls display and `value-format` controls models, supporting custom formats, `Date` and `timestamp`. Weeks are grouped by month and respect day-start-of-week. The default model is the first day of the week (YYYY-MM-DD). Quarters are grouped by year and use their first month (YYYY-MM).
 
 ### Intro
 
@@ -17486,7 +17589,7 @@ const month = ref()
 
 ### Month labels
 
-Fields configure panel options through `datePickerProps` / `dateRangePickerProps`.
+Set panel options directly on `DateRange`. The single-value `Date` field uses `date-picker-props`.
 
 `abbreviation` (boolean, default `true`) controls abbreviated month labels in the calendar month grid. Set it to `false` for full month names from the active Locale. It does not affect weekday labels, headers, wheel columns, or value formats. Range calendars use the top-level option; nested calendar options cannot override it.
 
@@ -17550,7 +17653,7 @@ const numericModel = ref('2025-01-15')
 
 ### Typed format boundaries
 
-Date input is parsed strictly according to `format`, serialized according to `value-format`, and checked against disabled rules and bounds. Manual entry is enabled by default. Clicking edits the input; the calendar button or ArrowDown opens the panel; Enter / blur commits. Set `input-editable=false` for panel-only selection. Multiple mode and function format do not support reverse parsing and keep the input readonly; disable `input-editable` with function format. Maple does not provide week/quarter presentation modes.
+Date input is parsed strictly according to `format`, serialized according to `value-format`, and checked against disabled rules and bounds. Manual entry is enabled by default. Clicking edits the input; the calendar button or ArrowDown opens the panel; Enter / blur commits. Set `input-editable=false` for panel-only selection. Multiple mode and function format do not support reverse parsing and keep the input readonly; disable `input-editable` with function format.
 
 ## Time and selection rules
 
@@ -17596,7 +17699,7 @@ const value = ref('2026-10-22 13:30')
 
 ### Real platform capabilities
 
-Cedar does not expose `Date.pickerProps`, `DateRange.pickerProps` or `DateRange.datePickerProps`: desktop fields do not render mobile wheels or a mobile inner-calendar plugin. Maple retains these extensions using DateWheelOptions and DateRangeCalendarOptions. Both libraries use `Date.datePickerProps` / `DateRange.dateRangePickerProps` to configure their full panel; Cedar uses `timePickerProps` for its time view, while Maple uses `pickerProps` for wheels. Initial date/time values belong to top-level `defaultValue`.
+Cedar does not expose `Date.pickerProps`, `DateRange.pickerProps` or `DateRange.datePickerProps`: desktop fields do not render mobile wheels or a mobile inner-calendar plugin. Maple retains these extensions using DateWheelOptions and DateRangeCalendarOptions. Both libraries accept panel options directly on range fields; Cedar uses `timePickerProps` for its time view, while Maple uses `pickerProps` for wheels. Initial date/time values belong to top-level `defaultValue`.
 
 ### Time zones, DST and calendar views
 
@@ -17769,7 +17872,7 @@ const second = ref()
 | ---------------- | ------------------------------------------------------ | ---------------------------------------------------------------------- |
 | `format` | Display format or formatter | Model and display formats, String models: date, month and month/day ranges, Text entry and panel selection |
 | `value-format` | Model format, Date or timestamp | Model and display formats, String models: date, month and month/day ranges |
-| `type` | Selection type: `year`/`month`/`date` | String models: date, month and month/day ranges |
+| `type` | Selection type: `year`/`month`/`date`/`week`/`quarter` | String models: date, month and month/day ranges |
 | `min` | Minimum date | Text entry and panel selection |
 | `max` | Maximum date | Text entry and panel selection |
 | `input-editable` | Allow text entry; function format/multiple stays readonly | Text entry and panel selection |
@@ -17871,7 +17974,7 @@ The mobile calendar button has these local extension variables:
 
 Resize the preview container to compare calendar panel layouts at different widths. Panel layout changes preserve the selected date.
 
-Example source: src/date/example/demos/responsive-panels.vue
+Example source: src/date/example/demos/en-US/responsive-panels.vue
 
 ```vue
 <script setup lang="ts">
@@ -17879,63 +17982,50 @@ import { ref } from 'vue'
 
 const selected = ref('2026-10-20 09:30:00')
 const selectedRange = ref(['2026-10-20 09:30:00', '2026-10-22 18:00:00'])
-const position = ref<'left' | 'right' | 'bottom'>('left')
-const positions = ['left', 'right', 'bottom'].map((value) => ({ label: value, value }))
 const types = ['date', 'month', 'year'] as const
-const shortcuts = [{ label: '本月工作日范围', value: '2026-10-20 09:30:00' }]
-const rangeShortcuts = [{ label: '本月工作日范围', value: ['2026-10-20 09:30:00', '2026-10-22 18:00:00'] }]
-const presentation = ref<'calendarPicker' | 'calendarPicker' | 'picker'>('calendarPicker')
-const presentations = ['calendarPicker', 'calendarPicker', 'picker'].map((value) => ({ label: value, value }))
+const shortcuts = [{ label: 'Workdays this month', value: '2026-10-20 09:30:00' }]
+const rangeShortcuts = [{ label: 'Workdays this month', value: ['2026-10-20 09:30:00', '2026-10-22 18:00:00'] }]
+const presentation = ref<'calendar' | 'calendarPicker' | 'picker'>('calendarPicker')
+const presentations = ['calendar', 'calendarPicker', 'picker'].map((value) => ({ label: value, value }))
 </script>
 <template>
   <div>
-    <mp-form-item layout="vertical" size="sm" label="独立面板快捷位置">
-      <mp-radio-group
-        v-model="position"
-        aria-label="独立面板快捷位置"
-        :options="positions"
-        variant="button"
-        size="sm"
-      />
-    </mp-form-item>
-    <mp-form-item layout="vertical" size="sm" label="独立面板时间形式">
+    <mp-form-item layout="vertical" size="sm" label="Time presentation">
       <mp-radio-group
         v-model="presentation"
-        aria-label="独立面板时间形式"
+        aria-label="Time presentation"
         :options="presentations"
         variant="button"
         size="sm"
       />
     </mp-form-item>
-    <section v-for="type in types" :key="type" :aria-label="'独立 ' + type + ' 面板'">
+    <section v-for="type in types" :key="type" :aria-label="'Standalone ' + type + ' picker'">
       <h4>{{ type }} · DatePicker / DateRangePicker</h4>
       <mp-date-picker :type="type" :disable-confirm="false" presentation="calendar" />
       <mp-date-range-picker :type="type" :disable-confirm="false" presentation="calendar" />
     </section>
-    <section aria-label="独立日期时间面板">
-      <h4>DatePicker · 时间与快捷项</h4>
+    <section aria-label="Standalone date and time picker">
+      <h4>DatePicker · Time and shortcuts</h4>
       <mp-date-picker
         v-model="selected"
         show-time
         :shortcuts="shortcuts"
-        :shortcuts-position="position"
         :disable-confirm="false"
         :presentation="presentation"
       />
     </section>
-    <p role="status" aria-label="独立日期时间已提交">{{ selected }}</p>
-    <section aria-label="独立日期时间范围面板">
-      <h4>DateRangePicker · 时间与快捷项</h4>
+    <p role="status" aria-label="Committed date and time">{{ selected }}</p>
+    <section aria-label="Standalone date and time range picker">
+      <h4>DateRangePicker · Time and shortcuts</h4>
       <mp-date-range-picker
         v-model="selectedRange"
         show-time
         :shortcuts="rangeShortcuts"
-        :shortcuts-position="position"
         :disable-confirm="false"
         :presentation="presentation"
       />
     </section>
-    <p role="status" aria-label="独立日期时间范围已提交">{{ selectedRange }}</p>
+    <p role="status" aria-label="Committed date and time range">{{ selectedRange }}</p>
   </div>
 </template>
 ```
@@ -18002,6 +18092,8 @@ const formData = reactive({
 
 ### Shortcuts and calendar viewport
 
+Use the calendar arrows to change the displayed month. Choose a shortcut and confirm to apply it.
+
 Example source: src/date/example/demos/en-US/panel-tools.vue
 
 ```vue
@@ -18010,14 +18102,13 @@ import { ref } from 'vue'
 
 const selected = ref('2025-01-15')
 const viewport = ref('2025-01-01')
-const acceptNavigation = ref(true)
 const shortcuts = [
   { label: 'Month start', value: '2025-01-01' },
   { label: 'Next month', value: () => '2025-02-01' },
   { label: 'Disabled', value: '2025-03-01', disabled: true },
 ]
 function navigate(value: unknown) {
-  if (acceptNavigation.value && typeof value === 'string') {
+  if (typeof value === 'string') {
     viewport.value = value
   }
 }
@@ -18025,7 +18116,6 @@ function navigate(value: unknown) {
 <template>
   <div>
     <p>Selected: {{ selected }}; viewport: {{ viewport }}</p>
-    <mp-checkbox v-model="acceptNavigation">Accept viewport navigation</mp-checkbox>
     <mp-date-picker
       v-model="selected"
       :picker-value="viewport"
@@ -18045,7 +18135,7 @@ function navigate(value: unknown) {
 </template>
 ```
 
-Both libraries export `DateShortcut` and `DateShortcutsPosition`. A shortcut has `label`, `value` (a value or a lazy callback), optional `format` (input format) and `disabled`. Output uses the panel's `value-format`. Hover/focus previews without committing; click uses the same validation and confirmation flow as date selection. `preview-shortcut=false` disables preview, not selection. `shortcuts-position` supports left/bottom/right; bottom is recommended on mobile.
+Maple exports `DateShortcut`. A shortcut has `label`, `value` (a value or a lazy callback), optional `format` (input format) and `disabled`. Output uses the panel's `value-format`. Hover/focus previews without committing; click uses the same validation and confirmation flow as date selection. `preview-shortcut=false` disables preview, not selection. Pass a nonempty `shortcuts` array to show the lightning button in the action bar. Tap it to open the presets.
 
 `picker-value` controls the calendar viewport, not selection. `default-picker-value` is read only on initialization. A range viewport contains two dates. Navigation emits `update:picker-value` and `picker-value-change(value, dates, texts)`, never `change` or `select`. Ignoring a controlled update keeps the previous viewport. `select-shortcut(shortcut)` fires only for an accepted shortcut selection. Mobile wheel presentations do not expose calendar month navigation. Fields configure these options through `date-picker-props` and forward the same three events.
 
@@ -18349,13 +18439,15 @@ function requestOpen(next) {
 
 ### Field viewport and shortcut events
 
-Configure `pickerValue`, `defaultPickerValue` and shortcuts through nested `datePickerProps` / `dateRangePickerProps`; listeners inside nested objects are filtered. Listen on the field and update the nested viewport. Controlled rejection keeps the previous month; navigation does not select or commit. A valid shortcut chooses a draft under the existing confirmation policy.
+Set panel options directly on `DateRange`. The single-value `Date` field uses `date-picker-props`.
 
 | Event | Description | Parameters |
 | --------------------- | -------------------------------------- | --------------------------------- |
 | `update:picker-value` | Request calendar viewport update | value: Date \| string \| number \| (Date \| string \| number \| null \| undefined)[] \| null \| undefined |
 | `picker-value-change` | Viewport request and formatted payload | value, date(s), formatted text(s) |
 | `select-shortcut` | Accepted shortcut object | shortcut: DateShortcut |
+
+Use the calendar arrows to change the displayed month. Choose a shortcut and confirm to apply it.
 
 Example source: src/date/example/demos/en-US/field-panel-tools.vue
 
@@ -18366,7 +18458,6 @@ import type { DateShortcut } from '@maple-design/ui-vue'
 
 const selected = ref('2025-01-15')
 const viewport = ref('2025-01-01')
-const acceptNavigation = ref(true)
 const notice = ref('')
 const shortcutNotice = ref('')
 const shortcuts: DateShortcut[] = [
@@ -18374,7 +18465,7 @@ const shortcuts: DateShortcut[] = [
   { label: 'Disabled', value: '2025-03-01', disabled: true },
 ]
 function navigate(value: unknown) {
-  if (acceptNavigation.value && typeof value === 'string') {
+  if (typeof value === 'string') {
     viewport.value = value
   }
 }
@@ -18387,7 +18478,6 @@ function choose(shortcut: DateShortcut) {
 </script>
 
 <template>
-  <mp-checkbox v-model="acceptNavigation">Accept viewport requests</mp-checkbox>
   <mp-date
     v-model="selected"
     panel-type="calendar"
@@ -18401,7 +18491,7 @@ function choose(shortcut: DateShortcut) {
   <p>Selected model: {{ selected }}；Controlled viewport: {{ viewport }}</p>
   <p>Viewport event: {{ notice }}；Shortcut event: {{ shortcutNotice }}</p>
   <p>
-    Navigation does not change selection. Rejected requests keep the previous viewport. Shortcuts select a draft;
+    Navigation does not change selection. Shortcuts select a draft;
     Confirm commits it.
   </p>
 </template>
@@ -18409,11 +18499,11 @@ function choose(shortcut: DateShortcut) {
 
 ### Root-only presentation selection
 
-`Date` / `DateRange` fields select their content through root `panel-type`; standalone date panels use root `presentation`. Both fields default to `calendar` content; standalone date panels default to `calendarPicker`. Field `DatePickerOptions` / `DateRangePickerOptions` do not accept root-owned `presentation`; untyped nested selectors are filtered at runtime. Week start, viewport, shortcuts and valid appearance remain configurable. Single roots support picker/calendar/calendarPicker; ranges support picker/calendar/calendarPicker. Cedar only implements its desktop calendar and does not expose empty mobile modes.
+`Date` / `DateRange` fields select their content through root `panel-type`; standalone date panels use root `presentation`. Both fields default to `calendar` content; standalone date panels default to `calendarPicker`. Set the week start, viewport and shortcuts directly on the DateRange field. Single roots support picker/calendar/calendarPicker; ranges support picker/calendar/calendarPicker. Cedar only implements its desktop calendar and does not expose empty mobile modes.
 
 ### Reactive first weekday
 
-`dayStartOfWeek` updates the calendar headers and date columns together without changing the selected value or submitting a draft. Use the root prop on pure panels; on fields configure `datePickerProps` / `dateRangePickerProps`. The wheel view does not use weekday columns.
+`dayStartOfWeek` updates the calendar headers and date columns together without changing the selected value or submitting a draft. Set it directly on range fields and pure panels. Single-date fields use `datePickerProps`. The wheel view does not use weekday columns.
 
 ### Dynamic date limits
 
@@ -18491,7 +18581,7 @@ const timeRange = ref(['23:00', '01:00'])
 
 ### Intro
 
-Date selection **panel**. DatePicker demos are included on this page; there is no separate date-picker documentation route. See the range documentation for [`DateRangePicker`](#/en-US/date-range). Form fields: [`Date`](#/en-US/date) / [`DateRange`](#/en-US/date-range).
+Date selection **panel**. DatePicker demos are included on this page; there is no separate date-picker documentation route. See the range documentation for [`DateRangePicker`](llms/en-US/date-range.md). Form fields: [`Date`](llms/en-US/date.md) / [`DateRange`](llms/en-US/date-range.md).
 
 The embedded panel example explicitly sets `disable-confirm=false`: selecting a date edits the draft; the committed value updates only after confirmation. Changing week start or removing bounds does not commit a value. Restoring bounds does not clear the existing model; an out-of-bounds draft cannot be confirmed until a valid date is selected.
 
@@ -18629,7 +18719,7 @@ const value = ref('2026-10-27')
 
 ## Reading direction
 
-Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Calendar dates, months and years follow reading order; navigation icons mirror, while date values keep their meaning. In paged grids, Left/Right moves focus visually, Up/Down moves one row, and Home/End moves to the row boundary, skipping disabled items. Focus navigation does not select; Enter/Space keeps the existing selection behavior. Navigation is bounded by the displayed grid. Explicit `shortcuts-position="left|right"` remains physical; `bottom` stays below. Field popovers inherit their source direction.
+Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Calendar dates, months and years follow reading order; navigation icons mirror, while date values keep their meaning. In paged grids, Left/Right moves focus visually, Up/Down moves one row, and Home/End moves to the row boundary, skipping disabled items. Focus navigation does not select; Enter/Space keeps the existing selection behavior. Navigation is bounded by the displayed grid. Field popovers inherit their source direction.
 
 ## Triggers and positioning
 
@@ -18666,21 +18756,21 @@ actions receives confirm/disabled/selectNow/nowDisabled, with both actions retur
 
 Now capabilities follow the actual panel: Cedar single panels support it, while Cedar range panels have no now action. Maple range panels stage now for the active endpoint, preserve the other endpoint and still require confirmation. The presence of selectNow in scope does not imply every mode supports the action.
 
-Cedar cell customizes a calendar cell with date and, for ranges, type=start/end; extra adds content. Maple Date/DatePicker page-calendar summaries support year({year}), month({year,month}), date({week,year,month,date}), range({choose}) and multiple({choose}) according to mode. Maple DateRange/DateRangePicker do not forward these single-panel summary slots, nor do scroll/line viewports promise them.
+Cedar cell customizes a calendar cell with date and, for ranges, type=start/end; both libraries accept `#extra` between the panel body and its actions. Maple Date/DatePicker page-calendar summaries support year({year}), month({year,month}), date({week,year,month,date}), range({choose}) and multiple({choose}) according to mode. Maple DateRange/DateRangePicker do not forward these single-panel summary slots, nor do scroll/line viewports promise them.
 
 loading-icon is not wired to date fields or pure panels and is not available merely because the underlying decorator supports it. Field focus(index?)/blur() delegate to real controls. Cedar/direct-field blur closes the field popup; Maple range persistent-reference blur only clears its focus, without pretending to close the outer Drawer. Pure panels expose no focus/blur methods.
 
 ### Presentation configuration and ranges
 
-datePickerProps/dateRangePickerProps configure presentation without overriding owned model/rules/type/control events; Maple internal range datePickerProps uses a calendar allowlist. popupProps retains a broad dictionary, with public DatePopupOptions/DateRangePopupOptions recommended and owner keys still filtered at runtime. Cedar timePickerProps configures embedded time presentation; Maple pickerProps configures wheels.
+Date.datePickerProps configure presentation without overriding owned model/rules/type/control events; Maple internal range datePickerProps uses a calendar allowlist. popupProps retains a broad dictionary, with public DatePopupOptions/DateRangePopupOptions recommended and owner keys still filtered at runtime. Cedar timePickerProps configures embedded time presentation; Maple pickerProps configures wheels.
 
-A range placeholder string applies to both endpoints; arrays configure each and missing entries are empty. readonly is separate from disabled; unset field state inherits Form. Cedar range-panel exchangeTime only handles reversed interactive candidates: true swaps their times, false retains endpoint times. It does not reorder external model/text/shortcut values. Maple does not expose this property.
+In popup mode an empty range shows one default or custom string prompt. An array configures the two endpoint prompts separately. readonly is separate from disabled; unset field state inherits Form. Maple range fields and panels accept `exchange-time`. For reversed panel selections, true swaps both endpoints with their times, and false swaps the dates while retaining each endpoint’s time. When omitted, the shared calendar swaps reversed dates while keeping each endpoint’s time. Reversed times on the same day swap in the paired wheels. Endpoint mode keeps the reversed draft for correction. Locked endpoints, typed values, shortcuts, Now and external models retain their order.
 
 ## API
 
 ### Empty values and reading placeholders
 
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](#/en-US/emptyValues).
+`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](llms/en-US/emptyValues.md).
 
 | Prop | Type | Default and scope |
 | ------------ | ------------------ | ----------------------------------------------------- |
@@ -18701,6 +18791,7 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | `blur-color` | Color while unfocused | `string` | Theme default |
 | `clearable` | Allow clearing with disabled, readonly and pending guards | `boolean` | `true` |
 | `date-fields` | Date wheel columns and order; an explicit list controls visibility | `readonly DatePickerField[]`<br>`DatePickerField: 'month' \| 'year' \| 'day'` | Derived from precision |
+| `shortcuts` | Presets opened by the lightning button | `DateShortcut[]` | — |
 | `date-picker-props` | Date-panel presentation options, with model/rules/type owned by the field | `DatePickerOptions` | `{}` |
 | `default-open` | Initial uncontrolled opening, read only at creation | `boolean` | `false` |
 | `default-value` | Initial uncontrolled value, read only at creation | `DateValue \| DateValue[]` | `undefined` |
@@ -18740,7 +18831,7 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | `text-color` | Content text color | `string` | Theme default |
 | `time-fields` | Wheel columns and order; an explicit list controls visibility without changing format or model | `readonly TimePickerField[]`<br>`TimePickerField: 'hour' \| 'minute' \| 'second'` | Derived from format |
 | `time-zone` | IANA time zone; an invalid zone does not fall back to a valid selectable value | `string` | System local time zone |
-| `type` | Date precision; Cedar includes week/quarter, while Maple supports date/month/year | `date \| month \| year` | `date` |
+| `type` | Date precision | `date \| month \| year \| week \| quarter` | `date` |
 | `use-virtual-scroll` | Use virtual rendering for the Maple scroll viewport | `boolean` | `true` |
 | `value-format` | Serialized model format: Date, timestamp or format tokens, independent of display format | `string` | From precision/time settings |
 | `variant` | Field appearance | `filled \| outline \| standard` | `outline` |
@@ -18797,7 +18888,6 @@ See the complete field and panel event lists on this page.
 | `range` | Range mode of the Maple general standalone panel | `boolean` | `false` |
 | `readonly` | Readonly panel without candidate changes or commits | `boolean` | `false` |
 | `shortcuts` | Shortcuts with values or on-demand synchronous value factories, optional format/disabled | `DateShortcut[]` | `[]` |
-| `shortcuts-position` | Shortcut position | `left \| bottom \| right` | `bottom` |
 | `show-current` | Highlight the current date without changing selection or model | `boolean` | `true` |
 | `show-now-button` | Show the now action according to the actual panel range capabilities | `boolean` | `true` |
 | `show-time` | Enable time precision/selection, with visible precision controlled by format | `boolean` | `false` |
@@ -18805,7 +18895,7 @@ See the complete field and panel event lists on this page.
 | `time-zone` | IANA time zone; an invalid zone does not fall back to a valid selectable value | `string` | System local time zone |
 | `title-color` | Maple summary-title background, taking precedence over color | `string` | Theme default |
 | `touchable` | Maple calendar touch paging, subject to viewport mode and readonly rules | `boolean` | `true` |
-| `type` | Date precision; Cedar includes week/quarter, while Maple supports date/month/year | `date \| month \| year` | `date` |
+| `type` | Date precision | `date \| month \| year \| week \| quarter` | `date` |
 | `use-virtual-scroll` | Use virtual rendering for the Maple scroll viewport | `boolean` | `true` |
 | `value-format` | Serialized model format: Date, timestamp or format tokens, independent of display format | `string` | From precision/time settings |
 
@@ -18891,7 +18981,7 @@ import { Date as DateField, DatePicker, type DateProps, type DatePickerProps,
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](#/en-US/theme-provider).
+The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
 
 <!-- component-css-variables:start -->
 
@@ -18936,7 +19026,6 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-date-picker-range-disabled-background` | `var(--mp-color-fill-1)` | `background` |
 | `--mp-date-picker-range-preview-background` | `var(--mp-color-fill-2)` | `background` |
 | `--mp-date-picker-range-preview-outline` | `1px dashed var(--mp-sys-color-action-primary)` | `outline` |
-| `--mp-date-picker-shortcuts-column-width` | `128px` | `flex`, `width` |
 | `--mp-date-picker-title-background` | `var(--mp-date-picker-body-background-color)` | `background` |
 | `--mp-date-picker-title-color` | `var(--mp-color-text-1)` | `color` |
 | `--mp-date-picker-title-date-font-size` | `34px` | `font-size` |
@@ -19263,82 +19352,82 @@ Source: `src/alert/style/token.less`
 | `--mp-alert-close-duration` | Public | `var(--mp-sys-motion-duration-slow)` | Local CSS<br>`transition` |
 | `--mp-alert-close-margin-left` | Public | `var(--mp-sys-space-4)` | Local CSS<br>`margin-inline-start` |
 | `--mp-alert-font-size-content` | Public | `var(--mp-sys-font-size-md)` | Local CSS<br>`font-size` |
-| `--mp-alert-font-size-title` | Public | `var(--mp-sys-font-size-lg)` | Local CSS<br>`font-size` |
+| `--mp-alert-font-size-title` | Public | `var(--mp-sys-font-size-lg)` | Local CSS<br>`font-size`、`min-height` |
 | `--mp-alert-font-weight-title` | Public | `var(--mp-sys-font-weight-medium)` | Local CSS<br>`font-weight` |
 | `--mp-alert-icon-margin-right` | Public | `var(--mp-sys-space-4)` | Local CSS<br>`margin-inline-end` |
 | `--mp-alert-icon-size` | Public | `16px` | Local CSS<br>`font-size` |
 | `--mp-alert-line-height` | Public | `1.5715` | Local CSS<br>`line-height` |
-| `--mp-alert-line-height-title` | Public | `1.5` | Local CSS<br>`line-height` |
-| `--mp-alert-outline-danger-border` | Public | `var(--mp-sys-color-content-danger)` | Local CSS<br>`border-color` |
-| `--mp-alert-outline-danger-content` | Public | `var(--mp-sys-color-content-danger)` | Local CSS<br>`color` |
-| `--mp-alert-outline-danger-icon` | Public | `var(--mp-sys-color-content-danger)` | Local CSS<br>`color` |
-| `--mp-alert-outline-danger-title` | Public | `var(--mp-sys-color-content-danger)` | Local CSS<br>`color` |
+| `--mp-alert-line-height-title` | Public | `1.5` | Local CSS<br>`line-height`、`min-height` |
+| `--mp-alert-outline-danger-border` | Public | `var(--mp-sys-color-status-danger)` | Local CSS<br>`border-color` |
+| `--mp-alert-outline-danger-content` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
+| `--mp-alert-outline-danger-icon` | Public | `var(--mp-sys-color-status-danger)` | Local CSS<br>`color` |
+| `--mp-alert-outline-danger-title` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
 | `--mp-alert-outline-default-border` | Public | `var(--mp-sys-color-border-default)` | Local CSS<br>`border-color` |
 | `--mp-alert-outline-default-content` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
 | `--mp-alert-outline-default-icon` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
 | `--mp-alert-outline-default-title` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
-| `--mp-alert-outline-info-border` | Public | `var(--mp-sys-color-content-info)` | Local CSS<br>`border-color` |
-| `--mp-alert-outline-info-content` | Public | `var(--mp-sys-color-content-info)` | Local CSS<br>`color` |
-| `--mp-alert-outline-info-icon` | Public | `var(--mp-sys-color-content-info)` | Local CSS<br>`color` |
-| `--mp-alert-outline-info-title` | Public | `var(--mp-sys-color-content-info)` | Local CSS<br>`color` |
-| `--mp-alert-outline-success-border` | Public | `var(--mp-sys-color-content-success)` | Local CSS<br>`border-color` |
-| `--mp-alert-outline-success-content` | Public | `var(--mp-sys-color-content-success)` | Local CSS<br>`color` |
-| `--mp-alert-outline-success-icon` | Public | `var(--mp-sys-color-content-success)` | Local CSS<br>`color` |
-| `--mp-alert-outline-success-title` | Public | `var(--mp-sys-color-content-success)` | Local CSS<br>`color` |
-| `--mp-alert-outline-warning-border` | Public | `var(--mp-sys-color-content-warning)` | Local CSS<br>`border-color` |
-| `--mp-alert-outline-warning-content` | Public | `var(--mp-sys-color-content-warning)` | Local CSS<br>`color` |
-| `--mp-alert-outline-warning-icon` | Public | `var(--mp-sys-color-content-warning)` | Local CSS<br>`color` |
-| `--mp-alert-outline-warning-title` | Public | `var(--mp-sys-color-content-warning)` | Local CSS<br>`color` |
+| `--mp-alert-outline-info-border` | Public | `var(--mp-sys-color-status-info)` | Local CSS<br>`border-color` |
+| `--mp-alert-outline-info-content` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
+| `--mp-alert-outline-info-icon` | Public | `var(--mp-sys-color-status-info)` | Local CSS<br>`color` |
+| `--mp-alert-outline-info-title` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
+| `--mp-alert-outline-success-border` | Public | `var(--mp-sys-color-status-success)` | Local CSS<br>`border-color` |
+| `--mp-alert-outline-success-content` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
+| `--mp-alert-outline-success-icon` | Public | `var(--mp-sys-color-status-success)` | Local CSS<br>`color` |
+| `--mp-alert-outline-success-title` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
+| `--mp-alert-outline-warning-border` | Public | `var(--mp-sys-color-status-warning)` | Local CSS<br>`border-color` |
+| `--mp-alert-outline-warning-content` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
+| `--mp-alert-outline-warning-icon` | Public | `var(--mp-sys-color-status-warning)` | Local CSS<br>`color` |
+| `--mp-alert-outline-warning-title` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
 | `--mp-alert-padding-horizontal` | Public | `var(--mp-sys-space-6)` | Local CSS<br>`padding` |
 | `--mp-alert-padding-horizontal-with-title` | Public | `var(--mp-sys-space-6)` | Local CSS<br>`padding` |
 | `--mp-alert-padding-vertical` | Public | `var(--mp-sys-space-4)` | Local CSS<br>`padding` |
 | `--mp-alert-padding-vertical-with-title` | Public | `var(--mp-sys-space-6)` | Local CSS<br>`padding` |
-| `--mp-alert-standard-danger-bg` | Public | `rgb(var(--mp-danger-1))` | Local CSS<br>`background-color` |
+| `--mp-alert-standard-danger-bg` | Public | `color-mix(in srgb, rgb(var(--mp-danger-1)) 45%, var(--mp-sys-color-surface-default))` | Local CSS<br>`background-color` |
 | `--mp-alert-standard-danger-border` | Public | `rgb(var(--mp-danger-3))` | Local CSS<br>`border-color` |
-| `--mp-alert-standard-danger-content` | Public | `var(--mp-sys-color-content-danger)` | Local CSS<br>`color` |
-| `--mp-alert-standard-danger-icon` | Public | `var(--mp-sys-color-content-danger)` | Local CSS<br>`color` |
-| `--mp-alert-standard-danger-title` | Public | `var(--mp-sys-color-content-danger)` | Local CSS<br>`color` |
-| `--mp-alert-standard-default-bg` | Public | `var(--mp-color-fill-2)` | Local CSS<br>`background-color` |
+| `--mp-alert-standard-danger-content` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
+| `--mp-alert-standard-danger-icon` | Public | `var(--mp-sys-color-status-danger)` | Local CSS<br>`color` |
+| `--mp-alert-standard-danger-title` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
+| `--mp-alert-standard-default-bg` | Public | `color-mix(in srgb, var(--mp-sys-color-surface-muted) 60%, var(--mp-sys-color-surface-default))` | Local CSS<br>`background-color` |
 | `--mp-alert-standard-default-border` | Public | `var(--mp-sys-color-border-default)` | Local CSS<br>`border-color` |
 | `--mp-alert-standard-default-content` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
 | `--mp-alert-standard-default-icon` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
 | `--mp-alert-standard-default-title` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
-| `--mp-alert-standard-info-bg` | Public | `rgb(var(--mp-blue-1))` | Local CSS<br>`background-color` |
+| `--mp-alert-standard-info-bg` | Public | `color-mix(in srgb, rgb(var(--mp-blue-1)) 45%, var(--mp-sys-color-surface-default))` | Local CSS<br>`background-color` |
 | `--mp-alert-standard-info-border` | Public | `rgb(var(--mp-blue-3))` | Local CSS<br>`border-color` |
-| `--mp-alert-standard-info-content` | Public | `var(--mp-sys-color-content-info)` | Local CSS<br>`color` |
-| `--mp-alert-standard-info-icon` | Public | `var(--mp-sys-color-content-info)` | Local CSS<br>`color` |
-| `--mp-alert-standard-info-title` | Public | `var(--mp-sys-color-content-info)` | Local CSS<br>`color` |
-| `--mp-alert-standard-success-bg` | Public | `rgb(var(--mp-success-1))` | Local CSS<br>`background-color` |
+| `--mp-alert-standard-info-content` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
+| `--mp-alert-standard-info-icon` | Public | `var(--mp-sys-color-status-info)` | Local CSS<br>`color` |
+| `--mp-alert-standard-info-title` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
+| `--mp-alert-standard-success-bg` | Public | `color-mix(in srgb, rgb(var(--mp-success-1)) 45%, var(--mp-sys-color-surface-default))` | Local CSS<br>`background-color` |
 | `--mp-alert-standard-success-border` | Public | `rgb(var(--mp-success-3))` | Local CSS<br>`border-color` |
-| `--mp-alert-standard-success-content` | Public | `var(--mp-sys-color-content-success)` | Local CSS<br>`color` |
-| `--mp-alert-standard-success-icon` | Public | `var(--mp-sys-color-content-success)` | Local CSS<br>`color` |
-| `--mp-alert-standard-success-title` | Public | `var(--mp-sys-color-content-success)` | Local CSS<br>`color` |
-| `--mp-alert-standard-warning-bg` | Public | `rgb(var(--mp-warning-1))` | Local CSS<br>`background-color` |
+| `--mp-alert-standard-success-content` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
+| `--mp-alert-standard-success-icon` | Public | `var(--mp-sys-color-status-success)` | Local CSS<br>`color` |
+| `--mp-alert-standard-success-title` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
+| `--mp-alert-standard-warning-bg` | Public | `color-mix(in srgb, rgb(var(--mp-warning-1)) 45%, var(--mp-sys-color-surface-default))` | Local CSS<br>`background-color` |
 | `--mp-alert-standard-warning-border` | Public | `rgb(var(--mp-warning-3))` | Local CSS<br>`border-color` |
-| `--mp-alert-standard-warning-content` | Public | `var(--mp-sys-color-content-warning)` | Local CSS<br>`color` |
-| `--mp-alert-standard-warning-icon` | Public | `var(--mp-sys-color-content-warning)` | Local CSS<br>`color` |
-| `--mp-alert-standard-warning-title` | Public | `var(--mp-sys-color-content-warning)` | Local CSS<br>`color` |
-| `--mp-alert-title-margin-bottom` | Public | `var(--mp-sys-space-2)` | Local CSS<br>`margin-bottom` |
-| `--mp-alert-tonal-danger-bg` | Public | `rgb(var(--mp-danger-1))` | Local CSS<br>`background-color` |
-| `--mp-alert-tonal-danger-content` | Public | `var(--mp-sys-color-content-danger)` | Local CSS<br>`color` |
-| `--mp-alert-tonal-danger-icon` | Public | `var(--mp-sys-color-content-danger)` | Local CSS<br>`color` |
-| `--mp-alert-tonal-danger-title` | Public | `var(--mp-sys-color-content-danger)` | Local CSS<br>`color` |
-| `--mp-alert-tonal-default-bg` | Public | `var(--mp-color-fill-2)` | Local CSS<br>`background-color` |
+| `--mp-alert-standard-warning-content` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
+| `--mp-alert-standard-warning-icon` | Public | `var(--mp-sys-color-status-warning)` | Local CSS<br>`color` |
+| `--mp-alert-standard-warning-title` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
+| `--mp-alert-title-margin-bottom` | Public | `var(--mp-sys-space-2)` | Local CSS<br>`margin-top` |
+| `--mp-alert-tonal-danger-bg` | Public | `color-mix(in srgb, rgb(var(--mp-danger-1)) 45%, var(--mp-sys-color-surface-default))` | Local CSS<br>`background-color` |
+| `--mp-alert-tonal-danger-content` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
+| `--mp-alert-tonal-danger-icon` | Public | `var(--mp-sys-color-status-danger)` | Local CSS<br>`color` |
+| `--mp-alert-tonal-danger-title` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
+| `--mp-alert-tonal-default-bg` | Public | `color-mix(in srgb, var(--mp-sys-color-surface-muted) 60%, var(--mp-sys-color-surface-default))` | Local CSS<br>`background-color` |
 | `--mp-alert-tonal-default-content` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
 | `--mp-alert-tonal-default-icon` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
 | `--mp-alert-tonal-default-title` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
-| `--mp-alert-tonal-info-bg` | Public | `rgb(var(--mp-blue-1))` | Local CSS<br>`background-color` |
-| `--mp-alert-tonal-info-content` | Public | `var(--mp-sys-color-content-info)` | Local CSS<br>`color` |
-| `--mp-alert-tonal-info-icon` | Public | `var(--mp-sys-color-content-info)` | Local CSS<br>`color` |
-| `--mp-alert-tonal-info-title` | Public | `var(--mp-sys-color-content-info)` | Local CSS<br>`color` |
-| `--mp-alert-tonal-success-bg` | Public | `rgb(var(--mp-success-1))` | Local CSS<br>`background-color` |
-| `--mp-alert-tonal-success-content` | Public | `var(--mp-sys-color-content-success)` | Local CSS<br>`color` |
-| `--mp-alert-tonal-success-icon` | Public | `var(--mp-sys-color-content-success)` | Local CSS<br>`color` |
-| `--mp-alert-tonal-success-title` | Public | `var(--mp-sys-color-content-success)` | Local CSS<br>`color` |
-| `--mp-alert-tonal-warning-bg` | Public | `rgb(var(--mp-warning-1))` | Local CSS<br>`background-color` |
-| `--mp-alert-tonal-warning-content` | Public | `var(--mp-sys-color-content-warning)` | Local CSS<br>`color` |
-| `--mp-alert-tonal-warning-icon` | Public | `var(--mp-sys-color-content-warning)` | Local CSS<br>`color` |
-| `--mp-alert-tonal-warning-title` | Public | `var(--mp-sys-color-content-warning)` | Local CSS<br>`color` |
+| `--mp-alert-tonal-info-bg` | Public | `color-mix(in srgb, rgb(var(--mp-blue-1)) 45%, var(--mp-sys-color-surface-default))` | Local CSS<br>`background-color` |
+| `--mp-alert-tonal-info-content` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
+| `--mp-alert-tonal-info-icon` | Public | `var(--mp-sys-color-status-info)` | Local CSS<br>`color` |
+| `--mp-alert-tonal-info-title` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
+| `--mp-alert-tonal-success-bg` | Public | `color-mix(in srgb, rgb(var(--mp-success-1)) 45%, var(--mp-sys-color-surface-default))` | Local CSS<br>`background-color` |
+| `--mp-alert-tonal-success-content` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
+| `--mp-alert-tonal-success-icon` | Public | `var(--mp-sys-color-status-success)` | Local CSS<br>`color` |
+| `--mp-alert-tonal-success-title` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
+| `--mp-alert-tonal-warning-bg` | Public | `color-mix(in srgb, rgb(var(--mp-warning-1)) 45%, var(--mp-sys-color-surface-default))` | Local CSS<br>`background-color` |
+| `--mp-alert-tonal-warning-content` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
+| `--mp-alert-tonal-warning-icon` | Public | `var(--mp-sys-color-status-warning)` | Local CSS<br>`color` |
+| `--mp-alert-tonal-warning-title` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
 
 </div>
 
@@ -22103,7 +22192,7 @@ Source: `src/time/style/token.less`
 | `--mp-time-picker-font-size` | Public | `var(--mp-font-size-md)` | Local CSS<br>`font-size` |
 | `--mp-time-picker-min-width` | Public | `290px` | Local CSS<br>`min-width` |
 | `--mp-time-popover-gap` | Public | `32px` | Local CSS<br>`max-height`, `max-width` |
-| `--mp-time-popover-max-height` | Public | `calc(50dvh - var(--mp-time-popover-gap))` | Local CSS<br>`max-height` |
+| `--mp-time-popover-max-height` | Public | `calc(100dvh - var(--mp-time-popover-gap))` | Local CSS<br>`max-height` |
 | `--mp-time-popover-width` | Public | `320px` | Local CSS<br>`width` |
 | `--mp-time-title-font-size` | Public | `var(--mp-picker-title-font-size, 16px)` | Local CSS<br>`font-size` |
 | `--mp-time-title-text-color` | Public | `var(--mp-picker-title-text-color, #555)` | Local CSS<br>`color` |
@@ -23015,7 +23104,7 @@ The closure ledger is `design-ui/audits/token-closure-progress.md`. Real Chrome 
 
 Field outline-border-color-error controls the outline error borders; standard-line-color-error controls error underlines. Standard-line-color-disabled uses system border-subtle and wins over error/focus/hover. These previously declared-but-unused overrides now work on both platforms. Field error text remains controlled separately by field-error-color.
 
-See the [Component CSS Variable Reference](#/en-US/designTokenReference) for generated names, declarations, selector conditions and consumer properties.
+See the [Component CSS Variable Reference](llms/en-US/designTokenReference.md) for generated names, declarations, selector conditions and consumer properties.
 
 ## Rules for the consolidated token model
 
@@ -26123,7 +26212,7 @@ const model = reactive({ text: 'Hello' as string | null })
 </template>
 ```
 
-Manual deletion is an input event and does not invoke emptyValue. Form reset restores recorded initial values. See [Input value model and interaction](#/en-US/input).
+Manual deletion is an input event and does not invoke emptyValue. Form reset restores recorded initial values. See [Input value model and interaction](llms/en-US/input.md).
 
 ### Valid empty-string option
 
@@ -26183,7 +26272,7 @@ const options = [
 </template>
 ```
 
-Select preserves empty-string options by default. Explicit settings align field and required semantics. Deleting the search query does not delete selection. See [Select value model and linked fields](#/en-US/select).
+Select preserves empty-string options by default. Explicit settings align field and required semantics. Deleting the search query does not delete selection. See [Select value model and linked fields](llms/en-US/select.md).
 
 ### Empty markers and valid zero
 
@@ -26230,7 +26319,7 @@ const restored = ref<number | null | undefined>(12)
 </template>
 ```
 
-0 and false are valid by default; do not classify both with `!value`. InputNumber manual empty commits retain numeric parsing rules and may emit undefined. See [InputNumber numeric input and formatting](#/en-US/input-number).
+0 and false are valid by default; do not classify both with `!value`. InputNumber manual empty commits retain numeric parsing rules and may emit undefined. See [InputNumber numeric input and formatting](llms/en-US/input-number.md).
 
 ### Empty markers and required validation
 
@@ -26271,7 +26360,7 @@ async function validate() {
 </template>
 ```
 
-emptyValue=-1 alone does not identify -1 as empty; emptyValues alone does not change clear output. Required runs on validation calls or configured triggers, not merely because an input looks blank. See [Form validation and submission](#/en-US/form).
+emptyValue=-1 alone does not identify -1 as empty; emptyValues alone does not change clear output. Required runs on validation calls or configured triggers, not merely because an input looks blank. See [Form validation and submission](llms/en-US/form.md).
 
 ### Reading placeholders and inheritance
 
@@ -26319,7 +26408,7 @@ const model = reactive({
 </template>
 ```
 
-Precedence is **Field > FormItem > Form > '-'**. Explicit emptyText=`''` renders blank; custom read slots win. This text is separate from an input placeholder and never becomes validation or submitted data. See [Form field presentation and interaction](#/en-US/form).
+Precedence is **Field > FormItem > Form > '-'**. Explicit emptyText=`''` renders blank; custom read slots win. This text is separate from an input placeholder and never becomes validation or submitted data. See [Form field presentation and interaction](llms/en-US/form.md).
 
 ## Rules and boundaries
 
@@ -27003,7 +27092,7 @@ When importing on demand, also import `@maple-design/ui-vue/fab/style`, or use t
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](#/en-US/theme-provider).
+The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
 
 <!-- component-css-variables:start -->
 
@@ -27049,7 +27138,7 @@ Document: llms/en-US/field-decorator.md
 
 # FieldDecorator
 
-See the [Chinese documentation](#/en-US/field-decorator) for the full API.
+See the [Chinese documentation](llms/en-US/field-decorator.md) for the full API.
 
 ## Basic examples
 
@@ -27740,7 +27829,7 @@ No custom public instance methods. Eight props, two events and two unscoped slot
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](#/en-US/theme-provider).
+The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
 
 <!-- component-css-variables:start -->
 
@@ -30543,7 +30632,7 @@ Use edit-mode for editing presentation and read-pretty for reading state. The in
 
 ### Empty values and reading placeholders
 
-Form / FormItem provide empty recognition through `empty-values`; each field defines clear output with its own `empty-value`. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](#/en-US/emptyValues).
+Form / FormItem provide empty recognition through `empty-values`; each field defines clear output with its own `empty-value`. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](llms/en-US/emptyValues.md).
 
 | Prop | Type | Default and scope |
 | ------------ | ------------------ | ----------------------------------------------------- |
@@ -30712,7 +30801,7 @@ import type {
 } from '@maple-design/ui-vue'
 ```
 
-The section API is documented in [Section](#/en-US/section).
+The section API is documented in [Section](llms/en-US/section.md).
 
 ## CSS Variables
 
@@ -31948,7 +32037,7 @@ Icons inherit the host font size on both platforms. For a fixed 20px icon, set s
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](#/en-US/theme-provider).
+The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
 
 <!-- component-css-variables:start -->
 
@@ -32994,7 +33083,7 @@ Scale parameters must be finite and positive; invalid min/max/default/step value
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](#/en-US/theme-provider).
+The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
 
 <!-- component-css-variables:start -->
 
@@ -33428,7 +33517,7 @@ Access IndexBar through ref to call instance methods
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](#/en-US/theme-provider).
+The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
 
 <!-- component-css-variables:start -->
 
@@ -34894,7 +34983,7 @@ Public focus/blur methods are callable from initial mount. Focus opens an editab
 
 ### Empty values and reading placeholders
 
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](#/en-US/emptyValues).
+`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](llms/en-US/emptyValues.md).
 
 | Prop | Type | Default and scope |
 | ------------ | ------------------ | ----------------------------------------------------- |
@@ -36980,7 +37069,7 @@ Supports `edit-mode`: `direct / popup`. Inherits FormItem/Form when unset; stand
 When neither loading nor commit waiting is active, Input preserves native aria-busy metadata. Internal busy takes precedence over an external false hint. Setting aria-busy alone does not create an indicator or async task.
 ### Configuration
 
-Input exposes these variables; see [FieldDecorator](#/en-US/field-decorator) for container appearance.
+Input exposes these variables; see [FieldDecorator](llms/en-US/field-decorator.md) for container appearance.
 
 Public types: `InputEmits`, `InputSlots`, `InputExpose`, `InputGroupSlots`, `InputPasswordEmits`, `InputPasswordSlots`, `InputPasswordExpose`.
 
@@ -36994,7 +37083,7 @@ InputPassword forwards all Input props, events and slots. `open` controls only t
 
 ### Empty values and reading placeholders
 
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](#/en-US/emptyValues).
+`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](llms/en-US/emptyValues.md).
 
 | Prop | Type | Default and scope |
 | ------------ | ------------------ | ----------------------------------------------------- |
@@ -37041,7 +37130,7 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | `loading` | Manual loading presentation; remains editable | `boolean` | `false` |
 | `loading-mode` | Indicator layout | `default / line` | `default` |
 
-Configure validation rules on `mp-form-item`; see [Form](#/en-US/form).
+Configure validation rules on `mp-form-item`; see [Form](llms/en-US/form.md).
 
 `size / disabled / readonly` inherit in this order: child → InputGroup → FormItem/Form → library defaults. All five sizes are fully supported. `hint` is disabled by default and can be enabled explicitly; it is disabled when an external label is present. `name / id / aria-* / data-*` are forwarded directly to the native input, while `class / style` remain on the wrapper. `input-attrs` cannot override the controlled value, type, disabled or readonly state, or length policy.
 
@@ -37602,7 +37691,7 @@ import type { LinkProps, LinkSize, LinkUnderline, LinkInstance } from '@maple-de
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](#/en-US/theme-provider).
+The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
 
 <!-- component-css-variables:start -->
 
@@ -38507,7 +38596,7 @@ The `icon` slot replaces every built-in `type` animation instead of rendering al
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](#/en-US/theme-provider).
+The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
 
 <!-- component-css-variables:start -->
 
@@ -38790,7 +38879,7 @@ Document: llms/en-US/mcp.md
 
 An official public MCP service is not available yet. Use the LLM documentation index today. Published service addresses, client configuration, version matching and troubleshooting will be documented here when available.
 
-[LLM documentation](#/en-US/llms) · [Cedar](https://cedar.show) · [Maple](https://maple.show)
+[LLM documentation](llms/en-US/llms.md) · [Cedar](https://cedar.show) · [Maple](https://maple.show)
 
 ---
 
@@ -39411,7 +39500,7 @@ Document: llms/en-US/menu.md
 
 # Menu
 
-Collects transient commands for the current object, such as overflow actions, context menus and the extra actions of a button. Use [Select](#/en-US/select) to pick form data and [Cascader](#/en-US/cascader) to pick hierarchical data.
+Collects transient commands for the current object, such as overflow actions, context menus and the extra actions of a button. Use [Select](llms/en-US/select.md) to pick form data and [Cascader](llms/en-US/cascader.md) to pick hierarchical data.
 
 Use `placement` to choose the popup direction, defaulting to `bottom`; `cover` controls overlap with the trigger. Use `auto-fit-popup-width` to match trigger width and `popup-max-height` to limit menu height.
 
@@ -39809,7 +39898,7 @@ const options = [
 
 ### With SplitButton
 
-[SplitButton](#/en-US/split-button) already wraps a button together with a dropdown command menu and describes extra actions through `MenuOption`.
+[SplitButton](llms/en-US/split-button.md) already wraps a button together with a dropdown command menu and describes extra actions through `MenuOption`.
 
 ### Trigger
 
@@ -42699,7 +42788,7 @@ Document: llms/en-US/palette.md
 ### Intro
 
 Maple theme scales are exposed as CSS variables with the `--mp-*` prefix.  
-This page only documents raw scales. Text, fill, border, and background semantics live on [Color](#/en-US/color), so the two pages do not duplicate each other.
+This page only documents raw scales. Text, fill, border, and background semantics live on [Color](llms/en-US/color.md), so the two pages do not duplicate each other.
 
 ### Color scales (1–10)
 
@@ -43398,7 +43487,7 @@ async function chat(person: { value: string }) {
 
 ### Empty values and reading placeholders
 
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](#/en-US/emptyValues).
+`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](llms/en-US/emptyValues.md).
 
 | Prop | Type | Default and scope |
 | ------------ | ------------------ | ----------------------------------------------------- |
@@ -44616,7 +44705,7 @@ import { Picker, type PickerOptions, type PickerColumnOption,
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](#/en-US/theme-provider).
+The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
 
 <!-- component-css-variables:start -->
 
@@ -44799,7 +44888,7 @@ The page should display a `Webpack 4 works` button with an icon. Clicking it set
 - When integrating, retain your application's entry, output, extensions and other loaders/plugins. Prefix aliases do not replace all `exports` mappings. Other exports, such as `package.json` or Maple's `json/*` and `highlight/*`, need mappings based on the installed version.
 - This configuration validates only the minimal application shown here. It does not guarantee ongoing Webpack 4 compatibility, provide runtime API polyfills or CSS fallbacks for older browsers, or verify every component's behavior.
 
-[LLM documentation](#/en-US/llms) · [Cedar](https://cedar.show) · [Maple](https://maple.show)
+[LLM documentation](llms/en-US/llms.md) · [Cedar](https://cedar.show) · [Maple](https://maple.show)
 
 ---
 
@@ -45574,7 +45663,7 @@ Opening focuses the actual dialog panel. Tab/Shift+Tab cycle through available c
 
 ### Landscape safe areas
 
-Use `safe-area-inset-left` and `safe-area-inset-right` to add safe-area padding on the sides. Both default to `false`. See [SafeArea](#/en-US/safe-area) for host insets and nested containers.
+Use `safe-area-inset-left` and `safe-area-inset-right` to add safe-area padding on the sides. Both default to `false`. See [SafeArea](llms/en-US/safe-area.md) for host insets and nested containers.
 
 ### Closing by pulling the header
 
@@ -48550,7 +48639,7 @@ const scene2 = demoProxyRefs(
 
 ### Vertical Direction
 
-> For form validation of radio and radio group, please use the [FormItem component](#/en-US/form-item).
+> For form validation of radio and radio group, please use the [FormItem component](en-US/form-item).
 
 Example source: src/radio/example/demos/en-US/vertical.vue
 
@@ -49237,7 +49326,7 @@ Ordinary circular Radio icons do not scale with Group.size. The five sizes apply
 
 ### Empty values and reading placeholders
 
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](#/en-US/emptyValues).
+`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](llms/en-US/emptyValues.md).
 
 | Prop | Type | Default and scope |
 | ------------ | ------------------ | ----------------------------------------------------- |
@@ -49790,7 +49879,7 @@ const __demoState = __demoReactive({ disabled: false, readonly: false })
 
 Other interaction logic is completed by calling the `change` event.
 
-> For form validation of the rate, please use the [FormItem component](#/en-US/form-item).
+> For form validation of the rate, please use the [FormItem component](en-US/form-item).
 
 Example source: src/rate/example/demos/listen-event.vue
 
@@ -49866,7 +49955,7 @@ Inside FormItem, when `label-attrs.for` matches Rate's `id`, the rating control 
 
 ### Empty values and reading placeholders
 
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](#/en-US/emptyValues).
+`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](llms/en-US/emptyValues.md).
 
 | Prop | Type | Default and scope |
 | ------------ | ------------------ | ----------------------------------------------------- |
@@ -50354,7 +50443,7 @@ Repeated release does not duplicate work. Disabling/unmounting cleans owned time
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](#/en-US/theme-provider).
+The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
 
 <!-- component-css-variables:start -->
 
@@ -52593,7 +52682,7 @@ function submit() {
 
 ### Empty values and reading placeholders
 
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](#/en-US/emptyValues).
+`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](llms/en-US/emptyValues.md).
 
 | Prop | Type | Default and scope |
 | ------------ | ------------------ | ----------------------------------------------------- |
@@ -55087,7 +55176,7 @@ Single/multiple options both use popup-option-padding-horizontal. There is no im
 
 ### Empty values and reading placeholders
 
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](#/en-US/emptyValues).
+`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](llms/en-US/emptyValues.md).
 
 | Prop | Type | Default and scope |
 | ------------ | ------------------ | ----------------------------------------------------- |
@@ -57282,7 +57371,7 @@ Maple 的特点既体现在单个组件，也体现在跨组件的约定和业�
 
 演示方法：使用同一巡检任务：Cedar 在字段附近操作；Maple 的选择与日期时间进入 Popup。先取消，再确认，对照已提交模型。
 
-[打开对应示例](#/en-US/form#zhuo1mian4yu3yi2dong4de0tong2chang3jing3zhan3shi4) · 相关组件：[Button 按钮](#/en-US/button)、[Input 输入框](#/en-US/input)、[Select 下拉框](#/en-US/select)、[Form 表单](#/en-US/form)
+[打开对应示例](llms/en-US/form.md#zhuo1mian4yu3yi2dong4de0tong2chang3jing3zhan3shi4) · 相关组件：[Button 按钮](llms/en-US/button.md)、[Input 输入框](llms/en-US/input.md)、[Select 下拉框](llms/en-US/select.md)、[Form 表单](llms/en-US/form.md)
 
 ### 主题从品牌延伸到组件与局部覆盖
 
@@ -57290,7 +57379,7 @@ Maple 的特点既体现在单个组件，也体现在跨组件的约定和业�
 
 演示方法：切换品牌和亮暗，再比较默认按钮与局部覆盖按钮，随后打开字段弹层。
 
-[打开对应示例](#/en-US/themes) · 相关组件：[ThemeProvider](#/en-US/theme-provider)、[Button 按钮](#/en-US/button)、[FieldDecorator 字段外壳](#/en-US/field-decorator)
+[打开对应示例](llms/en-US/themes.md) · 相关组件：[ThemeProvider](llms/en-US/theme-provider.md)、[Button 按钮](llms/en-US/button.md)、[FieldDecorator 字段外壳](llms/en-US/field-decorator.md)
 
 ### 跨控件保持字段外观与几何一致
 
@@ -57298,7 +57387,7 @@ Input、Select、日期时间字段通过共同外壳组织尺寸、变体、前
 
 演示方法：一次切换尺寸与变体，对照普通、有值、多选长标签和日期范围字段。
 
-[打开对应示例](#/en-US/field-decorator#biao3dan1kong4jian4chi3cun4dui4zhao4) · 相关组件：[FieldDecorator 字段外壳](#/en-US/field-decorator)、[Input 输入框](#/en-US/input)、[Textarea 文本域](#/en-US/textarea)、[Select 下拉框](#/en-US/select)、[Cascader 级联选择](#/en-US/cascader)、[Date 日期字段](#/en-US/date)、[Time 时间字段](#/en-US/time)、[Button 按钮](#/en-US/button)
+[打开对应示例](llms/en-US/field-decorator.md#biao3dan1kong4jian4chi3cun4dui4zhao4) · 相关组件：[FieldDecorator 字段外壳](llms/en-US/field-decorator.md)、[Input 输入框](llms/en-US/input.md)、[Textarea 文本域](llms/en-US/textarea.md)、[Select 下拉框](llms/en-US/select.md)、[Cascader 级联选择](llms/en-US/cascader.md)、[Date 日期字段](llms/en-US/date.md)、[Time 时间字段](llms/en-US/time.md)、[Button 按钮](llms/en-US/button.md)
 
 ### 同一字段承接阅读与编辑
 
@@ -57306,7 +57395,7 @@ Form、FormItem 与字段可继承阅读展示和编辑方式，字段可以覆�
 
 演示方法：切换阅读态、直接编辑和确认后提交，再查看单项覆盖。
 
-[打开对应示例](#/en-US/form) · 相关组件：[Form 表单](#/en-US/form)、[Input 输入框](#/en-US/input)、[Textarea 文本域](#/en-US/textarea)、[InputNumber 数字输入框](#/en-US/input-number)、[Select 下拉框](#/en-US/select)、[PeopleSelect 人员选择](#/en-US/people-select)、[Date 日期字段](#/en-US/date)、[Time 时间字段](#/en-US/time)、[Upload 上传](#/en-US/upload)
+[打开对应示例](llms/en-US/form.md) · 相关组件：[Form 表单](llms/en-US/form.md)、[Input 输入框](llms/en-US/input.md)、[Textarea 文本域](llms/en-US/textarea.md)、[InputNumber 数字输入框](llms/en-US/input-number.md)、[Select 下拉框](llms/en-US/select.md)、[PeopleSelect 人员选择](llms/en-US/people-select.md)、[Date 日期字段](llms/en-US/date.md)、[Time 时间字段](llms/en-US/time.md)、[Upload 上传](llms/en-US/upload.md)
 
 ### 日期时间字段和独立面板分别使用
 
@@ -57314,7 +57403,7 @@ Form、FormItem 与字段可继承阅读展示和编辑方式，字段可以覆�
 
 演示方法：对照带输入框的字段与内嵌面板，检查手输、取消和确认后的值。
 
-[打开对应示例](#/en-US/date#zi4duan4shi4kou3yu3kuai4jie2xiang4shi4jian4) · 相关组件：[Date 日期字段](#/en-US/date)、[DateRange 日期范围字段](#/en-US/date-range)、[Time 时间字段](#/en-US/time)、[TimeRange 时间范围字段](#/en-US/time-range)
+[打开对应示例](llms/en-US/date.md#zi4duan4shi4kou3yu3kuai4jie2xiang4shi4jian4) · 相关组件：[Date 日期字段](llms/en-US/date.md)、[DateRange 日期范围字段](llms/en-US/date-range.md)、[Time 时间字段](llms/en-US/time.md)、[TimeRange 时间范围字段](llms/en-US/time-range.md)
 
 ## 场景组合能力
 
@@ -57324,7 +57413,7 @@ Form、FormItem 与字段可继承阅读展示和编辑方式，字段可以覆�
 
 演示方法：查询运营部 → 完成任务 → 按状态过滤 → 空结果 → 清空筛选并恢复任务。
 
-[打开对应示例](#/en-US/table#ren4wu0shai1xuan3yu3shu4ju4lian2dong4) · 相关组件：[Table 表格](#/en-US/table)、[Input 输入框](#/en-US/input)、[Select 下拉框](#/en-US/select)
+[打开对应示例](llms/en-US/table.md#ren4wu0shai1xuan3yu3shu4ju4lian2dong4) · 相关组件：[Table 表格](llms/en-US/table.md)、[Input 输入框](llms/en-US/input.md)、[Select 下拉框](llms/en-US/select.md)
 
 业务流程示例使用本地数据与模拟保存，不代表组件内置业务后端。
 
@@ -57334,7 +57423,7 @@ Form、FormItem 与字段可继承阅读展示和编辑方式，字段可以覆�
 
 演示方法：空值校验 → 填入数据 → 返回修改 → 模拟失败 → 重试成功 → 查看提交记录。
 
-[打开对应示例](#/en-US/form#xun2jian3ren4wu0wan2zheng3liu2cheng2) · 相关组件：[Form 表单](#/en-US/form)、[Input 输入框](#/en-US/input)、[Select 下拉框](#/en-US/select)
+[打开对应示例](llms/en-US/form.md#xun2jian3ren4wu0wan2zheng3liu2cheng2) · 相关组件：[Form 表单](llms/en-US/form.md)、[Input 输入框](llms/en-US/input.md)、[Select 下拉框](llms/en-US/select.md)
 
 业务流程示例使用本地数据与模拟保存，不代表组件内置业务后端。
 
@@ -57346,7 +57435,7 @@ Form、FormItem 与字段可继承阅读展示和编辑方式，字段可以覆�
 
 演示方法：修改后取消，再模拟拒绝确认并重试；观察最终模型和仍在编辑的内容。
 
-[打开对应示例](#/en-US/form#jin4yong4、zhi1du2yu3yi4bu4que4ren4) · 相关组件：[Form 表单](#/en-US/form)、[Input 输入框](#/en-US/input)、[Select 下拉框](#/en-US/select)、[Date 日期字段](#/en-US/date)、[Time 时间字段](#/en-US/time)
+[打开对应示例](llms/en-US/form.md#jin4yong4、zhi1du2yu3yi4bu4que4ren4) · 相关组件：[Form 表单](llms/en-US/form.md)、[Input 输入框](llms/en-US/input.md)、[Select 下拉框](llms/en-US/select.md)、[Date 日期字段](llms/en-US/date.md)、[Time 时间字段](llms/en-US/time.md)
 
 Cedar 的 click/dblclick 原位编辑还包含字段切换与面板键盘优先级；Maple 按自身弹层交互演示。
 
@@ -57356,7 +57445,7 @@ Cedar 的 click/dblclick 原位编辑还包含字段切换与面板键盘优先�
 
 演示方法：先打开、搜索和移动候选，再选择与确认，对照更新次数与真实事件。
 
-[打开对应示例](#/en-US/select#hou4xuan3gao1liang4yu3biao3dan1shu4ju4liu2) · 相关组件：[Select 下拉框](#/en-US/select)、[AutoComplete 自动补全](#/en-US/auto-complete)、[PeopleSelect 人员选择](#/en-US/people-select)、[Cascader 级联选择](#/en-US/cascader)、[Form 表单](#/en-US/form)
+[打开对应示例](llms/en-US/select.md#hou4xuan3gao1liang4yu3biao3dan1shu4ju4liu2) · 相关组件：[Select 下拉框](llms/en-US/select.md)、[AutoComplete 自动补全](llms/en-US/auto-complete.md)、[PeopleSelect 人员选择](llms/en-US/people-select.md)、[Cascader 级联选择](llms/en-US/cascader.md)、[Form 表单](llms/en-US/form.md)
 
 ### 远程搜索与已选 ID 回显分工
 
@@ -57364,7 +57453,7 @@ Cedar 的 click/dblclick 原位编辑还包含字段切换与面板键盘优先�
 
 演示方法：从仅有 ID 的模型开始，展示名称回显，再连续切换搜索词。
 
-[打开对应示例](#/en-US/people-select) · 相关组件：[Select 下拉框](#/en-US/select)、[PeopleSelect 人员选择](#/en-US/people-select)、[AutoComplete 自动补全](#/en-US/auto-complete)
+[打开对应示例](llms/en-US/people-select.md) · 相关组件：[Select 下拉框](llms/en-US/select.md)、[PeopleSelect 人员选择](llms/en-US/people-select.md)、[AutoComplete 自动补全](llms/en-US/auto-complete.md)
 
 ### 数值显示格式与业务数字分离
 
@@ -57372,7 +57461,7 @@ formatter / parser 处理展示与解析，精度、步长及边界共同约束�
 
 演示方法：输入带格式的值，再尝试小数步长和边界，观察模型中保存的数字。
 
-[打开对应示例](#/en-US/input-number#xiao3bu4chang2yu3fan4wei2bian1jie4) · 相关组件：[InputNumber 数字输入框](#/en-US/input-number)、[Form 表单](#/en-US/form)
+[打开对应示例](llms/en-US/input-number.md#xiao3bu4chang2yu3fan4wei2bian1jie4) · 相关组件：[InputNumber 数字输入框](llms/en-US/input-number.md)、[Form 表单](llms/en-US/form.md)
 
 模型仍为 JavaScript number；不将十进制计算等同于任意精度的大数存储。
 
@@ -57382,7 +57471,7 @@ formatter / parser 处理展示与解析，精度、步长及边界共同约束�
 
 演示方法：等待准备时取消并重新提交，再放行旧结果，核对有效请求与文件状态。
 
-[打开对应示例](#/en-US/upload#shang4chuan2qian2zhun3bei4yu3qu3xiao1jing4zheng1) · 相关组件：[Upload 上传](#/en-US/upload)
+[打开对应示例](llms/en-US/upload.md#shang4chuan2qian2zhun3bei4yu3qu3xiao1jing4zheng1) · 相关组件：[Upload 上传](llms/en-US/upload.md)
 
 ### 浮层开合、异步关闭和焦点按职责处理
 
@@ -57390,7 +57479,7 @@ formatter / parser 处理展示与解析，精度、步长及边界共同约束�
 
 演示方法：在弹层内打开字段面板，尝试 Esc 和拒绝关闭，再核对焦点返回。
 
-[打开对应示例](#/en-US/popup#shi4jian4) · 相关组件：[Dialog 对话框](#/en-US/dialog)、[弹出层](#/en-US/popup)、[Popover 气泡卡片](#/en-US/popover)、[Trigger 浮层触发](#/en-US/trigger)
+[打开对应示例](llms/en-US/popup.md#shi4jian4) · 相关组件：[Dialog 对话框](llms/en-US/dialog.md)、[弹出层](llms/en-US/popup.md)、[Popover 气泡卡片](llms/en-US/popover.md)、[Trigger 浮层触发](llms/en-US/trigger.md)
 
 ## 业务组件特点
 
@@ -57400,7 +57489,7 @@ formatter / parser 处理展示与解析，精度、步长及边界共同约束�
 
 演示方法：同一人员 ID 在编辑字段和阅读字段中联动，并触发示例业务操作。
 
-[打开对应示例](#/en-US/people-select) · 相关组件：[PeopleSelect 人员选择](#/en-US/people-select)、[Form 表单](#/en-US/form)
+[打开对应示例](llms/en-US/people-select.md) · 相关组件：[PeopleSelect 人员选择](llms/en-US/people-select.md)、[Form 表单](llms/en-US/form.md)
 
 ### 文件读取、准备、请求和展示可分别接入
 
@@ -57408,7 +57497,7 @@ formatter / parser 处理展示与解析，精度、步长及边界共同约束�
 
 演示方法：先选择本地文件，再展示手动提交、外部进度与独立 hook。
 
-[打开对应示例](#/en-US/upload#shou3dong4dui4lie4he2ke3qu3xiao1qing3qiu2) · 相关组件：[Upload 上传](#/en-US/upload)
+[打开对应示例](llms/en-US/upload.md#shou3dong4dui4lie4he2ke3qu3xiao1qing3qiu2) · 相关组件：[Upload 上传](llms/en-US/upload.md)
 
 ## 移动端特点
 
@@ -57418,7 +57507,7 @@ SwipeCell 为左右操作区、关闭前确认和拖动取消提供专门的触�
 
 演示方法：左右滑动并尝试拒绝关闭，再通过可见按钮完成同一操作。
 
-[打开对应示例](#/en-US/swipe-cell#guan1bi4qian2que4ren4) · 相关组件：[滑动单元格](#/en-US/swipe-cell)
+[打开对应示例](llms/en-US/swipe-cell.md#guan1bi4qian2que4ren4) · 相关组件：[滑动单元格](llms/en-US/swipe-cell.md)
 
 ### 刷新、滚动与内容定位有专用组件
 
@@ -57426,7 +57515,7 @@ SwipeCell 为左右操作区、关闭前确认和拖动取消提供专门的触�
 
 演示方法：下拉刷新结束后再次操作；再对照无限加载和分组索引入口。
 
-[打开对应示例](#/en-US/pull-refresh#ji1ben3shi3yong4) · 相关组件：[下拉刷新 PullRefresh](#/en-US/pull-refresh)、[InfiniteScroll 无限滚动](#/en-US/infinite-scroll)、[索引栏](#/en-US/index-bar)
+[打开对应示例](llms/en-US/pull-refresh.md#ji1ben3shi3yong4) · 相关组件：[下拉刷新 PullRefresh](llms/en-US/pull-refresh.md)、[InfiniteScroll 无限滚动](llms/en-US/infinite-scroll.md)、[索引栏](llms/en-US/index-bar.md)
 
 ### 安全区与底部操作区可以组合
 
@@ -57434,7 +57523,7 @@ SwipeCell 为左右操作区、关闭前确认和拖动取消提供专门的触�
 
 演示方法：切换安全区模拟条件，观察底部按钮及嵌套区域的留白。
 
-[打开对应示例](#/en-US/safe-area#di3bu4liu2bai2yu3qian4tao4) · 相关组件：[SafeArea 安全区](#/en-US/safe-area)、[弹出层](#/en-US/popup)、[底部标签栏](#/en-US/tab-bar)、[浮动面板](#/en-US/floating-panel)
+[打开对应示例](llms/en-US/safe-area.md#di3bu4liu2bai2yu3qian4tao4) · 相关组件：[SafeArea 安全区](llms/en-US/safe-area.md)、[弹出层](llms/en-US/popup.md)、[底部标签栏](llms/en-US/tab-bar.md)、[浮动面板](llms/en-US/floating-panel.md)
 
 ## 工程保障
 
@@ -57444,7 +57533,7 @@ useUploader 提供独立文件处理逻辑，可以接入自定义界面与请�
 
 演示方法：展开 useUploader 示例，查看模型、文件校验与自定义请求如何连接。
 
-[打开对应示例](#/en-US/upload#shang4chuan2qian2zhun3bei4yu3qu3xiao1jing4zheng1) · 相关组件：[Upload 上传](#/en-US/upload)
+[打开对应示例](llms/en-US/upload.md#shang4chuan2qian2zhun3bei4yu3qu3xiao1jing4zheng1) · 相关组件：[Upload 上传](llms/en-US/upload.md)
 
 ### 复杂交互明确考虑停用、卸载与过期任务
 
@@ -57452,11 +57541,11 @@ useUploader 提供独立文件处理逻辑，可以接入自定义界面与请�
 
 演示方法：启动操作后改变状态或停用实例，再恢复并重新操作，观察旧任务是否干扰。
 
-[打开对应示例](#/en-US/select#jiao1hu4diao4du4sheng1ming4zhou1qi1) · 相关组件：[Select 下拉框](#/en-US/select)、[Search 搜索框](#/en-US/search)、[Upload 上传](#/en-US/upload)、[Countdown 倒计时](#/en-US/countdown)
+[打开对应示例](llms/en-US/select.md#jiao1hu4diao4du4sheng1ming4zhou1qi1) · 相关组件：[Select 下拉框](llms/en-US/select.md)、[Search 搜索框](llms/en-US/search.md)、[Upload 上传](llms/en-US/upload.md)、[Countdown 倒计时](llms/en-US/countdown.md)
 
 ## 继续逐项比较
 
-在[逐组件对照](#/en-US/showcaseComponents)中查看其他组件库的相似示例、文档依据与待核验增量；每个特点的运行示例仍保存在对应组件目录中。
+在[逐组件对照](llms/en-US/showcaseComponents.md)中查看其他组件库的相似示例、文档依据与待核验增量；每个特点的运行示例仍保存在对应组件目录中。
 
 ---
 
@@ -57886,7 +57975,7 @@ PNG keeps transparency. JPEG uses a white background, so white ink may be invisi
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](#/en-US/theme-provider).
+The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
 
 <!-- component-css-variables:start -->
 
@@ -58104,7 +58193,7 @@ Omitted size props use their theme tokens. A `-` in the table means there is no 
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](#/en-US/theme-provider).
+The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
 
 <!-- component-css-variables:start -->
 
@@ -58161,7 +58250,7 @@ Document: llms/en-US/skills.md
 
 Agree on version checks, official examples, semantic tokens and type and interaction verification. An installable official Skill is not available yet. Record team rules in AGENTS.md and link to official documentation instead of copying API tables.
 
-[LLM documentation](#/en-US/llms) · [Cedar](https://cedar.show) · [Maple](https://maple.show)
+[LLM documentation](llms/en-US/llms.md) · [Cedar](https://cedar.show) · [Maple](https://maple.show)
 
 ---
 
@@ -58172,6 +58261,10 @@ Document: llms/en-US/slider.md
 # Slider
 
 Select a value or non-crossing interval within finite bounds.
+
+In a native `dir="auto"` or `<bdi>` scope, changes to the text direction update the thumb position and arrow keys.
+
+A horizontal slider follows the reading direction of its assigned slot in an open shadow root, including after reassignment. A slider mounted inside a closed shadow root follows its ancestors there. When a slider is passed into that root from outside and the internal slot sets the direction, keep the same native `dir` on the element passed into that slot so the thumb position and arrow keys stay in sync.
 
 ## Basic examples
 
@@ -58222,10 +58315,6 @@ const values = reactive({
 ```
 
 ## Layout and arrangement
-
-In a native `dir="auto"` or `<bdi>` scope, changes to the text direction update the thumb position and arrow keys.
-
-A horizontal slider follows the reading direction of its assigned slot in an open shadow root, including after reassignment. A slider mounted inside a closed shadow root follows its ancestors there. When a slider is passed into that root from outside and the internal slot sets the direction, keep the same native `dir` on the element passed into that slot so the thumb position and arrow keys stay in sync.
 
 ### Vertical
 
@@ -58907,7 +58996,7 @@ Steps align to a decimal grid anchored at min, retaining exact endpoints and ran
 
 ### Empty values and reading placeholders
 
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](#/en-US/emptyValues).
+`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](llms/en-US/emptyValues.md).
 
 | Prop | Type | Default and scope |
 | ------------ | ------------------ | ----------------------------------------------------- |
@@ -59031,7 +59120,7 @@ Document: llms/en-US/solutions.md
 
 Open Features and scenarios to explore complete workflows and inspect example source. One-command scenario installation and Registry distribution are not available yet. Component development tooling is distinct from scenario installation.
 
-[LLM documentation](#/en-US/llms) · [Cedar](https://cedar.show) · [Maple](https://maple.show)
+[LLM documentation](llms/en-US/llms.md) · [Cedar](https://cedar.show) · [Maple](https://maple.show)
 
 ---
 
@@ -60083,7 +60172,7 @@ Document: llms/en-US/statistic.md
 
 Highlight a number or a group of numbers with an optional description.
 
-Use the standalone [Countdown](#/en-US/countdown) component for timers. You can also embed [CountTo](#/en-US/count-to) as the value.
+Use the standalone [Countdown](llms/en-US/countdown.md) component for timers. You can also embed [CountTo](llms/en-US/count-to.md) as the value.
 
 ## Basic examples
 
@@ -60268,7 +60357,7 @@ const duration = ref(800)
 
 ### Countdown
 
-When `value` is omitted, the default slot can embed [Countdown](#/en-US/countdown).
+When `value` is omitted, the default slot can embed [Countdown](llms/en-US/countdown.md).
 
 Example source: src/statistic/example/demos/countdown.vue
 
@@ -60436,7 +60525,7 @@ With `start=true`, dynamically enabling `animation` or changing the numeric targ
 
 ## CSS Variables
 
-Customize these CSS variables through [ThemeProvider](#/en-US/theme-provider).
+Customize these CSS variables through [ThemeProvider](llms/en-US/theme-provider.md).
 
 <!-- component-css-variables:start -->
 
@@ -61790,7 +61879,7 @@ Use the CSS Variables table below to customize dimensions and colors.
 
 ### Empty values and reading placeholders
 
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](#/en-US/emptyValues).
+`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](llms/en-US/emptyValues.md).
 
 | Prop | Type | Default and scope |
 | ------------ | ------------------ | ----------------------------------------------------- |
@@ -62587,7 +62676,7 @@ When model-value is omitted the component manages selection; when provided it on
 | Prop | Description | Type | Default |
 | ---- | ---- | ---- | ---- |
 | `name` | Identifier | _number \| string_ | `-` |
-| `icon` | Icon name, matching Icon [name](#/en-US/icon) | _string_ | `-` |
+| `icon` | Icon name, matching Icon [name](llms/en-US/icon.md) | _string_ | `-` |
 | `label` | Label text content | _string_ | - |
 | `badge` | Logo in the upper right corner of the icon | _boolean \| BadgeProps_ | `false` |
 
@@ -62622,7 +62711,7 @@ When model-value is omitted the component manages selection; when provided it on
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](#/en-US/theme-provider).
+The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
 
 When `z-index` is omitted, the component consumes `--mp-tab-bar-z-index`. An explicit number or CSS string takes precedence. The default visual stacking level is `1`.
 
@@ -64886,7 +64975,7 @@ Preset outline stays transparent; loading does not trigger preset fill hover. Da
 
 ## CSS Variables
 
-The complete public contract is the `--mp-tag-*` set in `style/token.less`. Customize it with [ThemeProvider](#/en-US/theme-provider). Cedar uses the same logical names with a different brand prefix.
+The complete public contract is the `--mp-tag-*` set in `style/token.less`. Customize it with [ThemeProvider](llms/en-US/theme-provider.md). Cedar uses the same logical names with a different brand prefix.
 
 Status text and outline borders use the corresponding theme semantic colors with light colored fills. Unselected tags remain neutral; selected status colors take precedence over hover. The neutral background switches between fill-2 and fill-3. color takes precedence over status. Keep text readable on custom backgrounds and set text-color when needed.
 
@@ -65615,7 +65704,7 @@ FormItem validates the candidate first and keeps editing open on failure; before
 
 ### Empty values and reading placeholders
 
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](#/en-US/emptyValues).
+`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](llms/en-US/emptyValues.md).
 
 | Prop | Type | Default and scope |
 | ------------ | ------------------ | ----------------------------------------------------- |
@@ -65773,7 +65862,74 @@ Document: llms/en-US/theme-provider.md
 
 # ThemeProvider
 
-See [Theme Customization](#/en-US/themes) for presets, local themes, popup inheritance and the complete ThemeProvider API.
+See [Theme Customization](llms/en-US/themes.md) for presets, local themes, popup inheritance and the complete ThemeProvider API.
+
+## Basic examples
+
+### Toggling local variables
+
+Example source: src/theme-provider/example/demos/basic.vue
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const active = ref(true)
+</script>
+
+<template>
+  <div>
+    <mp-button variant="outline" @click="active = !active">切换局部变量 / Toggle local variables</mp-button>
+    <mp-theme-provider tag="section" :style-vars="active ? { '--mp-demo-color': 'teal' } : null">
+      <p style="color: var(--mp-demo-color, currentColor)">局部颜色 / Local color</p>
+      <mp-theme-provider :style-vars="{ '--mp-demo-color': 'coral' }">
+        <p style="color: var(--mp-demo-color)">嵌套覆盖 / Nested override</p>
+      </mp-theme-provider>
+    </mp-theme-provider>
+    <p>外部不受影响 / Outside remains unchanged</p>
+  </div>
+</template>
+```
+
+## Local themes
+
+### Local theme
+
+Example source: src/theme-provider/example/demos/local-theme.vue
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const theme = ref<'light' | 'dark'>('dark')
+</script>
+<template>
+  <div>
+    <mp-button @click="theme = theme === 'dark' ? 'light' : 'dark'">切换局部主题 / Toggle local theme</mp-button>
+    <mp-theme-provider :theme="theme" class="theme-region">
+      <p>外层主题 / Outer: {{ theme }}</p>
+      <mp-button status="primary">主题按钮 / Themed button</mp-button>
+      <mp-form-item layout="vertical" hide-label>
+        <mp-select :options="[{ label: 'Body popup inherits theme', value: 1 }]" placeholder="打开弹层 / Open popup" />
+      </mp-form-item>
+      <mp-theme-provider theme="light" class="theme-region">
+        <p>嵌套亮色 / Nested light</p>
+        <mp-button variant="outline">亮色按钮 / Light button</mp-button>
+      </mp-theme-provider>
+    </mp-theme-provider>
+    <p>外部保持原主题 / Outside is unchanged</p>
+  </div>
+</template>
+<style scoped>
+.theme-region {
+  margin-top: 16px;
+  padding: 16px;
+  color: var(--mp-color-text-1);
+  background: var(--mp-color-bg-2);
+  border: 1px solid var(--mp-color-border-2);
+}
+</style>
+```
 
 ## CSS Variables
 
@@ -65793,7 +65949,7 @@ Document: llms/en-US/themes.md
 
 # Theme Customization
 
-Start with a built-in theme, then override the CSS variables you need. Themes control colors, corners and fonts. Use [SafeArea](#/en-US/safe-area) for device-edge spacing.
+Start with a built-in theme, then override the CSS variables you need. Themes control colors, corners and fonts. Use [SafeArea](llms/en-US/safe-area.md) for device-edge spacing.
 
 One theme boundary for the entire application or a subtree. A provider around the application is its global theme; nesting creates local overrides with the same rules. Providers never mutate html or other application roots.
 
@@ -66223,7 +66379,7 @@ const mode = ref('dark')
 
 Use RGB channels through `rgb(var(--mp-primary-6))`. Use complete color/dimension values as documented. `--mp-sys-font-family` is the font entry; applications supply font files.
 
-See [Design Token layers](#/en-US/design-tokens) and component style-variable tables. For form interaction, see [Form](#/en-US/form).
+See [Design Token layers](llms/en-US/designTokens.md) and component style-variable tables. For form interaction, see [Form](llms/en-US/form.md).
 
 ## Installation and defaults
 
@@ -66268,6 +66424,36 @@ Document: llms/en-US/time-range.md
 <!-- Source: src/time-range/docs/en-US.md; locale: en-US; page: /en-US/time-range -->
 
 # TimeRange
+
+## Range grouping
+
+Choose an endpoint to edit with `endpoint`. With `part`, edit both times side by side.
+
+Example source: src/time-range/example/demos/en-US/range-grouping.vue
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const grouping = ref<'endpoint' | 'part'>('part')
+const times = ref(['09:00:00', '18:00:00'])
+</script>
+
+<template>
+  <div class="grouping-example">
+    <div>
+      <mp-button size="sm" :variant="grouping === 'endpoint' ? 'tonal' : 'text'" :aria-pressed="grouping === 'endpoint'" @click="grouping = 'endpoint'">By endpoint</mp-button>
+      <mp-button size="sm" :variant="grouping === 'part' ? 'tonal' : 'text'" :aria-pressed="grouping === 'part'" @click="grouping = 'part'">Paired time columns</mp-button>
+    </div>
+    <mp-time-range v-model="times" :range-grouping="grouping" />
+    <mp-time-range-picker v-model="times" :range-grouping="grouping" />
+  </div>
+</template>
+
+<style scoped>
+.grouping-example { display: grid; justify-items: start; gap: 12px; max-width: 100%; }
+</style>
+```
 
 ## Basic examples
 
@@ -66462,7 +66648,7 @@ const scene2 = demoProxyRefs(
 
 ### Visible wheel fields
 
-Example source: src/time/example/demos/time-fields.vue
+Example source: src/time/example/demos/en-US/time-fields.vue
 
 ```vue
 <script setup lang="ts">
@@ -66479,14 +66665,14 @@ const times = ref(['09:30:17', '18:00:23'])
 </script>
 <template>
   <mp-space direction="column" align="stretch">
-    <mp-form-item layout="vertical" size="sm" label="滚轮可见字段">
+    <mp-form-item layout="vertical" size="sm" label="Visible wheel fields">
       <mp-radio-group
         v-model="preset"
-        aria-label="滚轮可见字段"
+        aria-label="Visible wheel fields"
         :options="[
-          { label: '时 / 分', value: 'hour-minute' },
-          { label: '分 / 时', value: 'minute-hour' },
-          { label: '仅秒', value: 'second' },
+          { label: 'Hour / minute', value: 'hour-minute' },
+          { label: 'Minute / hour', value: 'minute-hour' },
+          { label: 'Second only', value: 'second' },
         ]"
         variant="button"
         size="sm"
@@ -66494,7 +66680,7 @@ const times = ref(['09:30:17', '18:00:23'])
     </mp-form-item>
     <mp-time-range v-if="props.range" v-model="times" :time-fields="fields" format="HH:mm:ss" />
     <mp-time v-else v-model="time" :time-fields="fields" format="HH:mm:ss" />
-    <p>隐藏字段保留原值： {{ props.range ? times : time }}</p>
+    <p>Hidden fields retain their values: {{ props.range ? times : time }}</p>
   </mp-space>
 </template>
 ```
@@ -67101,13 +67287,13 @@ The time field manages open/defaultOpen, disabled, trigger, closeOnClickReferenc
 
 ### Configuration
 
-See [`TimeRangePicker`](#/en-US/time-range-picker) for panel style variables.
+See [`TimeRangePicker`](en-US/time-range-picker) for panel style variables.
 
 ## API
 
 ### Empty values and reading placeholders
 
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](#/en-US/emptyValues).
+`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](llms/en-US/emptyValues.md).
 
 | Prop | Type | Default and scope |
 | ------------ | ------------------ | ----------------------------------------------------- |
@@ -67144,6 +67330,7 @@ When FormItem's `label-attrs.for` explicitly targets one input, unnamed range en
 
 | Prop | Description | Type | Default behavior |
 | --- | --- | --- | --- |
+| `range-grouping` | Choose an endpoint to edit with `endpoint`. With `part`, edit both times side by side. | `endpoint \| part` | — |
 | `before-commit` | Explicit field-save guard using payload, done and context | `BeforeFieldCommit` | `undefined` |
 | `blur-color` | Color while unfocused | `string` | Theme default |
 | `clearable` | Allow clearing with disabled, readonly and pending guards | `boolean` | `false` |
@@ -67201,6 +67388,7 @@ Pure-panel `disable-confirm: boolean = false` skips confirmation and commits imm
 
 | Prop | Description | Type | Default behavior |
 | --- | --- | --- | --- |
+| `range-grouping` | Choose an endpoint to edit with `endpoint`. With `part`, edit both times side by side. | `endpoint \| part` | — |
 | `default-value` | Initial uncontrolled value, read only at creation | `TimeValue[]` | `undefined` |
 | `disable-confirm` | Commit a valid selection immediately; fields also request closing | `boolean` | `false` |
 | `disabled` | Disable panel selection and confirmation | `boolean` | `false` |
@@ -67349,7 +67537,7 @@ Arrays must be nonempty and unique; explicit arrays strictly determine column vi
 Time/TimeRange format retains parsing/display/output semantics. time-fields controls panel columns only. Hidden units already in the model retain their values. 12-hour mode adds AM/PM automatically when hour is visible.
 
 ```vue
-../../time/example/demos/time-fields.vue
+../../time/example/demos/en-US/time-fields.vue
 ```
 
 Public focus/blur methods are callable from initial mount. Focus opens an editable deferred editor and targets it after readiness; disabled, readonly, or reading fields do not open. Blur only blurs the current target without reopening. Stored methods never bind an old editor; closure, mode changes, deactivation, or unmount cancel queued calls.
@@ -67429,7 +67617,7 @@ import { TimeRange, TimeRangePicker, type TimeRangeProps, type TimeRangeEmits,
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](#/en-US/theme-provider).
+The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
 
 <!-- component-css-variables:start -->
 
@@ -68762,7 +68950,7 @@ type PanelActionsScope = { confirm: () => boolean; canConfirm: boolean; value: T
 
 ### Empty values and reading placeholders
 
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](#/en-US/emptyValues).
+`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](llms/en-US/emptyValues.md).
 
 | Prop | Type | Default and scope |
 | ------------ | ------------------ | ----------------------------------------------------- |
@@ -68945,7 +69133,7 @@ import { Time, TimePicker, type TimeProps, type TimeEmits,
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](#/en-US/theme-provider).
+The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
 
 <!-- component-css-variables:start -->
 
@@ -68966,7 +69154,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-time-picker-font-size` | `var(--mp-font-size-md)` | `font-size` |
 | `--mp-time-picker-min-width` | `290px` | `min-width` |
 | `--mp-time-popover-gap` | `32px` | `max-height`, `max-width` |
-| `--mp-time-popover-max-height` | `calc(50dvh - var(--mp-time-popover-gap))` | `max-height` |
+| `--mp-time-popover-max-height` | `calc(100dvh - var(--mp-time-popover-gap))` | `max-height` |
 | `--mp-time-popover-width` | `320px` | `width` |
 | `--mp-time-title-font-size` | `var(--mp-picker-title-font-size, 16px)` | `font-size` |
 | `--mp-time-title-text-color` | `var(--mp-picker-title-text-color, #555)` | `color` |
@@ -69737,7 +69925,7 @@ Document: llms/en-US/tools.md
 
 Use component manuals for APIs and minimal examples, scenarios for complete implementations, and the LLM index for AI-readable references. Verify results against your installed version and runtime behavior.
 
-[LLM documentation](#/en-US/llms) · [Cedar](https://cedar.show) · [Maple](https://maple.show)
+[LLM documentation](llms/en-US/llms.md) · [Cedar](https://cedar.show) · [Maple](https://maple.show)
 
 ---
 
@@ -70576,15 +70764,15 @@ Document: llms/en-US/typography.md
 ### Intro
 
 Cedar (PC) ships a full typography utility set (alignment, type scale recipes, size, family, weight, line-height; prefix `c-`).  
-Maple (Mobile) **does not** duplicate that pack: mobile type is covered by components and `--mp-font-size-*` tokens; use [Atomic CSS](#/en-US/atomic-css) Uno / TW presets when you need atomic classes.
+Maple (Mobile) **does not** duplicate that pack: mobile type is covered by components and `--mp-font-size-*` tokens; use [Atomic CSS](llms/en-US/atomic-css.md) Uno / TW presets when you need atomic classes.
 
 Shared semantic text-color utilities remain in Utilities: `mp-text-1` … `mp-text-4` (`--mp-color-text-*`).
 
 ### Related
 
-- [Utilities Overview](#/en-US/utilities)
-- [Atomic CSS](#/en-US/atomic-css)
-- [Utility Spec](#/en-US/utilitySpec)
+- [Utilities Overview](llms/en-US/utilities.md)
+- [Atomic CSS](llms/en-US/atomic-css.md)
+- [Utility Spec](llms/en-US/utilitySpec.md)
 
 ## Basic examples
 
@@ -70629,7 +70817,7 @@ Check package versions and release notes before upgrading. Review affected props
 2. Update affected props, events, types and theme variables.
 3. Update the lockfile and verify builds and critical interactions before releasing your application.
 
-[LLM documentation](#/en-US/llms) · [Cedar](https://cedar.show) · [Maple](https://maple.show)
+[LLM documentation](llms/en-US/llms.md) · [Cedar](https://cedar.show) · [Maple](https://maple.show)
 
 <!-- @include: ../CHANGELOG.md{3-} -->
 
@@ -71521,7 +71709,7 @@ Public variable suffixes match across platforms; all defaults appear below with 
 
 ### Empty values and reading placeholders
 
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](#/en-US/emptyValues).
+`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](llms/en-US/emptyValues.md).
 
 | Prop | Type | Default and scope |
 | ------------ | ------------------ | ----------------------------------------------------- |
@@ -71713,14 +71901,14 @@ Theme CSS variables must be loaded.
 
 | Page | Content |
 | --- | --- |
-| [Color](#/en-US/color) | Status colors, text / fill / border / bg |
-| [Common Utilities](#/en-US/atomic-usage) | Flex / spacing / size / overflow / radius |
-| [Elevation](#/en-US/styles) | `mp-elevation--0` … `--24` |
-| [Typography](#/en-US/typography) | Full pack on Cedar; Maple uses tokens / atomic CSS |
-| [Atomic CSS](#/en-US/atomic-css) | Uno / TW install and config |
-| [Utility Spec](#/en-US/utilitySpec) | Shared conventions |
+| [Color](llms/en-US/color.md) | Status colors, text / fill / border / bg |
+| [Common Utilities](llms/en-US/atomic-usage.md) | Flex / spacing / size / overflow / radius |
+| [Elevation](llms/en-US/style.md) | `mp-elevation--0` … `--24` |
+| [Typography](llms/en-US/typography.md) | Full pack on Cedar; Maple uses tokens / atomic CSS |
+| [Atomic CSS](llms/en-US/atomic-css.md) | Uno / TW install and config |
+| [Utility Spec](llms/en-US/utilitySpec.md) | Shared conventions |
 
-Palette scales: [Palette](#/en-US/palette). Phone preview shows a quick overview.
+Palette scales: [Palette](llms/en-US/palette.md). Phone preview shows a quick overview.
 
 ## Basic examples
 
@@ -71827,7 +72015,7 @@ Cedar and Maple share the same utility semantics and structure. Class names and 
 ### Shared standard set
 
 - **Color**: status colors, text / fill / border / background levels
-- **Spacing / Size**: numeric classes generated only by the Uno / Tailwind preset, such as `mp-mt-16`, `mp-h-10`, `mp-w-full`. Daily catalog: [Common Utilities](#/en-US/atomic-usage).
+- **Spacing / Size**: numeric classes generated only by the Uno / Tailwind preset, such as `mp-mt-16`, `mp-h-10`, `mp-w-full`. Daily catalog: [Common Utilities](llms/en-US/atomic-usage.md).
 - **Rounded / Shadow / Flex / Display / Position / Overflow**: overflow and ellipsis come from the atomic preset, such as `mp-overflow-hidden`, `mp-truncate`, `mp-line-clamp-2`
 - **Elevation**: `{p}-elevation--0` … `--24` (Maple: separate CSS; Cedar: with box-shadow tools)
 
@@ -72166,7 +72354,7 @@ initial means no public override. CSS reads size fallbacks at the component elem
 
 ### Empty values and reading placeholders
 
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](#/en-US/emptyValues).
+`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](llms/en-US/emptyValues.md).
 
 | Prop | Type | Default and scope |
 | ------------ | ------------------ | ----------------------------------------------------- |

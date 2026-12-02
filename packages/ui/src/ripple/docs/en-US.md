@@ -57,7 +57,7 @@ Repeated release does not duplicate work. Disabling/unmounting cleans owned time
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](#/en-US/theme-provider).
+The following CSS variables support customization with [ThemeProvider](/en-US/theme-provider/).
 
 <!-- component-css-variables:start -->
 

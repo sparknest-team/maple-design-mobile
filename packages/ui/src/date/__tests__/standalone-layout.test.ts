@@ -14,6 +14,7 @@ describe('standalone date calendar layout', () => {
       const wrapper = mount(component, {
         attachTo: document.body,
         props: {
+          ...(range ? { rangeGrouping: 'endpoint' as const } : {}),
           showTime: true,
           disableConfirm: false,
           modelValue: range ? ['2026-10-20 09:30:00', '2026-10-25 18:00:00'] : '2026-10-20 09:30:00',
@@ -42,7 +43,9 @@ describe('standalone date calendar layout', () => {
       expect(range ? (value as string[])[0] : value).toBe('2026-10-20 10:30:00')
     })
     it(`preserves an explicit wheel presentation (range=${range})`, () => {
-      const wrapper = mount(component, { props: { presentation: 'picker', showTime: true } })
+      const wrapper = mount(component, {
+        props: { ...(range ? { rangeGrouping: 'endpoint' as const } : {}), presentation: 'picker', showTime: true },
+      })
       wrappers.push(wrapper)
       expect(wrapper.find('.mp-date-picker__body').exists()).toBe(false)
       expect(wrapper.getComponent(Picker).props('columns')).toHaveLength(3)

@@ -37,6 +37,7 @@ for (const mode of ['standalone', 'direct', 'popup'] as const) {
               mode === 'standalone' ? (range ? DateRangePicker : DatePicker) : range ? DateRange : DateField,
               {
                 props: {
+                  ...(range ? { rangeGrouping: 'endpoint' as const } : {}),
                   modelValue: initial,
                   showTime,
                   disableConfirm,
@@ -95,7 +96,14 @@ for (const range of [false, true]) {
     const initial = range ? ['2026-10-20 09:30:00', '2026-10-27 18:00:00'] : '2026-10-20 09:30:00'
     const beforeCommit = vi.fn().mockResolvedValue(false)
     const wrapper = mount(range ? DateRange : DateField, {
-      props: { modelValue: initial, showTime: true, editMode: 'popup', disableConfirm: true, beforeCommit },
+      props: {
+        ...(range ? { rangeGrouping: 'endpoint' as const } : {}),
+        modelValue: initial,
+        showTime: true,
+        editMode: 'popup',
+        disableConfirm: true,
+        beforeCommit,
+      },
       global,
     })
     wrappers.push(wrapper)

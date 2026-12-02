@@ -2,6 +2,7 @@
 import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import OrganizedResponsivePanels from './../../date/example/demos/responsive-panels.vue'
+import EnglishResponsivePanels from './../../date/example/demos/en-US/responsive-panels.vue'
 import OrganizedAppearanceLab from './demos/appearance-lab.vue'
 import BasicUsageDemo from './demos/basic-usage.vue'
 import ContractDemo from './demos/boundaries.vue'
@@ -45,6 +46,11 @@ import TypeDemo from './demos/type.vue'
 import WithFormItemDemo from './demos/with-form-item.vue'
 import NewDateScenarios from './demos/zoned-range.vue'
 
+import QuarterRange from './demos/quarter-range.vue'
+import EnQuarterRange from './demos/en-US/quarter-range.vue'
+import GroupedRange from './demos/range-grouping.vue'
+import EnGroupedRange from './demos/en-US/range-grouping.vue'
+
 onThemeChange()
 </script>
 
@@ -53,6 +59,18 @@ onThemeChange()
     <span lang="zh-CN">基础示例</span>
     <span lang="en-US">Basic examples</span>
   </h2>
+
+  <section data-demo="quarter-range">
+    <app-type>{{ english ? 'Quarter range' : '季度范围' }}</app-type>
+    <EnQuarterRange v-if="english" />
+    <QuarterRange v-else />
+  </section>
+
+  <section data-demo="range-grouping">
+    <app-type>{{ english ? 'Range grouping' : '范围分组' }}</app-type>
+    <EnGroupedRange v-if="english" />
+    <GroupedRange v-else />
+  </section>
 
   <section data-demo="basic-usage">
     <app-type>{{ english ? 'Basic Usage' : '基本使用' }}</app-type>
@@ -144,7 +162,8 @@ onThemeChange()
 
   <section data-demo="responsive-panels">
     <app-type>{{ english ? 'responsive-panels' : '独立面板窄屏与组合布局' }}</app-type>
-    <OrganizedResponsivePanels />
+    <EnglishResponsivePanels v-if="english" />
+    <OrganizedResponsivePanels v-else />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="standalone-date-panels">

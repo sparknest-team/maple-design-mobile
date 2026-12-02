@@ -1,7 +1,7 @@
 import type { EmptyValue } from '../utils/empty-value'
 import type { DateRules } from './date-rules'
 import type { DateWeekStart } from './panel-props'
-import type { DateShortcut, DateShortcutsPosition } from './panel-tools-props'
+import type { DateShortcut } from './panel-tools-props'
 
 export interface DatePanelOptions extends DateRules {
   emptyValue?: EmptyValue<Date | string | number | (Date | string | number | null | undefined)[] | null | undefined>
@@ -11,9 +11,9 @@ export interface DatePanelOptions extends DateRules {
   abbreviation?: boolean
   showCurrent?: boolean
   showNowButton?: boolean
+  rangeGrouping?: 'endpoint' | 'part'
   exchangeTime?: boolean
   shortcuts?: DateShortcut[]
-  shortcutsPosition?: DateShortcutsPosition
   previewShortcut?: boolean
   pickerValue?: Date | string | number | (Date | string | number | null | undefined)[] | null | undefined
   defaultPickerValue?: Date | string | number | (Date | string | number | null | undefined)[] | null | undefined

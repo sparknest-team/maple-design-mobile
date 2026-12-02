@@ -10,17 +10,19 @@ for (const editMode of ['direct', 'popup'] as const) {
       const owner = mount(DateRange, {
         attachTo: document.body,
         props: {
+          rangeGrouping: 'endpoint',
           modelValue: [],
           editMode,
           inputEditable: false,
           popupContainer: false,
           disableConfirm: false,
-          dateRangePickerProps: { defaultPickerValue: ['2026-10-01', '2026-10-03'] },
+          defaultPickerValue: ['2026-10-01', '2026-10-03'],
         },
       })
       try {
         for (const index of [first, first ^ 1]) {
-          await owner.findAll('input[role="combobox"], .mp-picker-field__reference-text')[index].trigger('click')
+          const triggers = owner.findAll('input[role="combobox"], .mp-picker-field__reference-text')
+          await (triggers[index] ?? triggers[0]).trigger('click')
           await flushPromises()
           if (index === 1) {
             await owner.findAll('.mp-date-range-picker__summary')[1].trigger('click')
@@ -64,6 +66,7 @@ for (const editMode of ['direct', 'popup'] as const) {
           const owner = mount(DateRange, {
             attachTo: document.body,
             props: {
+              rangeGrouping: 'endpoint',
               modelValue: values,
               editMode,
               interactiveMode,
@@ -82,10 +85,11 @@ for (const editMode of ['direct', 'popup'] as const) {
               await owner.findAll('.mp-date-range-picker__summary')[1].trigger('click')
               await flushPromises()
             }
-            expect(owner.get('.mp-temporal-current__value').text()).toBe('2026-10-0' + (endpoint ? '3' : '1'))
+            expect(owner.get('.mp-temporal-current__value').text()).toBe(values[endpoint])
             if (interactiveMode === 'page') {
               const calendar = owner.findComponent(CalendarContent)
-              expect(calendar.props('range')).toBe(false)
+              expect(calendar.props('rangeEndpoint')).toBe(endpoint)
+              expect(calendar.props('highlightRange')).toBe(false)
               await owner
                 .findAll('.mp-day-picker__body button')
                 .find((button) => button.text() === '2')!
@@ -120,6 +124,7 @@ for (const editMode of ['direct', 'popup'] as const) {
     const owner = mount(DateRange, {
       attachTo: document.body,
       props: {
+        rangeGrouping: 'endpoint',
         modelValue: ['2026-09-12', '2026-11-20'],
         defaultPickerValue: ['2026-08-01', '2026-09-01'],
         editMode,
@@ -162,12 +167,13 @@ for (const editMode of ['direct', 'popup'] as const) {
 }
 
 for (const interactiveMode of ['page', 'scroll', 'line'] as const) {
-  it(`popup/${interactiveMode}: picks start then end on the same calendar before submitting`, async () => {
+  it(`popup/${interactiveMode}: orders reverse picks on the same calendar before submitting`, async () => {
     const owner = mount(DateRange, {
       attachTo: document.body,
       props: {
         modelValue: ['2026-10-05 08:30:00', '2026-10-09 17:45:00'],
         interactiveMode,
+        rangeGrouping: 'part',
         showTime: true,
         editMode: 'popup',
         popupContainer: false,
@@ -177,8 +183,8 @@ for (const interactiveMode of ['page', 'scroll', 'line'] as const) {
     try {
       await owner.get('.mp-picker-field__reference-text').trigger('click')
       await flushPromises()
-      await owner.findAll('.mp-date-range-picker__grouping button')[1].trigger('click')
-      for (const day of ['6', '8']) {
+      expect(owner.find('.mp-date-range-picker__grouping').exists()).toBe(false)
+      for (const day of ['8', '6']) {
         const button =
           interactiveMode === 'page'
             ? owner.findAll('.mp-day-picker__body button').find((button) => button.text() === day)!
@@ -187,7 +193,7 @@ for (const interactiveMode of ['page', 'scroll', 'line'] as const) {
         await flushPromises()
         expect(owner.emitted('update:modelValue')).toBeUndefined()
         const confirm = owner.findAll('button').find((button) => button.text() === '确认')!
-        if (day === '6') {
+        if (day === '8') {
           expect(confirm.attributes('disabled')).toBeDefined()
         } else {
           await confirm.trigger('click')

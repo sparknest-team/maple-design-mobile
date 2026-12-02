@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/JetBrains/web-types/master/schema/web-types.json",
   "framework": "vue",
-  "version": "1.4.11",
+  "version": "1.5.2",
   "name": "Maple Design Mobile",
   "contributions": {
     "html": {
@@ -3773,10 +3773,10 @@
             },
             {
               "name": "type",
-              "description": "日期精度；Cedar 支持周/季度，Maple 支持日期/月/年",
+              "description": "日期精度",
               "default": "date",
               "value": {
-                "type": "`date | month | year`",
+                "type": "`date | month | year | week | quarter`",
                 "kind": "expression"
               }
             },
@@ -4043,15 +4043,6 @@
               }
             },
             {
-              "name": "shortcuts-position",
-              "description": "快捷项位置",
-              "default": "bottom",
-              "value": {
-                "type": "`left | bottom | right`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "show-current",
               "description": "仅高亮当前日期，不改变选择或模型",
               "default": "true",
@@ -4097,11 +4088,29 @@
               }
             },
             {
+              "name": "range-grouping",
+              "description": "日期和日期时间范围分组。endpoint 按开始和结束分别编辑日期与时间。part 在同一日历依次选起止日期，在同一时间面板编辑两端。带时间时省略此属性可在面板内切换分组。",
+              "default": "—",
+              "value": {
+                "type": "`endpoint | part`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "exchange-time",
+              "description": "反选时交换日期；true 同时交换时刻，false 保留端点时刻",
+              "default": "分组日历默认只交换日期",
+              "value": {
+                "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "type",
-              "description": "日期精度；Cedar 支持周/季度，Maple 支持日期/月/年",
+              "description": "日期精度",
               "default": "date",
               "value": {
-                "type": "`date | month | year`",
+                "type": "`date | month | year | week | quarter`",
                 "kind": "expression"
               }
             },
@@ -16007,6 +16016,15 @@
         {
           "name": "mp-time-range",
           "attributes": [
+            {
+              "name": "range-grouping",
+              "description": "`endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。",
+              "default": "—",
+              "value": {
+                "type": "`endpoint | part`",
+                "kind": "expression"
+              }
+            },
             {
               "name": "before-commit",
               "description": "显式字段保存守卫，使用 payload、done、context",

@@ -16,6 +16,8 @@ Alerts display brief messages for the user without interrupting their use.
 
 ### Appearance configuration comparison
 
+Titles and body text use primary and secondary text colors. Status icons and outline borders use accent colors. Standard and tonal alerts use the same tinted backgrounds as Section. The content variable also sets the root inherited color, used by close icons and actions without an explicit color. Maple dark mode inherits these colors while retaining its geometry overrides: 16px padding, 22px icons, 12px icon/close gaps and 1.5 body line height. color changes only the background; callers must also verify foreground contrast. The CSS variables table lists the :root defaults before theme overrides.
+
 Choose a dimension to compare all its values side by side while keeping other settings and content identical. Change the other settings to inspect combinations; input specimens share one model.
 
 <details>
@@ -27,7 +29,7 @@ Use this example for the emphasis of informational messages. Adjust variant, sta
 
 #### Type
 
-`type`: `info` / `success` / `warning` / `danger` / `default`. `default` has no built-in icon; use `#icon` to customize.
+`status`: `info` / `success` / `warning` / `danger` / `default`. Every status shows an icon by default. Use `:show-icon="false"` to hide it or `#icon` to customize it.
 
 </details>
 
@@ -178,9 +180,7 @@ The close control uses the shared `common.close` locale key and updates reactive
 
 ## CSS Variables
 
-See `--mp-alert-*` variables under `:root` in `style/token.less`. All use the `--mp-alert-` prefix and support customization through [ThemeProvider](#/en-US/theme-provider).
-
-Colored titles, content, icons and outline borders use readable system content colors. standard and tonal share the same level-1 background; standard adds a subtle decorative border. Default titles use content-primary; body text and icons use content-secondary. The content variable also sets the root inherited color, used by close icons and actions without an explicit color. Maple dark mode inherits these colors while retaining its geometry overrides: 16px padding, 22px icons, 12px icon/close gaps and 1.5 body line height. color changes only the background; callers must also verify foreground contrast. The table lists :root defaults, not theme overrides.
+See `--mp-alert-*` variables under `:root` in `style/token.less`. All use the `--mp-alert-` prefix and support customization through [ThemeProvider](/en-US/theme-provider/).
 
 <!-- component-css-variables:start -->
 
@@ -202,76 +202,76 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-alert-icon-size` | `16px` | `font-size` |
 | `--mp-alert-line-height` | `1.5715` | `line-height` |
 | `--mp-alert-line-height-title` | `1.5` | `line-height` |
-| `--mp-alert-outline-danger-border` | `var(--mp-sys-color-content-danger)` | `border-color` |
-| `--mp-alert-outline-danger-content` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-alert-outline-danger-icon` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-alert-outline-danger-title` | `var(--mp-sys-color-content-danger)` | `color` |
+| `--mp-alert-outline-danger-border` | `var(--mp-sys-color-status-danger)` | `border-color` |
+| `--mp-alert-outline-danger-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-outline-danger-icon` | `var(--mp-sys-color-status-danger)` | `color` |
+| `--mp-alert-outline-danger-title` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-alert-outline-default-border` | `var(--mp-sys-color-border-default)` | `border-color` |
 | `--mp-alert-outline-default-content` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-outline-default-icon` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-outline-default-title` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-alert-outline-info-border` | `var(--mp-sys-color-content-info)` | `border-color` |
-| `--mp-alert-outline-info-content` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-alert-outline-info-icon` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-alert-outline-info-title` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-alert-outline-success-border` | `var(--mp-sys-color-content-success)` | `border-color` |
-| `--mp-alert-outline-success-content` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-alert-outline-success-icon` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-alert-outline-success-title` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-alert-outline-warning-border` | `var(--mp-sys-color-content-warning)` | `border-color` |
-| `--mp-alert-outline-warning-content` | `var(--mp-sys-color-content-warning)` | `color` |
-| `--mp-alert-outline-warning-icon` | `var(--mp-sys-color-content-warning)` | `color` |
-| `--mp-alert-outline-warning-title` | `var(--mp-sys-color-content-warning)` | `color` |
+| `--mp-alert-outline-info-border` | `var(--mp-sys-color-status-info)` | `border-color` |
+| `--mp-alert-outline-info-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-outline-info-icon` | `var(--mp-sys-color-status-info)` | `color` |
+| `--mp-alert-outline-info-title` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-alert-outline-success-border` | `var(--mp-sys-color-status-success)` | `border-color` |
+| `--mp-alert-outline-success-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-outline-success-icon` | `var(--mp-sys-color-status-success)` | `color` |
+| `--mp-alert-outline-success-title` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-alert-outline-warning-border` | `var(--mp-sys-color-status-warning)` | `border-color` |
+| `--mp-alert-outline-warning-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-outline-warning-icon` | `var(--mp-sys-color-status-warning)` | `color` |
+| `--mp-alert-outline-warning-title` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-alert-padding-horizontal` | `var(--mp-sys-space-6)` | `padding` |
 | `--mp-alert-padding-horizontal-with-title` | `var(--mp-sys-space-6)` | `padding` |
 | `--mp-alert-padding-vertical` | `var(--mp-sys-space-4)` | `padding` |
 | `--mp-alert-padding-vertical-with-title` | `var(--mp-sys-space-6)` | `padding` |
-| `--mp-alert-standard-danger-bg` | `rgb(var(--mp-danger-1))` | `background-color` |
+| `--mp-alert-standard-danger-bg` | `color-mix(in srgb, rgb(var(--mp-danger-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
 | `--mp-alert-standard-danger-border` | `rgb(var(--mp-danger-3))` | `border-color` |
-| `--mp-alert-standard-danger-content` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-alert-standard-danger-icon` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-alert-standard-danger-title` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-alert-standard-default-bg` | `var(--mp-color-fill-2)` | `background-color` |
+| `--mp-alert-standard-danger-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-standard-danger-icon` | `var(--mp-sys-color-status-danger)` | `color` |
+| `--mp-alert-standard-danger-title` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-alert-standard-default-bg` | `color-mix(in srgb, var(--mp-sys-color-surface-muted) 60%, var(--mp-sys-color-surface-default))` | `background-color` |
 | `--mp-alert-standard-default-border` | `var(--mp-sys-color-border-default)` | `border-color` |
 | `--mp-alert-standard-default-content` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-standard-default-icon` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-standard-default-title` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-alert-standard-info-bg` | `rgb(var(--mp-blue-1))` | `background-color` |
+| `--mp-alert-standard-info-bg` | `color-mix(in srgb, rgb(var(--mp-blue-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
 | `--mp-alert-standard-info-border` | `rgb(var(--mp-blue-3))` | `border-color` |
-| `--mp-alert-standard-info-content` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-alert-standard-info-icon` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-alert-standard-info-title` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-alert-standard-success-bg` | `rgb(var(--mp-success-1))` | `background-color` |
+| `--mp-alert-standard-info-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-standard-info-icon` | `var(--mp-sys-color-status-info)` | `color` |
+| `--mp-alert-standard-info-title` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-alert-standard-success-bg` | `color-mix(in srgb, rgb(var(--mp-success-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
 | `--mp-alert-standard-success-border` | `rgb(var(--mp-success-3))` | `border-color` |
-| `--mp-alert-standard-success-content` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-alert-standard-success-icon` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-alert-standard-success-title` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-alert-standard-warning-bg` | `rgb(var(--mp-warning-1))` | `background-color` |
+| `--mp-alert-standard-success-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-standard-success-icon` | `var(--mp-sys-color-status-success)` | `color` |
+| `--mp-alert-standard-success-title` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-alert-standard-warning-bg` | `color-mix(in srgb, rgb(var(--mp-warning-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
 | `--mp-alert-standard-warning-border` | `rgb(var(--mp-warning-3))` | `border-color` |
-| `--mp-alert-standard-warning-content` | `var(--mp-sys-color-content-warning)` | `color` |
-| `--mp-alert-standard-warning-icon` | `var(--mp-sys-color-content-warning)` | `color` |
-| `--mp-alert-standard-warning-title` | `var(--mp-sys-color-content-warning)` | `color` |
-| `--mp-alert-title-margin-bottom` | `var(--mp-sys-space-2)` | `margin-bottom` |
-| `--mp-alert-tonal-danger-bg` | `rgb(var(--mp-danger-1))` | `background-color` |
-| `--mp-alert-tonal-danger-content` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-alert-tonal-danger-icon` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-alert-tonal-danger-title` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-alert-tonal-default-bg` | `var(--mp-color-fill-2)` | `background-color` |
+| `--mp-alert-standard-warning-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-standard-warning-icon` | `var(--mp-sys-color-status-warning)` | `color` |
+| `--mp-alert-standard-warning-title` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-alert-title-margin-bottom` | `var(--mp-sys-space-2)` | `margin-top` |
+| `--mp-alert-tonal-danger-bg` | `color-mix(in srgb, rgb(var(--mp-danger-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
+| `--mp-alert-tonal-danger-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-tonal-danger-icon` | `var(--mp-sys-color-status-danger)` | `color` |
+| `--mp-alert-tonal-danger-title` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-alert-tonal-default-bg` | `color-mix(in srgb, var(--mp-sys-color-surface-muted) 60%, var(--mp-sys-color-surface-default))` | `background-color` |
 | `--mp-alert-tonal-default-content` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-tonal-default-icon` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-tonal-default-title` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-alert-tonal-info-bg` | `rgb(var(--mp-blue-1))` | `background-color` |
-| `--mp-alert-tonal-info-content` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-alert-tonal-info-icon` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-alert-tonal-info-title` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-alert-tonal-success-bg` | `rgb(var(--mp-success-1))` | `background-color` |
-| `--mp-alert-tonal-success-content` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-alert-tonal-success-icon` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-alert-tonal-success-title` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-alert-tonal-warning-bg` | `rgb(var(--mp-warning-1))` | `background-color` |
-| `--mp-alert-tonal-warning-content` | `var(--mp-sys-color-content-warning)` | `color` |
-| `--mp-alert-tonal-warning-icon` | `var(--mp-sys-color-content-warning)` | `color` |
-| `--mp-alert-tonal-warning-title` | `var(--mp-sys-color-content-warning)` | `color` |
+| `--mp-alert-tonal-info-bg` | `color-mix(in srgb, rgb(var(--mp-blue-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
+| `--mp-alert-tonal-info-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-tonal-info-icon` | `var(--mp-sys-color-status-info)` | `color` |
+| `--mp-alert-tonal-info-title` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-alert-tonal-success-bg` | `color-mix(in srgb, rgb(var(--mp-success-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
+| `--mp-alert-tonal-success-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-tonal-success-icon` | `var(--mp-sys-color-status-success)` | `color` |
+| `--mp-alert-tonal-success-title` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-alert-tonal-warning-bg` | `color-mix(in srgb, rgb(var(--mp-warning-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
+| `--mp-alert-tonal-warning-content` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-alert-tonal-warning-icon` | `var(--mp-sys-color-status-warning)` | `color` |
+| `--mp-alert-tonal-warning-title` | `var(--mp-sys-color-content-primary)` | `color` |
 
 </div>
 

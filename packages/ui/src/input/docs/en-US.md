@@ -273,7 +273,7 @@ Supports `edit-mode`: `direct / popup`. Inherits FormItem/Form when unset; stand
 When neither loading nor commit waiting is active, Input preserves native aria-busy metadata. Internal busy takes precedence over an external false hint. Setting aria-busy alone does not create an indicator or async task.
 ### Configuration
 
-Input exposes these variables; see [FieldDecorator](#/en-US/field-decorator) for container appearance.
+Input exposes these variables; see [FieldDecorator](/en-US/field-decorator/) for container appearance.
 
 Public types: `InputEmits`, `InputSlots`, `InputExpose`, `InputGroupSlots`, `InputPasswordEmits`, `InputPasswordSlots`, `InputPasswordExpose`.
 
@@ -287,7 +287,7 @@ InputPassword forwards all Input props, events and slots. `open` controls only t
 
 ### Empty values and reading placeholders
 
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](#/en-US/emptyValues).
+`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en-US/emptyValues/).
 
 | Prop | Type | Default and scope |
 | ------------ | ------------------ | ----------------------------------------------------- |
@@ -334,7 +334,7 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | `loading` | Manual loading presentation; remains editable | `boolean` | `false` |
 | `loading-mode` | Indicator layout | `default / line` | `default` |
 
-Configure validation rules on `mp-form-item`; see [Form](#/en-US/form).
+Configure validation rules on `mp-form-item`; see [Form](/en-US/form/).
 
 `size / disabled / readonly` inherit in this order: child → InputGroup → FormItem/Form → library defaults. All five sizes are fully supported. `hint` is disabled by default and can be enabled explicitly; it is disabled when an external label is present. `name / id / aria-* / data-*` are forwarded directly to the native input, while `class / style` remain on the wrapper. `input-attrs` cannot override the controlled value, type, disabled or readonly state, or length policy.
 

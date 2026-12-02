@@ -1,14 +1,11 @@
 import { computed, nextTick, ref, watch, type Ref } from 'vue'
 import { call } from '@maple-design/shared-vue'
 
-// Deferred inference also supports the TypeScript 5.3 package build.
-type ModelEvent<T> = [T][T extends any ? 0 : never]
-
 export interface UseVModelOptions<P, K extends keyof P, E extends string = `update:${K & (string | number)}`> {
   passive?: boolean
   eventName?: E
   defaultValue?: P[K]
-  emit?: (event: ModelEvent<E>, value: P[K]) => void
+  emit?: (event: NoInfer<E>, value: P[K]) => void
 }
 
 export function useVModel<

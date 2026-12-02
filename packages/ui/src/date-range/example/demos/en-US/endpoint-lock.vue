@@ -18,6 +18,7 @@ const selections = ref(0)
     <mp-checkbox v-model="lockEnd">Lock end</mp-checkbox>
     <mp-button html-type="button" @click="value = ['2026-09-18', '2026-09-22']">External range 18~22</mp-button>
     <mp-date-range-picker
+      range-grouping="endpoint"
       v-model="value"
       presentation="calendar"
       :disable-confirm="false"

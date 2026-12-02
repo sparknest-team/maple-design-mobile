@@ -207,9 +207,12 @@ export default {
   // time-picker
   timePickerHint: 'SELECT TIME',
   // time-range
+  dateRangePlaceholder: 'Select a date range',
   rangeStartPlaceholder: 'Select start',
   rangeEndPlaceholder: 'Select end',
   timeRangeStart: 'Start',
+  quarterRangeStart: 'Start quarter',
+  quarterRangeEnd: 'End quarter',
   dateRangeStart: 'Start date',
   dateRangeEnd: 'End date',
   timeRangeEnd: 'End',

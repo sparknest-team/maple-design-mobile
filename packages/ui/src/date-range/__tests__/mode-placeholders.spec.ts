@@ -19,22 +19,11 @@ for (const editMode of ['standalone', 'direct', 'popup'] as const) {
     it(`${editMode} time=${showTime} shows endpoint prompts and preserves drafts when changing modes`, async () => {
       const wrapper = mount(editMode === 'standalone' ? DateRangePicker : DateRange, {
         props: {
+          rangeGrouping: 'endpoint',
           modelValue: [],
           showTime,
           disableConfirm: false,
-          ...(editMode === 'standalone'
-            ? {
-                defaultPickerValue: showTime
-                  ? ['2026-10-01 00:00:00', '2026-11-01 00:00:00']
-                  : ['2026-10-01', '2026-11-01'],
-              }
-            : {
-                dateRangePickerProps: {
-                  defaultPickerValue: showTime
-                    ? ['2026-10-01 00:00:00', '2026-11-01 00:00:00']
-                    : ['2026-10-01', '2026-11-01'],
-                },
-              }),
+          defaultPickerValue: showTime ? ['2026-10-01 00:00:00', '2026-11-01 00:00:00'] : ['2026-10-01', '2026-11-01'],
           ...(editMode === 'standalone' ? { presentation: 'calendar' } : { editMode, open: true }),
         },
         global: { stubs },
@@ -69,7 +58,7 @@ for (const editMode of ['standalone', 'direct', 'popup'] as const) {
 }
 
 it('translates empty date-time endpoint prompts when the locale changes', async () => {
-  const wrapper = mount(DateRangePicker, { props: { modelValue: [], showTime: true } })
+  const wrapper = mount(DateRangePicker, { props: { rangeGrouping: 'endpoint', modelValue: [], showTime: true } })
   try {
     Locale.use('en-US')
     await nextTick()

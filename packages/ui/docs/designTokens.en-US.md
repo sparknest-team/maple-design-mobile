@@ -727,7 +727,7 @@ The closure ledger is `design-ui/audits/token-closure-progress.md`. Real Chrome 
 
 Field outline-border-color-error controls the outline error borders; standard-line-color-error controls error underlines. Standard-line-color-disabled uses system border-subtle and wins over error/focus/hover. These previously declared-but-unused overrides now work on both platforms. Field error text remains controlled separately by field-error-color.
 
-See the [Component CSS Variable Reference](#/en-US/designTokenReference) for generated names, declarations, selector conditions and consumer properties.
+See the [Component CSS Variable Reference](/en-US/designTokenReference/) for generated names, declarations, selector conditions and consumer properties.
 
 ## Rules for the consolidated token model
 

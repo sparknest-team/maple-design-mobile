@@ -4,7 +4,6 @@ import type { DateShortcut } from '@maple-design/ui-vue'
 
 const selected = ref('2025-01-15')
 const viewport = ref('2025-01-01')
-const acceptNavigation = ref(true)
 const notice = ref('')
 const shortcutNotice = ref('')
 const shortcuts: DateShortcut[] = [
@@ -12,7 +11,7 @@ const shortcuts: DateShortcut[] = [
   { label: '不可选', value: '2025-03-01', disabled: true },
 ]
 function navigate(value: unknown) {
-  if (acceptNavigation.value && typeof value === 'string') {
+  if (typeof value === 'string') {
     viewport.value = value
   }
 }
@@ -25,7 +24,6 @@ function choose(shortcut: DateShortcut) {
 </script>
 
 <template>
-  <mp-checkbox v-model="acceptNavigation">接受视口请求</mp-checkbox>
   <mp-date
     v-model="selected"
     panel-type="calendar"
@@ -38,5 +36,5 @@ function choose(shortcut: DateShortcut) {
   />
   <p>选择模型：{{ selected }}；受控视口：{{ viewport }}</p>
   <p>视口通知：{{ notice }}；快捷项通知：{{ shortcutNotice }}</p>
-  <p>导航不改变选择模型；拒绝视口请求后，日历仍显示原月份。快捷项先选择草稿，确认后提交。</p>
+  <p>翻月时保留已选日期。快捷项先选择草稿，确认后提交。</p>
 </template>

@@ -3,7 +3,10 @@ import { popupProps } from '../popup'
 import { pickProps } from '../utils/components'
 import { type FieldNames } from '../utils/options'
 
+// Internal consumers can distinguish a deliberate tap from wheel alignment.
+export const onReselectOption = Symbol('picker-reselect')
 export type PickerColumnOption = {
+  [onReselectOption]?: () => void
   text?: string | number
   value?: string | number
   disabled?: boolean

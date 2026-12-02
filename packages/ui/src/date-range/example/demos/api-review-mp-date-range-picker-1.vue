@@ -32,7 +32,7 @@ const week = ref<0 | 1 | 6>(1)
           :min="limited ? '2025-02-01' : undefined"
           :max="limited ? '2025-02-28' : undefined"
           panel-type="calendar"
-          :date-range-picker-props="{ dayStartOfWeek: week }"
+          :day-start-of-week="week"
         />
       </div>
       <div>

@@ -5,9 +5,9 @@ import { tmpdir } from 'node:os'
 import { extname, resolve, sep } from 'node:path'
 import { after, before, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
+import { demoControl } from '@sparknest/vuepress-plugins-vue/quality/browser/demo-control.mjs'
+import { copyProductionSnapshot } from '@sparknest/vuepress-plugins-vue/quality/browser/snapshot.mjs'
 import { chromium, devices } from 'playwright'
-import { demoControl } from '../../../design-ui/browser/demo-control.mjs'
-import { copyProductionSnapshot } from '../../../design-ui/browser/snapshot.mjs'
 
 const root = fileURLToPath(new URL('../../', import.meta.url))
 let browser
@@ -75,7 +75,7 @@ for (const brand of ['alps', 'firefly']) {
           const page = await context.newPage()
           const errors = []
           page.on('pageerror', (error) => errors.push(error.message))
-          await page.goto(origin + '/#/zh-CN/themes')
+          await page.goto(origin + '/zh-CN/themes/')
           const preview = page.locator('.theme-form-preview')
           const name = preview.getByRole('textbox', { name: '联系人', exact: true })
           await name.waitFor()
@@ -124,7 +124,7 @@ test(
       const errors = []
       page.on('pageerror', (error) => errors.push(error.message))
       for (const language of ['zh-CN', 'en-US']) {
-        await page.goto(origin + '/#/' + language + '/themes')
+        await page.goto(origin + '/' + language + '/themes/')
         const demo = page.locator('.local-theme-demo')
         await demo.waitFor().catch(async (error) => {
           error.message += `\nTheme route: ${page.url()} (${language}); page errors: ${JSON.stringify(errors)}; body: ${(await page.locator('body').innerText()).slice(0, 800)}`
@@ -145,7 +145,7 @@ test(
         await page.close()
         page = await context.newPage()
         page.on('pageerror', (error) => errors.push(error.message))
-        await page.goto(origin + '/#/' + language + '/safe-area')
+        await page.goto(origin + '/' + language + '/safe-area/')
         const basic = page.locator('.safe-area-basic')
         await basic.waitFor().catch((error) => {
           error.message += `\nSafeArea route: ${page.url()}`
@@ -205,7 +205,7 @@ test('documentation text uses readable foregrounds across all eight themes', { t
         ['showcase', '.showcase-hub__card h3, .showcase-hub__card p, .showcase-hub__card a'],
         ['quickstart', '.maple-site-doc p code'],
       ]) {
-        await page.goto(origin + '/#/zh-CN/' + route)
+        await page.goto(origin + '/zh-CN/' + route + '/')
         await page.locator(selector).first().waitFor()
         const samples = await page.locator(selector).evaluateAll((elements) => {
           const parse = (value) => {

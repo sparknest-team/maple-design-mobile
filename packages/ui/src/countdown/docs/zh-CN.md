@@ -149,7 +149,7 @@ SSR 输出初始格式化时间。暂停时修改 format 会更新显示；结�
 
 ## CSS Variables
 
-以下为组件使用的 css 变量，可以使用 [ThemeProvider 组件](#/zh-CN/theme-provider) 进行样式定制。
+以下为组件使用的 css 变量，可以使用 [ThemeProvider 组件](/zh-CN/theme-provider/) 进行样式定制。
 
 <!-- component-css-variables:start -->
 

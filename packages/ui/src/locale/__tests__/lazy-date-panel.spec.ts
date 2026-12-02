@@ -1,9 +1,9 @@
 import { nextTick } from 'vue'
 import { mount } from '@vue/test-utils'
 import { expect, test } from 'vitest'
+import Header from '../../date/picker-panels/PanelHeader.vue'
 
 test('date navigation keeps labels when global locale loads later', async () => {
-  const Header = (await import('../../date/picker-panels/PanelHeader.vue')).default
   const state = await import('../state')
   expect(state.defaultLocaleReady.value).toBe(false)
   const { dateText } = await import('../date-text')

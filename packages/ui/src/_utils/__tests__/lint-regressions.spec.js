@@ -1,20 +1,7 @@
 import { createVNode, defineComponent } from 'vue'
 import { expect, test } from 'vitest'
-import { legacyRoute } from '../../../docs/.vuepress/legacy-route'
 import { isEqual } from '../is-equal'
 import { resolveProps, ShapeFlags } from '../vue-utils'
-
-test('VuePress legacy routing only resolves concrete documentation paths', () => {
-  for (const [hash, path] of [
-    ['', undefined],
-    ['#/', undefined],
-    ['#/button', '/zh-CN/button/'],
-    ['#/en-US/button', '/en-US/button/'],
-    ['#/index?language=en-US', '/en-US/'],
-  ]) {
-    expect(legacyRoute(hash)).toBe(path)
-  }
-})
 
 test('function equality narrows unknown values without suppressing type errors', () => {
   const same = () => 1

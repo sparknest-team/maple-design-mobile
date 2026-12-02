@@ -5,7 +5,12 @@ import DateRangePicker from '../DateRangePicker.vue'
 for (const presentation of ['picker', 'calendarPicker', 'calendar']) {
   it(`${presentation} summaries select endpoints while the footer toggles the view`, async () => {
     const wrapper = mount(DateRangePicker, {
-      props: { presentation, showTime: true, modelValue: ['2026-09-10 09:00:00', '2026-09-18 18:00:00'] },
+      props: {
+        rangeGrouping: 'endpoint',
+        presentation,
+        showTime: true,
+        modelValue: ['2026-09-10 09:00:00', '2026-09-18 18:00:00'],
+      },
     })
     try {
       const summary = wrapper.get('.mp-date-range-picker__summaries')

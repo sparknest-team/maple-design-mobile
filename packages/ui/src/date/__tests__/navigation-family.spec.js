@@ -36,6 +36,7 @@ function values(options) {
 function fixture(range, editMode, options, modelValue = range ? values(options) : values(options)[0]) {
   return mount(editMode === 'standalone' ? (range ? DateRangePicker : DatePicker) : range ? DateRange : Date, {
     props: {
+      ...(range ? { rangeGrouping: 'endpoint' } : {}),
       ...options,
       modelValue,
       disableConfirm: false,

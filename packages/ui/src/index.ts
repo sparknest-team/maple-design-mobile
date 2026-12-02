@@ -137,7 +137,7 @@ export type { CountToInstance, CountToProps, CountToSlots, CountToEmits, CountTo
 export { countdownProps } from './countdown'
 export type { CountdownInstance, CountdownProps, TimeData, CountdownSlots, CountdownEvents, CountdownExpose } from './countdown'
 export { dateProps, datePickerProps } from './date'
-export type { DateInstance, DatePickerInstance, DateProps, DateType, DatePickerPresentation, DatePickerProps, DateDisabledTime, DateRules, DateValue, DateSide, DateValueOptions, DatePickerType, DatePickerOptions, DateWeekStart, DateEventPayload, DateChangeArgs, DateEmits, DatePickerEmits, DateShortcut, DateShortcutsPosition, DateWheelOptions, CalendarInteractiveMode, DatePopupOptions, DatePickerField } from './date'
+export type { DateInstance, DatePickerInstance, DateProps, DateType, DatePickerPresentation, DatePickerProps, DateDisabledTime, DateRules, DateValue, DateSide, DateValueOptions, DatePickerType, DatePickerOptions, DateWeekStart, DateEventPayload, DateChangeArgs, DateEmits, DatePickerEmits, DateShortcut, DateWheelOptions, CalendarInteractiveMode, DatePopupOptions, DatePickerField } from './date'
 export { dateRangeProps, dateRangePickerProps } from './date-range'
 export type { DateRangeInstance, DateRangePickerInstance, DateRangeProps, DateRangeType, DateRangeEditMode, DateRangePickerProps, DateRangePickerPresentation, DateRangePickerType, DateRangePickerOptions, DateRangeEmits, DateRangePickerEmits, DateRangeCalendarOptions, DateRangePopupOptions, RangeInputAttributes } from './date-range'
 export { dialogProps } from './dialog'

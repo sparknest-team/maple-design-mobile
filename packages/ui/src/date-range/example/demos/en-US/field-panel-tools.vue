@@ -4,7 +4,6 @@ import type { DateShortcut } from '@maple-design/ui-vue'
 
 const selected = ref(['2025-01-15', '2025-01-20'])
 const viewport = ref(['2025-01-01', '2025-02-01'])
-const acceptNavigation = ref(true)
 const notice = ref('')
 const shortcutNotice = ref('')
 const shortcuts: DateShortcut[] = [
@@ -12,12 +11,7 @@ const shortcuts: DateShortcut[] = [
   { label: 'Disabled', value: ['2025-03-01', '2025-03-05'], disabled: true },
 ]
 function navigate(value: unknown) {
-  if (
-    acceptNavigation.value &&
-    Array.isArray(value) &&
-    value.length === 2 &&
-    value.every((part) => typeof part === 'string')
-  ) {
+  if (Array.isArray(value) && value.length === 2 && value.every((part) => typeof part === 'string')) {
     viewport.value = value
   }
 }
@@ -30,21 +24,18 @@ function choose(shortcut: DateShortcut) {
 </script>
 
 <template>
-  <mp-checkbox v-model="acceptNavigation">Accept viewport requests</mp-checkbox>
   <mp-date-range
     v-model="selected"
     panel-type="calendar"
     :input-editable="false"
     format="DD/MM/YYYY"
-    :date-range-picker-props="{ pickerValue: viewport, shortcuts }"
+    :picker-value="viewport"
+    :shortcuts="shortcuts"
     @update:picker-value="navigate"
     @picker-value-change="observe"
     @select-shortcut="choose"
   />
   <p>Selected model: {{ selected }}；Controlled viewport: {{ viewport }}</p>
   <p>Viewport event: {{ notice }}；Shortcut event: {{ shortcutNotice }}</p>
-  <p>
-    Navigation does not change selection. Rejected requests keep the previous viewport. Shortcuts select a draft;
-    Confirm commits it.
-  </p>
+  <p>Navigation does not change selection. Shortcuts select a draft; Confirm commits it.</p>
 </template>

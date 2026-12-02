@@ -9,6 +9,7 @@ for (const useSeconds of [false, true]) {
     const wrapper = mount(DateRangePicker, {
       attachTo: document.body,
       props: {
+        rangeGrouping: 'endpoint',
         showTime: true,
         timeFields: useSeconds ? ['hour', 'minute', 'second'] : ['hour', 'minute'],
         format: useSeconds ? 'YYYY-MM-DD HH:mm:ss' : 'YYYY-MM-DD HH:mm',
@@ -20,6 +21,9 @@ for (const useSeconds of [false, true]) {
       '开始时间',
       '结束时间',
     ])
+    const quick = wrapper.get('.mp-date-range-picker__quick-time').getComponent(Picker)
+    expect(quick.props('columns')).toHaveLength(1)
+    expect(quick.props('columns')[0].map((option) => option.text)).toContain('09:30')
     const summary = wrapper.get('.mp-date-range-picker__summaries').element
     expect(summary.parentElement.firstElementChild).toBe(summary)
     await wrapper.get('.mp-date-range-picker__view-toggle').trigger('click')
@@ -49,6 +53,7 @@ for (const useSeconds of [false, true]) {
 it('uses endpoint-specific time rules and preserves a locked endpoint', async () => {
   const wrapper = mount(DateRangePicker, {
     props: {
+      rangeGrouping: 'endpoint',
       showTime: true,
       timeFields: ['hour', 'minute'],
       format: 'YYYY-MM-DD HH:mm',
@@ -69,7 +74,7 @@ it('uses endpoint-specific time rules and preserves a locked endpoint', async ()
 
 it('keeps endpoint selection when switching from detailed time back to the calendar', async () => {
   const wrapper = mount(DateRangePicker, {
-    props: { showTime: true, modelValue: ['2026-09-10 09:00:00', '2026-11-18 18:00:00'] },
+    props: { rangeGrouping: 'endpoint', showTime: true, modelValue: ['2026-09-10 09:00:00', '2026-11-18 18:00:00'] },
   })
   try {
     await wrapper.findAll('.mp-date-range-picker__summary')[1].trigger('click')
@@ -95,11 +100,11 @@ for (const presentation of ['calendarPicker', 'picker']) {
       },
     })
     try {
-      const group = () => wrapper.findAll('.mp-date-range-picker__grouping button')
-      const tabs = () => wrapper.findAll('.mp-date-range-picker__summary')
+      expect(wrapper.find('.mp-date-range-picker__grouping').exists()).toBe(false)
+      const endpoints = () => wrapper.findAll('button.mp-date-range-picker__summary')
       const day = (n) => wrapper.findAll('.mp-day-picker__body button').find((button) => button.text() === n)
       const confirm = () => wrapper.get('.mp-date-panel-actions .mp-button:last-child')
-      await group()[1].trigger('click')
+      await wrapper.setProps({ rangeGrouping: 'part' })
       const highlightedDays = () => wrapper.findAll('.mp-day-picker__range').map((cell) => cell.text())
       expect(highlightedDays()).toEqual(['20', '21', '22', '23', '24', '25'])
       await day('21').trigger('click')
@@ -110,16 +115,20 @@ for (const presentation of ['calendarPicker', 'picker']) {
       expect(wrapper.get('.mp-day-picker__range--start').text()).toBe('21')
       expect(wrapper.get('.mp-day-picker__range--end').text()).toBe('24')
       expect(confirm().attributes('disabled')).toBeUndefined()
-      await tabs()[1].trigger('click')
-      const wheels = wrapper.findAllComponents(Picker)
-      expect(wheels).toHaveLength(2)
-      expect(wheels.map((wheel) => wheel.props('modelValue'))).toEqual([
-        ['09', '30', '12'],
-        ['18', '45', '56'],
-      ])
-      wheels[1].vm.$emit('change', ['19', '10', '44'])
+      expect(endpoints()).toHaveLength(0)
+      expect(wrapper.emitted('select').at(-1)[0]).toEqual(['2026-10-21 09:30:12', '2026-10-24 18:45:56'])
+      const switchButton = () => wrapper.get('.mp-date-range-picker__current .mp-date-range-picker__view-toggle')
+      await switchButton().trigger('click')
+      expect(switchButton().attributes('aria-label')).toBe('选择日期')
+      const wheel = wrapper.getComponent(Picker)
+      expect(wheel.props('modelValue')).toEqual(['09', '30', '12', '18', '45', '56'])
+      wheel.vm.$emit('change', ['09', '30', '12', '19', '10', '44'])
       await wrapper.vm.$nextTick()
-      await group()[0].trigger('click')
+      await wrapper.setProps({ rangeGrouping: 'endpoint' })
+      expect(wrapper.find('.mp-date-range-picker__grouping').exists()).toBe(false)
+      expect(wrapper.get('.mp-date-range-picker__summary-date').exists()).toBe(true)
+      await wrapper.setProps({ rangeGrouping: 'part' })
+      expect(wrapper.getComponent(Picker).props('modelValue')).toEqual(['09', '30', '12', '19', '10', '44'])
       expect(wrapper.emitted('update:modelValue')).toBeUndefined()
       await confirm().trigger('click')
       expect(wrapper.emitted('update:modelValue').at(-1)[0]).toEqual(['2026-10-21 09:30:12', '2026-10-24 19:10:44'])
@@ -128,3 +137,77 @@ for (const presentation of ['calendarPicker', 'picker']) {
     }
   })
 }
+
+it('keeps the locked start and applies end-time rules in the shared time panel', async () => {
+  const wrapper = mount(DateRangePicker, {
+    props: {
+      rangeGrouping: 'part',
+      showTime: true,
+      disabled: [true, false],
+      timeFields: ['hour', 'minute'],
+      modelValue: ['2026-10-20 09:30:12', '2026-10-25 18:45:56'],
+      disabledTime: (_date, side) => ({ disabledHours: () => (side === 'end' ? [19] : []) }),
+    },
+  })
+  try {
+    expect(wrapper.find('.mp-date-range-picker__summaries').exists()).toBe(false)
+    await wrapper.get('.mp-date-range-picker__view-toggle').trigger('click')
+    const wheel = wrapper.getComponent(Picker)
+    expect(wrapper.find('.mp-time-range-picker__endpoint').exists()).toBe(false)
+    expect(wheel.props('columns')[2].map((option) => option.value)).not.toContain('19')
+    wheel.vm.$emit('change', ['08', '30', '20', '15'])
+    await wrapper.vm.$nextTick()
+    expect(wrapper.emitted('update:modelValue').at(-1)[0]).toEqual(['2026-10-20 09:30:12', '2026-10-25 20:15:56'])
+  } finally {
+    wrapper.unmount()
+  }
+})
+
+it('swaps reversed calendar dates while retaining each endpoint clock when the grouping prop changes', async () => {
+  const wrapper = mount(DateRangePicker, {
+    props: {
+      showTime: true,
+      disableConfirm: false,
+      modelValue: ['2026-10-20 09:30:12', '2026-10-25 18:45:56'],
+    },
+  })
+  try {
+    await wrapper.setProps({ rangeGrouping: 'part' })
+    for (const day of ['24', '21']) {
+      await wrapper
+        .findAll('.mp-day-picker__body button')
+        .find((button) => button.text() === day)
+        .trigger('click')
+    }
+    expect(wrapper.emitted('select').at(-1)[0]).toEqual(['2026-10-21 09:30:12', '2026-10-24 18:45:56'])
+    expect(wrapper.find('[role=alert]').exists()).toBe(false)
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+  } finally {
+    wrapper.unmount()
+  }
+})
+
+it('moves an earlier end time to the start on the same day and follows the edited endpoint', async () => {
+  const wrapper = mount(DateRangePicker, {
+    props: {
+      rangeGrouping: 'part',
+      showTime: true,
+      disableConfirm: false,
+      modelValue: ['2026-10-20 09:30:00', '2026-10-20 18:45:00'],
+    },
+  })
+  try {
+    expect(wrapper.find('.mp-date-range-picker__summaries').exists()).toBe(false)
+    await wrapper.get('.mp-date-range-picker__view-toggle').trigger('click')
+    wrapper.getComponent(Picker).vm.$emit('change', ['09', '30', '00', '08', '45', '00'])
+    await wrapper.vm.$nextTick()
+    const ordered = ['2026-10-20 08:45:00', '2026-10-20 09:30:00']
+    expect(wrapper.emitted('select').at(-1)[0]).toEqual(ordered)
+    expect(wrapper.get('.mp-date-range-picker__current-label').text()).toBe('开始时间')
+    expect(wrapper.find('[role=alert]').exists()).toBe(false)
+    await wrapper.get('.mp-date-panel-actions .mp-button:last-child').trigger('click')
+    expect(wrapper.emitted('update:modelValue').at(-1)[0]).toEqual(ordered)
+  } finally {
+    wrapper.unmount()
+  }
+})

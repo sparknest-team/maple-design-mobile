@@ -16,6 +16,10 @@
     padding: var(~'--mp-alert-padding-vertical-with-title') var(~'--mp-alert-padding-horizontal-with-title');
   }
 
+  &--with-title > &__icon {
+    min-height: calc(var(--mp-alert-font-size-title) * var(--mp-alert-line-height-title));
+  }
+
   &--center {
     justify-content: center;
 
@@ -42,10 +46,13 @@
   }
 
   &__title {
-    margin-bottom: var(~'--mp-alert-title-margin-bottom');
     font-weight: var(~'--mp-alert-font-weight-title');
     font-size: var(~'--mp-alert-font-size-title');
     line-height: var(~'--mp-alert-line-height-title');
+  }
+
+  &__title + &__content:not(:empty) {
+    margin-top: var(--mp-alert-title-margin-bottom);
   }
 
   &__content {

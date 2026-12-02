@@ -12,23 +12,30 @@ export type { DateRangePickerPresentation } from './presentation-props'
 
 export const props = {
   // Explicit public view capabilities; renderer glue must not become API by spreading.
-  ...pickProps(presentationProps, ['dateFields', 'timeFields', 'abbreviation', 'pickerProps', 'elevation']),
+  ...pickProps(presentationProps, [
+    'rangeGrouping',
+    'dateFields',
+    'timeFields',
+    'abbreviation',
+    'pickerProps',
+    'elevation',
+  ]),
   presentation: { ...presentationProps.presentation, default: 'calendarPicker' as const },
   ...datePanelProps,
   ...dateNowProps,
   ...dateRangeValueProps,
+  exchangeTime: { type: Boolean, default: undefined },
 
   datePickerProps: {
     type: Object as PropType<DateRangeCalendarOptions>,
     default: () => ({}),
   },
-  type: presentationProps.type,
   disabled: { type: [Boolean, Array] as PropType<boolean | boolean[]>, default: undefined },
 }
 export type DateRangePickerProps = import('../_utils/public-props').CompatiblePublicProps<typeof props>
 
 export type DateRangePickerType = NonNullable<DateRangePickerProps['type']>
-/** 范围字段嵌套设置；模型、规则和 presentation 由根拥有。 */
+/** 可复用的范围面板设置。 */
 export type DateRangePickerOptions = Omit<
   DateRangePickerProps,
   | keyof typeof dateRuleProps
@@ -37,6 +44,7 @@ export type DateRangePickerOptions = Omit<
   | 'disabled'
   | 'readonly'
   | 'presentation'
+  | 'rangeGrouping'
   | 'dateFields'
   | 'timeFields'
 >

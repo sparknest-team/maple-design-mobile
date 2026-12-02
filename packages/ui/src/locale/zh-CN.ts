@@ -326,9 +326,12 @@ export default {
   // time-picker
   timePickerHint: defaultDateTextTimePickerHint,
   // time-range
+  dateRangePlaceholder: '请选择日期范围',
   rangeStartPlaceholder: defaultDateTextRangeStartPlaceholder,
   rangeEndPlaceholder: defaultDateTextRangeEndPlaceholder,
   timeRangeStart: defaultFieldTimeRangeStart,
+  quarterRangeStart: '开始季度',
+  quarterRangeEnd: '结束季度',
   dateRangeStart: defaultFieldDateRangeStart,
   dateRangeEnd: defaultFieldDateRangeEnd,
   timeRangeEnd: defaultFieldTimeRangeEnd,

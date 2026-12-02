@@ -20,7 +20,7 @@ function freeze() {
 }
 function panel(props = {}) {
   const wrapper = mount(DateRangePicker, {
-    props: { modelValue: initial, showTime: true, disableConfirm: false, ...props },
+    props: { rangeGrouping: 'endpoint', modelValue: initial, showTime: true, disableConfirm: false, ...props },
   })
   wrappers.push(wrapper)
   return wrapper
@@ -147,7 +147,14 @@ describe('mobile range quick actions', () => {
   it('inline disableConfirm commits only the opened endpoint without range presets', async () => {
     const Surface = defineComponent({ template: '<div><slot /><slot name="content" /></div>' })
     const wrapper = mount(DateRange, {
-      props: { editMode: 'direct', open: true, modelValue: initial, showTime: true, disableConfirm: true },
+      props: {
+        rangeGrouping: 'endpoint',
+        editMode: 'direct',
+        open: true,
+        modelValue: initial,
+        showTime: true,
+        disableConfirm: true,
+      },
       global: { stubs: { Trigger: Surface, MpTrigger: Surface, teleport: true } },
     })
     wrappers.push(wrapper)
@@ -167,7 +174,7 @@ describe('mobile range quick actions', () => {
     const Surface = defineComponent({ template: '<div><slot /><slot name="content" /></div>' })
     const beforeCommit = vi.fn().mockResolvedValue(false)
     const wrapper = mount(DateRange, {
-      props: { editMode: 'popup', modelValue: initial, showTime: true, beforeCommit },
+      props: { rangeGrouping: 'endpoint', editMode: 'popup', modelValue: initial, showTime: true, beforeCommit },
       global: { stubs: { Dialog: Surface, Popup: Surface, MpPopup: Surface, teleport: true } },
     })
     wrappers.push(wrapper)

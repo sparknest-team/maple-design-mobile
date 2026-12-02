@@ -30,6 +30,7 @@ for (const mode of ['standalone', 'direct', 'popup'] as const) {
             mode === 'standalone' ? (range ? DateRangePicker : DatePicker) : range ? DateRange : DateField,
             {
               props: {
+                ...(range ? { rangeGrouping: 'endpoint' as const } : {}),
                 modelValue: initial,
                 showTime,
                 disableConfirm: false,
@@ -86,8 +87,8 @@ it('does not restore September after clicking Now from an October shortcut previ
     },
   })
   wrappers.push(wrapper)
+  await wrapper.get('.mp-date-panel-actions__quick').trigger('click')
   await action(wrapper, '本月').trigger('mouseenter')
-  expect(wrapper.get('.mp-date-picker-header__value').text()).toBe('2026 十月')
   await action(wrapper, '此刻').trigger('click')
   await flushPromises()
   expect(wrapper.get('.mp-date-picker-header__value').text()).toBe('2026 十月')

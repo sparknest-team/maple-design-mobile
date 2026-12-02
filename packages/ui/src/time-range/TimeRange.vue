@@ -3,6 +3,7 @@
     v-bind="$attrs"
     ref="field"
     :field-props="props"
+    :picker="TimeRangePicker"
     range
     :root-class="n()"
     @update:model-value="emit('update:modelValue', $event)"
@@ -21,6 +22,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
+import TimeRangePicker from './TimeRangePicker.vue'
 import type { TimeRangeEmits } from '../time/public-types'
 import TimeField from '../time/TimeField.vue'
 import { createNamespace } from '../utils/components'

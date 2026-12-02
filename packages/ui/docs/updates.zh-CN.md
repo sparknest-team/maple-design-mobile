@@ -12,6 +12,6 @@
 2. 按不兼容变更更新属性、事件、类型和主题变量。
 3. 更新依赖锁文件，检查构建与关键交互后再发布业务应用。
 
-[LLM documentation](#/zh-CN/llms) · [Cedar](https://cedar.show) · [Maple](https://maple.show)
+[LLM documentation](/zh-CN/llms/) · [Cedar](https://cedar.show) · [Maple](https://maple.show)
 
 <!-- @include: ../CHANGELOG.md{3-} -->

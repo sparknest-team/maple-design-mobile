@@ -14,6 +14,7 @@ for (const editMode of ['standalone', 'direct', 'popup'] as const) {
       const suffix = useSeconds ? ':00' : ''
       const wrapper = mount(editMode === 'standalone' ? DateRangePicker : DateRange, {
         props: {
+          rangeGrouping: 'endpoint',
           modelValue: [`2026-10-19 09:30${suffix}`, `2026-10-25 18:00${suffix}`],
           showTime: true,
           timeFields: useSeconds ? ['hour', 'minute', 'second'] : ['hour', 'minute'],
@@ -63,6 +64,7 @@ describe('controlled datetime range viewport', () => {
       const candidate = [`2026-11-01 00:00${suffix}`, `2026-12-01 00:00${suffix}`]
       const wrapper = mount(DateRangePicker, {
         props: {
+          rangeGrouping: 'endpoint',
           showTime: true,
           timeFields: useSeconds ? ['hour', 'minute', 'second'] : ['hour', 'minute'],
           format: useSeconds ? 'YYYY-MM-DD HH:mm:ss' : 'YYYY-MM-DD HH:mm',

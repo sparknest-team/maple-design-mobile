@@ -3,14 +3,13 @@ import { ref } from 'vue'
 
 const selected = ref('2025-01-15')
 const viewport = ref('2025-01-01')
-const acceptNavigation = ref(true)
 const shortcuts = [
   { label: 'Month start', value: '2025-01-01' },
   { label: 'Next month', value: () => '2025-02-01' },
   { label: 'Disabled', value: '2025-03-01', disabled: true },
 ]
 function navigate(value: unknown) {
-  if (acceptNavigation.value && typeof value === 'string') {
+  if (typeof value === 'string') {
     viewport.value = value
   }
 }
@@ -18,7 +17,6 @@ function navigate(value: unknown) {
 <template>
   <div>
     <p>Selected: {{ selected }}; viewport: {{ viewport }}</p>
-    <mp-checkbox v-model="acceptNavigation">Accept viewport navigation</mp-checkbox>
     <mp-date-picker
       v-model="selected"
       :picker-value="viewport"

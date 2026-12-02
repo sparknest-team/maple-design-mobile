@@ -4,7 +4,6 @@ import type { DateShortcut } from '@maple-design/ui-vue'
 
 const selected = ref('2025-01-15')
 const viewport = ref('2025-01-01')
-const acceptNavigation = ref(true)
 const notice = ref('')
 const shortcutNotice = ref('')
 const shortcuts: DateShortcut[] = [
@@ -12,7 +11,7 @@ const shortcuts: DateShortcut[] = [
   { label: 'Disabled', value: '2025-03-01', disabled: true },
 ]
 function navigate(value: unknown) {
-  if (acceptNavigation.value && typeof value === 'string') {
+  if (typeof value === 'string') {
     viewport.value = value
   }
 }
@@ -25,7 +24,6 @@ function choose(shortcut: DateShortcut) {
 </script>
 
 <template>
-  <mp-checkbox v-model="acceptNavigation">Accept viewport requests</mp-checkbox>
   <mp-date
     v-model="selected"
     panel-type="calendar"
@@ -38,8 +36,5 @@ function choose(shortcut: DateShortcut) {
   />
   <p>Selected model: {{ selected }}；Controlled viewport: {{ viewport }}</p>
   <p>Viewport event: {{ notice }}；Shortcut event: {{ shortcutNotice }}</p>
-  <p>
-    Navigation does not change selection. Rejected requests keep the previous viewport. Shortcuts select a draft;
-    Confirm commits it.
-  </p>
+  <p>Navigation does not change selection. Shortcuts select a draft; Confirm commits it.</p>
 </template>

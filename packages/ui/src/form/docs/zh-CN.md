@@ -467,7 +467,7 @@ Form 支持 `direct / popup`，未设置时保留字段各自的默认值；Form
 
 ### 空值识别与阅读空文案
 
-Form / FormItem 通过 `empty-values` 提供空值识别策略；字段自己的 `empty-value` 决定清空输出。`empty-text` 仅在 `read-pretty` 空内容下展示，默认 `'-'`，字段 > FormItem > Form，自定义 read 插槽优先。显式配置 empty-values 后，内置 required 接入该策略，自定义校验仍收到原值。详见[统一说明](#/zh-CN/emptyValues)。
+Form / FormItem 通过 `empty-values` 提供空值识别策略；字段自己的 `empty-value` 决定清空输出。`empty-text` 仅在 `read-pretty` 空内容下展示，默认 `'-'`，字段 > FormItem > Form，自定义 read 插槽优先。显式配置 empty-values 后，内置 required 接入该策略，自定义校验仍收到原值。详见[统一说明](/zh-CN/emptyValues/)。
 
 | 参数         | 类型               | 缺省与范围                                            |
 | ------------ | ------------------ | ----------------------------------------------------- |
@@ -636,7 +636,7 @@ import type {
 } from '@maple-design/ui-vue'
 ```
 
-分区的属性和插槽见 [Section 内容分区](#/zh-CN/section)。
+分区的属性和插槽见 [Section 内容分区](/zh-CN/section/)。
 
 ## CSS Variables
 

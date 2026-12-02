@@ -9,6 +9,7 @@ import FormItem from '../../form/FormItem.vue'
 
 const initial = ['2026-10-19', '2026-10-22']
 const props = {
+  rangeGrouping: 'endpoint',
   modelValue: initial,
   editMode: 'popup',
   valueFormat: 'YYYY-MM-DD',
@@ -22,7 +23,7 @@ const day = (panel, text) =>
 
 test('reversed ranges block confirmation until the active endpoint is corrected', async () => {
   const wrapper = mount(DateRange, {
-    props: { ...props, modelValue: [], dateRangePickerProps: { defaultPickerValue: initial } },
+    props: { ...props, modelValue: [], defaultPickerValue: initial },
   })
   try {
     await wrapper.get('input[aria-haspopup=dialog], .mp-picker-field__reference-text').trigger('click')
@@ -79,7 +80,7 @@ test('Form inheritance requires both endpoints before confirmation', async () =>
         h(FormItem, { field: 'days', label: '范围' }, () =>
           h(DateRange, {
             ...props,
-            dateRangePickerProps: { defaultPickerValue: initial },
+            defaultPickerValue: initial,
             editMode: undefined,
             modelValue: model.days,
             'onUpdate:modelValue': (value) => {
@@ -118,9 +119,10 @@ for (const editMode of ['direct', 'popup']) {
       test(`${editMode} time=${showTime} first endpoint=${endpoint} requires a complete range`, async () => {
         const wrapper = mount(DateRange, {
           props: {
+            rangeGrouping: 'endpoint',
             ...props,
             modelValue: [],
-            dateRangePickerProps: { defaultPickerValue: initial },
+            defaultPickerValue: initial,
             editMode,
             showTime,
             disableConfirm: false,

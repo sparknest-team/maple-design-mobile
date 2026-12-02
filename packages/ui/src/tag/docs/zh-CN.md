@@ -200,7 +200,7 @@ show / checked 为受控值时由调用方更新。隐藏时保留淡出效果�
 
 ## CSS Variables
 
-完整公开变量以 `style/token.less` 中的 `--mp-tag-*` 为准，可通过 [ThemeProvider 组件](#/zh-CN/theme-provider) 定制。Cedar 使用完全相同的逻辑变量名，仅品牌前缀不同。
+完整公开变量以 `style/token.less` 中的 `--mp-tag-*` 为准，可通过 [ThemeProvider 组件](/zh-CN/theme-provider/) 定制。Cedar 使用完全相同的逻辑变量名，仅品牌前缀不同。
 
 状态文字与 outline 描边使用对应的主题语义色，彩色填充使用浅色背景。未选中时保持中性，已选中状态色优先于 hover；默认中性背景在 fill-2 与 fill-3 之间切换。color 优先于 status。自定义背景时需保证文字对比度，必要时设置 text-color。
 

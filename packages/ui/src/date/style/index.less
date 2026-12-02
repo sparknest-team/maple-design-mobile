@@ -1,3 +1,4 @@
+@import '../../_components/picker-field/style/temporal-mixins.less';
 @import './token.less';
 @import './token.less';
 // Auto-migrated from SFC <style> / sibling less. Do not hand-edit path layout without care.
@@ -10,39 +11,12 @@
   width: 100%;
   gap: var(--mp-sys-space-2);
   align-items: flex-start;
-  &--bottom {
-    flex-direction: column;
-    > .mp-date-shortcuts {
-      order: 1;
-    }
-  }
-  &--right > .mp-date-shortcuts {
-    order: 1;
-  }
+  flex-direction: column;
 }
 .mp-date-panel__main {
   min-width: 0;
   width: 100%;
-  flex: 1 1 var(--mp-date-picker-min-width);
-}
-.mp-date-panel__layout--bottom > .mp-date-panel__main {
-  flex-basis: auto;
-}
-.mp-date-shortcuts {
-  max-width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--mp-sys-space-2);
-  .mp-button {
-    max-width: 100%;
-    white-space: normal;
-    overflow-wrap: anywhere;
-    height: auto;
-  }
-  &--left,
-  &--right {
-    flex-direction: column;
-  }
+  flex: 1 1 auto;
 }
 
 .mp-date-panel__order-error {
@@ -73,6 +47,11 @@
 .mp-date-panel__main .mp-picker__option {
   box-sizing: border-box;
   padding-inline: 0;
+}
+
+// The editor shell limits total height and keeps its toolbar and actions visible.
+.mp-field-presentation__body:has(.mp-date-panel__layout--embedded) {
+  max-height: none;
 }
 
 // Embedded field editors must fit the host dialog rather than the standalone panel minimum.
@@ -125,7 +104,7 @@
 
 // Six-week months need more room than the original fixed calendar body.
 // The floating panel owns overflow on short viewports; do not nest a day scroll area.
-.mp-date-field-popover .mp-date-picker__body:has(> .mp-day-picker) {
+:is(.mp-date-field-popover, .mp-date-panel__layout--embedded) .mp-date-picker__body:has(> .mp-day-picker) {
   height: auto;
   min-height: var(--mp-date-picker-body-height);
   overflow: visible;
@@ -154,20 +133,6 @@
 }
 .mp-date-panel__layout--standalone {
   --mp-date-picker-min-width: var(--mp-date-picker-panel-date-width);
-}
-
-.mp-date-panel__layout--standalone.mp-date-panel__layout--side-shortcuts {
-  width: calc(
-    var(--mp-date-picker-panel-preferred-width) + var(--mp-date-picker-shortcuts-column-width) + var(--mp-sys-space-2)
-  );
-  > .mp-date-panel__main {
-    flex: 1 1 calc(var(--mp-date-picker-panel-preferred-width) - 2px);
-    width: auto;
-  }
-  > .mp-date-shortcuts {
-    flex: 1 1 var(--mp-date-picker-shortcuts-column-width);
-    min-width: 0;
-  }
 }
 
 .mp-date-panel__layout--standalone.mp-date-panel__layout--time:not(.mp-date-panel__layout--range) {
@@ -369,4 +334,102 @@
 .mp-date-panel__layout--left:dir(rtl),
 .mp-date-panel__layout--right:dir(rtl) {
   flex-direction: row-reverse;
+}
+
+.mp-date-period-picker {
+  padding: var(--mp-sys-space-2);
+  &__endpoints,
+  &__nav,
+  &__choices {
+    display: flex;
+    gap: var(--mp-sys-space-2);
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  &__nav {
+    justify-content: space-between;
+  }
+  button {
+    min-height: var(--mp-internal-temporal-panel-touch-height);
+    padding-inline: var(--mp-sys-space-2);
+    font: inherit;
+    color: inherit;
+    border: 0;
+    background: transparent;
+  }
+  button[aria-pressed='true'] {
+    background: var(--mp-sys-color-state-selected);
+    border-radius: var(--mp-sys-radius-md);
+  }
+  button:disabled {
+    color: var(--mp-color-text-3);
+  }
+}
+
+.mp-date-period-picker--quarter {
+  font-variant-numeric: tabular-nums;
+
+  .mp-date-period-picker__endpoints {
+    .temporal-paired-summaries();
+    button {
+      .temporal-range-summary();
+      &[aria-pressed='true'] {
+        background: var(--mp-date-range-picker-summary-active-background, var(--mp-date-picker-range-background));
+      }
+    }
+  }
+  .mp-date-period-picker__nav {
+    flex-wrap: nowrap;
+    margin-inline: var(--mp-internal-temporal-panel-inset);
+    button {
+      min-width: var(--mp-internal-temporal-panel-touch-height);
+      font-size: var(--mp-sys-font-size-xl);
+    }
+  }
+  .mp-date-period-picker__choices {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    margin: var(--mp-sys-space-3) var(--mp-internal-temporal-panel-inset);
+    button {
+      padding-inline: 0;
+    }
+    button[data-in-range] {
+      background: var(--mp-date-picker-range-background);
+    }
+    button[aria-pressed='true']:enabled {
+      background: transparent;
+      .mp-date-period-picker__choice-label {
+        display: inline-grid;
+        place-items: center;
+        min-width: 75%;
+        padding-block: var(--mp-sys-space-1);
+        border-radius: var(--mp-sys-radius-lg);
+        background: var(--mp-date-calendar-selected-background);
+        color: var(--mp-date-calendar-selected-color);
+      }
+    }
+    button[data-range-start]:enabled,
+    button[data-range-end]:enabled {
+      background: var(--mp-date-picker-range-background);
+    }
+    button[data-range-start]:not([data-range-end]) {
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
+    }
+    button[data-range-end]:not([data-range-start]) {
+      border-start-start-radius: 0;
+      border-end-start-radius: 0;
+    }
+  }
+}
+
+.mp-date-panel__quarter-extra {
+  padding: var(--mp-sys-space-2) var(--mp-sys-space-3);
+  border-top: 1px solid var(--mp-color-border-1);
+  color: var(--mp-color-text-2);
+}
+
+.mp-date-period-picker__choices .mp-button__content {
+  display: contents;
 }

@@ -15,6 +15,7 @@ const selections = ref(0)
     <mp-checkbox v-model="lockEnd" edit-mode="direct">锁定终点</mp-checkbox>
     <mp-button html-type="button" @click="value = ['2026-09-18', '2026-09-22']">外部改为18~22</mp-button>
     <mp-date-range-picker
+      range-grouping="endpoint"
       v-model="value"
       editMode="calendar"
       :disable-confirm="false"

@@ -38,7 +38,7 @@ export type { DatePickerType, DatePickerOptions } from './picker-props'
 export type { DateWeekStart } from './panel-props'
 export type { DateEventPayload, DateChangeArgs, DateEmits, DatePickerEmits } from './events'
 
-export type { DateShortcut, DateShortcutsPosition } from './panel-tools-props'
+export type { DateShortcut } from './panel-tools-props'
 
 export type { DateWheelOptions } from './wheel-options'
 

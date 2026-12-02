@@ -9,6 +9,7 @@ const reserved = new Set([
   'mode',
   'presentation',
   'editMode',
+  'rangeGrouping',
   'format',
   'valueFormat',
   'timeZone',

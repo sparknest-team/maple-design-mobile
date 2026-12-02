@@ -28,13 +28,14 @@ const week = ref<0 | 1 | 6>(1)
         :min="limited ? '2025-02-01' : undefined"
         :max="limited ? '2025-02-28' : undefined"
         panel-type="calendar"
-        :date-range-picker-props="{ dayStartOfWeek: week }"
+        :day-start-of-week="week"
       />
     </div>
     <div>
       <p>范围面板：日历按所选周起始日排列，点击确认后才提交。</p>
       <mp-checkbox v-model="blockEnd20" edit-mode="direct">禁用20日结束（不改已提交值）</mp-checkbox>
       <mp-date-range-picker
+        range-grouping="endpoint"
         v-model="panelValue"
         :min="limited ? '2025-02-01' : undefined"
         :max="limited ? '2025-02-28' : undefined"

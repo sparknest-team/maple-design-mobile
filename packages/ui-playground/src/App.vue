@@ -2,7 +2,7 @@
 import { ref, watchEffect } from 'vue'
 import { ThemeProvider } from '@maple-design/ui-vue'
 import { Repl } from '@vue/repl'
-import Monaco from '@vue/repl/monaco-editor'
+import CodeMirror from '@vue/repl/codemirror-editor'
 import Header from './Header.vue'
 import { createMapleStore } from './store'
 import { normalizeTheme, themeMap } from './themes'
@@ -26,7 +26,7 @@ watchEffect(() => history.replaceState({}, '', store.serialize()))
     <Header v-model:theme="theme" :store="store" />
     <div class="repl-shortcuts" @keydown.ctrl.s.prevent @keydown.meta.s.prevent>
       <Repl
-        :editor="Monaco"
+        :editor="CodeMirror"
         :store="store"
         :theme="theme?.toLowerCase().includes('dark') ? 'dark' : 'light'"
         :show-compile-output="true"

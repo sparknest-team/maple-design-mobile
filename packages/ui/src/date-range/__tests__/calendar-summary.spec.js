@@ -9,7 +9,7 @@ for (const [type, values, viewport] of [
   ['year', ['2026', '2028'], ['2028', '2029']],
 ]) {
   it(`shows clickable top summaries navigating without committing a ${type} range`, async () => {
-    const wrapper = mount(DateRangePicker, { props: { type, modelValue: values } })
+    const wrapper = mount(DateRangePicker, { props: { rangeGrouping: 'endpoint', type, modelValue: values } })
     const summaries = wrapper.get('.mp-date-range-picker__summaries').element
     expect(summaries.parentElement.firstElementChild).toBe(summaries)
     expect(wrapper.get('.mp-date-range-picker').classes()).toContain('mp-date-range-picker--calendar')
@@ -30,6 +30,7 @@ for (const [type, values, viewport] of [
 it('shows the pending first date and updates both summaries before confirmation', async () => {
   const wrapper = mount(DateRangePicker, {
     props: {
+      rangeGrouping: 'endpoint',
       modelValue: ['2026-09-22', '2026-09-24'],
       pickerValue: ['2026-09-01', '2026-10-01'],
       disableConfirm: false,

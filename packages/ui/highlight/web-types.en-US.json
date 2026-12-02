@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/JetBrains/web-types/master/schema/web-types.json",
   "framework": "vue",
-  "version": "1.4.11",
+  "version": "1.5.2",
   "name": "Maple Design Mobile",
   "contributions": {
     "html": {
@@ -2398,7 +2398,7 @@
             },
             {
               "name": "virtual-list-props",
-              "description": "Pass the virtual list attribute, pass in this parameter to turn on virtual scrolling [VirtualListProps](/en-US/table/#virtuallistprops)",
+              "description": "Virtual list options for Menu and List",
               "default": "—",
               "value": {
                 "type": "`VirtualListProps`",
@@ -3773,10 +3773,10 @@
             },
             {
               "name": "type",
-              "description": "Date precision; Cedar includes week/quarter, while Maple supports date/month/year",
+              "description": "Date precision",
               "default": "date",
               "value": {
-                "type": "`date | month | year`",
+                "type": "`date | month | year | week | quarter`",
                 "kind": "expression"
               }
             },
@@ -4043,15 +4043,6 @@
               }
             },
             {
-              "name": "shortcuts-position",
-              "description": "Shortcut position",
-              "default": "bottom",
-              "value": {
-                "type": "`left | bottom | right`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "show-current",
               "description": "Highlight the current date without changing selection or model",
               "default": "true",
@@ -4097,11 +4088,29 @@
               }
             },
             {
+              "name": "range-grouping",
+              "description": "Date and date-time range grouping. endpoint edits the date and time of each endpoint. part selects both dates on one calendar and both times on one panel. With time enabled, omit to switch grouping inside the panel.",
+              "default": "—",
+              "value": {
+                "type": "`endpoint | part`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "exchange-time",
+              "description": "Swap reversed panel dates. True swaps times too; false retains endpoint times",
+              "default": "Swap dates only on the shared calendar",
+              "value": {
+                "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "type",
-              "description": "Date precision; Cedar includes week/quarter, while Maple supports date/month/year",
+              "description": "Date precision",
               "default": "date",
               "value": {
-                "type": "`date | month | year`",
+                "type": "`date | month | year | week | quarter`",
                 "kind": "expression"
               }
             },
@@ -16007,6 +16016,15 @@
         {
           "name": "mp-time-range",
           "attributes": [
+            {
+              "name": "range-grouping",
+              "description": "Choose an endpoint to edit with `endpoint`. With `part`, edit both times side by side.",
+              "default": "—",
+              "value": {
+                "type": "`endpoint | part`",
+                "kind": "expression"
+              }
+            },
             {
               "name": "before-commit",
               "description": "Explicit field-save guard using payload, done and context",

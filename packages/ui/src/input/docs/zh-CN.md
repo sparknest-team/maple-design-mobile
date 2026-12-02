@@ -271,7 +271,7 @@ FormItem 的 `feedback` 配合 `validate-status` 显示校验反馈。有外置 
 当内部没有 loading 或提交等待时，Input 保留原生 aria-busy 提示；内部等待优先于外部 false。仅设置 aria-busy 不会创建加载图标或异步任务。
 ### 配置说明
 
-Input 自身提供以下变量；容器外观相关变量请参考 [FieldDecorator](#/zh-CN/field-decorator)。
+Input 自身提供以下变量；容器外观相关变量请参考 [FieldDecorator](/zh-CN/field-decorator/)。
 
 公开类型 / Public types: `InputEmits`, `InputSlots`, `InputExpose`, `InputGroupSlots`, `InputPasswordEmits`, `InputPasswordSlots`, `InputPasswordExpose`.
 
@@ -285,7 +285,7 @@ InputPassword 透传 Input 的全部属性、事件和插槽。`open` 仅控制�
 
 ### 空值识别与阅读空文案
 
-`empty-values` 用于空值识别，`empty-value` 保留原清空输出；`empty-text` 仅在 `read-pretty` 空内容下展示，默认 `'-'`，字段 > FormItem > Form，自定义 read 插槽优先。显式配置 empty-values 后，内置 required 接入该策略，自定义校验仍收到原值。详见[统一说明](#/zh-CN/emptyValues)。
+`empty-values` 用于空值识别，`empty-value` 保留原清空输出；`empty-text` 仅在 `read-pretty` 空内容下展示，默认 `'-'`，字段 > FormItem > Form，自定义 read 插槽优先。显式配置 empty-values 后，内置 required 接入该策略，自定义校验仍收到原值。详见[统一说明](/zh-CN/emptyValues/)。
 
 | 参数         | 类型               | 缺省与范围                                            |
 | ------------ | ------------------ | ----------------------------------------------------- |
@@ -332,7 +332,7 @@ InputPassword 透传 Input 的全部属性、事件和插槽。`open` 仅控制�
 | `loading` | 手动加载展示；保持可编辑 | `boolean` | `false` |
 | `loading-mode` | 加载呈现布局 | `default / line` | `default` |
 
-校验规则配置在 `mp-form-item` 上，详见 [Form 组件](#/zh-CN/form)。
+校验规则配置在 `mp-form-item` 上，详见 [Form 组件](/zh-CN/form/)。
 
 `size / disabled / readonly` 按子项 → InputGroup → FormItem/Form → 库默认值继承，五种尺寸均完整支持。`hint` 默认关闭，可显式开启；有外置标签时关闭。`name / id / aria-* / data-*` 直接透传原生 input；`class / style` 留在外壳。`input-attrs` 不能覆盖受控值、类型、禁用、只读和长度策略。
 

@@ -200,9 +200,12 @@ export default {
   // time-picker
   timePickerHint: '選擇時間',
   // time-range
+  dateRangePlaceholder: '請選擇日期範圍',
   rangeStartPlaceholder: '選擇開始',
   rangeEndPlaceholder: '選擇結束',
   timeRangeStart: '開始時間',
+  quarterRangeStart: '開始季度',
+  quarterRangeEnd: '結束季度',
   dateRangeStart: '開始日期',
   dateRangeEnd: '結束日期',
   timeRangeEnd: '結束時間',

@@ -33,6 +33,7 @@ describe('date current renderer', () => {
   it('keeps reversed calendar selections as a draft without moving the other endpoint', async () => {
     const wrapper = mount(DateRangePicker, {
       props: {
+        rangeGrouping: 'endpoint',
         modelValue: ['2025-01-05 09:00', '2025-01-10 18:00'],
         showTime: true,
         format: 'YYYY-MM-DD HH:mm',

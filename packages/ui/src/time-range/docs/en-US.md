@@ -1,5 +1,13 @@
 # TimeRange
 
+## Range grouping
+
+Choose an endpoint to edit with `endpoint`. With `part`, edit both times side by side.
+
+```demo
+../example/demos/en-US/range-grouping.vue
+```
+
 ## Basic examples
 
 ### Basic Usage
@@ -85,7 +93,7 @@ Compare minute, second and 12-hour range displays and edit both endpoints. Next-
 ### Visible wheel fields
 
 ```demo
-../../time/example/demos/time-fields.vue
+../../time/example/demos/en-US/time-fields.vue
 ```
 
 ### separator
@@ -334,13 +342,13 @@ The time field manages open/defaultOpen, disabled, trigger, closeOnClickReferenc
 
 ### Configuration
 
-See [`TimeRangePicker`](#/en-US/time-range-picker) for panel style variables.
+See [`TimeRangePicker`](/en-US/time-range-picker/) for panel style variables.
 
 ## API
 
 ### Empty values and reading placeholders
 
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](#/en-US/emptyValues).
+`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en-US/emptyValues/).
 
 | Prop | Type | Default and scope |
 | ------------ | ------------------ | ----------------------------------------------------- |
@@ -377,6 +385,7 @@ When FormItem's `label-attrs.for` explicitly targets one input, unnamed range en
 
 | Prop | Description | Type | Default behavior |
 | --- | --- | --- | --- |
+| `range-grouping` | Choose an endpoint to edit with `endpoint`. With `part`, edit both times side by side. | `endpoint \| part` | `part` |
 | `before-commit` | Explicit field-save guard using payload, done and context | `BeforeFieldCommit` | `undefined` |
 | `blur-color` | Color while unfocused | `string` | Theme default |
 | `clearable` | Allow clearing with disabled, readonly and pending guards | `boolean` | `false` |
@@ -434,6 +443,7 @@ Pure-panel `disable-confirm: boolean = false` skips confirmation and commits imm
 
 | Prop | Description | Type | Default behavior |
 | --- | --- | --- | --- |
+| `range-grouping` | Choose an endpoint to edit with `endpoint`. With `part`, edit both times side by side. | `endpoint \| part` | `part` |
 | `default-value` | Initial uncontrolled value, read only at creation | `TimeValue[]` | `undefined` |
 | `disable-confirm` | Commit a valid selection immediately; fields also request closing | `boolean` | `false` |
 | `disabled` | Disable panel selection and confirmation | `boolean` | `false` |
@@ -582,7 +592,7 @@ Arrays must be nonempty and unique; explicit arrays strictly determine column vi
 Time/TimeRange format retains parsing/display/output semantics. time-fields controls panel columns only. Hidden units already in the model retain their values. 12-hour mode adds AM/PM automatically when hour is visible.
 
 ```vue
-../../time/example/demos/time-fields.vue
+../../time/example/demos/en-US/time-fields.vue
 ```
 
 Public focus/blur methods are callable from initial mount. Focus opens an editable deferred editor and targets it after readiness; disabled, readonly, or reading fields do not open. Blur only blurs the current target without reopening. Stored methods never bind an old editor; closure, mode changes, deactivation, or unmount cancel queued calls.
@@ -662,7 +672,7 @@ import { TimeRange, TimeRangePicker, type TimeRangeProps, type TimeRangeEmits,
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](#/en-US/theme-provider).
+The following CSS variables support customization with [ThemeProvider](/en-US/theme-provider/).
 
 <!-- component-css-variables:start -->
 

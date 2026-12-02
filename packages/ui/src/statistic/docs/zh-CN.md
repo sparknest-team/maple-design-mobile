@@ -4,7 +4,7 @@
 
 突出展示某个或某组数字、带描述的统计类数据。
 
-倒计时请使用独立的 [Countdown](#/zh-CN/countdown) 组件；滚动数字也可嵌入 [CountTo](#/zh-CN/count-to)。
+倒计时请使用独立的 [Countdown](/zh-CN/countdown/) 组件；滚动数字也可嵌入 [CountTo](/zh-CN/count-to/)。
 
 ## 基础示例
 
@@ -59,7 +59,7 @@
 
 ### 倒计时
 
-未传入 `value` 时，可用默认插槽嵌入 [Countdown](#/zh-CN/countdown)。
+未传入 `value` 时，可用默认插槽嵌入 [Countdown](/zh-CN/countdown/)。
 
 ```demo
 ../example/demos/countdown.vue
@@ -147,7 +147,7 @@
 
 ## CSS Variables
 
-以下为组件使用的 CSS 变量，可以使用 [ThemeProvider 组件](#/zh-CN/theme-provider) 进行样式定制。
+以下为组件使用的 CSS 变量，可以使用 [ThemeProvider 组件](/zh-CN/theme-provider/) 进行样式定制。
 
 <!-- component-css-variables:start -->
 

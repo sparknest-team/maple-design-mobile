@@ -47,7 +47,6 @@ describe('Maple temporal field presentation', () => {
             props: ['open', 'placement', 'trigger', 'popupContainer'],
             template: '<div><slot /><slot name="content" /></div>',
           },
-          MpTimePicker: true,
           MpPicker: true,
         },
       },

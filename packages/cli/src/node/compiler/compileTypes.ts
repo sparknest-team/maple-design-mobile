@@ -1,5 +1,6 @@
 import { execFile } from 'node:child_process'
-import { relative, resolve } from 'node:path'
+import { createRequire } from 'node:module'
+import { dirname, relative, resolve } from 'node:path'
 import { promisify } from 'node:util'
 import { downlevelVueDeclarations, normalizeVueTypeFiles } from '@sparknest/ui-build-vue'
 import fse from 'fs-extra'
@@ -26,7 +27,10 @@ export async function compileTypes() {
   await compileStyleVars()
   // This directory contains generated artifacts only; stale renamed components must not survive builds.
   await fse.emptyDir(declarationsDir)
-  await promisify(execFile)('tsc', ['--runExternalCode', '-p', 'tsconfig.declaration.json'], {
+  const projectRequire = createRequire(resolve(CWD, 'package.json'))
+  const typescriptDir = dirname(projectRequire.resolve('typescript/package.json'))
+  const tsc = resolve(typescriptDir, projectRequire('typescript/package.json').bin.tsc)
+  await promisify(execFile)(process.execPath, [tsc, '--runExternalCode', '-p', 'tsconfig.declaration.json'], {
     cwd: CWD,
     env: { ...process.env, VUE_CONTENT_MAPPER_WORKERS: process.env.VUE_CONTENT_MAPPER_WORKERS ?? '1' },
     maxBuffer: 16 * 1024 * 1024,

@@ -15,7 +15,7 @@ Cedar / Maple 共用同一套语义与结构；类名与变量均带库前缀，
 ### 标准集合（两端一致）
 
 - **Color**：功能色、文字 / 填充 / 边框 / 背景层级
-- **Spacing / Size**：仅由 Uno / Tailwind preset 生成具体数值类，如 `mp-mt-16`、`mp-h-10`、`mp-w-full`。日常分类见 [常用写法](#/zh-CN/atomic-usage)。
+- **Spacing / Size**：仅由 Uno / Tailwind preset 生成具体数值类，如 `mp-mt-16`、`mp-h-10`、`mp-w-full`。日常分类见 [常用写法](/zh-CN/atomic-usage/)。
 - **Rounded / Shadow / Flex / Display / Position / Overflow**：溢出与省略由原子化生成，如 `mp-overflow-hidden`、`mp-truncate`、`mp-line-clamp-2`
 - **Elevation**：`{p}-elevation--0` … `--24`（Maple 独立 CSS；Cedar 随 box-shadow 工具层）
 

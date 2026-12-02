@@ -74,7 +74,7 @@ for (const showTime of [false, true]) {
   it(`range calendar selects just the active endpoint (time=${showTime})`, async () => {
     const suffix = showTime ? ' 09:30:00' : ''
     const wrapper = mount(DateRangePicker, {
-      props: { showTime, modelValue: [`2026-10-20${suffix}`, `2026-10-25${suffix}`] },
+      props: { rangeGrouping: 'endpoint', showTime, modelValue: [`2026-10-20${suffix}`, `2026-10-25${suffix}`] },
     })
     const selected = () => wrapper.findAll('.mp-day-picker__button.mp-button--status-primary').map((el) => el.text())
     try {

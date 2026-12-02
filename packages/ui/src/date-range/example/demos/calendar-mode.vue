@@ -43,6 +43,7 @@ const range = computed({
     </mp-space>
     <p>切换日历选择与列式选择；开启“包含时间”可体验日期时间范围，切换模式保留已选值。</p>
     <mp-date-range
+      range-grouping="endpoint"
       v-model="range"
       :date-fields="dateFields"
       :time-fields="['hour', 'minute']"

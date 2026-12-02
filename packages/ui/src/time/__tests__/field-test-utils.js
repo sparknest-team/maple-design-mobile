@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils'
 import TimeFieldContent from '../presentation/TimeFieldContent.vue'
 
-// Mount the real field owner and presentation; stub only the heavyweight popup/panel leaves.
+// Keep the field and its time panel connected so wheel changes reach the field.
 export function mountField(Component, options = {}) {
   return mount(Component, {
     ...options,
@@ -10,8 +10,6 @@ export function mountField(Component, options = {}) {
       stubs: {
         MpTrigger: { template: '<div><slot /><slot name="content" /></div>' },
         MpPicker: true,
-        MpTimePicker: true,
-        MpTimeRangePicker: true,
         ...options.global?.stubs,
       },
     },

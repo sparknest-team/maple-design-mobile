@@ -56,7 +56,7 @@ Compare Input, Button, Select, date/time fields and other single-line controls a
 
 ### Date value formats
 
-Year/month/day model formats default to `YYYY`, `YYYY-MM` and `YYYY-MM-DD`. Date-time values include seconds by default; use `time-fields="['hour', 'minute']"` for minute precision. `format` controls display and `value-format` controls models, supporting custom formats, `Date` and `timestamp`. Maple provides year/month/day panels and mobile calendars and wheels; week/quarter panels are only available in Cedar.
+Year/month/day model formats default to `YYYY`, `YYYY-MM` and `YYYY-MM-DD`. Date-time values include seconds by default; use `time-fields="['hour', 'minute']"` for minute precision. `format` controls display and `value-format` controls models, supporting custom formats, `Date` and `timestamp`. Weeks are grouped by month and respect day-start-of-week. The default model is the first day of the week (YYYY-MM-DD). Quarters are grouped by year and use their first month (YYYY-MM).
 
 ### Intro
 
@@ -70,7 +70,7 @@ Form date field that opens `DatePicker` in a bottom popup. Interaction matches S
 
 ### Month labels
 
-Fields configure panel options through `datePickerProps` / `dateRangePickerProps`.
+Set panel options directly on `DateRange`. The single-value `Date` field uses `date-picker-props`.
 
 `abbreviation` (boolean, default `true`) controls abbreviated month labels in the calendar month grid. Set it to `false` for full month names from the active Locale. It does not affect weekday labels, headers, wheel columns, or value formats. Range calendars use the top-level option; nested calendar options cannot override it.
 
@@ -94,7 +94,7 @@ Date owners read the library's global Locale/Provider and keep `dayStartOfWeek` 
 
 ### Typed format boundaries
 
-Date input is parsed strictly according to `format`, serialized according to `value-format`, and checked against disabled rules and bounds. Manual entry is enabled by default. Clicking edits the input; the calendar button or ArrowDown opens the panel; Enter / blur commits. Set `input-editable=false` for panel-only selection. Multiple mode and function format do not support reverse parsing and keep the input readonly; disable `input-editable` with function format. Maple does not provide week/quarter presentation modes.
+Date input is parsed strictly according to `format`, serialized according to `value-format`, and checked against disabled rules and bounds. Manual entry is enabled by default. Clicking edits the input; the calendar button or ArrowDown opens the panel; Enter / blur commits. Set `input-editable=false` for panel-only selection. Multiple mode and function format do not support reverse parsing and keep the input readonly; disable `input-editable` with function format.
 
 ## Time and selection rules
 
@@ -124,7 +124,7 @@ Date input is parsed strictly according to `format`, serialized according to `va
 
 ### Real platform capabilities
 
-Cedar does not expose `Date.pickerProps`, `DateRange.pickerProps` or `DateRange.datePickerProps`: desktop fields do not render mobile wheels or a mobile inner-calendar plugin. Maple retains these extensions using DateWheelOptions and DateRangeCalendarOptions. Both libraries use `Date.datePickerProps` / `DateRange.dateRangePickerProps` to configure their full panel; Cedar uses `timePickerProps` for its time view, while Maple uses `pickerProps` for wheels. Initial date/time values belong to top-level `defaultValue`.
+Cedar does not expose `Date.pickerProps`, `DateRange.pickerProps` or `DateRange.datePickerProps`: desktop fields do not render mobile wheels or a mobile inner-calendar plugin. Maple retains these extensions using DateWheelOptions and DateRangeCalendarOptions. Both libraries accept panel options directly on range fields; Cedar uses `timePickerProps` for its time view, while Maple uses `pickerProps` for wheels. Initial date/time values belong to top-level `defaultValue`.
 
 ### Time zones, DST and calendar views
 
@@ -156,7 +156,7 @@ Cedar does not expose `Date.pickerProps`, `DateRange.pickerProps` or `DateRange.
 | ---------------- | ------------------------------------------------------ | ---------------------------------------------------------------------- |
 | `format` | Display format or formatter | Model and display formats, String models: date, month and month/day ranges, Text entry and panel selection |
 | `value-format` | Model format, Date or timestamp | Model and display formats, String models: date, month and month/day ranges |
-| `type` | Selection type: `year`/`month`/`date` | String models: date, month and month/day ranges |
+| `type` | Selection type: `year`/`month`/`date`/`week`/`quarter` | String models: date, month and month/day ranges |
 | `min` | Minimum date | Text entry and panel selection |
 | `max` | Maximum date | Text entry and panel selection |
 | `input-editable` | Allow text entry; function format/multiple stays readonly | Text entry and panel selection |
@@ -198,7 +198,7 @@ The mobile calendar button has these local extension variables:
 Resize the preview container to compare calendar panel layouts at different widths. Panel layout changes preserve the selected date.
 
 ```demo
-../example/demos/responsive-panels.vue
+../example/demos/en-US/responsive-panels.vue
 ```
 
 ## Content and presentation
@@ -230,11 +230,13 @@ Resize the preview container to compare calendar panel layouts at different widt
 
 ### Shortcuts and calendar viewport
 
+Use the calendar arrows to change the displayed month. Choose a shortcut and confirm to apply it.
+
 ```demo
 ../example/demos/en-US/panel-tools.vue
 ```
 
-Both libraries export `DateShortcut` and `DateShortcutsPosition`. A shortcut has `label`, `value` (a value or a lazy callback), optional `format` (input format) and `disabled`. Output uses the panel's `value-format`. Hover/focus previews without committing; click uses the same validation and confirmation flow as date selection. `preview-shortcut=false` disables preview, not selection. `shortcuts-position` supports left/bottom/right; bottom is recommended on mobile.
+Maple exports `DateShortcut`. A shortcut has `label`, `value` (a value or a lazy callback), optional `format` (input format) and `disabled`. Output uses the panel's `value-format`. Hover/focus previews without committing; click uses the same validation and confirmation flow as date selection. `preview-shortcut=false` disables preview, not selection. Pass a nonempty `shortcuts` array to show the lightning button in the action bar. Tap it to open the presets.
 
 `picker-value` controls the calendar viewport, not selection. `default-picker-value` is read only on initialization. A range viewport contains two dates. Navigation emits `update:picker-value` and `picker-value-change(value, dates, texts)`, never `change` or `select`. Ignoring a controlled update keeps the previous viewport. `select-shortcut(shortcut)` fires only for an accepted shortcut selection. Mobile wheel presentations do not expose calendar month navigation. Fields configure these options through `date-picker-props` and forward the same three events.
 
@@ -363,7 +365,7 @@ The parent may reject `update:open(false)` and keep the panel open. An equal con
 
 ### Field viewport and shortcut events
 
-Configure `pickerValue`, `defaultPickerValue` and shortcuts through nested `datePickerProps` / `dateRangePickerProps`; listeners inside nested objects are filtered. Listen on the field and update the nested viewport. Controlled rejection keeps the previous month; navigation does not select or commit. A valid shortcut chooses a draft under the existing confirmation policy.
+Set panel options directly on `DateRange`. The single-value `Date` field uses `date-picker-props`.
 
 | Event | Description | Parameters |
 | --------------------- | -------------------------------------- | --------------------------------- |
@@ -371,17 +373,19 @@ Configure `pickerValue`, `defaultPickerValue` and shortcuts through nested `date
 | `picker-value-change` | Viewport request and formatted payload | value, date(s), formatted text(s) |
 | `select-shortcut` | Accepted shortcut object | shortcut: DateShortcut |
 
+Use the calendar arrows to change the displayed month. Choose a shortcut and confirm to apply it.
+
 ```demo
 ../example/demos/en-US/field-panel-tools.vue
 ```
 
 ### Root-only presentation selection
 
-`Date` / `DateRange` fields select their content through root `panel-type`; standalone date panels use root `presentation`. Both fields default to `calendar` content; standalone date panels default to `calendarPicker`. Field `DatePickerOptions` / `DateRangePickerOptions` do not accept root-owned `presentation`; untyped nested selectors are filtered at runtime. Week start, viewport, shortcuts and valid appearance remain configurable. Single roots support picker/calendar/calendarPicker; ranges support picker/calendar/calendarPicker. Cedar only implements its desktop calendar and does not expose empty mobile modes.
+`Date` / `DateRange` fields select their content through root `panel-type`; standalone date panels use root `presentation`. Both fields default to `calendar` content; standalone date panels default to `calendarPicker`. Set the week start, viewport and shortcuts directly on the DateRange field. Single roots support picker/calendar/calendarPicker; ranges support picker/calendar/calendarPicker. Cedar only implements its desktop calendar and does not expose empty mobile modes.
 
 ### Reactive first weekday
 
-`dayStartOfWeek` updates the calendar headers and date columns together without changing the selected value or submitting a draft. Use the root prop on pure panels; on fields configure `datePickerProps` / `dateRangePickerProps`. The wheel view does not use weekday columns.
+`dayStartOfWeek` updates the calendar headers and date columns together without changing the selected value or submitting a draft. Set it directly on range fields and pure panels. Single-date fields use `datePickerProps`. The wheel view does not use weekday columns.
 
 ### Dynamic date limits
 
@@ -426,7 +430,7 @@ Date / DateRange allow manual entry by default; input-editable can disable it. T
 
 ### Intro
 
-Date selection **panel**. DatePicker demos are included on this page; there is no separate date-picker documentation route. See the range documentation for [`DateRangePicker`](#/en-US/date-range). Form fields: [`Date`](#/en-US/date) / [`DateRange`](#/en-US/date-range).
+Date selection **panel**. DatePicker demos are included on this page; there is no separate date-picker documentation route. See the range documentation for [`DateRangePicker`](/en-US/date-range/). Form fields: [`Date`](/en-US/date/) / [`DateRange`](/en-US/date-range/).
 
 The embedded panel example explicitly sets `disable-confirm=false`: selecting a date edits the draft; the committed value updates only after confirmation. Changing week start or removing bounds does not commit a value. Restoring bounds does not clear the existing model; an out-of-bounds draft cannot be confirmed until a valid date is selected.
 
@@ -464,7 +468,7 @@ Use open-trigger-target to control pointer opening independently. In icon mode, 
 
 ## Reading direction
 
-Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Calendar dates, months and years follow reading order; navigation icons mirror, while date values keep their meaning. In paged grids, Left/Right moves focus visually, Up/Down moves one row, and Home/End moves to the row boundary, skipping disabled items. Focus navigation does not select; Enter/Space keeps the existing selection behavior. Navigation is bounded by the displayed grid. Explicit `shortcuts-position="left|right"` remains physical; `bottom` stays below. Field popovers inherit their source direction.
+Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Calendar dates, months and years follow reading order; navigation icons mirror, while date values keep their meaning. In paged grids, Left/Right moves focus visually, Up/Down moves one row, and Home/End moves to the row boundary, skipping disabled items. Focus navigation does not select; Enter/Space keeps the existing selection behavior. Navigation is bounded by the displayed grid. Field popovers inherit their source direction.
 
 ## Triggers and positioning
 
@@ -501,21 +505,21 @@ actions receives confirm/disabled/selectNow/nowDisabled, with both actions retur
 
 Now capabilities follow the actual panel: Cedar single panels support it, while Cedar range panels have no now action. Maple range panels stage now for the active endpoint, preserve the other endpoint and still require confirmation. The presence of selectNow in scope does not imply every mode supports the action.
 
-Cedar cell customizes a calendar cell with date and, for ranges, type=start/end; extra adds content. Maple Date/DatePicker page-calendar summaries support year({year}), month({year,month}), date({week,year,month,date}), range({choose}) and multiple({choose}) according to mode. Maple DateRange/DateRangePicker do not forward these single-panel summary slots, nor do scroll/line viewports promise them.
+Cedar cell customizes a calendar cell with date and, for ranges, type=start/end; both libraries accept `#extra` between the panel body and its actions. Maple Date/DatePicker page-calendar summaries support year({year}), month({year,month}), date({week,year,month,date}), range({choose}) and multiple({choose}) according to mode. Maple DateRange/DateRangePicker do not forward these single-panel summary slots, nor do scroll/line viewports promise them.
 
 loading-icon is not wired to date fields or pure panels and is not available merely because the underlying decorator supports it. Field focus(index?)/blur() delegate to real controls. Cedar/direct-field blur closes the field popup; Maple range persistent-reference blur only clears its focus, without pretending to close the outer Drawer. Pure panels expose no focus/blur methods.
 
 ### Presentation configuration and ranges
 
-datePickerProps/dateRangePickerProps configure presentation without overriding owned model/rules/type/control events; Maple internal range datePickerProps uses a calendar allowlist. popupProps retains a broad dictionary, with public DatePopupOptions/DateRangePopupOptions recommended and owner keys still filtered at runtime. Cedar timePickerProps configures embedded time presentation; Maple pickerProps configures wheels.
+Date.datePickerProps configure presentation without overriding owned model/rules/type/control events; Maple internal range datePickerProps uses a calendar allowlist. popupProps retains a broad dictionary, with public DatePopupOptions/DateRangePopupOptions recommended and owner keys still filtered at runtime. Cedar timePickerProps configures embedded time presentation; Maple pickerProps configures wheels.
 
-A range placeholder string applies to both endpoints; arrays configure each and missing entries are empty. readonly is separate from disabled; unset field state inherits Form. Cedar range-panel exchangeTime only handles reversed interactive candidates: true swaps their times, false retains endpoint times. It does not reorder external model/text/shortcut values. Maple does not expose this property.
+In popup mode an empty range shows one default or custom string prompt. An array configures the two endpoint prompts separately. readonly is separate from disabled; unset field state inherits Form. Maple range fields and panels accept `exchange-time`. For reversed panel selections, true swaps both endpoints with their times, and false swaps the dates while retaining each endpoint’s time. When omitted, the shared calendar swaps reversed dates while keeping each endpoint’s time. Reversed times on the same day swap in the paired wheels. Endpoint mode keeps the reversed draft for correction. Locked endpoints, typed values, shortcuts, Now and external models retain their order.
 
 ## API
 
 ### Empty values and reading placeholders
 
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](#/en-US/emptyValues).
+`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en-US/emptyValues/).
 
 | Prop | Type | Default and scope |
 | ------------ | ------------------ | ----------------------------------------------------- |
@@ -536,6 +540,7 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | `blur-color` | Color while unfocused | `string` | Theme default |
 | `clearable` | Allow clearing with disabled, readonly and pending guards | `boolean` | `true` |
 | `date-fields` | Date wheel columns and order; an explicit list controls visibility | `readonly DatePickerField[]`<br>`DatePickerField: 'month' \| 'year' \| 'day'` | Derived from precision |
+| `shortcuts` | Presets opened by the lightning button | `DateShortcut[]` | — |
 | `date-picker-props` | Date-panel presentation options, with model/rules/type owned by the field | `DatePickerOptions` | `{}` |
 | `default-open` | Initial uncontrolled opening, read only at creation | `boolean` | `false` |
 | `default-value` | Initial uncontrolled value, read only at creation | `DateValue \| DateValue[]` | `undefined` |
@@ -575,7 +580,7 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | `text-color` | Content text color | `string` | Theme default |
 | `time-fields` | Wheel columns and order; an explicit list controls visibility without changing format or model | `readonly TimePickerField[]`<br>`TimePickerField: 'hour' \| 'minute' \| 'second'` | Derived from format |
 | `time-zone` | IANA time zone; an invalid zone does not fall back to a valid selectable value | `string` | System local time zone |
-| `type` | Date precision; Cedar includes week/quarter, while Maple supports date/month/year | `date \| month \| year` | `date` |
+| `type` | Date precision | `date \| month \| year \| week \| quarter` | `date` |
 | `use-virtual-scroll` | Use virtual rendering for the Maple scroll viewport | `boolean` | `true` |
 | `value-format` | Serialized model format: Date, timestamp or format tokens, independent of display format | `string` | From precision/time settings |
 | `variant` | Field appearance | `filled \| outline \| standard` | `outline` |
@@ -632,7 +637,6 @@ See the complete field and panel event lists on this page.
 | `range` | Range mode of the Maple general standalone panel | `boolean` | `false` |
 | `readonly` | Readonly panel without candidate changes or commits | `boolean` | `false` |
 | `shortcuts` | Shortcuts with values or on-demand synchronous value factories, optional format/disabled | `DateShortcut[]` | `[]` |
-| `shortcuts-position` | Shortcut position | `left \| bottom \| right` | `bottom` |
 | `show-current` | Highlight the current date without changing selection or model | `boolean` | `true` |
 | `show-now-button` | Show the now action according to the actual panel range capabilities | `boolean` | `true` |
 | `show-time` | Enable time precision/selection, with visible precision controlled by format | `boolean` | `false` |
@@ -640,7 +644,7 @@ See the complete field and panel event lists on this page.
 | `time-zone` | IANA time zone; an invalid zone does not fall back to a valid selectable value | `string` | System local time zone |
 | `title-color` | Maple summary-title background, taking precedence over color | `string` | Theme default |
 | `touchable` | Maple calendar touch paging, subject to viewport mode and readonly rules | `boolean` | `true` |
-| `type` | Date precision; Cedar includes week/quarter, while Maple supports date/month/year | `date \| month \| year` | `date` |
+| `type` | Date precision | `date \| month \| year \| week \| quarter` | `date` |
 | `use-virtual-scroll` | Use virtual rendering for the Maple scroll viewport | `boolean` | `true` |
 | `value-format` | Serialized model format: Date, timestamp or format tokens, independent of display format | `string` | From precision/time settings |
 
@@ -726,7 +730,7 @@ import { Date as DateField, DatePicker, type DateProps, type DatePickerProps,
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](#/en-US/theme-provider).
+The following CSS variables support customization with [ThemeProvider](/en-US/theme-provider/).
 
 <!-- component-css-variables:start -->
 
@@ -771,7 +775,6 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-date-picker-range-disabled-background` | `var(--mp-color-fill-1)` | `background` |
 | `--mp-date-picker-range-preview-background` | `var(--mp-color-fill-2)` | `background` |
 | `--mp-date-picker-range-preview-outline` | `1px dashed var(--mp-sys-color-action-primary)` | `outline` |
-| `--mp-date-picker-shortcuts-column-width` | `128px` | `flex`, `width` |
 | `--mp-date-picker-title-background` | `var(--mp-date-picker-body-background-color)` | `background` |
 | `--mp-date-picker-title-color` | `var(--mp-color-text-1)` | `color` |
 | `--mp-date-picker-title-date-font-size` | `34px` | `font-size` |

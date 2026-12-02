@@ -41,7 +41,7 @@ test('quantity controls and asynchronous approvals work in all light and dark th
       const page = await context.newPage()
       const errors = []
       page.on('pageerror', (error) => errors.push(error.message))
-      await page.goto('http://127.0.0.1:5500/#/zh-CN/input-number')
+      await page.goto('http://127.0.0.1:5500/zh-CN/input-number/')
       await page.waitForFunction(
         (expected) =>
           getComputedStyle(document.documentElement).getPropertyValue('--mp-color-scheme').trim() === expected,

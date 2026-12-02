@@ -200,9 +200,12 @@ export default {
   // time-picker
   timePickerHint: 'انتخاب زمان',
   // time-range
+  dateRangePlaceholder: 'انتخاب بازهٔ تاریخ',
   rangeStartPlaceholder: 'انتخاب شروع',
   rangeEndPlaceholder: 'انتخاب پایان',
   timeRangeStart: 'شروع',
+  quarterRangeStart: 'سه‌ماههٔ آغاز',
+  quarterRangeEnd: 'سه‌ماههٔ پایان',
   dateRangeStart: 'تاریخ شروع',
   dateRangeEnd: 'تاریخ پایان',
   timeRangeEnd: 'پایان',

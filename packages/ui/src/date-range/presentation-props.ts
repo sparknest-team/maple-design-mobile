@@ -10,6 +10,7 @@ export type DateRangePickerType = 'year' | 'month' | 'date'
 export type DateRangePickerPresentation = 'calendar' | 'picker' | 'calendarPicker'
 
 export const props = {
+  rangeGrouping: { type: String as PropType<'endpoint' | 'part'>, default: 'part' as const },
   dateFields: datePickerFieldsProp,
   timeFields: timePickerFieldsProp,
   ...calendarViewportProps,

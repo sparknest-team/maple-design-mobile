@@ -68,7 +68,7 @@ Opening focuses the actual dialog panel. Tab/Shift+Tab cycle through available c
 
 ### Landscape safe areas
 
-Use `safe-area-inset-left` and `safe-area-inset-right` to add safe-area padding on the sides. Both default to `false`. See [SafeArea](#/en-US/safe-area) for host insets and nested containers.
+Use `safe-area-inset-left` and `safe-area-inset-right` to add safe-area padding on the sides. Both default to `false`. See [SafeArea](/en-US/safe-area/) for host insets and nested containers.
 
 ### Closing by pulling the header
 

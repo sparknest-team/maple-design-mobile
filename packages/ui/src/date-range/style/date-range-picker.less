@@ -1,4 +1,5 @@
 @import '../../_components/picker-field/style/temporal-mixins.less';
+@import '../../_components/temporal-panel/style/paired-time-wheel.less';
 .mp-date-range-picker {
   --mp-picker-background: var(--mp-date-range-picker-background);
   --mp-date-picker-body-background-color: var(--mp-date-range-picker-background);
@@ -36,6 +37,7 @@
   &__summary-time {
     .temporal-range-summary-value();
     min-height: 0;
+    white-space: nowrap;
     color: inherit;
     font-size: var(--mp-date-range-picker-value-date-font-size);
   }
@@ -68,7 +70,7 @@
   &__summary {
     cursor: pointer;
     &--active {
-      color: var(--mp-date-range-picker-value-active-color);
+      border-radius: var(--mp-sys-radius-md);
       background: var(--mp-date-range-picker-summary-active-background);
     }
   }
@@ -104,10 +106,6 @@
     border-radius: var(--mp-internal-temporal-panel-radius);
     overflow: hidden;
   }
-  &__quick-time--fields {
-    flex: 1 1 var(--mp-date-picker-panel-date-width);
-    min-width: var(--mp-date-picker-panel-date-width);
-  }
   &__quick-time-wheel {
     --mp-picker-background: var(--mp-color-fill-1);
     .temporal-wheel();
@@ -139,49 +137,12 @@
   font-size: var(--mp-sys-font-size-md);
 }
 
-.mp-date-range-picker__date-content:has(> .mp-date-range-picker__quick-time--fields)
-  > .mp-date-range-picker__date-main {
-  flex: 1 1 var(--mp-date-picker-panel-date-width);
-  min-width: ~'min(100%, var(--mp-date-picker-panel-date-width))';
-}
-
 .mp-date-range-picker {
-  &__grouping {
-    grid-column: 1 / -1;
-    display: flex;
-    justify-content: center;
-    gap: var(--mp-sys-space-2);
-    padding-bottom: var(--mp-sys-space-2);
-    button {
-      border: 0;
-      border-radius: var(--mp-sys-radius-lg);
-      padding: var(--mp-sys-space-2) var(--mp-sys-space-3);
-      background: transparent;
-      color: var(--mp-color-text-2);
-      font: inherit;
-      cursor: pointer;
-      &[aria-pressed='true'] {
-        background: var(--mp-date-range-picker-summary-active-background);
-        color: var(--mp-date-range-picker-value-active-color);
-      }
-    }
-  }
-  &__part-values,
-  &__time-label {
-    font-size: var(--mp-sys-font-size-sm);
-    color: var(--mp-color-text-2);
-  }
-  &__datetime-picker:has(> &__time-group + &__time-group) {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--mp-sys-space-2);
+  &--by-part &__datetime-picker {
+    padding-inline: 0;
   }
   &__time-group {
     min-width: 0;
-  }
-  &__time-label {
-    display: block;
-    text-align: center;
   }
 }
 
@@ -236,5 +197,33 @@
   .mp-calendar-viewport__grid button[aria-pressed='true'] .mp-calendar-viewport__day-value {
     background: var(--mp-date-calendar-selected-background);
     color: var(--mp-date-calendar-selected-color);
+  }
+}
+
+.mp-date-range-picker__summary .mp-button__content {
+  display: contents;
+}
+
+// Let the bottom sheet grow with the calendar. On short screens its popup root scrolls.
+.mp-popup--bottom:has(> .mp-field-presentation__panel .mp-date-panel__layout--range) {
+  position: relative;
+  align-self: flex-start;
+  margin-block-start: auto;
+
+  > .mp-field-presentation__panel {
+    max-height: none;
+  }
+  .mp-date-range-picker__summaries,
+  .mp-temporal-current {
+    margin-inline: var(--mp-field-presentation-padding);
+  }
+  .mp-date-range-picker__quick-time {
+    margin-inline-end: var(--mp-field-presentation-padding);
+  }
+  .mp-field-presentation__body {
+    // The range picker already supplies its own inline inset.
+    margin-inline: calc(-1 * var(--mp-field-presentation-padding));
+    max-height: none;
+    overflow: visible;
   }
 }
