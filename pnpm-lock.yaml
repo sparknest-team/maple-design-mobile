@@ -109,8 +109,8 @@ importers:
         specifier: ^1.8.2
         version: 1.8.2
       '@sparknest/ui-build-vue':
-        specifier: 1.8.2
-        version: 1.8.2(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.22.4)(typescript@7.1.0-beta)(vue@3.5.46(typescript@7.1.0-beta))(yaml@2.9.1)
+        specifier: 1.8.3
+        version: 1.8.3(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.22.4)(typescript@7.1.0-beta)(vue@3.5.46(typescript@7.1.0-beta))(yaml@2.9.1)
       '@sparknest/vuepress-plugins-vue':
         specifier: 1.8.2
         version: 1.8.2(patch_hash=c1695f7e595516dbdf58ee6e140e6347f3f22dbb858b724f80a448a2b1c69f87)(635a4abfc4a680942b7a9b0f43c451eb)
@@ -2617,6 +2617,17 @@ packages:
 
   '@sparknest/ui-build-vue@1.8.2':
     resolution: {integrity: sha512-diQhWLhJvj6OtO8W8MpFw0kUov/yNvJNrRE4MCnyHUItAG2M5bjxx2YJG6z70yP2AK+UXeE6BPMDf8sZ+hSa7Q==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    hasBin: true
+    peerDependencies:
+      typescript: 7.1.0-beta
+      vue: '>=3.2'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@sparknest/ui-build-vue@1.8.3':
+    resolution: {integrity: sha512-eahxrtZ3DbimArGfc8FNjHeDM3snAIgSw90FYrc/F48Gc3Et7eKej2DjPsd0+fbn50toyXh1zzD9sAJXqVlm3w==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
@@ -8699,6 +8710,30 @@ snapshots:
       - tsx
       - yaml
 
+  '@sparknest/ui-build-vue@1.8.3(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.22.4)(typescript@7.1.0-beta)(vue@3.5.46(typescript@7.1.0-beta))(yaml@2.9.1)':
+    dependencies:
+      '@vitejs/plugin-vue': 6.0.11(vite@8.3.8(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.22.4)(yaml@2.9.1))(vue@3.5.46(typescript@7.1.0-beta))
+      '@vitejs/plugin-vue-jsx': 5.1.6(vite@8.3.8(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.22.4)(yaml@2.9.1))(vue@3.5.46(typescript@7.1.0-beta))
+      less: 4.9.1
+      vite: 8.3.8(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.22.4)(yaml@2.9.1)
+      vue: 3.5.46(typescript@7.1.0-beta)
+      vue-compat-legacy: vue@3.2.0
+    optionalDependencies:
+      typescript: 7.1.0-beta
+    transitivePeerDependencies:
+      - '@types/node'
+      - '@vitejs/devtools'
+      - esbuild
+      - jiti
+      - sass
+      - sass-embedded
+      - stylus
+      - sugarss
+      - supports-color
+      - terser
+      - tsx
+      - yaml
+
   '@sparknest/ui-doc-preview-vue@1.8.2(vue@3.5.46(typescript@7.1.0-beta))':
     dependencies:
       vue: 3.5.46(typescript@7.1.0-beta)
@@ -9555,6 +9590,12 @@ snapshots:
       '@vue/compiler-ssr': 3.2.47
       '@vue/shared': 3.2.47
       vue: 3.2.47
+
+  '@vue/server-renderer@3.2.47(vue@3.5.46(typescript@7.1.0-beta))':
+    dependencies:
+      '@vue/compiler-ssr': 3.2.47
+      '@vue/shared': 3.2.47
+      vue: 3.5.46(typescript@7.1.0-beta)
 
   '@vue/server-renderer@3.3.13(vue@3.3.13(typescript@7.1.0-beta))':
     dependencies:
@@ -13429,7 +13470,7 @@ snapshots:
       '@vue/compiler-dom': 3.2.47
       '@vue/compiler-sfc': 3.2.47
       '@vue/runtime-dom': 3.2.47
-      '@vue/server-renderer': 3.2.47(vue@3.2.47)
+      '@vue/server-renderer': 3.2.47(vue@3.5.46(typescript@7.1.0-beta))
       '@vue/shared': 3.2.47
 
   vue@3.3.13(typescript@7.1.0-beta):
