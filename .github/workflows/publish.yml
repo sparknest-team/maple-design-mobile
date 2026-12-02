@@ -1,6 +1,9 @@
 name: Publish
 
 on:
+  pull_request:
+    branches: [main]
+    types: [closed]
   workflow_dispatch:
   repository_dispatch:
     types: [design-system-release]
@@ -13,7 +16,15 @@ permissions:
 
 jobs:
   release:
-    if: github.ref == 'refs/heads/main'
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'pull_request' ||
+       (github.event.pull_request.merged &&
+        github.event.pull_request.head.ref == 'changeset-release/main' &&
+        github.event.pull_request.head.repo.full_name == github.repository))
+    concurrency:
+      group: npm-publish-main
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     defaults:
       run:
