@@ -1,5 +1,9 @@
 # @maple-design/shared-vue
 
+## 1.6.0
+
+No changes in this release.
+
 ## 1.5.2
 
 ### Patch Changes

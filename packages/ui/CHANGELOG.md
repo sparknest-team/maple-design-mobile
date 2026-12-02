@@ -1,5 +1,18 @@
 # @maple-design/ui-vue
 
+## 1.6.0
+
+### Minor Changes
+
+- [`00915e7`](https://github.com/sparknest-team/maple-design-mobile/commit/00915e774c07486735ac2051a07835ade3e60dae) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Add week and quarter selection and endpoint and part grouping for range editors. DateRange now accepts picker options directly instead of dateRangePickerProps. On mobile, pass shortcuts to open presets from the lightning button and remove shortcutsPosition and the DateShortcutsPosition type from existing usage.
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @maple-design/icons-vue@1.6.0
+  - @maple-design/shared-vue@1.6.0
+  - @maple-design/use-vue@1.6.0
+
 ## 1.5.2
 
 ### Patch Changes
