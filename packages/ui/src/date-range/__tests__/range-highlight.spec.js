@@ -7,8 +7,9 @@ const pc = false
 async function fixture(initial = ['2026-10-19', '2026-10-22']) {
   const wrapper = mount(DateRange, {
     props: {
+      rangeGrouping: 'endpoint',
       modelValue: initial,
-      dateRangePickerProps: { defaultPickerValue: ['2026-10-01', '2026-11-01'] },
+      defaultPickerValue: ['2026-10-01', '2026-11-01'],
       editMode: 'popup',
       valueFormat: 'YYYY-MM-DD',
       ...(!pc ? { panelType: 'calendar' } : {}),

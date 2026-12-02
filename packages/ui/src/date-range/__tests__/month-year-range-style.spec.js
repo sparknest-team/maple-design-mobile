@@ -25,6 +25,7 @@ for (const type of ['month', 'year']) {
       props: {
         range: true,
         options: {
+          rangeGrouping: 'endpoint',
           type,
           modelValue: [],
           pickerValue: initial,

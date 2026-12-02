@@ -29,7 +29,7 @@ test('basic form fields fill their row in every theme, and Firefly preserves pop
       page.on('requestfailed', (request) =>
         console.log(theme, 'requestfailed:', request.url(), request.failure()?.errorText),
       )
-      await page.goto('http://127.0.0.1:5500/#/zh-CN/form')
+      await page.goto('http://127.0.0.1:5500/zh-CN/form/')
       await page.waitForFunction(
         (expected) =>
           getComputedStyle(document.documentElement).getPropertyValue('--mp-color-scheme').trim() === expected,
@@ -73,7 +73,7 @@ test('basic form fields fill their row in every theme, and Firefly preserves pop
         .waitFor()
       if (theme.startsWith('firefly')) {
         await page.screenshot({ path: `${output}/${theme}-form.png` })
-        await page.goto('http://127.0.0.1:5500/#/zh-CN/popover')
+        await page.goto('http://127.0.0.1:5500/zh-CN/popover/')
         await page.getByRole('button', { name: '基本使用', exact: true }).first().click()
         const popover = page.locator('.mp-popover__content').filter({ visible: true }).first()
         await popover.waitFor()

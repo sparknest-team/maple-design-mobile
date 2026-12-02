@@ -51,7 +51,7 @@ test('eight themes: selection, temporal, choice, switch and upload variants/stat
       const page = await context.newPage()
       const errors = []
       page.on('pageerror', (error) => errors.push(error.message))
-      await page.goto('http://127.0.0.1:5500/#/zh-CN/themes')
+      await page.goto('http://127.0.0.1:5500/zh-CN/themes/')
       const demo = page.locator('.form-state-demo')
       await demo.waitFor()
       assert.equal(
@@ -316,7 +316,7 @@ test('eight themes upload captions and compact Switch variants', { timeout: 1200
         localStorage.setItem('MAPLE_V3_THEME_DEMO', theme)
       }, theme)
       const page = await context.newPage()
-      await page.goto('http://127.0.0.1:5500/#/zh-CN/themes')
+      await page.goto('http://127.0.0.1:5500/zh-CN/themes/')
       const demo = page.locator('.form-state-demo').first()
       await demo.waitFor()
       const roundedSwitch = demo.getByRole('switch', { name: '状态开关 round', exact: true })

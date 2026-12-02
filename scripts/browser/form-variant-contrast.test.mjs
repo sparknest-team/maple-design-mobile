@@ -54,7 +54,7 @@ test(
         const page = await context.newPage()
         const errors = []
         page.on('pageerror', (error) => errors.push(error.message))
-        await page.goto('http://127.0.0.1:5500/#/zh-CN/themes')
+        await page.goto('http://127.0.0.1:5500/zh-CN/themes/')
         const form = page.locator('.theme-form-preview').first()
         await form.waitFor()
         assert.equal(

@@ -361,7 +361,7 @@ type PanelActionsScope = { confirm: () => boolean; canConfirm: boolean; value: T
 
 ### Empty values and reading placeholders
 
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](#/en-US/emptyValues).
+`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en-US/emptyValues/).
 
 | Prop | Type | Default and scope |
 | ------------ | ------------------ | ----------------------------------------------------- |
@@ -544,7 +544,7 @@ import { Time, TimePicker, type TimeProps, type TimeEmits,
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](#/en-US/theme-provider).
+The following CSS variables support customization with [ThemeProvider](/en-US/theme-provider/).
 
 <!-- component-css-variables:start -->
 
@@ -565,7 +565,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-time-picker-font-size` | `var(--mp-font-size-md)` | `font-size` |
 | `--mp-time-picker-min-width` | `290px` | `min-width` |
 | `--mp-time-popover-gap` | `32px` | `max-height`, `max-width` |
-| `--mp-time-popover-max-height` | `calc(50dvh - var(--mp-time-popover-gap))` | `max-height` |
+| `--mp-time-popover-max-height` | `calc(100dvh - var(--mp-time-popover-gap))` | `max-height` |
 | `--mp-time-popover-width` | `320px` | `width` |
 | `--mp-time-title-font-size` | `var(--mp-picker-title-font-size, 16px)` | `font-size` |
 | `--mp-time-title-text-color` | `var(--mp-picker-title-text-color, #555)` | `color` |

@@ -12,6 +12,6 @@ Check package versions and release notes before upgrading. Review affected props
 2. Update affected props, events, types and theme variables.
 3. Update the lockfile and verify builds and critical interactions before releasing your application.
 
-[LLM documentation](#/en-US/llms) · [Cedar](https://cedar.show) · [Maple](https://maple.show)
+[LLM documentation](/en-US/llms/) · [Cedar](https://cedar.show) · [Maple](https://maple.show)
 
 <!-- @include: ../CHANGELOG.md{3-} -->

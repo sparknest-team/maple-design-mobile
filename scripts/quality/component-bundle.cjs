@@ -251,6 +251,13 @@ const sourceAliasesPlugin = {
         `${name} must ${name === 'date-range' ? 'retain' : 'not bundle'} the dedicated range renderer`,
       )
     }
+    if (name === 'time' || name === 'time-range') {
+      const otherPicker = name === 'time' ? '/time-range/TimeRangePicker.vue' : '/time/TimePicker.vue'
+      assert.ok(
+        !inc.some(([file]) => file.replaceAll('\\', '/').endsWith(otherPicker)),
+        name + ' retained the other field’s picker',
+      )
+    }
     if (['input', 'input-number', 'textarea', 'auto-complete', 'search', 'time', 'time-range'].includes(name)) {
       assert.ok(
         !inc.some(([file]) => file.replace(/\\/g, '/').endsWith('/field-decorator/index.ts')),

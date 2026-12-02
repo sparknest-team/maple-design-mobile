@@ -473,7 +473,7 @@ Use edit-mode for editing presentation and read-pretty for reading state. The in
 
 ### Empty values and reading placeholders
 
-Form / FormItem provide empty recognition through `empty-values`; each field defines clear output with its own `empty-value`. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](#/en-US/emptyValues).
+Form / FormItem provide empty recognition through `empty-values`; each field defines clear output with its own `empty-value`. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en-US/emptyValues/).
 
 | Prop | Type | Default and scope |
 | ------------ | ------------------ | ----------------------------------------------------- |
@@ -642,7 +642,7 @@ import type {
 } from '@maple-design/ui-vue'
 ```
 
-The section API is documented in [Section](#/en-US/section).
+The section API is documented in [Section](/en-US/section/).
 
 ## CSS Variables
 

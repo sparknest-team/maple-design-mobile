@@ -64,6 +64,7 @@ for (const showTime of [false, true]) {
   it(`range summary returns to the selected endpoint without selecting a value (showTime=${showTime})`, async () => {
     const wrapper = mount(DateRangePicker, {
       props: {
+        rangeGrouping: 'endpoint',
         showTime,
         modelValue: showTime ? ['2026-10-19 09:30:00', '2026-10-25 18:00:00'] : ['2026-10-19', '2026-10-25'],
       },

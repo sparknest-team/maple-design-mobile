@@ -9,6 +9,7 @@ import type { TimeValue } from '../time/time-value'
 export type TimeRangePickerPresentation = 'picker'
 
 export const props = {
+  rangeGrouping: { type: String as PropType<'endpoint' | 'part'>, default: 'part' as const },
   timeFields: timePickerFieldsProp,
   /** 隐藏禁用的时间选项。 */
   hideDisabledOptions: Boolean,

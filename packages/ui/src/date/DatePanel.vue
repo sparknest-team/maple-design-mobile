@@ -3,42 +3,32 @@
     :class="
       classes(
         n('layout'),
-        n(`layout--${options.shortcutsPosition ?? 'bottom'}`),
         [Boolean(hostActions), n('layout--embedded')],
         [!hostActions, n('layout--standalone')],
         [isRange, n('layout--range')],
         [options.showTime, n('layout--time')],
         [String(options.type) === 'week', n('layout--week')],
-        [
-          Boolean(options.shortcuts?.length) && (options.shortcutsPosition ?? 'bottom') !== 'bottom',
-          n('layout--side-shortcuts'),
-        ],
       )
     "
   >
-    <DateShortcuts
-      v-if="options.shortcuts?.length && !quick.enabled.value"
-      :shortcuts="options.shortcuts"
-      :position="options.shortcutsPosition ?? 'bottom'"
-      :blocked="blocked"
-      @choose="tools.choose"
-      @preview="tools.preview"
-    />
     <div :class="n('main')">
       <DatePanelContent
         v-bind="$attrs"
-        :endpoint-editor="endpointEditor"
         :options="options"
         :range="isRange"
         :value="tools.displayValue.value"
         :picker-value="tools.pickerValue.value"
         :can-confirm="selection.canConfirm.value"
         @navigate="tools.navigate"
-        @select="select"
+        @select="selectInteraction"
         @confirm="confirm()"
       >
         <template v-for="name in forwardedSlots" #[name]="scope"><slot :name="name" v-bind="scope || {}" /></template>
       </DatePanelContent>
+      <div v-if="options.type === 'quarter' && $slots.extra" :class="n('quarter-extra')">
+        <slot name="extra" />
+      </div>
+      <slot v-else name="extra" />
       <p v-if="orderError && !feedbackHosted" :class="n('order-error')" role="alert">{{ orderError }}</p>
       <DatePanelActions
         v-if="!hostActions"
@@ -67,10 +57,10 @@ import { createNamespace } from '../utils/components'
 import { resolveEmptyValue } from '../utils/empty-value'
 import { currentDateValue, provideDateCurrent } from './date-current'
 import { provideDateLocale, scopeDateOptions } from './date-locale'
-import { isDateEndpointSelectionValid } from './date-rules'
+import { isDateEndpointSelectionValid, isDateSelectionValid } from './date-rules'
 import { dateEventPayload, outputDateValue, parseDateValue } from './date-value'
 import DatePanelActions from './DatePanelActions.vue'
-import DateShortcuts from './DateShortcuts.vue'
+import { normalizeDateRange } from './normalize-date-range'
 import type { DatePanelOptions } from './panel-state'
 import { simultaneousDateLayout } from './presentation/calendar-layout'
 import DatePanelContent from './presentation/DatePanelContent.vue'
@@ -108,7 +98,7 @@ provideDateLocale(() => options.value)
 const hostActions = inject(editorAuxiliaryActions, undefined)
 provide(simultaneousDateLayout, !hostActions)
 const slots = useSlots()
-const forwardedSlots = computed(() => Object.keys(slots).filter((name) => name !== 'actions'))
+const forwardedSlots = computed(() => Object.keys(slots).filter((name) => name !== 'actions' && name !== 'extra'))
 const rangeIndex = provideRangePanel()
 if (props.endpointEditor) {
   // A new field editor session always starts at the first editable endpoint.
@@ -165,7 +155,14 @@ const selection = useDateSelection({
   },
 })
 function initializeWheelDraft() {
-  if (options.value.presentation !== 'picker' || options.value.multiple || blocked.value) {
+  if (
+    options.value.type === 'week' ||
+    options.value.type === 'quarter' ||
+    options.value.presentation !== 'picker' ||
+    (isRange.value && options.value.rangeGrouping !== 'endpoint') ||
+    options.value.multiple ||
+    blocked.value
+  ) {
     return
   }
   const next = dateWheelDraft(selection.draft.value, options.value, isRange.value)
@@ -202,7 +199,7 @@ const tools = useDatePanelTools({
   blocked: () => blocked.value,
   valid: selection.valid,
   select: (value) => {
-    if (props.endpointEditor && Array.isArray(value)) {
+    if (props.endpointEditor && options.value.rangeGrouping === 'endpoint' && Array.isArray(value)) {
       const next = Array.isArray(selection.draft.value) ? [...selection.draft.value] : [undefined, undefined]
       next[activeIndex.value] = value[activeIndex.value]
       return selection.select(next, options.value.disableConfirm !== false && !quick.pending.value)
@@ -224,12 +221,31 @@ function select(value: Date | string | number | (Date | string | number | null |
   return selection.select(value, options.value.disableConfirm !== false && !quick.pending.value)
 }
 
+function selectInteraction(value: DatePanelOptions['modelValue'], part?: 'date' | 'time') {
+  const { exchangeTime, disabled } = options.value
+  const locked = Array.isArray(disabled) && disabled.some(Boolean)
+  if ((!part && exchangeTime === undefined) || locked || !reversed(value)) {
+    return select(value)
+  }
+  const previousIndex = activeIndex.value
+  const sorted = normalizeDateRange(value, { ...options.value, exchangeTime: exchangeTime ?? part !== 'date' })
+  const accepted = select(sorted)
+  if (accepted && part && !reversed(sorted)) {
+    rangeIndex.value = 1 - previousIndex
+  }
+  return accepted
+}
+
 const quick = useRangeQuickSelection(
   options,
-  computed(() => isRange.value && !props.endpointEditor),
+  computed(
+    () => isRange.value && !props.endpointEditor && options.value.type !== 'week' && options.value.type !== 'quarter',
+  ),
   blocked,
   selection,
-  () => tools.endPreview(),
+  tools.endPreview,
+  tools.preview,
+  (candidate) => isDateSelectionValid(candidate, options.value, isRange.value, Boolean(options.value.multiple)),
   (shortcut) => emit('select-shortcut', shortcut),
 )
 const showNow = computed(() => !options.value.multiple && options.value.showNowButton !== false)
@@ -259,6 +275,7 @@ function selectNow() {
   if (!showNow.value || nowDisabled.value) {
     return false
   }
+  quick.open.value = false
   quick.pending.value = true
   const candidate = nowCandidate()
   const index = activeIndex.value
@@ -266,7 +283,7 @@ function selectNow() {
   if (selected) {
     const current = Array.isArray(candidate) ? candidate[index] : candidate
     const date = parseDateValue(current, options.value)!
-    const unit = options.value.type === 'year' || options.value.type === 'month' ? 'year' : 'month'
+    const unit = ['year', 'month', 'quarter'].includes(options.value.type ?? '') ? 'year' : 'month'
     const viewport = isRange.value
       ? [
           outputDateValue(date.startOf(unit).toDate(), options.value),

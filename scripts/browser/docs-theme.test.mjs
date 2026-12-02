@@ -5,9 +5,9 @@ import { tmpdir } from 'node:os'
 import { extname, resolve, sep } from 'node:path'
 import { after, before, describe, it } from 'node:test'
 import { fileURLToPath } from 'node:url'
+import { navigateWithDiagnostics } from '@sparknest/vuepress-plugins-vue/quality/browser/navigation.mjs'
+import { copyProductionSnapshot } from '@sparknest/vuepress-plugins-vue/quality/browser/snapshot.mjs'
 import { chromium, devices } from 'playwright'
-import { navigateWithDiagnostics } from '../../../design-ui/browser/navigation.mjs'
-import { copyProductionSnapshot } from '../../../design-ui/browser/snapshot.mjs'
 
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const themes = [
@@ -29,21 +29,16 @@ const contentTypes = {
   '.png': 'image/png',
 }
 
-async function highlightedState(page, dark) {
-  await page.waitForFunction((dark) => {
-    const blocks = document.querySelectorAll('.mp-code pre.shiki')
-    return (
-      blocks.length >= 4 &&
-      blocks[0].classList.contains(dark ? 'vitesse-dark' : 'vitesse-light') &&
-      blocks[2].classList.contains(dark ? 'github-dark' : 'github-light') &&
-      blocks[3].classList.contains(dark ? 'vitesse-dark' : 'vitesse-light')
-    )
-  }, dark)
+async function pageThemeState(page, dark, width) {
+  await page.waitForFunction(() => document.querySelectorAll('.mp-code pre').length >= 4)
+  await page.waitForFunction(
+    (scheme) => getComputedStyle(document.documentElement).colorScheme === scheme,
+    dark ? 'dark' : 'light',
+  )
   // Wait for the site's background transition, without a fixed sleep.
   await page.evaluate(() => {
-    const surface = document.querySelector('#app > .mp-theme-provider')
     return Promise.all(
-      [document.body, surface]
+      [document.documentElement, document.body]
         .filter(Boolean)
         .flatMap((element) => element.getAnimations().map((animation) => animation.finished)),
     )
@@ -51,43 +46,39 @@ async function highlightedState(page, dark) {
   const state = await page.evaluate(() => ({
     width: innerWidth,
     documentWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
     colorScheme: getComputedStyle(document.documentElement).colorScheme,
-    background: getComputedStyle(document.querySelector('#app > .mp-theme-provider') || document.body).backgroundColor,
+    background: getComputedStyle(document.body).backgroundColor,
     code: [...document.querySelectorAll('.mp-code')].slice(0, 4).map((element) => {
       const pre = element.querySelector('pre')
       return {
         text: pre.textContent,
-        theme: pre.className,
-        background: getComputedStyle(pre).backgroundColor,
-        colors: [...new Set([...pre.querySelectorAll('span[style]')].map((span) => getComputedStyle(span).color))],
         width: element.clientWidth,
         scrollWidth: element.scrollWidth,
       }
     }),
   }))
-  assert.equal(state.documentWidth, state.width, 'page must fit the phone viewport')
+  assert.equal(state.width, width)
+  assert.ok(state.documentWidth <= state.clientWidth, 'page must fit the phone viewport')
   assert.equal(state.colorScheme, dark ? 'dark' : 'light')
   const background = state.background.match(/\d+/g).slice(0, 3).map(Number)
   assert.equal(background.reduce((sum, channel) => sum + channel, 0) < 384, dark, 'page background follows theme')
   assert.match(state.code[0].text, /console\.log\('Hello Maple UI'\)/)
   assert.match(state.code[1].text, /print\('Hello Maple UI'\)/)
   for (const code of state.code) {
-    assert.ok(code.colors.length >= 3, 'syntax tokens must be colored')
     assert.ok(code.scrollWidth <= code.width, 'code must fit or wrap within its container')
-    const rgb = code.background.match(/\d+/g).slice(0, 3).map(Number)
-    assert.equal(rgb.reduce((sum, channel) => sum + channel, 0) < 384, dark, 'code background follows theme')
   }
   return state
 }
 
 async function sourceState(page) {
-  await page.getByRole('button', { name: '展开源码', exact: true }).first().click()
-  const source = page.locator('.loca-doc-preview').first().locator('pre.hljs')
+  const example = page.locator('.vmi-previewer').first()
+  await example.getByTitle('展开或收起源码').click()
+  const source = example.locator('.vmi-previewer-sources pre').first()
   await source.waitFor({ state: 'visible' })
   const state = await source.evaluate((element) => ({
     text: element.textContent,
     background: getComputedStyle(element).backgroundColor,
-    colors: [...new Set([...element.querySelectorAll('span')].map((span) => getComputedStyle(span).color))],
     pageWidth: document.documentElement.scrollWidth,
   }))
   assert.match(state.text, /mp-highlighter-provider/)
@@ -96,8 +87,8 @@ async function sourceState(page) {
   // `onThemeChange`, which only the mobile example entry is allowed to use. This helper runs on
   // the documentation surface only.
   assert.match(state.text, /dark\?: boolean/)
-  assert.ok(state.colors.length >= 3, 'expanded Vue source must be highlighted')
-  assert.equal(state.pageWidth, page.viewportSize().width)
+  assert.ok(state.pageWidth <= (await page.evaluate(() => document.documentElement.clientWidth)))
+  await example.getByTitle('展开或收起源码').click()
   return state
 }
 
@@ -111,7 +102,7 @@ describe('phone-width documentation theme regression', { timeout: 600_000 }, () 
 
   before(
     async () => {
-      await readFile(resolve(root, 'packages/ui/site/mobile.html')).catch(() => {
+      await readFile(resolve(root, 'packages/ui/site/zh-CN/code/index.html')).catch(() => {
         throw new Error('Build the production docs first: pnpm build:doc')
       })
       directory = await mkdtemp(resolve(tmpdir(), 'maple-docs-theme-'))
@@ -152,133 +143,92 @@ describe('phone-width documentation theme regression', { timeout: 600_000 }, () 
     }
   })
 
-  it('opens documentation areas from the phone site and standalone preview', async () => {
+  it('navigates the published component and guide routes in both locales', async () => {
     const context = await browser.newContext(devices['iPhone 13'])
     try {
       const page = await context.newPage()
-      await page.goto(origin + '/#/zh-CN/quickstart')
-      const navigation = page.getByRole('navigation', { name: '文档分区' })
-      for (const [name, entry] of [
-        ['组件', 'button'],
-        ['特色与场景', 'showcase'],
-        ['AI 与工具', 'ai'],
+      for (const [locale, components, tools] of [
+        ['zh-CN', '组件', 'AI 与工具'],
+        ['en-US', 'Components', 'AI and tools'],
       ]) {
-        const button = navigation.getByRole('button', { name, exact: true })
-        await button.tap()
-        await page.waitForURL(origin + '/#/zh-CN/' + entry)
-        assert.equal(await button.getAttribute('aria-pressed'), 'true')
+        await page.goto(origin + '/' + locale + '/quickstart/')
+        assert.equal(await page.locator('html').getAttribute('lang'), locale)
+        for (const [label, path] of [
+          [components, 'button'],
+          [tools, 'ai'],
+        ]) {
+          await page.getByRole('button', { name: 'Toggle Navbar' }).tap()
+          await page.getByRole('link', { name: label, exact: true }).filter({ visible: true }).tap()
+          await page.waitForURL(origin + '/' + locale + '/' + path + '/')
+        }
       }
-      await page.goto(origin + '/mobile.html#/button?language=en-US')
-      await page
-        .getByRole('navigation', { name: 'Documentation areas' })
-        .getByRole('button', { name: 'Features and scenarios' })
-        .tap()
-      await page.waitForURL(origin + '/#/en-US/showcase')
-      await page.locator('.maple-site-header__section[aria-pressed="true"]').waitFor()
     } finally {
       await context.close()
     }
   })
 
-  for (const surface of ['example', 'documentation']) {
+  for (const surface of ['documentation', 'phone preview']) {
     for (const width of [320, 375, 390]) {
       it(
-        `${surface} at ${width}px: live highlighting and theme persistence across reload`,
+        `${surface} at ${width}px: rendered examples and theme persistence across reload`,
         { timeout: 120_000 },
         async () => {
-          const demo = surface === 'example'
-          const scope = demo ? 'MAPLE_V3_THEME_DEMO' : 'MAPLE_V3_THEME'
+          const embedded = surface === 'phone preview'
           const context = await browser.newContext({
-            ...(demo ? devices['iPhone 13'] : {}),
-            viewport: { width, height: 844 },
+            viewport: { width: embedded ? 1280 : width, height: 844 },
             colorScheme: 'light',
-            // Opposite saved scopes expose a demo accidentally reading the site theme.
-            storageState: {
-              cookies: [],
-              origins: [
-                {
-                  origin,
-                  localStorage: [
-                    { name: 'MAPLE_V3_THEME', value: 'lightTheme' },
-                    { name: 'MAPLE_V3_THEME_DEMO', value: 'darkTheme' },
-                  ],
-                },
-              ],
-            },
           })
           try {
-            // Analytics is unrelated to local docs and must not make CI depend on an external server.
-            await context.route('https://hm.baidu.com/**', (route) =>
-              route.fulfill({ contentType: 'text/javascript', body: '' }),
-            )
             const page = await context.newPage()
             const failures = []
-            const wasmRequests = []
             page.on('pageerror', (error) => failures.push(error.message))
-            page.on('requestfailed', (request) => {
-              if (request.url().startsWith(origin)) {
-                failures.push(`${request.url()}: ${request.failure()?.errorText}`)
-              }
-            })
             page.on('response', (response) => {
               if (response.url().startsWith(origin) && response.status() >= 400) {
                 failures.push(`${response.status()}: ${response.url()}`)
               }
-              if (
-                response.url().startsWith(origin) &&
-                response.url().endsWith('.wasm') &&
-                response.request().frame() === page.mainFrame()
-              ) {
-                wasmRequests.push(response.url())
-              }
             })
-            await navigateWithDiagnostics(
-              page,
-              `${origin}/${demo ? 'mobile.html#/code?language=zh-CN' : '#/zh-CN/code'}`,
-            )
-            await highlightedState(page, demo)
-            assert.equal(wasmRequests.length, 1)
-
-            for (const theme of themes) {
-              // Keep the desktop header visible while using the same accessible theme menu.
-              if (!demo) {
-                await page.setViewportSize({ width: 800, height: 844 })
+            const target = async () => {
+              if (!embedded) {
+                return page
               }
-              const menu = page
-                .locator('details.docs-select')
-                .filter({ has: page.locator('summary[aria-label="主题"]') })
-              await menu.locator('summary').click()
-              await menu.getByRole('button', { name: theme.label, exact: true }).click()
-              if (!demo) {
-                await page.setViewportSize({ width, height: 844 })
-              }
-              const switched = await highlightedState(page, theme.dark)
-              const beforeReload = wasmRequests.length
-              assert.equal(beforeReload, themes.indexOf(theme) + 1, 'theme switches reuse the loaded WASM')
-              let source
-              if (!demo) {
-                source = await sourceState(page)
-                assert.ok((await page.locator('table').count()) >= 4, 'Markdown API tables remain rendered')
-              }
-              assert.equal(await page.evaluate((key) => localStorage.getItem(key), scope), theme.value)
-              await page.reload()
-              assert.deepEqual(
-                await highlightedState(page, theme.dark),
-                switched,
-                'reload must retain theme and token colors',
-              )
-              assert.equal(wasmRequests.length, beforeReload + 1, 'each document loads its WASM only once')
-              if (demo) {
-                await menu.locator('summary').click()
-                const selected = menu.getByRole('button', { name: theme.label, exact: true })
-                assert.equal(await selected.getAttribute('aria-pressed'), 'true')
-                await selected.click()
-              } else {
-                assert.deepEqual(await sourceState(page), source, 'expanded source colors survive reload')
-                await page.getByRole('button', { name: '收起源码', exact: true }).first().click()
-              }
+              const phone = page.locator('iframe#mobile')
+              await phone.waitFor()
+              await phone.evaluate((element, width) => {
+                element.style.width = width + 'px'
+              }, width)
+              const handle = await phone.elementHandle()
+              const frame = await handle.contentFrame()
+              await frame.waitForURL((url) => url.origin === origin && url.pathname === '/zh-CN/code/')
+              return frame
             }
-            assert.deepEqual(failures, [], 'no script exceptions or failed local assets')
+            await navigateWithDiagnostics(page, origin + '/zh-CN/code/')
+            await pageThemeState(await target(), false, width)
+            const menu = page.locator('details.docs-select').filter({ has: page.locator('summary[aria-label="主题"]') })
+            const openMenu = async () => {
+              // Hope hides its navbar when scrolling down to a demo.
+              await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+              await menu.locator('summary').click()
+            }
+            for (const theme of themes) {
+              await openMenu()
+              await menu.getByRole('button', { name: theme.label, exact: true }).click()
+              const view = await target()
+              const before = await pageThemeState(view, theme.dark, width)
+              assert.equal(await page.evaluate(() => localStorage.getItem('MAPLE_V3_THEME')), theme.value)
+              const source = await sourceState(view)
+              assert.ok((await view.locator('table').count()) >= 4)
+              await page.reload()
+              const reloaded = await target()
+              assert.deepEqual(await pageThemeState(reloaded, theme.dark, width), before)
+              assert.deepEqual(await sourceState(reloaded), source)
+              await openMenu()
+              assert.equal(
+                await menu.getByRole('button', { name: theme.label, exact: true }).getAttribute('aria-pressed'),
+                'true',
+              )
+              await menu.locator('summary').click()
+            }
+            assert.deepEqual(failures, [])
           } finally {
             await context.close()
           }

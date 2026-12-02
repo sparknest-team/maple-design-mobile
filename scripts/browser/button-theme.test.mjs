@@ -5,8 +5,8 @@ import { tmpdir } from 'node:os'
 import { extname, resolve, sep } from 'node:path'
 import { after, before, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
+import { copyProductionSnapshot } from '@sparknest/vuepress-plugins-vue/quality/browser/snapshot.mjs'
 import { chromium } from 'playwright'
-import { copyProductionSnapshot } from '../../../design-ui/browser/snapshot.mjs'
 
 const root = fileURLToPath(new URL('../../', import.meta.url))
 let browser
@@ -177,7 +177,7 @@ for (const mode of ['light', 'dark']) {
         const page = await context.newPage()
         const errors = []
         page.on('pageerror', (error) => errors.push(error.message))
-        await page.goto(origin + '/#/zh-CN/button')
+        await page.goto(origin + '/zh-CN/button/')
         const selector = page.getByRole('radiogroup', { name: 'Button variant', exact: true })
         await selector.waitFor()
         await page.addStyleTag(disableTransitions)
@@ -215,11 +215,11 @@ for (const mode of ['light', 'dark']) {
             })
           }
         }
-        await page.goto(origin + '/#/zh-CN/showcaseForms')
+        await page.goto(origin + '/zh-CN/showcaseForms/')
         const step = page.locator('.workflow-demo__steps [aria-current]').first()
         await step.waitFor()
         results.push({ status: 'workflow-step', checkContrast: true, ...(await step.evaluate(sample)) })
-        await page.goto(origin + '/#/zh-CN/themes')
+        await page.goto(origin + '/zh-CN/themes/')
         // Start this visual audit in the requested documentation section after
         // leaving the form showcase, rather than sampling the previous route.
         await page.reload()
@@ -325,10 +325,10 @@ test('the local Firefly role example does not change any other page theme', { ti
             ),
           )
         })
-      await page.goto(origin + '/#/zh-CN/button')
+      await page.goto(origin + '/zh-CN/button/')
       await page.getByRole('radiogroup', { name: 'Button variant', exact: true }).waitFor()
       const before = await rootRoles()
-      await page.goto(origin + '/#/zh-CN/themes')
+      await page.goto(origin + '/zh-CN/themes/')
       await page.locator('.firefly-interactions').waitFor()
       assert.deepEqual(await rootRoles(), before, theme)
     } finally {

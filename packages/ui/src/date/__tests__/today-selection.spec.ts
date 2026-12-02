@@ -17,6 +17,7 @@ for (const mode of ['standalone', 'direct', 'popup'] as const) {
         mode === 'standalone' ? (range ? DateRangePicker : DatePicker) : range ? DateRange : DateField,
         {
           props: {
+            ...(range ? { rangeGrouping: 'endpoint' as const } : {}),
             modelValue: range ? [] : undefined,
             disableConfirm: false,
             ...(mode === 'standalone'

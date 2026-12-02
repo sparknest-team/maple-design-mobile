@@ -64,11 +64,12 @@ for (const [Field, Panel, props, selector] of cases) {
   for (const editMode of ['direct', 'popup', 'standalone']) {
     it(`${Field.name} ${props.type ?? props.format ?? (props.showTime ? 'datetime' : 'default')} ${props.panelType ?? 'default'} seconds=${props.timeFields?.includes('second') ?? true} ${editMode} keeps only date-range summaries and matching column labels`, async () => {
       const { panelType, ...panelOptions } = props
+      const grouping = Field === DateRange ? { rangeGrouping: 'endpoint' } : {}
       const wrapper = mount(editMode === 'standalone' ? Panel : Field, {
         props:
           editMode === 'standalone'
-            ? { ...panelOptions, ...(panelType ? { editMode: panelType } : {}) }
-            : { ...props, editMode, open: true },
+            ? { ...panelOptions, ...grouping, ...(panelType ? { editMode: panelType } : {}) }
+            : { ...props, ...grouping, editMode, open: true },
         global: { stubs },
       })
       try {

@@ -17,7 +17,9 @@ const chooseDay = (wrapper, day) =>
 
 it('uses the calendar by default and switches the endpoint without selecting a value', async () => {
   expect(DateRange.props.panelType.default).toBe('calendar')
-  const wrapper = mount(DateRangePicker, { props: { modelValue: ['2026-10-20', '2026-10-25'] } })
+  const wrapper = mount(DateRangePicker, {
+    props: { rangeGrouping: 'endpoint', modelValue: ['2026-10-20', '2026-10-25'] },
+  })
   try {
     expect(wrapper.find('.mp-date-range-picker__quick-time').exists()).toBe(false)
     expect(wrapper.find('.mp-date-range-picker__view-toggle').exists()).toBe(false)
@@ -33,7 +35,7 @@ it('uses the calendar by default and switches the endpoint without selecting a v
 })
 
 it('shows 48 half-hour quick options without rounding the model on opening', async () => {
-  const wrapper = mount(DateRangePicker, { props: { modelValue: initial, showTime: true } })
+  const wrapper = mount(DateRangePicker, { props: { rangeGrouping: 'endpoint', modelValue: initial, showTime: true } })
   try {
     const quick = picker(wrapper, '.mp-date-range-picker__quick-time')
     expect(quick.props('columns')[0]).toHaveLength(48)
@@ -60,6 +62,7 @@ for (const useSeconds of [false, true]) {
     const value = useSeconds ? initial : initial.map((part) => part.slice(0, 16))
     const wrapper = mount(DateRangePicker, {
       props: {
+        rangeGrouping: 'endpoint',
         modelValue: value,
         showTime: true,
         timeFields: useSeconds ? ['hour', 'minute', 'second'] : ['hour', 'minute'],
@@ -97,6 +100,7 @@ for (const useSeconds of [false, true]) {
 it('applies endpoint time rules to quick options and keeps a locked endpoint unchanged', async () => {
   const wrapper = mount(DateRangePicker, {
     props: {
+      rangeGrouping: 'endpoint',
       modelValue: initial,
       showTime: true,
 
@@ -123,7 +127,9 @@ it('applies endpoint time rules to quick options and keeps a locked endpoint unc
 })
 
 it('keeps an incomplete date range as a draft until the other endpoint is chosen', async () => {
-  const wrapper = mount(DateRangePicker, { props: { modelValue: [], pickerValue: ['2026-10-01', '2026-11-01'] } })
+  const wrapper = mount(DateRangePicker, {
+    props: { rangeGrouping: 'endpoint', modelValue: [], pickerValue: ['2026-10-01', '2026-11-01'] },
+  })
   try {
     await chooseDay(wrapper, 20)
     expect(wrapper.emitted('update:modelValue')).toBeUndefined()
@@ -143,7 +149,9 @@ for (const [type, value, parts, expected] of [
   ['date', ['2026-10-20', '2026-10-25'], ['2026', '10', '26'], ['2026-10-20', '2026-10-26']],
 ]) {
   it(`keeps the selected ${type} endpoint connected to the column picker`, async () => {
-    const wrapper = mount(DateRangePicker, { props: { type, modelValue: value, presentation: 'picker' } })
+    const wrapper = mount(DateRangePicker, {
+      props: { rangeGrouping: 'endpoint', type, modelValue: value, presentation: 'picker' },
+    })
     try {
       await summary(wrapper, 1).trigger('click')
       const wheel = picker(wrapper, '.mp-date-range-picker__date-main')
@@ -158,13 +166,34 @@ for (const [type, value, parts, expected] of [
 }
 
 it('returns to the calendar when time support is disabled while editing time', async () => {
-  const wrapper = mount(DateRangePicker, { props: { modelValue: initial, showTime: true } })
+  const wrapper = mount(DateRangePicker, { props: { rangeGrouping: 'endpoint', modelValue: initial, showTime: true } })
   try {
     await toggle(wrapper).trigger('click')
     await wrapper.setProps({ showTime: false, modelValue: initial.map((value) => value.slice(0, 10)) })
     expect(wrapper.get('.mp-date-picker__body').isVisible()).toBe(true)
     expect(wrapper.find('.mp-date-range-picker__view-toggle').exists()).toBe(false)
     expect(wrapper.find('.mp-date-range-picker__quick-time').exists()).toBe(false)
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+  } finally {
+    wrapper.unmount()
+  }
+})
+
+it('applies a tap on the centered half-hour without waiting for a wheel transition', async () => {
+  const wrapper = mount(DateRangePicker, {
+    props: {
+      rangeGrouping: 'endpoint',
+      showTime: true,
+      disableConfirm: false,
+      modelValue: ['2026-12-02 23:03:00', '2026-12-03 09:00:00'],
+    },
+  })
+  try {
+    const option = wrapper.get('.mp-date-range-picker__quick-time [aria-selected="true"]')
+    expect(option.text()).toBe('23:00')
+    expect(wrapper.emitted('select')).toBeUndefined()
+    await option.trigger('click')
+    expect(wrapper.emitted('select').at(-1)[0]).toEqual(['2026-12-02 23:00:00', '2026-12-03 09:00:00'])
     expect(wrapper.emitted('update:modelValue')).toBeUndefined()
   } finally {
     wrapper.unmount()

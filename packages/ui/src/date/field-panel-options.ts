@@ -30,12 +30,7 @@ export function dateFieldPanelOptions(
   options: DateFieldProps,
   range: boolean,
 ): DatePanelOptions & Record<string, unknown> {
-  const nested =
-    range && 'dateRangePickerProps' in options
-      ? options.dateRangePickerProps
-      : 'datePickerProps' in options
-        ? options.datePickerProps
-        : undefined
+  const nested = !range && 'datePickerProps' in options ? options.datePickerProps : undefined
   const presentation = datePresentationOptions(nested)
   const nestedOptions = Object.fromEntries(
     ['datePickerProps', 'pickerProps'].map((key) => {
@@ -45,7 +40,11 @@ export function dateFieldPanelOptions(
   )
   return {
     ...presentation,
-    ...Object.fromEntries(Object.entries(options).filter(([key]) => !fieldOnly.has(key))),
+    ...Object.fromEntries(
+      Object.entries(options).filter(
+        ([key, value]) => !fieldOnly.has(key) && (key !== 'shortcuts' || value !== undefined),
+      ),
+    ),
     ...nestedOptions,
     ...((options as Record<string, any>).panelType ? { presentation: (options as Record<string, any>).panelType } : {}),
   }

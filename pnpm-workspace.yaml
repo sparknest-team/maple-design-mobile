@@ -38,5 +38,15 @@ overrides:
   object.entries: npm:@nolyfill/object.entries@latest
   object.values: npm:@nolyfill/object.values@latest
 
+# These Vue compiler declarations import Babel AST types directly.
+packageExtensions:
+  '@vue/compiler-core@3.2.47 || 3.3.13 || 3.4.38 || 3.5.46':
+    dependencies:
+      '@babel/types': 7.29.14
+  '@vue/compiler-sfc@3.2.47 || 3.3.13 || 3.4.38 || 3.5.46':
+    dependencies:
+      '@babel/types': 7.29.14
+
 patchedDependencies:
+  '@sparknest/vuepress-plugins-vue@1.8.2': patches/ui-docs-authored-check.patch
   '@vuepress/bundler-vite@2.0.0-rc.32': patches/vuepress-bundler-vite-main-entry.patch

@@ -198,7 +198,7 @@ Icons inherit the host font size on both platforms. For a fixed 20px icon, set s
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](#/en-US/theme-provider).
+The following CSS variables support customization with [ThemeProvider](/en-US/theme-provider/).
 
 <!-- component-css-variables:start -->
 

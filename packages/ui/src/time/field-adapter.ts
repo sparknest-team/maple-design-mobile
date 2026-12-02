@@ -1,11 +1,14 @@
 import { h, type Component } from 'vue'
 import type { FieldPresentationAdapter } from '../_components/field-presentation/with-field-presentation'
-import TimeRangePicker from '../time-range/TimeRangePicker.vue'
+import type TimeRangePicker from '../time-range/TimeRangePicker.vue'
 import { getTimeCommitValue } from './time-commit'
 import { formatTimeValue, parseTimeValue } from './time-value'
-import TimePicker from './TimePicker.vue'
+import type TimePicker from './TimePicker.vue'
 
-export function timeFieldAdapter(range: boolean): FieldPresentationAdapter {
+export function timeFieldAdapter(
+  picker: typeof TimePicker | typeof TimeRangePicker,
+  range: boolean,
+): FieldPresentationAdapter {
   return {
     methods: ['focus', 'blur'],
     defaultPresentation: 'popup',
@@ -27,12 +30,12 @@ export function timeFieldAdapter(range: boolean): FieldPresentationAdapter {
     ],
     editor: ({ props, value, update, emit, slots, disabled, readonly }) =>
       h(
-        (range ? TimeRangePicker : TimePicker) as Component,
+        picker as Component,
         {
           ...props.timePickerProps,
           ...props.timeRangePickerProps,
           ...Object.fromEntries(
-            Object.keys((range ? TimeRangePicker : TimePicker).props)
+            Object.keys(picker.props)
               .filter((key) => key in props)
               .map((key) => [key, props[key]]),
           ),

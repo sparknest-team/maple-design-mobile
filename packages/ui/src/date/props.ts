@@ -21,6 +21,7 @@ export const props = {
   ...calendarViewportProps,
   ...dateSingleValueProps,
   type: panelProps.type,
+  shortcuts: { ...panelProps.shortcuts, default: undefined },
   panelType: { ...panelProps.presentation, default: 'calendar' as const },
   multiple: Boolean,
   modelValue: [String, Number, Date, Array] as PropType<DateValue | DateValue[] | null>,

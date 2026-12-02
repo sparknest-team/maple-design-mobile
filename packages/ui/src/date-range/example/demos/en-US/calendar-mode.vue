@@ -46,6 +46,7 @@ const range = computed({
       modes.
     </p>
     <mp-date-range
+      range-grouping="endpoint"
       v-model="range"
       :date-fields="dateFields"
       :time-fields="['hour', 'minute']"

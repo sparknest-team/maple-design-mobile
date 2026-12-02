@@ -4,7 +4,7 @@ redirectTo: /en-US/themes/
 
 # ThemeProvider
 
-See [Theme Customization](#/en-US/themes) for presets, local themes, popup inheritance and the complete ThemeProvider API.
+See [Theme Customization](/en-US/themes/) for presets, local themes, popup inheritance and the complete ThemeProvider API.
 
 ## Basic examples
 

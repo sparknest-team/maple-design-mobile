@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { after, before, test } from 'node:test'
+import { chooseDemoOption } from '@sparknest/vuepress-plugins-vue/quality/browser/demo-control.mjs'
 import { chromium, devices } from 'playwright'
-import { chooseDemoOption } from '../../../design-ui/browser/demo-control.mjs'
 
 // Run against a built documentation preview, after build:lib and build:doc.
 const origin = process.env.MAPLE_DATE_DOCS_ORIGIN || 'http://127.0.0.1:5500'
@@ -33,7 +33,7 @@ for (const theme of [
       }, theme)
       const page = await context.newPage()
       page.on('pageerror', (e) => errors.push(e.message))
-      await page.goto(origin + '/mobile.html#/date?language=zh-CN')
+      await page.goto(origin + '/zh-CN/date/')
       const date = page.locator('[data-demo="time-zone-views"]')
       const [mode, label] = [
         ['page', '翻页'],
@@ -76,7 +76,7 @@ for (const theme of [
       await date.locator('[data-result="instant"]').filter({ hasText: '2026-03-09T06:00:00.000Z' }).waitFor()
       await date.getByRole('button', { name: '纽约秋季第二次 01:30', exact: true }).click()
       await date.locator('[data-result="instant"]').filter({ hasText: '2026-11-01T06:30:00.000Z' }).waitFor()
-      await page.goto(origin + '/mobile.html#/date-range?language=zh-CN')
+      await page.goto(origin + '/zh-CN/date-range/')
       const range = page.locator('[data-demo="zoned-range"]')
       await range.getByRole('button', { name: '跨月范围', exact: true }).waitFor()
       await range.getByRole('button', { name: '六行月份', exact: true }).click()

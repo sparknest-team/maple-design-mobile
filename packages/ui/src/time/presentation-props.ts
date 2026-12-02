@@ -10,6 +10,7 @@ const panelOwnedKeys = [
   'readonly',
   'format',
   'timeFields',
+  'rangeGrouping',
   'use12Hours',
   'step',
   'min',

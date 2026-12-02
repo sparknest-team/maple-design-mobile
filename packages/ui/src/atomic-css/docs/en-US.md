@@ -13,7 +13,7 @@ Tailwind's `prefix` is global, so one Tailwind instance cannot load the Cedar an
 
 Cedar: `@cedar-design/preset-unocss-vue` / `@cedar-design/preset-tailwindcss-vue` with `c-` prefix.
 
-Daily class cheat sheet: [Common Utilities](#/en-US/atomic-usage).
+Daily class cheat sheet: [Common Utilities](/en-US/atomic-usage/).
 
 ```js
 // playground-ignore

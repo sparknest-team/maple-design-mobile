@@ -122,9 +122,12 @@ export type Message = {
   paginationTotal: string
   // time-picker
   timePickerHint: string
+  quarterRangeStart?: string
+  quarterRangeEnd?: string
   dateRangeStart: string
   dateRangeEnd: string
   // time-range
+  dateRangePlaceholder?: string
   rangeStartPlaceholder: string
   rangeEndPlaceholder: string
   timeRangeStart: string

@@ -5,7 +5,7 @@ import { buttonProps } from './props'
 
 const Component: WithNativeAttributes<
   typeof Button,
-  'aria-label' | 'aria-haspopup' | 'aria-expanded' | 'aria-pressed' | 'title'
+  'aria-label' | 'aria-describedby' | 'aria-haspopup' | 'aria-expanded' | 'aria-pressed' | 'title'
 > & { setPropsDefaults: (defaults: Record<string, any>) => void } = withPropsDefaultsSetter(Button, buttonProps)
 
 export default Component

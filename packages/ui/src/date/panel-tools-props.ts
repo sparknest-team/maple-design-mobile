@@ -14,11 +14,9 @@ export interface DateShortcut {
   format?: string
   disabled?: boolean
 }
-export type DateShortcutsPosition = 'left' | 'bottom' | 'right'
 
 export const datePanelToolsProps = {
   shortcuts: { type: Array as PropType<DateShortcut[]>, default: () => [] },
-  shortcutsPosition: { type: String as PropType<DateShortcutsPosition>, default: 'bottom' },
   previewShortcut: { type: Boolean, default: true },
   /** 日历视口，不是选中值；受控模式只提出更新请求。 */
   pickerValue: [String, Number, Date, Array] as PropType<

@@ -1,9 +1,9 @@
 import { h, nextTick } from 'vue'
 import { mount } from '@vue/test-utils'
 import { expect, test } from 'vitest'
+import Table from '../../table/Table.vue'
 
 test('Table preserves its region name when the global locale loads later', async () => {
-  const Table = (await import('../../table/Table.vue')).default
   const state = await import('../state')
   expect(state.defaultLocaleReady.value).toBe(false)
   const wrapper = mount(Table)

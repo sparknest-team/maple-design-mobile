@@ -3,7 +3,7 @@
 ### Intro
 
 Maple theme scales are exposed as CSS variables with the `--mp-*` prefix.  
-This page only documents raw scales. Text, fill, border, and background semantics live on [Color](#/en-US/color), so the two pages do not duplicate each other.
+This page only documents raw scales. Text, fill, border, and background semantics live on [Color](/en-US/color/), so the two pages do not duplicate each other.
 
 ### Color scales (1–10)
 

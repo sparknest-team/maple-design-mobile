@@ -48,6 +48,7 @@ const range = computed({
       :time-fields="['hour', 'minute']"
       :format="showTime ? 'YYYY-MM-DD HH:mm' : 'YYYY-MM-DD'"
       :value-format="showTime ? 'YYYY-MM-DD HH:mm' : 'YYYY-MM-DD'"
+      range-grouping="endpoint"
       :presentation="mode"
       :show-time="showTime"
       :disable-confirm="false"

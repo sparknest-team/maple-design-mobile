@@ -164,7 +164,7 @@ TabBar 使用按钮组表达状态选择，选中项通过 aria-pressed 标记�
 |参数 | 说明 | 类型 | 默认值 |
 | ---- | ---- | ---- | ---- |
 | `name` | 标签名称，作为匹配的标识符 | _number \| string_ | `-` |
-| `icon` | 图标名称，等同于 Icon 组件的 [name](#/zh-CN/icon) | _string_ | `-` |
+| `icon` | 图标名称，等同于 Icon 组件的 [name](/zh-CN/icon/) | _string_ | `-` |
 | `label` | 标签文字内容 | _string_ | - |
 | `badge` | 图标右上角徽标 | _boolean \| BadgeProps_ | `false` |
 
@@ -199,7 +199,7 @@ TabBar 使用按钮组表达状态选择，选中项通过 aria-pressed 标记�
 
 ## CSS Variables
 
-以下为组件使用的 css 变量，可以使用 [ThemeProvider 组件](#/zh-CN/theme-provider) 进行样式定制。
+以下为组件使用的 css 变量，可以使用 [ThemeProvider 组件](/zh-CN/theme-provider/) 进行样式定制。
 
 未传 `z-index` 时消费 `--mp-tab-bar-z-index`，因此局部主题覆盖可以生效；显式数值或 CSS 字符串属性优先。默认视觉层级为 `1`。
 

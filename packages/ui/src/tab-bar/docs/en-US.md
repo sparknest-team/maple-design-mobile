@@ -165,7 +165,7 @@ When model-value is omitted the component manages selection; when provided it on
 | Prop | Description | Type | Default |
 | ---- | ---- | ---- | ---- |
 | `name` | Identifier | _number \| string_ | `-` |
-| `icon` | Icon name, matching Icon [name](#/en-US/icon) | _string_ | `-` |
+| `icon` | Icon name, matching Icon [name](/en-US/icon/) | _string_ | `-` |
 | `label` | Label text content | _string_ | - |
 | `badge` | Logo in the upper right corner of the icon | _boolean \| BadgeProps_ | `false` |
 
@@ -200,7 +200,7 @@ When model-value is omitted the component manages selection; when provided it on
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](#/en-US/theme-provider).
+The following CSS variables support customization with [ThemeProvider](/en-US/theme-provider/).
 
 When `z-index` is omitted, the component consumes `--mp-tab-bar-z-index`. An explicit number or CSS string takes precedence. The default visual stacking level is `1`.
 

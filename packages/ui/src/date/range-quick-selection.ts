@@ -1,4 +1,4 @@
-import { computed, inject, provide, ref, type ComputedRef, type InjectionKey, type Ref } from 'vue'
+import { computed, inject, provide, ref, watch, type ComputedRef, type InjectionKey, type Ref } from 'vue'
 import dayjs from 'dayjs'
 import { outputDateValue, parseDateValue } from './date-value'
 import type { DatePanelOptions } from './panel-state'
@@ -35,6 +35,7 @@ export interface RangeQuickSelection {
   enabled: ComputedRef<boolean>
   open: Ref<boolean>
   items: ComputedRef<DateShortcut[]>
+  preview: (item?: DateShortcut) => void
   disabled: (item: DateShortcut) => boolean
   choose: (index: number) => void
   toggle: () => void
@@ -44,14 +45,24 @@ export const useRangeQuickPanel = () => inject(quickSelectionKey, undefined)
 
 export function useRangeQuickSelection(
   options: ComputedRef<DatePanelOptions>,
-  range: ComputedRef<boolean>,
+  builtInRange: ComputedRef<boolean>,
   blocked: ComputedRef<boolean>,
   selection: ReturnType<typeof useDateSelection>,
   endPreview: () => void,
+  preview: (item?: DateShortcut) => void,
+  validShortcut: (value: DatePanelOptions['modelValue']) => boolean,
   onShortcut: (item: DateShortcut) => void,
 ) {
-  const enabled = computed(() => range.value && !options.value.range && Boolean(options.value.showTime))
+  const enabled = computed(() =>
+    Boolean(options.value.shortcuts?.length || (builtInRange.value && !options.value.range && options.value.showTime)),
+  )
   const open = ref(false)
+  watch(enabled, (visible) => {
+    if (!visible) {
+      open.value = false
+      endPreview()
+    }
+  })
   const pending = inject(rangeQuickConfirmRequired, undefined) ?? ref(false)
   const items = computed(() =>
     options.value.shortcuts?.length ? options.value.shortcuts : currentRangeShortcuts(options.value),
@@ -70,7 +81,8 @@ export function useRangeQuickSelection(
       return undefined
     }
   }
-  const disabled = (item: DateShortcut) => Boolean(blocked.value || item.disabled || !selection.valid(value(item)))
+  const valid = (candidate: DatePanelOptions['modelValue']) => validShortcut(candidate) && selection.valid(candidate)
+  const disabled = (item: DateShortcut) => Boolean(blocked.value || item.disabled || !valid(value(item)))
   function choose(index: number) {
     const item = options.value.shortcuts?.length
       ? options.value.shortcuts[index]
@@ -79,7 +91,7 @@ export function useRangeQuickSelection(
       return
     }
     const candidate = value(item)
-    if (!selection.valid(candidate)) {
+    if (!valid(candidate)) {
       return
     }
     endPreview()
@@ -94,10 +106,12 @@ export function useRangeQuickSelection(
     enabled,
     open,
     items,
+    preview,
     disabled,
     choose,
     toggle: () => {
       if (!blocked.value) {
+        endPreview()
         open.value = !open.value
       }
     },

@@ -138,11 +138,11 @@ export function createMapleStore(serializedState: string) {
     vueVersion,
     mainFile: ref(appWrapperFile),
     template: ref({ welcomeSFC: appWrapperCode }),
-    // Monaco loads the browser JavaScript API, while downloaded projects run native tsc.
-    typescriptVersion: ref('6.0.3'),
   })
   if (serializedState) {
     store.deserialize(serializedState)
+    // Older share links persisted the compiler version used by Monaco.
+    store.typescriptVersion = 'latest'
   }
   const files = store.files
   files[appFile] ??= new File(appFile, welcomeCode)

@@ -51,22 +51,19 @@
         :confirm-text="locale.confirm()"
         @confirm="state.confirm()"
       >
-        <TimeRangePicker
-          v-if="range"
-          v-bind="{ ...rangePanelProps, ...rules }"
-          :model-value="rangeDraft"
-          disable-confirm
-          :show-next-day="'showNextDay' in fieldProps && fieldProps.showNextDay"
-          :picker-props="wheelProps"
-          :show-now-button="'showNowButton' in fieldProps ? fieldProps.showNowButton : true"
-          @draft-initialize="state.draft.value = $event"
-          @select="select"
-        >
-        </TimeRangePicker>
-        <TimePicker
-          v-else
-          v-bind="{ ...singlePanelProps, ...rules }"
-          :model-value="singleDraft"
+        <component
+          :is="picker"
+          v-bind="{
+            ...(range ? rangePanelProps : singlePanelProps),
+            ...rules,
+            ...(range
+              ? {
+                  rangeGrouping: 'rangeGrouping' in fieldProps ? fieldProps.rangeGrouping : undefined,
+                  showNextDay: 'showNextDay' in fieldProps && fieldProps.showNextDay,
+                }
+              : {}),
+          }"
+          :model-value="range ? rangeDraft : singleDraft"
           disable-confirm
           :show-now-button="fieldProps.showNowButton !== false"
           :picker-props="wheelProps"
@@ -78,15 +75,14 @@
   </Trigger>
 </template>
 <script setup lang="ts">
-import { computed, provide, ref, useSlots, watch } from 'vue'
+import { computed, provide, ref, useSlots, watch, type Component } from 'vue'
 import { isFieldOpenClick } from '../../_components/picker-field/open-trigger'
 import PickerField from '../../_components/picker-field/PickerField.vue'
 import { splitInputAttrs } from '../../input/native-attrs'
-import TimeRangePicker from '../../time-range/TimeRangePicker.vue'
 import Trigger from '../../trigger'
 import { createNamespace } from '../../utils/components'
 import { useId } from '../../utils/vue-compat'
-import type { TimeFieldContentProps } from '../field-state'
+import type { TimeFieldProps, TimeFieldState } from '../field-state'
 import {
   getTimePanelPresentationProps,
   getTimePopupPresentationProps,
@@ -94,14 +90,19 @@ import {
 } from '../presentation-props'
 import type { TimeCommitInput } from '../time-commit'
 import { formatTimeValue } from '../time-value'
-import TimePicker from '../TimePicker.vue'
 import { timeExplicitConfirmation } from './confirmation-context'
 import TimeFieldPanel from './TimeFieldPanel.vue'
 import { useTimeFieldLocale } from './use-field-locale'
 import { useTriggerKeyboard } from './use-trigger-keyboard'
 
 defineOptions({ name: createNamespace('time-field-content').name, inheritAttrs: false })
-const props = defineProps<TimeFieldContentProps>()
+const props = defineProps<{
+  picker: Component
+  fieldProps: TimeFieldProps
+  range: boolean
+  rootClass?: string
+  state: TimeFieldState
+}>()
 const popupId = useId()
 const { n } = createNamespace('time')
 const field = ref<InstanceType<typeof PickerField>>()

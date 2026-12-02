@@ -1,0 +1,49 @@
+@import '../../picker-field/style/temporal-mixins.less';
+.mp-time-range-picker {
+  &__single-wheel {
+    .temporal-wheel();
+    .temporal-inset();
+  }
+  &__wheel {
+    .temporal-paired-wheel();
+    .temporal-inset();
+  }
+  &__column-labels {
+    .temporal-column-labels();
+    height: var(--mp-time-range-picker-column-label-height, var(--mp-internal-temporal-panel-column-label-height));
+    margin-inline: var(--mp-internal-temporal-panel-inset);
+
+    gap: var(--mp-internal-temporal-panel-group-gap);
+  }
+  &__units {
+    flex: 1;
+    display: flex;
+    min-width: 0;
+  }
+  &__endpoint {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--mp-sys-radius-md);
+    background: transparent;
+    color: var(--mp-sys-color-content-secondary);
+    font: inherit;
+    cursor: pointer;
+    &[aria-pressed='true'] {
+      background: var(--mp-sys-color-state-selected);
+    }
+  }
+  &__column-label {
+    .temporal-column-label();
+    color: inherit;
+  }
+}
+
+.mp-time-range-picker__endpoint .mp-button__content {
+  display: contents;
+}

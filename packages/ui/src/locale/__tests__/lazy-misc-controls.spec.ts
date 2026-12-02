@@ -1,13 +1,11 @@
 import { expect, test } from 'vitest'
+import '../../action-sheet/ActionSheet.vue'
+import '../../fab/Fab'
+import '../../notice-bar/NoticeBar.vue'
+import '../../number-keyboard/NumberKeyboard.vue'
+import '../../tabs/use-tabs-configuration'
 
 test('misc controls preserve their text when the public locale loads later', async () => {
-  await Promise.all([
-    import('../../action-sheet/ActionSheet.vue'),
-    import('../../fab/Fab'),
-    import('../../notice-bar/NoticeBar.vue'),
-    import('../../number-keyboard/NumberKeyboard.vue'),
-    import('../../tabs/use-tabs-configuration'),
-  ])
   const state = await import('../state')
   expect(state.defaultLocaleReady.value).toBe(false)
   const { miscText } = await import('../misc-text')

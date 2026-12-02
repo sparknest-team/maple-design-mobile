@@ -1,21 +1,16 @@
 <template>
   <div :class="classes(n(), formatElevation(elevation, 2))" @keydown="onColumnsKeydown">
-    <div :class="n('column-labels')" :data-temporal-split="pickerSplit">
-      <span v-for="(label, index) in columnLabels" :key="index" :class="n('column-label')">{{ label }}</span>
-    </div>
-    <mp-picker
-      role="group"
-      :aria-label="`${translate('timeRangeStart')} / ${translate('timeRangeEnd')}`"
-      :class="n('wheel')"
-      :data-temporal-split="pickerSplit"
-      v-bind="pickerBindingProps"
-      :toolbar="false"
+    <PairedTimeWheel
+      :endpoint-only="options.rangeGrouping === 'endpoint'"
+      :endpoint-values="[startValue, endValue]"
+      :column-labels="columnLabels"
+      :endpoint-labels="[translate('timeRangeStart'), translate('timeRangeEnd')]"
+      :active-index="activeIndex"
       :disabled="disabled || readonly"
-      :columns="pickerColumns"
-      :model-value="pickerValue"
-      @pointerdown.capture="activateWheel"
-      @touchstart.capture.passive="activateWheel"
-      @focusin="activateWheel"
+      :picker-columns="pickerColumns"
+      :picker-value="pickerValue"
+      :picker-binding-props="pickerBindingProps"
+      @activate="activeIndex = $event"
       @change="handlePickerChange"
     />
 
@@ -71,8 +66,7 @@ import { navigateTemporalColumns } from '../../_utils/temporal-keyboard'
 import MpButton from '../../button/base'
 import { injectLocaleProvider } from '../../locale-provider/provide'
 import { temporalText as t } from '../../locale/temporal-text'
-import MpPickerComponent from '../../picker/base'
-import type { WithNativeAttributes } from '../../_utils/native-listener-types'
+import PairedTimeWheel from '../../_components/temporal-panel/PairedTimeWheel.vue'
 import { getTimePickerColumnLabels } from '../../time/picker-columns'
 import type { TimeValue } from '../../time/time-value'
 import type { useTimePanel } from '../../time/use-time-panel'
@@ -80,17 +74,12 @@ import { createNamespace, formatElevation } from '../../utils/components'
 import { props as panelProps } from '../picker-props'
 import type { useMobileRangePanel } from './use-mobile-range-panel'
 
-const MpPicker = MpPickerComponent as WithNativeAttributes<
-  typeof MpPickerComponent,
-  'role' | 'aria-label' | 'onFocusin' | 'onPointerdown' | 'onTouchstart'
->
-
 type ContentState = ReturnType<typeof useTimePanel<TimeValue[]>> & ReturnType<typeof useMobileRangePanel>
 const { n, classes } = createNamespace('time-range-picker')
 
 export default defineComponent({
   name: createNamespace('time-range-panel-content').name,
-  components: { MpButton, MpPicker },
+  components: { MpButton, PairedTimeWheel },
   props: {
     options: { type: Object as PropType<Readonly<ExtractPropTypes<typeof panelProps>>>, required: true },
     state: { type: Object as PropType<ContentState>, required: true },
@@ -98,10 +87,7 @@ export default defineComponent({
   setup(props) {
     const { t: pt } = injectLocaleProvider()
     const translate = (key: string) => (pt ? pt : t)(key as any)
-    const columnLabels = computed(() => {
-      const labels = getTimePickerColumnLabels(props.options, translate)
-      return [...labels, ...labels]
-    })
+    const columnLabels = computed(() => getTimePickerColumnLabels(props.options, translate))
     const hostActions = inject(editorAuxiliaryActions, undefined)
     const feedbackHosted = useEditorFeedback(() =>
       props.state.orderInvalid.value ? translate('timeRangeOrderError') : undefined,

@@ -17,6 +17,7 @@ for (const mode of ['standalone', 'direct', 'popup'] as const) {
       const point = showTime ? '2026-10-26 14:30:00' : '2026-10-26'
       const wrapper = mount(mode === 'standalone' ? DateRangePicker : DateRange, {
         props: {
+          rangeGrouping: 'endpoint',
           modelValue: [],
           showTime,
           disableConfirm: false,
@@ -48,7 +49,10 @@ for (const mode of ['standalone', 'direct', 'popup'] as const) {
 }
 
 it('canceling a wheel default does not write the model and reopening stages a fresh candidate', async () => {
-  const wrapper = mount(DateRange, { props: { modelValue: [], panelType: 'picker', editMode: 'popup' }, global })
+  const wrapper = mount(DateRange, {
+    props: { rangeGrouping: 'endpoint', modelValue: [], panelType: 'picker', editMode: 'popup' },
+    global,
+  })
   try {
     await wrapper.get('[data-field-open-trigger]').trigger('click')
     await flushPromises()
@@ -68,7 +72,7 @@ it('canceling a wheel default does not write the model and reopening stages a fr
 
 it('keeps an empty calendar range unconfirmable in the hosted footer', async () => {
   const wrapper = mount(DateRange, {
-    props: { modelValue: [], editMode: 'popup', panelType: 'calendar', open: true },
+    props: { rangeGrouping: 'endpoint', modelValue: [], editMode: 'popup', panelType: 'calendar', open: true },
     global,
   })
   try {
@@ -88,7 +92,14 @@ it('keeps an empty calendar range unconfirmable in the hosted footer', async () 
 it('keeps the host beforeCommit guard in control of the staged wheel defaults', async () => {
   const beforeCommit = vi.fn().mockResolvedValue(false)
   const wrapper = mount(DateRange, {
-    props: { modelValue: [], editMode: 'popup', panelType: 'picker', open: true, beforeCommit },
+    props: {
+      rangeGrouping: 'endpoint',
+      modelValue: [],
+      editMode: 'popup',
+      panelType: 'picker',
+      open: true,
+      beforeCommit,
+    },
     global,
   })
   try {

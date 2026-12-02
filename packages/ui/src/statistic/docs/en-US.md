@@ -4,7 +4,7 @@
 
 Highlight a number or a group of numbers with an optional description.
 
-Use the standalone [Countdown](#/en-US/countdown) component for timers. You can also embed [CountTo](#/en-US/count-to) as the value.
+Use the standalone [Countdown](/en-US/countdown/) component for timers. You can also embed [CountTo](/en-US/count-to/) as the value.
 
 ## Basic examples
 
@@ -60,7 +60,7 @@ The demo's Start button changes the parent's `start` from `false` to `true`, pla
 
 ### Countdown
 
-When `value` is omitted, the default slot can embed [Countdown](#/en-US/countdown).
+When `value` is omitted, the default slot can embed [Countdown](/en-US/countdown/).
 
 ```demo
 ../example/demos/countdown.vue
@@ -149,7 +149,7 @@ With `start=true`, dynamically enabling `animation` or changing the numeric targ
 
 ## CSS Variables
 
-Customize these CSS variables through [ThemeProvider](#/en-US/theme-provider).
+Customize these CSS variables through [ThemeProvider](/en-US/theme-provider/).
 
 <!-- component-css-variables:start -->
 

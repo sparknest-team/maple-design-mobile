@@ -26,7 +26,7 @@ export async function changedComponents() {
     return []
   }
 
-  const { componentPages } = await import('../../../design-ui/browser/inventory.mjs')
+  const { componentPages } = await import('@sparknest/vuepress-plugins-vue/quality/browser/inventory.mjs')
   const pages = new Set(componentPages(process.cwd(), 'maple').map((page) => page.component))
   return [...components].every((component) => pages.has(component)) ? [...components].sort() : []
 }

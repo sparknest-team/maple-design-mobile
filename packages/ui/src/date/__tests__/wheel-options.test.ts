@@ -25,6 +25,7 @@ describe('date wheel appearance', () => {
   it.each([DatePicker, DateRangePicker])('applies sizing reactively while keeping columns owned', async (component) => {
     const wrapper = mount(component, {
       props: {
+        ...(component === DateRangePicker ? { rangeGrouping: 'endpoint' as const } : {}),
         presentation: 'picker',
         pickerProps: { optionHeight: 36, optionCount: 4, columns: [], toolbar: true, modelValue: ['2020'] } as any,
       },

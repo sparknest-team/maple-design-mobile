@@ -39,7 +39,6 @@ export const props = {
   ...dateSingleValueProps,
   modelValue: [String, Number, Date, Array] as PropType<DateValue | DateValue[] | null>,
   defaultValue: [String, Number, Date, Array] as PropType<DateValue | DateValue[]>,
-  type: presentationProps.type,
   disabled: { type: Boolean, default: undefined },
 }
 export type DatePickerProps = import('../_utils/public-props').CompatiblePublicProps<typeof props>

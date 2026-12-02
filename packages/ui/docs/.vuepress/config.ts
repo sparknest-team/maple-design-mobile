@@ -13,7 +13,6 @@ import { viteBundler } from '@vuepress/bundler-vite'
 import { hopeTheme } from 'vuepress-theme-hope'
 import { createPage } from 'vuepress/core'
 import { defineDemoSite } from '@sparknest/vuepress-plugins-vue'
-import { legacyRoute } from './legacy-route'
 
 if (process.argv.includes('build')) {prepareDocsBuild('maple', process.cwd(), 'public', 'site')}
 
@@ -99,7 +98,7 @@ export default defineDemoSite({
       logo,
       navbarLayout: { start: ['Brand'], center: ['Links'], end: ['MapleThemeMenu'] },
       locales: { '/': { navbar: themeLocales['/zh-CN/'].navbar, home: '/zh-CN/' }, ...themeLocales },
-      plugins: { activeHeaderLinks: false, git: false, redirect: { switchLocale: false } },
+      plugins: { activeHeaderLinks: false, git: false, icon: false, redirect: { switchLocale: false } },
       markdown: { include: true, highlighter: { type: 'prismjs', themes: { light: 'one-light', dark: 'one-dark' } } },
     },
     { custom: true },
@@ -145,8 +144,14 @@ export default defineDemoSite({
         }
       },
       extendsMarkdown(md) {
+        // These subcomponents share their parent component's documentation page.
+        const subcomponentPages = new Map([
+          ['/zh-CN/form-item/', '/zh-CN/form/#formitem-props'],
+          ['/en-US/form-item/', '/en-US/form/#formitem-props'],
+          ['/en-US/time-range-picker/', '/en-US/time-range/#timerangepicker-range-panel'],
+        ])
         const normalize = md.normalizeLink.bind(md)
-        md.normalizeLink = (href) => normalize(legacyRoute(href) ?? href)
+        md.normalizeLink = (href) => normalize(subcomponentPages.get(href) ?? href)
         const render = md.render.bind(md)
         md.render = (source, env) => {
           const localizedPage = /(?:zh-CN|en-US)\.md$/.test(env?.filePath ?? '')
@@ -169,6 +174,20 @@ export default defineDemoSite({
         postcss: {
           plugins: [
             {
+              postcssPlugin: 'maple-docs-shiki-theme',
+              Rule(rule) {
+                // VuePress dual-theme styles must not override the Code component's single-theme tokens.
+                if (rule.selector.includes('.shiki') && rule.nodes.some((node) =>
+                  node.type === 'decl' && node.prop === 'color' && node.value === 'var(--shiki-dark)',
+                )) {
+                  const scoped = rule.selector.replace(/\.shiki(?![\w-]|:not)/g, '.shiki:not(.mp-code *)')
+                  if (scoped !== rule.selector) {
+                    rule.selector = scoped
+                  }
+                }
+              },
+            },
+            {
               postcssPlugin: 'maple-docs-prose-tables',
               Once(root) {
                 // Hope imports these element selectors globally. The docs stylesheet
@@ -188,7 +207,29 @@ export default defineDemoSite({
       },
       optimizeDeps: { include: ['vue-router', 'vue-router/experimental'] },
       oxc: { jsx: 'preserve' },
-      plugins: getDocumentationPlugins(),
+      plugins: [
+        ...getDocumentationPlugins(),
+        {
+          name: 'maple:code-demo-theme',
+          enforce: 'pre',
+          resolveId(id, importer) {
+            // VuePress imports the authored file by absolute path and reads the same file for copying.
+            if (importer?.startsWith('\0maple-themed:')) {return}
+            if (['basic-usage', 'word-wrap'].some((name) => id === resolve('src/code/example/demos', name + '.vue'))) {
+              return '\0maple-themed:' + id
+            }
+          },
+          load(id) {
+            const prefix = '\0maple-themed:'
+            if (!id.startsWith(prefix)) {return}
+            return [
+              'import Demo from ' + JSON.stringify(id.slice(prefix.length)),
+              'import { themedCodeDemo } from ' + JSON.stringify(resolve('docs/.vuepress/ThemedCodeDemo.ts')),
+              'export default themedCodeDemo(Demo)',
+            ].join('\n')
+          },
+        },
+      ],
     },
   }),
 })
