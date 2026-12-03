@@ -297,10 +297,10 @@
             },
             {
               "name": "variant",
-              "description": "Variant, optional values are `standard` `outline` `tonal`",
+              "description": "Variant, optional values are `default` / `standard` / `text` / `outline` / `tonal`",
               "default": "standard",
               "value": {
-                "type": "AlertVariant<br>`'standard' | 'outline' | 'tonal'`",
+                "type": "AlertVariant<br>`'default' | 'standard' | 'text' | 'outline' | 'tonal'`",
                 "kind": "expression"
               }
             },
@@ -1362,7 +1362,7 @@
               "description": "Appearance; inherits from the button group when omitted, otherwise outline",
               "default": "undefined",
               "value": {
-                "type": "`default / text / outline / tonal`",
+                "type": "`default / standard / text / outline / tonal`",
                 "kind": "expression"
               }
             },

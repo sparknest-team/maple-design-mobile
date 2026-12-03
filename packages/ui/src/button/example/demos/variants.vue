@@ -4,28 +4,28 @@ import { computed, ref } from 'vue'
 const variant = ref('default')
 const size = ref('md')
 const background = ref('navy')
-const variants = ['default', 'text', 'outline', 'tonal']
+const variants = ['default', 'standard', 'text', 'outline', 'tonal']
 const sizes = ['xs', 'sm', 'md', 'lg', 'xl']
 const statuses = ['default', 'primary', 'secondary', 'tertiary', 'info', 'success', 'warning', 'danger']
 const backgrounds = [
-  { label: 'Navy / 深蓝', value: 'navy', color: '#17224B' },
-  { label: 'White / 白色', value: 'light', color: '#FFFFFF' },
-  { label: 'Light gray / 浅灰', value: 'muted', color: '#F5F5F5' },
-  { label: 'Dark gray / 深灰', value: 'dark', color: '#252525' },
+  { label: '深蓝', value: 'navy', color: '#17224B' },
+  { label: '白色', value: 'light', color: '#FFFFFF' },
+  { label: '浅灰', value: 'muted', color: '#F5F5F5' },
+  { label: '深灰', value: 'dark', color: '#252525' },
 ]
 const cardBackground = computed(() => backgrounds.find((item) => item.value === background.value)?.color)
 </script>
 <template>
   <mp-space direction="column" block align="stretch" :size="16">
     <mp-form layout="vertical" size="sm">
-      <mp-form-item label="Variant" field="variant">
-        <mp-radio-group v-model="variant" :options="variants" aria-label="Button variant" variant="button" />
+      <mp-form-item label="变体" field="variant">
+        <mp-radio-group v-model="variant" :options="variants" aria-label="按钮变体" variant="button" />
       </mp-form-item>
-      <mp-form-item label="Size" field="size">
-        <mp-radio-group v-model="size" :options="sizes" aria-label="Button size" variant="button" />
+      <mp-form-item label="尺寸" field="size">
+        <mp-radio-group v-model="size" :options="sizes" aria-label="按钮尺寸" variant="button" />
       </mp-form-item>
-      <mp-form-item label="Background" field="background">
-        <mp-radio-group v-model="background" :options="backgrounds" aria-label="Button background" variant="button" />
+      <mp-form-item label="背景" field="background">
+        <mp-radio-group v-model="background" :options="backgrounds" aria-label="按钮背景" variant="button" />
       </mp-form-item>
     </mp-form>
     <mp-card

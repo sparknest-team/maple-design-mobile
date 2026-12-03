@@ -16,10 +16,14 @@ import type {
 } from './types'
 
 const baseOptions: MessageOptions = {
-  variant: 'neutral',
+  variant: 'default',
   status: 'default',
   position: 'top',
   duration: 3000,
+  loading: false,
+  overlay: false,
+  overlayClass: undefined,
+  overlayStyle: undefined,
   showIcon: true,
   closable: false,
   pauseOnHover: false,
@@ -214,19 +218,19 @@ const Message = ((options: MessageOptions | string = {}, appContext?: AppContext
 
 function createStatusMethod(status: MessageStatus) {
   return (options: MessageOptions | string, appContext?: AppContext) => {
-    const resolved = { ...normalizeOptions(options), status }
-    if (status === 'loading' && resolved.duration == null) {
-      resolved.duration = 0
-    }
-    return Message(resolved, appContext)
+    return Message({ ...normalizeOptions(options), status }, appContext)
   }
 }
 
+Message.primary = createStatusMethod('primary')
 Message.info = createStatusMethod('info')
 Message.success = createStatusMethod('success')
 Message.warning = createStatusMethod('warning')
 Message.error = createStatusMethod('danger')
-Message.loading = createStatusMethod('loading')
+Message.loading = (options, appContext) => {
+  const resolved = normalizeOptions(options)
+  return Message({ ...resolved, loading: true, duration: resolved.duration ?? 0 }, appContext)
+}
 Message.clear = (position?: MessagePosition) => {
   for (const manager of [...managers]) {
     if (!position || manager.position === position) {

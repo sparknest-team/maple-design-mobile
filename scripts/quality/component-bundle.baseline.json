@@ -66,8 +66,8 @@
   },
   {
     "name": "checkbox",
-    "bytes": 93618,
-    "gzip": 32374
+    "bytes": 93664,
+    "gzip": 32392
   },
   {
     "name": "code",
@@ -196,13 +196,13 @@
   },
   {
     "name": "input",
-    "bytes": 99241,
-    "gzip": 31860
+    "bytes": 99287,
+    "gzip": 31877
   },
   {
     "name": "input-number",
-    "bytes": 149379,
-    "gzip": 50646
+    "bytes": 149425,
+    "gzip": 50658
   },
   {
     "name": "input-tag",
@@ -256,8 +256,8 @@
   },
   {
     "name": "message",
-    "bytes": 23937,
-    "gzip": 7382
+    "bytes": 24164,
+    "gzip": 7488
   },
   {
     "name": "nav-menu",
@@ -331,13 +331,13 @@
   },
   {
     "name": "radio",
-    "bytes": 93289,
-    "gzip": 32310
+    "bytes": 93335,
+    "gzip": 32336
   },
   {
     "name": "rate",
-    "bytes": 97680,
-    "gzip": 31980
+    "bytes": 97726,
+    "gzip": 32006
   },
   {
     "name": "result",
@@ -386,8 +386,8 @@
   },
   {
     "name": "slider",
-    "bytes": 163284,
-    "gzip": 55070
+    "bytes": 163330,
+    "gzip": 55090
   },
   {
     "name": "space",
@@ -416,8 +416,8 @@
   },
   {
     "name": "switch",
-    "bytes": 83926,
-    "gzip": 28812
+    "bytes": 83972,
+    "gzip": 28828
   },
   {
     "name": "tab-bar",
@@ -441,8 +441,8 @@
   },
   {
     "name": "textarea",
-    "bytes": 106773,
-    "gzip": 35328
+    "bytes": 106821,
+    "gzip": 35337
   },
   {
     "name": "theme-provider",
@@ -476,7 +476,7 @@
   },
   {
     "name": "upload",
-    "bytes": 151122,
+    "bytes": 151168,
     "gzip": 50280
   },
   {

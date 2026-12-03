@@ -15,7 +15,7 @@ afterEach(() => {
 
 describe('Button shared contract', () => {
   it('disabled custom colors yield to disabled tokens and restore when enabled', async () => {
-    for (const variant of ['default', 'text', 'outline', 'tonal']) {
+    for (const variant of ['default', 'standard', 'text', 'outline', 'tonal']) {
       const w = render({ variant, color: '#123456', textColor: '#abcdef' })
       expect(w.element.style.color).toBe('rgb(171, 205, 239)')
       await w.setProps({ disabled: true })

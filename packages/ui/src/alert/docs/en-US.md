@@ -1,5 +1,7 @@
 # Alert
 
+The five variants are `default` (filled), `standard` (tinted with a subtle border), `text`, `outline`, and `tonal` (tinted without a border).
+
 ### Intro
 
 Alerts display brief messages for the user without interrupting their use.
@@ -16,7 +18,7 @@ Alerts display brief messages for the user without interrupting their use.
 
 ### Appearance configuration comparison
 
-Titles and body text use primary and secondary text colors. Status icons and outline borders use accent colors. Standard and tonal alerts use the same tinted backgrounds as Section. The content variable also sets the root inherited color, used by close icons and actions without an explicit color. Maple dark mode inherits these colors while retaining its geometry overrides: 16px padding, 22px icons, 12px icon/close gaps and 1.5 body line height. color changes only the background; callers must also verify foreground contrast. The CSS variables table lists the :root defaults before theme overrides.
+Standard, tonal and outline alerts use primary text for the title and secondary text for the body. Filled alerts use light text, and text alerts use the status color. Status icons and outline borders use accent colors. Standard and tonal alerts use the same tinted backgrounds as Section. The content variable also sets the root inherited color, used by close icons and actions without an explicit color. Maple dark mode inherits these colors while retaining its geometry overrides: 16px padding, 22px icons, 12px icon/close gaps and 1.5 body line height. color changes only the background; callers must also verify foreground contrast. The CSS variables table lists the :root defaults before theme overrides.
 
 Choose a dimension to compare all its values side by side while keeping other settings and content identical. Change the other settings to inspect combinations; input specimens share one model.
 
@@ -24,6 +26,8 @@ Choose a dimension to compare all its values side by side while keeping other se
 <summary>Configuration details and limits</summary>
 
 #### Appearance combinations
+
+The status options start with `default`.
 
 Use this example for the emphasis of informational messages. Adjust variant, status and compare the component with the same data. Keep the content unchanged while comparing the available settings.
 
@@ -34,7 +38,7 @@ Use this example for the emphasis of informational messages. Adjust variant, sta
 </details>
 
 ```demo
-../example/demos/appearance-lab.vue
+../example/demos/appearance-lab.en-US.vue
 ```
 
 ## Content and presentation
@@ -133,7 +137,7 @@ Activate Close with a click, Space or Enter. The close event starts closing; clo
 | Prop | Description | Type | Default |
 | ----------- | -------------------------------------------------------------------- | ------------------- | ---------- |
 | status | Type, optional values are `info`, `success`, `warning`, `danger`, `default` | _AlertStatus_<br>`'default' \| 'success' \| 'info' \| 'warning' \| 'danger'` | `info` |
-| `variant` | Variant, optional values are `standard` `outline` `tonal` | _AlertVariant_<br>`'standard' \| 'outline' \| 'tonal'` | `standard` |
+| `variant` | Variant, optional values are `default` / `standard` / `text` / `outline` / `tonal` | _AlertVariant_<br>`'default' \| 'standard' \| 'text' \| 'outline' \| 'tonal'` | `standard` |
 | `color` | Background color | _string_ | `-` |
 | `title` | Title | _string_ | `-` |
 | `message` | Content | _string_ | `-` |

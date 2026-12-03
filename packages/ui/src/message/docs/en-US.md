@@ -28,7 +28,7 @@ Displays lightweight, nonmodal global feedback without locking scrolling or bloc
 <!-- demo-config-notes:end -->
 
 
-The standard statuses are `default / info / success / warning / danger / loading`. The convenience method is named `error`, while the component receives `status="danger"`. Call `Message(...)` for a default message; there is no `normal` alias.
+The standard statuses are `default / primary / info / success / warning / danger`. The convenience method is named `error`, while the component receives `status="danger"`. Call `Message(...)` for a default message; there is no `normal` alias.
 
 ```demo
 ../example/demos/type.vue
@@ -36,18 +36,20 @@ The standard statuses are `default / info / success / warning / danger / loading
 
 ### Visual variants
 
-Visual emphasis is independent of status: neutral uses an overlay surface and status icon; tonal uses a subtle status background; solid uses a strong status fill and paired foreground. Cedar and Maple both default to neutral. Explicit solid / tonal variants share the same color contract. Solid default/loading retain a dark surface. MessageVariant is exported; imperative calls, default options and same-id updates accept variant.
+The five variants are `default` (filled), `standard` (tinted with a subtle border), `text`, `outline`, and `tonal` (tinted without a border).
 
 ```demo
-../example/demos/variant.vue
+../example/demos/variant.en-US.vue
 ```
 
 ### Appearance combinations
 
+Enable the loading icon to set its display time in seconds. The example starts at 3 seconds. Enter 0 to keep the message open. The example converts seconds to milliseconds for the duration option. Turn on the overlay to block background clicks with either a regular or a loading message. Opacity ranges from 0 (transparent) to 1 (opaque) and starts at 0.6.
+
 Use this example for immediate feedback after an action. Adjust variant, status and compare the component with the same data. Keep the content unchanged while comparing the available settings.
 
 ```demo
-../example/demos/appearance-lab.vue
+../example/demos/appearance-lab.en-US.vue
 ```
 
 ## Content and presentation
@@ -94,7 +96,7 @@ Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overri
 `Message.Component` forwards `id`, `class`, `style`, `aria-*` and native event listeners to its actual `role="alert"` region: the Cedar message root or the Maple inner visible panel. Each attribute is applied once. Required internal roles and classes remain; component lifecycle listeners such as `open` are not bound as DOM listeners. Native attributes update with the parent in both inline and Teleport modes. `dir` continues to determine reading direction. A function service `id` identifies the message for updates and is separate from a component native DOM `id`.
 ### Configuration
 
-Visual variant is independent of status. neutral uses a neutral popup and status icon; tonal uses a low-emphasis status background with dark content; solid uses a high-emphasis fill and matching foreground. Cedar/Maple both default to neutral; explicit solid/tonal have matching visual semantics. default/loading solid retains a dark background, with the loading icon indicating progress. Both export MessageVariant; function calls, setDefaultOptions and same-id updates support variant.
+The five variants are `default` (filled), `standard` (tinted with a subtle border), `text`, `outline`, and `tonal` (tinted without a border).
 
 Exceptions from close/closed notification callbacks do not retain closed entries or empty manager hosts. Resource cleanup is independent of callback execution.
 
@@ -106,14 +108,18 @@ Exceptions from close/closed notification callbacks do not retain closed entries
 | ----------------------- | ---------------------------------- | ------------------------------------------------------------ | --------------- |
 | `open` | Controlled visibility Supports `v-model:open`. | `boolean` | `false` |
 | `id` | Unique id in one queue | `string \| number` | Automatically generated |
-| `status` | Semantic status | `default \| info \| success \| warning \| danger \| loading` | `default` |
-| variant | Visual emphasis | `neutral \| tonal \| solid` | `neutral` |
+| `status` | Semantic status | `default \| primary \| info \| success \| warning \| danger` | `default` |
+| `loading` | Show a spinner in place of the built-in status icon. Color still follows status. | `boolean` | `false` |
+| `overlay` | Show a backdrop that blocks background clicks. Applies to all messages. | `boolean` | `false` |
+| `overlayClass` | Custom backdrop class. | `string` | `undefined` |
+| `overlayStyle` | Custom backdrop style. The default theme uses black at 60% opacity. | `CSSProperties` | `undefined` |
+| variant | Visual emphasis | `default \| standard \| text \| outline \| tonal` | `default` |
 | `position` | Region of the message itself in the viewport: top/center/bottom, default top. Not positioned relative to a trigger | `top \| center \| bottom` | `top` |
 | `content` | Content | `MessageContent` | - |
 | `icon` | Custom icon | `MessageContent` | - |
 | `action` | Actions | `MessageContent` | - |
 | `duration` | Auto-close duration in ms; `0` disables automatic closing | `number` | `3000` |
-| `showIcon` | Whether to show the status icon | `boolean` | `true` |
+| `showIcon` | All statuses show an icon by default. Set to `false` to hide it. | `boolean` | `true` |
 | `closable` | Show the close button | `boolean` | `false` |
 | `pauseOnHover` | Pause while hovered | `boolean` | `false` |
 | `resetOnUpdate` | Restart duration after an id update | `boolean` | `false` |
@@ -133,7 +139,8 @@ When the message reopens, it emits `opened` from Vue’s `after-enter` hook. If 
 | Method | Description |
 | ------------------------------------------------- | ------------------------ |
 | `Message(options \| string)` | Open a default message |
-| `Message.info/success/warning/error/loading(...)` | Open a message with the corresponding status |
+| `Message.primary/info/success/warning/error(...)` | Open a message with the corresponding status |
+| `Message.loading(...)` | Sets `loading: true` and defaults to `duration: 0`. |
 | `Message.clear(position?)` | Clear all messages or a specified position |
 | `Message.setDefaultOptions(options)` | Set defaults for subsequent calls |
 | `Message.resetDefaultOptions()` | Restore defaults |
@@ -186,66 +193,66 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-message-icon-font-size` | `20px` | `font-size` |
 | `--mp-message-icon-margin` | `0 8px` | `margin` |
 | `--mp-message-margin` | `6px 24px` | `margin` |
-| `--mp-message-neutral-danger-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
-| `--mp-message-neutral-danger-border-color` | `var(--mp-sys-color-border-default)` | `border-color` |
-| `--mp-message-neutral-danger-close-color` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-message-neutral-danger-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-message-neutral-danger-icon-color` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-message-neutral-default-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
-| `--mp-message-neutral-default-border-color` | `var(--mp-sys-color-border-default)` | `border-color` |
-| `--mp-message-neutral-default-close-color` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-message-neutral-default-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-message-neutral-default-icon-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-message-neutral-info-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
-| `--mp-message-neutral-info-border-color` | `var(--mp-sys-color-border-default)` | `border-color` |
-| `--mp-message-neutral-info-close-color` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-message-neutral-info-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-message-neutral-info-icon-color` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-message-neutral-loading-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
-| `--mp-message-neutral-loading-border-color` | `var(--mp-sys-color-border-default)` | `border-color` |
-| `--mp-message-neutral-loading-close-color` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-message-neutral-loading-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-message-neutral-loading-icon-color` | `var(--mp-sys-color-content-brand)` | `color` |
-| `--mp-message-neutral-success-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
-| `--mp-message-neutral-success-border-color` | `var(--mp-sys-color-border-default)` | `border-color` |
-| `--mp-message-neutral-success-close-color` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-message-neutral-success-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-message-neutral-success-icon-color` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-message-neutral-warning-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
-| `--mp-message-neutral-warning-border-color` | `var(--mp-sys-color-border-default)` | `border-color` |
-| `--mp-message-neutral-warning-close-color` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-message-neutral-warning-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-message-neutral-warning-icon-color` | `var(--mp-sys-color-content-warning)` | `color` |
-| `--mp-message-solid-danger-bg` | `var(--mp-sys-color-status-danger)` | `background-color` |
-| `--mp-message-solid-danger-border-color` | `transparent` | `border-color` |
-| `--mp-message-solid-danger-close-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
-| `--mp-message-solid-danger-content-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
-| `--mp-message-solid-danger-icon-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
-| `--mp-message-solid-default-bg` | `#333` | `background-color` |
-| `--mp-message-solid-default-border-color` | `transparent` | `border-color` |
-| `--mp-message-solid-default-close-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
-| `--mp-message-solid-default-content-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
-| `--mp-message-solid-default-icon-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
-| `--mp-message-solid-info-bg` | `var(--mp-sys-color-status-info)` | `background-color` |
-| `--mp-message-solid-info-border-color` | `transparent` | `border-color` |
-| `--mp-message-solid-info-close-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
-| `--mp-message-solid-info-content-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
-| `--mp-message-solid-info-icon-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
-| `--mp-message-solid-loading-bg` | `#333` | `background-color` |
-| `--mp-message-solid-loading-border-color` | `transparent` | `border-color` |
-| `--mp-message-solid-loading-close-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
-| `--mp-message-solid-loading-content-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
-| `--mp-message-solid-loading-icon-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
-| `--mp-message-solid-success-bg` | `var(--mp-sys-color-status-success)` | `background-color` |
-| `--mp-message-solid-success-border-color` | `transparent` | `border-color` |
-| `--mp-message-solid-success-close-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
-| `--mp-message-solid-success-content-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
-| `--mp-message-solid-success-icon-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
-| `--mp-message-solid-warning-bg` | `var(--mp-sys-color-status-warning)` | `background-color` |
-| `--mp-message-solid-warning-border-color` | `transparent` | `border-color` |
-| `--mp-message-solid-warning-close-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
-| `--mp-message-solid-warning-content-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
-| `--mp-message-solid-warning-icon-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
+| `--mp-message-text-danger-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
+| `--mp-message-text-danger-border-color` | `transparent` | `border-color` |
+| `--mp-message-text-danger-close-color` | `var(--mp-sys-color-content-danger)` | `color` |
+| `--mp-message-text-danger-content-color` | `var(--mp-sys-color-content-danger)` | `color` |
+| `--mp-message-text-danger-icon-color` | `var(--mp-sys-color-content-danger)` | `color` |
+| `--mp-message-text-default-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
+| `--mp-message-text-default-border-color` | `transparent` | `border-color` |
+| `--mp-message-text-default-close-color` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-message-text-default-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-message-text-default-icon-color` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-message-text-info-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
+| `--mp-message-text-primary-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
+| `--mp-message-text-info-border-color` | `transparent` | `border-color` |
+| `--mp-message-text-primary-border-color` | `transparent` | `border-color` |
+| `--mp-message-text-info-close-color` | `var(--mp-sys-color-content-info)` | `color` |
+| `--mp-message-text-primary-close-color` | `var(--mp-sys-color-content-brand)` | `color` |
+| `--mp-message-text-info-content-color` | `var(--mp-sys-color-content-info)` | `color` |
+| `--mp-message-text-primary-content-color` | `var(--mp-sys-color-content-brand)` | `color` |
+| `--mp-message-text-info-icon-color` | `var(--mp-sys-color-content-info)` | `color` |
+| `--mp-message-text-primary-icon-color` | `var(--mp-sys-color-content-brand)` | `color` |
+| `--mp-message-text-success-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
+| `--mp-message-text-success-border-color` | `transparent` | `border-color` |
+| `--mp-message-text-success-close-color` | `var(--mp-sys-color-content-success)` | `color` |
+| `--mp-message-text-success-content-color` | `var(--mp-sys-color-content-success)` | `color` |
+| `--mp-message-text-success-icon-color` | `var(--mp-sys-color-content-success)` | `color` |
+| `--mp-message-text-warning-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
+| `--mp-message-text-warning-border-color` | `transparent` | `border-color` |
+| `--mp-message-text-warning-close-color` | `var(--mp-sys-color-content-warning)` | `color` |
+| `--mp-message-text-warning-content-color` | `var(--mp-sys-color-content-warning)` | `color` |
+| `--mp-message-text-warning-icon-color` | `var(--mp-sys-color-content-warning)` | `color` |
+| `--mp-message-default-danger-bg` | `color-mix(in srgb, var(--mp-sys-color-status-danger) 92%, black)` | `background-color` |
+| `--mp-message-default-danger-border-color` | `transparent` | `border-color` |
+| `--mp-message-default-danger-close-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-danger-content-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-danger-icon-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-default-bg` | `#333` | `background-color` |
+| `--mp-message-default-default-border-color` | `transparent` | `border-color` |
+| `--mp-message-default-default-close-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-default-content-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-default-icon-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-info-bg` | `color-mix(in srgb, var(--mp-sys-color-status-info) 92%, black)` | `background-color` |
+| `--mp-message-default-primary-bg` | `color-mix(in srgb, var(--mp-sys-color-action-primary) 92%, black)` | `background-color` |
+| `--mp-message-default-info-border-color` | `transparent` | `border-color` |
+| `--mp-message-default-primary-border-color` | `transparent` | `border-color` |
+| `--mp-message-default-info-close-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-primary-close-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-info-content-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-primary-content-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-info-icon-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-primary-icon-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-success-bg` | `color-mix(in srgb, var(--mp-sys-color-status-success) 92%, black)` | `background-color` |
+| `--mp-message-default-success-border-color` | `transparent` | `border-color` |
+| `--mp-message-default-success-close-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-success-content-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-success-icon-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-warning-bg` | `color-mix(in srgb, var(--mp-sys-color-status-warning) 92%, black)` | `background-color` |
+| `--mp-message-default-warning-border-color` | `transparent` | `border-color` |
+| `--mp-message-default-warning-close-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-warning-content-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-warning-icon-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
 | `--mp-message-tonal-danger-bg` | `var(--mp-color-danger-light-1)` | `background-color` |
 | `--mp-message-tonal-danger-border-color` | `transparent` | `border-color` |
 | `--mp-message-tonal-danger-close-color` | `var(--mp-sys-color-content-primary)` | `color` |
@@ -256,16 +263,16 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-message-tonal-default-close-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-message-tonal-default-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-message-tonal-default-icon-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-message-tonal-info-bg` | `rgba(var(--mp-blue-6), 0.12)` | `background-color` |
+| `--mp-message-tonal-info-bg` | `var(--mp-color-info-light-1)` | `background-color` |
+| `--mp-message-tonal-primary-bg` | `var(--mp-color-primary-light-1)` | `background-color` |
 | `--mp-message-tonal-info-border-color` | `transparent` | `border-color` |
+| `--mp-message-tonal-primary-border-color` | `transparent` | `border-color` |
 | `--mp-message-tonal-info-close-color` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-message-tonal-primary-close-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-message-tonal-info-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-message-tonal-primary-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-message-tonal-info-icon-color` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-message-tonal-loading-bg` | `var(--mp-color-primary-light-1)` | `background-color` |
-| `--mp-message-tonal-loading-border-color` | `transparent` | `border-color` |
-| `--mp-message-tonal-loading-close-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-message-tonal-loading-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-message-tonal-loading-icon-color` | `var(--mp-sys-color-content-brand)` | `color` |
+| `--mp-message-tonal-primary-icon-color` | `var(--mp-sys-color-content-brand)` | `color` |
 | `--mp-message-tonal-success-bg` | `var(--mp-color-success-light-1)` | `background-color` |
 | `--mp-message-tonal-success-border-color` | `transparent` | `border-color` |
 | `--mp-message-tonal-success-close-color` | `var(--mp-sys-color-content-primary)` | `color` |

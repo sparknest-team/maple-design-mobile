@@ -1,4 +1,4 @@
-import type { PropType } from 'vue'
+import type { CSSProperties, PropType } from 'vue'
 import { popupContainerProp } from '../utils/popup-container'
 import {
   messagePositions,
@@ -14,7 +14,7 @@ export const messageProps = {
   /** 视觉强调层级，与语义状态独立 */
   variant: {
     type: String as PropType<MessageVariant>,
-    default: 'neutral',
+    default: 'default',
     validator: (value: MessageVariant) => messageVariants.includes(value),
   },
   status: {
@@ -33,6 +33,10 @@ export const messageProps = {
   action: [String, Number, Boolean, Object, Array, Function] as PropType<MessageContent>,
   duration: { type: Number, default: 3000, validator: (value: number) => Number.isFinite(value) && value >= 0 },
   open: Boolean,
+  loading: Boolean,
+  overlay: Boolean,
+  overlayClass: String,
+  overlayStyle: Object as PropType<CSSProperties>,
   showIcon: { type: Boolean, default: true },
   closable: Boolean,
   pauseOnHover: Boolean,

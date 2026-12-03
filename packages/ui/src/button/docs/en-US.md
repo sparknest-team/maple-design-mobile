@@ -1,5 +1,7 @@
 # Button
 
+The five variants are `default` (filled), `standard` (tinted with a subtle border), `text`, `outline`, and `tonal` (tinted without a border). With both status and variant set to `default`, the button has a black background and white text.
+
 Disabled colors depend on the variant: colored solid fills use a lighter status background; text and outline remain transparent with muted status text; tonal keeps its light background. Neutral buttons use disabled neutral colors. Custom color/text-color is suspended while disabled; hover/active feedback and elevation are suppressed.
 
 Both libraries use the same implementation and examples; package prefixes, themes and registration stay local.
@@ -32,7 +34,7 @@ Both libraries use the same implementation and examples; package prefixes, theme
 Choose a variant and size to compare eight semantic colors. Filled buttons suit primary actions; text and outline suit secondary actions. The few variant, size and background options are shown directly with button-style RadioGroups. Form/FormItem provide standard field layout; Card carries the background comparison.
 
 ```demo
-../example/demos/variants.vue
+../example/demos/variants.en-US.vue
 ```
 
 ### Five sizes
@@ -205,7 +207,7 @@ Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overri
 | Prop | Description | Type | Default |
 | ------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------- | -------------- |
 | status | Semantic color; inherits group, otherwise default | `SemanticStatus`<br>`'default' \| 'primary' \| 'secondary' \| 'tertiary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `undefined` |
-| variant | Appearance; inherits from the button group when omitted, otherwise outline | `default / text / outline / tonal` | `undefined` |
+| variant | Appearance; inherits from the button group when omitted, otherwise outline | `default / standard / text / outline / tonal` | `undefined` |
 | size | Size; inherits group, otherwise md | `xs / sm / md / lg / xl` | `undefined` |
 | html-type | Native button type | `button / submit / reset` | `button` |
 | component | Root tag; link attributes fall through | `button / a` | `button` |
@@ -251,7 +253,7 @@ No custom public methods.
 | --- | --- | --- | --- |
 | status | Default semantic status for child buttons; individual buttons may override it | `SemanticStatus`<br>`'default' \| 'primary' \| 'secondary' \| 'tertiary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | default |
 | size | Default child button size; individual buttons may override it | xs / sm / md / lg / xl | undefined |
-| variant | Default child appearance; adjacent buttons join using their effective variants, including mixed variants | default / text / outline / tonal | outline |
+| variant | Default child appearance; adjacent buttons join using their effective variants, including mixed variants | default / standard / text / outline / tonal | outline |
 | color | Default custom child color; individual buttons may override it | string | undefined |
 | text-color | Default child text color; individual buttons may override it | string | undefined |
 | disabled | Default disabled state; an explicit child false overrides group true | boolean | false |
@@ -307,7 +309,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-button-danger-disabled-color` | `rgb(var(--mp-danger-3))`<br>`rgba(var(--mp-danger-6), 0.5)` (`:root[maple-theme='dark']`) | `background-color`, `color` |
 | `--mp-button-danger-foreground-color` | `var(--mp-button-danger-color)` | `color` |
 | `--mp-button-danger-tonal-color` | `rgb(var(--mp-danger-1))` | `background-color` |
-| `--mp-button-default-color` | `var(--mp-sys-color-surface-default)` | `background-color` |
+| `--mp-button-default-color` | `var(--mp-color-black)` | `background-color` |
 | `--mp-button-default-foreground-color` | `var(--mp-sys-color-content-primary)` | `background`, `background-color`, `color` |
 | `--mp-button-default-tonal-color` | `var(--mp-sys-color-surface-muted)` | `background-color` |
 | `--mp-button-disabled-color` | `var(--mp-color-fill-2)` | `background-color` |

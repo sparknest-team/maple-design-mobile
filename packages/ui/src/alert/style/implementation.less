@@ -72,6 +72,29 @@
 
   // ===== type × variant 颜色组合 =====
 
+  .alert-emphasis(@type, @accent) {
+    &--variant-default&--@{type} {
+      background-color: color-mix(in srgb, @accent 92%, black);
+      color: var(--mp-sys-color-content-on-dark);
+    }
+    &--variant-text&--@{type} {
+      background-color: transparent;
+      color: @accent;
+    }
+  }
+  .alert-emphasis(info, var(--mp-sys-color-status-info));
+  .alert-emphasis(success, var(--mp-sys-color-status-success));
+  .alert-emphasis(warning, var(--mp-sys-color-status-warning));
+  .alert-emphasis(danger, var(--mp-sys-color-status-danger));
+  &--variant-default&--default {
+    color: var(--mp-sys-color-content-on-dark);
+    background-color: var(--mp-color-black);
+  }
+  &--variant-text&--default {
+    color: var(--mp-sys-color-content-primary);
+    background-color: transparent;
+  }
+
   .alert-standard(@type) {
     color: var(~'--mp-alert-standard-@{type}-content');
     background-color: var(~'--mp-alert-standard-@{type}-bg');

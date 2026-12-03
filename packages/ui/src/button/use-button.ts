@@ -49,10 +49,10 @@ export function useButton(props: Readonly<ButtonProps>, emit: { (event: 'click',
       background:
         variant === 'default'
           ? color
-          : variant === 'tonal' && color
+          : (variant === 'tonal' || variant === 'standard') && color
             ? `color-mix(in srgb, ${color} 16%, transparent)`
             : undefined,
-      borderColor: variant === 'outline' ? textColor || color : undefined,
+      borderColor: variant === 'standard' ? color : variant === 'outline' ? textColor || color : undefined,
     }
   })
   function handleClick(event: MouseEvent) {

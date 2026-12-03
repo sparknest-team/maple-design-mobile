@@ -1,12 +1,13 @@
-import type { App, AppContext, VNodeChild } from 'vue'
+import type { App, AppContext, CSSProperties, VNodeChild } from 'vue'
 import type { PopupContainer } from '../utils/popup-container'
+import type { SurfaceVariant } from '../utils/surface-variants'
 import type MessageComponentSource from './Message.vue'
 
-export const messageStatuses = ['default', 'info', 'success', 'warning', 'danger', 'loading'] as const
+export const messageStatuses = ['default', 'primary', 'info', 'success', 'warning', 'danger'] as const
 export type MessageStatus = (typeof messageStatuses)[number]
 
-export const messageVariants = ['neutral', 'tonal', 'solid'] as const
-export type MessageVariant = (typeof messageVariants)[number]
+export { surfaceVariants as messageVariants } from '../utils/surface-variants'
+export type MessageVariant = SurfaceVariant
 
 export const messagePositions = ['top', 'center', 'bottom'] as const
 export type MessagePosition = (typeof messagePositions)[number]
@@ -22,6 +23,10 @@ export interface MessageOptions {
   action?: MessageContent
   position?: MessagePosition
   duration?: number
+  loading?: boolean
+  overlay?: boolean
+  overlayClass?: string
+  overlayStyle?: CSSProperties
   showIcon?: boolean
   closable?: boolean
   pauseOnHover?: boolean
@@ -43,6 +48,7 @@ export interface MessageReturn {
 
 export interface MessageMethod {
   (options?: MessageOptions | string, appContext?: AppContext): MessageReturn
+  primary: (options: MessageOptions | string, appContext?: AppContext) => MessageReturn
   info: (options: MessageOptions | string, appContext?: AppContext) => MessageReturn
   success: (options: MessageOptions | string, appContext?: AppContext) => MessageReturn
   warning: (options: MessageOptions | string, appContext?: AppContext) => MessageReturn

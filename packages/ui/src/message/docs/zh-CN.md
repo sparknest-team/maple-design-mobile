@@ -27,7 +27,7 @@ duration 控制展示时长，0 表示常驻；只有有限正数会自动关闭
 | `status` | 语义状态 | 外观组合 |
 <!-- demo-config-notes:end -->
 
-状态统一为 `default / info / success / warning / danger / loading`。函数方法使用 `error`，组件状态使用标准语义 `danger`；普通提示直接调用 `Message(...)`，不提供 `normal` 别名。
+状态统一为 `default / primary / info / success / warning / danger`。函数方法使用 `error`，组件状态使用标准语义 `danger`；普通提示直接调用 `Message(...)`，不提供 `normal` 别名。
 
 ```demo
 ../example/demos/type.vue
@@ -35,13 +35,15 @@ duration 控制展示时长，0 表示常驻；只有有限正数会自动关闭
 
 ### 视觉变体
 
-视觉变体与 status 独立：neutral 是中性浮层与状态图标；tonal 是低强调状态色底与深色正文；solid 是高强调实色底与配套前景。Cedar 与 Maple 默认均为 neutral；显式 solid / tonal 保持相同视觉语义。default/loading 的 solid 保留深色底，loading 图标仍表达进度。两端导出 MessageVariant，函数调用、setDefaultOptions 和相同 id 更新都支持 variant。
+五种变体分别是 `default`（实色）、`standard`（浅底加细描边）、`text`（文字）、`outline`（描边）和 `tonal`（浅底无描边）。
 
 ```demo
 ../example/demos/variant.vue
 ```
 
 ### 外观组合
+
+勾选「显示加载图标」后可按秒设置展示时长，示例默认 3 秒，输入 0 表示常驻。示例会换算为毫秒传入 `duration`。普通消息和加载提示都可单独开启遮罩。遮罩不透明度从 0（全透明）到 1（完全不透明），示例预设为 0.6。
 
 适用于操作结果的即时反馈。调整变体、状态，用相同数据观察变化。内容保持一致，便于比较不同设置的实际效果。
 
@@ -94,7 +96,7 @@ duration 控制展示时长，0 表示常驻；只有有限正数会自动关闭
 `Message.Component` 的 `id`、`class`、`style`、`aria-*` 和原生事件监听器透传到实际 `role="alert"` 消息区域：Cedar 为消息根节点，Maple 为内部可见消息面板。每个属性只应用一次；内部必需角色和样式类保留，组件 `open` 等生命周期监听器不会绑定为同名 DOM 事件。原生属性会随父级更新，内联与 Teleport 模式使用同一规则。`dir` 继续决定消息的阅读方向。函数服务的 `id` 仍是更新同一消息的业务标识，不等同于组件的原生 DOM id。
 ### 配置说明
 
-视觉变体与 status 独立：neutral 是中性浮层与状态图标；tonal 是低强调状态色底与深色正文；solid 是高强调实色底与配套前景。Cedar 与 Maple 默认均为 neutral；显式 solid / tonal 保持相同视觉语义。default/loading 的 solid 保留深色底，loading 图标仍表达进度。两端导出 MessageVariant，函数调用、setDefaultOptions 和相同 id 更新都支持 variant。
+五种变体分别是 `default`（实色）、`standard`（浅底加细描边）、`text`（文字）、`outline`（描边）和 `tonal`（浅底无描边）。
 
 close/closed 通知回调抛错不会保留已关闭项目或空管理器宿主，资源清理独立于通知回调执行。
 
@@ -106,14 +108,18 @@ close/closed 通知回调抛错不会保留已关闭项目或空管理器宿主�
 | ----------------------- | ---------------------------------- | ------------------------------------------------------------ | --------------- |
 | `open` | 是否显示（组件） 支持 `v-model:open`。 | `boolean` | `false` |
 | `id`                    | 队列内唯一标识                     | `string \| number`                                           | 自动生成        |
-| `status`                | 语义状态                           | `default \| info \| success \| warning \| danger \| loading` | `default`       |
-| variant | 视觉强调层级 | `neutral \| tonal \| solid` | `neutral` |
+| `status`                | 语义状态                           | `default \| primary \| info \| success \| warning \| danger` | `default`       |
+| `loading` | 用旋转图标替换内置状态图标，颜色仍由 status 决定。 | `boolean` | `false` |
+| `overlay` | 显示遮罩并阻止点击背景，适用于普通消息和加载提示。 | `boolean` | `false` |
+| `overlayClass` | 遮罩的自定义类名。 | `string` | `undefined` |
+| `overlayStyle` | 遮罩的自定义样式。默认主题为 60% 不透明度的黑色。 | `CSSProperties` | `undefined` |
+| variant | 视觉强调层级 | `default \| standard \| text \| outline \| tonal` | `default` |
 | `position`              | 消息自身在可视区域中的 top/center/bottom 区域，默认 top；不相对触发元素定位 | `top \| center \| bottom`                                    | `top`           |
 | `content`               | 内容                               | `MessageContent`                                             | -               |
 | `icon`                  | 自定义图标                         | `MessageContent`                                             | -               |
 | `action`                | 操作区                             | `MessageContent`                                             | -               |
 | `duration`              | 自动关闭时长（ms），`0` 不自动关闭 | `number`                                                     | `3000`          |
-| `showIcon`              | 是否显示状态图标                   | `boolean`                                                    | `true`          |
+| `showIcon`              | 所有状态默认显示图标，设为 `false` 隐藏                   | `boolean`                                                    | `true`          |
 | `closable`              | 是否显示关闭按钮                   | `boolean`                                                    | `false`         |
 | `pauseOnHover`          | 悬停时暂停并保存剩余时间           | `boolean`                                                    | `false`         |
 | `resetOnUpdate`         | 更新时是否重置完整时长             | `boolean`                                                    | `false`         |
@@ -133,7 +139,8 @@ close/closed 通知回调抛错不会保留已关闭项目或空管理器宿主�
 | 方法                                              | 说明                     |
 | ------------------------------------------------- | ------------------------ |
 | `Message(options \| string)`                      | 打开默认提示             |
-| `Message.info/success/warning/error/loading(...)` | 打开对应状态提示         |
+| `Message.primary/info/success/warning/error(...)` | 打开对应状态提示         |
+| `Message.loading(...)` | 设置 `loading: true`，默认 `duration: 0`。 |
 | `Message.clear(position?)`                        | 清空全部或指定位置的提示 |
 | `Message.setDefaultOptions(options)`              | 设置后续调用默认值       |
 | `Message.resetDefaultOptions()`                   | 恢复默认值               |
@@ -186,66 +193,66 @@ Card 展开时，传送到浮层容器的 Message 保持原有位置，操作按
 | `--mp-message-icon-font-size` | `20px` | `font-size` |
 | `--mp-message-icon-margin` | `0 8px` | `margin` |
 | `--mp-message-margin` | `6px 24px` | `margin` |
-| `--mp-message-neutral-danger-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
-| `--mp-message-neutral-danger-border-color` | `var(--mp-sys-color-border-default)` | `border-color` |
-| `--mp-message-neutral-danger-close-color` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-message-neutral-danger-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-message-neutral-danger-icon-color` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-message-neutral-default-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
-| `--mp-message-neutral-default-border-color` | `var(--mp-sys-color-border-default)` | `border-color` |
-| `--mp-message-neutral-default-close-color` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-message-neutral-default-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-message-neutral-default-icon-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-message-neutral-info-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
-| `--mp-message-neutral-info-border-color` | `var(--mp-sys-color-border-default)` | `border-color` |
-| `--mp-message-neutral-info-close-color` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-message-neutral-info-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-message-neutral-info-icon-color` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-message-neutral-loading-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
-| `--mp-message-neutral-loading-border-color` | `var(--mp-sys-color-border-default)` | `border-color` |
-| `--mp-message-neutral-loading-close-color` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-message-neutral-loading-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-message-neutral-loading-icon-color` | `var(--mp-sys-color-content-brand)` | `color` |
-| `--mp-message-neutral-success-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
-| `--mp-message-neutral-success-border-color` | `var(--mp-sys-color-border-default)` | `border-color` |
-| `--mp-message-neutral-success-close-color` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-message-neutral-success-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-message-neutral-success-icon-color` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-message-neutral-warning-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
-| `--mp-message-neutral-warning-border-color` | `var(--mp-sys-color-border-default)` | `border-color` |
-| `--mp-message-neutral-warning-close-color` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-message-neutral-warning-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-message-neutral-warning-icon-color` | `var(--mp-sys-color-content-warning)` | `color` |
-| `--mp-message-solid-danger-bg` | `var(--mp-sys-color-status-danger)` | `background-color` |
-| `--mp-message-solid-danger-border-color` | `transparent` | `border-color` |
-| `--mp-message-solid-danger-close-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
-| `--mp-message-solid-danger-content-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
-| `--mp-message-solid-danger-icon-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
-| `--mp-message-solid-default-bg` | `#333` | `background-color` |
-| `--mp-message-solid-default-border-color` | `transparent` | `border-color` |
-| `--mp-message-solid-default-close-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
-| `--mp-message-solid-default-content-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
-| `--mp-message-solid-default-icon-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
-| `--mp-message-solid-info-bg` | `var(--mp-sys-color-status-info)` | `background-color` |
-| `--mp-message-solid-info-border-color` | `transparent` | `border-color` |
-| `--mp-message-solid-info-close-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
-| `--mp-message-solid-info-content-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
-| `--mp-message-solid-info-icon-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
-| `--mp-message-solid-loading-bg` | `#333` | `background-color` |
-| `--mp-message-solid-loading-border-color` | `transparent` | `border-color` |
-| `--mp-message-solid-loading-close-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
-| `--mp-message-solid-loading-content-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
-| `--mp-message-solid-loading-icon-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
-| `--mp-message-solid-success-bg` | `var(--mp-sys-color-status-success)` | `background-color` |
-| `--mp-message-solid-success-border-color` | `transparent` | `border-color` |
-| `--mp-message-solid-success-close-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
-| `--mp-message-solid-success-content-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
-| `--mp-message-solid-success-icon-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
-| `--mp-message-solid-warning-bg` | `var(--mp-sys-color-status-warning)` | `background-color` |
-| `--mp-message-solid-warning-border-color` | `transparent` | `border-color` |
-| `--mp-message-solid-warning-close-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
-| `--mp-message-solid-warning-content-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
-| `--mp-message-solid-warning-icon-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
+| `--mp-message-text-danger-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
+| `--mp-message-text-danger-border-color` | `transparent` | `border-color` |
+| `--mp-message-text-danger-close-color` | `var(--mp-sys-color-content-danger)` | `color` |
+| `--mp-message-text-danger-content-color` | `var(--mp-sys-color-content-danger)` | `color` |
+| `--mp-message-text-danger-icon-color` | `var(--mp-sys-color-content-danger)` | `color` |
+| `--mp-message-text-default-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
+| `--mp-message-text-default-border-color` | `transparent` | `border-color` |
+| `--mp-message-text-default-close-color` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-message-text-default-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-message-text-default-icon-color` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-message-text-info-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
+| `--mp-message-text-primary-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
+| `--mp-message-text-info-border-color` | `transparent` | `border-color` |
+| `--mp-message-text-primary-border-color` | `transparent` | `border-color` |
+| `--mp-message-text-info-close-color` | `var(--mp-sys-color-content-info)` | `color` |
+| `--mp-message-text-primary-close-color` | `var(--mp-sys-color-content-brand)` | `color` |
+| `--mp-message-text-info-content-color` | `var(--mp-sys-color-content-info)` | `color` |
+| `--mp-message-text-primary-content-color` | `var(--mp-sys-color-content-brand)` | `color` |
+| `--mp-message-text-info-icon-color` | `var(--mp-sys-color-content-info)` | `color` |
+| `--mp-message-text-primary-icon-color` | `var(--mp-sys-color-content-brand)` | `color` |
+| `--mp-message-text-success-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
+| `--mp-message-text-success-border-color` | `transparent` | `border-color` |
+| `--mp-message-text-success-close-color` | `var(--mp-sys-color-content-success)` | `color` |
+| `--mp-message-text-success-content-color` | `var(--mp-sys-color-content-success)` | `color` |
+| `--mp-message-text-success-icon-color` | `var(--mp-sys-color-content-success)` | `color` |
+| `--mp-message-text-warning-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
+| `--mp-message-text-warning-border-color` | `transparent` | `border-color` |
+| `--mp-message-text-warning-close-color` | `var(--mp-sys-color-content-warning)` | `color` |
+| `--mp-message-text-warning-content-color` | `var(--mp-sys-color-content-warning)` | `color` |
+| `--mp-message-text-warning-icon-color` | `var(--mp-sys-color-content-warning)` | `color` |
+| `--mp-message-default-danger-bg` | `color-mix(in srgb, var(--mp-sys-color-status-danger) 92%, black)` | `background-color` |
+| `--mp-message-default-danger-border-color` | `transparent` | `border-color` |
+| `--mp-message-default-danger-close-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-danger-content-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-danger-icon-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-default-bg` | `#333` | `background-color` |
+| `--mp-message-default-default-border-color` | `transparent` | `border-color` |
+| `--mp-message-default-default-close-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-default-content-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-default-icon-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-info-bg` | `color-mix(in srgb, var(--mp-sys-color-status-info) 92%, black)` | `background-color` |
+| `--mp-message-default-primary-bg` | `color-mix(in srgb, var(--mp-sys-color-action-primary) 92%, black)` | `background-color` |
+| `--mp-message-default-info-border-color` | `transparent` | `border-color` |
+| `--mp-message-default-primary-border-color` | `transparent` | `border-color` |
+| `--mp-message-default-info-close-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-primary-close-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-info-content-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-primary-content-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-info-icon-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-primary-icon-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-success-bg` | `color-mix(in srgb, var(--mp-sys-color-status-success) 92%, black)` | `background-color` |
+| `--mp-message-default-success-border-color` | `transparent` | `border-color` |
+| `--mp-message-default-success-close-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-success-content-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-success-icon-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-warning-bg` | `color-mix(in srgb, var(--mp-sys-color-status-warning) 92%, black)` | `background-color` |
+| `--mp-message-default-warning-border-color` | `transparent` | `border-color` |
+| `--mp-message-default-warning-close-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-warning-content-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-warning-icon-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
 | `--mp-message-tonal-danger-bg` | `var(--mp-color-danger-light-1)` | `background-color` |
 | `--mp-message-tonal-danger-border-color` | `transparent` | `border-color` |
 | `--mp-message-tonal-danger-close-color` | `var(--mp-sys-color-content-primary)` | `color` |
@@ -256,16 +263,16 @@ Card 展开时，传送到浮层容器的 Message 保持原有位置，操作按
 | `--mp-message-tonal-default-close-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-message-tonal-default-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-message-tonal-default-icon-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-message-tonal-info-bg` | `rgba(var(--mp-blue-6), 0.12)` | `background-color` |
+| `--mp-message-tonal-info-bg` | `var(--mp-color-info-light-1)` | `background-color` |
+| `--mp-message-tonal-primary-bg` | `var(--mp-color-primary-light-1)` | `background-color` |
 | `--mp-message-tonal-info-border-color` | `transparent` | `border-color` |
+| `--mp-message-tonal-primary-border-color` | `transparent` | `border-color` |
 | `--mp-message-tonal-info-close-color` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-message-tonal-primary-close-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-message-tonal-info-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-message-tonal-primary-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-message-tonal-info-icon-color` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-message-tonal-loading-bg` | `var(--mp-color-primary-light-1)` | `background-color` |
-| `--mp-message-tonal-loading-border-color` | `transparent` | `border-color` |
-| `--mp-message-tonal-loading-close-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-message-tonal-loading-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-message-tonal-loading-icon-color` | `var(--mp-sys-color-content-brand)` | `color` |
+| `--mp-message-tonal-primary-icon-color` | `var(--mp-sys-color-content-brand)` | `color` |
 | `--mp-message-tonal-success-bg` | `var(--mp-color-success-light-1)` | `background-color` |
 | `--mp-message-tonal-success-border-color` | `transparent` | `border-color` |
 | `--mp-message-tonal-success-close-color` | `var(--mp-sys-color-content-primary)` | `color` |
