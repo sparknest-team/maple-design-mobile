@@ -1,7 +1,8 @@
 import { defineAsyncComponent, defineComponent, h, nextTick, ref } from 'vue'
 import { flushPromises, mount } from '@vue/test-utils'
 import { expect, it } from 'vitest'
-import Trigger, { type TriggerInstance } from '..'
+import type { TriggerInstance } from '..'
+import { SemanticTrigger as Trigger } from '../trigger'
 
 it('tracks a component slot that resolves late and subsequently replaces its native root', async () => {
   const useLink = ref(false)

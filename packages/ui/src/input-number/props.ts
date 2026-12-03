@@ -85,7 +85,5 @@ export const inputNumberProps = {
   },
   /** 未设置时继承 Group / FormItem / Form。 */
   readonly: inputProps.readonly,
-  /** 原生 input 补充属性，受控状态由组件决定。 */
-  inputAttrs: inputProps.inputAttrs,
 }
 export type InputNumberProps = ExtractPublicPropTypes<typeof inputNumberProps>

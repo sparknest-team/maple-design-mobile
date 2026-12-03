@@ -512,7 +512,7 @@ min/max 包含端点；非法的已提供边界阻止确认，不静默当作未
 
 actions 的参数为 { confirm, disabled, selectNow, nowDisabled }，两个动作返回 void；没有时间面板的 canConfirm/value 参数。disabled=true 时不能确认。独立面板可以替换整块操作区；托管编辑的最终保存由外层编辑壳负责，面板只贡献辅助操作，不把其 confirm 当作外层保存方法。
 
-此刻能力按面板定义：Cedar 单值面板支持，Cedar 范围面板没有此刻入口；Maple 范围面板对当前端暂存此刻，另一端保留并仍需确认。不要只因 scope 中存在 selectNow 就假定所有模式都支持此刻。
+Cedar 和 Maple 的日期范围面板默认显示“此刻”。点击后只更新正在编辑的开始值或结束值，确认后才提交整个范围。可用 `:show-now-button="false"` 隐藏按钮。单值面板开启即时提交时，Cedar 点击“此刻”即可提交，Maple 仍需确认。
 
 Cedar cell 定制日历格，参数含 date，范围另含 type=start/end；两端均可使用 `#extra` 在面板主体与操作区之间添加内容。Maple Date/DatePicker 在 page 日历摘要中支持 year({year})、month({year,month})、date({week,year,month,date})、range({choose})、multiple({choose})；后两者按实际模式使用。Maple DateRange/DateRangePicker 不转发这些单值摘要槽，scroll/line 视口也不承诺摘要槽。
 
@@ -647,7 +647,7 @@ Date.datePickerProps 只配置展示，不能覆盖根模型、规则、类型�
 | `readonly` | 只读面板，不改变候选或提交 | `boolean` | `false` |
 | `shortcuts` | 快捷项；值或按需执行的同步值工厂，可含 format/disabled | `DateShortcut[]` | `[]` |
 | `show-current` | 仅高亮当前日期，不改变选择或模型 | `boolean` | `true` |
-| `show-now-button` | 显示此刻操作；范围能力按各端实际面板定义 | `boolean` | `true` |
+| `show-now-button` | 显示“此刻”按钮，多选模式下隐藏 | `boolean` | `true` |
 | `show-time` | 启用时刻精度和时间选择，可见精度由格式决定 | `boolean` | `false` |
 | `time-fields` | 滚轮列及顺序；显式列表决定可见列，不改格式或模型 | `readonly TimePickerField[]`<br>`TimePickerField: 'hour' \| 'minute' \| 'second'` | 按格式推导 |
 | `time-zone` | IANA 时区；无效时区不会回退成有效可选值 | `string` | 系统本地时区 |

@@ -1,4 +1,4 @@
-import { h, nextTick } from 'vue'
+import { h, nextTick, ref } from 'vue'
 import { mount } from '@vue/test-utils'
 import { expect, test } from 'vitest'
 import Popover from '../Popover.vue'
@@ -27,19 +27,22 @@ test('reference describes the expandable group without claiming it is a menu', a
 })
 
 test('explicit reference attributes survive updates and original attributes are restored', async () => {
+  const popupRole = ref('dialog')
   const wrapper = mount(Popover, {
     attachTo: document.body,
-    props: { content: 'Info', popupContainer: false, referenceAttrs: { 'aria-haspopup': 'dialog' } },
-    slots: { default: () => h('button', { 'aria-haspopup': 'listbox' }, 'Open') },
+    props: { content: 'Info', popupContainer: false },
+    slots: {
+      reference: ({ bindReference }) => h('button', bindReference({ 'aria-haspopup': popupRole.value }), 'Open'),
+    },
   })
   const reference = wrapper.get('button').element
   try {
     await nextTick()
     expect(reference.getAttribute('aria-haspopup')).toBe('dialog')
-    await wrapper.setProps({ referenceAttrs: { 'aria-haspopup': 'tree' } })
+    popupRole.value = 'tree'
     await nextTick()
     expect(reference.getAttribute('aria-haspopup')).toBe('tree')
-    await wrapper.setProps({ referenceAttrs: {} })
+    popupRole.value = 'listbox'
     await nextTick()
     expect(reference.getAttribute('aria-haspopup')).toBe('listbox')
   } finally {

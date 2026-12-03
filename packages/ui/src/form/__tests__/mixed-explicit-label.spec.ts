@@ -9,11 +9,17 @@ it('keeps an explicitly named mixed group and independent control names as contr
   const showNative = ref(true)
   const wrapper = mount({
     setup: () => () =>
-      h(FormItem, { label: 'Contact', labelComponent: 'span', labelAttrs: { id: 'contact-label' } }, () =>
-        h('div', { role: 'group', 'aria-labelledby': 'contact-label' }, [
-          h(Input, { 'aria-label': 'Email' }),
-          showNative.value ? h('input', { 'aria-label': 'Phone' }) : null,
-        ]),
+      h(
+        FormItem,
+        { labelComponent: 'span' },
+        {
+          label: () => h('span', { id: 'contact-label' }, 'Contact'),
+          default: () =>
+            h('div', { role: 'group', 'aria-labelledby': 'contact-label' }, [
+              h(Input, { 'aria-label': 'Email' }),
+              showNative.value ? h('input', { 'aria-label': 'Phone' }) : null,
+            ]),
+        },
       ),
   })
   try {
@@ -35,11 +41,17 @@ it('renders the mixed group and its control names on the server', async () => {
   const html = await renderToString(
     createSSRApp({
       render: () =>
-        h(FormItem, { label: 'Contact', labelComponent: 'span', labelAttrs: { id: 'contact-label' } }, () =>
-          h('div', { role: 'group', 'aria-labelledby': 'contact-label' }, [
-            h(Input, { 'aria-label': 'Email' }),
-            h('input', { 'aria-label': 'Phone' }),
-          ]),
+        h(
+          FormItem,
+          { labelComponent: 'span' },
+          {
+            label: () => h('span', { id: 'contact-label' }, 'Contact'),
+            default: () =>
+              h('div', { role: 'group', 'aria-labelledby': 'contact-label' }, [
+                h(Input, { 'aria-label': 'Email' }),
+                h('input', { 'aria-label': 'Phone' }),
+              ]),
+          },
         ),
     }),
   )

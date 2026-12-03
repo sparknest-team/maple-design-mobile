@@ -1,4 +1,4 @@
-import type { HTMLAttributes, PropType } from 'vue'
+import type { PropType } from 'vue'
 
 export type FormItemAsteriskPosition = 'start' | 'end'
 export type FormItemValidateStatus = 'success' | 'warning' | 'error' | 'validating'
@@ -16,7 +16,7 @@ export const formItemDecorationProps = {
   showColon: { type: Boolean, default: false },
   contentClass: [String, Array, Object],
   contentFlex: { type: Boolean, default: true },
+  for: String,
   labelComponent: { type: String, default: 'label' },
-  labelAttrs: Object as PropType<HTMLAttributes & Record<string, unknown>>,
   asteriskPosition: { type: String as PropType<FormItemAsteriskPosition>, default: 'start' },
 }

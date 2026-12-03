@@ -1,6 +1,17 @@
-const nativeKeys = new Set([
+import type { AriaAttributes, InputHTMLAttributes, TextareaHTMLAttributes } from 'vue'
+import type { WithNativeAttributes } from '../_utils/native-listener-types'
+
+const nativeKeys = [
   'id',
   'name',
+  'title',
+  'lang',
+  'dir',
+  'list',
+  'dirname',
+  'wrap',
+  'cols',
+  'size',
   'form',
   'autocomplete',
   'autofocus',
@@ -32,7 +43,19 @@ const nativeKeys = new Set([
   'onCompositionupdate',
   'onCompositionend',
   'onSelect',
-])
+] as const
+const nativeKeySet = new Set<string>(nativeKeys)
+
+type FieldAttributes = InputHTMLAttributes & TextareaHTMLAttributes
+export type WithNativeFieldAttributes<C extends abstract new (...args: never[]) => { $props: object }> =
+  WithNativeAttributes<
+    C,
+    Exclude<
+      Extract<keyof FieldAttributes, (typeof nativeKeys)[number] | keyof AriaAttributes>,
+      keyof InstanceType<C>['$props']
+    >,
+    FieldAttributes
+  >
 
 export function splitInputAttrs(attrs: Record<string, unknown>, extraNativeKeys: readonly string[] = []) {
   // Vue tracks property reads on its attrs proxy; Object.entries reads nothing when it is empty.
@@ -43,7 +66,7 @@ export function splitInputAttrs(attrs: Record<string, unknown>, extraNativeKeys:
   for (const [key, value] of Object.entries(attrs)) {
     const eventKey = key.startsWith('on') ? key.replace(/(?:Once|Capture|Passive)+$/, '') : key
     const target =
-      nativeKeys.has(eventKey) ||
+      nativeKeySet.has(eventKey) ||
       extraNativeKeys.includes(eventKey) ||
       key.startsWith('aria-') ||
       key.startsWith('data-')

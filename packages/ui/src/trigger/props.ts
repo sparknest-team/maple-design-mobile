@@ -44,10 +44,6 @@ export const triggerProps = {
   hideEmpty: { type: Boolean, default: false },
   /** 打开时附加到首个触发节点的类名。 */
   openedClass: { type: [String, Array, Object] },
-  /** 写入实际触发元素的属性；函数参数为当前打开状态。 */
-  referenceAttrs: {
-    type: [Object, Function] as PropType<TriggerReferenceAttrs | ((open: boolean) => TriggerReferenceAttrs)>,
-  },
   /** 空间不足时是否翻转并限制到可视区域。 */
   autoFitPosition: { type: Boolean, default: true },
   /** 是否阻止浮层定位层的 mousedown 抢占焦点。 */

@@ -489,7 +489,7 @@ Range values remain `[start, end]`; changing reading direction does not swap end
 | `readonly` | Readonly panel without candidate changes or commits | `boolean` | `false` |
 | `shortcuts` | Shortcuts with values or on-demand synchronous value factories, optional format/disabled | `DateShortcut[]` | `[]` |
 | `show-current` | Highlight the current date without changing selection or model | `boolean` | `true` |
-| `show-now-button` | Show the now action according to the actual panel range capabilities | `boolean` | `true` |
+| `show-now-button` | Show Now to stage the current date or time for the active endpoint | `boolean` | `true` |
 | `show-time` | Enable time precision/selection, with visible precision controlled by format | `boolean` | `false` |
 | `time-fields` | Detailed time columns and their order. The calendar keeps one column of half-hour slots. | `readonly TimePickerField[]`<br>`TimePickerField: 'hour' \| 'minute' \| 'second'` | Derived from format |
 | `time-zone` | IANA time zone; an invalid zone does not fall back to a valid selectable value | `string` | System local time zone |
@@ -530,9 +530,9 @@ Panels edit a draft and commit on confirmation. Cancellation or closing does not
 
 ### DateRange Props
 
-`input-attrs` applies to the two direct input elements. For example, `:input-attrs="[{ 'aria-label': 'Departure' }, { 'aria-label': 'Return' }]"` names each endpoint. The field owns its value, disabled, readonly, placeholder, role and popup state; shared descriptions, per-input descriptions and form errors are merged for each input. Component errors take precedence; otherwise each input retains its `aria-invalid`. `RangeInputAttributes` is exported from the component and root entries and includes native attributes and `Once` event types.
+Use `:placeholder="['Start', 'End']"` to set each endpoint’s placeholder.
 
-When FormItem's `label-attrs.for` explicitly targets one input, unnamed range endpoints use the form label together with localized start/end names. Explicit accessible names supplied through `input-attrs` or the field take precedence. Older custom locales can provide `fieldPresentation.rangeStart` and `fieldPresentation.rangeEnd`; when absent, the existing date or time start/end labels are used.
+When FormItem's `for` explicitly targets one input, unnamed range endpoints use the form label together with localized start/end names. Explicit accessible names supplied on the field take precedence. Older custom locales can provide `fieldPresentation.rangeStart` and `fieldPresentation.rangeEnd`; when absent, the existing date or time start/end labels are used.
 
 | Prop | Description | Type | Default behavior |
 | --- | --- | --- | --- |
@@ -564,7 +564,7 @@ When FormItem's `label-attrs.for` explicitly targets one input, unnamed range en
 | `format` | Display/text-input format; a function only formats without reverse text parsing | `string \| ((date: Date) => string)` | From precision/time settings |
 | `hint` | Floating placeholder hint, suppressed by an outer Form label | `boolean` | `false` |
 | `input-editable` | Allow text input without removing panel selection | `boolean` | `true` |
-| `input-attrs` | Native attributes for the start and end inputs, in order; per-input names override shared names | `RangeInputAttributes[]` | `undefined` |
+
 | `interactive-mode` | Maple calendar viewport mode, independent of field editing mode | `page \| scroll \| line` | `page` |
 | `line` | Show the field border or underline | `boolean` | `true` |
 | `loading` | Manual loading feedback, independent of event return values | `boolean` | `false` |
@@ -582,7 +582,7 @@ When FormItem's `label-attrs.for` explicitly targets one input, unnamed range en
 | `read-pretty` | Read-pretty presentation without an editor, independent of readonly | `boolean` | Inherited, finally false |
 | `readonly` | Readonly; fields allow focus/copy without value changes or opening editing | `boolean` | Inherited, finally false |
 | `separator` | Separator text for joined/range display, including an empty string | `string` | ` ~ ` |
-| `show-now-button` | Show the now action according to the actual panel range capabilities | `boolean` | `true` |
+| `show-now-button` | Show Now to stage the current date or time for the active endpoint | `boolean` | `true` |
 | `show-time` | Enable time precision/selection, with visible precision controlled by format | `boolean` | `false` |
 | `size` | Five sizes, following field Form inheritance | `ComponentSize`<br>`'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | Inherited, finally md |
 | `text-color` | Content text color | `string` | Theme default |
@@ -691,7 +691,7 @@ Field default replaces the trigger; prefix/selected/suffix replace content, and 
 
 actions receives confirm/disabled/selectNow/nowDisabled, with both actions returning void. It has no Time-panel canConfirm/value arguments. disabled=true prevents confirmation. Standalone panels can replace the action region; the outer editing shell owns final saving in hosted editing, while the panel contributes auxiliary actions. Panel confirm is not the outer-save method.
 
-Now capabilities follow the actual panel: Cedar single panels support it, while Cedar range panels have no now action. Maple range panels stage now for the active endpoint, preserve the other endpoint and still require confirmation. The presence of selectNow in scope does not imply every mode supports the action.
+Cedar and Maple date range panels show Now by default. Selecting Now updates only the start or end value being edited. Confirm to apply the range. Set `:show-now-button="false"` to hide the button. In immediate mode on single-value panels, Cedar commits when you select Now. Maple waits for confirmation.
 
 Cedar cell customizes a calendar cell with date and, for ranges, type=start/end; both libraries accept `#extra` between the panel body and its actions. Maple Date/DatePicker page-calendar summaries support year({year}), month({year,month}), date({week,year,month,date}), range({choose}) and multiple({choose}) according to mode. Maple DateRange/DateRangePicker do not forward these single-panel summary slots, nor do scroll/line viewports promise them.
 

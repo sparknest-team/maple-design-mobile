@@ -39,7 +39,7 @@ onDeactivated(cleanup)
       submit again to validate the new input.
     </p>
     <mp-form :model="model" edit-mode="direct" @submit="submitted">
-      <mp-form-item field="name" label="Name" :label-attrs="{ for: id }" :rules="rules" :validate-trigger="[]" feedback>
+      <mp-form-item field="name" label="Name" :for="id" :rules="rules" :validate-trigger="[]" feedback>
         <mp-input :id="id" v-model="model.name" edit-mode="direct" />
       </mp-form-item>
       <mp-space wrap>

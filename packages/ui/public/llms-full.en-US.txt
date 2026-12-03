@@ -2757,7 +2757,6 @@ const options = ['Cedar', 'Maple']
 | `disabled` | Disabled; inherited when unset, explicit false overrides | Interaction state comparison |
 | `readonly` | Readonly; focus/copy allowed, suggestions stay closed | Interaction state comparison |
 | `error` | Error state; inherits FormItem when unset | Interaction state comparison |
-| `input-attrs` | Native input attributes; combobox state is owned by the component | Keyboard and accessibility |
 
 <!-- demo-config-notes:end -->
 
@@ -2805,7 +2804,8 @@ Example source: src/auto-complete/example/demos/en-US/accessibility.vue
   <mp-auto-complete
     v-model="value"
     :options="options"
-    :input-attrs="{ id: inputId, 'aria-describedby': helpId }"
+    :id="inputId"
+    :aria-describedby="helpId"
     style="width: 100%; max-width: 320px"
   />
   <p :id="helpId">Use arrow keys to navigate, Enter to select, Escape to close.</p>
@@ -2985,7 +2985,6 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | `show-word-limit` | Display word count | `boolean` | `false` |
 | `word-length` | Custom length calculation | `(value: string) => number` | `—` |
 | `word-slice` | Custom slicing | `(value: string, maxLength: number) => string` | `—` |
-| `input-attrs` | Native input attributes; combobox state is owned by the component | `Record<string, unknown>` | `—` |
 | edit-mode | Editing mode, inherited from FormItem and Form | `'direct' \| 'popup'` | `'direct'` |
 | read-pretty | Independent read presentation; explicit false overrides the parent | `boolean` | `false` |
 | empty-value | Clear output; explicit null is submitted unchanged | `string \| null \| (() => string \| null)` | `''` |
@@ -15353,8 +15352,20 @@ const datesWithTime = ref(['2026-12-02 09:00:00', '2026-12-05 18:00:00'])
 <template>
   <div class="grouping-example">
     <div>
-      <mp-button size="sm" :variant="grouping === 'endpoint' ? 'tonal' : 'text'" :aria-pressed="grouping === 'endpoint'" @click="grouping = 'endpoint'">By endpoint</mp-button>
-      <mp-button size="sm" :variant="grouping === 'part' ? 'tonal' : 'text'" :aria-pressed="grouping === 'part'" @click="grouping = 'part'">Shared calendar</mp-button>
+      <mp-button
+        size="sm"
+        :variant="grouping === 'endpoint' ? 'tonal' : 'text'"
+        :aria-pressed="grouping === 'endpoint'"
+        @click="grouping = 'endpoint'"
+        >By endpoint</mp-button
+      >
+      <mp-button
+        size="sm"
+        :variant="grouping === 'part' ? 'tonal' : 'text'"
+        :aria-pressed="grouping === 'part'"
+        @click="grouping = 'part'"
+        >Shared calendar</mp-button
+      >
     </div>
     <mp-checkbox v-model="withTime" edit-mode="direct">Include time</mp-checkbox>
     <template v-if="withTime">
@@ -15369,7 +15380,12 @@ const datesWithTime = ref(['2026-12-02 09:00:00', '2026-12-05 18:00:00'])
 </template>
 
 <style scoped>
-.grouping-example { display: grid; justify-items: start; gap: 12px; max-width: 100%; }
+.grouping-example {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  max-width: 100%;
+}
 </style>
 ```
 
@@ -15439,8 +15455,20 @@ const quarters = ref(['2026-01', '2026-07'])
 <template>
   <div class="quarter-range-example">
     <div>
-      <mp-button size="sm" :variant="grouping === 'endpoint' ? 'tonal' : 'text'" :aria-pressed="grouping === 'endpoint'" @click="grouping = 'endpoint'">By endpoint</mp-button>
-      <mp-button size="sm" :variant="grouping === 'part' ? 'tonal' : 'text'" :aria-pressed="grouping === 'part'" @click="grouping = 'part'">Shared quarter panel</mp-button>
+      <mp-button
+        size="sm"
+        :variant="grouping === 'endpoint' ? 'tonal' : 'text'"
+        :aria-pressed="grouping === 'endpoint'"
+        @click="grouping = 'endpoint'"
+        >By endpoint</mp-button
+      >
+      <mp-button
+        size="sm"
+        :variant="grouping === 'part' ? 'tonal' : 'text'"
+        :aria-pressed="grouping === 'part'"
+        @click="grouping = 'part'"
+        >Shared quarter panel</mp-button
+      >
     </div>
     <mp-date-range v-model="quarters" type="quarter" :range-grouping="grouping" />
     <mp-date-range-picker :disable-confirm="false" v-model="quarters" type="quarter" :range-grouping="grouping">
@@ -15450,7 +15478,12 @@ const quarters = ref(['2026-01', '2026-07'])
 </template>
 
 <style scoped>
-.quarter-range-example { display: grid; justify-items: start; gap: 12px; max-width: 100%; }
+.quarter-range-example {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  max-width: 100%;
+}
 </style>
 ```
 
@@ -15738,7 +15771,10 @@ const dateTimeRange = ref([])
 
 <template>
   <mp-space direction="column" size="lg">
-    <p>Select Start or End above, then choose a half-hour time beside the calendar. Now sets that endpoint to the current date and time.</p>
+    <p>
+      Select Start or End above, then choose a half-hour time beside the calendar. Now sets that endpoint to the current
+      date and time.
+    </p>
     <mp-date-range
       v-model="dateTimeRange"
       range-grouping="endpoint"
@@ -16069,7 +16105,8 @@ const selections = ref(0)
     <mp-checkbox v-model="lockStart">Lock start</mp-checkbox>
     <mp-checkbox v-model="lockEnd">Lock end</mp-checkbox>
     <mp-button html-type="button" @click="value = ['2026-09-18', '2026-09-22']">External range 18~22</mp-button>
-    <mp-date-range-picker range-grouping="endpoint"
+    <mp-date-range-picker
+      range-grouping="endpoint"
       v-model="value"
       presentation="calendar"
       :disable-confirm="false"
@@ -16440,11 +16477,7 @@ const shortcuts: DateShortcut[] = [
   { label: 'Disabled', value: ['2025-03-01', '2025-03-05'], disabled: true },
 ]
 function navigate(value: unknown) {
-  if (
-    Array.isArray(value) &&
-    value.length === 2 &&
-    value.every((part) => typeof part === 'string')
-  ) {
+  if (Array.isArray(value) && value.length === 2 && value.every((part) => typeof part === 'string')) {
     viewport.value = value
   }
 }
@@ -16470,10 +16503,7 @@ function choose(shortcut: DateShortcut) {
   />
   <p>Selected model: {{ selected }}；Controlled viewport: {{ viewport }}</p>
   <p>Viewport event: {{ notice }}；Shortcut event: {{ shortcutNotice }}</p>
-  <p>
-    Navigation does not change selection. Shortcuts select a draft;
-    Confirm commits it.
-  </p>
+  <p>Navigation does not change selection. Shortcuts select a draft; Confirm commits it.</p>
 </template>
 ```
 
@@ -16557,7 +16587,8 @@ const week = ref<0 | 1 | 6>(1)
     <div>
       <p>Range panel: the selected first weekday; confirm to commit.</p>
       <mp-checkbox v-model="blockEnd20">Disable day 20 as the end (keep the committed value)</mp-checkbox>
-      <mp-date-range-picker range-grouping="endpoint"
+      <mp-date-range-picker
+        range-grouping="endpoint"
         v-model="panelValue"
         :min="limited ? '2025-02-01' : undefined"
         :max="limited ? '2025-02-28' : undefined"
@@ -16779,7 +16810,7 @@ Range values remain `[start, end]`; changing reading direction does not swap end
 | `readonly` | Readonly panel without candidate changes or commits | `boolean` | `false` |
 | `shortcuts` | Shortcuts with values or on-demand synchronous value factories, optional format/disabled | `DateShortcut[]` | `[]` |
 | `show-current` | Highlight the current date without changing selection or model | `boolean` | `true` |
-| `show-now-button` | Show the now action according to the actual panel range capabilities | `boolean` | `true` |
+| `show-now-button` | Show Now to stage the current date or time for the active endpoint | `boolean` | `true` |
 | `show-time` | Enable time precision/selection, with visible precision controlled by format | `boolean` | `false` |
 | `time-fields` | Detailed time columns and their order. The calendar keeps one column of half-hour slots. | `readonly TimePickerField[]`<br>`TimePickerField: 'hour' \| 'minute' \| 'second'` | Derived from format |
 | `time-zone` | IANA time zone; an invalid zone does not fall back to a valid selectable value | `string` | System local time zone |
@@ -16820,9 +16851,9 @@ Panels edit a draft and commit on confirmation. Cancellation or closing does not
 
 ### DateRange Props
 
-`input-attrs` applies to the two direct input elements. For example, `:input-attrs="[{ 'aria-label': 'Departure' }, { 'aria-label': 'Return' }]"` names each endpoint. The field owns its value, disabled, readonly, placeholder, role and popup state; shared descriptions, per-input descriptions and form errors are merged for each input. Component errors take precedence; otherwise each input retains its `aria-invalid`. `RangeInputAttributes` is exported from the component and root entries and includes native attributes and `Once` event types.
+Use `:placeholder="['Start', 'End']"` to set each endpoint’s placeholder.
 
-When FormItem's `label-attrs.for` explicitly targets one input, unnamed range endpoints use the form label together with localized start/end names. Explicit accessible names supplied through `input-attrs` or the field take precedence. Older custom locales can provide `fieldPresentation.rangeStart` and `fieldPresentation.rangeEnd`; when absent, the existing date or time start/end labels are used.
+When FormItem's `for` explicitly targets one input, unnamed range endpoints use the form label together with localized start/end names. Explicit accessible names supplied on the field take precedence. Older custom locales can provide `fieldPresentation.rangeStart` and `fieldPresentation.rangeEnd`; when absent, the existing date or time start/end labels are used.
 
 | Prop | Description | Type | Default behavior |
 | --- | --- | --- | --- |
@@ -16854,7 +16885,7 @@ When FormItem's `label-attrs.for` explicitly targets one input, unnamed range en
 | `format` | Display/text-input format; a function only formats without reverse text parsing | `string \| ((date: Date) => string)` | From precision/time settings |
 | `hint` | Floating placeholder hint, suppressed by an outer Form label | `boolean` | `false` |
 | `input-editable` | Allow text input without removing panel selection | `boolean` | `true` |
-| `input-attrs` | Native attributes for the start and end inputs, in order; per-input names override shared names | `RangeInputAttributes[]` | `undefined` |
+
 | `interactive-mode` | Maple calendar viewport mode, independent of field editing mode | `page \| scroll \| line` | `page` |
 | `line` | Show the field border or underline | `boolean` | `true` |
 | `loading` | Manual loading feedback, independent of event return values | `boolean` | `false` |
@@ -16872,7 +16903,7 @@ When FormItem's `label-attrs.for` explicitly targets one input, unnamed range en
 | `read-pretty` | Read-pretty presentation without an editor, independent of readonly | `boolean` | Inherited, finally false |
 | `readonly` | Readonly; fields allow focus/copy without value changes or opening editing | `boolean` | Inherited, finally false |
 | `separator` | Separator text for joined/range display, including an empty string | `string` | ` ~ ` |
-| `show-now-button` | Show the now action according to the actual panel range capabilities | `boolean` | `true` |
+| `show-now-button` | Show Now to stage the current date or time for the active endpoint | `boolean` | `true` |
 | `show-time` | Enable time precision/selection, with visible precision controlled by format | `boolean` | `false` |
 | `size` | Five sizes, following field Form inheritance | `ComponentSize`<br>`'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | Inherited, finally md |
 | `text-color` | Content text color | `string` | Theme default |
@@ -16981,7 +17012,7 @@ Field default replaces the trigger; prefix/selected/suffix replace content, and 
 
 actions receives confirm/disabled/selectNow/nowDisabled, with both actions returning void. It has no Time-panel canConfirm/value arguments. disabled=true prevents confirmation. Standalone panels can replace the action region; the outer editing shell owns final saving in hosted editing, while the panel contributes auxiliary actions. Panel confirm is not the outer-save method.
 
-Now capabilities follow the actual panel: Cedar single panels support it, while Cedar range panels have no now action. Maple range panels stage now for the active endpoint, preserve the other endpoint and still require confirmation. The presence of selectNow in scope does not imply every mode supports the action.
+Cedar and Maple date range panels show Now by default. Selecting Now updates only the start or end value being edited. Confirm to apply the range. Set `:show-now-button="false"` to hide the button. In immediate mode on single-value panels, Cedar commits when you select Now. Maple waits for confirmation.
 
 Cedar cell customizes a calendar cell with date and, for ranges, type=start/end; both libraries accept `#extra` between the panel body and its actions. Maple Date/DatePicker page-calendar summaries support year({year}), month({year,month}), date({week,year,month,date}), range({choose}) and multiple({choose}) according to mode. Maple DateRange/DateRangePicker do not forward these single-panel summary slots, nor do scroll/line viewports promise them.
 
@@ -18490,10 +18521,7 @@ function choose(shortcut: DateShortcut) {
   />
   <p>Selected model: {{ selected }}；Controlled viewport: {{ viewport }}</p>
   <p>Viewport event: {{ notice }}；Shortcut event: {{ shortcutNotice }}</p>
-  <p>
-    Navigation does not change selection. Shortcuts select a draft;
-    Confirm commits it.
-  </p>
+  <p>Navigation does not change selection. Shortcuts select a draft; Confirm commits it.</p>
 </template>
 ```
 
@@ -18754,7 +18782,7 @@ Field default replaces the trigger; prefix/selected/suffix replace content, and 
 
 actions receives confirm/disabled/selectNow/nowDisabled, with both actions returning void. It has no Time-panel canConfirm/value arguments. disabled=true prevents confirmation. Standalone panels can replace the action region; the outer editing shell owns final saving in hosted editing, while the panel contributes auxiliary actions. Panel confirm is not the outer-save method.
 
-Now capabilities follow the actual panel: Cedar single panels support it, while Cedar range panels have no now action. Maple range panels stage now for the active endpoint, preserve the other endpoint and still require confirmation. The presence of selectNow in scope does not imply every mode supports the action.
+Cedar and Maple date range panels show Now by default. Selecting Now updates only the start or end value being edited. Confirm to apply the range. Set `:show-now-button="false"` to hide the button. In immediate mode on single-value panels, Cedar commits when you select Now. Maple waits for confirmation.
 
 Cedar cell customizes a calendar cell with date and, for ranges, type=start/end; both libraries accept `#extra` between the panel body and its actions. Maple Date/DatePicker page-calendar summaries support year({year}), month({year,month}), date({week,year,month,date}), range({choose}) and multiple({choose}) according to mode. Maple DateRange/DateRangePicker do not forward these single-panel summary slots, nor do scroll/line viewports promise them.
 
@@ -18889,7 +18917,7 @@ See the complete field and panel event lists on this page.
 | `readonly` | Readonly panel without candidate changes or commits | `boolean` | `false` |
 | `shortcuts` | Shortcuts with values or on-demand synchronous value factories, optional format/disabled | `DateShortcut[]` | `[]` |
 | `show-current` | Highlight the current date without changing selection or model | `boolean` | `true` |
-| `show-now-button` | Show the now action according to the actual panel range capabilities | `boolean` | `true` |
+| `show-now-button` | Show the Now button in single-selection mode | `boolean` | `true` |
 | `show-time` | Enable time precision/selection, with visible precision controlled by format | `boolean` | `false` |
 | `time-fields` | Wheel columns and order; an explicit list controls visibility without changing format or model | `readonly TimePickerField[]`<br>`TimePickerField: 'hour' \| 'minute' \| 'second'` | Derived from format |
 | `time-zone` | IANA time zone; an invalid zone does not fall back to a valid selectable value | `string` | System local time zone |
@@ -27967,9 +27995,11 @@ Document: llms/en-US/form.md
 
 Horizontal FormItem uses zero Row gutter by default, preserving 16px item spacing at every size; size controls field height and typography. Explicit `row-props.gutter` remains an override. Input and selection fields default to outline; filled and standard remain explicit options.
 
+Set `for` to the input ID to associate the field label with its control.
+
 ## Field names
 
-After mounting, the default label focuses the only text input, textarea or select in the field content. Adding a second independent control gives the group the visible label’s name. Give each control its own accessible name. For the association to work in server-rendered HTML, or to target a specific control in a composite field, set `label-attrs.for` and the matching control `id`. When both `for` and `htmlFor` are supplied, `for` takes precedence. Read-only display clears the target. In streamed HTML the label can reach the browser before an asynchronous child chooses which fields to render. For a clickable first-paint label, allocate a stable ID in the parent and forward it through the child component to its native input. Use distinct IDs for repeated rows.
+After mounting, the default label focuses the only text input, textarea or select in the field content. Adding a second independent control gives the group the visible label’s name. Give each control its own accessible name. For the association to work in server-rendered HTML, or to target a specific control in a composite field, set `for` and the matching control `id`. Read-only display clears the target. In streamed HTML the label can reach the browser before an asynchronous child chooses which fields to render. For a clickable first-paint label, allocate a stable ID in the parent and forward it through the child component to its native input. Use distinct IDs for repeated rows.
 
 When `validate-status="error"` has no automatic validation error, the field associates visible `help` text or slot content through `aria-describedby`, preserving any supplied description. An automatic error takes precedence.
 
@@ -27983,7 +28013,7 @@ When `KeepAlive` deactivates a nested `no-style` field, the parent removes that 
 
 For a single deferred Input, the visible FormItem label targets the trigger while closed and the native input while editing. When adding a second input, give each field its own accessible name. The FormItem label names their group.
 
-In direct edit mode, for a visible label on a single field, match FormItem `label-attrs.for` to the control `id`. The native inputs in selection, date and time fields do not let their placeholder override an associated label. An explicit `aria-label` or `aria-labelledby` retains its native accessible-name precedence. Placeholder is only a fallback when no label is supplied; provide clear labels. Date and time range fields in FormItem associate the form label with their group; use `input-attrs` to give the endpoints distinct names. If `label-attrs.for` targets another control, the label is not associated with the range group. A range field on its own inherits the visible label. When the client identifies a range field alongside an independent input, the visible label names the whole group. Give the individual fields distinct names. When `for` matches a single-value Slider’s `id`, its thumb and optional numeric input use the label; clicking the default native label focuses the enabled thumb; preventing the label click default cancels that focus. When `for` matches a range Slider’s `id`, the form label names the group; use an `aria-label` array to name the endpoints separately. The `tooltip` button is independently focusable and its name is not added to the field label.
+In direct edit mode, for a visible label on a single field, match FormItem `for` to the control `id`. The native inputs in selection, date and time fields do not let their placeholder override an associated label. An explicit `aria-label` or `aria-labelledby` retains its native accessible-name precedence. Placeholder is only a fallback when no label is supplied; provide clear labels. Date and time range fields in FormItem associate the form label with their group; the component supplies localized endpoint names. If `for` targets another control, the label is not associated with the range group. A range field on its own inherits the visible label. When the client identifies a range field alongside an independent input, the visible label names the whole group. Give the individual fields distinct names. When `for` matches a single-value Slider’s `id`, its thumb and optional numeric input use the label; clicking the default native label focuses the enabled thumb; preventing the label click default cancels that focus. When `for` matches a range Slider’s `id`, the form label names the group; use an `aria-label` array to name the endpoints separately. The `tooltip` button is independently focusable and its name is not added to the field label.
 
 ## Basic examples
 
@@ -28208,18 +28238,17 @@ const model = reactive({ name: '', notes: '' })
       required
       show-colon
       tooltip="Shown on your profile."
-      :label-attrs="{ for: `${demoId}-name` }"
+      :for="`${demoId}-name`"
     >
       <mp-input :id="`${demoId}-name`" v-model="model.name" placeholder="Enter a public name" />
     </mp-form-item>
     <mp-form-item
       field="notes"
-      label="Notes"
       label-component="div"
-      :label-attrs="{ id: `${demoId}-notes-label` }"
       :content-flex="false"
       content-class="decoration-grid"
     >
+    <template #label><span :id="`${demoId}-notes-label`">Notes</span></template>
       <mp-input v-model="model.notes" :aria-labelledby="`${demoId}-notes-label`" placeholder="Custom content layout" />
       <small>Use content-flex=false to own the layout.</small>
     </mp-form-item>
@@ -28540,7 +28569,7 @@ p {
 
 For mixed controls, give the visible label a unique ID and explicitly name a group with it. Give each control its own name as well. Use a unique ID for each FormItem instance.
 
-Example source: src/form/example/demos/mixed-field-label.vue
+Example source: src/form/example/demos/en-US/mixed-field-label.vue
 
 ```vue
 <script setup>
@@ -28550,7 +28579,8 @@ const contactLabelId = useId()
 </script>
 
 <template>
-  <mp-form-item label="Contact" label-component="span" :label-attrs="{ id: contactLabelId }">
+  <mp-form-item label-component="span">
+    <template #label><span :id="contactLabelId">Contact</span></template>
     <div role="group" :aria-labelledby="contactLabelId">
       <mp-input aria-label="Email" />
       <input aria-label="Phone" />
@@ -29137,7 +29167,7 @@ function reset() {
       <mp-form-item
         field="source"
         label="Source code"
-        :label-attrs="{ for: id + '-source' }"
+        :for="id + '-source'"
         :rules="sourceRules"
         :validate-trigger="[]"
         feedback
@@ -29147,7 +29177,7 @@ function reset() {
       <mp-form-item
         field="confirmation"
         label="Confirmation code"
-        :label-attrs="{ for: id + '-confirmation' }"
+        :for="id + '-confirmation'"
         :rules="confirmationRules"
         :validate-trigger="[]"
         feedback
@@ -29596,7 +29626,7 @@ onDeactivated(cleanup)
       <mp-form-item
         field="name"
         label="Username"
-        :label-attrs="{ for: id + '-name' }"
+        :for="id + '-name'"
         :rules="nameRules"
         :validate-trigger="[]"
         feedback
@@ -29606,7 +29636,7 @@ onDeactivated(cleanup)
       <mp-form-item
         field="code"
         label="Code"
-        :label-attrs="{ for: id + '-code' }"
+        :for="id + '-code'"
         :rules="codeRules"
         :validate-trigger="[]"
         feedback
@@ -29785,7 +29815,7 @@ Example source: src/form/example/demos/en-US/async-race.vue
         v-if="mounted"
         field="name"
         label="Username"
-        :label-attrs="{ for: demoId }"
+        :for="demoId"
         :rules="rules"
         :validate-trigger="[]"
         feedback
@@ -30003,7 +30033,7 @@ onDeactivated(cleanup)
       submit again to validate the new input.
     </p>
     <mp-form :model="model" edit-mode="direct" @submit="submitted">
-      <mp-form-item field="name" label="Name" :label-attrs="{ for: id }" :rules="rules" :validate-trigger="[]" feedback>
+      <mp-form-item field="name" label="Name" :for="id" :rules="rules" :validate-trigger="[]" feedback>
         <mp-input :id="id" v-model="model.name" edit-mode="direct" />
       </mp-form-item>
       <mp-space wrap>
@@ -30062,7 +30092,7 @@ function submitted(data) {
       <mp-form-item
         :field="field"
         :label="field ? 'Field ' + field.toUpperCase() : 'Unbound'"
-        :label-attrs="{ for: id }"
+        :for="id"
         required
         feedback
         :validate-trigger="[]"
@@ -30701,7 +30731,8 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | `tooltip` | Label hint (hover, keyboard focus or touch click) | _string_ | `-` |
 | `show-colon` | Append a colon to the label | _boolean_ | `false` |
 | `label-component` | Native label element name | _string_ | `'label'` |
-| `label-attrs` | Native label attributes; for targets the control's actual id | _HTMLAttributes & Record<string, unknown>_ | `-` |
+
+
 | `content-class` | Content container class | _string \| array \| object_ | `-` |
 | `content-flex` | Enable flex layout; disable for custom Grid | _boolean_ | `true` |
 | `layout` | Layout: `vertical`/`horizontal`/`inline`; inherits `Form.layout` when omitted | _'vertical' \| 'horizontal' \| 'inline'_ | `-` |
@@ -35027,7 +35058,6 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | clearable | Show a persistent clear icon while editable and nonempty | `boolean` | `false` |
 | model-event | Model notification timing; change always denotes a commit | `'change' \| 'input'` | `'change'` |
 | readonly | Whether readonly | `boolean` | `false` |
-| input-attrs | Additional native attributes; the component owns controlled value, state, ARIA bounds, and component events | `Record<string, unknown>` | `undefined` |
 | edit-mode | Editor mode; inherits FormItem/Form | `direct / popup` | `undefined` |
 | read-pretty | Reading presentation; inherits FormItem/Form | `boolean` | `undefined` |
 | empty-values | Empty-value recognition set; an explicit set replaces inherited values | `readonly unknown[]` | Inherited component-family policy |
@@ -36593,7 +36623,7 @@ Example source: src/input/example/demos/en-US/group.vue
 </template>
 ```
 
-`InputGroupLabel` renders a span for content attached outside the input. Associate a visible name by matching FormItem `label-attrs.for` to the Input `id`, or use a native label with for/id. You can also provide `aria-label` explicitly.
+`InputGroupLabel` renders a span for content attached outside the input. Associate a visible name by matching FormItem `for` to the Input `id`, or use a native label with for/id. You can also provide `aria-label` explicitly.
 
 ### Group State Inheritance
 
@@ -36948,7 +36978,9 @@ Example source: src/input/example/demos/en-US/native-attrs.vue
   <mp-input
     enterkeyhint="next"
     aria-label="Enter your email"
-    :input-attrs="{ name: 'email', autocomplete: 'off', autocapitalize: 'none' }"
+    name="email"
+    autocomplete="off"
+    autocapitalize="none"
     placeholder="Enter your email"
     type="email"
   />
@@ -37117,7 +37149,6 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | `autofocus` | Focus automatically after mount | `boolean` | `false` |
 | `enterkeyhint` | Mobile enter-key hint | `string` | `-` |
 | `aria-label` | Accessible label | `string` | `-` |
-| `input-attrs` | Native attributes such as name; `autocomplete` is fixed to `off` | `object` | `-` |
 | `text-color` | Text color | `string` | `-` |
 | `focus-color` | Focus color | `string` | `-` |
 | `blur-color` | Blur color | `string` | `-` |
@@ -37132,7 +37163,7 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 
 Configure validation rules on `mp-form-item`; see [Form](llms/en-US/form.md).
 
-`size / disabled / readonly` inherit in this order: child → InputGroup → FormItem/Form → library defaults. All five sizes are fully supported. `hint` is disabled by default and can be enabled explicitly; it is disabled when an external label is present. `name / id / aria-* / data-*` are forwarded directly to the native input, while `class / style` remain on the wrapper. `input-attrs` cannot override the controlled value, type, disabled or readonly state, or length policy.
+`size / disabled / readonly` inherit in this order: child → InputGroup → FormItem/Form → library defaults. All five sizes are fully supported. `hint` is disabled by default and can be enabled explicitly; it is disabled when an external label is present. `name / id / aria-* / data-*` are forwarded directly to the native input, while `class / style` remain on the wrapper. Native attributes cannot override the controlled value, type, disabled or readonly state, or length policy.
 
 ### Input Methods
 
@@ -44770,9 +44801,9 @@ When rendering an initially open Dialog, Message or Cedar Drawer into its defaul
 
 ## Build tool compatibility
 
-Cedar / Maple do not currently guarantee Webpack 4 compatibility or continuously validate that toolchain. ESM output preserves `import` / `export` and may also contain modern JavaScript syntax such as optional chaining (`?.`) and nullish coalescing (`??`). ESM describes the module format, not ES5 syntax compatibility.
+Maple targets ES2019 for the published JavaScript in ui-vue, shared-vue, and use-vue. The build transforms optional chaining (`?.`) and nullish coalescing (`??`) and preserves `import` / `export` in ESM entries.
 
-Webpack 4 cannot parse `?.` / `??` directly. Applications that need this toolchain must transpile the library and relevant dependencies with Babel and validate their own integration. Browser compatibility and build tool parsing capabilities are separate requirements.
+Validate third-party dependencies, package subpaths, and style resolution in your Webpack 4 application. Dependencies that ship modern syntax can be transpiled with Babel.
 
 ### Complete minimal Webpack 4 configuration
 
@@ -45303,11 +45334,25 @@ Popover inherits Trigger positioning, container, controlled state and `close` po
 | title | Title; falls back to the `title` prop |
 | content | Body; falls back to the `content` prop |
 
+Use the default slot for a native element or a single-root component that forwards attributes to the trigger. For a composite layout, use `#reference` and apply `bindReference()` to the native element that receives clicks and focus. Pass existing description IDs to `bindReference` to merge them.
+
+```vue
+<template>
+  <mp-popover content="Save to drafts">
+    <template #reference="{ bindReference }">
+      <div>
+        <button type="button" v-bind="bindReference()">Save draft</button>
+      </div>
+    </template>
+  </mp-popover>
+</template>
+```
+
 ### Popover Methods
 
 `open()`、`close()`、`resize()`、`allowClose()`、`getReference()`、`setReference()`、`focusReference()`。
 
-The reference is connected to the panel with `aria-controls` and `aria-expanded`. The panel is a group and does not declare aria-haspopup by default. When setting an explicit popup type through reference-attrs, ensure it matches the actual content semantics. Use Trigger for unstyled positioning. Popover has no `defaultStyle`, `popoverClass`, or `elevation`; customize with tokens, `content-class`, or `content-style`.
+The reference is connected to the panel with `aria-controls` and `aria-expanded`. The panel is a group and does not declare aria-haspopup by default. When setting an explicit popup type on the trigger element, ensure it matches the actual content semantics. Use Trigger for unstyled positioning. Popover has no `defaultStyle`, `popoverClass`, or `elevation`; customize with tokens, `content-class`, or `content-style`.
 
 ## CSS Variables
 
@@ -49074,7 +49119,7 @@ const options = [
 <!-- demo-config-notes:end -->
 
 
-Both libraries render a native radio input. Use name on the group for native form submission; aria-label/input-attrs address the input. Managed type, checked, disabled and tabindex take precedence over input-attrs. Icon slots replace only the icon; #radio replaces the complete visible content, so provide an accessible name.
+Both libraries render a native radio input. Use name on the group for native form submission; aria-label addresses the input. Managed type, checked, disabled and tabindex are controlled by Radio. Icon slots replace only the icon; #radio replaces the complete visible content, so provide an accessible name.
 
 Example source: src/radio/example/demos/en-US/native-control.vue
 
@@ -49088,7 +49133,7 @@ const value = ref<string | number | boolean | null>('email')
   <section class="native-radio-demo">
     <p>Icons and native input attributes</p>
     <mp-radio-group v-model="value" name="channel" aria-label="Notification channel">
-      <mp-radio value="email" :icon-size="24" checked-color="rebeccapurple" :input-attrs="{ id: 'radio-email' }">
+      <mp-radio value="email" :icon-size="24" checked-color="rebeccapurple" id="radio-email">
         <template #checked-icon><span aria-hidden="true">●</span></template>
         <template #unchecked-icon><span aria-hidden="true">○</span></template>
         Email
@@ -49282,7 +49327,6 @@ Native `id`, `form`, `required`, constraints, aria/data attributes and keyboard 
 
 Once / Capture / Passive native listener modifiers stay on the input rather than firing from interactive slot children. Native preventDefault can veto Enter / Space activation and RadioGroup arrow navigation; canceled Space leaves no delayed release action. Checked, disabled, input type and group Tab navigation remain component-managed.
 
-input-attrs preserves native attribute aliases. An alias overrides a matching top-level native attribute, but cannot override component-managed state. Radio's checked state is managed through native `checked`; supplied `aria-checked` does not override it. The component still manages tabindex, retaining one Tab entry per RadioGroup.
 
 ## Usage notes
 
@@ -49292,7 +49336,6 @@ input-attrs preserves native attribute aliases. An alias overrides a matching to
 | ------------------ | ----------- | ------------------------ | ------------------- | --------- |
 | Radio / RadioGroup | name | Native field name; child overrides group | string | undefined |
 | Radio | aria-label | Native control accessible name | string | undefined |
-| Radio | input-attrs | Native input attributes | InputHTMLAttributes | undefined |
 
 ### Editing and confirmation
 
@@ -49363,7 +49406,6 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | icon-size | Positive length; invalid values diagnose and fall back to the theme | number \| string | undefined |
 | ripple | Whether to enable ripple feedback | boolean | true |
 | name | Native field name; inherits from Group when omitted | string | undefined |
-| input-attrs | Native attribute alias; cannot override component-managed state | InputHTMLAttributes | undefined |
 | aria-label | Accessible name when no visible label exists | string | undefined |
 | uninject-group-context | Choose group isolation at mount while retaining Form participation | boolean | false |
 
@@ -49949,7 +49991,7 @@ Maple uses edit-mode="popup" to open the editor when the value area is clicked; 
 
 `read-pretty` is an independent boolean alongside `readonly` and `disabled`. It inherits from field to FormItem to Form; explicit `false` overrides the parent. The default is `false`. Reading mode renders no editor.
 
-Inside FormItem, when `label-attrs.for` matches Rate's `id`, the rating control uses the form label as its accessible name; explicit `aria-label` or `aria-labelledby` takes precedence. Clicking the default native label focuses an enabled rating control; preventing the label click default cancels that focus.
+Inside FormItem, when `for` matches Rate's `id`, the rating control uses the form label as its accessible name; explicit `aria-label` or `aria-labelledby` takes precedence. Clicking the default native label focuses an enabled rating control; preventing the label click default cancels that focus.
 
 ## API
 
@@ -52607,7 +52649,7 @@ const disabledValue = ref('Disabled')
 
 The active keyword input exclusively owns its configured id. References and cached closed editors use distinct internal ids and leave the accessibility/Tab order. Visible labels associate with their input; ariaLabel takes precedence over label text. Field selectors describe field choice, while keyword inputs have their own accessible name.
 
-The reference supplies one native FormData name/value. Popup edits immediately update the same model without duplicating name submission. To use native required and other HTML constraints inside the popup, give the form an id and explicitly associate inputAttrs.form. Closing releases editor constraint ownership so cached inputs cannot block later submission.
+The reference supplies one native FormData name/value. Popup edits immediately update the same model without duplicating name submission. To use native required and other HTML constraints inside the popup, give the form an id and explicitly associate `form`. Closing releases editor constraint ownership so cached inputs cannot block later submission.
 
 Popup input immediately updates v-model. cancel ends the history interface; business code cancels its own requests. A nonempty recent-searches list is required to open history. Switching to reading releases history state. Business state controls loading: editing stays available and repeat searches are blocked. Ordinary search/change listener Promises do not control waiting.
 
@@ -52651,7 +52693,7 @@ function submit() {
         :recent-searches="['report', 'invoice']"
         :loading="waiting"
         :loading-mode="loadingMode"
-        :input-attrs="{
+        v-bind="{
           id: inputId,
           name: 'keyword',
           form: formId,
@@ -52734,7 +52776,6 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | `text-color` | Keyword text color | `string` | `undefined` |
 | `focus-color` | Focused hint and supported border color | `string` | `undefined` |
 | `blur-color` | Unfocused hint color | `string` | `undefined` |
-| `input-attrs` | Native input attributes; component manages editor identity and a single form value | `Record<string, unknown>` | `undefined` |
 | `error` | Error state; inherits FormItem | `boolean` | `undefined` |
 | `empty-value` | Clear output; omission uses an empty string, null or a factory is supported | `string \| null \| (() => string \| null)` | `undefined` |
 
@@ -52816,7 +52857,7 @@ Both platforms default to edit-mode=direct. Cedar defaults to shape=square, whil
 
 ### Forwarded Input props
 
-Native name, form, ARIA and data attributes in inputAttrs follow editor ownership. autocomplete retains Input off behavior. The component manages id, name, tabindex, aria-hidden and busy state so active and cached inputs do not compete for native identity.
+Native name, form, ARIA and data attributes supplied directly follow editor ownership. autocomplete retains Input off behavior. The component manages id, name, tabindex, aria-hidden and busy state so active and cached inputs do not compete for native identity.
 
 ## CSS Variables
 
@@ -55616,7 +55657,7 @@ Example source: src/form/example/demos/async-race.vue
         v-if="mounted"
         field="name"
         label="用户名"
-        :label-attrs="{ for: demoId }"
+        :for="demoId"
         :rules="rules"
         :validate-trigger="[]"
         feedback
@@ -65544,20 +65585,28 @@ function fill() {
       <mp-textarea
         v-model="boundedContent"
         :auto-size="{ minRows: 2, maxRows }"
-        :textarea-attrs="{
-          'aria-label': 'Bounded ' + box,
-          style: {
-            boxSizing: box,
-            lineHeight: '20px',
-            padding: '4px',
-            borderStyle: 'solid',
-            borderWidth: '1px 2px 3px 4px',
-          },
-        }"
+        :aria-label="'Bounded ' + box"
+        :class="box"
       />
     </template>
   </mp-space>
 </template>
+
+<style scoped>
+.border-box :deep(textarea),
+.content-box :deep(textarea) {
+  line-height: 20px;
+  padding: 4px;
+  border: solid;
+  border-width: 1px 2px 3px 4px;
+}
+.border-box :deep(textarea) {
+  box-sizing: border-box;
+}
+.content-box :deep(textarea) {
+  box-sizing: content-box;
+}
+</style>
 ```
 
 ### Body and event contract
@@ -65743,7 +65792,6 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | rows | Positive integer native rows, including numeric strings; invalid values diagnose and restore native default rows. Theme constraints still affect visual height | `string \| number` | Native default `2` |
 | resize | Allow vertical resizing; ignored while a valid automatic-height policy is active | `boolean` | `false` |
 | auto-size | Automatic height; row budgets must be positive and finite, with minRows no greater than maxRows. Invalid configurations diagnose and disable measurement | `boolean \| { minRows?: number; maxRows?: number }` | `false` |
-| textarea-attrs | Additional native textarea attributes; cannot override controlled value, state, rows, length policy, or component events | `Record<string, unknown>` | `undefined` |
 | edit-mode | Editor mode; inherits FormItem/Form | `direct / popup` | `undefined` |
 | read-pretty | Reading presentation; inherits FormItem/Form | `boolean` | `undefined` |
 | empty-values | Empty-value recognition set; an explicit value replaces the inherited set | `readonly unknown[]` | Inherited component-family policy |
@@ -66442,8 +66490,20 @@ const times = ref(['09:00:00', '18:00:00'])
 <template>
   <div class="grouping-example">
     <div>
-      <mp-button size="sm" :variant="grouping === 'endpoint' ? 'tonal' : 'text'" :aria-pressed="grouping === 'endpoint'" @click="grouping = 'endpoint'">By endpoint</mp-button>
-      <mp-button size="sm" :variant="grouping === 'part' ? 'tonal' : 'text'" :aria-pressed="grouping === 'part'" @click="grouping = 'part'">Paired time columns</mp-button>
+      <mp-button
+        size="sm"
+        :variant="grouping === 'endpoint' ? 'tonal' : 'text'"
+        :aria-pressed="grouping === 'endpoint'"
+        @click="grouping = 'endpoint'"
+        >By endpoint</mp-button
+      >
+      <mp-button
+        size="sm"
+        :variant="grouping === 'part' ? 'tonal' : 'text'"
+        :aria-pressed="grouping === 'part'"
+        @click="grouping = 'part'"
+        >Paired time columns</mp-button
+      >
     </div>
     <mp-time-range v-model="times" :range-grouping="grouping" />
     <mp-time-range-picker v-model="times" :range-grouping="grouping" />
@@ -66451,7 +66511,12 @@ const times = ref(['09:00:00', '18:00:00'])
 </template>
 
 <style scoped>
-.grouping-example { display: grid; justify-items: start; gap: 12px; max-width: 100%; }
+.grouping-example {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  max-width: 100%;
+}
 </style>
 ```
 
@@ -67324,13 +67389,13 @@ Panels edit a draft and commit on confirmation. Cancellation or closing does not
 
 ### TimeRange Props
 
-`input-attrs` applies to the two direct input elements. For example, `:input-attrs="[{ 'aria-label': 'Departure' }, { 'aria-label': 'Return' }]"` names each endpoint. The field owns its value, disabled, readonly, placeholder, role and popup state; shared descriptions, per-input descriptions and form errors are merged for each input. Component errors take precedence; otherwise each input retains its `aria-invalid`. `RangeInputAttributes` is exported from the component and root entries and includes native attributes and `Once` event types.
+Use `:placeholder="['Start', 'End']"` to set each endpoint’s placeholder.
 
-When FormItem's `label-attrs.for` explicitly targets one input, unnamed range endpoints use the form label together with localized start/end names. Explicit accessible names supplied through `input-attrs` or the field take precedence. Older custom locales can provide `fieldPresentation.rangeStart` and `fieldPresentation.rangeEnd`; when absent, the existing date or time start/end labels are used.
+When FormItem's `for` explicitly targets one input, unnamed range endpoints use the form label together with localized start/end names. Explicit accessible names supplied on the field take precedence. Older custom locales can provide `fieldPresentation.rangeStart` and `fieldPresentation.rangeEnd`; when absent, the existing date or time start/end labels are used.
 
 | Prop | Description | Type | Default behavior |
 | --- | --- | --- | --- |
-| `range-grouping` | Choose an endpoint to edit with `endpoint`. With `part`, edit both times side by side. | `endpoint \| part` | — |
+| `range-grouping` | Choose an endpoint to edit with `endpoint`. With `part`, edit both times side by side. | `endpoint \| part` | `part` |
 | `before-commit` | Explicit field-save guard using payload, done and context | `BeforeFieldCommit` | `undefined` |
 | `blur-color` | Color while unfocused | `string` | Theme default |
 | `clearable` | Allow clearing with disabled, readonly and pending guards | `boolean` | `false` |
@@ -67351,7 +67416,7 @@ When FormItem's `label-attrs.for` explicitly targets one input, unnamed range en
 | `hide-disabled-options` | Hide disabled time options; clocks retain tick positions | `boolean` | `false` |
 | `hint` | Floating placeholder hint, suppressed by an outer Form label | `boolean` | `false` |
 | `input-editable` | Allow text input without removing panel selection | `boolean` | `false` |
-| `input-attrs` | Native attributes for the start and end inputs, in order; per-input names override shared names | `RangeInputAttributes[]` | `undefined` |
+
 | `line` | Show the field border or underline | `boolean` | `true` |
 | `loading` | Manual loading feedback, independent of event return values | `boolean` | `false` |
 | `loading-mode` | Field loading presentation mode | `default \| line` | `default` |
@@ -67388,7 +67453,7 @@ Pure-panel `disable-confirm: boolean = false` skips confirmation and commits imm
 
 | Prop | Description | Type | Default behavior |
 | --- | --- | --- | --- |
-| `range-grouping` | Choose an endpoint to edit with `endpoint`. With `part`, edit both times side by side. | `endpoint \| part` | — |
+| `range-grouping` | Choose an endpoint to edit with `endpoint`. With `part`, edit both times side by side. | `endpoint \| part` | `part` |
 | `default-value` | Initial uncontrolled value, read only at creation | `TimeValue[]` | `undefined` |
 | `disable-confirm` | Commit a valid selection immediately; fields also request closing | `boolean` | `false` |
 | `disabled` | Disable panel selection and confirmation | `boolean` | `false` |
@@ -70376,6 +70441,20 @@ Tooltip inherits Trigger positioning, container, controlled state, and `close` p
 | default | Trigger element |
 | content | Tooltip `content`; falls back to `content` |
 
+Use the default slot for a native element or a single-root component that forwards attributes to the trigger. For a composite layout, use `#reference` and apply `bindReference()` to the native element that receives clicks and focus. Pass existing description IDs to `bindReference` to merge them.
+
+```vue
+<template>
+  <mp-tooltip content="Save to drafts">
+    <template #reference="{ bindReference }">
+      <div>
+        <button type="button" v-bind="bindReference()">Save draft</button>
+      </div>
+    </template>
+  </mp-tooltip>
+</template>
+```
+
 ### Tooltip Methods
 
 `open()`、`close()`、`resize()`、`allowClose()`、`getReference()`、`setReference()`、`focusReference()`。
@@ -70675,7 +70754,6 @@ The instance retains `allowClose()` for existing callers. Dismissal follows the 
 | `duration` | Transition duration | _number \| object_ | `-` |
 | `auto-fit-transform-origin` | Derive transform origin from final placement | _boolean_ | `false` |
 | `opened-class` | Merge into the first default-slot node when open; external references do not receive this class | _string \| array \| object_ | `-` |
-| `reference-attrs` | Attributes applied to the actual reference or a function of open; original attributes are restored when removed, replaced or unmounted | _TriggerReferenceAttrs \| ((open: boolean) => TriggerReferenceAttrs)_ | `-` |
 | `popup-class` | Custom positioning-layer classes | `ClassName` | `-` |
 | `popup-style` | Custom positioning layer styles | `CSSProperties` | `-` |
 | `content-class` | Custom content layer classes | `ClassName` | `-` |
@@ -70693,6 +70771,21 @@ Interaction timing and dismissal props also include `mouse-enter-delay`, `mouse-
 
 default provides the reference; `content` supplies popup `content`. Exposes `open()`, `close()`, `resize()`, `allowClose()`, `getReference()`, `setReference()`, `focusReference()`, `isTopLayer()`.
 
+Use the default slot for a native element or a single-root component that forwards attributes to the trigger. For a composite layout, use `#reference` and apply `bindReference()` to the native element that receives clicks and focus. Pass existing description IDs to `bindReference` to merge them.
+
+```vue
+<template>
+  <mp-trigger>
+    <template #reference="{ bindReference }">
+      <div>
+        <button type="button" v-bind="bindReference()">Save draft</button>
+      </div>
+    </template>
+    <template #content>Save to drafts</template>
+  </mp-trigger>
+</template>
+```
+
 ### Accessibility
 
 `trigger="focus"` supports keyboard focus; Escape closes only the topmost popup. Trigger does not define business `role`/ARIA relationships; semantic wrappers supply them.
@@ -70703,9 +70796,7 @@ With focus triggers, one outside pointer interaction that causes both blur and c
 
 Native `click`, `mouseenter`, `mouseleave`, `focusin`, `focusout`, `contextmenu` listeners and `.once`, `.capture`, `.passive` modifiers bind to the actual reference element, not the popup. `.once` follows the native element's listener lifetime. Replacing a callback does not reactivate a consumed listener; replacing the reference or removing and readding a listener starts a new lifetime. Deactivation/unmount unbind listeners. Listeners only notify; returned Promises do not drive opening/loading, and errors enter Vue's event error chain.
 
-`aria-describedby` from `reference-attrs` is merged and deduplicated with existing reference descriptions; cleanup or reference replacement restores the original attribute.
 
-The server-rendered reference element includes the supplied `aria-*` and `data-*` attributes. When the default slot contains a component, Trigger applies these attributes to its first rendered element. Trigger merges its description IDs with existing `aria-describedby` IDs and preserves the component’s own IDs when the reference changes. For an external reference, Trigger applies the attributes to that element after mounting.
 
 When several triggers share an element, their description IDs are combined. Removing one trigger drops the IDs contributed only by that trigger. Removing the last trigger restores the latest value supplied by the application.
 

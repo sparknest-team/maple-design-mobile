@@ -89,17 +89,18 @@ for (const [name, component] of [
     }
   })
 }
-test('Radio preserves inputAttrs as its native alias without allowing it to override managed state', () => {
+test('Radio forwards native attributes and preserves managed state', () => {
   const owner = mount(Radio, {
     props: {
       editMode: 'direct',
-      inputAttrs: { id: 'alias-id', required: true, checked: true, disabled: true },
+      required: true,
+      checked: true,
       disabled: false,
     },
     attrs: { id: 'attr-id' },
   })
   try {
-    expect(owner.get('input').attributes('id')).toBe('alias-id')
+    expect(owner.get('input').attributes('id')).toBe('attr-id')
     expect(owner.get('input').attributes('required')).toBeDefined()
     expect(owner.get('input').element.checked).toBe(false)
     expect(owner.get('input').element.disabled).toBe(false)

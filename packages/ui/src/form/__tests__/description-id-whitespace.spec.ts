@@ -33,13 +33,13 @@ it('preserves a non-ASCII space within a user description ID through form errors
   }
 })
 
-it('preserves IDs when combining common and endpoint descriptions', () => {
+it('preserves shared description IDs on range fields', () => {
   const wrapper = mount(DateRange, {
-    props: { editMode: 'direct', inputAttrs: [{ 'aria-describedby': 'endpoint\u00a0hint' }, {}] },
+    props: { editMode: 'direct' },
     attrs: { 'aria-describedby': hint },
   })
   try {
-    expect(wrapper.findAll('input')[0].attributes('aria-describedby')).toBe(`${hint} endpoint\u00a0hint`)
+    expect(wrapper.findAll('input')[0].attributes('aria-describedby')).toBe(hint)
   } finally {
     wrapper.unmount()
   }

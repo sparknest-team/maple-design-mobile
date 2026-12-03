@@ -119,7 +119,6 @@ placement 是首选方位，auto-fit-position 默认 true 时最终方位可能�
 | `duration` | 动画时长 | _number \| object_ | `-` |
 | `auto-fit-transform-origin` | 根据最终方位设置动画原点 | _boolean_ | `false` |
 | `opened-class` | 打开时合并给默认插槽的首个节点；外部 reference 不添加该类 | _string \| array \| object_ | `-` |
-| `reference-attrs` | 写入实际参考元素的属性，或接收 open 的函数；属性撤销、引用替换或卸载时恢复原属性 | _TriggerReferenceAttrs \| ((open: boolean) => TriggerReferenceAttrs)_ | `-` |
 | `popup-class` | 定位层自定义类名 | `ClassName` | `-` |
 | `popup-style` | 定位层的自定义样式 | `CSSProperties` | `-` |
 | `content-class` | 内容层的自定义类名 | `ClassName` | `-` |
@@ -137,6 +136,21 @@ placement 是首选方位，auto-fit-position 默认 true 时最终方位可能�
 
 默认插槽提供参考节点，`content` 提供浮层内容。Expose：`open()`、`close()`、`resize()`、`allowClose()`、`getReference()`、`setReference()`、`focusReference()`、`isTopLayer()`。
 
+默认插槽适用于单个原生元素，或将属性透传给触发元素的单根组件。复杂结构使用 `#reference`，将 `bindReference()` 绑定到实际接收点击和焦点的原生元素。已有描述 ID 可以传给 `bindReference` 合并。
+
+```vue
+<template>
+  <mp-trigger>
+    <template #reference="{ bindReference }">
+      <div>
+        <button type="button" v-bind="bindReference()">保存草稿</button>
+      </div>
+    </template>
+    <template #content>保存到草稿箱</template>
+  </mp-trigger>
+</template>
+```
+
 ### 可访问性
 
 `trigger="focus"` 支持键盘聚焦，Escape 只关闭最上层浮层。Trigger 不自行决定业务 `role` 和 aria 关系，上层语义组件负责补充。
@@ -147,9 +161,7 @@ placement 是首选方位，auto-fit-position 默认 true 时最终方位可能�
 
 `click`、`mouseenter`、`mouseleave`、`focusin`、`focusout`、`contextmenu` 的原生监听器和 `.once`、`.capture`、`.passive` 均绑定到实际参考元素，不会落到浮层。`.once` 按原生元素的监听生命周期执行；更新回调不重新启用已消费的监听，换参考元素或移除后重加监听才开始新的周期。停用和卸载会解绑。普通监听器只通知，返回 Promise 不驱动打开或加载，异常进入 Vue 的事件错误处理链。
 
-`reference-attrs` 的 `aria-describedby` 与参考元素已有描述 ID 合并去重；清理或更换引用时恢复原始属性。
 
-默认插槽中的参考元素在服务端渲染时就会带上传入的 `aria-*` 和 `data-*` 属性。插槽传入组件时，属性作用于组件渲染出的首个元素。已有的 `aria-describedby` 会与 Trigger 提供的描述 ID 合并；切换参考元素时保留业务自己的 ID。指定外部参考元素时，客户端挂载后将属性写入该元素。
 
 多个 Trigger 共用同一元素时，描述 ID 会合并。卸载其中一个会移除它独有的 ID；最后一个卸载后恢复业务侧最新写入的属性值。
 

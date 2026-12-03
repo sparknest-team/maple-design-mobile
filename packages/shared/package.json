@@ -38,8 +38,8 @@
     "lib"
   ],
   "scripts": {
-    "build": "tsdown --config ../../scripts/tsdown.config.mjs --format esm --format cjs",
-    "dev": "tsdown --config ../../scripts/tsdown.config.mjs --format esm --watch",
+    "build": "tsdown --config ../../scripts/tsdown.config.mjs --target es2019 --format esm --format cjs",
+    "dev": "tsdown --config ../../scripts/tsdown.config.mjs --target es2019 --format esm --watch",
     "test": "node --test ../../scripts/quality/shared-bundle.test.mjs"
   },
   "devDependencies": {

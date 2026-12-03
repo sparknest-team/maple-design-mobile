@@ -18,7 +18,7 @@ test.each(cases)('%s associates an explicit label with the icon editor button', 
     props: { model: { value: null } },
     slots: {
       default: () =>
-        h(FormItem, { field: 'value', label: 'Field', labelAttrs: { for: id.value } }, () =>
+        h(FormItem, { field: 'value', label: 'Field', for: id.value }, () =>
           h(component as any, { id: id.value, editMode: 'popup', openTriggerTarget: 'icon' }),
         ),
     },

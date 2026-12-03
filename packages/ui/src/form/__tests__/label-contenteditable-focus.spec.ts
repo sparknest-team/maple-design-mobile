@@ -12,7 +12,7 @@ test.each([
 ] as const)('label contenteditable=%s respects actual editing behavior', async (editable, shouldFocus) => {
   const wrapper = mount(FormItem, {
     attachTo: document.body,
-    props: { labelAttrs: { for: 'editable-test-slider' } },
+    props: { for: 'editable-test-slider' },
     slots: {
       label: () => h('span', { contenteditable: editable }, [h('span', { class: 'label-text' }, 'Value')]),
       default: () => h(Slider, { id: 'editable-test-slider', editMode: 'direct' }),
@@ -34,7 +34,7 @@ test.each([
 ] as const)('label contenteditable inherits parent %s', async (parent, shouldFocus) => {
   const wrapper = mount(FormItem, {
     attachTo: document.body,
-    props: { labelAttrs: { for: 'editable-test-slider' } },
+    props: { for: 'editable-test-slider' },
     slots: {
       label: () =>
         h('span', { contenteditable: parent }, [

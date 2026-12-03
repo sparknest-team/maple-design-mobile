@@ -118,11 +118,25 @@ Popover 继承 Trigger 的定位、容器、受控状态和关闭策略。默认
 | title | 标题；未提供时使用 `title` 属性 |
 | content | 正文；未提供时使用 `content` 属性 |
 
+默认插槽适用于单个原生元素，或将属性透传给触发元素的单根组件。复杂结构使用 `#reference`，将 `bindReference()` 绑定到实际接收点击和焦点的原生元素。已有描述 ID 可以传给 `bindReference` 合并。
+
+```vue
+<template>
+  <mp-popover content="保存到草稿箱">
+    <template #reference="{ bindReference }">
+      <div>
+        <button type="button" v-bind="bindReference()">保存草稿</button>
+      </div>
+    </template>
+  </mp-popover>
+</template>
+```
+
 ### Popover Methods
 
 `open()`、`close()`、`resize()`、`allowClose()`、`getReference()`、`setReference()`、`focusReference()`。
 
-触发元素通过 `aria-controls`、`aria-expanded` 与面板关联。面板为普通 group，默认不声明 aria-haspopup；通过 reference-attrs 显式设置弹出类型时，调用方需要确保与实际内容语义一致。无样式定位使用 Trigger；不提供 `defaultStyle`、`popoverClass` 或 `elevation`，自定义外观使用 Token、`content-class` 或 `content-style`。
+触发元素通过 `aria-controls`、`aria-expanded` 与面板关联。面板为普通 group，默认不声明 aria-haspopup；在触发元素上显式设置弹出类型时，调用方需要确保与实际内容语义一致。无样式定位使用 Trigger；不提供 `defaultStyle`、`popoverClass` 或 `elevation`，自定义外观使用 Token、`content-class` 或 `content-style`。
 
 ## CSS Variables
 

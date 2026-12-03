@@ -151,7 +151,7 @@ describe('AutoComplete', () => {
   })
   test('renders shared defaults and editable combobox semantics', () => {
     const wrapper = mountAutoComplete({
-      props: { options, inputAttrs: { 'aria-label': 'City' } },
+      props: { options, 'aria-label': 'City' },
     })
     const input = wrapper.get('input.mp-input__inner')
 
@@ -500,7 +500,7 @@ describe('aligned autocomplete boundaries', () => {
   })
   test('updates root class and input attrs reactively', async () => {
     const wrapper = mountAutoComplete({ attrs: { class: 'first' } })
-    await wrapper.setProps({ class: 'second', inputAttrs: { 'aria-label': 'Changed' } })
+    await wrapper.setProps({ class: 'second', 'aria-label': 'Changed' })
     expect(wrapper.find('.second').exists()).toBe(true)
     expect(wrapper.get('input').attributes('aria-label')).toBe('Changed')
   })

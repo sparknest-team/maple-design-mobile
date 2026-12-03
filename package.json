@@ -50,7 +50,7 @@
     "lint": "oxlint --fix . && pnpm check:api-naming",
     "lint:cache": "oxlint --fix .",
     "lint:check": "oxlint . --max-warnings 0 && pnpm check:api-naming",
-    "package:check": "ui-build-check package-check --package packages/ui --max-kb 20000 && node scripts/quality/native-entry-check.mjs",
+    "package:check": "ui-build-check package-check --package packages/ui --max-kb 20000 && node scripts/quality/native-entry-check.mjs && node scripts/quality/published-syntax-check.mjs",
     "pr:merge": "node scripts/pr-merge.mjs",
     "preview": "pnpm --dir ./packages/ui preview",
     "preview:play": "pnpm --dir ./packages/ui-playground preview",

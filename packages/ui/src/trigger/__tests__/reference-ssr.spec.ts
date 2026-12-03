@@ -1,8 +1,9 @@
 import { createSSRApp, Fragment, h, nextTick, ref } from 'vue'
 import { renderToString } from '@vue/server-renderer'
 import { afterEach, beforeEach, expect, it } from 'vitest'
-import Trigger, { type TriggerInstance } from '..'
+import type { TriggerInstance } from '..'
 import Tooltip from '../../tooltip'
+import { SemanticTrigger as Trigger } from '../trigger'
 
 // Each hydration represents a fresh page, including the body used as the Teleport target.
 let previousBody: HTMLElement
@@ -93,14 +94,14 @@ it('preserves application data shaped like a marker with a non-semantic attribut
   const name = 'data-design-ui-trigger-ssr'
   const value = '[ [ "title", null, "application" ] ]'
   const trigger = ref<TriggerInstance>()
-  const anchor = { render: () => h('button', { [name]: value, [name + '-']: 'business', 'aria-label': 'Anchor' }) }
+  const authored = { [name]: value, [name + '-']: 'business', 'aria-label': 'Anchor' }
   const make = () =>
     createSSRApp({
       render: () =>
         h(
           Trigger,
           { ref: trigger, popupContainer: false, referenceAttrs: { 'aria-label': 'Details' } },
-          { default: () => h(anchor) },
+          { reference: ({ bindReference }) => h('button', bindReference(authored)) },
         ),
     })
   const host = document.createElement('div')
@@ -112,6 +113,7 @@ it('preserves application data shaped like a marker with a non-semantic attribut
   try {
     app.mount(host)
     trigger.value!.setReference(document.createElement('button'))
+    await nextTick()
     expect(button.getAttribute('aria-label')).toBe('Anchor')
     expect(button.getAttribute(name)).toBe(value)
     expect(button.getAttribute(name + '-')).toBe('business')
@@ -136,7 +138,10 @@ it('links the initially open tooltip to the server-rendered content', async () =
 
 it('preserves a multi-root component’s own description through hydration and release', async () => {
   const content = {
-    render: () => h(Fragment, null, [h('button', { 'aria-describedby': 'inside' }, 'Anchor'), h('span', 'Sibling')]),
+    setup:
+      (_: unknown, { slots }: import('vue').SetupContext) =>
+      () =>
+        h(Fragment, null, [slots.default?.(), h('span', 'Sibling')]),
   }
   const trigger = ref<TriggerInstance>()
   const make = () =>
@@ -150,7 +155,11 @@ it('preserves a multi-root component’s own description through hydration and r
             popupContainer: false,
             referenceAttrs: { 'aria-describedby': 'extra' },
           },
-          { default: () => h(content), content: () => 'Tip' },
+          {
+            reference: ({ bindReference }) =>
+              h(content, () => h('button', bindReference({ 'aria-describedby': 'inside' }), 'Anchor')),
+            content: () => 'Tip',
+          },
         ),
     })
   const container = document.createElement('div')
@@ -162,6 +171,7 @@ it('preserves a multi-root component’s own description through hydration and r
     expect(button.getAttribute('aria-describedby')).toBe('inside extra')
     app.mount(container)
     trigger.value!.setReference(document.createElement('button'))
+    await nextTick()
     expect(container.querySelector('button')).toBe(button)
     expect(button.getAttribute('aria-describedby')).toBe('inside')
   } finally {
@@ -173,7 +183,6 @@ it('preserves a multi-root component’s own description through hydration and r
 it('shares a nested component reference during SSR and releases each description separately', async () => {
   const outer = ref<TriggerInstance>()
   const inner = ref<TriggerInstance>()
-  const anchor = { render: () => h('button', { 'aria-describedby': 'business' }, 'Anchor') }
   const make = () =>
     createSSRApp({
       render: () =>
@@ -184,14 +193,17 @@ it('shares a nested component reference during SSR and releases each description
             referenceAttrs: { 'aria-describedby': 'outer' },
           },
           {
-            default: () =>
+            reference: ({ bindReference: outerBind }) =>
               h(
                 Trigger,
                 {
                   ref: inner,
                   referenceAttrs: { 'aria-describedby': 'inner' },
                 },
-                { default: () => h(anchor) },
+                {
+                  reference: ({ bindReference: innerBind }) =>
+                    h('button', outerBind(innerBind({ 'aria-describedby': 'business' })), 'Anchor'),
+                },
               ),
           },
         ),
@@ -213,8 +225,10 @@ it('shares a nested component reference during SSR and releases each description
     app.mount(host)
     expect(warnings).toEqual([])
     outer.value!.setReference(document.createElement('button'))
+    await nextTick()
     expect(button.getAttribute('aria-describedby')).toBe('business inner')
     inner.value!.setReference(document.createElement('button'))
+    await nextTick()
     expect(button.getAttribute('aria-describedby')).toBe('business')
   } finally {
     app.unmount()

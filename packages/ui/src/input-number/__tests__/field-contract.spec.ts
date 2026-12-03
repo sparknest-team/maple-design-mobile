@@ -184,7 +184,7 @@ describe('InputNumber field contract', () => {
     'renders size %s with native attributes and public focus/select',
     async (size) => {
       const wrapper = render(InputNumber, {
-        props: { size, defaultValue: 2, inputAttrs: { id: 'amount', name: 'price', inputmode: 'numeric' } },
+        props: { size, defaultValue: 2, id: 'amount', name: 'price', inputmode: 'numeric' },
         attrs: { 'aria-label': 'Price', class: 'custom-field' },
         attachTo: document.body,
       })

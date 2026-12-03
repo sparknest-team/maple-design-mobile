@@ -13,18 +13,12 @@ const model = reactive({ name: '', notes: '' })
       required
       show-colon
       tooltip="Shown on your profile."
-      :label-attrs="{ for: `${demoId}-name` }"
+      :for="`${demoId}-name`"
     >
       <mp-input :id="`${demoId}-name`" v-model="model.name" placeholder="Enter a public name" />
     </mp-form-item>
-    <mp-form-item
-      field="notes"
-      label="Notes"
-      label-component="div"
-      :label-attrs="{ id: `${demoId}-notes-label` }"
-      :content-flex="false"
-      content-class="decoration-grid"
-    >
+    <mp-form-item field="notes" label-component="div" :content-flex="false" content-class="decoration-grid">
+      <template #label><span :id="`${demoId}-notes-label`">Notes</span></template>
       <mp-input v-model="model.notes" :aria-labelledby="`${demoId}-notes-label`" placeholder="Custom content layout" />
       <small>Use content-flex=false to own the layout.</small>
     </mp-form-item>

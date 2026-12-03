@@ -1,6 +1,7 @@
 <template>
   <FieldPresentation
     v-if="readPretty"
+    v-bind="splitAttrs.root"
     edit-mode="direct"
     :read-pretty="true"
     :loading="loading"
@@ -14,6 +15,7 @@
   </FieldPresentation>
   <div
     v-else
+    v-bind="splitAttrs.root"
     :aria-busy="loading || undefined"
     :class="classes(n(), n('$--box'), n(`--${shape}`), [mergedDisabled, n('--disabled')])"
     :style="{ background }"
@@ -74,7 +76,7 @@
         edit-mode="direct"
         :model-value="computedValue"
         :model-modifiers="modelModifiers"
-        :input-attrs="getReferenceAttrs()"
+        v-bind="getReferenceAttrs()"
         :error="error"
         :type="type"
         :ariaLabel="getLabel()"
@@ -116,6 +118,7 @@
               <mp-loading v-if="loading && loadingMode !== 'line'" size="sm" />
               <mp-registered-icon
                 v-else
+                v-bind="splitAttrs.root"
                 :class="n('search-icon')"
                 :name="searchIcon"
                 :fallback="searchIcon === 'search' ? IconSearch : undefined"
@@ -176,13 +179,14 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, reactive, ref, shallowRef, watch } from 'vue'
+import { computed, useAttrs, nextTick, reactive, ref, shallowRef, watch } from 'vue'
 import { IconSearch } from '@maple-design/icons-vue'
 import { useFieldPresentation } from '../_components/field-presentation/context'
 import FieldPresentation from '../_components/field-presentation/FieldPresentation.vue'
 import MpButton from '../button/base'
 import MpFieldDecorator from '../field-decorator/FieldDecorator.vue'
 import MpRegisteredIcon from '../icon/RegisteredIcon.vue'
+import { splitInputAttrs } from '../input/native-attrs'
 import MpInput from '../input/base'
 import MpLoading from '../loading/Loading.vue'
 import MpMenu from '../menu'
@@ -196,7 +200,9 @@ import type { SearchExpose, SearchSlots } from './types'
 import { searchEmits, useSearchControl } from './use-search-control'
 import { useSearchInput } from './use-search-input'
 
-defineOptions({ name: createNamespace('search').name })
+defineOptions({ name: createNamespace('search').name, inheritAttrs: false })
+const attrs = useAttrs()
+const splitAttrs = computed(() => splitInputAttrs(attrs))
 const props = defineProps(searchProps)
 const emit = defineEmits(searchEmits)
 const slots = defineSlots<SearchSlots>()
@@ -216,7 +222,11 @@ const emptyPolicy = useEmptyValues(props, undefined, Boolean(presentationState.i
 const control = reactive(core)
 const state = control
 const popupActive = computed(() => state.historyPopupVisible)
-const { getReferenceId, getLabel, getReferenceAttrs, getPopupAttrs } = useSearchInput(props, () => popupActive.value)
+const { getReferenceId, getLabel, getReferenceAttrs, getPopupAttrs } = useSearchInput(
+  props,
+  () => popupActive.value,
+  () => splitAttrs.value.native,
+)
 watch(
   readPretty,
   (reading) => {

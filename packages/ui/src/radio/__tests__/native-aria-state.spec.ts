@@ -6,7 +6,7 @@ import Radio from '..'
 
 test('native radio owns its checked state even when a conflicting ARIA value is supplied', async () => {
   const wrapper = mount(Radio, {
-    props: { editMode: 'direct', modelValue: false, inputAttrs: { 'aria-checked': 'true' } },
+    props: { editMode: 'direct', modelValue: false, 'aria-checked': 'true' },
     attrs: { 'aria-checked': 'true' },
   })
   try {

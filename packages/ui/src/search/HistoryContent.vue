@@ -10,11 +10,7 @@
         :class="n('select')"
         @change="state.handleFieldChange"
       />
-      <label
-        v-else-if="settings.label || $slots.label"
-        :for="String((inputAttrs ?? settings.inputAttrs)?.id ?? '')"
-        :class="n('label')"
-      >
+      <label v-else-if="settings.label || $slots.label" :for="String(inputAttrs?.id ?? '')" :class="n('label')">
         <slot name="label">{{ settings.label }}</slot>
       </label>
       <SearchInput
@@ -22,10 +18,9 @@
         :loading="settings.loading && settings.loadingMode === 'line'"
         :loading-mode="settings.loadingMode"
         edit-mode="direct"
-        v-bind="inputOptions"
+        v-bind="{ ...inputOptions, ...inputAttrs }"
         :model-value="state.computedValue"
         :empty-value="settings.emptyValue"
-        :input-attrs="inputAttrs ?? settings.inputAttrs"
         :error="settings.error"
         :placeholder="state.searchPlaceholder"
         :class="n('input')"
@@ -98,8 +93,7 @@ const inputOptions = computed(() => {
     variant,
     clearable,
   } = props.settings
-  const label =
-    ariaLabel ?? props.inputAttrs?.['aria-label'] ?? props.settings.inputAttrs?.['aria-label'] ?? props.settings.label
+  const label = ariaLabel ?? props.inputAttrs?.['aria-label'] ?? props.settings.label
   return {
     modelModifiers,
     type,

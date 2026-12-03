@@ -48,7 +48,7 @@ const decoration: FormItemProps = {
   showColon: true,
   tooltip: 'Hint',
   labelComponent: 'label',
-  labelAttrs: { for: 'field' },
+  for: 'field',
   asteriskPosition: 'end',
   validateStatus: 'warning',
 }

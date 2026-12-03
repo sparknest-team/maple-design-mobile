@@ -2,7 +2,6 @@ import { type ExtractPropTypes, type PropType } from 'vue'
 import { fieldPresentationProps } from '../_components/field-presentation/props'
 import { timePickerFieldsProp } from '../_components/picker-field/fields'
 import { openTriggerTargetProp } from '../_components/picker-field/open-trigger'
-import { rangeInputAttrsProp } from '../_components/picker-field/props'
 import { fieldDecoratorProps, fieldLoadingProps } from '../field-decorator/props'
 import { props as pickerPropsSource } from '../picker/props'
 import { timeDisabledProps } from '../time/disabled-props'
@@ -25,7 +24,6 @@ export type TimeRangeEditMode = import('../_components/field-presentation/contex
 export const props = {
   ...fieldLoadingProps,
   rangeGrouping: { type: String as PropType<'endpoint' | 'part'>, default: 'part' as const },
-  inputAttrs: rangeInputAttrsProp,
   openTriggerTarget: openTriggerTargetProp,
   timeFields: timePickerFieldsProp,
   /** 清空动作产生的模型值；省略保留原默认值。 */
