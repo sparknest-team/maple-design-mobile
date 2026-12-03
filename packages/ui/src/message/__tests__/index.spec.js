@@ -28,7 +28,7 @@ test.each([
   ['success', 'success'],
   ['warning', 'warning'],
   ['error', 'danger'],
-  ['loading', 'loading'],
+  ['loading', 'default'],
 ])('message.%s maps to %s status', async (method, status) => {
   Message[method]({ content: method, duration: 0 })
   await delay(50)

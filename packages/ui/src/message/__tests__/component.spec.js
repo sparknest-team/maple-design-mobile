@@ -24,11 +24,11 @@ test('message component is controlled and exposes an accessible close button', a
 })
 
 test('message variants apply to component, service, defaults and id updates', async () => {
-  expect(messageProps.variant.default).toBe('neutral')
+  expect(messageProps.variant.default).toBe('default')
   expect(messageProps.variant.validator('tonal')).toBe(true)
   const wrapper = mount(VarMessage, { props: { open: true, popupContainer: false, duration: 0 } })
-  expect(wrapper.find('.mp-message--variant-neutral').exists()).toBe(true)
-  for (const variant of ['neutral', 'tonal', 'solid']) {
+  expect(wrapper.find('.mp-message--variant-default').exists()).toBe(true)
+  for (const variant of ['default', 'tonal', 'text']) {
     await wrapper.setProps({ variant })
     expect(wrapper.find('.mp-message--variant-' + variant).exists()).toBe(true)
   }
@@ -37,9 +37,9 @@ test('message variants apply to component, service, defaults and id updates', as
   Message.info({ id: 'variant-check', content: 'tonal' })
   await Promise.resolve()
   expect(document.body.querySelector('.mp-message--variant-tonal')).toBeTruthy()
-  Message.success({ id: 'variant-check', variant: 'neutral', content: 'updated' })
+  Message.success({ id: 'variant-check', variant: 'default', content: 'updated' })
   await Promise.resolve()
-  expect(document.body.querySelector('.mp-message--variant-neutral')).toBeTruthy()
+  expect(document.body.querySelector('.mp-message--variant-default')).toBeTruthy()
   expect(document.body.querySelector('.mp-message--variant-tonal')).toBeFalsy()
   Message.clear()
   Message.resetDefaultOptions()

@@ -40,7 +40,8 @@
 
   // Join effective child variants, independently of the group default.
   &--horizontal:dir(ltr) {
-    > .mp-button--variant-outline + .mp-button--variant-outline {
+    > :is(.mp-button--variant-outline, .mp-button--variant-standard)
+      + :is(.mp-button--variant-outline, .mp-button--variant-standard) {
       border-left: none;
     }
     > .mp-button--variant-text + .mp-button--variant-text {
@@ -49,7 +50,8 @@
   }
 
   &--horizontal:dir(rtl) {
-    > .mp-button--variant-outline + .mp-button--variant-outline {
+    > :is(.mp-button--variant-outline, .mp-button--variant-standard)
+      + :is(.mp-button--variant-outline, .mp-button--variant-standard) {
       border-right: none;
     }
     > .mp-button--variant-text + .mp-button--variant-text {
@@ -83,7 +85,8 @@
   }
 
   &--vertical {
-    > .mp-button--variant-outline + .mp-button--variant-outline {
+    > :is(.mp-button--variant-outline, .mp-button--variant-standard)
+      + :is(.mp-button--variant-outline, .mp-button--variant-standard) {
       border-top: none;
     }
     > .mp-button--variant-text + .mp-button--variant-text {

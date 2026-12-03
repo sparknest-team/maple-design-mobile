@@ -1,10 +1,10 @@
 <script setup>
 import { reactive as __demoReactive, computed as demoComputed, ref as demoRef } from 'vue'
 
-const __demoAppearance = __demoReactive({ variant: 'tonal', status: 'default' })
+const __demoAppearance = __demoReactive({ variant: 'tonal', status: 'info' })
 const demoCompareFields = [
-  { name: 'variant', values: ['tonal', 'outline', 'standard'] },
-  { name: 'status', values: ['info', 'success', 'warning', 'danger', 'default'] },
+  { name: 'variant', values: ['default', 'standard', 'text', 'outline', 'tonal'] },
+  { name: 'status', values: ['default', 'info', 'success', 'warning', 'danger'] },
 ]
 const demoCompareAxis = demoRef('variant')
 const demoComparedOptions = demoComputed(
@@ -14,11 +14,13 @@ const demoComparedOptions = demoComputed(
 <template>
   <mp-space direction="column" :size="16">
     <mp-form layout="vertical">
-      <mp-form-item layout="vertical" size="sm" label="variant">
+      <mp-form-item layout="vertical" size="sm" label="变体">
         <mp-radio-group
           v-model="__demoAppearance['variant']"
-          aria-label="variant"
+          aria-label="变体"
           :options="[
+            { label: 'default', value: 'default' },
+            { label: 'text', value: 'text' },
             { label: 'tonal', value: 'tonal' },
             { label: 'outline', value: 'outline' },
             { label: 'standard', value: 'standard' },
@@ -27,32 +29,26 @@ const demoComparedOptions = demoComputed(
           size="sm"
         />
       </mp-form-item>
-      <mp-form-item layout="vertical" size="sm" label="status">
+      <mp-form-item layout="vertical" size="sm" label="状态">
         <mp-radio-group
           v-model="__demoAppearance['status']"
-          aria-label="status"
+          aria-label="状态"
           :options="[
+            { label: 'default', value: 'default' },
             { label: 'info', value: 'info' },
             { label: 'success', value: 'success' },
             { label: 'warning', value: 'warning' },
             { label: 'danger', value: 'danger' },
-            { label: 'default', value: 'default' },
           ]"
           variant="button"
           size="sm"
         />
       </mp-form-item>
     </mp-form>
-    <p class="demo-config-comparison-hint">
-      <span lang="zh-CN">选择一个对比维度；其他配置和内容保持一致。输入类示例共享同一个值，便于比较外观。</span
-      ><span lang="en-US"
-        >Compare one dimension while keeping the other settings and content identical. Input specimens share the same
-        value.</span
-      >
-    </p>
+    <p class="demo-config-comparison-hint">选择一个维度，对比不同变体或状态。</p>
     <mp-radio-group
       v-model="demoCompareAxis"
-      aria-label="Compare configuration"
+      aria-label="对比配置"
       :options="demoCompareFields.map((field) => ({ label: field.name, value: field.name }))"
     />
     <div class="demo-config-comparison">
@@ -79,9 +75,5 @@ const demoComparedOptions = demoComputed(
 }
 .demo-config-comparison p {
   margin: 0 0 8px;
-}
-html:not([lang='en-US']) .demo-config-comparison-hint > [lang='en-US'],
-html[lang='en-US'] .demo-config-comparison-hint > [lang='zh-CN'] {
-  display: none;
 }
 </style>

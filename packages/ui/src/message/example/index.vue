@@ -2,10 +2,12 @@
 import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import OrganizedAppearanceLab from './demos/appearance-lab.vue'
+import OrganizedAppearanceLabEn from './demos/appearance-lab.en-US.vue'
 import ComponentCallDemo from './demos/component-call.vue'
 import FunctionCallDemo from './demos/function-call.vue'
 import TypeDemo from './demos/type.vue'
 import VariantDemo from './demos/variant.vue'
+import VariantDemoEn from './demos/variant.en-US.vue'
 
 onThemeChange()
 </script>
@@ -33,12 +35,12 @@ onThemeChange()
 
   <section data-demo="variant">
     <app-type>{{ english ? 'Component Usage' : '组件调用' }}</app-type>
-    <VariantDemo />
+    <component :is="english ? VariantDemoEn : VariantDemo" />
   </section>
 
   <section data-demo="appearance-lab">
     <app-type>{{ english ? 'Appearance combinations' : '外观组合' }}</app-type>
-    <OrganizedAppearanceLab />
+    <component :is="english ? OrganizedAppearanceLabEn : OrganizedAppearanceLab" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="content-and-presentation">

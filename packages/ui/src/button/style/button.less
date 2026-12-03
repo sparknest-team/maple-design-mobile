@@ -1,3 +1,5 @@
+@import '../../style/standard-surface.less';
+
 .mp-button {
   position: relative;
   display: inline-flex;
@@ -112,7 +114,24 @@
       }
     }
   }
-  .palette(default, default-foreground-color, default-foreground-color);
+  .standard(@status, @palette) {
+    &--status-@{status}.mp-button--variant-standard:not(.mp-button--disabled) {
+      border: thin solid;
+      .standard-surface(@palette);
+      color: var(--mp-sys-color-content-primary);
+      --mp-internal-button-state-layer-color: currentColor;
+    }
+  }
+  .standard(default, neutral);
+  .standard(primary, primary);
+  .standard(info, blue);
+  .standard(success, success);
+  .standard(warning, warning);
+  .standard(danger, danger);
+  .standard(secondary, gray);
+  .standard(tertiary, gray);
+
+  .palette(default, solid-text-color, solid-state-layer-color);
   .palette(primary, solid-text-color, primary-state-layer-color);
   .palette(info, solid-text-color, solid-state-layer-color);
   .palette(success, solid-text-color, solid-state-layer-color);
@@ -222,6 +241,8 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  @import '../../style/standard-surface.less';
+
   .mp-button {
     transition: none;
     &__loading-line {

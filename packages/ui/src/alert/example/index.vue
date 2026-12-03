@@ -4,6 +4,7 @@ import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import ActionDemo from './demos/action.vue'
 import OrganizedAppearanceLab from './demos/appearance-lab.vue'
+import OrganizedAppearanceLabEn from './demos/appearance-lab.en-US.vue'
 import BasicDemo from './demos/basic.vue'
 import ContentContentComparison from './demos/content-comparison.vue'
 import CustomIconDemo from './demos/custom-icon.vue'
@@ -33,7 +34,7 @@ onThemeChange()
     <h3 class="mobile-demo-case-heading">
       <span lang="zh-CN">外观配置对比</span><span lang="en-US">Appearance configuration comparison</span>
     </h3>
-    <OrganizedAppearanceLab />
+    <component :is="english ? OrganizedAppearanceLabEn : OrganizedAppearanceLab" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="content-and-presentation">

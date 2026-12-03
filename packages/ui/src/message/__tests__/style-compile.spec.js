@@ -10,7 +10,8 @@ test('message styles compile while preserving browser-resolved layer limits', as
   const { css } = await less.render(readFileSync(filename, 'utf8'), { filename })
   const layer = 'z-index: max(var(--mp-message-z-index), var(--mp-internal-message-z-index, 0));'
 
-  expect(css).toContain('.mp-message-list {')
-  expect(css).toContain('.mp-message__standalone {')
-  expect(css.split(layer)).toHaveLength(3)
+  for (const selector of ['.mp-message-list', '.mp-message__standalone']) {
+    const rule = css.split(selector + ' {')[1]?.split('}')[0]
+    expect(rule).toContain(layer)
+  }
 })

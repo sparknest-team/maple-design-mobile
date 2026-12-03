@@ -17,6 +17,7 @@ import DemoLoading from './demos/loading.vue'
 import DemoNativeEvents from './demos/native-events.vue'
 import DemoSize from './demos/size.vue'
 import DemoVariants from './demos/variants.vue'
+import DemoVariantsEn from './demos/variants.en-US.vue'
 
 onThemeChange()
 </script>
@@ -39,7 +40,7 @@ onThemeChange()
 
   <section data-demo="variants">
     <app-type>{{ english ? 'Variants, statuses and sizes' : '变体、状态与尺寸' }}</app-type>
-    <DemoVariants />
+    <component :is="english ? DemoVariantsEn : DemoVariants" />
   </section>
 
   <section data-demo="size">
