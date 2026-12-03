@@ -41126,7 +41126,8 @@ const variants = ['default', 'standard', 'text', 'outline', 'tonal'] as const
       v-for="variant in variants"
       :key="variant"
       @click="Message.success({ variant, content: '修改已保存' })"
-    >{{ variant }}</mp-button>
+      >{{ variant }}</mp-button
+    >
   </mp-space>
 </template>
 ```
@@ -41174,8 +41175,16 @@ function showMessage() {
 
 <template>
   <mp-space direction="column">
-    <mp-radio-group v-model="variant" aria-label="消息变体" :options="variants.map(value => ({ label: value, value }))" />
-    <mp-radio-group v-model="status" aria-label="消息状态" :options="statuses.map(value => ({ label: value, value }))" />
+    <mp-radio-group
+      v-model="variant"
+      aria-label="消息变体"
+      :options="variants.map((value) => ({ label: value, value }))"
+    />
+    <mp-radio-group
+      v-model="status"
+      aria-label="消息状态"
+      :options="statuses.map((value) => ({ label: value, value }))"
+    />
     <mp-checkbox v-model="loading">显示加载图标</mp-checkbox>
     <mp-form-item v-if="loading" label="加载提示时长（秒，0 表示常驻）">
       <mp-input-number v-model="loadingSeconds" :min="0" :step="0.5" aria-label="加载提示时长（秒，0 表示常驻）" />

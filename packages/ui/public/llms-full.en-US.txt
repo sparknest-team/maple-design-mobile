@@ -40626,7 +40626,8 @@ const variants = ['default', 'standard', 'text', 'outline', 'tonal'] as const
       v-for="variant in variants"
       :key="variant"
       @click="Message.success({ variant, content: 'Changes saved' })"
-    >{{ variant }}</mp-button>
+      >{{ variant }}</mp-button
+    >
   </mp-space>
 </template>
 ```
@@ -40674,11 +40675,24 @@ function showMessage() {
 
 <template>
   <mp-space direction="column">
-    <mp-radio-group v-model="variant" aria-label="Message variant" :options="variants.map(value => ({ label: value, value }))" />
-    <mp-radio-group v-model="status" aria-label="Message status" :options="statuses.map(value => ({ label: value, value }))" />
+    <mp-radio-group
+      v-model="variant"
+      aria-label="Message variant"
+      :options="variants.map((value) => ({ label: value, value }))"
+    />
+    <mp-radio-group
+      v-model="status"
+      aria-label="Message status"
+      :options="statuses.map((value) => ({ label: value, value }))"
+    />
     <mp-checkbox v-model="loading">Show loading icon</mp-checkbox>
     <mp-form-item v-if="loading" label="Loading duration (seconds, 0 keeps the message open)">
-      <mp-input-number v-model="loadingSeconds" :min="0" :step="0.5" aria-label="Loading duration (seconds, 0 keeps the message open)" />
+      <mp-input-number
+        v-model="loadingSeconds"
+        :min="0"
+        :step="0.5"
+        aria-label="Loading duration (seconds, 0 keeps the message open)"
+      />
     </mp-form-item>
     <mp-checkbox v-model="overlay">Show overlay</mp-checkbox>
     <mp-form-item v-if="overlay" label="Overlay opacity">
