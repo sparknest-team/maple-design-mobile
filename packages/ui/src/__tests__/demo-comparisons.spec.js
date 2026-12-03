@@ -1,4 +1,5 @@
 import * as Icons from '@maple-design/icons-vue'
+import { Message } from '@maple-design/ui-vue'
 import { flushPromises, mount } from '@vue/test-utils'
 import { describe, expect, test, vi } from 'vitest'
 import Maple from '../maple-vue'
@@ -58,7 +59,7 @@ const stateModules = import.meta.glob('../*/example/demos/state-lab.vue', { eage
 const targetModules = import.meta.glob('../*/index.ts', { eager: true })
 
 describe('live configuration models', () => {
-  for (const [file, load] of Object.entries(appearanceModules)) {
+  for (const [file, load] of Object.entries(appearanceModules).filter(([path]) => !path.includes('/message/'))) {
     test(
       file + ' compares a complete axis',
       async () => {
@@ -76,9 +77,7 @@ describe('live configuration models', () => {
         })
         try {
           await flushPromises()
-          if (!file.includes('/message/')) {
-            expect(owner.findAll('.demo-config-comparison > section').length).toBeGreaterThan(1)
-          }
+          expect(owner.findAll('.demo-config-comparison > section').length).toBeGreaterThan(1)
           const axis = owner.findAllComponents({ name: 'MpRadioGroup' }).at(-1)
           const choices = axis.props('options')
           if (choices.length > 1) {
@@ -192,23 +191,29 @@ test('carousel indicator comparisons share the active slide', async () => {
   }
 })
 
-test('message presets open the visible specimen and can reopen it', async () => {
+test('message appearance controls update the displayed service message', async () => {
   const owner = mount(appearanceModules['../message/example/demos/appearance-lab.vue'].default, {
     global: { plugins: [Maple] },
     attachTo: document.body,
   })
   try {
-    const message = owner.findComponent({ name: 'MpMessage' })
-    const preset = owner.findAll('button').find((button) => button.text().includes('variant='))
-    expect(message.props('open')).toBe(false)
-    await preset.trigger('click')
-    expect(message.props('open')).toBe(true)
-    message.vm.$emit('update:open', false)
+    const [variant, status] = owner.findAllComponents({ name: 'MpRadioGroup' })
+    variant.vm.$emit('update:modelValue', 'tonal')
+    status.vm.$emit('update:modelValue', 'warning')
     await flushPromises()
-    expect(message.props('open')).toBe(false)
-    await preset.trigger('click')
-    expect(message.props('open')).toBe(true)
+    await owner.getComponent({ name: 'MpButton' }).trigger('click')
+    await flushPromises()
+    const selector = '[role="alert"].mp-message--variant-tonal'
+    expect(document.querySelector(selector)?.textContent).toContain('消息预览')
+    expect(document.querySelector(selector)?.classList.contains('mp-message__wrapper-warning')).toBe(true)
+    status.vm.$emit('update:modelValue', 'success')
+    await flushPromises()
+    await owner.getComponent({ name: 'MpButton' }).trigger('click')
+    await flushPromises()
+    expect(document.querySelectorAll(selector)).toHaveLength(1)
+    expect(document.querySelector(selector)?.classList.contains('mp-message__wrapper-success')).toBe(true)
   } finally {
+    Message.clear()
     owner.unmount()
   }
 })

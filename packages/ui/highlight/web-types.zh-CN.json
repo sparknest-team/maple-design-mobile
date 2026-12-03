@@ -297,10 +297,10 @@
             },
             {
               "name": "variant",
-              "description": "变体，可选值为 `standard` / `outline` / `tonal`",
+              "description": "视觉变体",
               "default": "standard",
               "value": {
-                "type": "AlertVariant<br>`'standard' | 'outline' | 'tonal'`",
+                "type": "AlertVariant<br>`'default' | 'standard' | 'text' | 'outline' | 'tonal'`",
                 "kind": "expression"
               }
             },
@@ -1362,7 +1362,7 @@
               "description": "外观；省略时继承按钮组，否则 outline",
               "default": "undefined",
               "value": {
-                "type": "`default / text / outline / tonal`",
+                "type": "`default / standard / text / outline / tonal`",
                 "kind": "expression"
               }
             },
