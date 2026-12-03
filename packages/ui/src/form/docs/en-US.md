@@ -3,9 +3,11 @@
 
 Horizontal FormItem uses zero Row gutter by default, preserving 16px item spacing at every size; size controls field height and typography. Explicit `row-props.gutter` remains an override. Input and selection fields default to outline; filled and standard remain explicit options.
 
+Set `for` to the input ID to associate the field label with its control.
+
 ## Field names
 
-After mounting, the default label focuses the only text input, textarea or select in the field content. Adding a second independent control gives the group the visible label’s name. Give each control its own accessible name. For the association to work in server-rendered HTML, or to target a specific control in a composite field, set `label-attrs.for` and the matching control `id`. When both `for` and `htmlFor` are supplied, `for` takes precedence. Read-only display clears the target. In streamed HTML the label can reach the browser before an asynchronous child chooses which fields to render. For a clickable first-paint label, allocate a stable ID in the parent and forward it through the child component to its native input. Use distinct IDs for repeated rows.
+After mounting, the default label focuses the only text input, textarea or select in the field content. Adding a second independent control gives the group the visible label’s name. Give each control its own accessible name. For the association to work in server-rendered HTML, or to target a specific control in a composite field, set `for` and the matching control `id`. Read-only display clears the target. In streamed HTML the label can reach the browser before an asynchronous child chooses which fields to render. For a clickable first-paint label, allocate a stable ID in the parent and forward it through the child component to its native input. Use distinct IDs for repeated rows.
 
 When `validate-status="error"` has no automatic validation error, the field associates visible `help` text or slot content through `aria-describedby`, preserving any supplied description. An automatic error takes precedence.
 
@@ -19,7 +21,7 @@ When `KeepAlive` deactivates a nested `no-style` field, the parent removes that 
 
 For a single deferred Input, the visible FormItem label targets the trigger while closed and the native input while editing. When adding a second input, give each field its own accessible name. The FormItem label names their group.
 
-In direct edit mode, for a visible label on a single field, match FormItem `label-attrs.for` to the control `id`. The native inputs in selection, date and time fields do not let their placeholder override an associated label. An explicit `aria-label` or `aria-labelledby` retains its native accessible-name precedence. Placeholder is only a fallback when no label is supplied; provide clear labels. Date and time range fields in FormItem associate the form label with their group; use `input-attrs` to give the endpoints distinct names. If `label-attrs.for` targets another control, the label is not associated with the range group. A range field on its own inherits the visible label. When the client identifies a range field alongside an independent input, the visible label names the whole group. Give the individual fields distinct names. When `for` matches a single-value Slider’s `id`, its thumb and optional numeric input use the label; clicking the default native label focuses the enabled thumb; preventing the label click default cancels that focus. When `for` matches a range Slider’s `id`, the form label names the group; use an `aria-label` array to name the endpoints separately. The `tooltip` button is independently focusable and its name is not added to the field label.
+In direct edit mode, for a visible label on a single field, match FormItem `for` to the control `id`. The native inputs in selection, date and time fields do not let their placeholder override an associated label. An explicit `aria-label` or `aria-labelledby` retains its native accessible-name precedence. Placeholder is only a fallback when no label is supplied; provide clear labels. Date and time range fields in FormItem associate the form label with their group; the component supplies localized endpoint names. If `for` targets another control, the label is not associated with the range group. A range field on its own inherits the visible label. When the client identifies a range field alongside an independent input, the visible label names the whole group. Give the individual fields distinct names. When `for` matches a single-value Slider’s `id`, its thumb and optional numeric input use the label; clicking the default native label focuses the enabled thumb; preventing the label click default cancels that focus. When `for` matches a range Slider’s `id`, the form label names the group; use an `aria-label` array to name the endpoints separately. The `tooltip` button is independently focusable and its name is not added to the field label.
 
 ## Basic examples
 
@@ -117,7 +119,7 @@ Horizontal layouts default to 5/24 label and 19/24 control columns. Cedar defaul
 For mixed controls, give the visible label a unique ID and explicitly name a group with it. Give each control its own name as well. Use a unique ID for each FormItem instance.
 
 ```demo
-../example/demos/mixed-field-label.vue
+../example/demos/en-US/mixed-field-label.vue
 ```
 
 ### Text and numeric fields
@@ -542,7 +544,8 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | `tooltip` | Label hint (hover, keyboard focus or touch click) | _string_ | `-` |
 | `show-colon` | Append a colon to the label | _boolean_ | `false` |
 | `label-component` | Native label element name | _string_ | `'label'` |
-| `label-attrs` | Native label attributes; for targets the control's actual id | _HTMLAttributes & Record<string, unknown>_ | `-` |
+
+
 | `content-class` | Content container class | _string \| array \| object_ | `-` |
 | `content-flex` | Enable flex layout; disable for custom Grid | _boolean_ | `true` |
 | `layout` | Layout: `vertical`/`horizontal`/`inline`; inherits `Form.layout` when omitted | _'vertical' \| 'horizontal' \| 'inline'_ | `-` |

@@ -86,8 +86,6 @@ export const inputProps = {
   wordLength: Function as PropType<WordLength>,
   /** 自定义截断。 */
   wordSlice: Function as PropType<WordSlice>,
-  /** 原生 input 属性，受控字段由组件决定。 */
-  inputAttrs: Object as PropType<Record<string, unknown>>,
 }
 
 export const inputGroupProps = {

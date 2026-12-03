@@ -1,5 +1,5 @@
 <template>
-  <component :is="component" ref="labelRef" :class="labelClass" v-bind="attrs" @click="focusExplicitSlider">
+  <component :is="component" ref="labelRef" :class="labelClass" :id="id" :for="props.for" @click="focusExplicitSlider">
     <strong v-if="required && asteriskPosition === 'start'" :class="`${labelClass}-required-symbol`">
       <svg fill="currentColor" viewBox="0 0 1024 1024" width="1em" height="1em">
         <path
@@ -43,7 +43,8 @@ const props = defineProps({
   component: formItemDecorationProps.labelComponent,
   asteriskPosition: formItemDecorationProps.asteriskPosition,
   tooltip: formItemDecorationProps.tooltip,
-  attrs: formItemDecorationProps.labelAttrs,
+  id: String,
+  for: String,
 })
 const labelRef = ref<HTMLElement>()
 const tooltipRef = ref<HTMLElement>()

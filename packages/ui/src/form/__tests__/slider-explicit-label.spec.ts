@@ -12,15 +12,15 @@ it('names a single slider and numeric input from its explicitly targeted FormIte
   const namedBy = ref<string | undefined>()
   const wrapper = mount({
     setup: () => () =>
-      h(FormItem, { label: label.value, labelAttrs: { id: 'volume-label', for: target.value } }, () =>
+      h(FormItem, { label: label.value, for: target.value }, () =>
         h(Slider, { id: 'volume', showInput: true, ariaLabel: explicit.value, 'aria-labelledby': namedBy.value }),
       ),
   })
   try {
     const slider = () => wrapper.get('[role="slider"]')
     const input = () => wrapper.get('[role="spinbutton"]')
-    expect(slider().attributes('aria-labelledby')).toBe('volume-label')
-    expect(input().attributes('aria-labelledby')).toBe('volume-label')
+    expect(slider().attributes('aria-labelledby')).toBe(wrapper.get('label').attributes('id'))
+    expect(input().attributes('aria-labelledby')).toBe(wrapper.get('label').attributes('id'))
     target.value = 'elsewhere'
     await nextTick()
     expect(slider().attributes('aria-labelledby')).toBeUndefined()
@@ -48,7 +48,7 @@ it('does not guess a label for an untargeted or range slider', () => {
     slots: { default: () => [h(Slider, { id: 'volume' }), h('input')] },
   })
   const range = mount(FormItem, {
-    props: { label: 'Range', labelAttrs: { for: 'range' } },
+    props: { label: 'Range', for: 'range' },
     slots: { default: () => h(Slider, { id: 'range', range: true }) },
   })
   try {
@@ -65,14 +65,15 @@ it('does not guess a label for an untargeted or range slider', () => {
 it('preserves the targeted label during server rendering', async () => {
   const html = await renderToString(
     createSSRApp({
-      render: () =>
-        h(FormItem, { label: 'Volume', labelAttrs: { id: 'volume-label', for: 'volume' } }, () =>
-          h(Slider, { id: 'volume', showInput: true }),
-        ),
+      render: () => h(FormItem, { label: 'Volume', for: 'volume' }, () => h(Slider, { id: 'volume', showInput: true })),
     }),
   )
   const container = document.createElement('div')
   container.innerHTML = html
-  expect(container.querySelector('[role="slider"]')?.getAttribute('aria-labelledby')).toBe('volume-label')
-  expect(container.querySelector('[role="spinbutton"]')?.getAttribute('aria-labelledby')).toBe('volume-label')
+  expect(container.querySelector('[role="slider"]')?.getAttribute('aria-labelledby')).toBe(
+    container.querySelector('label')?.id,
+  )
+  expect(container.querySelector('[role="spinbutton"]')?.getAttribute('aria-labelledby')).toBe(
+    container.querySelector('label')?.id,
+  )
 })

@@ -501,7 +501,7 @@ import type { DateRangePopupOptions } from '@maple-design/ui-vue'
 | `readonly` | 只读面板，不改变候选或提交 | `boolean` | `false` |
 | `shortcuts` | 快捷项；值或按需执行的同步值工厂，可含 format/disabled | `DateShortcut[]` | `[]` |
 | `show-current` | 仅高亮当前日期，不改变选择或模型 | `boolean` | `true` |
-| `show-now-button` | 显示此刻操作；范围能力按各端实际面板定义 | `boolean` | `true` |
+| `show-now-button` | 显示“此刻”，将当前日期或时间暂存到正在编辑的一端 | `boolean` | `true` |
 | `show-time` | 启用时刻精度和时间选择，可见精度由格式决定 | `boolean` | `false` |
 | `time-fields` | 详细时间滚轮的列及顺序，日历右侧仍为单列半小时时刻 | `readonly TimePickerField[]`<br>`TimePickerField: 'hour' \| 'minute' \| 'second'` | 按格式推导 |
 | `time-zone` | IANA 时区；无效时区不会回退成有效可选值 | `string` | 系统本地时区 |
@@ -542,9 +542,9 @@ import type { DateRangePopupOptions } from '@maple-design/ui-vue'
 
 ### DateRange Props
 
-`input-attrs` 作用于两个直接输入框。例如 `:input-attrs="[{ 'aria-label': '出发' }, { 'aria-label': '返回' }]"` 可分别命名起止输入。值、禁用、只读、占位符、角色和弹层状态由组件管理；公共描述、单项描述和表单错误会合并到对应输入中；组件报错时优先标记无效，否则保留单项 `aria-invalid`。`RangeInputAttributes` 从组件子入口及库根入口导出，包含原生属性和 `Once` 事件类型。
+使用 `:placeholder="['开始', '结束']"` 分别设置两端的占位文本。
 
-当 FormItem 的 `label-attrs.for` 明确指向其中一个输入时，未单独命名的起止输入会使用表单标签和本地化的起止名称；`input-attrs` 或字段上的显式无障碍名称优先。旧自定义语言包可提供 `fieldPresentation.rangeStart` 和 `fieldPresentation.rangeEnd`；缺少时回退原日期或时间起止文案。
+当 FormItem 的 `for` 明确指向其中一个输入时，未单独命名的起止输入会使用表单标签和本地化的起止名称；字段上的显式无障碍名称优先。旧自定义语言包可提供 `fieldPresentation.rangeStart` 和 `fieldPresentation.rangeEnd`；缺少时回退原日期或时间起止文案。
 
 | 参数 | 说明 | 类型 | 缺省说明 |
 | --- | --- | --- | --- |
@@ -576,7 +576,7 @@ import type { DateRangePopupOptions } from '@maple-design/ui-vue'
 | `format` | 显示与手输格式；函数只展示，无反向手输解析 | `string \| ((date: Date) => string)` | 按精度/时间配置 |
 | `hint` | 浮动占位提示；存在 Form 外置标签时不浮动 | `boolean` | `false` |
 | `input-editable` | 允许手输；不影响面板选择入口 | `boolean` | `true` |
-| `input-attrs` | 按顺序设置起点、终点原生输入属性；单项名称优先于公共名称 | `RangeInputAttributes[]` | `undefined` |
+
 | `interactive-mode` | Maple 日历视口模式；不是字段编辑模式 | `page \| scroll \| line` | `page` |
 | `line` | 显示外壳边框或底线 | `boolean` | `true` |
 | `loading` | 手动加载反馈，不从事件返回值推导 | `boolean` | `false` |
@@ -594,7 +594,7 @@ import type { DateRangePopupOptions } from '@maple-design/ui-vue'
 | `read-pretty` | 纯阅读展示，不渲染编辑器；独立于 readonly | `boolean` | 继承，最终 false |
 | `readonly` | 只读；字段可聚焦复制，不改值或展开编辑 | `boolean` | 继承，最终 false |
 | `separator` | 内容拼接或起止显示的分隔文字，允许空串 | `string` | ` ~ ` |
-| `show-now-button` | 显示此刻操作；范围能力按各端实际面板定义 | `boolean` | `true` |
+| `show-now-button` | 显示“此刻”，将当前日期或时间暂存到正在编辑的一端 | `boolean` | `true` |
 | `show-time` | 启用时刻精度和时间选择，可见精度由格式决定 | `boolean` | `false` |
 | `size` | 五档尺寸；字段遵循表单继承 | `ComponentSize`<br>`'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | 继承，最终 md |
 | `text-color` | 内容文字颜色 | `string` | 主题缺省 |
@@ -703,7 +703,7 @@ min/max 包含端点；非法的已提供边界阻止确认，不静默当作未
 
 actions 的参数为 { confirm, disabled, selectNow, nowDisabled }，两个动作返回 void；没有时间面板的 canConfirm/value 参数。disabled=true 时不能确认。独立面板可以替换整块操作区；托管编辑的最终保存由外层编辑壳负责，面板只贡献辅助操作，不把其 confirm 当作外层保存方法。
 
-此刻能力按面板定义：Cedar 单值面板支持，Cedar 范围面板没有此刻入口；Maple 范围面板对当前端暂存此刻，另一端保留并仍需确认。不要只因 scope 中存在 selectNow 就假定所有模式都支持此刻。
+Cedar 和 Maple 的日期范围面板默认显示“此刻”。点击后只更新正在编辑的开始值或结束值，确认后才提交整个范围。可用 `:show-now-button="false"` 隐藏按钮。单值面板开启即时提交时，Cedar 点击“此刻”即可提交，Maple 仍需确认。
 
 Cedar cell 定制日历格，参数含 date，范围另含 type=start/end；两端均可使用 `#extra` 在面板主体与操作区之间添加内容。Maple Date/DatePicker 在 page 日历摘要中支持 year({year})、month({year,month})、date({week,year,month,date})、range({choose})、multiple({choose})；后两者按实际模式使用。Maple DateRange/DateRangePicker 不转发这些单值摘要槽，scroll/line 视口也不承诺摘要槽。
 

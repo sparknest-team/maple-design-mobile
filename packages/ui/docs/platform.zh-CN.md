@@ -14,9 +14,9 @@ Dialog、Message 或 Cedar Drawer 在首屏打开并使用默认挂载目标 `bo
 
 ## 构建工具兼容范围
 
-Cedar / Maple 暂不承诺兼容 Webpack 4，也不提供该工具链的持续兼容验证。ESM 产物保留 `import` / `export`，其中也可能包含可选链（`?.`）和空值合并（`??`）等现代 JavaScript 语法；ESM 模块格式不等于 ES5 语法兼容。
+Maple 的 ui-vue、shared-vue 和 use-vue 以 ES2019 为 JavaScript 发布目标；可选链（`?.`）与空值合并（`??`）在发布前转译。ESM 入口保留 `import` / `export`。
 
-Webpack 4 无法直接解析 `?.` / `??`。如需接入，由使用方将组件库及相关依赖纳入 Babel 转译范围，并在自己的工程中验证。浏览器兼容范围与构建工具的解析能力是两个独立条件。
+Webpack 4 项目仍需在业务构建中验证第三方依赖、子路径及样式解析；使用现代语法的依赖可以通过 Babel 转译。
 
 ### Webpack 4 完整最小配置
 

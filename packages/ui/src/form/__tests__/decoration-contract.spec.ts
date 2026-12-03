@@ -9,7 +9,7 @@ import FormItemLabel from '../FormItemLabel.vue'
 import { resolveFormItemStatus } from '../item-decoration'
 
 describe('FormItem decoration and presentation contract', () => {
-  it('renders custom label elements/attributes, colon, required marker and accessible tooltip', () => {
+  it('renders custom label elements, item attributes, colon, required marker and accessible tooltip', () => {
     const wrapper = mount(FormItem, {
       props: {
         editMode: 'direct',
@@ -18,14 +18,15 @@ describe('FormItem decoration and presentation contract', () => {
         asteriskPosition: 'end',
         showColon: true,
         labelComponent: 'label',
-        labelAttrs: { for: 'name-input', 'data-label': 'name' },
+        for: 'name-input',
+        'data-item': 'name',
         tooltip: 'Public name',
       },
       slots: { default: () => h('input', { id: 'name-input' }) },
     })
     const label = wrapper.get('label')
     expect(label.attributes('for')).toBe('name-input')
-    expect(label.attributes('data-label')).toBe('name')
+    expect(wrapper.attributes('data-item')).toBe('name')
     expect(label.text()).toContain('Name')
     expect(label.text().trim().endsWith(':')).toBe(true)
     expect(label.find('strong').exists()).toBe(true)

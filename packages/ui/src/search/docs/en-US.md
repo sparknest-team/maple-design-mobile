@@ -157,7 +157,7 @@ Use this example for keyword input and search submission. Adjust disabled, read-
 
 The active keyword input exclusively owns its configured id. References and cached closed editors use distinct internal ids and leave the accessibility/Tab order. Visible labels associate with their input; ariaLabel takes precedence over label text. Field selectors describe field choice, while keyword inputs have their own accessible name.
 
-The reference supplies one native FormData name/value. Popup edits immediately update the same model without duplicating name submission. To use native required and other HTML constraints inside the popup, give the form an id and explicitly associate inputAttrs.form. Closing releases editor constraint ownership so cached inputs cannot block later submission.
+The reference supplies one native FormData name/value. Popup edits immediately update the same model without duplicating name submission. To use native required and other HTML constraints inside the popup, give the form an id and explicitly associate `form`. Closing releases editor constraint ownership so cached inputs cannot block later submission.
 
 Popup input immediately updates v-model. cancel ends the history interface; business code cancels its own requests. A nonempty recent-searches list is required to open history. Switching to reading releases history state. Business state controls loading: editing stays available and repeat searches are blocked. Ordinary search/change listener Promises do not control waiting.
 
@@ -221,7 +221,6 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | `text-color` | Keyword text color | `string` | `undefined` |
 | `focus-color` | Focused hint and supported border color | `string` | `undefined` |
 | `blur-color` | Unfocused hint color | `string` | `undefined` |
-| `input-attrs` | Native input attributes; component manages editor identity and a single form value | `Record<string, unknown>` | `undefined` |
 | `error` | Error state; inherits FormItem | `boolean` | `undefined` |
 | `empty-value` | Clear output; omission uses an empty string, null or a factory is supported | `string \| null \| (() => string \| null)` | `undefined` |
 
@@ -303,7 +302,7 @@ Both platforms default to edit-mode=direct. Cedar defaults to shape=square, whil
 
 ### Forwarded Input props
 
-Native name, form, ARIA and data attributes in inputAttrs follow editor ownership. autocomplete retains Input off behavior. The component manages id, name, tabindex, aria-hidden and busy state so active and cached inputs do not compete for native identity.
+Native name, form, ARIA and data attributes supplied directly follow editor ownership. autocomplete retains Input off behavior. The component manages id, name, tabindex, aria-hidden and busy state so active and cached inputs do not compete for native identity.
 
 ## CSS Variables
 

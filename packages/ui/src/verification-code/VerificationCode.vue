@@ -34,7 +34,7 @@
             :focus-color="focusColor"
             :blur-color="blurColor"
             :ariaLabel="ariaLabel ? `${ariaLabel} ${index + 1}/${lengthValue}` : undefined"
-            :input-attrs="{
+            v-bind="{
               inputmode: resolvedType === 'digit' ? 'numeric' : 'text',
               autocomplete: 'off',
               'aria-invalid': $attrs['aria-invalid'] as AriaAttributes['aria-invalid'],

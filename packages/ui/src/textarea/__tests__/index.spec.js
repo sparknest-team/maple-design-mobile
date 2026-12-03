@@ -174,13 +174,8 @@ describe('textarea length and integration', () => {
         showWordLimit: true,
         wordLength: (value) => value.length / 2,
         wordSlice: (value, length) => value.slice(0, length * 2),
-        textareaAttrs: {
-          value: 'wrong',
-          disabled: true,
-          rows: 8,
-          onInput: nativeInput,
-          'aria-describedby': 'help',
-        },
+        onInput: nativeInput,
+        'aria-describedby': 'help',
       },
       slots: {
         prefix: '<span class="prefix">P</span>',
@@ -198,7 +193,7 @@ describe('textarea length and integration', () => {
     expect(wrapper.get('.mp-textarea__word-limit').text()).toBe('2/2')
 
     await textarea.setValue('abcdef')
-    expect(nativeInput).not.toHaveBeenCalled()
+    expect(nativeInput).toHaveBeenCalledTimes(1)
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['abcd'])
   })
 

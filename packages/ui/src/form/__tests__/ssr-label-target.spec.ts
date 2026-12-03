@@ -4,7 +4,7 @@ import { expect, it } from 'vitest'
 import FormItem from '../FormItem.vue'
 
 it('keeps one explicit native label target through SSR, hydration and read-only display', async () => {
-  const state = reactive({ readPretty: false, attrs: { for: 'first', htmlFor: 'second' } as Record<string, string> })
+  const state = reactive({ readPretty: false, target: 'first' })
   const create = () =>
     createSSRApp({
       render: () =>
@@ -13,7 +13,7 @@ it('keeps one explicit native label target through SSR, hydration and read-only 
           {
             label: 'Contact',
             readPretty: state.readPretty,
-            labelAttrs: state.attrs,
+            for: state.target,
           },
           () => [h('input', { id: 'first' }), h('input', { id: 'second' })],
         ),
@@ -34,7 +34,7 @@ it('keeps one explicit native label target through SSR, hydration and read-only 
     mounted = true
     await nextTick()
     expect(label.control).toBe(first)
-    state.attrs = { htmlFor: 'second' }
+    state.target = 'second'
     await nextTick()
     expect(label.control).toBe(second)
     state.readPretty = true

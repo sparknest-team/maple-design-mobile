@@ -106,9 +106,7 @@ const mirrorRef = ref<HTMLElement>()
 const generatedId = useId()
 const splitAttrs = computed(() => splitInputAttrs(attrs, ['cols', 'wrap', 'dirname']))
 const nativeAttrs = computed(
-  () =>
-    getNativeTextareaAttrs({ ...splitAttrs.value.native, ...props.textareaAttrs }) as TextareaHTMLAttributes &
-      Record<string, unknown>,
+  () => getNativeTextareaAttrs(splitAttrs.value.native) as TextareaHTMLAttributes & Record<string, unknown>,
 )
 const textareaId = computed(() => String(nativeAttrs.value.id ?? generatedId))
 const {

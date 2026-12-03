@@ -1,3 +1,4 @@
+import type { InputHTMLAttributes } from 'vue'
 import { useId } from '../utils/vue-compat'
 import type { SearchResolvedProps } from './props'
 
@@ -5,26 +6,26 @@ import type { SearchResolvedProps } from './props'
 export function useSearchInput(
   props: SearchResolvedProps,
   popupActive: () => boolean,
-  referenceAttrs: () => Record<string, unknown> = () => ({}),
+  referenceAttrs: () => InputHTMLAttributes,
 ) {
   const generated = 'search-' + useId()
-  const getInputId = () => String(props.inputAttrs?.id ?? referenceAttrs().id ?? generated)
+  const getInputId = () => String(referenceAttrs().id ?? generated)
   const getReferenceId = () => (popupActive() ? generated + '-reference' : getInputId())
   const getPopupId = () => (popupActive() ? getInputId() : generated + '-history')
   const getLabel = () => {
-    const label = props.ariaLabel ?? props.inputAttrs?.['aria-label'] ?? referenceAttrs()['aria-label'] ?? props.label
+    const label = props.ariaLabel ?? referenceAttrs()['aria-label'] ?? props.label
     return label == null ? undefined : String(label)
   }
   const getCommonAttrs = () => ({
-    ...props.inputAttrs,
+    ...referenceAttrs(),
     'aria-label': getLabel(),
-    'aria-busy': props.loading || (props.inputAttrs?.['aria-busy'] ?? referenceAttrs()['aria-busy']),
+    'aria-busy': props.loading || referenceAttrs()['aria-busy'],
   })
   const getReferenceAttrs = () => ({
     ...getCommonAttrs(),
     id: getReferenceId(),
-    'aria-hidden': popupActive() ? true : props.inputAttrs?.['aria-hidden'],
-    tabindex: popupActive() ? -1 : props.inputAttrs?.tabindex,
+    'aria-hidden': popupActive() ? true : referenceAttrs()['aria-hidden'],
+    tabindex: popupActive() ? -1 : referenceAttrs().tabindex,
   })
   const getPopupAttrs = () => ({
     ...getCommonAttrs(),
@@ -32,9 +33,9 @@ export function useSearchInput(
     // The reference owns successful native submission, including implicit forms.
     // An explicit form attribute still associates editor constraints with that form.
     name: undefined,
-    form: popupActive() ? (props.inputAttrs?.form ?? referenceAttrs().form) : '',
-    'aria-hidden': popupActive() ? props.inputAttrs?.['aria-hidden'] : true,
-    tabindex: popupActive() ? props.inputAttrs?.tabindex : -1,
+    form: popupActive() ? referenceAttrs().form : '',
+    'aria-hidden': popupActive() ? referenceAttrs()['aria-hidden'] : true,
+    tabindex: popupActive() ? referenceAttrs().tabindex : -1,
   })
   return { getReferenceId, getPopupId, getLabel, getReferenceAttrs, getPopupAttrs }
 }

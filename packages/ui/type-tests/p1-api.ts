@@ -9,7 +9,6 @@ import type {
   PopupCloseReason,
   PopupInstance,
   PopupProps,
-  RangeInputAttributes,
   ResultProps as ResultRootProps,
   ResultStatus as ResultRootStatus,
   SelectInstance,
@@ -18,13 +17,11 @@ import type {
   TimeRangeProps,
 } from '@maple-design/ui-vue'
 import { hoverOverlayProps, useHoverOverlay } from '@maple-design/ui-vue'
-import type { RangeInputAttributes as DateRangeInputAttributes } from '@maple-design/ui-vue/date-range'
 import type { HoverOverlayProps } from '@maple-design/ui-vue/hover'
 import type { LoadingBarOptions as LoadingBarSubOptions } from '@maple-design/ui-vue/loading-bar'
 import type { NoticeBarProps as NoticeBarSubProps } from '@maple-design/ui-vue/notice-bar'
 import type { PopoverInstance as PopoverSubInstance } from '@maple-design/ui-vue/popover'
 import type { ResultProps as ResultSubProps, ResultStatus as ResultSubStatus } from '@maple-design/ui-vue/result'
-import type { RangeInputAttributes as TimeRangeInputAttributes } from '@maple-design/ui-vue/time-range'
 
 const pausedNotice: NoticeBarProps = { scrollable: true, paused: true }
 const subpathNotice: NoticeBarSubProps = pausedNotice
@@ -104,12 +101,12 @@ const sheetOptions: ActionSheetOptions = {
 // @ts-expect-error Swipe threshold is numeric.
 const invalidSheetOptions: ActionSheetOptions = { swipeThreshold: 'large' }
 void [sheetOptions, invalidSheetOptions]
-const rangeInput: RangeInputAttributes = {
-  'aria-label': 'Start',
-  onKeydownOnce: (event: KeyboardEvent) => event.preventDefault(),
-}
-const dateRangeInput: DateRangeInputAttributes = rangeInput
-const timeRangeInput: TimeRangeInputAttributes = rangeInput
-const dateRangeProps: DateRangeProps = { inputAttrs: [dateRangeInput] }
-const timeRangeProps: TimeRangeProps = { inputAttrs: [timeRangeInput] }
+const dateRangeProps: DateRangeProps = { placeholder: ['Start date', 'End date'] }
+const timeRangeProps: TimeRangeProps = { placeholder: ['Start time', 'End time'] }
 void [dateRangeProps, timeRangeProps]
+
+// These controls expose endpoint placeholders and a label target directly.
+type AssertTrue<T extends true> = T
+type NoDateInputAttrs = AssertTrue<'inputAttrs' extends keyof DateRangeProps ? false : true>
+type NoTimeInputAttrs = AssertTrue<'inputAttrs' extends keyof TimeRangeProps ? false : true>
+type NoLabelAttrs = AssertTrue<'labelAttrs' extends keyof import('@maple-design/ui-vue').FormItemProps ? false : true>

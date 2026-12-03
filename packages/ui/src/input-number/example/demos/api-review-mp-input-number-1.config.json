@@ -152,14 +152,6 @@
       "kind": "boolean"
     },
     {
-      "name": "input-attrs",
-      "description": "原生 input 补充属性",
-      "type": "Record<string, unknown>",
-      "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
       "name": "edit-mode",
       "type": "'direct' | 'popup'",
       "defaultValue": "undefined",

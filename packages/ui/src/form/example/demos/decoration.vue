@@ -13,18 +13,12 @@ const model = reactive({ name: '', notes: '' })
       required
       show-colon
       tooltip="名称将展示在个人主页。"
-      :label-attrs="{ for: `${demoId}-name` }"
+      :for="`${demoId}-name`"
     >
       <mp-input :id="`${demoId}-name`" v-model="model.name" placeholder="输入公开名称" />
     </mp-form-item>
-    <mp-form-item
-      field="notes"
-      label="备注"
-      label-component="div"
-      :label-attrs="{ id: `${demoId}-notes-label` }"
-      :content-flex="false"
-      content-class="decoration-grid"
-    >
+    <mp-form-item field="notes" label-component="div" :content-flex="false" content-class="decoration-grid">
+      <template #label><span :id="`${demoId}-notes-label`">备注</span></template>
       <mp-input v-model="model.notes" :aria-labelledby="`${demoId}-notes-label`" placeholder="支持自定义内容布局" />
       <small>content-flex=false 后由业务自行布局。</small>
     </mp-form-item>

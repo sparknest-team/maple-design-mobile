@@ -11,7 +11,7 @@ describe('Rate explicit FormItem label', () => {
       slots: { default: () => [h(Rate, { id: 'rating' }), h('input')] },
     })
     const overridden = mount(FormItem, {
-      props: { label: 'Rating', labelAttrs: { for: 'rating' } },
+      props: { label: 'Rating', for: 'rating' },
       slots: { default: () => h(Rate, { id: 'rating', role: 'presentation' }) },
     })
     try {
@@ -29,19 +29,19 @@ describe('Rate explicit FormItem label', () => {
     const namedBy = ref<string | undefined>()
     const wrapper = mount({
       setup: () => () =>
-        h(FormItem, { label: 'Rating', labelAttrs: { id: 'rating-label', for: labelFor.value } }, () =>
+        h(FormItem, { label: 'Rating', for: labelFor.value }, () =>
           h(Rate, { id: id.value, ariaLabel: name.value, 'aria-labelledby': namedBy.value }),
         ),
     })
     try {
       const slider = () => wrapper.get('[role="slider"]')
-      expect(slider().attributes('aria-labelledby')).toBe('rating-label')
+      expect(slider().attributes('aria-labelledby')).toBe(wrapper.get('label').attributes('id'))
       labelFor.value = 'other'
       await wrapper.vm.$nextTick()
       expect(slider().attributes('aria-labelledby')).toBeUndefined()
       id.value = 'other'
       await wrapper.vm.$nextTick()
-      expect(slider().attributes('aria-labelledby')).toBe('rating-label')
+      expect(slider().attributes('aria-labelledby')).toBe(wrapper.get('label').attributes('id'))
       name.value = 'Score'
       await wrapper.vm.$nextTick()
       expect(slider().attributes('aria-labelledby')).toBeUndefined()

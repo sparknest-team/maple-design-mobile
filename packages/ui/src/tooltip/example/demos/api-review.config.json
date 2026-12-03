@@ -346,13 +346,6 @@
       "initial": "review-class"
     },
     {
-      "name": "reference-attrs",
-      "type": "TriggerReferenceAttrs | ((open: boolean) => TriggerReferenceAttrs)",
-      "defaultValue": "undefined",
-      "description": "写入实际触发元素的属性；函数参数为当前打开状态。",
-      "kind": "callback"
-    },
-    {
       "name": "auto-fit-position",
       "type": "boolean",
       "defaultValue": "true",
@@ -447,11 +440,6 @@
     },
     {
       "name": "opened-class",
-      "kind": "prop",
-      "demos": []
-    },
-    {
-      "name": "reference-attrs",
       "kind": "prop",
       "demos": []
     },

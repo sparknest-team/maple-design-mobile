@@ -1,7 +1,8 @@
 import { h, nextTick, ref } from 'vue'
 import { mount } from '@vue/test-utils'
 import { expect, it } from 'vitest'
-import Trigger, { type TriggerInstance } from '..'
+import type { TriggerInstance } from '..'
+import { SemanticTrigger as Trigger } from '../trigger'
 
 it('coordinates Trigger instances and preserves dynamic business descriptions', async () => {
   const first = ref<any>(),

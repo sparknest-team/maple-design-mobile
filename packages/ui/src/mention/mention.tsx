@@ -1117,7 +1117,7 @@ export default defineComponent({
               <Textarea
                 v-slots={{ 'clear-icon': slots['clear-icon'] }}
                 {...attrs}
-                textareaAttrs={{ ...(attrs.textareaAttrs as object), ...suggestionAttrs.value }}
+                {...suggestionAttrs.value}
                 loading={effectiveLoading.value}
                 ref={inputRef}
                 clearable={props.clearable}
@@ -1177,7 +1177,7 @@ export default defineComponent({
             loading={effectiveLoading.value}
             v-slots={slots}
             {...attrs}
-            inputAttrs={{ ...(attrs.inputAttrs as object), ...suggestionAttrs.value }}
+            {...suggestionAttrs.value}
             ref={inputRef}
             clearable={props.clearable}
             emptyValue={props.emptyValue}

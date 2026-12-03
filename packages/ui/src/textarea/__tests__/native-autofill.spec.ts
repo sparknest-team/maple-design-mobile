@@ -4,7 +4,7 @@ import Textarea from '..'
 
 test('Textarea keeps the shared native autofill policy while forwarding native metadata', () => {
   const owner = mount(Textarea, {
-    props: { editMode: 'direct', textareaAttrs: { autocomplete: 'on', name: 'notes' } },
+    props: { editMode: 'direct', autocomplete: 'on', name: 'notes' },
     attrs: { autocomplete: 'on', 'data-test-native': 'field' },
   })
   const input = owner.get('textarea')

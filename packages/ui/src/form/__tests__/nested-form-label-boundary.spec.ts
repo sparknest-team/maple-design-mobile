@@ -15,17 +15,19 @@ test.each([false, true])('a teleported nested form isolates outer labels, own la
     props: { model: {} },
     slots: {
       default: () =>
-        h(FormItem, { label: 'Outer', labelAttrs: { id: 'outer-label', for: 'volume' } }, () =>
+        h(FormItem, { label: 'Outer', for: 'volume' }, () =>
           h(Teleport, { to: target }, [
             h(Form, { model: { volume: 10 } }, () =>
-              own ? h(FormItem, { label: 'Inner', labelAttrs: { id: 'inner-label', for: 'volume' } }, inner) : inner(),
+              own ? h(FormItem, { label: 'Inner', for: 'volume' }, inner) : inner(),
             ),
           ]),
         ),
     },
   })
   try {
-    expect(target.querySelector('[role="slider"]')?.getAttribute('aria-labelledby')).toBe(own ? 'inner-label' : null)
+    expect(target.querySelector('[role="slider"]')?.getAttribute('aria-labelledby')).toBe(
+      own ? target.querySelector('label')?.id : null,
+    )
   } finally {
     wrapper.unmount()
     target.remove()
@@ -38,13 +40,11 @@ test.each([false, true])('SSR keeps teleported nested form labels separate, own 
     createSSRApp({
       render: () =>
         h(Form, { model: {} }, () =>
-          h(FormItem, { label: 'Outer', labelAttrs: { id: 'outer-label', for: 'volume' } }, () =>
+          h(FormItem, { label: 'Outer', for: 'volume' }, () =>
             h(Teleport, { to: '#inner-target' }, [
               h(Form, { model: { volume: 10 } }, () => {
                 const field = () => h(FormItem, { field: 'volume', noStyle: true }, () => h(Slider, { id: 'volume' }))
-                return own
-                  ? h(FormItem, { label: 'Inner', labelAttrs: { id: 'inner-label', for: 'volume' } }, field)
-                  : field()
+                return own ? h(FormItem, { label: 'Inner', for: 'volume' }, field) : field()
               }),
             ]),
           ),
@@ -52,8 +52,10 @@ test.each([false, true])('SSR keeps teleported nested form labels separate, own 
     }),
     context,
   )
-  expect(html).toContain('outer-label')
+  expect(html).toContain('Outer')
   const container = document.createElement('div')
   container.innerHTML = context.teleports?.['#inner-target'] || ''
-  expect(container.querySelector('[role="slider"]')?.getAttribute('aria-labelledby')).toBe(own ? 'inner-label' : null)
+  expect(container.querySelector('[role="slider"]')?.getAttribute('aria-labelledby')).toBe(
+    own ? container.querySelector('label')?.id : null,
+  )
 })

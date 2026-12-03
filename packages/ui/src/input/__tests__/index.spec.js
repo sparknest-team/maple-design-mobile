@@ -72,12 +72,10 @@ test('input default value and native attributes', () => {
     props: {
       editMode: 'direct',
       defaultValue: 'seed',
-      inputAttrs: {
-        'aria-label': 'Amount',
-        'data-testid': 'amount',
-        value: 'overridden by component value',
-        maxlength: 1,
-      },
+      'aria-label': 'Amount',
+      'data-testid': 'amount',
+      value: 'overridden by component value',
+      maxlength: 1,
     },
   })
 

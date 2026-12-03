@@ -33,8 +33,8 @@
     "lib"
   ],
   "scripts": {
-    "build": "tsdown --config ../../scripts/tsdown.config.mjs --format esm --format cjs && ui-compat-declarations lib",
-    "dev": "tsdown --config ../../scripts/tsdown.config.mjs --format esm --watch"
+    "build": "tsdown --config ../../scripts/tsdown.config.mjs --target es2019 --format esm --format cjs && ui-compat-declarations lib",
+    "dev": "tsdown --config ../../scripts/tsdown.config.mjs --target es2019 --format esm --watch"
   },
   "dependencies": {
     "@maple-design/shared-vue": "workspace:*"

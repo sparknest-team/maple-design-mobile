@@ -22,7 +22,11 @@ async function fixture(extra: Record<string, unknown> = {}) {
       recentSearches: ['candidate'],
       defaultValue: 'initial',
       label: 'Keywords',
-      inputAttrs: { id: 'query-control', name: 'q', form: form.id, required: true, 'aria-describedby': 'query-help' },
+      id: 'query-control',
+      name: 'q',
+      form: form.id,
+      required: true,
+      'aria-describedby': 'query-help',
       ...extra,
     },
   })
@@ -116,7 +120,7 @@ test('explicit keyword aria-label takes priority when a field selector is shown'
 })
 test('a replaced native id is reflected in both live and cached ownership', async () => {
   const { owner, reference, input } = await fixture()
-  await owner.setProps({ inputAttrs: { id: 'replacement-query', name: 'q', form: 'search-native-form' } })
+  await owner.setProps({ id: 'replacement-query', name: 'q', form: 'search-native-form' })
   await flushPromises()
   expect(document.querySelectorAll('#replacement-query')).toHaveLength(1)
   expect(input.attributes('id')).toBe('replacement-query')
@@ -161,7 +165,7 @@ test('named and default Search entries are the same public component', async () 
 })
 
 test('reference and popup inputs preserve explicit false native busy metadata', async () => {
-  const { owner, reference, input } = await fixture({ inputAttrs: { id: 'query-control', 'aria-busy': false } })
+  const { owner, reference, input } = await fixture({ id: 'query-control', 'aria-busy': false })
   for (const loading of [false, true, false]) {
     await owner.setProps({ loading })
     for (const field of [reference, input]) {

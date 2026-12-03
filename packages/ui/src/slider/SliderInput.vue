@@ -10,7 +10,7 @@
       :disabled="disabled"
       :readonly="readonly"
       :error="error"
-      :input-attrs="{
+      v-bind="{
         'aria-label': label(0),
         'aria-labelledby': ariaLabelledby,
         'aria-describedby': ariaDescribedby,
@@ -30,7 +30,7 @@
       :disabled="disabled"
       :readonly="readonly"
       :error="error"
-      :input-attrs="{
+      v-bind="{
         'aria-label': label(1),
         'aria-labelledby': ariaLabelledby,
         'aria-describedby': ariaDescribedby,

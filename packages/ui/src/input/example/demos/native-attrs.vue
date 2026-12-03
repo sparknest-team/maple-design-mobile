@@ -2,7 +2,9 @@
   <mp-input
     enterkeyhint="next"
     aria-label="请输入邮箱"
-    :input-attrs="{ name: 'email', autocomplete: 'off', autocapitalize: 'none' }"
+    name="email"
+    autocomplete="off"
+    autocapitalize="none"
     placeholder="请输入邮箱"
     type="email"
   />

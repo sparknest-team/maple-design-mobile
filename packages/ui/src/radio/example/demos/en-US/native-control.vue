@@ -7,7 +7,7 @@ const value = ref<string | number | boolean | null>('email')
   <section class="native-radio-demo">
     <p>Icons and native input attributes</p>
     <mp-radio-group v-model="value" name="channel" aria-label="Notification channel">
-      <mp-radio value="email" :icon-size="24" checked-color="rebeccapurple" :input-attrs="{ id: 'radio-email' }">
+      <mp-radio value="email" :icon-size="24" checked-color="rebeccapurple" id="radio-email">
         <template #checked-icon><span aria-hidden="true">●</span></template>
         <template #unchecked-icon><span aria-hidden="true">○</span></template>
         Email

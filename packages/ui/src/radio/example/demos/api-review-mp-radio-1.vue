@@ -16,7 +16,7 @@ const value = ref<string | number | boolean | null>('email')
           value="email"
           :icon-size="24"
           checked-color="rebeccapurple"
-          :input-attrs="{ id: 'radio-email' }"
+          id="radio-email"
           v-bind="__apiReview.bindings"
           v-on="__apiReview.listeners"
         >

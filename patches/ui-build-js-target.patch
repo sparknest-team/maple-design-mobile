@@ -1,0 +1,29 @@
+diff --git a/src/index.mjs b/src/index.mjs
+--- a/src/index.mjs
++++ b/src/index.mjs
+@@ -357,7 +357,7 @@
+     logLevel: 'warn',
+     plugins: vitePlugins(config),
+     build: {
+-      target: [...browserTargets],
++      target: config.jsTarget ?? [...browserTargets],
+       cssTarget: [...browserTargets],
+       copyPublicDir: false,
+       emptyOutDir: false,
+@@ -423,14 +423,14 @@
+     logLevel: 'warn',
+     plugins: vitePlugins(config),
+     build: {
+-      target: [...browserTargets],
++      target: config.jsTarget ?? [...browserTargets],
+       cssTarget: [...browserTargets],
+       copyPublicDir: false,
+       emptyOutDir: false,
+       // vite 8 (rolldown) dropped esbuild from its own dependencies; naming the
+       // `'esbuild'` minifier requires installing esbuild separately. `true` selects
+       // the bundler's default minifier (oxc on vite 8).
+-      minify: format === 'cjs',
++      minify: format === 'cjs' || (format === 'umd' && config.minifyUmd === true),
+       outDir,
+       lib: {
+         entry: resolve(root, config.entry),

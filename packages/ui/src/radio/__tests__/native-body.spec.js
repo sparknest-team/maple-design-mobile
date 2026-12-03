@@ -51,7 +51,11 @@ describe('native radio body', () => {
         error: true,
         name: 'channel',
         ariaLabel: 'Channel',
-        inputAttrs: { id: 'my-radio', type: 'checkbox', checked: false, tabindex: 7, 'aria-describedby': 'help' },
+        id: 'my-radio',
+        type: 'checkbox',
+        checked: false,
+        tabindex: 7,
+        'aria-describedby': 'help',
       },
     })
     const input = wrapper.get('input')

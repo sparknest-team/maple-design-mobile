@@ -17,7 +17,7 @@ export interface TriggerInstance {
 export type { TriggerProps, TriggerReferenceAttrs } from './props'
 export type { TriggerEvent, TriggerPlacement } from './contract'
 export type { Reference } from './reference'
-export type { TriggerPopupTranslate, TriggerStrategy } from './types'
+export type { TriggerPopupTranslate, TriggerStrategy, TriggerSlots, TriggerReferenceScope } from './types'
 export { triggerProps }
 export const _TriggerComponent: typeof Trigger = Trigger
 export default Trigger

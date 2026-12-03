@@ -108,8 +108,6 @@ export const autoCompleteProps = {
   wordLength: inputProps.wordLength,
   /** 自定义截断。 */
   wordSlice: inputProps.wordSlice,
-  /** 原生 input 属性，combobox 状态由组件维护。 */
-  inputAttrs: inputProps.inputAttrs,
 }
 
 export type AutoCompleteProps = import('../_utils/public-props').CompatiblePublicProps<typeof autoCompleteProps>
