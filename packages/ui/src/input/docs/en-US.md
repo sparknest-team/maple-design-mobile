@@ -133,7 +133,7 @@ With `hint`, the placeholder floats on focus or when a value exists. Disable it 
 ../example/demos/en-US/group.vue
 ```
 
-`InputGroupLabel` renders a span for content attached outside the input. Associate a visible name by matching FormItem `label-attrs.for` to the Input `id`, or use a native label with for/id. You can also provide `aria-label` explicitly.
+`InputGroupLabel` renders a span for content attached outside the input. Associate a visible name by matching FormItem `for` to the Input `id`, or use a native label with for/id. You can also provide `aria-label` explicitly.
 
 ### Group State Inheritance
 
@@ -321,7 +321,6 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | `autofocus` | Focus automatically after mount | `boolean` | `false` |
 | `enterkeyhint` | Mobile enter-key hint | `string` | `-` |
 | `aria-label` | Accessible label | `string` | `-` |
-| `input-attrs` | Native attributes such as name; `autocomplete` is fixed to `off` | `object` | `-` |
 | `text-color` | Text color | `string` | `-` |
 | `focus-color` | Focus color | `string` | `-` |
 | `blur-color` | Blur color | `string` | `-` |
@@ -336,7 +335,7 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 
 Configure validation rules on `mp-form-item`; see [Form](/en-US/form/).
 
-`size / disabled / readonly` inherit in this order: child → InputGroup → FormItem/Form → library defaults. All five sizes are fully supported. `hint` is disabled by default and can be enabled explicitly; it is disabled when an external label is present. `name / id / aria-* / data-*` are forwarded directly to the native input, while `class / style` remain on the wrapper. `input-attrs` cannot override the controlled value, type, disabled or readonly state, or length policy.
+`size / disabled / readonly` inherit in this order: child → InputGroup → FormItem/Form → library defaults. All five sizes are fully supported. `hint` is disabled by default and can be enabled explicitly; it is disabled when an external label is present. `name / id / aria-* / data-*` are forwarded directly to the native input, while `class / style` remain on the wrapper. Native attributes cannot override the controlled value, type, disabled or readonly state, or length policy.
 
 ### Input Methods
 

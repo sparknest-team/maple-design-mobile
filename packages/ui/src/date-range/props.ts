@@ -2,7 +2,6 @@ import type { PropType } from 'vue'
 import { fieldPresentationProps } from '../_components/field-presentation/props'
 import { datePickerFieldsProp, timePickerFieldsProp } from '../_components/picker-field/fields'
 import { openTriggerTargetProp } from '../_components/picker-field/open-trigger'
-import { rangeInputAttrsProp } from '../_components/picker-field/props'
 import { dateRangeValueProps } from '../date/core-props'
 import type { DateValue } from '../date/date-value'
 import { datePanelProps } from '../date/panel-props'
@@ -14,7 +13,6 @@ import { props as panelProps } from './picker-props'
 
 export const props = {
   ...fieldLoadingProps,
-  inputAttrs: rangeInputAttrsProp,
   openTriggerTarget: openTriggerTargetProp,
   dateFields: datePickerFieldsProp,
   timeFields: timePickerFieldsProp,

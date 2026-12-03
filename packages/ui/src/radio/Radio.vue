@@ -33,7 +33,7 @@ const emit = defineEmits<{
 const group = props.uninjectGroupContext ? undefined : inject(radioGroupKey, undefined)
 const { errorId, describe: describeError } = useFormErrorDescription()
 const input = ref<HTMLInputElement>()
-const { nativeAttrs, rootAttrs } = useChoiceNativeAttrs(() => props.inputAttrs)
+const { nativeAttrs, rootAttrs } = useChoiceNativeAttrs()
 const form = useRadioForm({
   get disabled() {
     return props.disabled ?? group?.disabled

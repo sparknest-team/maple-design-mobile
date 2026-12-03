@@ -7,20 +7,11 @@ export function provideFormItemLabel(options: {
   generated: string
   noStyle: () => boolean
   visible: () => boolean
-  attributes: () => Record<string, unknown> | undefined
+  target: () => string | undefined
 }) {
   const group = ref(false)
   const parent = inject(labelKey, undefined)
-  const ownId = computed(() => {
-    if (options.noStyle() || !options.visible()) {
-      return undefined
-    }
-    const explicit = options.attributes()?.id
-    if (explicit === undefined || explicit === null) {
-      return options.generated
-    }
-    return typeof explicit === 'string' && explicit.length > 0 && !/[ \t\n\f\r]/.test(explicit) ? explicit : undefined
-  })
+  const ownId = computed(() => (options.noStyle() || !options.visible() ? undefined : options.generated))
   const label = computed(() => {
     if (options.noStyle()) {
       return parent?.value
@@ -28,8 +19,7 @@ export function provideFormItemLabel(options: {
     if (!ownId.value) {
       return undefined
     }
-    const attributes = options.attributes()
-    const target = attributes?.for ?? attributes?.htmlFor
+    const target = options.target()
     if (group.value && !target) {
       return undefined
     }

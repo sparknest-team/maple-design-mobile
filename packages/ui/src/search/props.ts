@@ -106,7 +106,6 @@ export const searchProps = {
   variant: { ...inputProps.variant, default: 'outline' },
   /** 是否允许清空 */
   clearable: { type: Boolean, default: false },
-  inputAttrs: inputProps.inputAttrs,
   error: inputProps.error,
 }
 

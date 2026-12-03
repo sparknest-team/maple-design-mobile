@@ -40,14 +40,16 @@ describe('Search form and popup interaction', () => {
     expect(wrapper.emitted('change').map((args) => args[0])).toEqual([''])
     expect(onChange).toHaveBeenCalledTimes(1)
   })
-  test('native inputAttrs and error reach outer and popup inputs', async () => {
+  test('native attributes and error reach outer and popup inputs', async () => {
     const wrapper = mount(Search, {
       attachTo: document.body,
       props: {
         editMode: 'popup',
         recentSearches: ['x'],
         error: true,
-        inputAttrs: { name: 'query', autocomplete: 'off', 'aria-describedby': 'query-help' },
+        name: 'query',
+        autocomplete: 'off',
+        'aria-describedby': 'query-help',
       },
     })
     const outer = wrapper.get('input.mp-input__inner')

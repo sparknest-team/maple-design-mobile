@@ -75,24 +75,10 @@ onDeactivated(cleanup)
   <section class="async-fields-form-demo">
     <p>两个独立本地 Promise 规则分别接受 admin 和 1234；手动返回各字段，不访问网络。</p>
     <mp-form ref="formRef" edit-mode="direct" :model="model" @submit="submitted">
-      <mp-form-item
-        field="name"
-        label="用户名"
-        :label-attrs="{ for: id + '-name' }"
-        :rules="nameRules"
-        :validate-trigger="[]"
-        feedback
-      >
+      <mp-form-item field="name" label="用户名" :for="id + '-name'" :rules="nameRules" :validate-trigger="[]" feedback>
         <mp-input :id="id + '-name'" v-model="model.name" edit-mode="direct" />
       </mp-form-item>
-      <mp-form-item
-        field="code"
-        label="代码"
-        :label-attrs="{ for: id + '-code' }"
-        :rules="codeRules"
-        :validate-trigger="[]"
-        feedback
-      >
+      <mp-form-item field="code" label="代码" :for="id + '-code'" :rules="codeRules" :validate-trigger="[]" feedback>
         <mp-input :id="id + '-code'" v-model="model.code" edit-mode="direct" />
       </mp-form-item>
       <mp-button html-type="submit">原生异步提交</mp-button>

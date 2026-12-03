@@ -12,6 +12,7 @@
     @click-outside="emit('click-outside', $event)"
   >
     <slot />
+    <template v-if="$slots.reference" #reference="scope"><slot name="reference" v-bind="scope" /></template>
     <template #content>
       <div v-if="!hideEmpty || updateContent()" v-bind="contentBindings" :id="contentId" role="tooltip">
         <slot name="content">{{ content }}</slot>
@@ -22,7 +23,7 @@
 
 <script setup lang="ts">
 import { Comment, Fragment, ref, Text, useAttrs, useSlots, type VNode } from 'vue'
-import Trigger from '../trigger'
+import { SemanticTrigger as Trigger } from '../trigger/trigger'
 import type { TriggerReferenceAttrs } from '../trigger'
 import { useTriggerWrapper } from '../trigger/wrapper'
 import { createNamespace } from '../utils/components'
@@ -81,13 +82,7 @@ const { triggerRef, triggerBindings } = controls
 const { contentBindings } = appearance
 
 function semanticReferenceAttrs(open: boolean): TriggerReferenceAttrs {
-  const custom = typeof props.referenceAttrs === 'function' ? props.referenceAttrs(open) : props.referenceAttrs
-  const explicit = custom?.['aria-describedby']
-  const ids = [
-    typeof explicit === 'string' ? explicit : '',
-    open && (!props.hideEmpty || contentAvailable.value) ? contentId : '',
-  ].filter(Boolean)
-  return { ...custom, 'aria-describedby': ids.join(' ') || undefined }
+  return { 'aria-describedby': open && (!props.hideEmpty || contentAvailable.value) ? contentId : undefined }
 }
 
 defineExpose({

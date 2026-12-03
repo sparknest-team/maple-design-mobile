@@ -32,7 +32,7 @@ function submitted(data) {
       <mp-form-item
         :field="field"
         :label="field ? 'Field ' + field.toUpperCase() : 'Unbound'"
-        :label-attrs="{ for: id }"
+        :for="id"
         required
         feedback
         :validate-trigger="[]"

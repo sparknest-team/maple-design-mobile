@@ -1,7 +1,7 @@
 import { h, nextTick, ref } from 'vue'
 import { mount } from '@vue/test-utils'
 import { expect, it } from 'vitest'
-import Trigger from '..'
+import { SemanticTrigger as Trigger } from '../trigger'
 
 it('retains current caller descriptions when they change on an active reference', async () => {
   const original = ref('before')

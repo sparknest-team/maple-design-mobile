@@ -8,7 +8,7 @@ import VerificationCode from '../../verification-code'
 test('editable native fields keep browser autofill off even when native attrs request it', () => {
   for (const Component of [Input, InputNumber, Textarea]) {
     const wrapper = mount(Component as typeof Input, {
-      props: { editMode: 'direct', inputAttrs: { autocomplete: 'email' }, textareaAttrs: { autocomplete: 'on' } },
+      props: { editMode: 'direct' },
       attrs: { autocomplete: 'on' },
     })
     expect(wrapper.get('input,textarea').attributes('autocomplete')).toBe('off')

@@ -10,7 +10,7 @@ const { n: field } = createNamespace('field-decorator')
 describe('input family contract', () => {
   test('prevents native autofill from overriding the input session', () => {
     const wrapper = mount(Input, {
-      props: { editMode: 'direct', inputAttrs: { autocomplete: 'email' } },
+      props: { editMode: 'direct', autocomplete: 'email' },
       attrs: { autocomplete: 'on' },
     })
     expect(wrapper.get('input').attributes('autocomplete')).toBe('off')
@@ -105,7 +105,9 @@ describe('input family contract', () => {
         hint: true,
         placeholder: 'Name',
         defaultValue: 'actual',
-        inputAttrs: { id: 'person-name', type: 'checkbox', value: 'wrong', maxlength: 1 },
+        id: 'person-name',
+        value: 'wrong',
+        maxlength: 1,
       },
       attrs: { name: 'person', required: true, 'aria-describedby': 'help', class: 'outer' },
     })

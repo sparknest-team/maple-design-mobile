@@ -24,7 +24,6 @@
   ],
   "compilerOptions": {
     "paths": {
-      "@maple-design/ui-vue/trigger/server": ["./src/trigger/server-module.d.ts"],
       "@maple-design/ui-vue": ["./src/index.ts"],
       "vue": ["./node_modules/vue"]
     },

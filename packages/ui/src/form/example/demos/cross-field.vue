@@ -62,7 +62,7 @@ function reset() {
       <mp-form-item
         field="source"
         label="源代码"
-        :label-attrs="{ for: id + '-source' }"
+        :for="id + '-source'"
         :rules="sourceRules"
         :validate-trigger="[]"
         feedback
@@ -72,7 +72,7 @@ function reset() {
       <mp-form-item
         field="confirmation"
         label="确认代码"
-        :label-attrs="{ for: id + '-confirmation' }"
+        :for="id + '-confirmation'"
         :rules="confirmationRules"
         :validate-trigger="[]"
         feedback

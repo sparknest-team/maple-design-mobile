@@ -2837,7 +2837,6 @@ const options = ['Cedar', 'Maple']
 | `disabled`    | 禁用；未设置时继承，显式 false 覆盖          | 交互状态对比               |
 | `readonly`    | 只读，可聚焦复制，不展开候选                 | 交互状态对比               |
 | `error`       | 错误状态；未设置时继承 FormItem              | 交互状态对比               |
-| `input-attrs` | 原生 input 属性，combobox 状态由组件维护     | 键盘与无障碍               |
 
 <!-- demo-config-notes:end -->
 
@@ -2884,7 +2883,8 @@ Example source: src/auto-complete/example/demos/zh-CN/accessibility.vue
   <mp-auto-complete
     v-model="value"
     :options="options"
-    :input-attrs="{ id: inputId, 'aria-describedby': helpId }"
+    :id="inputId"
+    :aria-describedby="helpId"
     style="width: 100%; max-width: 320px"
   />
   <p :id="helpId">使用方向键浏览建议，Enter 选择，Escape 关闭。</p>
@@ -3069,7 +3069,6 @@ Maple 使用 edit-mode="popup" 点击值区域打开编辑面板；direct 直接
 | `show-word-limit`    | 显示字数统计                                        | `boolean`                                                                                | `false`                      |
 | `word-length`        | 自定义长度计算                                      | `(value: string) => number`                                                              | `—`                          |
 | `word-slice`         | 自定义截断                                          | `(value: string, maxLength: number) => string`                                           | `—`                          |
-| `input-attrs`        | 原生 input 属性，combobox 状态由组件维护            | `Record<string, unknown>`                                                                | `—`                          |
 | edit-mode | 编辑模式，继承 FormItem 和 Form | `'direct' \| 'popup'` | `'direct'` |
 | read-pretty | 独立阅读状态，显式 false 覆盖父级 | `boolean` | `false` |
 | empty-value | 清空输出；显式 null 原样提交 | `string \| null \| (() => string \| null)` | `''` |
@@ -15383,8 +15382,20 @@ const datesWithTime = ref(['2026-12-02 09:00:00', '2026-12-05 18:00:00'])
 <template>
   <div class="grouping-example">
     <div>
-      <mp-button size="sm" :variant="grouping === 'endpoint' ? 'tonal' : 'text'" :aria-pressed="grouping === 'endpoint'" @click="grouping = 'endpoint'">按起止</mp-button>
-      <mp-button size="sm" :variant="grouping === 'part' ? 'tonal' : 'text'" :aria-pressed="grouping === 'part'" @click="grouping = 'part'">共用日历</mp-button>
+      <mp-button
+        size="sm"
+        :variant="grouping === 'endpoint' ? 'tonal' : 'text'"
+        :aria-pressed="grouping === 'endpoint'"
+        @click="grouping = 'endpoint'"
+        >按起止</mp-button
+      >
+      <mp-button
+        size="sm"
+        :variant="grouping === 'part' ? 'tonal' : 'text'"
+        :aria-pressed="grouping === 'part'"
+        @click="grouping = 'part'"
+        >共用日历</mp-button
+      >
     </div>
     <mp-checkbox v-model="withTime" edit-mode="direct">包含时间</mp-checkbox>
     <template v-if="withTime">
@@ -15399,7 +15410,12 @@ const datesWithTime = ref(['2026-12-02 09:00:00', '2026-12-05 18:00:00'])
 </template>
 
 <style scoped>
-.grouping-example { display: grid; justify-items: start; gap: 12px; max-width: 100%; }
+.grouping-example {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  max-width: 100%;
+}
 </style>
 ```
 
@@ -15465,8 +15481,20 @@ const quarters = ref(['2026-01', '2026-07'])
 <template>
   <div class="quarter-range-example">
     <div>
-      <mp-button size="sm" :variant="grouping === 'endpoint' ? 'tonal' : 'text'" :aria-pressed="grouping === 'endpoint'" @click="grouping = 'endpoint'">按起止</mp-button>
-      <mp-button size="sm" :variant="grouping === 'part' ? 'tonal' : 'text'" :aria-pressed="grouping === 'part'" @click="grouping = 'part'">共用季度面板</mp-button>
+      <mp-button
+        size="sm"
+        :variant="grouping === 'endpoint' ? 'tonal' : 'text'"
+        :aria-pressed="grouping === 'endpoint'"
+        @click="grouping = 'endpoint'"
+        >按起止</mp-button
+      >
+      <mp-button
+        size="sm"
+        :variant="grouping === 'part' ? 'tonal' : 'text'"
+        :aria-pressed="grouping === 'part'"
+        @click="grouping = 'part'"
+        >共用季度面板</mp-button
+      >
     </div>
     <mp-date-range v-model="quarters" type="quarter" :range-grouping="grouping" />
     <mp-date-range-picker :disable-confirm="false" v-model="quarters" type="quarter" :range-grouping="grouping">
@@ -15476,7 +15504,12 @@ const quarters = ref(['2026-01', '2026-07'])
 </template>
 
 <style scoped>
-.quarter-range-example { display: grid; justify-items: start; gap: 12px; max-width: 100%; }
+.quarter-range-example {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  max-width: 100%;
+}
 </style>
 ```
 
@@ -16126,7 +16159,8 @@ const selections = ref(0)
     <mp-checkbox v-model="lockStart" edit-mode="direct">锁定起点</mp-checkbox>
     <mp-checkbox v-model="lockEnd" edit-mode="direct">锁定终点</mp-checkbox>
     <mp-button html-type="button" @click="value = ['2026-09-18', '2026-09-22']">外部改为18~22</mp-button>
-    <mp-date-range-picker range-grouping="endpoint"
+    <mp-date-range-picker
+      range-grouping="endpoint"
       v-model="value"
       editMode="calendar"
       :disable-confirm="false"
@@ -16489,11 +16523,7 @@ const shortcuts: DateShortcut[] = [
   { label: '不可选', value: ['2025-03-01', '2025-03-05'], disabled: true },
 ]
 function navigate(value: unknown) {
-  if (
-    Array.isArray(value) &&
-    value.length === 2 &&
-    value.every((part) => typeof part === 'string')
-  ) {
+  if (Array.isArray(value) && value.length === 2 && value.every((part) => typeof part === 'string')) {
     viewport.value = value
   }
 }
@@ -16602,7 +16632,8 @@ const week = ref<0 | 1 | 6>(1)
     <div>
       <p>范围面板：日历按所选周起始日排列，点击确认后才提交。</p>
       <mp-checkbox v-model="blockEnd20" edit-mode="direct">禁用20日结束（不改已提交值）</mp-checkbox>
-      <mp-date-range-picker range-grouping="endpoint"
+      <mp-date-range-picker
+        range-grouping="endpoint"
         v-model="panelValue"
         :min="limited ? '2025-02-01' : undefined"
         :max="limited ? '2025-02-28' : undefined"
@@ -16830,7 +16861,7 @@ function beforeCommit(
 | `readonly` | 只读面板，不改变候选或提交 | `boolean` | `false` |
 | `shortcuts` | 快捷项；值或按需执行的同步值工厂，可含 format/disabled | `DateShortcut[]` | `[]` |
 | `show-current` | 仅高亮当前日期，不改变选择或模型 | `boolean` | `true` |
-| `show-now-button` | 显示此刻操作；范围能力按各端实际面板定义 | `boolean` | `true` |
+| `show-now-button` | 显示“此刻”，将当前日期或时间暂存到正在编辑的一端 | `boolean` | `true` |
 | `show-time` | 启用时刻精度和时间选择，可见精度由格式决定 | `boolean` | `false` |
 | `time-fields` | 详细时间滚轮的列及顺序，日历右侧仍为单列半小时时刻 | `readonly TimePickerField[]`<br>`TimePickerField: 'hour' \| 'minute' \| 'second'` | 按格式推导 |
 | `time-zone` | IANA 时区；无效时区不会回退成有效可选值 | `string` | 系统本地时区 |
@@ -16871,9 +16902,9 @@ function beforeCommit(
 
 ### DateRange Props
 
-`input-attrs` 作用于两个直接输入框。例如 `:input-attrs="[{ 'aria-label': '出发' }, { 'aria-label': '返回' }]"` 可分别命名起止输入。值、禁用、只读、占位符、角色和弹层状态由组件管理；公共描述、单项描述和表单错误会合并到对应输入中；组件报错时优先标记无效，否则保留单项 `aria-invalid`。`RangeInputAttributes` 从组件子入口及库根入口导出，包含原生属性和 `Once` 事件类型。
+使用 `:placeholder="['开始', '结束']"` 分别设置两端的占位文本。
 
-当 FormItem 的 `label-attrs.for` 明确指向其中一个输入时，未单独命名的起止输入会使用表单标签和本地化的起止名称；`input-attrs` 或字段上的显式无障碍名称优先。旧自定义语言包可提供 `fieldPresentation.rangeStart` 和 `fieldPresentation.rangeEnd`；缺少时回退原日期或时间起止文案。
+当 FormItem 的 `for` 明确指向其中一个输入时，未单独命名的起止输入会使用表单标签和本地化的起止名称；字段上的显式无障碍名称优先。旧自定义语言包可提供 `fieldPresentation.rangeStart` 和 `fieldPresentation.rangeEnd`；缺少时回退原日期或时间起止文案。
 
 | 参数 | 说明 | 类型 | 缺省说明 |
 | --- | --- | --- | --- |
@@ -16905,7 +16936,7 @@ function beforeCommit(
 | `format` | 显示与手输格式；函数只展示，无反向手输解析 | `string \| ((date: Date) => string)` | 按精度/时间配置 |
 | `hint` | 浮动占位提示；存在 Form 外置标签时不浮动 | `boolean` | `false` |
 | `input-editable` | 允许手输；不影响面板选择入口 | `boolean` | `true` |
-| `input-attrs` | 按顺序设置起点、终点原生输入属性；单项名称优先于公共名称 | `RangeInputAttributes[]` | `undefined` |
+
 | `interactive-mode` | Maple 日历视口模式；不是字段编辑模式 | `page \| scroll \| line` | `page` |
 | `line` | 显示外壳边框或底线 | `boolean` | `true` |
 | `loading` | 手动加载反馈，不从事件返回值推导 | `boolean` | `false` |
@@ -16923,7 +16954,7 @@ function beforeCommit(
 | `read-pretty` | 纯阅读展示，不渲染编辑器；独立于 readonly | `boolean` | 继承，最终 false |
 | `readonly` | 只读；字段可聚焦复制，不改值或展开编辑 | `boolean` | 继承，最终 false |
 | `separator` | 内容拼接或起止显示的分隔文字，允许空串 | `string` | ` ~ ` |
-| `show-now-button` | 显示此刻操作；范围能力按各端实际面板定义 | `boolean` | `true` |
+| `show-now-button` | 显示“此刻”，将当前日期或时间暂存到正在编辑的一端 | `boolean` | `true` |
 | `show-time` | 启用时刻精度和时间选择，可见精度由格式决定 | `boolean` | `false` |
 | `size` | 五档尺寸；字段遵循表单继承 | `ComponentSize`<br>`'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | 继承，最终 md |
 | `text-color` | 内容文字颜色 | `string` | 主题缺省 |
@@ -17032,7 +17063,7 @@ min/max 包含端点；非法的已提供边界阻止确认，不静默当作未
 
 actions 的参数为 { confirm, disabled, selectNow, nowDisabled }，两个动作返回 void；没有时间面板的 canConfirm/value 参数。disabled=true 时不能确认。独立面板可以替换整块操作区；托管编辑的最终保存由外层编辑壳负责，面板只贡献辅助操作，不把其 confirm 当作外层保存方法。
 
-此刻能力按面板定义：Cedar 单值面板支持，Cedar 范围面板没有此刻入口；Maple 范围面板对当前端暂存此刻，另一端保留并仍需确认。不要只因 scope 中存在 selectNow 就假定所有模式都支持此刻。
+Cedar 和 Maple 的日期范围面板默认显示“此刻”。点击后只更新正在编辑的开始值或结束值，确认后才提交整个范围。可用 `:show-now-button="false"` 隐藏按钮。单值面板开启即时提交时，Cedar 点击“此刻”即可提交，Maple 仍需确认。
 
 Cedar cell 定制日历格，参数含 date，范围另含 type=start/end；两端均可使用 `#extra` 在面板主体与操作区之间添加内容。Maple Date/DatePicker 在 page 日历摘要中支持 year({year})、month({year,month})、date({week,year,month,date})、range({choose})、multiple({choose})；后两者按实际模式使用。Maple DateRange/DateRangePicker 不转发这些单值摘要槽，scroll/line 视口也不承诺摘要槽。
 
@@ -18802,7 +18833,7 @@ min/max 包含端点；非法的已提供边界阻止确认，不静默当作未
 
 actions 的参数为 { confirm, disabled, selectNow, nowDisabled }，两个动作返回 void；没有时间面板的 canConfirm/value 参数。disabled=true 时不能确认。独立面板可以替换整块操作区；托管编辑的最终保存由外层编辑壳负责，面板只贡献辅助操作，不把其 confirm 当作外层保存方法。
 
-此刻能力按面板定义：Cedar 单值面板支持，Cedar 范围面板没有此刻入口；Maple 范围面板对当前端暂存此刻，另一端保留并仍需确认。不要只因 scope 中存在 selectNow 就假定所有模式都支持此刻。
+Cedar 和 Maple 的日期范围面板默认显示“此刻”。点击后只更新正在编辑的开始值或结束值，确认后才提交整个范围。可用 `:show-now-button="false"` 隐藏按钮。单值面板开启即时提交时，Cedar 点击“此刻”即可提交，Maple 仍需确认。
 
 Cedar cell 定制日历格，参数含 date，范围另含 type=start/end；两端均可使用 `#extra` 在面板主体与操作区之间添加内容。Maple Date/DatePicker 在 page 日历摘要中支持 year({year})、month({year,month})、date({week,year,month,date})、range({choose})、multiple({choose})；后两者按实际模式使用。Maple DateRange/DateRangePicker 不转发这些单值摘要槽，scroll/line 视口也不承诺摘要槽。
 
@@ -18937,7 +18968,7 @@ Date.datePickerProps 只配置展示，不能覆盖根模型、规则、类型�
 | `readonly` | 只读面板，不改变候选或提交 | `boolean` | `false` |
 | `shortcuts` | 快捷项；值或按需执行的同步值工厂，可含 format/disabled | `DateShortcut[]` | `[]` |
 | `show-current` | 仅高亮当前日期，不改变选择或模型 | `boolean` | `true` |
-| `show-now-button` | 显示此刻操作；范围能力按各端实际面板定义 | `boolean` | `true` |
+| `show-now-button` | 显示“此刻”按钮，多选模式下隐藏 | `boolean` | `true` |
 | `show-time` | 启用时刻精度和时间选择，可见精度由格式决定 | `boolean` | `false` |
 | `time-fields` | 滚轮列及顺序；显式列表决定可见列，不改格式或模型 | `readonly TimePickerField[]`<br>`TimePickerField: 'hour' \| 'minute' \| 'second'` | 按格式推导 |
 | `time-zone` | IANA 时区；无效时区不会回退成有效可选值 | `string` | 系统本地时区 |
@@ -28448,9 +28479,11 @@ Document: llms/zh-CN/form.md
 
 横向 FormItem 默认不启用 Row 的栅格 gutter，表单项各尺寸均保留默认 16px 间距，size 控制控件高度和字号；显式 `row-props.gutter` 仍优先。表单输入与选择字段默认使用 `outline`，可按需指定 `filled` 或 `standard`。
 
+通过 `for` 将字段标签关联到输入框的 `id`。
+
 ## 字段名称
 
-客户端挂载后，默认标签会关联内容区中唯一的文本输入框、文本域或下拉框。点击标签可聚焦该字段。增加第二个独立控件时，内容区使用可见标签作为分组名称，各控件应分别提供自己的名称。显式设置 `label-attrs.for` 与字段 `id` 可在服务端首屏就建立关联，也适用于需要指定目标的复合字段。同时传入 `for` 和 `htmlFor` 时优先使用 `for`；只读展示会清除该目标。 流式渲染时，标签可能先于异步子组件的字段送达浏览器。需要首屏即可点击标签时，在父组件中确定稳定 ID，通过子组件传给实际输入元素；列表中的每一行使用各自的 ID。
+客户端挂载后，默认标签会关联内容区中唯一的文本输入框、文本域或下拉框。点击标签可聚焦该字段。增加第二个独立控件时，内容区使用可见标签作为分组名称，各控件应分别提供自己的名称。显式设置 `for` 与字段 `id` 可在服务端首屏就建立关联，也适用于需要指定目标的复合字段。只读展示会清除该目标。 流式渲染时，标签可能先于异步子组件的字段送达浏览器。需要首屏即可点击标签时，在父组件中确定稳定 ID，通过子组件传给实际输入元素；列表中的每一行使用各自的 ID。
 
 显式 `validate-status="error"` 且没有自动校验错误时，字段会通过 `aria-describedby` 关联可见的 `help` 文案或插槽；业务已有的描述会保留。自动错误出现时优先关联自动错误。
 
@@ -28464,7 +28497,7 @@ Document: llms/zh-CN/form.md
 
 FormItem 中只有一个延迟编辑的 Input 时，可见标签在关闭状态下关联触发按钮，打开后关联原生输入框。加入第二个输入框时，请分别提供字段名称，FormItem 标签用于命名整组。
 
-直接编辑模式下，为单个字段设置可见标签时，可将 FormItem 的 `label-attrs` 中的 `for` 与控件的 `id` 对应；选择、日期和时间字段的原生输入不会用 placeholder 覆盖已关联的标签。显式 `aria-label` 或 `aria-labelledby` 仍按原生无障碍名称规则优先。placeholder 只是未提供标签时的回退，不能替代清晰的字段标签。日期和时间范围字段在 FormItem 中会将表单标签关联到范围分组；仍需通过 `input-attrs` 分别提供能够区分起止端点的名称。若 `label-attrs.for` 指向其他控件，不会将该标签误关联到范围分组。 默认标签与单个范围字段关联。客户端识别到范围字段与独立输入并列时，可见标签命名整组，各字段应提供独立名称。单值 Slider 在 `for` 匹配组件 `id` 时为滑块及可选数字输入关联该标签；点击默认原生标签可聚焦未禁用的滑块；阻止标签点击默认行为可取消该聚焦。范围 Slider 的 `id` 与 `for` 匹配时，表单标签命名整个分组；仍应使用 `aria-label` 数组分别命名两个端点。 `tooltip` 提示按钮可单独聚焦，其名称不会合并到字段标签中。
+直接编辑模式下，为单个字段设置可见标签时，可将 FormItem 的 `for` 与控件的 `id` 对应；选择、日期和时间字段的原生输入不会用 placeholder 覆盖已关联的标签。显式 `aria-label` 或 `aria-labelledby` 仍按原生无障碍名称规则优先。placeholder 只是未提供标签时的回退，不能替代清晰的字段标签。日期和时间范围字段在 FormItem 中会将表单标签关联到范围分组；组件提供本地化的起止名称。若 `for` 指向其他控件，不会将该标签误关联到范围分组。 默认标签与单个范围字段关联。客户端识别到范围字段与独立输入并列时，可见标签命名整组，各字段应提供独立名称。单值 Slider 在 `for` 匹配组件 `id` 时为滑块及可选数字输入关联该标签；点击默认原生标签可聚焦未禁用的滑块；阻止标签点击默认行为可取消该聚焦。范围 Slider 的 `id` 与 `for` 匹配时，表单标签命名整个分组；仍应使用 `aria-label` 数组分别命名两个端点。 `tooltip` 提示按钮可单独聚焦，其名称不会合并到字段标签中。
 
 ## 基础示例
 
@@ -28761,18 +28794,17 @@ const model = reactive({ name: '', notes: '' })
       required
       show-colon
       tooltip="名称将展示在个人主页。"
-      :label-attrs="{ for: `${demoId}-name` }"
+      :for="`${demoId}-name`"
     >
       <mp-input :id="`${demoId}-name`" v-model="model.name" placeholder="输入公开名称" />
     </mp-form-item>
     <mp-form-item
       field="notes"
-      label="备注"
       label-component="div"
-      :label-attrs="{ id: `${demoId}-notes-label` }"
       :content-flex="false"
       content-class="decoration-grid"
     >
+    <template #label><span :id="`${demoId}-notes-label`">备注</span></template>
       <mp-input v-model="model.notes" :aria-labelledby="`${demoId}-notes-label`" placeholder="支持自定义内容布局" />
       <small>content-flex=false 后由业务自行布局。</small>
     </mp-form-item>
@@ -29081,10 +29113,11 @@ const contactLabelId = useId()
 </script>
 
 <template>
-  <mp-form-item label="Contact" label-component="span" :label-attrs="{ id: contactLabelId }">
+  <mp-form-item label-component="span">
+    <template #label><span :id="contactLabelId">联系方式</span></template>
     <div role="group" :aria-labelledby="contactLabelId">
-      <mp-input aria-label="Email" />
-      <input aria-label="Phone" />
+      <mp-input aria-label="邮箱" />
+      <input aria-label="电话" />
     </div>
   </mp-form-item>
 </template>
@@ -29670,7 +29703,7 @@ function reset() {
       <mp-form-item
         field="source"
         label="源代码"
-        :label-attrs="{ for: id + '-source' }"
+        :for="id + '-source'"
         :rules="sourceRules"
         :validate-trigger="[]"
         feedback
@@ -29680,7 +29713,7 @@ function reset() {
       <mp-form-item
         field="confirmation"
         label="确认代码"
-        :label-attrs="{ for: id + '-confirmation' }"
+        :for="id + '-confirmation'"
         :rules="confirmationRules"
         :validate-trigger="[]"
         feedback
@@ -30121,7 +30154,7 @@ onDeactivated(cleanup)
       <mp-form-item
         field="name"
         label="用户名"
-        :label-attrs="{ for: id + '-name' }"
+        :for="id + '-name'"
         :rules="nameRules"
         :validate-trigger="[]"
         feedback
@@ -30131,7 +30164,7 @@ onDeactivated(cleanup)
       <mp-form-item
         field="code"
         label="代码"
-        :label-attrs="{ for: id + '-code' }"
+        :for="id + '-code'"
         :rules="codeRules"
         :validate-trigger="[]"
         feedback
@@ -30302,7 +30335,7 @@ Example source: src/form/example/demos/async-race.vue
         v-if="mounted"
         field="name"
         label="用户名"
-        :label-attrs="{ for: demoId }"
+        :for="demoId"
         :rules="rules"
         :validate-trigger="[]"
         feedback
@@ -30520,7 +30553,7 @@ onDeactivated(cleanup)
       submit again to validate the new input.
     </p>
     <mp-form :model="model" edit-mode="direct" @submit="submitted">
-      <mp-form-item field="name" label="Name" :label-attrs="{ for: id }" :rules="rules" :validate-trigger="[]" feedback>
+      <mp-form-item field="name" label="Name" :for="id" :rules="rules" :validate-trigger="[]" feedback>
         <mp-input :id="id" v-model="model.name" edit-mode="direct" />
       </mp-form-item>
       <mp-space wrap>
@@ -30579,7 +30612,7 @@ function submitted(data) {
       <mp-form-item
         :field="field"
         :label="field ? 'Field ' + field.toUpperCase() : 'Unbound'"
-        :label-attrs="{ for: id }"
+        :for="id"
         required
         feedback
         :validate-trigger="[]"
@@ -31213,7 +31246,8 @@ Form / FormItem 通过 `empty-values` 提供空值识别策略；字段自己的
 | `tooltip`           | 标签提示；支持悬停、键盘聚焦和触摸点击                                                                  | _string_                                               | `-`              |
 | `show-colon`        | 标签后显示冒号                                                                                          | _boolean_                                              | `false`          |
 | `label-component`   | 标签原生元素名                                                                                          | _string_                                               | `'label'`        |
-| `label-attrs`       | 标签原生属性；for 应指向控件的真实 id                                                                   | _HTMLAttributes & Record<string, unknown>_             | `-`              |
+
+
 | `content-class`     | 内容容器 class                                                                                          | _string \| array \| object_                            | `-`              |
 | `content-flex`      | 内容层启用 flex；业务 Grid 布局可关闭                                                                   | _boolean_                                              | `true`           |
 | `layout`            | 布局方式，可选值为 `vertical` `horizontal` `inline`；未传时继承 `Form.layout`                           | _'vertical' \| 'horizontal' \| 'inline'_               | `-`              |
@@ -35524,7 +35558,6 @@ Maple 使用 edit-mode="popup" 点击值区域打开编辑面板；direct 直接
 | clearable | 是否可清除；有值且可编辑时清除图标常驻显示 | `boolean` | `false` |
 | model-event | 模型通知时机；change 始终表示提交 | `'change' \| 'input'` | `'change'` |
 | readonly | 是否只读 | `boolean` | `false` |
-| input-attrs | 原生补充属性；受控值、状态、ARIA 范围和组件事件由组件管理 | `Record<string, unknown>` | `undefined` |
 | edit-mode | 编辑模式；继承 FormItem/Form | `direct / popup` | `undefined` |
 | read-pretty | 纯阅读展示；继承 FormItem/Form | `boolean` | `undefined` |
 | empty-values | 空值识别集合，显式配置完整替换继承值 | `readonly unknown[]` | 继承组件族策略 |
@@ -37096,7 +37129,7 @@ Example source: src/input/example/demos/group.vue
 </template>
 ```
 
-`InputGroupLabel` 的根节点为 span，用于输入框外侧的附加内容。可使用 FormItem 的 `label-attrs.for` 对应 Input 的 `id`，或使用原生 label 的 for/id 关联可见字段名；也可显式提供 `aria-label`。
+`InputGroupLabel` 的根节点为 span，用于输入框外侧的附加内容。可使用 FormItem 的 `for` 对应 Input 的 `id`，或使用原生 label 的 for/id 关联可见字段名；也可显式提供 `aria-label`。
 
 ### 组合状态继承
 
@@ -37434,7 +37467,9 @@ Example source: src/input/example/demos/native-attrs.vue
   <mp-input
     enterkeyhint="next"
     aria-label="请输入邮箱"
-    :input-attrs="{ name: 'email', autocomplete: 'off', autocapitalize: 'none' }"
+    name="email"
+    autocomplete="off"
+    autocapitalize="none"
     placeholder="请输入邮箱"
     type="email"
   />
@@ -37605,7 +37640,6 @@ InputPassword 透传 Input 的全部属性、事件和插槽。`open` 仅控制�
 | `autofocus`       | 是否自动聚焦                                               | `boolean`                                  |   `false`   |
 | `enterkeyhint`    | 移动端回车键提示                                           | `string`                                   |     `-`     |
 | `aria-label`      | 输入框无障碍标签                                           | `string`                                   |     `-`     |
-| `input-attrs`     | 透传 name 等原生属性；`autocomplete` 固定为 `off`          | `object`                                   |     `-`     |
 | `text-color`      | 文字颜色                                                   | `string`                                   |     `-`     |
 | `focus-color`     | 聚焦颜色                                                   | `string`                                   |     `-`     |
 | `blur-color`      | 失焦颜色                                                   | `string`                                   |     `-`     |
@@ -37620,7 +37654,7 @@ InputPassword 透传 Input 的全部属性、事件和插槽。`open` 仅控制�
 
 校验规则配置在 `mp-form-item` 上，详见 [Form 组件](llms/zh-CN/form.md)。
 
-`size / disabled / readonly` 按子项 → InputGroup → FormItem/Form → 库默认值继承，五种尺寸均完整支持。`hint` 默认关闭，可显式开启；有外置标签时关闭。`name / id / aria-* / data-*` 直接透传原生 input；`class / style` 留在外壳。`input-attrs` 不能覆盖受控值、类型、禁用、只读和长度策略。
+`size / disabled / readonly` 按子项 → InputGroup → FormItem/Form → 库默认值继承，五种尺寸均完整支持。`hint` 默认关闭，可显式开启；有外置标签时关闭。`name / id / aria-* / data-*` 直接透传原生 input；`class / style` 留在外壳。原生属性 不能覆盖受控值、类型、禁用、只读和长度策略。
 
 ### Input Methods
 
@@ -45277,9 +45311,9 @@ Dialog、Message 或 Cedar Drawer 在首屏打开并使用默认挂载目标 `bo
 
 ## 构建工具兼容范围
 
-Cedar / Maple 暂不承诺兼容 Webpack 4，也不提供该工具链的持续兼容验证。ESM 产物保留 `import` / `export`，其中也可能包含可选链（`?.`）和空值合并（`??`）等现代 JavaScript 语法；ESM 模块格式不等于 ES5 语法兼容。
+Maple 的 ui-vue、shared-vue 和 use-vue 以 ES2019 为 JavaScript 发布目标；可选链（`?.`）与空值合并（`??`）在发布前转译。ESM 入口保留 `import` / `export`。
 
-Webpack 4 无法直接解析 `?.` / `??`。如需接入，由使用方将组件库及相关依赖纳入 Babel 转译范围，并在自己的工程中验证。浏览器兼容范围与构建工具的解析能力是两个独立条件。
+Webpack 4 项目仍需在业务构建中验证第三方依赖、子路径及样式解析；使用现代语法的依赖可以通过 Babel 转译。
 
 ### Webpack 4 完整最小配置
 
@@ -45809,11 +45843,25 @@ Popover 继承 Trigger 的定位、容器、受控状态和关闭策略。默认
 | title | 标题；未提供时使用 `title` 属性 |
 | content | 正文；未提供时使用 `content` 属性 |
 
+默认插槽适用于单个原生元素，或将属性透传给触发元素的单根组件。复杂结构使用 `#reference`，将 `bindReference()` 绑定到实际接收点击和焦点的原生元素。已有描述 ID 可以传给 `bindReference` 合并。
+
+```vue
+<template>
+  <mp-popover content="保存到草稿箱">
+    <template #reference="{ bindReference }">
+      <div>
+        <button type="button" v-bind="bindReference()">保存草稿</button>
+      </div>
+    </template>
+  </mp-popover>
+</template>
+```
+
 ### Popover Methods
 
 `open()`、`close()`、`resize()`、`allowClose()`、`getReference()`、`setReference()`、`focusReference()`。
 
-触发元素通过 `aria-controls`、`aria-expanded` 与面板关联。面板为普通 group，默认不声明 aria-haspopup；通过 reference-attrs 显式设置弹出类型时，调用方需要确保与实际内容语义一致。无样式定位使用 Trigger；不提供 `defaultStyle`、`popoverClass` 或 `elevation`，自定义外观使用 Token、`content-class` 或 `content-style`。
+触发元素通过 `aria-controls`、`aria-expanded` 与面板关联。面板为普通 group，默认不声明 aria-haspopup；在触发元素上显式设置弹出类型时，调用方需要确保与实际内容语义一致。无样式定位使用 Trigger；不提供 `defaultStyle`、`popoverClass` 或 `elevation`，自定义外观使用 Token、`content-class` 或 `content-style`。
 
 ## CSS Variables
 
@@ -49566,7 +49614,7 @@ const options = [
 
 <!-- demo-config-notes:end -->
 
-两端均使用原生 radio input。Group 的 name 供原生表单提交，子项可覆盖。aria-label/input-attrs 作用于 input；组件管理的 type、checked、disabled、tabindex 不允许覆盖。图标插槽仅替换图标；#radio 替换全部可见内容，使用时须提供可访问名称。
+两端均使用原生 radio input。Group 的 name 供原生表单提交，子项可覆盖。aria-label 作用于 input；组件管理的 type、checked、disabled、tabindex 不允许覆盖。图标插槽仅替换图标；#radio 替换全部可见内容，使用时须提供可访问名称。
 
 Example source: src/radio/example/demos/native-control.vue
 
@@ -49580,7 +49628,7 @@ const value = ref<string | number | boolean | null>('email')
   <section class="native-radio-demo">
     <p>图标与原生 input 属性</p>
     <mp-radio-group v-model="value" name="channel" aria-label="通知方式">
-      <mp-radio value="email" :icon-size="24" checked-color="rebeccapurple" :input-attrs="{ id: 'radio-email' }">
+      <mp-radio value="email" :icon-size="24" checked-color="rebeccapurple" id="radio-email">
         <template #checked-icon><span aria-hidden="true">●</span></template>
         <template #unchecked-icon><span aria-hidden="true">○</span></template>
         邮件
@@ -49770,7 +49818,6 @@ onUnmounted(cleanup)
 
 原生监听的 Once / Capture / Passive 修饰符保留在 input，不会因插槽中嵌套按钮而错误触发。原生键盘监听 preventDefault() 可以阻止 Enter / Space 的组件激活及 RadioGroup 方向键导航；被取消的 Space 不留下延迟释放动作。组件仍管理 checked、disabled、输入类型及分组的 Tab 焦点规则。
 
-input-attrs 保留原生属性别名；与顶层原生属性重叠时别名优先，但不能覆盖组件管理的状态。Radio 的选中状态由原生 `checked` 属性管理，传入的 `aria-checked` 不覆盖组件状态；tabindex 继续由组件管理，组内仍遵守单一 Tab 入口。
 
 ## 使用说明
 
@@ -49780,7 +49827,6 @@ input-attrs 保留原生属性别名；与顶层原生属性重叠时别名优�
 | ------------------ | ----------- | ------------------------ | ------------------- | --------- |
 | Radio / RadioGroup | name        | 原生字段名，子项覆盖分组 | string              | undefined |
 | Radio              | aria-label  | 原生控件的无障碍名称     | string              | undefined |
-| Radio              | input-attrs | 原生 input 属性          | InputHTMLAttributes | undefined |
 
 ### 编辑与确认
 
@@ -49851,7 +49897,6 @@ uninject-group-context 在挂载时决定是否接入分组；运行中修改不
 | icon-size | 正长度；非法值诊断并回退主题 | number \| string | undefined |
 | ripple | 是否启用波纹 | boolean | true |
 | name | 原生字段名，未设置时继承 Group | string | undefined |
-| input-attrs | 原生属性别名，不能覆盖组件管理的状态 | InputHTMLAttributes | undefined |
 | aria-label | 无可见标签时的无障碍名称 | string | undefined |
 | uninject-group-context | 挂载时决定是否脱离分组，仍参与 Form | boolean | false |
 
@@ -50430,7 +50475,7 @@ Maple 使用 edit-mode="popup" 点击值区域打开编辑面板；direct 直接
 
 `read-pretty` 为独立布尔属性，与 `readonly`、`disabled` 同级；字段 > FormItem > Form 继承，显式 `false` 覆盖父级。默认 `false`。纯阅读不显示编辑器。
 
-在 FormItem 中，`label-attrs.for` 与 Rate 的 `id` 匹配时，评分控件会使用表单标签作为无障碍名称；显式 `aria-label` 或 `aria-labelledby` 优先。默认的原生标签可在点击后聚焦未禁用的评分控件；阻止标签点击默认行为可取消该聚焦。
+在 FormItem 中，`for` 与 Rate 的 `id` 匹配时，评分控件会使用表单标签作为无障碍名称；显式 `aria-label` 或 `aria-labelledby` 优先。默认的原生标签可在点击后聚焦未禁用的评分控件；阻止标签点击默认行为可取消该聚焦。
 
 ## API
 
@@ -53081,7 +53126,7 @@ const disabledValue = ref('Disabled')
 
 活动关键词输入独占配置的 id；外侧参照和关闭后缓存的输入使用不同内部 id，并退出辅助技术和 Tab 顺序。可见 label 关联对应输入，ariaLabel 优先于标签文案；字段选择器提供字段选择语义，关键词输入使用独立名称。
 
-原生 FormData 始终由外侧参照输入提供一份 name/value；弹层编辑器即时更新同一模型，不重复提交 name。需要弹层参与 HTML 必填等约束校验时，请给 form 设置 id，并用 inputAttrs.form 显式关联。关闭时编辑器释放表单校验归属，缓存输入不会拦截后续提交。
+原生 FormData 始终由外侧参照输入提供一份 name/value；弹层编辑器即时更新同一模型，不重复提交 name。需要弹层参与 HTML 必填等约束校验时，请给 form 设置 id，并用 `form` 显式关联。关闭时编辑器释放表单校验归属，缓存输入不会拦截后续提交。
 
 popup 中输入即时更新 v-model；cancel 结束历史界面，业务负责取消自己的请求。非空 recent-searches 才会打开历史界面，切换为阅读模式会释放历史状态。loading 由业务控制，编辑仍可用，重复搜索被阻止；普通 search/change 通知返回的 Promise 不控制等待。
 
@@ -53125,7 +53170,7 @@ function submit() {
         :recent-searches="['report', 'invoice']"
         :loading="waiting"
         :loading-mode="loadingMode"
-        :input-attrs="{
+        v-bind="{
           id: inputId,
           name: 'keyword',
           form: formId,
@@ -53208,7 +53253,6 @@ function submit() {
 | `text-color` | 关键词文字颜色 | `string` | `undefined` |
 | `focus-color` | 聚焦提示和支持的边框颜色 | `string` | `undefined` |
 | `blur-color` | 未聚焦提示颜色 | `string` | `undefined` |
-| `input-attrs` | 原生输入属性；活动编辑器身份和单份表单提交由组件管理 | `Record<string, unknown>` | `undefined` |
 | `error` | 错误状态；继承 FormItem | `boolean` | `undefined` |
 | `empty-value` | 清空输出；省略为空字符串，支持 null 或工厂 | `string \| null \| (() => string \| null)` | `undefined` |
 
@@ -53290,7 +53334,7 @@ function submit() {
 
 ### Input 属性透传
 
-inputAttrs 的原生 name、form、ARIA 和数据属性按编辑器归属传递；autocomplete 沿用 Input 的 off 策略。组件管理 id、name、tabindex、aria-hidden 和等待状态，保证活动输入和缓存输入不争用原生身份。
+顶层传入的原生 name、form、ARIA 和数据属性按编辑器归属传递；autocomplete 沿用 Input 的 off 策略。组件管理 id、name、tabindex、aria-hidden 和等待状态，保证活动输入和缓存输入不争用原生身份。
 
 ## CSS Variables
 
@@ -56068,7 +56112,7 @@ Example source: src/form/example/demos/async-race.vue
         v-if="mounted"
         field="name"
         label="用户名"
-        :label-attrs="{ for: demoId }"
+        :for="demoId"
         :rules="rules"
         :validate-trigger="[]"
         feedback
@@ -65959,20 +66003,28 @@ function fill() {
       <mp-textarea
         v-model="boundedContent"
         :auto-size="{ minRows: 2, maxRows }"
-        :textarea-attrs="{
-          'aria-label': '限制行数：' + box,
-          style: {
-            boxSizing: box,
-            lineHeight: '20px',
-            padding: '4px',
-            borderStyle: 'solid',
-            borderWidth: '1px 2px 3px 4px',
-          },
-        }"
+        :aria-label="'限制行数：' + box"
+        :class="box"
       />
     </template>
   </mp-space>
 </template>
+
+<style scoped>
+.border-box :deep(textarea),
+.content-box :deep(textarea) {
+  line-height: 20px;
+  padding: 4px;
+  border: solid;
+  border-width: 1px 2px 3px 4px;
+}
+.border-box :deep(textarea) {
+  box-sizing: border-box;
+}
+.content-box :deep(textarea) {
+  box-sizing: content-box;
+}
+</style>
 ```
 
 ### 主体与事件契约
@@ -66158,7 +66210,6 @@ FormItem 先校验候选值，失败时保持编辑；通过后再执行 before-
 | rows | 原生正整数行数，支持数字字符串；非法值提示并恢复原生默认行数，实际高度仍受主题约束 | `string \| number` | 原生默认 `2` |
 | resize | 允许纵向调整高度；有效自动高度期间忽略 | `boolean` | `false` |
 | auto-size | 自动高度；行高预算须为正有限数，且 minRows 不大于 maxRows；非法配置提示并关闭测量 | `boolean \| { minRows?: number; maxRows?: number }` | `false` |
-| textarea-attrs | 原生 textarea 补充属性；不能覆盖受控值、状态、行数、长度策略或组件事件 | `Record<string, unknown>` | `undefined` |
 | edit-mode | 编辑模式；继承 FormItem/Form | `direct / popup` | `undefined` |
 | read-pretty | 纯阅读展示；继承 FormItem/Form | `boolean` | `undefined` |
 | empty-values | 空值识别集合；显式配置完整覆盖继承值 | `readonly unknown[]` | 继承组件族策略 |
@@ -66855,8 +66906,20 @@ const times = ref(['09:00:00', '18:00:00'])
 <template>
   <div class="grouping-example">
     <div>
-      <mp-button size="sm" :variant="grouping === 'endpoint' ? 'tonal' : 'text'" :aria-pressed="grouping === 'endpoint'" @click="grouping = 'endpoint'">按起止</mp-button>
-      <mp-button size="sm" :variant="grouping === 'part' ? 'tonal' : 'text'" :aria-pressed="grouping === 'part'" @click="grouping = 'part'">双组时间列</mp-button>
+      <mp-button
+        size="sm"
+        :variant="grouping === 'endpoint' ? 'tonal' : 'text'"
+        :aria-pressed="grouping === 'endpoint'"
+        @click="grouping = 'endpoint'"
+        >按起止</mp-button
+      >
+      <mp-button
+        size="sm"
+        :variant="grouping === 'part' ? 'tonal' : 'text'"
+        :aria-pressed="grouping === 'part'"
+        @click="grouping = 'part'"
+        >双组时间列</mp-button
+      >
     </div>
     <mp-time-range v-model="times" :range-grouping="grouping" />
     <mp-time-range-picker v-model="times" :range-grouping="grouping" />
@@ -66864,7 +66927,12 @@ const times = ref(['09:00:00', '18:00:00'])
 </template>
 
 <style scoped>
-.grouping-example { display: grid; justify-items: start; gap: 12px; max-width: 100%; }
+.grouping-example {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  max-width: 100%;
+}
 </style>
 ```
 
@@ -67697,13 +67765,13 @@ open/defaultOpen、disabled、trigger、closeOnClickReference、preventFocus 和
 
 ### TimeRange Props
 
-`input-attrs` 作用于两个直接输入框。例如 `:input-attrs="[{ 'aria-label': '出发' }, { 'aria-label': '返回' }]"` 可分别命名起止输入。值、禁用、只读、占位符、角色和弹层状态由组件管理；公共描述、单项描述和表单错误会合并到对应输入中；组件报错时优先标记无效，否则保留单项 `aria-invalid`。`RangeInputAttributes` 从组件子入口及库根入口导出，包含原生属性和 `Once` 事件类型。
+使用 `:placeholder="['开始', '结束']"` 分别设置两端的占位文本。
 
-当 FormItem 的 `label-attrs.for` 明确指向其中一个输入时，未单独命名的起止输入会使用表单标签和本地化的起止名称；`input-attrs` 或字段上的显式无障碍名称优先。旧自定义语言包可提供 `fieldPresentation.rangeStart` 和 `fieldPresentation.rangeEnd`；缺少时回退原日期或时间起止文案。
+当 FormItem 的 `for` 明确指向其中一个输入时，未单独命名的起止输入会使用表单标签和本地化的起止名称；字段上的显式无障碍名称优先。旧自定义语言包可提供 `fieldPresentation.rangeStart` 和 `fieldPresentation.rangeEnd`；缺少时回退原日期或时间起止文案。
 
 | 参数 | 说明 | 类型 | 缺省说明 |
 | --- | --- | --- | --- |
-| `range-grouping` | `endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。 | `endpoint \| part` | — |
+| `range-grouping` | `endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。 | `endpoint \| part` | `part` |
 | `before-commit` | 显式字段保存守卫，使用 payload、done、context | `BeforeFieldCommit` | `undefined` |
 | `blur-color` | 失焦时的颜色 | `string` | 主题缺省 |
 | `clearable` | 允许清除；不会绕过禁用、只读或等待状态 | `boolean` | `false` |
@@ -67724,7 +67792,7 @@ open/defaultOpen、disabled、trigger、closeOnClickReference、preventFocus 和
 | `hide-disabled-options` | 隐藏禁用时间选项；时钟保留刻度位置 | `boolean` | `false` |
 | `hint` | 浮动占位提示；存在 Form 外置标签时不浮动 | `boolean` | `false` |
 | `input-editable` | 允许手输；不影响面板选择入口 | `boolean` | `false` |
-| `input-attrs` | 按顺序设置起点、终点原生输入属性；单项名称优先于公共名称 | `RangeInputAttributes[]` | `undefined` |
+
 | `line` | 显示外壳边框或底线 | `boolean` | `true` |
 | `loading` | 手动加载反馈，不从事件返回值推导 | `boolean` | `false` |
 | `loading-mode` | 字段加载展示模式 | `default \| line` | `default` |
@@ -67761,7 +67829,7 @@ open/defaultOpen、disabled、trigger、closeOnClickReference、preventFocus 和
 
 | 参数 | 说明 | 类型 | 缺省说明 |
 | --- | --- | --- | --- |
-| `range-grouping` | `endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。 | `endpoint \| part` | — |
+| `range-grouping` | `endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。 | `endpoint \| part` | `part` |
 | `default-value` | 非受控初始值，仅创建时读取 | `TimeValue[]` | `undefined` |
 | `disable-confirm` | 有效选择后立即提交；字段还请求关闭 | `boolean` | `false` |
 | `disabled` | 禁用面板选择和确认 | `boolean` | `false` |
@@ -70770,11 +70838,25 @@ Tooltip 继承 Trigger 的定位、容器、受控状态和关闭策略。默认
 | default | 触发元素 |
 | content | 提示内容；未提供时使用 `content` 属性 |
 
+默认插槽适用于单个原生元素，或将属性透传给触发元素的单根组件。复杂结构使用 `#reference`，将 `bindReference()` 绑定到实际接收点击和焦点的原生元素。已有描述 ID 可以传给 `bindReference` 合并。
+
+```vue
+<template>
+  <mp-tooltip content="保存到草稿箱">
+    <template #reference="{ bindReference }">
+      <div>
+        <button type="button" v-bind="bindReference()">保存草稿</button>
+      </div>
+    </template>
+  </mp-tooltip>
+</template>
+```
+
 ### Tooltip Methods
 
 `open()`、`close()`、`resize()`、`allowClose()`、`getReference()`、`setReference()`、`focusReference()`。
 
-内容具有 `role="tooltip"`，打开时通过 `aria-describedby` 与实际触发元素关联，并与原有描述及 reference-attrs 中的描述合并去重；关闭、更换引用或卸载时移除提示 ID 并保留原有描述。两端独立保存同一份实现，不提供 `backgroundColor` 或布尔 `xs` 兼容入口。
+内容具有 `role="tooltip"`，打开时通过 `aria-describedby` 与实际触发元素关联，并与原有描述合并去重；关闭、更换引用或卸载时移除提示 ID 并保留原有描述。两端独立保存同一份实现，不提供 `backgroundColor` 或布尔 `xs` 兼容入口。
 
 ## CSS Variables
 
@@ -71065,7 +71147,6 @@ placement 是首选方位，auto-fit-position 默认 true 时最终方位可能�
 | `duration` | 动画时长 | _number \| object_ | `-` |
 | `auto-fit-transform-origin` | 根据最终方位设置动画原点 | _boolean_ | `false` |
 | `opened-class` | 打开时合并给默认插槽的首个节点；外部 reference 不添加该类 | _string \| array \| object_ | `-` |
-| `reference-attrs` | 写入实际参考元素的属性，或接收 open 的函数；属性撤销、引用替换或卸载时恢复原属性 | _TriggerReferenceAttrs \| ((open: boolean) => TriggerReferenceAttrs)_ | `-` |
 | `popup-class` | 定位层自定义类名 | `ClassName` | `-` |
 | `popup-style` | 定位层的自定义样式 | `CSSProperties` | `-` |
 | `content-class` | 内容层的自定义类名 | `ClassName` | `-` |
@@ -71083,6 +71164,21 @@ placement 是首选方位，auto-fit-position 默认 true 时最终方位可能�
 
 默认插槽提供参考节点，`content` 提供浮层内容。Expose：`open()`、`close()`、`resize()`、`allowClose()`、`getReference()`、`setReference()`、`focusReference()`、`isTopLayer()`。
 
+默认插槽适用于单个原生元素，或将属性透传给触发元素的单根组件。复杂结构使用 `#reference`，将 `bindReference()` 绑定到实际接收点击和焦点的原生元素。已有描述 ID 可以传给 `bindReference` 合并。
+
+```vue
+<template>
+  <mp-trigger>
+    <template #reference="{ bindReference }">
+      <div>
+        <button type="button" v-bind="bindReference()">保存草稿</button>
+      </div>
+    </template>
+    <template #content>保存到草稿箱</template>
+  </mp-trigger>
+</template>
+```
+
 ### 可访问性
 
 `trigger="focus"` 支持键盘聚焦，Escape 只关闭最上层浮层。Trigger 不自行决定业务 `role` 和 aria 关系，上层语义组件负责补充。
@@ -71093,9 +71189,7 @@ placement 是首选方位，auto-fit-position 默认 true 时最终方位可能�
 
 `click`、`mouseenter`、`mouseleave`、`focusin`、`focusout`、`contextmenu` 的原生监听器和 `.once`、`.capture`、`.passive` 均绑定到实际参考元素，不会落到浮层。`.once` 按原生元素的监听生命周期执行；更新回调不重新启用已消费的监听，换参考元素或移除后重加监听才开始新的周期。停用和卸载会解绑。普通监听器只通知，返回 Promise 不驱动打开或加载，异常进入 Vue 的事件错误处理链。
 
-`reference-attrs` 的 `aria-describedby` 与参考元素已有描述 ID 合并去重；清理或更换引用时恢复原始属性。
 
-默认插槽中的参考元素在服务端渲染时就会带上传入的 `aria-*` 和 `data-*` 属性。插槽传入组件时，属性作用于组件渲染出的首个元素。已有的 `aria-describedby` 会与 Trigger 提供的描述 ID 合并；切换参考元素时保留业务自己的 ID。指定外部参考元素时，客户端挂载后将属性写入该元素。
 
 多个 Trigger 共用同一元素时，描述 ID 会合并。卸载其中一个会移除它独有的 ID；最后一个卸载后恢复业务侧最新写入的属性值。
 

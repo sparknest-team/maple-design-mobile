@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/JetBrains/web-types/master/schema/web-types.json",
   "framework": "vue",
-  "version": "1.5.2",
+  "version": "1.6.0",
   "name": "Maple Design Mobile",
   "contributions": {
     "html": {
@@ -683,15 +683,6 @@
               "default": "—",
               "value": {
                 "type": "`(value: string, maxLength: number) => string`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "input-attrs",
-              "description": "原生 input 属性，combobox 状态由组件维护",
-              "default": "—",
-              "value": {
-                "type": "`Record<string, unknown>`",
                 "kind": "expression"
               }
             },
@@ -3421,6 +3412,15 @@
               }
             },
             {
+              "name": "shortcuts",
+              "description": "点击闪电按钮展开的快捷项",
+              "default": "—",
+              "value": {
+                "type": "`DateShortcut[]`",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "date-picker-props",
               "description": "日期面板展示选项，根拥有模型、规则和类型",
               "default": "{}",
@@ -4071,7 +4071,7 @@
             },
             {
               "name": "time-fields",
-              "description": "滚轮列及顺序；显式列表决定可见列，不改格式或模型",
+              "description": "详细时间滚轮的列及顺序，日历右侧仍为单列半小时时刻",
               "default": "按格式推导",
               "value": {
                 "type": "`readonly TimePickerField[]`<br>`TimePickerField: 'hour' | 'minute' | 'second'`",
@@ -4089,8 +4089,8 @@
             },
             {
               "name": "range-grouping",
-              "description": "日期和日期时间范围分组。endpoint 按开始和结束分别编辑日期与时间。part 在同一日历依次选起止日期，在同一时间面板编辑两端。带时间时省略此属性可在面板内切换分组。",
-              "default": "—",
+              "description": "日期和日期时间范围分组。endpoint 按开始和结束分别编辑日期与时间。part 在同一日历依次选起止日期，在同一时间面板编辑两端。默认使用 `part`，只有 `endpoint` 显示顶部起止切换栏。",
+              "default": "part",
               "value": {
                 "type": "`endpoint | part`",
                 "kind": "expression"
@@ -6530,15 +6530,6 @@
               }
             },
             {
-              "name": "input-attrs",
-              "description": "透传 name 等原生属性；`autocomplete` 固定为 `off`",
-              "default": "-",
-              "value": {
-                "type": "`object`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "text-color",
               "description": "文字颜色",
               "default": "-",
@@ -6924,15 +6915,6 @@
               "default": "false",
               "value": {
                 "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "input-attrs",
-              "description": "原生补充属性；受控值、状态、ARIA 范围和组件事件由组件管理",
-              "default": "undefined",
-              "value": {
-                "type": "`Record<string, unknown>`",
                 "kind": "expression"
               }
             },
@@ -11068,15 +11050,6 @@
               }
             },
             {
-              "name": "input-attrs",
-              "description": "原生属性别名，不能覆盖组件管理的状态",
-              "default": "undefined",
-              "value": {
-                "type": "InputHTMLAttributes",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "aria-label",
               "description": "无可见标签时的无障碍名称",
               "default": "undefined",
@@ -11874,15 +11847,6 @@
               "default": "undefined",
               "value": {
                 "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "input-attrs",
-              "description": "原生输入属性；活动编辑器身份和单份表单提交由组件管理",
-              "default": "undefined",
-              "value": {
-                "type": "`Record<string, unknown>`",
                 "kind": "expression"
               }
             },
@@ -15427,15 +15391,6 @@
               }
             },
             {
-              "name": "textarea-attrs",
-              "description": "原生 textarea 补充属性；不能覆盖受控值、状态、行数、长度策略或组件事件",
-              "default": "undefined",
-              "value": {
-                "type": "`Record<string, unknown>`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "edit-mode",
               "description": "编辑模式；继承 FormItem/Form",
               "default": "undefined",
@@ -16019,7 +15974,7 @@
             {
               "name": "range-grouping",
               "description": "`endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。",
-              "default": "—",
+              "default": "part",
               "value": {
                 "type": "`endpoint | part`",
                 "kind": "expression"
@@ -16202,240 +16157,6 @@
               "default": "false",
               "value": {
                 "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "input-attrs",
-              "description": "按顺序设置起点、终点原生输入属性；单项名称优先于公共名称",
-              "default": "undefined",
-              "value": {
-                "type": "`RangeInputAttributes[]`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "line",
-              "description": "显示外壳边框或底线",
-              "default": "true",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "loading",
-              "description": "手动加载反馈，不从事件返回值推导",
-              "default": "false",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "loading-mode",
-              "description": "字段加载展示模式",
-              "default": "default",
-              "value": {
-                "type": "`default | line`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "max",
-              "description": "最大可选钟点，HH:mm 或 HH:mm:ss，包含端点",
-              "default": "undefined",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "min",
-              "description": "最小可选钟点，HH:mm 或 HH:mm:ss，包含端点",
-              "default": "undefined",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "model-value",
-              "description": "外部值；数值和 Date 保留原值，正常提交输出格式化字符串",
-              "default": "undefined",
-              "value": {
-                "type": "`TimeRangeModelValue`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "open",
-              "description": "受控编辑层开关",
-              "default": "undefined",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "open-trigger-target",
-              "description": "点击整个字段或仅图标打开；不限制键盘打开",
-              "default": "field",
-              "value": {
-                "type": "`field | icon`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "panel-type",
-              "description": "移动范围字段的面板形态",
-              "default": "picker",
-              "value": {
-                "type": "`picker`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "picker-props",
-              "description": "滚轮展示配置，不能覆盖拥有者模型和规则",
-              "default": "{}",
-              "value": {
-                "type": "`TimeWheelPresentationProps`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "placeholder",
-              "description": "占位文字；范围可使用起止数组",
-              "default": "undefined",
-              "value": {
-                "type": "`string | string[]`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "popup-container",
-              "description": "编辑层挂载容器，false 保持原位",
-              "default": "共享容器缺省",
-              "value": {
-                "type": "`PopupContainer`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "popup-props",
-              "description": "浮层展示配置，不接管模型、状态和事件",
-              "default": "{}",
-              "value": {
-                "type": "`TimePopupPresentationProps`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "read-pretty",
-              "description": "纯阅读展示，不渲染编辑器；独立于 readonly",
-              "default": "继承，最终 false",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "readonly",
-              "description": "只读；字段可聚焦复制，不改值或展开编辑",
-              "default": "继承，最终 false",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "separator",
-              "description": "范围起止之间的分隔文字，允许空串",
-              "default": " ~ ",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "show-next-day",
-              "description": "仅范围：允许结束早于开始并显示次日，不交换起止",
-              "default": "false",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "show-now-button",
-              "description": "显示此刻操作，只改草稿并要求确认",
-              "default": "true",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "size",
-              "description": "五档尺寸；字段遵循表单继承",
-              "default": "继承，最终 md",
-              "value": {
-                "type": "`ComponentSize`<br>`'xs' | 'sm' | 'md' | 'lg' | 'xl'`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "step",
-              "description": "以 0 点为起点的时分秒步长，无效步长回退为 1",
-              "default": "有效步长均 1",
-              "value": {
-                "type": "`TimeStep`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "text-color",
-              "description": "内容文字颜色",
-              "default": "主题缺省",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "time-fields",
-              "description": "滚轮列及顺序；显式列表决定可见列，不改格式或模型",
-              "default": "按格式推导",
-              "value": {
-                "type": "`readonly TimePickerField[]`<br>`TimePickerField: 'hour' | 'minute' | 'second'`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "time-range-picker-props",
-              "description": "范围面板展示配置，根拥有模型、规则和状态",
-              "default": "{}",
-              "value": {
-                "type": "`TimePanelPresentationProps`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "use12-hours",
-              "description": "十二小时面板；小时禁用回调仍用 0–23",
-              "default": "false",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "variant",
-              "description": "字段外观",
-              "default": "outline",
-              "value": {
-                "type": "`filled | outline | standard`",
                 "kind": "expression"
               }
             }
@@ -16945,15 +16666,6 @@
               "default": "-",
               "value": {
                 "type": "string | array | object",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "reference-attrs",
-              "description": "写入实际参考元素的属性，或接收 open 的函数；属性撤销、引用替换或卸载时恢复原属性",
-              "default": "-",
-              "value": {
-                "type": "TriggerReferenceAttrs | ((open: boolean) => TriggerReferenceAttrs)",
                 "kind": "expression"
               }
             },

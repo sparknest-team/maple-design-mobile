@@ -372,7 +372,6 @@ export default defineComponent({
     )
 
     const mergedInputAttrs = computed(() => ({
-      ...props.inputAttrs,
       role: 'combobox',
       'aria-autocomplete': 'list',
       'aria-busy': loading.value || undefined,
@@ -416,7 +415,7 @@ export default defineComponent({
         showWordLimit={props.showWordLimit}
         wordLength={props.wordLength}
         wordSlice={props.wordSlice}
-        inputAttrs={mergedInputAttrs.value}
+        {...mergedInputAttrs.value}
         v-slots={{
           prefix: slots.prefix,
           suffix: slots.suffix,

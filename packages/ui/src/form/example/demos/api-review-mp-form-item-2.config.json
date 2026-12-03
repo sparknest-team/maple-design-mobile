@@ -36,14 +36,6 @@
       "kind": "string"
     },
     {
-      "name": "label-attrs",
-      "description": "标签原生属性；for 应指向控件的真实 id",
-      "type": "HTMLAttributes & Record<string, unknown>",
-      "defaultValue": "-",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
       "name": "content-class",
       "description": "内容容器 class",
       "type": "string | array | object",

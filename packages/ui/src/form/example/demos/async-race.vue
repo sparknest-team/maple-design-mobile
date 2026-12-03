@@ -6,7 +6,7 @@
         v-if="mounted"
         field="name"
         label="用户名"
-        :label-attrs="{ for: demoId }"
+        :for="demoId"
         :rules="rules"
         :validate-trigger="[]"
         feedback

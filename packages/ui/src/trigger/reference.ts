@@ -107,7 +107,6 @@ export function bindTriggerEvents(
   return () => listen('removeEventListener')
 }
 
-export const referenceSsrMarker = 'data-design-ui-trigger-ssr'
 const semanticAttribute = /^(?:aria|data)-[a-z0-9_.:-]+$/
 
 export type Reference = string | TriggerElement
@@ -115,7 +114,6 @@ export type Reference = string | TriggerElement
 /** Keep semantic attributes on the actual reference, including external references. */
 export function useTriggerReferenceAttrs(
   element: Readonly<Ref<TriggerElement | undefined>>,
-  slotElement: Readonly<Ref<TriggerElement | undefined>>,
   attrs: Readonly<Ref<TriggerReferenceAttrs>>,
 ) {
   // A hydrated reference already carries the server contribution. Keep the authored
@@ -124,7 +122,14 @@ export function useTriggerReferenceAttrs(
   const directive: ObjectDirective<TriggerElement, ReferenceBaseline> = {
     getSSRProps: ({ value }) => Object.fromEntries([...value].map(([name, entry]) => [name, entry.rendered])),
     created(element, binding) {
-      baselines.set(element, binding.value)
+      const baseline = new Map(binding.value)
+      for (const [name, entry] of baseline) {
+        const native = element.getAttribute(name)
+        if (native !== null && native !== entry.rendered) {
+          baseline.set(name, { ...entry, original: native })
+        }
+      }
+      baselines.set(element, baseline)
     },
     updated(target, binding) {
       if (target !== appliedElement) {
@@ -147,69 +152,25 @@ export function useTriggerReferenceAttrs(
   }
   function synchronize() {
     const target = element.value
-    const next = attrs.value
-    const active = target && Object.values(next).some((value) => value != null)
-    if (!active || target !== appliedElement) {
+    if (target !== appliedElement) {
       restore()
     }
-    if (!target || !active) {
+    if (!target) {
+      return
+    }
+    const next = attrs.value
+    if (!Object.values(next).some((value) => value != null)) {
+      restore()
       return
     }
     appliedElement = target
     ownership ??= referenceOwnership(target)
-    let baseline = baselines.get(target)
-    for (let marker = referenceSsrMarker; target === slotElement.value; marker += '-') {
-      const encoded = target.getAttribute(marker)
-      if (encoded === null) {
-        break
-      }
-      try {
-        const entries: unknown = JSON.parse(encoded)
-        if (
-          Array.isArray(entries) &&
-          entries.every(
-            (row) =>
-              Array.isArray(row) &&
-              row.length === 3 &&
-              typeof row[0] === 'string' &&
-              semanticAttribute.test(row[0]) &&
-              (row[1] === null || typeof row[1] === 'string') &&
-              typeof row[2] === 'string',
-          )
-        ) {
-          const remaining: [string, string | null, string][] = []
-          baseline = new Map(baseline)
-          for (const row of entries) {
-            const [name, original, rendered] = row
-            if (next[name] == null) {
-              remaining.push(row)
-              continue
-            }
-            const native = baseline.get(name)
-            baseline.set(name, {
-              original: native && native.rendered === original ? native.original : original,
-              rendered,
-            })
-          }
-          if (remaining.length < entries.length) {
-            if (remaining.length) {
-              target.setAttribute(marker, JSON.stringify(remaining))
-            } else {
-              target.removeAttribute(marker)
-            }
-          }
-          break
-        }
-      } catch {
-        /* A caller may also have supplied an ordinary data attribute. */
-      }
-    }
-    ownership.update(owner, next, baseline)
+    ownership.update(owner, next, baselines.get(target))
     baselines.delete(target)
   }
   // Register even a short-lived hydrated node before the caller can replace it.
   watch(element, synchronize, { immediate: true, flush: 'sync' })
-  watch(attrs, synchronize, { flush: 'post' })
+  watch(() => element.value && attrs.value, synchronize, { flush: 'post' })
 
   onBeforeUnmount(restore)
   onDeactivated(restore)

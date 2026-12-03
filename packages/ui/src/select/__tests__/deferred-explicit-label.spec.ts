@@ -13,7 +13,7 @@ test('explicit label follows the deferred select through open and close', async 
     props: { model: { value: null } },
     slots: {
       default: () =>
-        h(FormItem, { field: 'value', label: 'Choose item', labelAttrs: { for: id.value } }, () =>
+        h(FormItem, { field: 'value', label: 'Choose item', for: id.value }, () =>
           h(Select, {
             id: id.value,
             editMode: 'popup',

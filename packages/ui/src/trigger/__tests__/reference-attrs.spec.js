@@ -1,7 +1,7 @@
 import { h, nextTick } from 'vue'
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, test } from 'vitest'
-import Trigger from '..'
+import { SemanticTrigger as Trigger } from '../trigger'
 
 const wrappers = []
 afterEach(() => wrappers.splice(0).forEach((wrapper) => wrapper.unmount()))

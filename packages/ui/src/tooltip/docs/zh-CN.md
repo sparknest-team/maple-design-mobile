@@ -149,11 +149,25 @@ Tooltip 继承 Trigger 的定位、容器、受控状态和关闭策略。默认
 | default | 触发元素 |
 | content | 提示内容；未提供时使用 `content` 属性 |
 
+默认插槽适用于单个原生元素，或将属性透传给触发元素的单根组件。复杂结构使用 `#reference`，将 `bindReference()` 绑定到实际接收点击和焦点的原生元素。已有描述 ID 可以传给 `bindReference` 合并。
+
+```vue
+<template>
+  <mp-tooltip content="保存到草稿箱">
+    <template #reference="{ bindReference }">
+      <div>
+        <button type="button" v-bind="bindReference()">保存草稿</button>
+      </div>
+    </template>
+  </mp-tooltip>
+</template>
+```
+
 ### Tooltip Methods
 
 `open()`、`close()`、`resize()`、`allowClose()`、`getReference()`、`setReference()`、`focusReference()`。
 
-内容具有 `role="tooltip"`，打开时通过 `aria-describedby` 与实际触发元素关联，并与原有描述及 reference-attrs 中的描述合并去重；关闭、更换引用或卸载时移除提示 ID 并保留原有描述。两端独立保存同一份实现，不提供 `backgroundColor` 或布尔 `xs` 兼容入口。
+内容具有 `role="tooltip"`，打开时通过 `aria-describedby` 与实际触发元素关联，并与原有描述合并去重；关闭、更换引用或卸载时移除提示 ID 并保留原有描述。两端独立保存同一份实现，不提供 `backgroundColor` 或布尔 `xs` 兼容入口。
 
 ## CSS Variables
 

@@ -21,17 +21,25 @@ function fill() {
       <mp-textarea
         v-model="boundedContent"
         :auto-size="{ minRows: 2, maxRows }"
-        :textarea-attrs="{
-          'aria-label': 'Bounded ' + box,
-          style: {
-            boxSizing: box,
-            lineHeight: '20px',
-            padding: '4px',
-            borderStyle: 'solid',
-            borderWidth: '1px 2px 3px 4px',
-          },
-        }"
+        :aria-label="'Bounded ' + box"
+        :class="box"
       />
     </template>
   </mp-space>
 </template>
+
+<style scoped>
+.border-box :deep(textarea),
+.content-box :deep(textarea) {
+  line-height: 20px;
+  padding: 4px;
+  border: solid;
+  border-width: 1px 2px 3px 4px;
+}
+.border-box :deep(textarea) {
+  box-sizing: border-box;
+}
+.content-box :deep(textarea) {
+  box-sizing: content-box;
+}
+</style>

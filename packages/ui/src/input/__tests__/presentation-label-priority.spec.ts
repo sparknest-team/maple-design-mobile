@@ -5,7 +5,7 @@ import Form from '../../form/Form.vue'
 import FormItem from '../../form/FormItem.vue'
 import Input from '../index'
 
-test.each(['prop', 'inputAttrs'] as const)(
+test.each(['prop', 'native attribute'] as const)(
   'the explicit input name from %s takes precedence over the form label in deferred editing',
   async (source) => {
     const name = ref<string | undefined>('Account nickname')
@@ -16,7 +16,7 @@ test.each(['prop', 'inputAttrs'] as const)(
           h(FormItem, { field: 'value', label: 'Account' }, () =>
             h(Input, {
               editMode: 'popup',
-              ...(source === 'prop' ? { ariaLabel: name.value } : { inputAttrs: { 'aria-label': name.value } }),
+              ...(source === 'prop' ? { ariaLabel: name.value } : { 'aria-label': name.value }),
             }),
           ),
       },

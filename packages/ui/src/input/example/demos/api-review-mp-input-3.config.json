@@ -165,14 +165,6 @@
       "kind": "string"
     },
     {
-      "name": "input-attrs",
-      "description": "透传 name 等原生属性；autocomplete 固定为 off",
-      "type": "object",
-      "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
       "name": "text-color",
       "description": "文字颜色",
       "type": "string",

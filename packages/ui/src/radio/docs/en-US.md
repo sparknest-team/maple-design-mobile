@@ -191,7 +191,7 @@ Tab enters the selected item, or the first enabled item. Arrow keys cycle; Home 
 <!-- demo-config-notes:end -->
 
 
-Both libraries render a native radio input. Use name on the group for native form submission; aria-label/input-attrs address the input. Managed type, checked, disabled and tabindex take precedence over input-attrs. Icon slots replace only the icon; #radio replaces the complete visible content, so provide an accessible name.
+Both libraries render a native radio input. Use name on the group for native form submission; aria-label addresses the input. Managed type, checked, disabled and tabindex are controlled by Radio. Icon slots replace only the icon; #radio replaces the complete visible content, so provide an accessible name.
 
 ```demo
 ../example/demos/en-US/native-control.vue
@@ -225,7 +225,6 @@ Native `id`, `form`, `required`, constraints, aria/data attributes and keyboard 
 
 Once / Capture / Passive native listener modifiers stay on the input rather than firing from interactive slot children. Native preventDefault can veto Enter / Space activation and RadioGroup arrow navigation; canceled Space leaves no delayed release action. Checked, disabled, input type and group Tab navigation remain component-managed.
 
-input-attrs preserves native attribute aliases. An alias overrides a matching top-level native attribute, but cannot override component-managed state. Radio's checked state is managed through native `checked`; supplied `aria-checked` does not override it. The component still manages tabindex, retaining one Tab entry per RadioGroup.
 
 ## Usage notes
 
@@ -235,7 +234,6 @@ input-attrs preserves native attribute aliases. An alias overrides a matching to
 | ------------------ | ----------- | ------------------------ | ------------------- | --------- |
 | Radio / RadioGroup | name | Native field name; child overrides group | string | undefined |
 | Radio | aria-label | Native control accessible name | string | undefined |
-| Radio | input-attrs | Native input attributes | InputHTMLAttributes | undefined |
 
 ### Editing and confirmation
 
@@ -306,7 +304,6 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | icon-size | Positive length; invalid values diagnose and fall back to the theme | number \| string | undefined |
 | ripple | Whether to enable ripple feedback | boolean | true |
 | name | Native field name; inherits from Group when omitted | string | undefined |
-| input-attrs | Native attribute alias; cannot override component-managed state | InputHTMLAttributes | undefined |
 | aria-label | Accessible name when no visible label exists | string | undefined |
 | uninject-group-context | Choose group isolation at mount while retaining Form participation | boolean | false |
 

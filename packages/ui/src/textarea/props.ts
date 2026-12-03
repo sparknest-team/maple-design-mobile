@@ -70,7 +70,5 @@ export const textareaProps = {
     default: false,
     validator: isValidTextareaAutoSize,
   },
-  /** 原生属性；受控值、状态和组件事件不可覆盖。 */
-  textareaAttrs: Object as PropType<Record<string, unknown>>,
 }
 export type TextareaProps = ExtractPublicPropTypes<typeof textareaProps>

@@ -32,7 +32,8 @@
         :show-colon="showColon"
         :asterisk-position="asteriskPosition"
         :component="labelComponent"
-        :attrs="resolvedLabelAttrs"
+        :id="labelContextId"
+        :for="labelTarget"
         :tooltip="tooltip"
       >
         <slot name="label">{{ label }}</slot>
@@ -43,7 +44,7 @@
       <div
         ref="contentRef"
         :role="nativeGroup ? 'group' : undefined"
-        :aria-labelledby="nativeGroup ? resolvedLabelAttrs.id : undefined"
+        :aria-labelledby="nativeGroup ? labelContextId : undefined"
         :style="contentStyle"
         :class="[n('content'), { [n('content--flex')]: contentFlex }, contentClass]"
       >
@@ -276,25 +277,17 @@ export default defineComponent({
       generated: labelId,
       noStyle: () => props.noStyle,
       visible: () => showLabel.value,
-      attributes: () => props.labelAttrs,
+      target: () => props.for,
     })
     const nativeGroup = labelContext.group
     const nativeTarget = useNativeLabel(contentRef, nativeGroup, `.${n()}:not(.${n('--no-style')})`, () =>
-      props.labelComponent === 'label' &&
-      !presentationState.readPretty.value &&
-      props.labelAttrs?.for === undefined &&
-      props.labelAttrs?.htmlFor === undefined
+      props.labelComponent === 'label' && !presentationState.readPretty.value && props.for === undefined
         ? labelContext.ownId.value
         : undefined,
     )
-    const resolvedLabelAttrs = computed(() => {
-      const { for: explicitFor, htmlFor, ...attrs } = props.labelAttrs ?? {}
-      return {
-        ...attrs,
-        ...(labelContext.ownId.value ? { id: labelContext.ownId.value } : {}),
-        for: presentationState.readPretty.value ? undefined : (explicitFor ?? htmlFor ?? nativeTarget.value),
-      }
-    })
+    const labelTarget = computed(() =>
+      presentationState.readPretty.value ? undefined : (props.for ?? nativeTarget.value),
+    )
 
     const formItemProvider: FormItemProvider = {
       error: computed(() => displayStatus.value === 'error'),
@@ -456,7 +449,8 @@ export default defineComponent({
     return {
       itemDivider: form?.itemDivider,
       presentationState,
-      resolvedLabelAttrs,
+      labelContextId: labelContext.ownId,
+      labelTarget,
       nativeGroup,
       n,
       classes,

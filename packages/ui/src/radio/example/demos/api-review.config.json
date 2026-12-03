@@ -179,13 +179,6 @@
       "kind": "string"
     },
     {
-      "name": "input-attrs",
-      "type": "InputHTMLAttributes",
-      "defaultValue": "undefined",
-      "description": "原生 input 属性，受控状态由组件管理。",
-      "kind": "scenario"
-    },
-    {
       "name": "aria-label",
       "type": "string",
       "defaultValue": "undefined",
@@ -284,13 +277,6 @@
         "set-state.vue",
         "set-style.vue",
         "vertical.vue"
-      ]
-    },
-    {
-      "name": "input-attrs",
-      "kind": "prop",
-      "demos": [
-        "native-control.vue"
       ]
     },
     {

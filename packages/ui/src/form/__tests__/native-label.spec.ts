@@ -28,7 +28,7 @@ it('links the actual Input and switches to a named group for two fields', async 
     second.value = false
     await flushPromises()
     expect(label.control).toBe(input)
-    await wrapper.setProps({ labelAttrs: { for: 'other' } })
+    await wrapper.setProps({ for: 'other' })
     expect(label.htmlFor).toBe('other')
   } finally {
     wrapper.unmount()
@@ -57,7 +57,7 @@ it('releases only its own generated id when an input is replaced or explicitly n
     select.id = 'explicit-contact'
     await flushPromises()
     expect(label.control).toBe(select)
-    await wrapper.setProps({ labelAttrs: { for: 'different' } })
+    await wrapper.setProps({ for: 'different' })
     expect(select.id).toBe('explicit-contact')
   } finally {
     wrapper.unmount()

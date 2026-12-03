@@ -5,17 +5,20 @@ import {
   defineComponent,
   Fragment,
   h,
-  inject,
+  isRef,
   isVNode,
+  mergeProps,
   nextTick,
   ref,
-  ssrContextKey,
+  shallowRef,
   Teleport,
   Text,
-  type ComponentInternalInstance,
+  type ExtractPropTypes,
+  type PropType,
+  type SetupContext,
+  type SlotsType,
   type VNode,
 } from 'vue'
-import { renderReference } from '@maple-design/ui-vue/trigger/server'
 import { useDirection } from '../_utils/direction'
 import { createNamespace } from '../utils/components'
 import { useModalScrollBranch } from '../utils/modal-focus'
@@ -26,11 +29,13 @@ import { useTriggerPlatform } from './platform'
 import { useTriggerPopup } from './popup'
 import { usePopupMoveFocus } from './popup-move-focus'
 import { useTriggerPositioner } from './positioner'
-import { triggerProps } from './props'
-import { referenceSsrMarker, useTriggerReference, useTriggerReferenceAttrs, useTriggerTarget } from './reference'
+import { triggerProps, type TriggerReferenceAttrs } from './props'
+import { useTriggerReference, useTriggerReferenceAttrs, useTriggerTarget, type TriggerElement } from './reference'
 import { isTriggerReferenceListener, useTriggerReferenceListeners } from './reference-listeners'
+import { referenceValue } from './reference-ownership'
 import { useTriggerRender } from './render'
 import { useTriggerState } from './state'
+import type { TriggerSlots } from './types'
 
 function bindFirstReference(nodes: VNode[], value: unknown, bindAttrs?: (node: VNode) => VNode): VNode[] {
   if (!value && !bindAttrs) {
@@ -73,40 +78,41 @@ function isEmptyContent(nodes: VNode[]): boolean {
 
 const { name, n } = createNamespace('trigger')
 
-export default defineComponent({
+const emits = {
+  'update:open': (_visible: boolean) => true,
+  'open-change': (_visible: boolean) => true,
+  open: () => true,
+  opened: () => true,
+  close: () => true,
+  closed: () => true,
+  'click-outside': (_event: Event) => true,
+  resize: () => true,
+}
+type SemanticAttrs = TriggerReferenceAttrs | ((open: boolean) => TriggerReferenceAttrs)
+const options = {
   name,
   inheritAttrs: false,
-  props: triggerProps,
-  emits: {
-    'update:open': (_visible: boolean) => true,
-    'open-change': (_visible: boolean) => true,
-    open: () => true,
-    opened: () => true,
-    close: () => true,
-    closed: () => true,
-    'click-outside': (_event: Event) => true,
-    resize: () => true,
-  },
-  setup(props, { attrs, emit, expose, slots }) {
-    const serverRendering = !!inject(ssrContextKey, null)
-    const ReferenceSlot = {
-      props: ['children'],
-      ssrRender(
-        ctx: { children: VNode[] },
-        push: (value: Promise<string[]>) => void,
-        parent: ComponentInternalInstance,
-      ) {
-        push(
-          Promise.all([
-            renderReference(h(Fragment, null, ctx.children), parent, referenceAttrs.value, referenceSsrMarker),
-          ]),
-        )
-      },
-    }
+  emits,
+  slots: Object as SlotsType<TriggerSlots>,
+  setup(
+    props: Readonly<ExtractPropTypes<typeof triggerProps>>,
+    { attrs, emit, expose, slots }: SetupContext<typeof emits, SlotsType<TriggerSlots>>,
+  ) {
     const popup = ref<HTMLElement>()
     const point = ref<{ x: number; y: number }>()
     const { nodes, element: slotElement } = useTriggerReference()
-    const { element: reference, getReference, setReference } = useTriggerTarget(slotElement, () => props.reference)
+    const explicitElement = shallowRef<TriggerElement>()
+    const setExplicitElement = (value: unknown) => {
+      explicitElement.value = (value as Element | null)?.nodeType === 1 ? (value as TriggerElement) : undefined
+    }
+    const {
+      element: reference,
+      getReference,
+      setReference,
+    } = useTriggerTarget(
+      computed(() => explicitElement.value ?? slotElement.value),
+      () => props.reference,
+    )
     const { dir } = useDirection(
       () => reference.value,
       () => props.dir ?? attrs.dir,
@@ -114,11 +120,38 @@ export default defineComponent({
     useTriggerReferenceListeners(reference, attrs)
     const { visible, request } = useTriggerState(props, emit)
     const referenceAttrs = computed(() => {
-      const value =
-        typeof props.referenceAttrs === 'function' ? props.referenceAttrs(visible.value) : props.referenceAttrs
-      return value ?? {}
+      const contribution = 'referenceAttrs' in props ? (props.referenceAttrs as SemanticAttrs) : undefined
+      return (typeof contribution === 'function' ? contribution(visible.value) : contribution) ?? {}
     })
-    const bindReferenceAttrs = useTriggerReferenceAttrs(reference, slotElement, referenceAttrs)
+    const bindReferenceAttrs = useTriggerReferenceAttrs(
+      computed(() => (reference.value === explicitElement.value ? undefined : reference.value)),
+      referenceAttrs,
+    )
+    function bindReference(authored: Record<string, unknown> = {}) {
+      const authoredRef = authored.ref
+      const bindings = mergeProps(authored, {
+        ref(element: unknown) {
+          setExplicitElement(element)
+          if (typeof authoredRef === 'function') {
+            authoredRef(element)
+          } else if (isRef(authoredRef)) {
+            authoredRef.value = element
+          }
+        },
+      })
+      if (props.reference != null || (reference.value && reference.value !== explicitElement.value)) {
+        return bindings
+      }
+      if (visible.value && props.openedClass) {
+        bindings.class = [bindings.class, props.openedClass]
+      }
+      for (const [name, value] of Object.entries(referenceAttrs.value)) {
+        if (value != null) {
+          bindings[name] = referenceValue(name, [String(value)], authored[name] == null ? null : String(authored[name]))
+        }
+      }
+      return bindings
+    }
     const platform = useTriggerPlatform(visible, () => popup.value?.ownerDocument ?? reference.value?.ownerDocument)
     useModalScrollBranch(() => (visible.value ? popup.value : undefined))
     const popupTarget = usePopupContainer(() => props.popupContainer)
@@ -187,25 +220,19 @@ export default defineComponent({
     return () => {
       const contentNodes = renderState.rendered.value ? (slots.content?.() ?? []) : []
       const hiddenByEmpty = props.hideEmpty && isEmptyContent(contentNodes)
-      let componentReference = false
-      const referenceNodes = bindFirstReference(
-        slots.default?.() ?? [],
-        visible.value ? props.openedClass : undefined,
-        props.reference == null && Object.keys(referenceAttrs.value).length
-          ? (node) => {
-              if (typeof node.type === 'string') {
-                return bindReferenceAttrs(node)
-              }
-              componentReference = true
-              return node
-            }
-          : undefined,
-      )
-      nodes.value = referenceNodes
+      const explicit = slots.reference?.({ bindReference })
+      const referenceNodes =
+        explicit ??
+        bindFirstReference(
+          slots.default?.() ?? [],
+          visible.value ? props.openedClass : undefined,
+          props.reference == null && Object.keys(referenceAttrs.value).length ? bindReferenceAttrs : undefined,
+        )
+      nodes.value = explicit ? [] : referenceNodes
 
       return (
         <>
-          {serverRendering && componentReference ? h(ReferenceSlot, { children: referenceNodes }) : referenceNodes}
+          {referenceNodes}
           <Teleport to={popupTarget.value} disabled={props.popupContainer === false}>
             {/* Keep the Teleport child boundary stable during Vue 3.2 hydration. */}
             <>
@@ -215,5 +242,19 @@ export default defineComponent({
         </>
       )
     }
+  },
+}
+
+export default defineComponent({ ...options, props: triggerProps })
+
+/** Internal variant used by overlays that contribute semantics to their anchor. */
+export const SemanticTrigger = defineComponent({
+  ...options,
+  props: {
+    ...triggerProps,
+    referenceAttrs: [Object, Function] as PropType<SemanticAttrs>,
+  },
+  setup(props, context) {
+    return options.setup(props, context)
   },
 })

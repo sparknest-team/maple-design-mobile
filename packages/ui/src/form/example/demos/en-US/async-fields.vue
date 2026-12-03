@@ -78,21 +78,14 @@ onDeactivated(cleanup)
       <mp-form-item
         field="name"
         label="Username"
-        :label-attrs="{ for: id + '-name' }"
+        :for="id + '-name'"
         :rules="nameRules"
         :validate-trigger="[]"
         feedback
       >
         <mp-input :id="id + '-name'" v-model="model.name" />
       </mp-form-item>
-      <mp-form-item
-        field="code"
-        label="Code"
-        :label-attrs="{ for: id + '-code' }"
-        :rules="codeRules"
-        :validate-trigger="[]"
-        feedback
-      >
+      <mp-form-item field="code" label="Code" :for="id + '-code'" :rules="codeRules" :validate-trigger="[]" feedback>
         <mp-input :id="id + '-code'" v-model="model.code" />
       </mp-form-item>
       <mp-button html-type="submit">Submit async form</mp-button>

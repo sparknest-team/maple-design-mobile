@@ -123,7 +123,6 @@ The instance retains `allowClose()` for existing callers. Dismissal follows the 
 | `duration` | Transition duration | _number \| object_ | `-` |
 | `auto-fit-transform-origin` | Derive transform origin from final placement | _boolean_ | `false` |
 | `opened-class` | Merge into the first default-slot node when open; external references do not receive this class | _string \| array \| object_ | `-` |
-| `reference-attrs` | Attributes applied to the actual reference or a function of open; original attributes are restored when removed, replaced or unmounted | _TriggerReferenceAttrs \| ((open: boolean) => TriggerReferenceAttrs)_ | `-` |
 | `popup-class` | Custom positioning-layer classes | `ClassName` | `-` |
 | `popup-style` | Custom positioning layer styles | `CSSProperties` | `-` |
 | `content-class` | Custom content layer classes | `ClassName` | `-` |
@@ -141,6 +140,21 @@ Interaction timing and dismissal props also include `mouse-enter-delay`, `mouse-
 
 default provides the reference; `content` supplies popup `content`. Exposes `open()`, `close()`, `resize()`, `allowClose()`, `getReference()`, `setReference()`, `focusReference()`, `isTopLayer()`.
 
+Use the default slot for a native element or a single-root component that forwards attributes to the trigger. For a composite layout, use `#reference` and apply `bindReference()` to the native element that receives clicks and focus. Pass existing description IDs to `bindReference` to merge them.
+
+```vue
+<template>
+  <mp-trigger>
+    <template #reference="{ bindReference }">
+      <div>
+        <button type="button" v-bind="bindReference()">Save draft</button>
+      </div>
+    </template>
+    <template #content>Save to drafts</template>
+  </mp-trigger>
+</template>
+```
+
 ### Accessibility
 
 `trigger="focus"` supports keyboard focus; Escape closes only the topmost popup. Trigger does not define business `role`/ARIA relationships; semantic wrappers supply them.
@@ -151,9 +165,7 @@ With focus triggers, one outside pointer interaction that causes both blur and c
 
 Native `click`, `mouseenter`, `mouseleave`, `focusin`, `focusout`, `contextmenu` listeners and `.once`, `.capture`, `.passive` modifiers bind to the actual reference element, not the popup. `.once` follows the native element's listener lifetime. Replacing a callback does not reactivate a consumed listener; replacing the reference or removing and readding a listener starts a new lifetime. Deactivation/unmount unbind listeners. Listeners only notify; returned Promises do not drive opening/loading, and errors enter Vue's event error chain.
 
-`aria-describedby` from `reference-attrs` is merged and deduplicated with existing reference descriptions; cleanup or reference replacement restores the original attribute.
 
-The server-rendered reference element includes the supplied `aria-*` and `data-*` attributes. When the default slot contains a component, Trigger applies these attributes to its first rendered element. Trigger merges its description IDs with existing `aria-describedby` IDs and preserves the component’s own IDs when the reference changes. For an external reference, Trigger applies the attributes to that element after mounting.
 
 When several triggers share an element, their description IDs are combined. Removing one trigger drops the IDs contributed only by that trigger. Removing the last trigger restores the latest value supplied by the application.
 

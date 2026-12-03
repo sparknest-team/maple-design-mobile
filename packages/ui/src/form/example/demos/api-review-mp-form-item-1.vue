@@ -83,7 +83,7 @@ onDeactivated(cleanup)
         <mp-form-item
           field="name"
           label="用户名"
-          :label-attrs="{ for: id + '-name' }"
+          :for="id + '-name'"
           :rules="nameRules"
           :validate-trigger="[]"
           feedback
@@ -115,7 +115,7 @@ onDeactivated(cleanup)
         <mp-form-item
           field="code"
           label="代码"
-          :label-attrs="{ for: id + '-code' }"
+          :for="id + '-code'"
           :rules="codeRules"
           :validate-trigger="[]"
           feedback

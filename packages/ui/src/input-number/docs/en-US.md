@@ -247,7 +247,6 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | clearable | Show a persistent clear icon while editable and nonempty | `boolean` | `false` |
 | model-event | Model notification timing; change always denotes a commit | `'change' \| 'input'` | `'change'` |
 | readonly | Whether readonly | `boolean` | `false` |
-| input-attrs | Additional native attributes; the component owns controlled value, state, ARIA bounds, and component events | `Record<string, unknown>` | `undefined` |
 | edit-mode | Editor mode; inherits FormItem/Form | `direct / popup` | `undefined` |
 | read-pretty | Reading presentation; inherits FormItem/Form | `boolean` | `undefined` |
 | empty-values | Empty-value recognition set; an explicit set replaces inherited values | `readonly unknown[]` | Inherited component-family policy |

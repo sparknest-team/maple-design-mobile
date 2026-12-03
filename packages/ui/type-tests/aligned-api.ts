@@ -28,8 +28,9 @@ const trigger: TriggerProps = { popupContainer: false, placement: 'bottom-end', 
 const missingTotal: PaginationProps = {}
 // @ts-expect-error Switch only implements sm/md/lg presets.
 const badSwitch: SwitchProps = { size: 24 }
-// @ts-expect-error Card does not implement lg.
-const badCard: CardProps = { size: 'lg' }
+const largeCard: CardProps = { size: 'lg' }
+// @ts-expect-error Card sizes stop at xl.
+const badCard: CardProps = { size: 'xxl' }
 // @ts-expect-error Internal refresh tokens must not be publicly exposed.
 const internalMessage: MessageProps = { _update: 'private' }
 void [
@@ -41,6 +42,7 @@ void [
   badge,
   message,
   badSwitch,
+  largeCard,
   badCard,
   internalMessage,
   pagination,

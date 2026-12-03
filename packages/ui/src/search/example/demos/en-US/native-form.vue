@@ -35,7 +35,7 @@ function submit() {
         :recent-searches="['report', 'invoice']"
         :loading="waiting"
         :loading-mode="loadingMode"
-        :input-attrs="{
+        v-bind="{
           id: inputId,
           name: 'keyword',
           form: formId,

@@ -3,7 +3,8 @@
   <mp-auto-complete
     v-model="value"
     :options="options"
-    :input-attrs="{ id: inputId, 'aria-describedby': helpId }"
+    :id="inputId"
+    :aria-describedby="helpId"
     style="width: 100%; max-width: 320px"
   />
   <p :id="helpId">Use arrow keys to navigate, Enter to select, Escape to close.</p>

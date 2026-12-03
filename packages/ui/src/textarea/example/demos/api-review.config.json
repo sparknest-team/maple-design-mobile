@@ -158,14 +158,6 @@
       "kind": "string"
     },
     {
-      "name": "textarea-attrs",
-      "description": "内部 textarea 元素的补充原生属性",
-      "type": "object",
-      "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
       "name": "hint",
       "description": "浮动提示；未设置时继承分组/库默认",
       "type": "boolean",
@@ -290,11 +282,6 @@
     },
     {
       "name": "word-slice",
-      "kind": "prop",
-      "demos": []
-    },
-    {
-      "name": "textarea-attrs",
       "kind": "prop",
       "demos": []
     },

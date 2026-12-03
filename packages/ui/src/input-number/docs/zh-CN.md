@@ -240,7 +240,6 @@ Maple 使用 edit-mode="popup" 点击值区域打开编辑面板；direct 直接
 | clearable | 是否可清除；有值且可编辑时清除图标常驻显示 | `boolean` | `false` |
 | model-event | 模型通知时机；change 始终表示提交 | `'change' \| 'input'` | `'change'` |
 | readonly | 是否只读 | `boolean` | `false` |
-| input-attrs | 原生补充属性；受控值、状态、ARIA 范围和组件事件由组件管理 | `Record<string, unknown>` | `undefined` |
 | edit-mode | 编辑模式；继承 FormItem/Form | `direct / popup` | `undefined` |
 | read-pretty | 纯阅读展示；继承 FormItem/Form | `boolean` | `undefined` |
 | empty-values | 空值识别集合，显式配置完整替换继承值 | `readonly unknown[]` | 继承组件族策略 |

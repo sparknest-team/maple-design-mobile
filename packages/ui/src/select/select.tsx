@@ -85,7 +85,7 @@ const Select = defineComponent({
             variant="outline"
             disabled={controller.mergedDisabled || controller.session.pending}
             readonly={controller.mergedReadonly}
-            inputAttrs={{
+            {...{
               role: 'combobox',
               'aria-haspopup': 'listbox',
               'aria-expanded': controller.computedOpen,

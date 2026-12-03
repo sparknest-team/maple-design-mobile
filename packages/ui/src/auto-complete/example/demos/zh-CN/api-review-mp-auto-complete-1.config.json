@@ -221,14 +221,6 @@
       "kind": "callback"
     },
     {
-      "name": "input-attrs",
-      "description": "原生 input 属性，combobox 状态由组件维护",
-      "type": "Record<string, unknown>",
-      "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
       "name": "edit-mode",
       "type": "'direct' | 'popup'",
       "defaultValue": "undefined",

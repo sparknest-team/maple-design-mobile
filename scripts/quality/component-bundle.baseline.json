@@ -66,8 +66,8 @@
   },
   {
     "name": "checkbox",
-    "bytes": 93573,
-    "gzip": 32354
+    "bytes": 93618,
+    "gzip": 32374
   },
   {
     "name": "code",
@@ -196,13 +196,13 @@
   },
   {
     "name": "input",
-    "bytes": 99217,
-    "gzip": 31853
+    "bytes": 99241,
+    "gzip": 31860
   },
   {
     "name": "input-number",
-    "bytes": 149380,
-    "gzip": 50644
+    "bytes": 149379,
+    "gzip": 50646
   },
   {
     "name": "input-tag",
@@ -331,8 +331,8 @@
   },
   {
     "name": "radio",
-    "bytes": 93278,
-    "gzip": 32314
+    "bytes": 93289,
+    "gzip": 32310
   },
   {
     "name": "rate",
@@ -386,8 +386,8 @@
   },
   {
     "name": "slider",
-    "bytes": 163310,
-    "gzip": 55067
+    "bytes": 163284,
+    "gzip": 55070
   },
   {
     "name": "space",
@@ -441,8 +441,8 @@
   },
   {
     "name": "textarea",
-    "bytes": 106771,
-    "gzip": 35331
+    "bytes": 106773,
+    "gzip": 35328
   },
   {
     "name": "theme-provider",

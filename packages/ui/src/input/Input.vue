@@ -132,9 +132,7 @@ const oneTimeCode = inject(oneTimeCodeKey, false)
 const inputRef = ref<HTMLInputElement>()
 const generatedId = useId()
 const splitAttrs = computed(() => splitInputAttrs(attrs))
-const nativeAttrs = computed(
-  () => ({ ...splitAttrs.value.native, ...props.inputAttrs }) as InputHTMLAttributes & Record<string, unknown>,
-)
+const nativeAttrs = computed(() => splitAttrs.value.native as InputHTMLAttributes & Record<string, unknown>)
 const inputId = computed(() => String(nativeAttrs.value.id ?? generatedId))
 const {
   group,

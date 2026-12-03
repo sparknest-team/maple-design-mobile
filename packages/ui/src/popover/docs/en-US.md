@@ -119,11 +119,25 @@ Popover inherits Trigger positioning, container, controlled state and `close` po
 | title | Title; falls back to the `title` prop |
 | content | Body; falls back to the `content` prop |
 
+Use the default slot for a native element or a single-root component that forwards attributes to the trigger. For a composite layout, use `#reference` and apply `bindReference()` to the native element that receives clicks and focus. Pass existing description IDs to `bindReference` to merge them.
+
+```vue
+<template>
+  <mp-popover content="Save to drafts">
+    <template #reference="{ bindReference }">
+      <div>
+        <button type="button" v-bind="bindReference()">Save draft</button>
+      </div>
+    </template>
+  </mp-popover>
+</template>
+```
+
 ### Popover Methods
 
 `open()`、`close()`、`resize()`、`allowClose()`、`getReference()`、`setReference()`、`focusReference()`。
 
-The reference is connected to the panel with `aria-controls` and `aria-expanded`. The panel is a group and does not declare aria-haspopup by default. When setting an explicit popup type through reference-attrs, ensure it matches the actual content semantics. Use Trigger for unstyled positioning. Popover has no `defaultStyle`, `popoverClass`, or `elevation`; customize with tokens, `content-class`, or `content-style`.
+The reference is connected to the panel with `aria-controls` and `aria-expanded`. The panel is a group and does not declare aria-haspopup by default. When setting an explicit popup type on the trigger element, ensure it matches the actual content semantics. Use Trigger for unstyled positioning. Popover has no `defaultStyle`, `popoverClass`, or `elevation`; customize with tokens, `content-class`, or `content-style`.
 
 ## CSS Variables
 

@@ -1,4 +1,4 @@
-import type { InputHTMLAttributes, PropType } from 'vue'
+import type { PropType } from 'vue'
 import { fieldPresentationProps } from '../_components/field-presentation/props'
 import type { CompatiblePublicProps as ExtractPublicPropTypes } from '../_utils/public-props'
 import { choiceIconSizeProp, choiceOrientationProp } from '../checkbox/choice-appearance-props'
@@ -28,8 +28,6 @@ export const radioProps = {
   ripple: { type: Boolean, default: true },
   /** 原生表单字段名；缺省继承分组。 */
   name: String,
-  /** 原生 input 属性，受控状态由组件管理。 */
-  inputAttrs: Object as PropType<InputHTMLAttributes>,
   /** 无障碍名称。 */
   ariaLabel: String,
   /** 内部复合控件隔离分组上下文。 */

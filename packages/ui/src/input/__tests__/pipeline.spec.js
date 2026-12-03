@@ -103,7 +103,8 @@ for (const [name, Component, selector] of [
               editMode: 'direct',
               hint: true,
               placeholder: 'Name',
-              [selector === 'input' ? 'inputAttrs' : 'textareaAttrs']: { id: 'native-field', name: 'field' },
+              id: 'native-field',
+              name: 'field',
             }),
         }),
       )

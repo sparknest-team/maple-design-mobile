@@ -131,7 +131,7 @@ FormItem 的 `feedback` 配合 `validate-status` 显示校验反馈。有外置 
 ../example/demos/group.vue
 ```
 
-`InputGroupLabel` 的根节点为 span，用于输入框外侧的附加内容。可使用 FormItem 的 `label-attrs.for` 对应 Input 的 `id`，或使用原生 label 的 for/id 关联可见字段名；也可显式提供 `aria-label`。
+`InputGroupLabel` 的根节点为 span，用于输入框外侧的附加内容。可使用 FormItem 的 `for` 对应 Input 的 `id`，或使用原生 label 的 for/id 关联可见字段名；也可显式提供 `aria-label`。
 
 ### 组合状态继承
 
@@ -319,7 +319,6 @@ InputPassword 透传 Input 的全部属性、事件和插槽。`open` 仅控制�
 | `autofocus`       | 是否自动聚焦                                               | `boolean`                                  |   `false`   |
 | `enterkeyhint`    | 移动端回车键提示                                           | `string`                                   |     `-`     |
 | `aria-label`      | 输入框无障碍标签                                           | `string`                                   |     `-`     |
-| `input-attrs`     | 透传 name 等原生属性；`autocomplete` 固定为 `off`          | `object`                                   |     `-`     |
 | `text-color`      | 文字颜色                                                   | `string`                                   |     `-`     |
 | `focus-color`     | 聚焦颜色                                                   | `string`                                   |     `-`     |
 | `blur-color`      | 失焦颜色                                                   | `string`                                   |     `-`     |
@@ -334,7 +333,7 @@ InputPassword 透传 Input 的全部属性、事件和插槽。`open` 仅控制�
 
 校验规则配置在 `mp-form-item` 上，详见 [Form 组件](/zh-CN/form/)。
 
-`size / disabled / readonly` 按子项 → InputGroup → FormItem/Form → 库默认值继承，五种尺寸均完整支持。`hint` 默认关闭，可显式开启；有外置标签时关闭。`name / id / aria-* / data-*` 直接透传原生 input；`class / style` 留在外壳。`input-attrs` 不能覆盖受控值、类型、禁用、只读和长度策略。
+`size / disabled / readonly` 按子项 → InputGroup → FormItem/Form → 库默认值继承，五种尺寸均完整支持。`hint` 默认关闭，可显式开启；有外置标签时关闭。`name / id / aria-* / data-*` 直接透传原生 input；`class / style` 留在外壳。原生属性 不能覆盖受控值、类型、禁用、只读和长度策略。
 
 ### Input Methods
 

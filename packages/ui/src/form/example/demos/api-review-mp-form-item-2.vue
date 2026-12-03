@@ -18,7 +18,7 @@ const model = reactive({ name: '', notes: '' })
         required
         show-colon
         tooltip="名称将展示在个人主页。"
-        :label-attrs="{ for: `${demoId}-name` }"
+        :for="`${demoId}-name`"
         v-bind="__apiReview.bindings"
         v-on="__apiReview.listeners"
       >
@@ -46,23 +46,27 @@ const model = reactive({ name: '', notes: '' })
       ></mp-form-item>
       <mp-form-item
         field="notes"
-        label="备注"
         label-component="div"
-        :label-attrs="{ id: `${demoId}-notes-label` }"
         :content-flex="false"
         content-class="decoration-grid"
         v-bind="__apiReview.bindings"
         v-on="__apiReview.listeners"
       >
+        <template #label="scope">
+          <span :id="`${demoId}-notes-label`">
+            <DemoReviewSlot
+              v-if="__apiReview.slotEnabled['label']"
+              name="label"
+              :context="scope"
+              :controls="__apiReview.controls"
+              :record="__apiReview.record"
+            />
+            <template v-else>备注</template>
+          </span>
+        </template>
         <mp-input v-model="model.notes" :aria-labelledby="`${demoId}-notes-label`" placeholder="支持自定义内容布局" />
         <small>content-flex=false 后由业务自行布局。</small>
-        <template v-if="__apiReview.slotEnabled['label']" #label="__reviewSlot"
-          ><DemoReviewSlot
-            name="label"
-            :context="__reviewSlot"
-            :controls="__apiReview.controls"
-            :record="__apiReview.record"
-        /></template>
+
         <template v-if="__apiReview.slotEnabled['help']" #help="__reviewSlot"
           ><DemoReviewSlot
             name="help"

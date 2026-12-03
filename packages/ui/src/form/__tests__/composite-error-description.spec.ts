@@ -80,7 +80,7 @@ test.each([false, true])('upload describes its trigger (custom=%s)', async (cust
 })
 
 test.each([
-  ['search', Search, { inputAttrs: { 'aria-describedby': 'external' } }],
+  ['search', Search, { 'aria-describedby': 'external' }],
   ['people select', PeopleSelect, { options: [{ label: 'A', value: 'a' }], 'aria-describedby': 'external' }],
 ] as const)('%s reuses error description on its editable input', async (_name, component, extra) => {
   const wrapper = mount(Form, {

@@ -16,21 +16,20 @@ describe.each([
       props: { model: { period: [] }, editMode: 'direct' },
       slots: {
         default: () =>
-          h(FormItem, { field: 'period', label: 'Period', labelAttrs: { id: 'period-label', for: 'start' } }, () =>
+          h(FormItem, { field: 'period', label: 'Period', for: 'start' }, () =>
             h(Component as any, {
-              inputAttrs: [
-                { id: 'start', 'aria-label': 'Start' },
-                { id: 'end', 'aria-label': 'End' },
-              ],
+              id: 'start',
             }),
           ),
       },
     })
     try {
-      const label = wrapper.get('#period-label')
+      const label = wrapper.get('label')
       const group = wrapper.get('[role="group"]')
       expect(group.attributes('aria-labelledby')).toBe(label.attributes('id'))
-      expect(group.findAll('input').map((input) => input.attributes('aria-label'))).toEqual(['Start', 'End'])
+      expect(
+        group.findAll('input').every((input) => input.attributes('aria-labelledby')?.includes(label.attributes('id'))),
+      ).toBe(true)
       expect(label.attributes('for')).toBe('start')
     } finally {
       wrapper.unmount()
@@ -38,12 +37,9 @@ describe.each([
   })
   it('retargets an explicit label between a native sibling and a range endpoint', async () => {
     const wrapper = mount(FormItem, {
-      props: { label: 'Period', labelAttrs: { id: 'period-label', for: 'other' } },
+      props: { label: 'Period', for: 'other' },
       slots: {
-        default: () => [
-          h('input', { id: 'other' }),
-          h(Component as any, { editMode: 'direct', inputAttrs: [{ id: 'start' }, { id: 'end' }] }),
-        ],
+        default: () => [h('input', { id: 'other' }), h(Component as any, { editMode: 'direct', id: 'start' })],
       },
     })
     try {
@@ -53,14 +49,14 @@ describe.each([
           .find('[role="group"]')
           .exists(),
       ).toBe(false)
-      await wrapper.setProps({ labelAttrs: { id: 'period-label', for: 'start' } })
+      await wrapper.setProps({ for: 'start' })
       expect(
         wrapper
           .findComponent(Component as any)
           .get('[role="group"]')
           .attributes('aria-labelledby'),
-      ).toBe('period-label')
-      await wrapper.setProps({ labelAttrs: { id: 'period-label', for: 'other' } })
+      ).toBe(wrapper.get('label').attributes('id'))
+      await wrapper.setProps({ for: 'other' })
       expect(
         wrapper
           .findComponent(Component as any)
@@ -111,18 +107,15 @@ it('inherits through an unstyled item but not through an independently styled it
 
 it('does not apply a label explicitly targeting an unrelated control to the range', async () => {
   const wrapper = mount(FormItem, {
-    props: { label: 'Account', labelAttrs: { for: 'account' } },
+    props: { label: 'Account', for: 'account' },
     slots: {
-      default: () => [
-        h('input', { id: 'account' }),
-        h(DateRange, { editMode: 'direct', inputAttrs: [{ id: 'start' }, { id: 'end' }] }),
-      ],
+      default: () => [h('input', { id: 'account' }), h(DateRange, { editMode: 'direct', id: 'start' })],
     },
   })
   try {
     expect(wrapper.get('label').attributes('for')).toBe('account')
     expect(wrapper.findComponent(DateRange).find('[role="group"]').exists()).toBe(false)
-    await wrapper.setProps({ labelAttrs: { for: 'start' } })
+    await wrapper.setProps({ for: 'start' })
     expect(wrapper.findComponent(DateRange).get('[role="group"]').attributes('aria-labelledby')).toBe(
       wrapper.get('label').attributes('id'),
     )

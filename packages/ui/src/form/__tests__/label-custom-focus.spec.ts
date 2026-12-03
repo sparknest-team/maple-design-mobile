@@ -11,7 +11,7 @@ test.each([
 ] as const)('explicit label focuses enabled %s', async (_, Component) => {
   const wrapper = mount(FormItem, {
     attachTo: document.body,
-    props: { label: 'Value', labelAttrs: { for: 'test-target' } },
+    props: { label: 'Value', for: 'test-target' },
     slots: { default: () => h(Component as VueComponent, { id: 'test-target', editMode: 'direct' }) },
   })
   try {
@@ -29,7 +29,7 @@ test.each([
 ] as const)('disabled %s is not focused', async (_, Component) => {
   const wrapper = mount(FormItem, {
     attachTo: document.body,
-    props: { label: 'Value', labelAttrs: { for: 'test-target' } },
+    props: { label: 'Value', for: 'test-target' },
     slots: { default: () => h(Component as VueComponent, { id: 'test-target', disabled: true, editMode: 'direct' }) },
   })
   try {
@@ -46,7 +46,7 @@ test.each([
 test('range label does not choose between two thumbs', async () => {
   const wrapper = mount(FormItem, {
     attachTo: document.body,
-    props: { label: 'Range', labelAttrs: { for: 'test-target' } },
+    props: { label: 'Range', for: 'test-target' },
     slots: { default: () => h(Slider, { id: 'test-target', range: true, editMode: 'direct' }) },
   })
   try {
@@ -64,7 +64,7 @@ test('consumer can prevent custom focus through label click', async () => {
   const handler = vi.fn((event: MouseEvent) => event.preventDefault())
   const wrapper = mount(FormItem, {
     attachTo: document.body,
-    props: { label: 'Value', labelAttrs: { for: 'test-target', onClick: handler } },
+    props: { label: 'Value', for: 'test-target', onClick: handler },
     slots: { default: () => h(Rate, { id: 'test-target', editMode: 'direct' }) },
   })
   try {
@@ -81,7 +81,7 @@ test('consumer can prevent custom focus through label click', async () => {
 test('a native label target remains handled by the browser', async () => {
   const wrapper = mount(FormItem, {
     attachTo: document.body,
-    props: { label: 'Native', labelAttrs: { for: 'native-target' } },
+    props: { label: 'Native', for: 'native-target' },
     slots: { default: () => h('input', { id: 'native-target' }) },
   })
   try {
@@ -97,7 +97,7 @@ test('a native label target remains handled by the browser', async () => {
 test('clicking an interactive descendant of the label does not move focus', async () => {
   const wrapper = mount(FormItem, {
     attachTo: document.body,
-    props: { labelAttrs: { for: 'test-target' } },
+    props: { for: 'test-target' },
     slots: {
       label: () => h('a', { href: '#details' }, 'Details'),
       default: () => h(Rate, { id: 'test-target', editMode: 'direct' }),
@@ -121,7 +121,7 @@ test('label activation resolves its target inside an open shadow root', async ()
   shadow.appendChild(container)
   const wrapper = mount(FormItem, {
     attachTo: container,
-    props: { label: 'Value', labelAttrs: { for: 'test-target' } },
+    props: { label: 'Value', for: 'test-target' },
     slots: { default: () => h(Rate, { id: 'test-target', editMode: 'direct' }) },
   })
   try {
@@ -137,7 +137,7 @@ test('label activation resolves its target inside an open shadow root', async ()
 test('readonly slider remains focusable', async () => {
   const wrapper = mount(FormItem, {
     attachTo: document.body,
-    props: { label: 'Value', labelAttrs: { for: 'test-target' } },
+    props: { label: 'Value', for: 'test-target' },
     slots: { default: () => h(Slider, { id: 'test-target', readonly: true, editMode: 'direct' }) },
   })
   try {
@@ -154,9 +154,7 @@ test('an ancestor can cancel label activation', async () => {
     {
       render: () =>
         h('div', { onClick: (event: MouseEvent) => event.preventDefault() }, [
-          h(FormItem, { label: 'Value', labelAttrs: { for: 'test-target' } }, () =>
-            h(Rate, { id: 'test-target', editMode: 'direct' }),
-          ),
+          h(FormItem, { label: 'Value', for: 'test-target' }, () => h(Rate, { id: 'test-target', editMode: 'direct' })),
         ]),
     },
     { attachTo: document.body },
@@ -177,9 +175,7 @@ test('label activation does not override focus moved by an ancestor', async () =
       render: () =>
         h('div', { onClick: () => document.getElementById('alternative-focus')?.focus() }, [
           h('button', { id: 'alternative-focus' }, 'Alternative'),
-          h(FormItem, { label: 'Value', labelAttrs: { for: 'test-target' } }, () =>
-            h(Rate, { id: 'test-target', editMode: 'direct' }),
-          ),
+          h(FormItem, { label: 'Value', for: 'test-target' }, () => h(Rate, { id: 'test-target', editMode: 'direct' })),
         ]),
     },
     { attachTo: document.body },
@@ -196,7 +192,7 @@ test('label activation does not override focus moved by an ancestor', async () =
 test('explicitly targeted generic group does not guess which child to focus', async () => {
   const wrapper = mount(FormItem, {
     attachTo: document.body,
-    props: { label: 'Group', labelAttrs: { for: 'test-target' } },
+    props: { label: 'Group', for: 'test-target' },
     slots: {
       default: () =>
         h('div', { id: 'test-target', role: 'group' }, [h('div', { role: 'slider', tabindex: 0 }), h('input')]),
@@ -215,7 +211,7 @@ test('explicitly targeted generic group does not guess which child to focus', as
 test('slider class recognition supports a custom prefix', async () => {
   const wrapper = mount(FormItem, {
     attachTo: document.body,
-    props: { label: 'Value', labelAttrs: { for: 'test-target' } },
+    props: { label: 'Value', for: 'test-target' },
     slots: {
       default: () =>
         h('div', { id: 'test-target', class: 'custom-slider' }, [
@@ -239,7 +235,7 @@ test.each([
 ] as const)('label descendant role %s respects interactive ownership', async (role, shouldFocus) => {
   const wrapper = mount(FormItem, {
     attachTo: document.body,
-    props: { labelAttrs: { for: 'role-target' } },
+    props: { for: 'role-target' },
     slots: {
       label: () => h('span', { role }, [h('span', { class: 'role-child' }, 'Details')]),
       default: () => h(Rate, { id: 'role-target', editMode: 'direct' }),

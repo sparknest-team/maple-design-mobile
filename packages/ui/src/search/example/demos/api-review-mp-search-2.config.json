@@ -295,14 +295,6 @@
       "initial": "{}"
     },
     {
-      "name": "input-attrs",
-      "type": "inputProps.inputAttrs",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
       "name": "error",
       "type": "inputProps.error",
       "defaultValue": "undefined",

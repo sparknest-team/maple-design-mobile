@@ -151,6 +151,20 @@ Tooltip inherits Trigger positioning, container, controlled state, and `close` p
 | default | Trigger element |
 | content | Tooltip `content`; falls back to `content` |
 
+Use the default slot for a native element or a single-root component that forwards attributes to the trigger. For a composite layout, use `#reference` and apply `bindReference()` to the native element that receives clicks and focus. Pass existing description IDs to `bindReference` to merge them.
+
+```vue
+<template>
+  <mp-tooltip content="Save to drafts">
+    <template #reference="{ bindReference }">
+      <div>
+        <button type="button" v-bind="bindReference()">Save draft</button>
+      </div>
+    </template>
+  </mp-tooltip>
+</template>
+```
+
 ### Tooltip Methods
 
 `open()`、`close()`、`resize()`、`allowClose()`、`getReference()`、`setReference()`、`focusReference()`。

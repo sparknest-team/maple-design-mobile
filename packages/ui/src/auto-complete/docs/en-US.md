@@ -141,7 +141,6 @@ Use this example for suggestions while allowing free text. Adjust variant, size 
 | `disabled` | Disabled; inherited when unset, explicit false overrides | Interaction state comparison |
 | `readonly` | Readonly; focus/copy allowed, suggestions stay closed | Interaction state comparison |
 | `error` | Error state; inherits FormItem when unset | Interaction state comparison |
-| `input-attrs` | Native input attributes; combobox state is owned by the component | Keyboard and accessibility |
 
 <!-- demo-config-notes:end -->
 
@@ -275,7 +274,6 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | `show-word-limit` | Display word count | `boolean` | `false` |
 | `word-length` | Custom length calculation | `(value: string) => number` | `—` |
 | `word-slice` | Custom slicing | `(value: string, maxLength: number) => string` | `—` |
-| `input-attrs` | Native input attributes; combobox state is owned by the component | `Record<string, unknown>` | `—` |
 | edit-mode | Editing mode, inherited from FormItem and Form | `'direct' \| 'popup'` | `'direct'` |
 | read-pretty | Independent read presentation; explicit false overrides the parent | `boolean` | `false` |
 | empty-value | Clear output; explicit null is submitted unchanged | `string \| null \| (() => string \| null)` | `''` |

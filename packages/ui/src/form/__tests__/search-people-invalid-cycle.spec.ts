@@ -18,7 +18,8 @@ for (const kind of ['search', 'people'] as const) {
             kind === 'search'
               ? h(Search, {
                   editMode: 'direct',
-                  inputAttrs: { 'aria-invalid': invalid.value, 'aria-describedby': description.value },
+                  'aria-invalid': invalid.value,
+                  'aria-describedby': description.value,
                 })
               : h(PeopleSelect, {
                   editMode: 'direct',
@@ -65,7 +66,8 @@ test('Search popup input follows dynamic caller descriptions and Form errors', a
           h(Search, {
             editMode: 'popup',
             recentSearches: ['previous'],
-            inputAttrs: { 'aria-invalid': invalid.value, 'aria-describedby': description.value },
+            'aria-invalid': invalid.value,
+            'aria-describedby': description.value,
           }),
         ),
     },

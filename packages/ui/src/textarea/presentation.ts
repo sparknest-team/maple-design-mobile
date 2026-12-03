@@ -1,4 +1,5 @@
 import { withFieldPresentation } from '../_components/field-presentation/with-field-presentation'
+import type { WithNativeFieldAttributes } from '../input/native-attrs'
 import Base from './Textarea.vue'
 
 const Presented: typeof Base = withFieldPresentation(Base, {
@@ -10,4 +11,4 @@ const Presented: typeof Base = withFieldPresentation(Base, {
   changeArgs: (value, _props, event) => (event ? [value, event] : [value]),
 })
 
-export default Presented
+export default Presented as WithNativeFieldAttributes<typeof Presented>

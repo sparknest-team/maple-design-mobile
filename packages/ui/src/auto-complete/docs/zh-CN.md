@@ -138,7 +138,6 @@ shouldOpen 控制是否允许展开，filterOption 控制逐项过滤；它们�
 | `disabled`    | 禁用；未设置时继承，显式 false 覆盖          | 交互状态对比               |
 | `readonly`    | 只读，可聚焦复制，不展开候选                 | 交互状态对比               |
 | `error`       | 错误状态；未设置时继承 FormItem              | 交互状态对比               |
-| `input-attrs` | 原生 input 属性，combobox 状态由组件维护     | 键盘与无障碍               |
 
 <!-- demo-config-notes:end -->
 
@@ -276,7 +275,6 @@ Maple 使用 edit-mode="popup" 点击值区域打开编辑面板；direct 直接
 | `show-word-limit`    | 显示字数统计                                        | `boolean`                                                                                | `false`                      |
 | `word-length`        | 自定义长度计算                                      | `(value: string) => number`                                                              | `—`                          |
 | `word-slice`         | 自定义截断                                          | `(value: string, maxLength: number) => string`                                           | `—`                          |
-| `input-attrs`        | 原生 input 属性，combobox 状态由组件维护            | `Record<string, unknown>`                                                                | `—`                          |
 | edit-mode | 编辑模式，继承 FormItem 和 Form | `'direct' \| 'popup'` | `'direct'` |
 | read-pretty | 独立阅读状态，显式 false 覆盖父级 | `boolean` | `false` |
 | empty-value | 清空输出；显式 null 原样提交 | `string \| null \| (() => string \| null)` | `''` |
