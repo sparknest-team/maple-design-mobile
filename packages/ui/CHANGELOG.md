@@ -1,5 +1,18 @@
 # @maple-design/ui-vue
 
+## 1.8.0
+
+### Minor Changes
+
+- [#87](https://github.com/sparknest-team/maple-design-mobile/pull/87) [`3f09ccc`](https://github.com/sparknest-team/maple-design-mobile/commit/3f09cccc38bd2e9d5b736662fd6c7acd62238730) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Align Button, Alert and Message appearances across five variants. Message supports independent loading and overlay controls. This 1.x release removes three previously supported Message values. Migrate variant `solid` to `default`, variant `neutral` to `text`, and status `loading` to the boolean `loading` option. Omitting the Message variant now selects the filled appearance.
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @maple-design/icons-vue@1.8.0
+  - @maple-design/shared-vue@1.8.0
+  - @maple-design/use-vue@1.8.0
+
 ## 1.7.0
 
 ### Minor Changes
