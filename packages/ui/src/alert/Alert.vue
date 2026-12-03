@@ -7,7 +7,7 @@
         classes(
           n(),
           n(`--${status}`),
-          n(`--${variant}`),
+          n(variant === 'default' || variant === 'text' ? `--variant-${variant}` : `--${variant}`),
           [hasTitle(), n('--with-title')],
           [banner, n('--banner')],
           [center, n('--center')],

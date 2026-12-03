@@ -2,6 +2,15 @@
   <!-- Keep an inline Teleport inside a fragment for Vue 3.2 hydration. -->
   <template v-if="false" />
   <Teleport :to="popupTarget" :disabled="popupContainer === false">
+    <div
+      v-if="open && overlay"
+      aria-hidden="true"
+      :class="[n('overlay'), overlayClass]"
+      :style="[{ '--mp-internal-message-z-index': feedbackZIndex }, overlayStyle]"
+      @pointerdown.stop
+      @pointerup.stop
+      @click.stop
+    />
     <template v-if="true">
       <component
         :is="Transition"
@@ -31,14 +40,16 @@
               { [n('wrapper--closable')]: closable },
             ]"
           >
-            <span v-if="showIcon && (status !== 'default' || $slots.icon || icon || icon === 0)" :class="n('icon')">
+            <span v-if="showIcon" :class="n('icon')">
               <slot name="icon">
                 <dynamic-content v-if="icon || icon === 0" :value="icon" />
-                <m-icon-info-circle-fill v-else-if="status === 'info'" />
+                <m-icon-loading v-else-if="loading" spin />
+                <m-icon-info-circle-fill
+                  v-else-if="status === 'default' || status === 'primary' || status === 'info'"
+                />
                 <m-icon-checkbox-marked-circle-fill v-else-if="status === 'success'" />
                 <m-icon-warning v-else-if="status === 'warning'" />
                 <m-icon-error v-else-if="status === 'danger'" />
-                <m-icon-loading v-else-if="status === 'loading'" />
               </slot>
             </span>
             <span :class="n('content')"

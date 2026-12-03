@@ -17,14 +17,16 @@
     },
     {
       "name": "variant",
-      "description": "变体，可选值为 standard / outline / tonal",
-      "type": "'tonal' | 'outline' | 'standard'",
+      "description": "视觉变体",
+      "type": "'default' | 'standard' | 'text' | 'outline' | 'tonal'",
       "defaultValue": "'standard'",
       "kind": "enum",
       "options": [
-        "tonal",
+        "default",
+        "standard",
+        "text",
         "outline",
-        "standard"
+        "tonal"
       ],
       "initial": "standard"
     },

@@ -21,11 +21,12 @@
     {
       "name": "variant",
       "description": "外观；省略时继承按钮组，否则 outline",
-      "type": "\"default\" | \"text\" | \"outline\" | \"tonal\"",
+      "type": "'default' | 'standard' | 'text' | 'outline' | 'tonal'",
       "defaultValue": "undefined",
       "kind": "enum",
       "options": [
         "default",
+        "standard",
         "text",
         "outline",
         "tonal"

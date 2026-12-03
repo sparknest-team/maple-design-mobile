@@ -10,31 +10,63 @@
     {
       "name": "status",
       "description": "语义状态",
-      "type": "\"default\" | \"info\" | \"success\" | \"warning\" | \"danger\" | \"loading\"",
+      "type": "'default' | 'primary' | 'info' | 'success' | 'warning' | 'danger'",
       "defaultValue": "'default'",
       "kind": "enum",
       "options": [
         "default",
+        "primary",
         "info",
         "success",
         "warning",
-        "danger",
-        "loading"
+        "danger"
       ],
       "initial": "default"
     },
     {
+      "name": "loading",
+      "description": "显示加载图标",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "overlay",
+      "description": "是否显示背景层",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean",
+      "initial": false
+    },
+    {
+      "name": "overlay-class",
+      "type": "string",
+      "defaultValue": "undefined",
+      "description": "源码公开属性 / Public source prop",
+      "kind": "string"
+    },
+    {
+      "name": "overlay-style",
+      "type": "CSSProperties",
+      "defaultValue": "undefined",
+      "description": "源码公开属性 / Public source prop",
+      "kind": "json",
+      "initial": "{}"
+    },
+    {
       "name": "variant",
       "description": "视觉强调层级",
-      "type": "\"neutral\" | \"tonal\" | \"solid\"",
-      "defaultValue": "'neutral'",
+      "type": "'default' | 'standard' | 'text' | 'outline' | 'tonal'",
+      "defaultValue": "'default'",
       "kind": "enum",
       "options": [
-        "neutral",
-        "tonal",
-        "solid"
+        "default",
+        "standard",
+        "text",
+        "outline",
+        "tonal"
       ],
-      "initial": "neutral"
+      "initial": "default"
     },
     {
       "name": "position",

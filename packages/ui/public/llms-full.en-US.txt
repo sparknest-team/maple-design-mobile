@@ -1175,6 +1175,8 @@ Document: llms/en-US/alert.md
 
 # Alert
 
+The five variants are `default` (filled), `standard` (tinted with a subtle border), `text`, `outline`, and `tonal` (tinted without a border).
+
 ### Intro
 
 Alerts display brief messages for the user without interrupting their use.
@@ -1195,7 +1197,7 @@ Example source: src/alert/example/demos/basic.vue
 
 ### Appearance configuration comparison
 
-Titles and body text use primary and secondary text colors. Status icons and outline borders use accent colors. Standard and tonal alerts use the same tinted backgrounds as Section. The content variable also sets the root inherited color, used by close icons and actions without an explicit color. Maple dark mode inherits these colors while retaining its geometry overrides: 16px padding, 22px icons, 12px icon/close gaps and 1.5 body line height. color changes only the background; callers must also verify foreground contrast. The CSS variables table lists the :root defaults before theme overrides.
+Standard, tonal and outline alerts use primary text for the title and secondary text for the body. Filled alerts use light text, and text alerts use the status color. Status icons and outline borders use accent colors. Standard and tonal alerts use the same tinted backgrounds as Section. The content variable also sets the root inherited color, used by close icons and actions without an explicit color. Maple dark mode inherits these colors while retaining its geometry overrides: 16px padding, 22px icons, 12px icon/close gaps and 1.5 body line height. color changes only the background; callers must also verify foreground contrast. The CSS variables table lists the :root defaults before theme overrides.
 
 Choose a dimension to compare all its values side by side while keeping other settings and content identical. Change the other settings to inspect combinations; input specimens share one model.
 
@@ -1203,6 +1205,8 @@ Choose a dimension to compare all its values side by side while keeping other se
 <summary>Configuration details and limits</summary>
 
 #### Appearance combinations
+
+The status options start with `default`.
 
 Use this example for the emphasis of informational messages. Adjust variant, status and compare the component with the same data. Keep the content unchanged while comparing the available settings.
 
@@ -1212,16 +1216,16 @@ Use this example for the emphasis of informational messages. Adjust variant, sta
 
 </details>
 
-Example source: src/alert/example/demos/appearance-lab.vue
+Example source: src/alert/example/demos/appearance-lab.en-US.vue
 
 ```vue
 <script setup>
 import { reactive as __demoReactive, computed as demoComputed, ref as demoRef } from 'vue'
 
-const __demoAppearance = __demoReactive({ variant: 'tonal', status: 'default' })
+const __demoAppearance = __demoReactive({ variant: 'tonal', status: 'info' })
 const demoCompareFields = [
-  { name: 'variant', values: ['tonal', 'outline', 'standard'] },
-  { name: 'status', values: ['info', 'success', 'warning', 'danger', 'default'] },
+  { name: 'variant', values: ['default', 'standard', 'text', 'outline', 'tonal'] },
+  { name: 'status', values: ['default', 'info', 'success', 'warning', 'danger'] },
 ]
 const demoCompareAxis = demoRef('variant')
 const demoComparedOptions = demoComputed(
@@ -1236,6 +1240,8 @@ const demoComparedOptions = demoComputed(
           v-model="__demoAppearance['variant']"
           aria-label="variant"
           :options="[
+            { label: 'default', value: 'default' },
+            { label: 'text', value: 'text' },
             { label: 'tonal', value: 'tonal' },
             { label: 'outline', value: 'outline' },
             { label: 'standard', value: 'standard' },
@@ -1249,24 +1255,18 @@ const demoComparedOptions = demoComputed(
           v-model="__demoAppearance['status']"
           aria-label="status"
           :options="[
+            { label: 'default', value: 'default' },
             { label: 'info', value: 'info' },
             { label: 'success', value: 'success' },
             { label: 'warning', value: 'warning' },
             { label: 'danger', value: 'danger' },
-            { label: 'default', value: 'default' },
           ]"
           variant="button"
           size="sm"
         />
       </mp-form-item>
     </mp-form>
-    <p class="demo-config-comparison-hint">
-      <span lang="zh-CN">选择一个对比维度；其他配置和内容保持一致。输入类示例共享同一个值，便于比较外观。</span
-      ><span lang="en-US"
-        >Compare one dimension while keeping the other settings and content identical. Input specimens share the same
-        value.</span
-      >
-    </p>
+    <p class="demo-config-comparison-hint">Compare variants or statuses.</p>
     <mp-radio-group
       v-model="demoCompareAxis"
       aria-label="Compare configuration"
@@ -1277,7 +1277,7 @@ const demoComparedOptions = demoComputed(
         <p>
           <code>{{ demoCompareAxis }}={{ sample }}</code>
         </p>
-        <mp-alert title="傲慢与偏见" v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }" />
+        <mp-alert title="Pride and Prejudice" v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }" />
       </section>
     </div>
   </mp-space>
@@ -1296,10 +1296,6 @@ const demoComparedOptions = demoComputed(
 }
 .demo-config-comparison p {
   margin: 0 0 8px;
-}
-html:not([lang='en-US']) .demo-config-comparison-hint > [lang='en-US'],
-html[lang='en-US'] .demo-config-comparison-hint > [lang='zh-CN'] {
-  display: none;
 }
 </style>
 ```
@@ -1574,7 +1570,7 @@ html[lang='en-US'] .demo-comparison-case > h4 > [lang='zh-CN'] {
 | Prop | Description | Type | Default |
 | ----------- | -------------------------------------------------------------------- | ------------------- | ---------- |
 | status | Type, optional values are `info`, `success`, `warning`, `danger`, `default` | _AlertStatus_<br>`'default' \| 'success' \| 'info' \| 'warning' \| 'danger'` | `info` |
-| `variant` | Variant, optional values are `standard` `outline` `tonal` | _AlertVariant_<br>`'standard' \| 'outline' \| 'tonal'` | `standard` |
+| `variant` | Variant, optional values are `default` / `standard` / `text` / `outline` / `tonal` | _AlertVariant_<br>`'default' \| 'standard' \| 'text' \| 'outline' \| 'tonal'` | `standard` |
 | `color` | Background color | _string_ | `-` |
 | `title` | Title | _string_ | `-` |
 | `message` | Content | _string_ | `-` |
@@ -5521,6 +5517,8 @@ Document: llms/en-US/button.md
 
 # Button
 
+The five variants are `default` (filled), `standard` (tinted with a subtle border), `text`, `outline`, and `tonal` (tinted without a border). With both status and variant set to `default`, the button has a black background and white text.
+
 Disabled colors depend on the variant: colored solid fills use a lighter status background; text and outline remain transparent with muted status text; tonal keeps its light background. Neutral buttons use disabled neutral colors. Custom color/text-color is suspended while disabled; hover/active feedback and elevation are suppressed.
 
 Both libraries use the same implementation and examples; package prefixes, themes and registration stay local.
@@ -5561,7 +5559,7 @@ const statuses = ['default', 'primary', 'secondary', 'tertiary', 'info', 'succes
 
 Choose a variant and size to compare eight semantic colors. Filled buttons suit primary actions; text and outline suit secondary actions. The few variant, size and background options are shown directly with button-style RadioGroups. Form/FormItem provide standard field layout; Card carries the background comparison.
 
-Example source: src/button/example/demos/variants.vue
+Example source: src/button/example/demos/variants.en-US.vue
 
 ```vue
 <script setup lang="ts">
@@ -5570,14 +5568,14 @@ import { computed, ref } from 'vue'
 const variant = ref('default')
 const size = ref('md')
 const background = ref('navy')
-const variants = ['default', 'text', 'outline', 'tonal']
+const variants = ['default', 'standard', 'text', 'outline', 'tonal']
 const sizes = ['xs', 'sm', 'md', 'lg', 'xl']
 const statuses = ['default', 'primary', 'secondary', 'tertiary', 'info', 'success', 'warning', 'danger']
 const backgrounds = [
-  { label: 'Navy / 深蓝', value: 'navy', color: '#17224B' },
-  { label: 'White / 白色', value: 'light', color: '#FFFFFF' },
-  { label: 'Light gray / 浅灰', value: 'muted', color: '#F5F5F5' },
-  { label: 'Dark gray / 深灰', value: 'dark', color: '#252525' },
+  { label: 'Navy', value: 'navy', color: '#17224B' },
+  { label: 'White', value: 'light', color: '#FFFFFF' },
+  { label: 'Light gray', value: 'muted', color: '#F5F5F5' },
+  { label: 'Dark gray', value: 'dark', color: '#252525' },
 ]
 const cardBackground = computed(() => backgrounds.find((item) => item.value === background.value)?.color)
 </script>
@@ -6484,7 +6482,7 @@ Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overri
 | Prop | Description | Type | Default |
 | ------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------- | -------------- |
 | status | Semantic color; inherits group, otherwise default | `SemanticStatus`<br>`'default' \| 'primary' \| 'secondary' \| 'tertiary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `undefined` |
-| variant | Appearance; inherits from the button group when omitted, otherwise outline | `default / text / outline / tonal` | `undefined` |
+| variant | Appearance; inherits from the button group when omitted, otherwise outline | `default / standard / text / outline / tonal` | `undefined` |
 | size | Size; inherits group, otherwise md | `xs / sm / md / lg / xl` | `undefined` |
 | html-type | Native button type | `button / submit / reset` | `button` |
 | component | Root tag; link attributes fall through | `button / a` | `button` |
@@ -6530,7 +6528,7 @@ No custom public methods.
 | --- | --- | --- | --- |
 | status | Default semantic status for child buttons; individual buttons may override it | `SemanticStatus`<br>`'default' \| 'primary' \| 'secondary' \| 'tertiary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | default |
 | size | Default child button size; individual buttons may override it | xs / sm / md / lg / xl | undefined |
-| variant | Default child appearance; adjacent buttons join using their effective variants, including mixed variants | default / text / outline / tonal | outline |
+| variant | Default child appearance; adjacent buttons join using their effective variants, including mixed variants | default / standard / text / outline / tonal | outline |
 | color | Default custom child color; individual buttons may override it | string | undefined |
 | text-color | Default child text color; individual buttons may override it | string | undefined |
 | disabled | Default disabled state; an explicit child false overrides group true | boolean | false |
@@ -6586,7 +6584,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-button-danger-disabled-color` | `rgb(var(--mp-danger-3))`<br>`rgba(var(--mp-danger-6), 0.5)` (`:root[maple-theme='dark']`) | `background-color`, `color` |
 | `--mp-button-danger-foreground-color` | `var(--mp-button-danger-color)` | `color` |
 | `--mp-button-danger-tonal-color` | `rgb(var(--mp-danger-1))` | `background-color` |
-| `--mp-button-default-color` | `var(--mp-sys-color-surface-default)` | `background-color` |
+| `--mp-button-default-color` | `var(--mp-color-black)` | `background-color` |
 | `--mp-button-default-foreground-color` | `var(--mp-sys-color-content-primary)` | `background`, `background-color`, `color` |
 | `--mp-button-default-tonal-color` | `var(--mp-sys-color-surface-muted)` | `background-color` |
 | `--mp-button-disabled-color` | `var(--mp-color-fill-2)` | `background-color` |
@@ -40572,7 +40570,7 @@ onBeforeUnmount(() => {
 <!-- demo-config-notes:end -->
 
 
-The standard statuses are `default / info / success / warning / danger / loading`. The convenience method is named `error`, while the component receives `status="danger"`. Call `Message(...)` for a default message; there is no `normal` alias.
+The standard statuses are `default / primary / info / success / warning / danger`. The convenience method is named `error`, while the component receives `status="danger"`. Call `Message(...)` for a default message; there is no `normal` alias.
 
 Example source: src/message/example/demos/type.vue
 
@@ -40611,24 +40609,23 @@ onBeforeUnmount(() => {
 
 ### Visual variants
 
-Visual emphasis is independent of status: neutral uses an overlay surface and status icon; tonal uses a subtle status background; solid uses a strong status fill and paired foreground. Cedar and Maple both default to neutral. Explicit solid / tonal variants share the same color contract. Solid default/loading retain a dark surface. MessageVariant is exported; imperative calls, default options and same-id updates accept variant.
+The five variants are `default` (filled), `standard` (tinted with a subtle border), `text`, `outline`, and `tonal` (tinted without a border).
 
-Example source: src/message/example/demos/variant.vue
+Example source: src/message/example/demos/variant.en-US.vue
 
 ```vue
 <script setup lang="ts">
 import { Message } from '@maple-design/ui-vue'
 
-const variants = ['neutral', 'tonal', 'solid'] as const
+const variants = ['default', 'standard', 'text', 'outline', 'tonal'] as const
 </script>
 
 <template>
   <mp-space wrap>
-    <mp-button @click="Message.success({ content: 'neutral (default)', closable: true })">neutral (default)</mp-button>
     <mp-button
       v-for="variant in variants"
       :key="variant"
-      @click="Message.success({ content: variant, variant, closable: true })"
+      @click="Message.success({ variant, content: 'Changes saved' })"
       >{{ variant }}</mp-button
     >
   </mp-space>
@@ -40637,114 +40634,73 @@ const variants = ['neutral', 'tonal', 'solid'] as const
 
 ### Appearance combinations
 
+Enable the loading icon to set its display time in seconds. The example starts at 3 seconds. Enter 0 to keep the message open. The example converts seconds to milliseconds for the duration option. Turn on the overlay to block background clicks with either a regular or a loading message. Opacity ranges from 0 (transparent) to 1 (opaque) and starts at 0.6.
+
 Use this example for immediate feedback after an action. Adjust variant, status and compare the component with the same data. Keep the content unchanged while comparing the available settings.
 
-Example source: src/message/example/demos/appearance-lab.vue
+Example source: src/message/example/demos/appearance-lab.en-US.vue
 
 ```vue
-<script setup>
-import { reactive as __demoReactive, computed as demoComputed, ref as demoRef, reactive, toRefs } from 'vue'
+<script setup lang="ts">
+import { ref } from 'vue'
+import { Message } from '@maple-design/ui-vue'
 
-const shows = reactive({
-  show1: false,
-  show2: false,
-  show3: false,
-  show4: false,
-  show5: false,
-  showCenter: false,
-  showClosable: false,
-})
-const { show1, show2, show3, show4, show5, showCenter, showClosable } = toRefs(shows)
-const __demoAppearance = __demoReactive({ variant: 'neutral', status: 'default' })
-const demoCompareFields = [
-  { name: 'variant', values: ['neutral', 'tonal', 'solid'] },
-  { name: 'status', values: ['default', 'info', 'success', 'warning', 'danger', 'loading'] },
-]
-const demoCompareAxis = demoRef('variant')
-const demoComparedOptions = demoComputed(
-  () => demoCompareFields.find((field) => field.name === demoCompareAxis.value)?.values ?? [],
-)
+const variants = ['default', 'standard', 'text', 'outline', 'tonal'] as const
+const statuses = ['default', 'primary', 'info', 'success', 'warning', 'danger'] as const
+const variant = ref<(typeof variants)[number]>('default')
+const loading = ref(false)
+const overlay = ref(false)
+const overlayOpacity = ref<number | null>(0.6)
+const loadingSeconds = ref<number | null>(3)
+const status = ref<(typeof statuses)[number]>('default')
+
+function showMessage() {
+  const options = {
+    id: 'appearance',
+    variant: variant.value,
+    status: status.value,
+    content: 'Message preview',
+    overlay: overlay.value,
+    overlayStyle: { backgroundColor: `rgba(0, 0, 0, ${overlayOpacity.value ?? 0.6})` },
+    closable: true,
+    resetOnUpdate: true,
+  }
+  if (loading.value) {
+    Message.loading({ ...options, duration: (loadingSeconds.value ?? 0) * 1000 })
+  } else {
+    Message(options)
+  }
+}
 </script>
+
 <template>
-  <mp-space direction="column" :size="16">
-    <mp-form layout="vertical">
-      <mp-form-item layout="vertical" size="sm" label="variant">
-        <mp-radio-group
-          v-model="__demoAppearance['variant']"
-          aria-label="variant"
-          :options="[
-            { label: 'neutral', value: 'neutral' },
-            { label: 'tonal', value: 'tonal' },
-            { label: 'solid', value: 'solid' },
-          ]"
-          variant="button"
-          size="sm"
-        />
-      </mp-form-item>
-      <mp-form-item layout="vertical" size="sm" label="status">
-        <mp-select
-          v-model="__demoAppearance['status']"
-          :clearable="false"
-          :options="[
-            { label: 'default', value: 'default' },
-            { label: 'info', value: 'info' },
-            { label: 'success', value: 'success' },
-            { label: 'warning', value: 'warning' },
-            { label: 'danger', value: 'danger' },
-            { label: 'loading', value: 'loading' },
-          ]"
-          aria-label="status"
-        />
-      </mp-form-item>
-    </mp-form>
-    <p class="demo-config-comparison-hint">
-      <span lang="zh-CN">选择一个对比维度；其他配置和内容保持一致。输入类示例共享同一个值，便于比较外观。</span
-      ><span lang="en-US"
-        >Compare one dimension while keeping the other settings and content identical. Input specimens share the same
-        value.</span
-      >
-    </p>
+  <mp-space direction="column">
     <mp-radio-group
-      v-model="demoCompareAxis"
-      aria-label="Compare configuration"
-      :options="demoCompareFields.map((field) => ({ label: field.name, value: field.name }))"
+      v-model="variant"
+      aria-label="Message variant"
+      :options="variants.map((value) => ({ label: value, value }))"
     />
-    <mp-space wrap
-      ><mp-button
-        v-for="sample in demoComparedOptions"
-        :key="String(sample)"
-        @click="
-          () => {
-            __demoAppearance[demoCompareAxis] = sample
-            show1 = true
-          }
-        "
-        >{{ demoCompareAxis }}={{ sample }}</mp-button
-      ></mp-space
-    >
-    <mp-message v-model:open="show1" v-bind="__demoAppearance"> 这是一条消息提示 </mp-message>
+    <mp-radio-group
+      v-model="status"
+      aria-label="Message status"
+      :options="statuses.map((value) => ({ label: value, value }))"
+    />
+    <mp-checkbox v-model="loading">Show loading icon</mp-checkbox>
+    <mp-form-item v-if="loading" label="Loading duration (seconds, 0 keeps the message open)">
+      <mp-input-number
+        v-model="loadingSeconds"
+        :min="0"
+        :step="0.5"
+        aria-label="Loading duration (seconds, 0 keeps the message open)"
+      />
+    </mp-form-item>
+    <mp-checkbox v-model="overlay">Show overlay</mp-checkbox>
+    <mp-form-item v-if="overlay" label="Overlay opacity">
+      <mp-input-number v-model="overlayOpacity" :min="0" :max="1" :step="0.1" aria-label="Overlay opacity" />
+    </mp-form-item>
+    <mp-button @click="showMessage">Show message</mp-button>
   </mp-space>
 </template>
-
-<style scoped>
-.demo-config-comparison {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  gap: 20px;
-  min-width: 0;
-  max-width: 100%;
-}
-.demo-config-comparison > section {
-  min-width: 0;
-}
-.demo-config-comparison p {
-  margin: 0 0 8px;
-}
-html:not([lang='en-US']) .demo-config-comparison-hint > [lang='en-US'],
-html[lang='en-US'] .demo-config-comparison-hint > [lang='zh-CN'] {
-  display: none;
-}
-</style>
 ```
 
 ## Content and presentation
@@ -40852,7 +40808,7 @@ Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overri
 `Message.Component` forwards `id`, `class`, `style`, `aria-*` and native event listeners to its actual `role="alert"` region: the Cedar message root or the Maple inner visible panel. Each attribute is applied once. Required internal roles and classes remain; component lifecycle listeners such as `open` are not bound as DOM listeners. Native attributes update with the parent in both inline and Teleport modes. `dir` continues to determine reading direction. A function service `id` identifies the message for updates and is separate from a component native DOM `id`.
 ### Configuration
 
-Visual variant is independent of status. neutral uses a neutral popup and status icon; tonal uses a low-emphasis status background with dark content; solid uses a high-emphasis fill and matching foreground. Cedar/Maple both default to neutral; explicit solid/tonal have matching visual semantics. default/loading solid retains a dark background, with the loading icon indicating progress. Both export MessageVariant; function calls, setDefaultOptions and same-id updates support variant.
+The five variants are `default` (filled), `standard` (tinted with a subtle border), `text`, `outline`, and `tonal` (tinted without a border).
 
 Exceptions from close/closed notification callbacks do not retain closed entries or empty manager hosts. Resource cleanup is independent of callback execution.
 
@@ -40864,14 +40820,18 @@ Exceptions from close/closed notification callbacks do not retain closed entries
 | ----------------------- | ---------------------------------- | ------------------------------------------------------------ | --------------- |
 | `open` | Controlled visibility Supports `v-model:open`. | `boolean` | `false` |
 | `id` | Unique id in one queue | `string \| number` | Automatically generated |
-| `status` | Semantic status | `default \| info \| success \| warning \| danger \| loading` | `default` |
-| variant | Visual emphasis | `neutral \| tonal \| solid` | `neutral` |
+| `status` | Semantic status | `default \| primary \| info \| success \| warning \| danger` | `default` |
+| `loading` | Show a spinner in place of the built-in status icon. Color still follows status. | `boolean` | `false` |
+| `overlay` | Show a backdrop that blocks background clicks. Applies to all messages. | `boolean` | `false` |
+| `overlayClass` | Custom backdrop class. | `string` | `undefined` |
+| `overlayStyle` | Custom backdrop style. The default theme uses black at 60% opacity. | `CSSProperties` | `undefined` |
+| variant | Visual emphasis | `default \| standard \| text \| outline \| tonal` | `default` |
 | `position` | Region of the message itself in the viewport: top/center/bottom, default top. Not positioned relative to a trigger | `top \| center \| bottom` | `top` |
 | `content` | Content | `MessageContent` | - |
 | `icon` | Custom icon | `MessageContent` | - |
 | `action` | Actions | `MessageContent` | - |
 | `duration` | Auto-close duration in ms; `0` disables automatic closing | `number` | `3000` |
-| `showIcon` | Whether to show the status icon | `boolean` | `true` |
+| `showIcon` | All statuses show an icon by default. Set to `false` to hide it. | `boolean` | `true` |
 | `closable` | Show the close button | `boolean` | `false` |
 | `pauseOnHover` | Pause while hovered | `boolean` | `false` |
 | `resetOnUpdate` | Restart duration after an id update | `boolean` | `false` |
@@ -40891,7 +40851,8 @@ When the message reopens, it emits `opened` from Vue’s `after-enter` hook. If 
 | Method | Description |
 | ------------------------------------------------- | ------------------------ |
 | `Message(options \| string)` | Open a default message |
-| `Message.info/success/warning/error/loading(...)` | Open a message with the corresponding status |
+| `Message.primary/info/success/warning/error(...)` | Open a message with the corresponding status |
+| `Message.loading(...)` | Sets `loading: true` and defaults to `duration: 0`. |
 | `Message.clear(position?)` | Clear all messages or a specified position |
 | `Message.setDefaultOptions(options)` | Set defaults for subsequent calls |
 | `Message.resetDefaultOptions()` | Restore defaults |
@@ -40944,66 +40905,66 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-message-icon-font-size` | `20px` | `font-size` |
 | `--mp-message-icon-margin` | `0 8px` | `margin` |
 | `--mp-message-margin` | `6px 24px` | `margin` |
-| `--mp-message-neutral-danger-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
-| `--mp-message-neutral-danger-border-color` | `var(--mp-sys-color-border-default)` | `border-color` |
-| `--mp-message-neutral-danger-close-color` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-message-neutral-danger-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-message-neutral-danger-icon-color` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-message-neutral-default-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
-| `--mp-message-neutral-default-border-color` | `var(--mp-sys-color-border-default)` | `border-color` |
-| `--mp-message-neutral-default-close-color` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-message-neutral-default-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-message-neutral-default-icon-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-message-neutral-info-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
-| `--mp-message-neutral-info-border-color` | `var(--mp-sys-color-border-default)` | `border-color` |
-| `--mp-message-neutral-info-close-color` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-message-neutral-info-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-message-neutral-info-icon-color` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-message-neutral-loading-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
-| `--mp-message-neutral-loading-border-color` | `var(--mp-sys-color-border-default)` | `border-color` |
-| `--mp-message-neutral-loading-close-color` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-message-neutral-loading-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-message-neutral-loading-icon-color` | `var(--mp-sys-color-content-brand)` | `color` |
-| `--mp-message-neutral-success-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
-| `--mp-message-neutral-success-border-color` | `var(--mp-sys-color-border-default)` | `border-color` |
-| `--mp-message-neutral-success-close-color` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-message-neutral-success-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-message-neutral-success-icon-color` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-message-neutral-warning-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
-| `--mp-message-neutral-warning-border-color` | `var(--mp-sys-color-border-default)` | `border-color` |
-| `--mp-message-neutral-warning-close-color` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-message-neutral-warning-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-message-neutral-warning-icon-color` | `var(--mp-sys-color-content-warning)` | `color` |
-| `--mp-message-solid-danger-bg` | `var(--mp-sys-color-status-danger)` | `background-color` |
-| `--mp-message-solid-danger-border-color` | `transparent` | `border-color` |
-| `--mp-message-solid-danger-close-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
-| `--mp-message-solid-danger-content-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
-| `--mp-message-solid-danger-icon-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
-| `--mp-message-solid-default-bg` | `#333` | `background-color` |
-| `--mp-message-solid-default-border-color` | `transparent` | `border-color` |
-| `--mp-message-solid-default-close-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
-| `--mp-message-solid-default-content-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
-| `--mp-message-solid-default-icon-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
-| `--mp-message-solid-info-bg` | `var(--mp-sys-color-status-info)` | `background-color` |
-| `--mp-message-solid-info-border-color` | `transparent` | `border-color` |
-| `--mp-message-solid-info-close-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
-| `--mp-message-solid-info-content-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
-| `--mp-message-solid-info-icon-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
-| `--mp-message-solid-loading-bg` | `#333` | `background-color` |
-| `--mp-message-solid-loading-border-color` | `transparent` | `border-color` |
-| `--mp-message-solid-loading-close-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
-| `--mp-message-solid-loading-content-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
-| `--mp-message-solid-loading-icon-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
-| `--mp-message-solid-success-bg` | `var(--mp-sys-color-status-success)` | `background-color` |
-| `--mp-message-solid-success-border-color` | `transparent` | `border-color` |
-| `--mp-message-solid-success-close-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
-| `--mp-message-solid-success-content-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
-| `--mp-message-solid-success-icon-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
-| `--mp-message-solid-warning-bg` | `var(--mp-sys-color-status-warning)` | `background-color` |
-| `--mp-message-solid-warning-border-color` | `transparent` | `border-color` |
-| `--mp-message-solid-warning-close-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
-| `--mp-message-solid-warning-content-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
-| `--mp-message-solid-warning-icon-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
+| `--mp-message-text-danger-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
+| `--mp-message-text-danger-border-color` | `transparent` | `border-color` |
+| `--mp-message-text-danger-close-color` | `var(--mp-sys-color-content-danger)` | `color` |
+| `--mp-message-text-danger-content-color` | `var(--mp-sys-color-content-danger)` | `color` |
+| `--mp-message-text-danger-icon-color` | `var(--mp-sys-color-content-danger)` | `color` |
+| `--mp-message-text-default-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
+| `--mp-message-text-default-border-color` | `transparent` | `border-color` |
+| `--mp-message-text-default-close-color` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-message-text-default-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-message-text-default-icon-color` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-message-text-info-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
+| `--mp-message-text-primary-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
+| `--mp-message-text-info-border-color` | `transparent` | `border-color` |
+| `--mp-message-text-primary-border-color` | `transparent` | `border-color` |
+| `--mp-message-text-info-close-color` | `var(--mp-sys-color-content-info)` | `color` |
+| `--mp-message-text-primary-close-color` | `var(--mp-sys-color-content-brand)` | `color` |
+| `--mp-message-text-info-content-color` | `var(--mp-sys-color-content-info)` | `color` |
+| `--mp-message-text-primary-content-color` | `var(--mp-sys-color-content-brand)` | `color` |
+| `--mp-message-text-info-icon-color` | `var(--mp-sys-color-content-info)` | `color` |
+| `--mp-message-text-primary-icon-color` | `var(--mp-sys-color-content-brand)` | `color` |
+| `--mp-message-text-success-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
+| `--mp-message-text-success-border-color` | `transparent` | `border-color` |
+| `--mp-message-text-success-close-color` | `var(--mp-sys-color-content-success)` | `color` |
+| `--mp-message-text-success-content-color` | `var(--mp-sys-color-content-success)` | `color` |
+| `--mp-message-text-success-icon-color` | `var(--mp-sys-color-content-success)` | `color` |
+| `--mp-message-text-warning-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
+| `--mp-message-text-warning-border-color` | `transparent` | `border-color` |
+| `--mp-message-text-warning-close-color` | `var(--mp-sys-color-content-warning)` | `color` |
+| `--mp-message-text-warning-content-color` | `var(--mp-sys-color-content-warning)` | `color` |
+| `--mp-message-text-warning-icon-color` | `var(--mp-sys-color-content-warning)` | `color` |
+| `--mp-message-default-danger-bg` | `color-mix(in srgb, var(--mp-sys-color-status-danger) 92%, black)` | `background-color` |
+| `--mp-message-default-danger-border-color` | `transparent` | `border-color` |
+| `--mp-message-default-danger-close-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-danger-content-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-danger-icon-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-default-bg` | `#333` | `background-color` |
+| `--mp-message-default-default-border-color` | `transparent` | `border-color` |
+| `--mp-message-default-default-close-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-default-content-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-default-icon-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-info-bg` | `color-mix(in srgb, var(--mp-sys-color-status-info) 92%, black)` | `background-color` |
+| `--mp-message-default-primary-bg` | `color-mix(in srgb, var(--mp-sys-color-action-primary) 92%, black)` | `background-color` |
+| `--mp-message-default-info-border-color` | `transparent` | `border-color` |
+| `--mp-message-default-primary-border-color` | `transparent` | `border-color` |
+| `--mp-message-default-info-close-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-primary-close-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-info-content-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-primary-content-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-info-icon-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-primary-icon-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-success-bg` | `color-mix(in srgb, var(--mp-sys-color-status-success) 92%, black)` | `background-color` |
+| `--mp-message-default-success-border-color` | `transparent` | `border-color` |
+| `--mp-message-default-success-close-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-success-content-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-success-icon-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-warning-bg` | `color-mix(in srgb, var(--mp-sys-color-status-warning) 92%, black)` | `background-color` |
+| `--mp-message-default-warning-border-color` | `transparent` | `border-color` |
+| `--mp-message-default-warning-close-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-warning-content-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-message-default-warning-icon-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
 | `--mp-message-tonal-danger-bg` | `var(--mp-color-danger-light-1)` | `background-color` |
 | `--mp-message-tonal-danger-border-color` | `transparent` | `border-color` |
 | `--mp-message-tonal-danger-close-color` | `var(--mp-sys-color-content-primary)` | `color` |
@@ -41014,16 +40975,16 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-message-tonal-default-close-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-message-tonal-default-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-message-tonal-default-icon-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-message-tonal-info-bg` | `rgba(var(--mp-blue-6), 0.12)` | `background-color` |
+| `--mp-message-tonal-info-bg` | `var(--mp-color-info-light-1)` | `background-color` |
+| `--mp-message-tonal-primary-bg` | `var(--mp-color-primary-light-1)` | `background-color` |
 | `--mp-message-tonal-info-border-color` | `transparent` | `border-color` |
+| `--mp-message-tonal-primary-border-color` | `transparent` | `border-color` |
 | `--mp-message-tonal-info-close-color` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-message-tonal-primary-close-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-message-tonal-info-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-message-tonal-primary-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-message-tonal-info-icon-color` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-message-tonal-loading-bg` | `var(--mp-color-primary-light-1)` | `background-color` |
-| `--mp-message-tonal-loading-border-color` | `transparent` | `border-color` |
-| `--mp-message-tonal-loading-close-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-message-tonal-loading-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-message-tonal-loading-icon-color` | `var(--mp-sys-color-content-brand)` | `color` |
+| `--mp-message-tonal-primary-icon-color` | `var(--mp-sys-color-content-brand)` | `color` |
 | `--mp-message-tonal-success-bg` | `var(--mp-color-success-light-1)` | `background-color` |
 | `--mp-message-tonal-success-border-color` | `transparent` | `border-color` |
 | `--mp-message-tonal-success-close-color` | `var(--mp-sys-color-content-primary)` | `color` |

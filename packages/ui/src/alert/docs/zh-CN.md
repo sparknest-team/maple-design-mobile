@@ -1,5 +1,7 @@
 # 警告信息
 
+五种变体分别是 `default`（实色）、`standard`（浅底加细描边）、`text`（文字）、`outline`（描边）和 `tonal`（浅底无描边）。
+
 ## 基础示例
 
 ### 基础用法
@@ -16,7 +18,7 @@
 
 ### 外观配置对比
 
-标题和正文分别使用主、次文本色，状态图标和 outline 描边使用强调色。standard 与 tonal 沿用 Section 的浅底色。content 变量同时控制根容器继承色，关闭图标及未显式设色的操作内容跟随它。Maple 暗色继承同一套颜色，但保留原有几何覆盖（内边距 16px、图标 22px、图标/关闭间距 12px、正文行高 1.5）。color 仅改背景，调用方须同时验证前景对比度。CSS 变量表列出 :root 默认值，不含主题覆盖值。
+standard、tonal 和 outline 的标题和正文分别使用主、次文本色。实色变体使用浅色文字，text 变体使用状态色文字。状态图标和 outline 描边使用强调色。standard 与 tonal 沿用 Section 的浅底色。content 变量同时控制根容器继承色，关闭图标及未显式设色的操作内容跟随它。Maple 暗色继承同一套颜色，但保留原有几何覆盖（内边距 16px、图标 22px、图标/关闭间距 12px、正文行高 1.5）。color 仅改背景，调用方须同时验证前景对比度。CSS 变量表列出 :root 默认值，不含主题覆盖值。
 
 选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。可切换其他配置检查组合效果；输入类预览共享一个值。
 
@@ -25,9 +27,11 @@
 
 #### 变体
 
-`variant` 可选值：`standard` / `tonal` / `outline`。
+省略 `variant` 时使用 `standard`。
 
 #### 外观组合
+
+状态选项从 `default` 开始。
 
 适用于提示信息的强调程度。调整变体、状态，用相同数据观察变化。内容保持一致，便于比较不同设置的实际效果。
 
@@ -134,7 +138,7 @@
 | 参数        | 说明                                                                 | 类型                | 默认值     |
 | ----------- | -------------------------------------------------------------------- | ------------------- | ---------- |
 | status      | 类型，可选值为 `info` / `success` / `warning` / `danger` / `default` | _AlertStatus_<br>`'default' \| 'success' \| 'info' \| 'warning' \| 'danger'` | `info`     |
-| `variant`   | 变体，可选值为 `standard` / `outline` / `tonal`                      | _AlertVariant_<br>`'standard' \| 'outline' \| 'tonal'` | `standard` |
+| `variant`   | 视觉变体                      | _AlertVariant_<br>`'default' \| 'standard' \| 'text' \| 'outline' \| 'tonal'` | `standard` |
 | `color`     | 自定义背景色                                                         | _string_            | `-`        |
 | `title`     | 标题                                                                 | _string_            | `-`        |
 | `message`   | 内容                                                                 | _string_            | `-`        |
