@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils'
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
 import Picker from '../../picker/Picker.vue'
 import DateRangePicker from '../DateRangePicker.vue'
 
@@ -153,7 +153,9 @@ it('keeps the locked start and applies end-time rules in the shared time panel',
     expect(wrapper.find('.mp-date-range-picker__summaries').exists()).toBe(false)
     await wrapper.get('.mp-date-range-picker__view-toggle').trigger('click')
     const wheel = wrapper.getComponent(Picker)
-    expect(wrapper.find('.mp-time-range-picker__endpoint').exists()).toBe(false)
+    const endpoints = wrapper.findAll('.mp-time-range-picker__captions > div')
+    expect(endpoints[0].attributes('aria-current')).toBeUndefined()
+    expect(endpoints[1].attributes('aria-current')).toBe('true')
     expect(wheel.props('columns')[2].map((option) => option.value)).not.toContain('19')
     wheel.vm.$emit('change', ['08', '30', '20', '15'])
     await wrapper.vm.$nextTick()
@@ -209,5 +211,35 @@ it('moves an earlier end time to the start on the same day and follows the edite
     expect(wrapper.emitted('update:modelValue').at(-1)[0]).toEqual(ordered)
   } finally {
     wrapper.unmount()
+  }
+})
+
+it('applies Now to the endpoint focused in the paired time wheels', async () => {
+  vi.useFakeTimers({ toFake: ['Date'] })
+  vi.setSystemTime(new Date(2026, 9, 22, 12, 34, 56))
+  const wrapper = mount(DateRangePicker, {
+    props: {
+      showTime: true,
+      disableConfirm: false,
+      modelValue: ['2026-10-20 09:30:00', '2026-10-25 18:00:00'],
+    },
+  })
+  try {
+    await wrapper.get('.mp-date-range-picker__view-toggle').trigger('click')
+    const headers = () => wrapper.findAll('.mp-time-range-picker__captions > div')
+    expect(headers().map((header) => header.get('dd').text())).toEqual(['09:30:00', '18:00:00'])
+    await wrapper.findAll('[role=listbox]')[3].trigger('focusin')
+    expect(headers()[1].attributes('aria-current')).toBe('true')
+    await wrapper
+      .findAll('button')
+      .find((button) => button.text() === '此刻')
+      .trigger('click')
+    expect(headers().map((header) => header.get('dd').text())).toEqual(['09:30:00', '12:34:56'])
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    await wrapper.get('.mp-date-panel-actions .mp-button:last-child').trigger('click')
+    expect(wrapper.emitted('update:modelValue').at(-1)[0]).toEqual(['2026-10-20 09:30:00', '2026-10-22 12:34:56'])
+  } finally {
+    wrapper.unmount()
+    vi.useRealTimers()
   }
 })

@@ -44,15 +44,15 @@ onThemeChange()
     <span lang="en-US">Basic examples</span>
   </h2>
 
+  <section data-demo="basic-usage">
+    <app-type>{{ english ? 'Basic Usage' : '基本使用' }}</app-type>
+    <BasicUsageDemo />
+  </section>
+
   <section data-demo="range-grouping">
     <app-type>{{ english ? 'Range grouping' : '范围分组' }}</app-type>
     <EnGroupedRange v-if="english" />
     <GroupedRange v-else />
-  </section>
-
-  <section data-demo="basic-usage">
-    <app-type>{{ english ? 'Basic Usage' : '基本使用' }}</app-type>
-    <BasicUsageDemo />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="appearance-and-presentation">
@@ -127,22 +127,6 @@ onThemeChange()
     <WithFormItemDemo />
   </section>
 
-  <h2 class="mobile-demo-group-heading" data-demo-group="standalone-time-panels">
-    <span lang="zh-CN">独立时间面板</span>
-    <span lang="en-US">Standalone time panels</span>
-  </h2>
-
-  <section data-demo="panel-behavior">
-    <app-type>{{ english ? 'Panel confirmation and disabled options' : '纯面板确认与禁用选项' }}</app-type>
-    <EnPanelBehaviorDemo v-if="english" />
-    <PanelBehaviorDemo v-else />
-  </section>
-
-  <section data-demo="picker-seconds">
-    <app-type>{{ english ? 'picker seconds' : '列滚轮含秒' }}</app-type>
-    <component :is="english ? PickerSecondsDemoEn : PickerSecondsDemo" />
-  </section>
-
   <h2 class="mobile-demo-group-heading" data-demo-group="input-and-state-control">
     <span lang="zh-CN">输入与状态控制</span>
     <span lang="en-US">Input and state control</span>
@@ -178,5 +162,21 @@ onThemeChange()
       <span lang="zh-CN">复制与编辑</span><span lang="en-US">Copying and editing</span>
     </h3>
     <GroupedOpenTriggerTargetDemo />
+  </section>
+
+  <h2 class="mobile-demo-group-heading" data-demo-group="timerangepicker">
+    <span lang="zh-CN">TimeRangePicker</span>
+    <span lang="en-US">TimeRangePicker</span>
+  </h2>
+
+  <section data-demo="panel-behavior">
+    <app-type>{{ english ? 'Panel confirmation and disabled options' : '纯面板确认与禁用选项' }}</app-type>
+    <EnPanelBehaviorDemo v-if="english" />
+    <PanelBehaviorDemo v-else />
+  </section>
+
+  <section data-demo="picker-seconds">
+    <app-type>{{ english ? 'picker seconds' : '列滚轮含秒' }}</app-type>
+    <component :is="english ? PickerSecondsDemoEn : PickerSecondsDemo" />
   </section>
 </template>

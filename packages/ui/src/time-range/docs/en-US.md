@@ -1,13 +1,5 @@
 # TimeRange
 
-## Range grouping
-
-Choose an endpoint to edit with `endpoint`. With `part`, edit both times side by side.
-
-```demo
-../example/demos/en-US/range-grouping.vue
-```
-
 ## Basic examples
 
 ### Basic Usage
@@ -46,6 +38,14 @@ When the end time is earlier than the start, `show-next-day` treats the end as t
 <template>
   <mp-time-range format="HH:mm" v-model="range" show-next-day placeholder="Overnight range" clearable />
 </template>
+```
+
+### Range grouping
+
+Choose an endpoint to edit with `endpoint`. With `part`, edit both times side by side.
+
+```demo
+../example/demos/en-US/range-grouping.vue
 ```
 
 ## Appearance and presentation
@@ -181,39 +181,6 @@ Changing bounds does not rewrite the external model. Commits must satisfy bounds
 ../example/demos/with-form-item.vue
 ```
 
-## Standalone time panels
-
-### Panel confirmation and disabled options
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| ------------- | ---------------------------------------- | ---------- |
-| `format` | String parse, display and output format | picker seconds |
-| `placeholder` | Endpoint placeholders; a string labels both endpoints | picker seconds |
-| `clearable` | Whether the value can be cleared | picker seconds |
-
-<!-- demo-config-notes:end -->
-
-
-```demo
-../example/demos/en-US/panel-behavior.vue
-```
-
-Toggling readonly, hiding disabled options, or enabling `disable-confirm` does not commit an existing draft. Unlocking also leaves the model unchanged. With immediate mode enabled, the next valid user selection commits. Readonly preserves the current draft; hiding forbidden options changes candidate visibility, not the committed value.
-
-Switching Maple between wheels preserves both draft endpoints and the active endpoint without confirming. Readonly remains effective after switching. An external model replacement updates either presentation instead of retaining the old draft.
-
-The standalone panel owns its draft and commit state directly. External model replacement resets the draft without emitting selection or change events. Read-only and disabled states block selection and confirmation. Cedar renders lists; Maple renders wheels. These views do not create a second draft.
-
-### picker seconds
-
-```demo
-../example/demos/en-US/picker-seconds.vue
-```
-
 ## Input and state control
 
 ### Interaction state comparison
@@ -265,7 +232,7 @@ Use this example for time ranges such as opening hours. Adjust disabled, read-on
 
 Form time-range **field**. Cancel discards the draft; Confirm writes `v-model`.
 
-The popup uses [`TimeRangePicker`](/en-US/time-range-picker) as the panel. Top summaries are omitted; paired wheels edit start (left) and end (right) together.
+The popup uses [`TimeRangePicker`](#timerangepicker) as the panel. The header shows the start and end times. With one wheel group, tap a header to switch endpoints. With paired wheels, use the wheel for the endpoint Now should update.
 
 - Uses column wheels by default (hour / minute / second)
 
@@ -307,6 +274,125 @@ Use open-trigger-target to control pointer opening independently. In icon mode, 
 
 `loading` displays the shared field indicator. `loading-mode` is `default` (indicator) or `line` (an indeterminate bottom line); it defaults to `default`. Rendering belongs to FieldDecorator. Loading does not implicitly disable editing or change readonly. Set those states separately.
 
+## TimeRangePicker
+
+### Panel confirmation and disabled options
+
+<!-- demo-config-notes:start -->
+
+#### Configuration reference for this comparison
+
+| Configuration | Purpose | Related examples |
+| ------------- | ---------------------------------------- | ---------- |
+| `format` | String parse, display and output format | picker seconds |
+| `placeholder` | Endpoint placeholders; a string labels both endpoints | picker seconds |
+| `clearable` | Whether the value can be cleared | picker seconds |
+
+<!-- demo-config-notes:end -->
+
+
+```demo
+../example/demos/en-US/panel-behavior.vue
+```
+
+Toggling readonly, hiding disabled options, or enabling `disable-confirm` does not commit an existing draft. Unlocking also leaves the model unchanged. With immediate mode enabled, the next valid user selection commits. Readonly preserves the current draft; hiding forbidden options changes candidate visibility, not the committed value.
+
+Switching Maple between wheels preserves both draft endpoints and the active endpoint without confirming. Readonly remains effective after switching. An external model replacement updates either presentation instead of retaining the old draft.
+
+The standalone panel owns its draft and commit state directly. External model replacement resets the draft without emitting selection or change events. Read-only and disabled states block selection and confirmation. Cedar renders lists; Maple renders wheels. These views do not create a second draft.
+
+### picker seconds
+
+```demo
+../example/demos/en-US/picker-seconds.vue
+```
+
+Installing TimeRange also registers TimeRangePicker, which is available through the static member `TimeRange.Picker`.
+
+### Introduction
+
+A standalone embeddable time-range panel. In paired mode, the captions show both times. Use either wheel group to choose which endpoint Now updates.
+
+- Defaults to column wheels: hour/minute/second
+
+Form field: [`TimeRange`](/en-US/time-range). Single time panel: [`TimePicker`](/en-US/time/#timepicker).
+
+### Basic usage
+
+```html
+<script setup>
+  import { ref } from 'vue'
+
+  const range = ref(['09:00', '18:00'])
+</script>
+
+<template>
+  <mp-time-range-picker format="HH:mm" v-model="range" />
+</template>
+```
+
+### 24-hour format and seconds
+
+```html
+<script setup>
+  import { ref } from 'vue'
+
+  const range = ref(['09:00:00', '18:00:00'])
+</script>
+
+<template>
+  <mp-time-range-picker format="HH:mm:ss" v-model="range" />
+</template>
+```
+
+### Readonly
+
+```html
+<script setup>
+  import { ref } from 'vue'
+
+  const range = ref(['09:00', '18:00'])
+</script>
+
+<template>
+  <mp-time-range-picker format="HH:mm" v-model="range" readonly />
+</template>
+```
+
+### Next-day marker
+
+```html
+<script setup>
+  import { ref } from 'vue'
+
+  const range = ref(['22:00', '06:00'])
+</script>
+
+<template>
+  <mp-time-range-picker format="HH:mm" v-model="range" show-next-day />
+</template>
+```
+
+With `show-next-day`, an earlier end is next day and marked accordingly. Otherwise a bottom red warning disables confirmation. Selection/confirmation never swap endpoints; Now updates only the current endpoint.
+
+### Actions
+
+```html
+<script setup>
+  import { ref } from 'vue'
+
+  const range = ref(['09:00', '18:00'])
+</script>
+
+<template>
+  <mp-time-range-picker format="HH:mm" v-model="range">
+    <template #actions="{ confirm, canConfirm }">
+      <mp-button status="primary" variant="text" :disabled="!canConfirm" @click="confirm">Confirm</mp-button>
+    </template>
+  </mp-time-range-picker>
+</template>
+```
+
 ## Reading direction
 
 Range values stay `[start, end]`. LTR/RTL changes affect layout without swapping endpoints or changing cross-day meaning. Time columns and start/end panels follow reading order. Left/Right moves focus visually, including across endpoints. Cedar Up/Down moves focus and Enter/Space selects; Maple Up/Down retains wheel selection semantics. Existing draft/confirmation configuration is preserved, and popovers inherit source field direction.
@@ -329,7 +415,7 @@ Mobile date fields use `panel-type` to select calendar/wheel content; `edit-mode
 
 ### Panel actions
 
-Headers follow hour/minute/second format and align with both wheel groups; 12-hour mode adds AM/PM. No top summary or visible endpoint labels appear. Left edits start, right edits end; cross-day status appears below the right group.
+Headers follow hour/minute/second format and align with both wheel groups; 12-hour mode adds AM/PM. A small dot beside the caption marks the active wheel group. Left edits start, right edits end; cross-day status appears below the right group.
 
 Shared style variables:
 
@@ -342,7 +428,7 @@ The time field manages open/defaultOpen, disabled, trigger, closeOnClickReferenc
 
 ### Configuration
 
-See [`TimeRangePicker`](/en-US/time-range-picker/) for panel style variables.
+See [`TimeRangePicker`](#timerangepicker) for panel style variables.
 
 ## API
 
@@ -357,7 +443,7 @@ See [`TimeRangePicker`](/en-US/time-range-picker/) for panel style variables.
 
 These props belong to field presentation; pure panels do not gain reading mode. Form and FormItem provide inherited settings. The existing empty-value type and clear fallback remain component-specific.
 
-`popup-props` configures the anchored Trigger popover on both platforms. It cannot replace field open/disabled/trigger ownership. Top-level popup-container, including false, takes precedence. Panel and popup options are separate. `click(event)` fires once for an enabled field; readonly fields notify but do not open. Use `open-change(false)` for close requests, not proof that a controlled state changed. 
+`popup-props` configures the anchored Trigger popover on both platforms. It cannot replace field open/disabled/trigger ownership. Top-level popup-container, including false, takes precedence. Panel and popup options are separate. `click(event)` fires once for an enabled field; readonly fields notify but do not open. Use `open-change(false)` for close requests, not proof that a controlled state changed.
 
 `suffix-icon` receives `focus: boolean` and `popupOpen: boolean`, replacing arrow-icon. `focus(index = 0)` focuses start (0) or end (1) without committing; `blur()` removes focus and requests closing.
 
@@ -485,94 +571,6 @@ See the complete pure-panel events section on this page for all panel business n
 
 ```ts
 export type TimeValue = string | number | Date
-```
-
-## TimeRangePicker range panel
-
-Installing TimeRange also registers TimeRangePicker, which is available through the static member `TimeRange.Picker`.
-
-### Introduction
-
-A standalone embeddable time-range panel. It has no top summary; two wheel groups simultaneously edit start/end.
-
-- Defaults to column wheels: hour/minute/second
-
-Form field: [`TimeRange`](/en-US/time-range). Single time panel: [`TimePicker`](/en-US/time-picker).
-
-### Basic usage
-
-```html
-<script setup>
-  import { ref } from 'vue'
-
-  const range = ref(['09:00', '18:00'])
-</script>
-
-<template>
-  <mp-time-range-picker format="HH:mm" v-model="range" />
-</template>
-```
-
-### 24-hour format and seconds
-
-```html
-<script setup>
-  import { ref } from 'vue'
-
-  const range = ref(['09:00:00', '18:00:00'])
-</script>
-
-<template>
-  <mp-time-range-picker format="HH:mm:ss" v-model="range" />
-</template>
-```
-
-### Readonly
-
-```html
-<script setup>
-  import { ref } from 'vue'
-
-  const range = ref(['09:00', '18:00'])
-</script>
-
-<template>
-  <mp-time-range-picker format="HH:mm" v-model="range" readonly />
-</template>
-```
-
-### Next-day marker
-
-```html
-<script setup>
-  import { ref } from 'vue'
-
-  const range = ref(['22:00', '06:00'])
-</script>
-
-<template>
-  <mp-time-range-picker format="HH:mm" v-model="range" show-next-day />
-</template>
-```
-
-With `show-next-day`, an earlier end is next day and marked accordingly. Otherwise a bottom red warning disables confirmation. Selection/confirmation never swap endpoints; Now updates only the current endpoint.
-
-### Actions
-
-```html
-<script setup>
-  import { ref } from 'vue'
-
-  const range = ref(['09:00', '18:00'])
-</script>
-
-<template>
-  <mp-time-range-picker format="HH:mm" v-model="range">
-    <template #actions="{ confirm, canConfirm }">
-      <mp-button status="primary" variant="text" :disabled="!canConfirm" @click="confirm">Confirm</mp-button>
-    </template>
-  </mp-time-range-picker>
-</template>
 ```
 
 ## Configuring the cleared value

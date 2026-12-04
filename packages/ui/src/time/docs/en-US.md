@@ -138,60 +138,6 @@ Changing bounds does not rewrite the external model. Commits must satisfy bounds
 ../example/demos/en-US/wheel-limits.vue
 ```
 
-## Standalone time panels
-
-### Basic Usage
-
-```demo
-../example/demos/en-US/picker-basic.vue
-```
-
-### Panel confirmation and disabled options
-
-For a pending single-value draft, enabling readonly, hiding disabled hours or switching to immediate mode does not submit the old draft. Unlocking does not submit it either; the next valid selection commits once. Maple wheel updates preserve the same draft without updating the parent model. Mouse/keyboard checks do not establish physical touch-inertia behavior.
-
-```demo
-../example/demos/en-US/panel-behavior.vue
-```
-
-The standalone panel owns its draft and commit state directly. External model replacement resets the draft without emitting selection or change events. Read-only and disabled states block selection and confirmation. Cedar renders lists; Maple renders wheels. These views do not create a second draft.
-
-### Readonly
-
-```demo
-../example/demos/en-US/picker-readonly.vue
-```
-
-### 24hr Format
-
-Use `format="HH:mm"` for hour and minute precision.
-
-```demo
-../example/demos/en-US/picker-hour24.vue
-```
-
-### Show Seconds
-
-Use `format="HH:mm:ss"` to include seconds.
-
-```demo
-../example/demos/en-US/picker-seconds.vue
-```
-
-### Time Limit
-
-Use inclusive min/max bounds together with the three disabled callbacks in both clock and wheel modes.
-
-```demo
-../example/demos/en-US/picker-limit.vue
-```
-
-### Actions Slots
-
-```demo
-../example/demos/en-US/picker-actions.vue
-```
-
 ## Input and state control
 
 ### Interaction state comparison
@@ -239,7 +185,7 @@ Use this example for selecting a time. Adjust disabled, read-only, error feedbac
 
 Form time **field** that opens `TimePicker` in a bottom popup. Interaction matches Select picker mode: Cancel discards the draft; Confirm writes `v-model`.
 
-For time ranges, use [`TimeRange`](/en-US/time-range). For panel-only, use [`TimePicker`](/en-US/time-picker). For time range panel, use [`TimeRangePicker`](/en-US/time-range-picker).
+For time ranges, use [`TimeRange`](/en-US/time-range). For panel-only, use [`TimePicker`](#timepicker). For time range panel, use [`TimeRangePicker`](/en-US/time-range/#timerangepicker).
 
 ### Default and controlled values
 
@@ -293,11 +239,65 @@ Use open-trigger-target to control pointer opening independently. In icon mode, 
 
 ### Intro
 
-Form field: [`Time`](/en-US/time). Time range field: [`TimeRange`](/en-US/time-range). Time range panel: [`TimeRangePicker`](/en-US/time-range-picker).
+Form field: [`Time`](/en-US/time). Time range field: [`TimeRange`](/en-US/time-range). Time range panel: [`TimeRangePicker`](/en-US/time-range/#timerangepicker).
 
 ### Shared field loading
 
 `loading` displays the shared field indicator. `loading-mode` is `default` (indicator) or `line` (an indeterminate bottom line); it defaults to `default`. Rendering belongs to FieldDecorator. Loading does not implicitly disable editing or change readonly. Set those states separately.
+
+## TimePicker
+
+### Basic Usage
+
+```demo
+../example/demos/en-US/picker-basic.vue
+```
+
+### Panel confirmation and disabled options
+
+For a pending single-value draft, enabling readonly, hiding disabled hours or switching to immediate mode does not submit the old draft. Unlocking does not submit it either; the next valid selection commits once. Maple wheel updates preserve the same draft without updating the parent model. Mouse/keyboard checks do not establish physical touch-inertia behavior.
+
+```demo
+../example/demos/en-US/panel-behavior.vue
+```
+
+The standalone panel owns its draft and commit state directly. External model replacement resets the draft without emitting selection or change events. Read-only and disabled states block selection and confirmation. Cedar renders lists; Maple renders wheels. These views do not create a second draft.
+
+### Readonly
+
+```demo
+../example/demos/en-US/picker-readonly.vue
+```
+
+### 24hr Format
+
+Use `format="HH:mm"` for hour and minute precision.
+
+```demo
+../example/demos/en-US/picker-hour24.vue
+```
+
+### Show Seconds
+
+Use `format="HH:mm:ss"` to include seconds.
+
+```demo
+../example/demos/en-US/picker-seconds.vue
+```
+
+### Time Limit
+
+Use inclusive min/max bounds together with the three disabled callbacks in both clock and wheel modes.
+
+```demo
+../example/demos/en-US/picker-limit.vue
+```
+
+### Actions Slots
+
+```demo
+../example/demos/en-US/picker-actions.vue
+```
 
 ## Reading direction
 
@@ -370,7 +370,7 @@ type PanelActionsScope = { confirm: () => boolean; canConfirm: boolean; value: T
 
 These props belong to field presentation; pure panels do not gain reading mode. Form and FormItem provide inherited settings. The existing empty-value type and clear fallback remain component-specific.
 
-`popup-props` configures the anchored Trigger popover on both platforms. It cannot replace field open/disabled/trigger ownership. Top-level popup-container, including false, takes precedence. Panel and popup options are separate. `click(event)` fires once for an enabled field; readonly fields notify but do not open. Use `open-change(false)` for close requests, not proof that a controlled state changed. 
+`popup-props` configures the anchored Trigger popover on both platforms. It cannot replace field open/disabled/trigger ownership. Top-level popup-container, including false, takes precedence. Panel and popup options are separate. `click(event)` fires once for an enabled field; readonly fields notify but do not open. Use `open-change(false)` for close requests, not proof that a controlled state changed.
 
 `suffix-icon` receives `focus: boolean` and `popupOpen: boolean`, replacing arrow-icon. `focus(index = 0)` focuses an endpoint without committing; `blur()` removes focus and requests closing.
 
