@@ -15,18 +15,6 @@ Set panel options directly on `DateRange`. The single-value `Date` field uses `d
 
 A selected range contains two endpoints. Each endpoint is a string for a format pattern, a `Date` for `value-format="Date"`, or a number for `value-format="timestamp"`. Clearing returns the configured empty value.
 
-## Range grouping
-
-The default is `part`. Only `endpoint` displays the start/end switcher.
-
-Use `endpoint` when the dates are far apart or you often change one end. For example, when extending an annual contract, select End and change the expiry date while keeping the original start date. Use the default `part` to select a range such as a weekend in two clicks.
-
-Choose an endpoint to edit with `endpoint`. With `part`, choose the start and end on one calendar. For a date-time range, use the clock below to edit both times.
-
-```demo
-../example/demos/en-US/range-grouping.vue
-```
-
 ## Basic examples
 
 ### Basic Usage
@@ -53,6 +41,18 @@ Edit one endpoint with `endpoint`, or select both quarters in sequence with the 
 
 ```demo
 ../example/demos/en-US/quarter-range.vue
+```
+
+### Range grouping
+
+The default is `part`. The calendar shows the start/end switcher in `endpoint` mode. In the paired time view, captions show both times. Use either wheel group to choose which endpoint Now updates.
+
+Use `endpoint` when the dates are far apart or you often change one end. For example, when extending an annual contract, select End and change the expiry date while keeping the original start date. Use the default `part` to select a range such as a weekend in two clicks.
+
+Choose an endpoint to edit with `endpoint`. With `part`, choose the start and end on one calendar. For a date-time range, use the clock below to edit both times.
+
+```demo
+../example/demos/en-US/range-grouping.vue
 ```
 
 ## Appearance and date presentation
@@ -122,7 +122,7 @@ In `endpoint` mode, the top summary displays start and end values in separate ba
 - Detailed time uses 2 columns without seconds or 3 with seconds, with matching unit labels. Endpoint switching preserves the view and the other endpoint. Viewing or switching does not round or commit a time.
 - Date-only ranges hide the quick time Picker and view button.
 
-Form field: [`DateRange`](/en-US/date-range). Single date panel: [`DatePicker`](/en-US/date-picker).
+Form field: [`DateRange`](/en-US/date-range). Single date panel: [`DatePicker`](/en-US/date/#datepicker).
 
 ## Value model and text input
 
@@ -208,70 +208,6 @@ Field `edit-mode` selects the `direct` / `popup` container; `panel-type` selects
 
 ```demo
 ../example/demos/en-US/with-form-item.vue
-```
-
-### Endpoint locks
-
-Locking both endpoints does not block parent model updates, but dates and confirmation stay disabled. Unlocking the start afterward restores editing without submitting. Choosing 16 and confirming retains the new end 22 rather than restoring the old end 15.
-
-“External range 18~~22” updates the parent model directly: the pending draft synchronizes and the locked endpoint uses the new model as its baseline. This update adds no selection or confirmation events. Choosing 24 and confirming then commits 18~~24, without restoring the old start.
-
-Locking an endpoint after editing its draft does not authorize that draft to replace the committed endpoint. Confirmation stays disabled while that locked draft differs from the model. Unlocking preserves the draft and restores confirmation, but does not itself submit; explicitly confirm to commit.
-
-An inverted candidate that would move a locked endpoint must be rejected before it changes a nested calendar draft. The committed range and displayed draft remain unchanged; a subsequent valid choice can still be confirmed. Range sorting must never silently relocate a locked endpoint.
-
-This demo explicitly sets disable-confirm=false. With one locked endpoint, a single date choice edits only the unlocked endpoint instead of starting a new two-click range. With both locked, date candidates expose disabled semantics and confirmation is unavailable; unlocking restores editing without submitting.
-
-Use disabled=[startLocked, endLocked] to retain a committed endpoint while editing the other draft. Confirmation writes the model; changing locks alone does not submit. Locking both endpoints blocks selection. This standalone panel does not demonstrate popup cancellation.
-
-```demo
-../example/demos/en-US/endpoint-lock.vue
-```
-
-## Layout and arrangement
-
-### Responsive range panels
-
-Resize the preview container and compare the number and layout of calendar panels. Editing the start and end values remains independent of the responsive layout.
-
-```demo
-../../date/example/demos/en-US/responsive-panels.vue
-```
-
-## Standalone date panels
-
-### Basic Usage
-
-```demo
-../example/demos/en-US/picker-basic.vue
-```
-
-### Readonly
-
-```demo
-../example/demos/en-US/picker-readonly.vue
-```
-
-### Calendar Mode
-
-Standalone panels use `presentation="calendar | picker"` to switch between calendar and wheels. The example also supports date-time ranges. Switching content modes preserves the selection; date and date-time selections are stored separately.
-
-```demo
-../example/demos/en-US/picker-calendar.vue
-```
-
-### Date Time Range
-
-The default grouping is `part`. Set `range-grouping="endpoint"` to switch endpoints at the top. Choose **By date and time**, then tap the start and end dates on the same calendar. Tap the clock button at the bottom to adjust both times.
-
-```demo
-../example/demos/en-US/picker-date-time.vue
-```
-
-### Year / Month Range
-
-```demo
-../example/demos/en-US/picker-type.vue
 ```
 
 ## Interaction and field configuration
@@ -455,6 +391,68 @@ In deferred editing, clearing changes the draft; confirmation runs form validati
 ../example/demos/reference-clear.vue
 ```
 
+## DateRangePicker
+
+### Basic Usage
+
+```demo
+../example/demos/en-US/picker-basic.vue
+```
+
+### Endpoint locks
+
+Locking both endpoints does not block parent model updates, but dates and confirmation stay disabled. Unlocking the start afterward restores editing without submitting. Choosing 16 and confirming retains the new end 22 rather than restoring the old end 15.
+
+“External range 18~~22” updates the parent model directly: the pending draft synchronizes and the locked endpoint uses the new model as its baseline. This update adds no selection or confirmation events. Choosing 24 and confirming then commits 18~~24, without restoring the old start.
+
+Locking an endpoint after editing its draft does not authorize that draft to replace the committed endpoint. Confirmation stays disabled while that locked draft differs from the model. Unlocking preserves the draft and restores confirmation, but does not itself submit; explicitly confirm to commit.
+
+An inverted candidate that would move a locked endpoint must be rejected before it changes a nested calendar draft. The committed range and displayed draft remain unchanged; a subsequent valid choice can still be confirmed. Range sorting must never silently relocate a locked endpoint.
+
+This demo explicitly sets disable-confirm=false. With one locked endpoint, a single date choice edits only the unlocked endpoint instead of starting a new two-click range. With both locked, date candidates expose disabled semantics and confirmation is unavailable; unlocking restores editing without submitting.
+
+Use disabled=[startLocked, endLocked] to retain a committed endpoint while editing the other draft. Confirmation writes the model; changing locks alone does not submit. Locking both endpoints blocks selection. This standalone panel does not demonstrate popup cancellation.
+
+```demo
+../example/demos/en-US/endpoint-lock.vue
+```
+
+### Responsive range panels
+
+Resize the preview container and compare the number and layout of calendar panels. Editing the start and end values remains independent of the responsive layout.
+
+```demo
+../../date/example/demos/en-US/responsive-panels.vue
+```
+
+### Readonly
+
+```demo
+../example/demos/en-US/picker-readonly.vue
+```
+
+### Calendar Mode
+
+Standalone panels use `presentation="calendar | picker"` to switch between calendar and wheels. The example also supports date-time ranges. Switching content modes preserves the selection; date and date-time selections are stored separately.
+
+```demo
+../example/demos/en-US/picker-calendar.vue
+```
+
+### Date Time Range
+
+The default grouping is `part`. Set `range-grouping="endpoint"` to switch endpoints at the top. Choose **By date and time**, then tap the start and end dates on the same calendar. Tap the clock button at the bottom to adjust both times.
+
+```demo
+../example/demos/en-US/picker-date-time.vue
+```
+
+### Year / Month Range
+
+```demo
+../example/demos/en-US/picker-type.vue
+```
+
 ## Reading direction
 
 Range values remain `[start, end]`; changing reading direction does not swap endpoints or commit drafts. Calendar range connections and boundary radii follow reading direction. In paged grids, Left/Right moves focus visually and Up/Down preserves date-row order. Maple endpoint editing and continuous range highlighting use different rendering paths. Popovers inherit the field's source direction.
@@ -493,7 +491,7 @@ Range values remain `[start, end]`; changing reading direction does not swap end
 | `show-time` | Enable time precision/selection, with visible precision controlled by format | `boolean` | `false` |
 | `time-fields` | Detailed time columns and their order. The calendar keeps one column of half-hour slots. | `readonly TimePickerField[]`<br>`TimePickerField: 'hour' \| 'minute' \| 'second'` | Derived from format |
 | `time-zone` | IANA time zone; an invalid zone does not fall back to a valid selectable value | `string` | System local time zone |
-| `range-grouping` | Date and date-time range grouping. endpoint edits the date and time of each endpoint. part selects both dates on one calendar and both times on one panel. The default is `part`. Only `endpoint` shows the start/end switcher. | `endpoint \| part` | `part` |
+| `range-grouping` | Date and date-time range grouping. endpoint edits the date and time of each endpoint. part selects both dates on one calendar and both times on one panel. The default is `part`. In part mode the time wheels have start/end captions. In endpoint mode the header switches endpoints. | `endpoint \| part` | `part` |
 | `exchange-time` | Swap reversed panel dates. True swaps times too; false retains endpoint times | `boolean` | Swap dates only on the shared calendar |
 | `type` | Date precision | `date \| month \| year \| week \| quarter` | `date` |
 | `use-virtual-scroll` | Use virtual rendering for the Maple scroll viewport | `boolean` | `true` |
@@ -588,7 +586,7 @@ When FormItem's `for` explicitly targets one input, unnamed range endpoints use 
 | `text-color` | Content text color | `string` | Theme default |
 | `time-fields` | Detailed time columns and their order. The calendar keeps one column of half-hour slots. | `readonly TimePickerField[]`<br>`TimePickerField: 'hour' \| 'minute' \| 'second'` | Derived from format |
 | `time-zone` | IANA time zone; an invalid zone does not fall back to a valid selectable value | `string` | System local time zone |
-| `range-grouping` | Date and date-time range grouping. endpoint edits the date and time of each endpoint. part selects both dates on one calendar and both times on one panel. The default is `part`. Only `endpoint` shows the start/end switcher. | `endpoint \| part` | `part` |
+| `range-grouping` | Date and date-time range grouping. endpoint edits the date and time of each endpoint. part selects both dates on one calendar and both times on one panel. The default is `part`. In part mode the time wheels have start/end captions. In endpoint mode the header switches endpoints. | `endpoint \| part` | `part` |
 | `exchange-time` | Swap reversed panel dates. True swaps times too; false retains endpoint times | `boolean` | Swap dates only on the shared calendar |
 | `type` | Date precision | `date \| month \| year \| week \| quarter` | `date` |
 | `use-virtual-scroll` | Use virtual rendering for the Maple scroll viewport | `boolean` | `true` |

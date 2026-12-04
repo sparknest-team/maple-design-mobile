@@ -68,16 +68,6 @@ Form date field that opens `DatePicker` in a bottom popup. Interaction matches S
 ../example/demos/en-US/type.vue
 ```
 
-### Month labels
-
-Set panel options directly on `DateRange`. The single-value `Date` field uses `date-picker-props`.
-
-`abbreviation` (boolean, default `true`) controls abbreviated month labels in the calendar month grid. Set it to `false` for full month names from the active Locale. It does not affect weekday labels, headers, wheel columns, or value formats. Range calendars use the top-level option; nested calendar options cannot override it.
-
-```demo
-../example/demos/en-US/month-labels.vue
-```
-
 ### Locale and nested calendar options
 
 Date labels, headers and actions use the global Locale and Provider settings. Changing language does not select or submit a value.
@@ -96,35 +86,11 @@ Date owners read the library's global Locale/Provider and keep `dayStartOfWeek` 
 
 Date input is parsed strictly according to `format`, serialized according to `value-format`, and checked against disabled rules and bounds. Manual entry is enabled by default. Clicking edits the input; the calendar button or ArrowDown opens the panel; Enter / blur commits. Set `input-editable=false` for panel-only selection. Multiple mode and function format do not support reverse parsing and keep the input readonly; disable `input-editable` with function format.
 
-## Time and selection rules
-
-### Nested time and wheel views
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| ---------------- | ------------------------------------------------------ | ------------------------------------ |
-| `value-format` | Model format, Date or timestamp | Time zones, DST and calendar views, Date Time |
-| `show-time` | Enable time selection | Time zones, DST and calendar views, Date Time |
-| `clearable` | Whether the value can be cleared | Multiple, Date Time |
-| `input-editable` | Allow text entry; function format/multiple stays readonly | Time zones, DST and calendar views |
-| `presentation` | Panel mode: `calendar` `picker` `calendarPicker` | Time zones, DST and calendar views |
-| `min` | Minimum date | Time zones, DST and calendar views |
-
-<!-- demo-config-notes:end -->
-
-
-`pickerProps` uses `DateWheelOptions`: `optionHeight`, `optionCount`, `class`, `style`. It applies to date and time wheels in single/range panels. Generated columns, model, toolbar, field mapping and popup state cannot be overridden. explicitly displays a clock when the time tab is opened.
-
-```demo
-../example/demos/en-US/time-presentation.vue
-```
-
 ### Real platform capabilities
 
 Cedar does not expose `Date.pickerProps`, `DateRange.pickerProps` or `DateRange.datePickerProps`: desktop fields do not render mobile wheels or a mobile inner-calendar plugin. Maple retains these extensions using DateWheelOptions and DateRangeCalendarOptions. Both libraries accept panel options directly on range fields; Cedar uses `timePickerProps` for its time view, while Maple uses `pickerProps` for wheels. Initial date/time values belong to top-level `defaultValue`.
+
+## Time and selection rules
 
 ### Time zones, DST and calendar views
 
@@ -191,16 +157,6 @@ The mobile calendar button has these local extension variables:
 | `--mp-date-input-trigger-outline-color` | `var(--mp-sys-color-action-primary)` |
 | `--mp-date-input-trigger-outline-offset` | `var(--mp-sys-space-1)` |
 
-## Layout and arrangement
-
-### Responsive calendar panels
-
-Resize the preview container to compare calendar panel layouts at different widths. Panel layout changes preserve the selected date.
-
-```demo
-../example/demos/en-US/responsive-panels.vue
-```
-
 ## Content and presentation
 
 ### Calendar Mode
@@ -226,98 +182,6 @@ Resize the preview container to compare calendar panel layouts at different widt
 
 ```demo
 ../example/demos/en-US/with-form-item.vue
-```
-
-### Shortcuts and calendar viewport
-
-Use the calendar arrows to change the displayed month. Choose a shortcut and confirm to apply it.
-
-```demo
-../example/demos/en-US/panel-tools.vue
-```
-
-Maple exports `DateShortcut`. A shortcut has `label`, `value` (a value or a lazy callback), optional `format` (input format) and `disabled`. Output uses the panel's `value-format`. Hover/focus previews without committing; click uses the same validation and confirmation flow as date selection. `preview-shortcut=false` disables preview, not selection. Pass a nonempty `shortcuts` array to show the lightning button in the action bar. Tap it to open the presets.
-
-`picker-value` controls the calendar viewport, not selection. `default-picker-value` is read only on initialization. A range viewport contains two dates. Navigation emits `update:picker-value` and `picker-value-change(value, dates, texts)`, never `change` or `select`. Ignoring a controlled update keeps the previous viewport. `select-shortcut(shortcut)` fires only for an accepted shortcut selection. Mobile wheel presentations do not expose calendar month navigation. Fields configure these options through `date-picker-props` and forward the same three events.
-
-### Current highlighting and selection
-
-```demo
-../example/demos/en-US/current-range.vue
-```
-
-| Prop | Meaning | Default |
-| ----------------- | ----------------------------------------------------------------------------------------- | ------- |
-| `show-current` | Highlight the current day/month/year in calendar presentations; does not select or commit | true |
-| `show-now-button` | Show Now; hidden for multiple selection, updates the active range endpoint | true |
-
-Now uses the panel's type, time precision and value-format and follows disabled/readonly, min/max and date/time rules. It only updates the draft. Even with disable-confirm enabled, Now and subsequent edits require confirmation; cancelling discards the draft. Date and date-time panels and ranges behave consistently in standalone panels and field editors; ranges update only the active endpoint without swapping. Neither mounting nor changing highlighting writes to the model. 
-
-The actions slot provides `{ confirm, disabled, selectNow, nowDisabled }`. Custom UI must call these protected functions; it must not write directly to the model.
-
-Date and date-time ranges edit only the active endpoint. Neither manual selection nor Now swaps endpoints. Reversed drafts show a red footer message and disable Confirm until corrected; correcting the range still requires explicit confirmation. Cancel discards the draft. Bounds, disabled date/time rules and locked endpoints remain enforced. Time-only ranges retain their next-day behavior.
-
-## Standalone date panels
-
-### Basic Usage
-
-```demo
-../example/demos/en-US/picker-basic.vue
-```
-
-### Calendar Mode
-
-Standalone panels use a calendar by default and display date and time controls together. Set `presentation="picker"` explicitly to use column wheels.
-
-```demo
-../example/demos/en-US/picker-calendar.vue
-```
-
-### Month Picker
-
-Use `type` prop to change the type of the picker. The default value of `type` is `date`.
-
-```demo
-../example/demos/en-US/picker-month.vue
-```
-
-### Multiple
-
-Use `multiple` prop to select multiple dates, at this time, `date` is an array.
-
-```demo
-../example/demos/en-US/picker-multiple.vue
-```
-
-### Range
-
-Use `range` prop to select date range, at this time, `date` is `[startDate, endDate]`.
-
-```demo
-../example/demos/en-US/picker-range.vue
-```
-
-### Date Limit
-
-Use `min` and `max` prop to allow the maximum and minimum date, and use `disabled-date` prop to disable dates that cannot be selected.
-
-```demo
-../example/demos/en-US/picker-limit.vue
-```
-
-### Date Time
-
-Enable `show-time` for date and time. Fields select content through `panel-type`; standalone DatePicker uses `presentation`:
-
-- `calendar`: Calendar content with the corresponding time-selection tools when time is enabled
-
-- `calendarPicker`: the same buttons switch between the calendar and hour/minute(/second) columns
-- `picker`: the buttons switch between Y/M/D and hour/minute(/second) columns, preserving the other part of the value
-
-The active button is highlighted. Date-only and time-only panels do not show these buttons. Changing views does not commit a value. Top summaries only display the value and cannot be clicked or focused.
-
-```demo
-../example/demos/en-US/picker-date-time.vue
 ```
 
 ## Interaction and field configuration
@@ -465,6 +329,140 @@ Use open-trigger-target to control pointer opening independently. In icon mode, 
 ### Shared field loading
 
 `loading` displays the shared field indicator. `loading-mode` is `default` (indicator) or `line` (an indeterminate bottom line); it defaults to `default`. Rendering belongs to FieldDecorator. Loading does not implicitly disable editing or change readonly. Set those states separately.
+
+## DatePicker
+
+### Basic Usage
+
+```demo
+../example/demos/en-US/picker-basic.vue
+```
+
+### Month labels
+
+Set panel options directly on `DateRange`. The single-value `Date` field uses `date-picker-props`.
+
+`abbreviation` (boolean, default `true`) controls abbreviated month labels in the calendar month grid. Set it to `false` for full month names from the active Locale. It does not affect weekday labels, headers, wheel columns, or value formats. Range calendars use the top-level option; nested calendar options cannot override it.
+
+```demo
+../example/demos/en-US/month-labels.vue
+```
+
+### Nested time and wheel views
+
+<!-- demo-config-notes:start -->
+
+#### Configuration reference for this comparison
+
+| Configuration | Purpose | Related examples |
+| ---------------- | ------------------------------------------------------ | ------------------------------------ |
+| `value-format` | Model format, Date or timestamp | Time zones, DST and calendar views, Date Time |
+| `show-time` | Enable time selection | Time zones, DST and calendar views, Date Time |
+| `clearable` | Whether the value can be cleared | Multiple, Date Time |
+| `input-editable` | Allow text entry; function format/multiple stays readonly | Time zones, DST and calendar views |
+| `presentation` | Panel mode: `calendar` `picker` `calendarPicker` | Time zones, DST and calendar views |
+| `min` | Minimum date | Time zones, DST and calendar views |
+
+<!-- demo-config-notes:end -->
+
+
+`pickerProps` uses `DateWheelOptions`: `optionHeight`, `optionCount`, `class`, `style`. It applies to date and time wheels in single/range panels. Generated columns, model, toolbar, field mapping and popup state cannot be overridden. explicitly displays a clock when the time tab is opened.
+
+```demo
+../example/demos/en-US/time-presentation.vue
+```
+
+### Responsive calendar panels
+
+Resize the preview container to compare calendar panel layouts at different widths. Panel layout changes preserve the selected date.
+
+```demo
+../example/demos/en-US/responsive-panels.vue
+```
+
+### Shortcuts and calendar viewport
+
+Use the calendar arrows to change the displayed month. Choose a shortcut and confirm to apply it.
+
+```demo
+../example/demos/en-US/panel-tools.vue
+```
+
+Maple exports `DateShortcut`. A shortcut has `label`, `value` (a value or a lazy callback), optional `format` (input format) and `disabled`. Output uses the panel's `value-format`. Hover/focus previews without committing; click uses the same validation and confirmation flow as date selection. `preview-shortcut=false` disables preview, not selection. Pass a nonempty `shortcuts` array to show the lightning button in the action bar. Tap it to open the presets.
+
+`picker-value` controls the calendar viewport, not selection. `default-picker-value` is read only on initialization. A range viewport contains two dates. Navigation emits `update:picker-value` and `picker-value-change(value, dates, texts)`, never `change` or `select`. Ignoring a controlled update keeps the previous viewport. `select-shortcut(shortcut)` fires only for an accepted shortcut selection. Mobile wheel presentations do not expose calendar month navigation. Fields configure these options through `date-picker-props` and forward the same three events.
+
+### Current highlighting and selection
+
+```demo
+../example/demos/en-US/current-range.vue
+```
+
+| Prop | Meaning | Default |
+| ----------------- | ----------------------------------------------------------------------------------------- | ------- |
+| `show-current` | Highlight the current day/month/year in calendar presentations; does not select or commit | true |
+| `show-now-button` | Show Now; hidden for multiple selection, updates the active range endpoint | true |
+
+Now uses the panel's type, time precision and value-format and follows disabled/readonly, min/max and date/time rules. It only updates the draft. Even with disable-confirm enabled, Now and subsequent edits require confirmation; cancelling discards the draft. Date and date-time panels and ranges behave consistently in standalone panels and field editors; ranges update only the active endpoint without swapping. Neither mounting nor changing highlighting writes to the model.
+
+The actions slot provides `{ confirm, disabled, selectNow, nowDisabled }`. Custom UI must call these protected functions; it must not write directly to the model.
+
+Date and date-time ranges edit only the active endpoint. Neither manual selection nor Now swaps endpoints. Reversed drafts show a red footer message and disable Confirm until corrected; correcting the range still requires explicit confirmation. Cancel discards the draft. Bounds, disabled date/time rules and locked endpoints remain enforced. Time-only ranges retain their next-day behavior.
+
+### Calendar Mode
+
+Standalone panels use a calendar by default and display date and time controls together. Set `presentation="picker"` explicitly to use column wheels.
+
+```demo
+../example/demos/en-US/picker-calendar.vue
+```
+
+### Month Picker
+
+Use `type` prop to change the type of the picker. The default value of `type` is `date`.
+
+```demo
+../example/demos/en-US/picker-month.vue
+```
+
+### Multiple
+
+Use `multiple` prop to select multiple dates, at this time, `date` is an array.
+
+```demo
+../example/demos/en-US/picker-multiple.vue
+```
+
+### Range
+
+Use `range` prop to select date range, at this time, `date` is `[startDate, endDate]`.
+
+```demo
+../example/demos/en-US/picker-range.vue
+```
+
+### Date Limit
+
+Use `min` and `max` prop to allow the maximum and minimum date, and use `disabled-date` prop to disable dates that cannot be selected.
+
+```demo
+../example/demos/en-US/picker-limit.vue
+```
+
+### Date Time
+
+Enable `show-time` for date and time. Fields select content through `panel-type`; standalone DatePicker uses `presentation`:
+
+- `calendar`: Calendar content with the corresponding time-selection tools when time is enabled
+
+- `calendarPicker`: the same buttons switch between the calendar and hour/minute(/second) columns
+- `picker`: the buttons switch between Y/M/D and hour/minute(/second) columns, preserving the other part of the value
+
+The active button is highlighted. Date-only and time-only panels do not show these buttons. Changing views does not commit a value. Top summaries only display the value and cannot be clicked or focused.
+
+```demo
+../example/demos/en-US/picker-date-time.vue
+```
 
 ## Reading direction
 

@@ -143,7 +143,113 @@ Time/TimeRange 的 format 沿用时间字符串解析、显示、输出协议；
 ../example/demos/wheel-limits.vue
 ```
 
-## 独立时间面板
+## 输入与状态控制
+
+### 交互状态对比
+
+<!-- demo-config-notes:start -->
+
+#### 本组配置对照
+
+| 配置             | 作用                             | 相关示例                                     |
+| ---------------- | -------------------------------- | -------------------------------------------- |
+| `format`         | 字符串解析、显示及输出格式       | 交互状态对比、手输与面板选择、默认值与受控值 |
+| `clearable`      | 是否可清除                       | 手输与面板选择、默认值与受控值、选择与提交   |
+| `readonly`       | 是否只读                         | 交互状态对比、选择与提交、多个独立字段       |
+| `disabled`       | 是否禁用                         | 交互状态对比、选择与提交                     |
+| `input-editable` | 是否允许手输；关闭后仍可面板选择 | 手输与面板选择、复制与编辑                   |
+| `placeholder`    | 占位符                           | 多个独立字段、搭配 FormItem                  |
+
+<!-- demo-config-notes:end -->
+
+在同一实例上切换禁用、只读和错误状态后再操作控件，比较可编辑性和交互反馈。恢复开关位于目标控件外；错误外观本身不会执行校验。
+
+<details>
+<summary>配置说明与使用限制</summary>
+
+#### 交互状态切换
+
+适用于选择时间点。调整禁用、只读、错误反馈，用相同数据观察变化。控制区始终可用，可以随时恢复编辑；错误外观本身不会触发表单校验。
+
+</details>
+
+```demo
+../example/demos/state-lab.vue
+```
+
+### 手输与面板选择
+
+`input-editable` 默认为 `false`（Cedar 为 `true`）。开启后点击输入区手输，点击时钟按钮或按 ↓ 打开 picker/clock 面板。回车或失焦提交，Esc 撤销；格式、步长、边界和禁用规则与面板一致。无效输入或父级拒绝受控更新时回到模型值。切换为不可编辑、只读或禁用会丢弃未提交输入；输入法组合期间以及范围两端切换焦点时不提交。
+
+```demo
+../example/demos/text-entry.vue
+```
+
+### 介绍
+
+表单时间**字段**，点击后底部弹出 `TimePicker`。交互对齐 Select 的 picker 模式：取消丢弃草稿，确认后才写回 `v-model`。
+
+时间范围请使用 [`TimeRange`](/zh-CN/time-range)；纯面板请使用 [`TimePicker`](#timepicker)；时间范围面板请使用 [`TimeRangePicker`](/zh-CN/time-range/#timerangepicker)。
+
+### 默认值与受控值
+
+`defaultValue` 初始化字段/纯面板的非受控值，仅读取一次；后续选择保存在各自实例。传入 `modelValue` 后以父级值为准。字段 `defaultOpen` 只初始化一次；受控 `open` 需父级接收 `update:open`，`open-change(open: boolean)` 通知显隐请求。`clear` 不携带参数。纯面板支持 `disabled`，同时禁用范围两端。
+
+```demo
+../example/demos/default-state.vue
+```
+
+### 选择与提交
+
+移动端触发器内可用 Enter / ArrowDown 展开，空格在松开时展开，Escape 取消。Tab 从触发器离开时请求关闭但不阻止原生焦点移动；inline 使用锚定字段的 popover，点击外部取消草稿。不监听页面全局键盘，其他输入框、组合输入和自定义按钮不触发这些快捷键。
+
+字段的 `focus` / `blur` 事件均无参数，同一次聚焦或失焦只通知一次；范围两端切换不产生额外整字段事件。只读字段仍可聚焦，但不能展开修改；禁用字段不能聚焦，已聚焦时动态禁用会释放焦点状态并通知失焦。
+
+字段和纯面板提交时按当前格式、步长及禁用规则重新校验；手动输入也遵守相同规则。规则变化不会自动改写已提交值。范围始终保留端点顺序，结束早于开始时仅在开启 `show-next-day` 后允许提交，否则底部红字提示并禁用确认。清空仍提交 `undefined`，不受候选时间限制，但遵守只读/禁用状态。
+
+`select(value, date)` 表示用户选择草稿，`change(value, date)` 表示提交。未配置 empty-value 时，单值和范围字段清除返回 `undefined`，对应 Date 参数也为 `undefined`；显式配置时保留允许的清空输出，`clear` 不带参数。Date 参数是本地时间表示（不自动进行次日日期运算）。字段默认确认后提交；`disable-confirm` 开启后仅有效选择立即提交并请求关闭，范围不自动排序。受控 `open` 仍需父级接受更新。独立纯面板同样默认确认后提交；开启 disable-confirm 后有效选择立即提交，但不会关闭面板。
+
+```demo
+../example/demos/selection-events.vue
+```
+
+父级直接替换模型会重置草稿，但不会触发 `select` 或 `change`。示例提供“外部更新”按钮，可与用户选择、确认提交分别观察。
+
+### 多个独立字段
+
+示例分别展示单时间与范围的模型值。取消只丢弃当前字段的草稿，清除只影响当前字段；各字段不共享模型或草稿。
+
+```demo
+../example/demos/multiple-fields.vue
+```
+
+`format` 与 Cedar 一致：用于字符串模型的解析、显示和提交格式。默认 `HH:mm:ss`；仅开启 `use12-hours` 时默认 `hh:mm:ss a`。仅保存时分使用 `HH:mm`；面板隐藏秒使用 `time-fields="['hour', 'minute']"`，大写 AM/PM 使用 `hh:mm A`，固定文字使用 `[Time] HH:mm`。模型支持格式化字符串、按本地时间读取的 Date 和毫秒时间戳；输出始终为格式化字符串（范围为数组）。非法输入不自动纠正或回写。`min/max` 仍使用 24 小时 `HH:mm[:ss]` 字符串，禁用回调始终接收真实的 0–23 小时。
+
+### 搭配 FormItem
+
+```demo
+../example/demos/with-form-item.vue
+```
+
+禁用 API 与 Cedar 一致：`disabled-hours`、`disabled-minutes`、`disabled-seconds`，不再支持旧 `disabled-time`。两种面板均遵守包含边界的同日 `min/max`；跨日范围使用 `show-next-day`。不显示秒时按秒为 0 判断。打开字段时草稿对齐到最近合法候选，不自动写回外部值；确认前再次校验。无候选时不可确认，运行中修改限制后非法草稿不会提交。
+
+### 复制与编辑
+
+通过 open-trigger-target 独立控制打开区域；icon 模式下点击、聚焦和输入不会自动展开。input-editable / filterable 仍负责是否可编辑或搜索。右侧按钮、显式键盘展开和受控 open 可打开面板。
+
+```demo
+../example/demos/open-trigger-target.vue
+```
+
+### 介绍
+
+表单字段请使用 [`Time`](/zh-CN/time)；时间范围字段请使用 [`TimeRange`](/zh-CN/time-range)；时间范围面板请使用 [`TimeRangePicker`](/zh-CN/time-range/#timerangepicker)。
+
+### 共享字段加载
+
+`loading` 控制共享字段加载状态；`loading-mode` 为 `default`（指示器）或 `line`（底部不定进度线），默认 `default`。渲染统一由 FieldDecorator 负责，不隐式改变 disabled/readonly；需要禁止编辑时单独设置。
+
+## TimePicker
 
 ### 基本使用
 
@@ -200,112 +306,6 @@ Time/TimeRange 的 format 沿用时间字符串解析、显示、输出协议；
 ```demo
 ../example/demos/picker-actions.vue
 ```
-
-## 输入与状态控制
-
-### 交互状态对比
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置             | 作用                             | 相关示例                                     |
-| ---------------- | -------------------------------- | -------------------------------------------- |
-| `format`         | 字符串解析、显示及输出格式       | 交互状态对比、手输与面板选择、默认值与受控值 |
-| `clearable`      | 是否可清除                       | 手输与面板选择、默认值与受控值、选择与提交   |
-| `readonly`       | 是否只读                         | 交互状态对比、选择与提交、多个独立字段       |
-| `disabled`       | 是否禁用                         | 交互状态对比、选择与提交                     |
-| `input-editable` | 是否允许手输；关闭后仍可面板选择 | 手输与面板选择、复制与编辑                   |
-| `placeholder`    | 占位符                           | 多个独立字段、搭配 FormItem                  |
-
-<!-- demo-config-notes:end -->
-
-在同一实例上切换禁用、只读和错误状态后再操作控件，比较可编辑性和交互反馈。恢复开关位于目标控件外；错误外观本身不会执行校验。
-
-<details>
-<summary>配置说明与使用限制</summary>
-
-#### 交互状态切换
-
-适用于选择时间点。调整禁用、只读、错误反馈，用相同数据观察变化。控制区始终可用，可以随时恢复编辑；错误外观本身不会触发表单校验。
-
-</details>
-
-```demo
-../example/demos/state-lab.vue
-```
-
-### 手输与面板选择
-
-`input-editable` 默认为 `false`（Cedar 为 `true`）。开启后点击输入区手输，点击时钟按钮或按 ↓ 打开 picker/clock 面板。回车或失焦提交，Esc 撤销；格式、步长、边界和禁用规则与面板一致。无效输入或父级拒绝受控更新时回到模型值。切换为不可编辑、只读或禁用会丢弃未提交输入；输入法组合期间以及范围两端切换焦点时不提交。
-
-```demo
-../example/demos/text-entry.vue
-```
-
-### 介绍
-
-表单时间**字段**，点击后底部弹出 `TimePicker`。交互对齐 Select 的 picker 模式：取消丢弃草稿，确认后才写回 `v-model`。
-
-时间范围请使用 [`TimeRange`](/zh-CN/time-range)；纯面板请使用 [`TimePicker`](/zh-CN/time-picker)；时间范围面板请使用 [`TimeRangePicker`](/zh-CN/time-range-picker)。
-
-### 默认值与受控值
-
-`defaultValue` 初始化字段/纯面板的非受控值，仅读取一次；后续选择保存在各自实例。传入 `modelValue` 后以父级值为准。字段 `defaultOpen` 只初始化一次；受控 `open` 需父级接收 `update:open`，`open-change(open: boolean)` 通知显隐请求。`clear` 不携带参数。纯面板支持 `disabled`，同时禁用范围两端。
-
-```demo
-../example/demos/default-state.vue
-```
-
-### 选择与提交
-
-移动端触发器内可用 Enter / ArrowDown 展开，空格在松开时展开，Escape 取消。Tab 从触发器离开时请求关闭但不阻止原生焦点移动；inline 使用锚定字段的 popover，点击外部取消草稿。不监听页面全局键盘，其他输入框、组合输入和自定义按钮不触发这些快捷键。
-
-字段的 `focus` / `blur` 事件均无参数，同一次聚焦或失焦只通知一次；范围两端切换不产生额外整字段事件。只读字段仍可聚焦，但不能展开修改；禁用字段不能聚焦，已聚焦时动态禁用会释放焦点状态并通知失焦。
-
-字段和纯面板提交时按当前格式、步长及禁用规则重新校验；手动输入也遵守相同规则。规则变化不会自动改写已提交值。范围始终保留端点顺序，结束早于开始时仅在开启 `show-next-day` 后允许提交，否则底部红字提示并禁用确认。清空仍提交 `undefined`，不受候选时间限制，但遵守只读/禁用状态。
-
-`select(value, date)` 表示用户选择草稿，`change(value, date)` 表示提交。未配置 empty-value 时，单值和范围字段清除返回 `undefined`，对应 Date 参数也为 `undefined`；显式配置时保留允许的清空输出，`clear` 不带参数。Date 参数是本地时间表示（不自动进行次日日期运算）。字段默认确认后提交；`disable-confirm` 开启后仅有效选择立即提交并请求关闭，范围不自动排序。受控 `open` 仍需父级接受更新。独立纯面板同样默认确认后提交；开启 disable-confirm 后有效选择立即提交，但不会关闭面板。
-
-```demo
-../example/demos/selection-events.vue
-```
-
-父级直接替换模型会重置草稿，但不会触发 `select` 或 `change`。示例提供“外部更新”按钮，可与用户选择、确认提交分别观察。
-
-### 多个独立字段
-
-示例分别展示单时间与范围的模型值。取消只丢弃当前字段的草稿，清除只影响当前字段；各字段不共享模型或草稿。
-
-```demo
-../example/demos/multiple-fields.vue
-```
-
-`format` 与 Cedar 一致：用于字符串模型的解析、显示和提交格式。默认 `HH:mm:ss`；仅开启 `use12-hours` 时默认 `hh:mm:ss a`。仅保存时分使用 `HH:mm`；面板隐藏秒使用 `time-fields="['hour', 'minute']"`，大写 AM/PM 使用 `hh:mm A`，固定文字使用 `[Time] HH:mm`。模型支持格式化字符串、按本地时间读取的 Date 和毫秒时间戳；输出始终为格式化字符串（范围为数组）。非法输入不自动纠正或回写。`min/max` 仍使用 24 小时 `HH:mm[:ss]` 字符串，禁用回调始终接收真实的 0–23 小时。
-
-### 搭配 FormItem
-
-```demo
-../example/demos/with-form-item.vue
-```
-
-禁用 API 与 Cedar 一致：`disabled-hours`、`disabled-minutes`、`disabled-seconds`，不再支持旧 `disabled-time`。两种面板均遵守包含边界的同日 `min/max`；跨日范围使用 `show-next-day`。不显示秒时按秒为 0 判断。打开字段时草稿对齐到最近合法候选，不自动写回外部值；确认前再次校验。无候选时不可确认，运行中修改限制后非法草稿不会提交。
-
-### 复制与编辑
-
-通过 open-trigger-target 独立控制打开区域；icon 模式下点击、聚焦和输入不会自动展开。input-editable / filterable 仍负责是否可编辑或搜索。右侧按钮、显式键盘展开和受控 open 可打开面板。
-
-```demo
-../example/demos/open-trigger-target.vue
-```
-
-### 介绍
-
-表单字段请使用 [`Time`](/zh-CN/time)；时间范围字段请使用 [`TimeRange`](/zh-CN/time-range)；时间范围面板请使用 [`TimeRangePicker`](/zh-CN/time-range-picker)。
-
-### 共享字段加载
-
-`loading` 控制共享字段加载状态；`loading-mode` 为 `default`（指示器）或 `line`（底部不定进度线），默认 `default`。渲染统一由 FieldDecorator 负责，不隐式改变 disabled/readonly；需要禁止编辑时单独设置。
 
 ## 阅读方向
 

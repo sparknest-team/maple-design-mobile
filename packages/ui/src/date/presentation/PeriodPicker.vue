@@ -1,20 +1,17 @@
 <template>
   <div :class="[n(), n('--' + period), quarterRange && n('--range')]">
-    <div v-if="range && !shared" :class="n('endpoints')">
-      <MpButton
+    <div v-if="range && !shared" :class="[n('endpoints'), 'mp-range-endpoint-switch']">
+      <button
         v-for="(label, index) in labels"
         :key="index"
-        variant="text"
+        type="button"
         :disabled="locks[index]"
-        :aria-label="[label, formatDateValue(values[index], options)].filter(Boolean).join(' ')"
         :aria-pressed="active === index"
         @click="switchEndpoint(index)"
       >
-        <template v-if="period === 'quarter'">
-          <span>{{ formatDateValue(values[index], options) || label }}</span>
-        </template>
-        <template v-else>{{ label }} · {{ formatDateValue(values[index], options) || '—' }}</template>
-      </MpButton>
+        <span>{{ label }}</span>
+        <small>{{ formatDateValue(values[index], options) || '—' }}</small>
+      </button>
     </div>
     <div :class="n('nav')">
       <MpButton variant="text" :aria-label="String(translate('datePickerPreviousPeriod'))" @click="navigate(-1)"

@@ -19,35 +19,6 @@
     padding-inline: var(--mp-internal-temporal-panel-inset);
   }
 
-  &__summaries {
-    .temporal-paired-summaries();
-    background: var(--mp-date-range-picker-summary-background);
-  }
-
-  &__summary {
-    .temporal-range-summary();
-    min-height: ~'max(var(--mp-date-range-picker-summary-touch-height), calc(var(--mp-internal-temporal-panel-summary-height) - var(--mp-sys-space-2) * 2))';
-    background: transparent;
-    border: 0;
-    color: var(--mp-color-text-2);
-    font: inherit;
-  }
-
-  &__summary-date,
-  &__summary-time {
-    .temporal-range-summary-value();
-    min-height: 0;
-    white-space: nowrap;
-    color: inherit;
-    font-size: var(--mp-date-range-picker-value-date-font-size);
-  }
-
-  &__summary-time {
-    background: transparent;
-    font-size: var(--mp-sys-font-size-xl);
-    font-weight: var(--mp-date-range-picker-values-font-weight);
-  }
-
   &__column-labels {
     .temporal-column-labels();
     height: var(--mp-date-range-picker-column-label-height);
@@ -67,13 +38,6 @@
 }
 
 .mp-date-range-picker {
-  &__summary {
-    cursor: pointer;
-    &--active {
-      border-radius: var(--mp-sys-radius-md);
-      background: var(--mp-date-range-picker-summary-active-background);
-    }
-  }
   &__date-content {
     display: flex;
     flex-wrap: wrap;
@@ -127,14 +91,6 @@
     var(--mp-date-picker-panel-date-width) + var(--mp-date-range-picker-quick-time-width) +
       var(--mp-internal-temporal-panel-inset) + var(--mp-sys-space-2)
   );
-}
-
-.mp-date-range-picker__summary-date {
-  font-size: var(--mp-sys-font-size-lg);
-}
-.mp-date-range-picker--with-time .mp-date-range-picker__summary-date {
-  color: inherit;
-  font-size: var(--mp-sys-font-size-md);
 }
 
 .mp-date-range-picker {
@@ -198,10 +154,6 @@
     background: var(--mp-date-calendar-selected-background);
     color: var(--mp-date-calendar-selected-color);
   }
-}
-
-.mp-date-range-picker__summary .mp-button__content {
-  display: contents;
 }
 
 // Let the bottom sheet grow with the calendar. On short screens its popup root scrolls.

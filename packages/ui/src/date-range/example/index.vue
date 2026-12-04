@@ -51,6 +51,9 @@ import EnQuarterRange from './demos/en-US/quarter-range.vue'
 import GroupedRange from './demos/range-grouping.vue'
 import EnGroupedRange from './demos/en-US/range-grouping.vue'
 
+import DateTimeGrouping from './demos/datetime-grouping.vue'
+import EnDateTimeGrouping from './demos/en-US/datetime-grouping.vue'
+
 onThemeChange()
 </script>
 
@@ -59,6 +62,18 @@ onThemeChange()
     <span lang="zh-CN">基础示例</span>
     <span lang="en-US">Basic examples</span>
   </h2>
+
+  <section data-demo="basic-usage">
+    <app-type>{{ english ? 'Basic Usage' : '基本使用' }}</app-type>
+    <EnBasicUsageDemo v-if="english" />
+    <BasicUsageDemo v-else />
+  </section>
+
+  <section data-demo="datetime-grouping">
+    <app-type>{{ english ? 'Date-time range grouping' : '日期时间范围分组' }}</app-type>
+    <EnDateTimeGrouping v-if="english" />
+    <DateTimeGrouping v-else />
+  </section>
 
   <section data-demo="quarter-range">
     <app-type>{{ english ? 'Quarter range' : '季度范围' }}</app-type>
@@ -70,12 +85,6 @@ onThemeChange()
     <app-type>{{ english ? 'Range grouping' : '范围分组' }}</app-type>
     <EnGroupedRange v-if="english" />
     <GroupedRange v-else />
-  </section>
-
-  <section data-demo="basic-usage">
-    <app-type>{{ english ? 'Basic Usage' : '基本使用' }}</app-type>
-    <EnBasicUsageDemo v-if="english" />
-    <BasicUsageDemo v-else />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="appearance-and-date-presentation">
@@ -150,57 +159,6 @@ onThemeChange()
     <WithFormItemDemo v-else />
   </section>
 
-  <section data-demo="endpoint-lock">
-    <app-type>{{ english ? 'Endpoint locks' : '端点锁定' }}</app-type>
-    <EnEndpointLockDemo v-if="english" /><EndpointLockDemo v-else />
-  </section>
-
-  <h2 class="mobile-demo-group-heading" data-demo-group="layout-and-arrangement">
-    <span lang="zh-CN">布局与排列</span>
-    <span lang="en-US">Layout and arrangement</span>
-  </h2>
-
-  <section data-demo="responsive-panels">
-    <app-type>{{ english ? 'responsive-panels' : '独立面板窄屏与组合布局' }}</app-type>
-    <EnglishResponsivePanels v-if="english" />
-    <OrganizedResponsivePanels v-else />
-  </section>
-
-  <h2 class="mobile-demo-group-heading" data-demo-group="standalone-date-panels">
-    <span lang="zh-CN">独立日期面板</span>
-    <span lang="en-US">Standalone date panels</span>
-  </h2>
-
-  <section data-demo="picker-basic">
-    <app-type>{{ english ? 'Basic Usage' : '基本使用' }}</app-type>
-    <EnPickerBasicDemo v-if="english" />
-    <PickerBasicDemo v-else />
-  </section>
-
-  <section data-demo="picker-readonly">
-    <app-type>{{ english ? 'Readonly' : '只读' }}</app-type>
-    <EnPickerReadonlyDemo v-if="english" />
-    <PickerReadonlyDemo v-else />
-  </section>
-
-  <section data-demo="picker-calendar">
-    <app-type>{{ english ? 'Calendar Mode' : '日历模式' }}</app-type>
-    <EnPickerCalendarDemo v-if="english" />
-    <PickerCalendarDemo v-else />
-  </section>
-
-  <section data-demo="picker-date-time">
-    <app-type>{{ english ? 'Date Time Range' : '日期时间范围' }}</app-type>
-    <EnPickerDateTimeDemo v-if="english" />
-    <PickerDateTimeDemo v-else />
-  </section>
-
-  <section data-demo="picker-type">
-    <app-type>{{ english ? 'Year / Month Range' : '年 / 月范围' }}</app-type>
-    <EnPickerTypeDemo v-if="english" />
-    <PickerTypeDemo v-else />
-  </section>
-
   <h2 class="mobile-demo-group-heading" data-demo-group="interaction-and-field-configuration">
     <span lang="zh-CN">交互与字段配置</span>
     <span lang="en-US">Interaction and field configuration</span>
@@ -240,5 +198,51 @@ onThemeChange()
   <section data-demo="reference-clear">
     <app-type>{{ english ? 'Clear, review and confirm' : '清空、检查草稿与确认' }}</app-type>
     <ReferenceClearDemo />
+  </section>
+
+  <h2 class="mobile-demo-group-heading" data-demo-group="daterangepicker">
+    <span lang="zh-CN">DateRangePicker</span>
+    <span lang="en-US">DateRangePicker</span>
+  </h2>
+
+  <section data-demo="picker-basic">
+    <app-type>{{ english ? 'Basic Usage' : '基本使用' }}</app-type>
+    <EnPickerBasicDemo v-if="english" />
+    <PickerBasicDemo v-else />
+  </section>
+
+  <section data-demo="endpoint-lock">
+    <app-type>{{ english ? 'Endpoint locks' : '端点锁定' }}</app-type>
+    <EnEndpointLockDemo v-if="english" /><EndpointLockDemo v-else />
+  </section>
+
+  <section data-demo="responsive-panels">
+    <app-type>{{ english ? 'responsive-panels' : '独立面板窄屏与组合布局' }}</app-type>
+    <EnglishResponsivePanels v-if="english" />
+    <OrganizedResponsivePanels v-else />
+  </section>
+
+  <section data-demo="picker-readonly">
+    <app-type>{{ english ? 'Readonly' : '只读' }}</app-type>
+    <EnPickerReadonlyDemo v-if="english" />
+    <PickerReadonlyDemo v-else />
+  </section>
+
+  <section data-demo="picker-calendar">
+    <app-type>{{ english ? 'Calendar Mode' : '日历模式' }}</app-type>
+    <EnPickerCalendarDemo v-if="english" />
+    <PickerCalendarDemo v-else />
+  </section>
+
+  <section data-demo="picker-date-time">
+    <app-type>{{ english ? 'Date Time Range' : '日期时间范围' }}</app-type>
+    <EnPickerDateTimeDemo v-if="english" />
+    <PickerDateTimeDemo v-else />
+  </section>
+
+  <section data-demo="picker-type">
+    <app-type>{{ english ? 'Year / Month Range' : '年 / 月范围' }}</app-type>
+    <EnPickerTypeDemo v-if="english" />
+    <PickerTypeDemo v-else />
   </section>
 </template>

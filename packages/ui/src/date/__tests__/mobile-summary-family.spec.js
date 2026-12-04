@@ -85,7 +85,8 @@ for (const [Field, Panel, props, selector] of cases) {
           expect(wrapper.emitted('update:modelValue')).toBeUndefined()
           const labels = summary.findAll('[class$="__summary-label"]')
           expect(labels).toHaveLength(2)
-          expect(labels.every((label) => label.attributes('hidden') !== undefined)).toBe(true)
+          expect(labels.map((label) => label.text())).toEqual(['开始时间', '结束时间'])
+          expect(labels.every((label) => label.isVisible())).toBe(true)
         }
         expect(wrapper.find('[class$="__group-labels"], [class$="__time-labels"]').exists()).toBe(false)
         if (Field === Time && !props.format) {

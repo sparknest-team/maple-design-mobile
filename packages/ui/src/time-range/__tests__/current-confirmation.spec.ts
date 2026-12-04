@@ -39,13 +39,17 @@ for (const mode of ['standalone', 'direct', 'popup'] as const) {
             await wrapper.get('[aria-haspopup=dialog]').trigger('click')
           }
           await flushPromises()
-          const boxes = wrapper.findAll('[role=listbox]')
-          await boxes[endpoint === 0 ? 0 : boxes.length / 2].trigger('focusin')
+          const headers = () => wrapper.findAll('.mp-time-range-picker__captions > div')
+          const wheels = wrapper.findAll('[role=listbox]')
+          await wheels[endpoint * (wheels.length / 2)].trigger('focusin')
+          expect(headers()[endpoint].attributes('aria-current')).toBe('true')
           const requests = wrapper.emitted('update:open')?.length ?? 0
           await action(wrapper, '此刻').trigger('click')
           await flushPromises()
           const expected = [...initial]
           expected[endpoint] = '12:45:12'
+          expect(headers().map((header) => header.get('dd').text())).toEqual(expected)
+          expect(headers()[endpoint].attributes('aria-current')).toBe('true')
           expect(wrapper.emitted('select')?.at(-1)?.[0]).toEqual(expected)
           expect(wrapper.emitted('update:modelValue')).toBeUndefined()
           expect(wrapper.emitted('change')).toBeUndefined()

@@ -11,22 +11,23 @@
     "
     @keydown="onColumnsKeydown"
   >
-    <div v-if="singleEndpoint" :class="n('summaries')">
-      <MpButton
-        v-for="(display, index) in summaryDisplays"
-        :key="index"
-        variant="text"
-        :aria-describedby="`${summaryId}-${index}`"
-        :aria-pressed="activeIndex === index"
-        :disabled="disabledParts()[index]"
-        :class="classes(n('summary'), [activeIndex === index, n('summary--active')])"
-        @click="selectEndpoint(index)"
-      >
-        <span :id="`${summaryId}-${index}`" :class="n('summary-label')" hidden>{{ summaryLabels[index] }}</span>
-        <span :class="n('summary-date')">{{ display.date }}</span>
-        <span v-if="showTime && display.time" :class="n('summary-time')">{{ display.time }}</span>
-      </MpButton>
-    </div>
+    <RangeEndpointSwitch
+      v-if="singleEndpoint"
+      :class="n('summaries')"
+      :button-class="n('summary')"
+      :label-class="n('summary-label')"
+      :labels="[translate('timeRangeStart'), translate('timeRangeEnd')]"
+      :active-index="activeIndex"
+      :locked="disabledParts()"
+      @activate="selectEndpoint"
+    >
+      <template #default="{ index }">
+        <span :class="n('summary-date')">{{ summaryDisplays[index].date }}</span>
+        <span v-if="showTime && summaryDisplays[index].time" :class="n('summary-time')">{{
+          ' ' + summaryDisplays[index].time
+        }}</span>
+      </template>
+    </RangeEndpointSwitch>
 
     <DateRangeQuickPanel v-if="quick?.open.value" />
     <div
@@ -108,6 +109,7 @@
         v-if="byPart"
         :column-labels="timeColumnLabels"
         :endpoint-labels="summaryLabels"
+        :endpoint-values="summaryDisplays.map((endpoint) => endpoint.time)"
         :active-index="activeIndex"
         :disabled="readonly"
         :locked="disabledParts()"
@@ -151,7 +153,7 @@
 </template>
 
 <script lang="ts">
-import MpButton from '../../button/base'
+import RangeEndpointSwitch from '../../_components/temporal-panel/RangeEndpointSwitch.vue'
 import { computed, defineComponent, ref, shallowRef, watch, type PropType } from 'vue'
 import dayjs from 'dayjs'
 import { mergePickerFields, pickerFieldIndexes, timeFields } from '../../_components/picker-field/fields'
@@ -184,7 +186,6 @@ import { injectLocaleProvider } from '../../locale-provider/provide'
 import { dateText as t } from '../../locale/date-text'
 import MpPicker from '../../picker/base'
 import { createNamespace, formatElevation } from '../../utils/components'
-import { useId } from '../../utils/vue-compat'
 import { dateRangeCalendarOptions } from '../calendar-options'
 import { props } from '../presentation-props'
 
@@ -193,7 +194,7 @@ type CalendarSummary = Pick<InstanceType<typeof CalendarContent>, 'showDateSumma
 export default defineComponent({
   name,
   components: {
-    MpButton,
+    RangeEndpointSwitch,
     PairedTimeWheel,
     MpPicker,
     CalendarContent,
@@ -228,7 +229,6 @@ export default defineComponent({
     const byPart = computed(() => props.rangeGrouping === 'part')
     const singleEndpoint = computed(() => props.rangeGrouping === 'endpoint')
     const calendar = shallowRef<CalendarSummary>()
-    const summaryId = useId()
     const resolvedPresentation = computed(() => (props.presentation === 'picker' ? 'picker' : 'calendar'))
     const fallbackValue = () => (props.showTime ? defaultDateTime(true) : defaultDate(props.type))
     const endpointValues = computed(() => [0, 1].map((index) => props.modelValue[index] || ''))
@@ -483,7 +483,6 @@ export default defineComponent({
       handlePairedTimeChange,
       focusKind,
       calendar,
-      summaryId,
       summaryDisplays,
       summaryLabels,
       shortLabels: usePickerRangeLabels(() => 'time'),

@@ -1,13 +1,5 @@
 # TimeRange 时间范围
 
-## 范围分组
-
-`endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。
-
-```demo
-../example/demos/range-grouping.vue
-```
-
 ## 基础示例
 
 ### 基本使用
@@ -16,6 +8,14 @@
 
 ```demo
 ../example/demos/basic-usage.vue
+```
+
+### 范围分组
+
+`endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。
+
+```demo
+../example/demos/range-grouping.vue
 ```
 
 ## 外观与展示
@@ -152,40 +152,6 @@ Maple 的 pickerProps 可配置 optionHeight/optionCount 等外观，不可替�
 
 禁用 API 与 Cedar 一致：`disabled-hours`、`disabled-minutes`、`disabled-seconds`，不再支持旧 `disabled-time`。两种面板均遵守包含边界的同日 `min/max`；跨日范围使用 `show-next-day`。不显示秒时按秒为 0 判断。打开字段时草稿对齐到最近合法候选，不自动写回外部值；确认前再次校验。无候选时不可确认，运行中修改限制后非法草稿不会提交。
 
-## 独立时间面板
-
-### 纯面板确认与禁用选项
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置          | 作用                                     | 相关示例   |
-| ------------- | ---------------------------------------- | ---------- |
-| `format`      | 字符串解析、显示及输出格式               | 列滚轮含秒 |
-| `placeholder` | 起止占位符；字符串用于两端，数组分别设置 | 列滚轮含秒 |
-| `clearable`   | 是否可清除                               | 列滚轮含秒 |
-
-<!-- demo-config-notes:end -->
-
-纯面板默认确认后提交：选择时仅发 select，确认后才更新模型并发 change；disable-confirm 开启后有效选择立即提交。hide-disabled-options 默认 false，开启后隐藏禁用项；时钟保留原刻度角度。字段和日期组件内部显式跳过子面板确认，由外层负责提交。外部模型替换会重置草稿，不主动派发事件。
-
-```demo
-../example/demos/panel-behavior.vue
-```
-
-切换只读、隐藏禁用项或开启 `disable-confirm` 不会自动提交此前的草稿；解除只读也不会自动回写。开启立即提交后，下一次合法用户选择才触发提交。只读期间保留当前草稿，禁用项隐藏仅改变候选展示，不代表清空模型。
-
-Maple 在滚轮之间切换时保留起止草稿和当前编辑端，不隐式确认；切换后的展示仍遵守只读。外部替换模型会同步到两种展示，不能保留替换前的旧草稿。
-
-独立面板直接管理自己的草稿与提交状态。外部替换模型会重置草稿，不触发选择或变更事件；只读、禁用均阻止选择和确认。Cedar 使用列表，Maple 使用滚轮，展示层不另建一份草稿。
-
-### 列滚轮含秒
-
-```demo
-../example/demos/picker-seconds.vue
-```
-
 ## 输入与状态控制
 
 ### 交互状态对比
@@ -232,7 +198,7 @@ Maple 在滚轮之间切换时保留起止草稿和当前编辑端，不隐式�
 
 表单时间范围**字段**，点击后底部弹出选择面板。交互与 `Time` 一致：取消丢弃草稿，确认后才写回 `v-model`。
 
-弹层内使用 [`TimeRangePicker`](/zh-CN/time-range-picker) 作为选择面板。不显示顶部摘要，左右两组滚轮同时编辑开始和结束时间。
+弹层内使用 [`TimeRangePicker`](#timerangepicker) 作为选择面板。顶部显示开始和结束时间。单组滚轮可点标题切换起止端；双组滚轮的标题只展示时间，操作对应滚轮即可选择「此刻」的作用端。
 
 - 默认使用列滚轮面板（时 / 分 / 秒）
 
@@ -274,6 +240,126 @@ Maple 在滚轮之间切换时保留起止草稿和当前编辑端，不隐式�
 
 `loading` 控制共享字段加载状态；`loading-mode` 为 `default`（指示器）或 `line`（底部不定进度线），默认 `default`。渲染统一由 FieldDecorator 负责，不隐式改变 disabled/readonly；需要禁止编辑时单独设置。
 
+## TimeRangePicker
+
+### 纯面板确认与禁用选项
+
+<!-- demo-config-notes:start -->
+
+#### 本组配置对照
+
+| 配置          | 作用                                     | 相关示例   |
+| ------------- | ---------------------------------------- | ---------- |
+| `format`      | 字符串解析、显示及输出格式               | 列滚轮含秒 |
+| `placeholder` | 起止占位符；字符串用于两端，数组分别设置 | 列滚轮含秒 |
+| `clearable`   | 是否可清除                               | 列滚轮含秒 |
+
+<!-- demo-config-notes:end -->
+
+纯面板默认确认后提交：选择时仅发 select，确认后才更新模型并发 change；disable-confirm 开启后有效选择立即提交。hide-disabled-options 默认 false，开启后隐藏禁用项；时钟保留原刻度角度。字段和日期组件内部显式跳过子面板确认，由外层负责提交。外部模型替换会重置草稿，不主动派发事件。
+
+```demo
+../example/demos/panel-behavior.vue
+```
+
+切换只读、隐藏禁用项或开启 `disable-confirm` 不会自动提交此前的草稿；解除只读也不会自动回写。开启立即提交后，下一次合法用户选择才触发提交。只读期间保留当前草稿，禁用项隐藏仅改变候选展示，不代表清空模型。
+
+Maple 在滚轮之间切换时保留起止草稿和当前编辑端，不隐式确认；切换后的展示仍遵守只读。外部替换模型会同步到两种展示，不能保留替换前的旧草稿。
+
+独立面板直接管理自己的草稿与提交状态。外部替换模型会重置草稿，不触发选择或变更事件；只读、禁用均阻止选择和确认。Cedar 使用列表，Maple 使用滚轮，展示层不另建一份草稿。
+
+### 列滚轮含秒
+
+```demo
+../example/demos/picker-seconds.vue
+```
+
+安装 TimeRange 时会一并注册 TimeRangePicker，也可通过静态成员 `TimeRange.Picker` 使用。
+
+### 介绍
+
+时间范围选择**面板**，可单独嵌入页面使用。顶部显示开始和结束时间。单组滚轮可点标题切换起止端；双组滚轮的标题只展示时间，操作对应滚轮即可选择「此刻」的作用端。
+
+- 默认使用列滚轮面板（时 / 分 / 秒）
+
+表单字段请使用 [`TimeRange`](/zh-CN/time-range)；单时间面板请使用 [`TimePicker`](/zh-CN/time/#timepicker)。
+
+### 基本使用
+
+```html
+<script setup>
+  import { ref } from 'vue'
+
+  const range = ref(['09:00', '18:00'])
+</script>
+
+<template>
+  <mp-time-range-picker format="HH:mm" v-model="range" />
+</template>
+```
+
+### 24小时格式与秒
+
+```html
+<script setup>
+  import { ref } from 'vue'
+
+  const range = ref(['09:00:00', '18:00:00'])
+</script>
+
+<template>
+  <mp-time-range-picker format="HH:mm:ss" v-model="range" />
+</template>
+```
+
+### 只读
+
+```html
+<script setup>
+  import { ref } from 'vue'
+
+  const range = ref(['09:00', '18:00'])
+</script>
+
+<template>
+  <mp-time-range-picker format="HH:mm" v-model="range" readonly />
+</template>
+```
+
+### 次日标记
+
+```html
+<script setup>
+  import { ref } from 'vue'
+
+  const range = ref(['22:00', '06:00'])
+</script>
+
+<template>
+  <mp-time-range-picker format="HH:mm" v-model="range" show-next-day />
+</template>
+```
+
+开启 `show-next-day` 后，结束早于开始时按次日处理并显示「次日」。关闭时在底部红字提示并禁用确认。选择和确认均不交换起止；“此刻”只更新当前端。
+
+### 操作栏
+
+```html
+<script setup>
+  import { ref } from 'vue'
+
+  const range = ref(['09:00', '18:00'])
+</script>
+
+<template>
+  <mp-time-range-picker format="HH:mm" v-model="range">
+    <template #actions="{ confirm, canConfirm }">
+      <mp-button status="primary" variant="text" :disabled="!canConfirm" @click="confirm">确认</mp-button>
+    </template>
+  </mp-time-range-picker>
+</template>
+```
+
 ## 阅读方向
 
 范围值始终保持 `[开始, 结束]`，LTR/RTL 切换只调整布局，不交换端点或修改跨日语义。时间列与起止面板按阅读顺序排列，左右键沿视觉方向移动焦点，可跨起止时间列；Cedar 上下键移动焦点、Enter/Space 选择，Maple 上下键保留滚轮选值语义。草稿与确认行为沿用原有配置，弹层继承字段来源方向。
@@ -296,7 +382,7 @@ Maple 使用 edit-mode="popup" 点击值区域打开编辑面板；direct 直接
 
 ### 面板操作
 
-滚轮上方按实际格式显示时、分、秒列名，并与两组滚轮对齐；十二小时制额外显示 AM/PM。不显示顶部摘要和可视的起止提示；左组编辑开始时间，右组编辑结束时间，跨日时在右组滚轮下方显示“次日”。
+滚轮上方按实际格式显示时、分、秒列名，并与两组滚轮对齐；十二小时制额外显示 AM/PM。双组滚轮上方的小圆点标出当前编辑端。左组编辑开始时间，右组编辑结束时间，跨日时在右组滚轮下方显示“次日”。
 
 共享样式变量：
 
@@ -309,7 +395,7 @@ open/defaultOpen、disabled、trigger、closeOnClickReference、preventFocus 和
 
 ### 配置说明
 
-面板样式变量见 [`TimeRangePicker`](/zh-CN/time-range-picker)。
+面板样式变量见 [`TimeRangePicker`](#timerangepicker)。
 
 ## API
 
@@ -452,94 +538,6 @@ open/defaultOpen、disabled、trigger、closeOnClickReference、preventFocus 和
 
 ```ts
 export type TimeValue = string | number | Date
-```
-
-## TimeRangePicker 时间范围面板
-
-安装 TimeRange 时会一并注册 TimeRangePicker，也可通过静态成员 `TimeRange.Picker` 使用。
-
-### 介绍
-
-时间范围选择**面板**，可单独嵌入页面使用。不显示顶部摘要，左右两组滚轮同时编辑开始和结束时间。
-
-- 默认使用列滚轮面板（时 / 分 / 秒）
-
-表单字段请使用 [`TimeRange`](/zh-CN/time-range)；单时间面板请使用 [`TimePicker`](/zh-CN/time-picker)。
-
-### 基本使用
-
-```html
-<script setup>
-  import { ref } from 'vue'
-
-  const range = ref(['09:00', '18:00'])
-</script>
-
-<template>
-  <mp-time-range-picker format="HH:mm" v-model="range" />
-</template>
-```
-
-### 24小时格式与秒
-
-```html
-<script setup>
-  import { ref } from 'vue'
-
-  const range = ref(['09:00:00', '18:00:00'])
-</script>
-
-<template>
-  <mp-time-range-picker format="HH:mm:ss" v-model="range" />
-</template>
-```
-
-### 只读
-
-```html
-<script setup>
-  import { ref } from 'vue'
-
-  const range = ref(['09:00', '18:00'])
-</script>
-
-<template>
-  <mp-time-range-picker format="HH:mm" v-model="range" readonly />
-</template>
-```
-
-### 次日标记
-
-```html
-<script setup>
-  import { ref } from 'vue'
-
-  const range = ref(['22:00', '06:00'])
-</script>
-
-<template>
-  <mp-time-range-picker format="HH:mm" v-model="range" show-next-day />
-</template>
-```
-
-开启 `show-next-day` 后，结束早于开始时按次日处理并显示「次日」。关闭时在底部红字提示并禁用确认。选择和确认均不交换起止；“此刻”只更新当前端。
-
-### 操作栏
-
-```html
-<script setup>
-  import { ref } from 'vue'
-
-  const range = ref(['09:00', '18:00'])
-</script>
-
-<template>
-  <mp-time-range-picker format="HH:mm" v-model="range">
-    <template #actions="{ confirm, canConfirm }">
-      <mp-button status="primary" variant="text" :disabled="!canConfirm" @click="confirm">确认</mp-button>
-    </template>
-  </mp-time-range-picker>
-</template>
 ```
 
 ## 配置清空后的值
