@@ -338,7 +338,6 @@
 
 .mp-date-period-picker {
   padding: var(--mp-sys-space-2);
-  &__endpoints,
   &__nav,
   &__choices {
     display: flex;
@@ -349,7 +348,7 @@
   &__nav {
     justify-content: space-between;
   }
-  button {
+  :is(&__choices, &__nav) button {
     min-height: var(--mp-internal-temporal-panel-touch-height);
     padding-inline: var(--mp-sys-space-2);
     font: inherit;
@@ -357,11 +356,11 @@
     border: 0;
     background: transparent;
   }
-  button[aria-pressed='true'] {
+  :is(&__choices, &__nav) button[aria-pressed='true'] {
     background: var(--mp-sys-color-state-selected);
     border-radius: var(--mp-sys-radius-md);
   }
-  button:disabled {
+  :is(&__choices, &__nav) button:disabled {
     color: var(--mp-color-text-3);
   }
 }
@@ -369,15 +368,6 @@
 .mp-date-period-picker--quarter {
   font-variant-numeric: tabular-nums;
 
-  .mp-date-period-picker__endpoints {
-    .temporal-paired-summaries();
-    button {
-      .temporal-range-summary();
-      &[aria-pressed='true'] {
-        background: var(--mp-date-range-picker-summary-active-background, var(--mp-date-picker-range-background));
-      }
-    }
-  }
   .mp-date-period-picker__nav {
     flex-wrap: nowrap;
     margin-inline: var(--mp-internal-temporal-panel-inset);

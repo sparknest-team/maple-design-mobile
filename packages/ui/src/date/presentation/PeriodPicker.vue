@@ -1,21 +1,15 @@
 <template>
   <div :class="[n(), n('--' + period), quarterRange && n('--range')]">
-    <div v-if="range && !shared" :class="n('endpoints')">
-      <MpButton
-        v-for="(label, index) in labels"
-        :key="index"
-        variant="text"
-        :disabled="locks[index]"
-        :aria-label="[label, formatDateValue(values[index], options)].filter(Boolean).join(' ')"
-        :aria-pressed="active === index"
-        @click="switchEndpoint(index)"
-      >
-        <template v-if="period === 'quarter'">
-          <span>{{ formatDateValue(values[index], options) || label }}</span>
-        </template>
-        <template v-else>{{ label }} · {{ formatDateValue(values[index], options) || '—' }}</template>
-      </MpButton>
-    </div>
+    <RangeEndpointSwitch
+      v-if="range && !shared"
+      :class="n('endpoints')"
+      :labels="labels"
+      :active-index="active"
+      :locked="locks"
+      @activate="switchEndpoint"
+    >
+      <template #default="{ index }">{{ formatDateValue(values[index], options) || '—' }}</template>
+    </RangeEndpointSwitch>
     <div :class="n('nav')">
       <MpButton variant="text" :aria-label="String(translate('datePickerPreviousPeriod'))" @click="navigate(-1)"
         >‹</MpButton
@@ -50,6 +44,7 @@
 <script setup lang="ts">
 import MpButton from '../../button/base'
 import { computed, watch } from 'vue'
+import RangeEndpointSwitch from '../../_components/temporal-panel/RangeEndpointSwitch.vue'
 import TemporalCurrent from '../../_components/picker-field/TemporalCurrent.vue'
 import { useRangeFieldIndex } from '../../_components/picker-field/range-field-context'
 import { injectLocaleProvider } from '../../locale-provider/provide'

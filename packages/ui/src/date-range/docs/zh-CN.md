@@ -14,18 +14,6 @@
 
 选中的范围包含开始和结束两个值。使用格式字符串时，每个值是字符串；`value-format="Date"` 时是日期对象；`value-format="timestamp"` 时是数字时间戳。清空时返回配置的空值。
 
-## 范围分组
-
-默认值为 `part`。只有 `endpoint` 显示顶部起止切换栏。
-
-起止相隔较远，或经常只改一端时，适合用 `endpoint`。例如给年度合同续期，点「结束」即可修改到期日，保留原生效日。选择周末这样的短区间，用默认的 `part` 依次点两天即可。
-
-`endpoint` 每次编辑选中的一端。`part` 在同一日历依次选择起止日期。带时间时，点底部时钟可编辑两端的时间。
-
-```demo
-../example/demos/range-grouping.vue
-```
-
 ## 基础示例
 
 ### 基础用法
@@ -48,6 +36,18 @@
 
 ```demo
 ../example/demos/quarter-range.vue
+```
+
+### 范围分组
+
+默认值为 `part`。日历视图在 `endpoint` 模式下显示起止切换栏，双组时间滚轮上方展示起止时间，操作滚轮可选择当前端。
+
+起止相隔较远，或经常只改一端时，适合用 `endpoint`。例如给年度合同续期，点「结束」即可修改到期日，保留原生效日。选择周末这样的短区间，用默认的 `part` 依次点两天即可。
+
+`endpoint` 每次编辑选中的一端。`part` 在同一日历依次选择起止日期。带时间时，点底部时钟可编辑两端的时间。
+
+```demo
+../example/demos/range-grouping.vue
 ```
 
 ## 外观与日期展示
@@ -115,7 +115,7 @@
 - 详细时间不含秒时 2 列，含秒时 3 列，列名保持统一。切换端点保留当前视图和另一端的值，切换视图不会自动取整时间或提交值。
 - 纯日期范围不显示快捷时间和视图切换按钮。
 
-表单字段：[`DateRange`](/zh-CN/date-range)。单日期面板：[`DatePicker`](/zh-CN/date-picker)。
+表单字段：[`DateRange`](/zh-CN/date-range)。单日期面板：[`DatePicker`](/zh-CN/date/#datepicker)。
 
 ## 值模型与输入
 
@@ -221,78 +221,6 @@ Picker 滚轮打开时会为缺失的端点建立候选草稿，摘要同步显�
 
 ```demo
 ../example/demos/with-form-item.vue
-```
-
-### 端点锁定
-
-双锁不拦截父级主动更新模型，但日期与确认保持禁用；外部更新后解锁起点，只恢复起点编辑，不自动提交。此时选择16并确认保留新终点22，不恢复旧终点15。
-
-点击“外部改为18~~22”直接更新父模型：未确认的旧草稿随之同步，锁定端以新模型为基准；外部更新不增加选择或确认次数。之后选择24并确认，只提交18~~24，不恢复旧起点。
-
-先编辑草稿再锁定该端，不代表授权草稿覆盖已提交端点：只要锁定端草稿与模型不同，确认保持不可用。解除锁定保留草稿并恢复确认，但本身不提交，仍需显式确认。
-
-锁定端点始终保持原值。修改另一端导致起止倒置时，保留草稿并提示错误，禁止确认；修正后可正常确认。
-
-本例显式设置 disable-confirm=false。仅一端锁定时，单次日期选择只编辑未锁端，不重新开始两次点击选范围；双锁时日期候选同步禁用语义，确认不可用。解除锁定恢复编辑，本身不提交。
-
-使用 disabled=[起点锁定, 终点锁定] 保留已提交端点，只修改另一端草稿；确认后才回写模型。切换锁定本身不提交，两端都锁定时不能选择。此独立面板不提供弹层取消链。
-
-```demo
-../example/demos/endpoint-lock.vue
-```
-
-## 布局与排列
-
-### 独立面板窄屏与组合布局
-
-面板随容器宽度收缩；可通过闪电按钮选择快捷项，也可切换时间形式，检查导航、时间与确认操作。
-
-```demo
-../../date/example/demos/responsive-panels.vue
-```
-
-direct 日期字段默认使用日历面板，也可通过 `panel-type="picker"` 使用滚轮；单日期与范围日历的基准宽度均为 265px。带时间的范围面板通过底部的时钟或日历按钮切换内容，起止时间共用 4 列或 6 列滚轮。字段通过 `panel-type`、独立日期面板通过 `presentation` 切换日历与滚轮。
-
-独立 DatePicker / DateRangePicker 与 inline 共用面板尺寸：单个日历基准宽度为 265px，带时间时宽屏左右布局、窄屏换行。独立面板保留自身的确认按钮和 actions 插槽，不继承 Form 的 presentation。
-
-`read-pretty` 为独立布尔属性，与 `readonly`、`disabled` 同级；字段 > FormItem > Form 继承，显式 `false` 覆盖父级。默认 `false`。纯阅读不显示编辑器。
-
-日期范围与日期时间范围的“此刻”仅更新当前端的草稿，不交换起止值。即使开启 `disable-confirm`，点击此刻后继续调整也仍需确认；取消会丢弃草稿。独立面板、inline 和弹层行为一致，起止倒置时显示红字提示并禁用确认。
-
-## 独立日期面板
-
-### 基本使用
-
-```demo
-../example/demos/picker-basic.vue
-```
-
-### 只读
-
-```demo
-../example/demos/picker-readonly.vue
-```
-
-### 日历模式
-
-独立面板通过 `presentation="calendar | picker"` 切换日历与滚轮，下例还可开启日期时间范围。切换内容模式保留当前选择；日期与日期时间各自保留选择。
-
-```demo
-../example/demos/picker-calendar.vue
-```
-
-### 日期时间范围
-
-设置 `range-grouping="endpoint"` 可在面板顶部切换起止。切换到「按日期和时间」后，在同一张日历先点开始日期，再点结束日期；切换到时间页可分别调整两端的时间。
-
-```demo
-../example/demos/picker-date-time.vue
-```
-
-### 年 / 月范围
-
-```demo
-../example/demos/picker-type.vue
 ```
 
 ## 交互与字段配置
@@ -467,6 +395,76 @@ import type { DateRangePopupOptions } from '@maple-design/ui-vue'
 ../example/demos/reference-clear.vue
 ```
 
+## DateRangePicker
+
+### 基本使用
+
+```demo
+../example/demos/picker-basic.vue
+```
+
+### 端点锁定
+
+双锁不拦截父级主动更新模型，但日期与确认保持禁用；外部更新后解锁起点，只恢复起点编辑，不自动提交。此时选择16并确认保留新终点22，不恢复旧终点15。
+
+点击“外部改为18~~22”直接更新父模型：未确认的旧草稿随之同步，锁定端以新模型为基准；外部更新不增加选择或确认次数。之后选择24并确认，只提交18~~24，不恢复旧起点。
+
+先编辑草稿再锁定该端，不代表授权草稿覆盖已提交端点：只要锁定端草稿与模型不同，确认保持不可用。解除锁定保留草稿并恢复确认，但本身不提交，仍需显式确认。
+
+锁定端点始终保持原值。修改另一端导致起止倒置时，保留草稿并提示错误，禁止确认；修正后可正常确认。
+
+本例显式设置 disable-confirm=false。仅一端锁定时，单次日期选择只编辑未锁端，不重新开始两次点击选范围；双锁时日期候选同步禁用语义，确认不可用。解除锁定恢复编辑，本身不提交。
+
+使用 disabled=[起点锁定, 终点锁定] 保留已提交端点，只修改另一端草稿；确认后才回写模型。切换锁定本身不提交，两端都锁定时不能选择。此独立面板不提供弹层取消链。
+
+```demo
+../example/demos/endpoint-lock.vue
+```
+
+### 独立面板窄屏与组合布局
+
+面板随容器宽度收缩；可通过闪电按钮选择快捷项，也可切换时间形式，检查导航、时间与确认操作。
+
+```demo
+../../date/example/demos/responsive-panels.vue
+```
+
+direct 日期字段默认使用日历面板，也可通过 `panel-type="picker"` 使用滚轮；单日期与范围日历的基准宽度均为 265px。带时间的范围面板通过底部的时钟或日历按钮切换内容，起止时间共用 4 列或 6 列滚轮。字段通过 `panel-type`、独立日期面板通过 `presentation` 切换日历与滚轮。
+
+独立 DatePicker / DateRangePicker 与 inline 共用面板尺寸：单个日历基准宽度为 265px，带时间时宽屏左右布局、窄屏换行。独立面板保留自身的确认按钮和 actions 插槽，不继承 Form 的 presentation。
+
+`read-pretty` 为独立布尔属性，与 `readonly`、`disabled` 同级；字段 > FormItem > Form 继承，显式 `false` 覆盖父级。默认 `false`。纯阅读不显示编辑器。
+
+日期范围与日期时间范围的“此刻”仅更新当前端的草稿，不交换起止值。即使开启 `disable-confirm`，点击此刻后继续调整也仍需确认；取消会丢弃草稿。独立面板、inline 和弹层行为一致，起止倒置时显示红字提示并禁用确认。
+
+### 只读
+
+```demo
+../example/demos/picker-readonly.vue
+```
+
+### 日历模式
+
+独立面板通过 `presentation="calendar | picker"` 切换日历与滚轮，下例还可开启日期时间范围。切换内容模式保留当前选择；日期与日期时间各自保留选择。
+
+```demo
+../example/demos/picker-calendar.vue
+```
+
+### 日期时间范围
+
+设置 `range-grouping="endpoint"` 可在面板顶部切换起止。切换到「按日期和时间」后，在同一张日历先点开始日期，再点结束日期；切换到时间页可分别调整两端的时间。
+
+```demo
+../example/demos/picker-date-time.vue
+```
+
+### 年 / 月范围
+
+```demo
+../example/demos/picker-type.vue
+```
+
 ## 阅读方向
 
 范围值始终保持 `[开始, 结束]`，切换阅读方向不会交换端点或提交草稿。日历范围连接线与边界圆角跟随阅读方向；分页网格的左右键按视觉方向移动焦点，上下键保持日期行序。Maple 的端点编辑和连续范围高亮是不同展示路径。弹层继承字段来源方向。
@@ -505,7 +503,7 @@ import type { DateRangePopupOptions } from '@maple-design/ui-vue'
 | `show-time` | 启用时刻精度和时间选择，可见精度由格式决定 | `boolean` | `false` |
 | `time-fields` | 详细时间滚轮的列及顺序，日历右侧仍为单列半小时时刻 | `readonly TimePickerField[]`<br>`TimePickerField: 'hour' \| 'minute' \| 'second'` | 按格式推导 |
 | `time-zone` | IANA 时区；无效时区不会回退成有效可选值 | `string` | 系统本地时区 |
-| `range-grouping` | 日期和日期时间范围分组。endpoint 按开始和结束分别编辑日期与时间。part 在同一日历依次选起止日期，在同一时间面板编辑两端。默认使用 `part`，只有 `endpoint` 显示顶部起止切换栏。 | `endpoint \| part` | `part` |
+| `range-grouping` | 日期和日期时间范围分组。endpoint 按开始和结束分别编辑日期与时间。part 在同一日历依次选起止日期，在同一时间面板编辑两端。默认使用 `part`，日历视图在 `endpoint` 模式下显示起止切换栏，双组时间滚轮上方展示起止时间，操作滚轮可选择当前端。 | `endpoint \| part` | `part` |
 | `exchange-time` | 反选时交换日期；true 同时交换时刻，false 保留端点时刻 | `boolean` | 分组日历默认只交换日期 |
 | `type` | 日期精度 | `date \| month \| year \| week \| quarter` | `date` |
 | `use-virtual-scroll` | Maple scroll 视口使用虚拟渲染 | `boolean` | `true` |
@@ -600,7 +598,7 @@ import type { DateRangePopupOptions } from '@maple-design/ui-vue'
 | `text-color` | 内容文字颜色 | `string` | 主题缺省 |
 | `time-fields` | 详细时间滚轮的列及顺序，日历右侧仍为单列半小时时刻 | `readonly TimePickerField[]`<br>`TimePickerField: 'hour' \| 'minute' \| 'second'` | 按格式推导 |
 | `time-zone` | IANA 时区；无效时区不会回退成有效可选值 | `string` | 系统本地时区 |
-| `range-grouping` | 日期和日期时间范围分组。endpoint 按开始和结束分别编辑日期与时间。part 在同一日历依次选起止日期，在同一时间面板编辑两端。默认使用 `part`，只有 `endpoint` 显示顶部起止切换栏。 | `endpoint \| part` | `part` |
+| `range-grouping` | 日期和日期时间范围分组。endpoint 按开始和结束分别编辑日期与时间。part 在同一日历依次选起止日期，在同一时间面板编辑两端。默认使用 `part`，日历视图在 `endpoint` 模式下显示起止切换栏，双组时间滚轮上方展示起止时间，操作滚轮可选择当前端。 | `endpoint \| part` | `part` |
 | `exchange-time` | 反选时交换日期；true 同时交换时刻，false 保留端点时刻 | `boolean` | 分组日历默认只交换日期 |
 | `type` | 日期精度 | `date \| month \| year \| week \| quarter` | `date` |
 | `use-virtual-scroll` | Maple scroll 视口使用虚拟渲染 | `boolean` | `true` |

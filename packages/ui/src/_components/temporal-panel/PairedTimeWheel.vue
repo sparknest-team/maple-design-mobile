@@ -1,20 +1,25 @@
 <template>
-  <div :class="n('column-labels')" :data-temporal-split="columnLabels.length">
-    <template v-for="(endpoint, index) in endpointLabels" :key="endpoint">
-      <MpButton
-        v-if="endpointOnly"
-        variant="text"
-        :class="n('endpoint')"
-        :aria-label="endpoint"
-        :aria-pressed="activeIndex === index"
-        :disabled="disabled || locked?.[index]"
-        @click="emit('activate', index)"
-        >{{ endpoint }} {{ endpointValues?.[index] }}</MpButton
-      >
-      <div v-else :class="n('units')" role="group" :aria-label="endpoint">
-        <span v-for="(label, column) in columnLabels" :key="column" :class="n('column-label')">{{ label }}</span>
-      </div>
-    </template>
+  <RangeEndpointSwitch
+    v-if="endpointOnly"
+    :button-class="n('endpoint')"
+    :labels="endpointLabels"
+    :active-index="activeIndex"
+    :disabled="disabled"
+    :locked="locked"
+    @activate="emit('activate', $event)"
+  >
+    <template #default="{ index }">{{ endpointValues[index] || '—' }}</template>
+  </RangeEndpointSwitch>
+  <dl v-else :class="n('captions')">
+    <div v-for="(label, index) in endpointLabels" :key="index" :aria-current="index === activeIndex || undefined">
+      <dt>{{ label }}</dt>
+      <dd>{{ endpointValues[index] || '—' }}</dd>
+    </div>
+  </dl>
+  <div v-if="!endpointOnly" :class="n('column-labels')" :data-temporal-split="columnLabels.length">
+    <div v-for="endpoint in endpointLabels" :key="endpoint" :class="n('units')" role="group" :aria-label="endpoint">
+      <span v-for="(label, column) in columnLabels" :key="column" :class="n('column-label')">{{ label }}</span>
+    </div>
   </div>
   <mp-picker
     role="group"
@@ -33,7 +38,7 @@
   />
 </template>
 <script setup lang="ts">
-import MpButton from '../../button/base'
+import RangeEndpointSwitch from './RangeEndpointSwitch.vue'
 import { computed } from 'vue'
 import type { WithNativeAttributes } from '../../_utils/native-listener-types'
 import MpPickerComponent from '../../picker/base'
@@ -50,7 +55,7 @@ const { n } = createNamespace('time-range-picker')
 const props = defineProps<{
   columnLabels: string[]
   endpointOnly?: boolean
-  endpointValues?: string[]
+  endpointValues: string[]
   endpointLabels: string[]
   activeIndex: number
   disabled?: boolean
