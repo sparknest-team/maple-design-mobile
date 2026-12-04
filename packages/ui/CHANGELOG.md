@@ -1,5 +1,18 @@
 # @maple-design/ui-vue
 
+## 1.8.1
+
+### Patch Changes
+
+- [#89](https://github.com/sparknest-team/maple-design-mobile/pull/89) [`00ccb98`](https://github.com/sparknest-team/maple-design-mobile/commit/00ccb9843cf61b190c8214148c506a67376f863b) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Use a shared underlined start/end switch in DateRange and TimeRange endpoint mode. Each button displays the selected value on a smaller second line.
+
+  Paired wheels show both draft times as captions. The active wheel marks the endpoint that Now updates.
+
+- Updated dependencies []:
+  - @maple-design/icons-vue@1.8.1
+  - @maple-design/shared-vue@1.8.1
+  - @maple-design/use-vue@1.8.1
+
 ## 1.8.0
 
 ### Minor Changes
