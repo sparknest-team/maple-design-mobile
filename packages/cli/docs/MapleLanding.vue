@@ -3,7 +3,7 @@ import config from '@config'
 import { IconGithub as MIconGithub, IconTwitter as MIconTwitter } from '@maple-design/icons-vue'
 import { resolveSiteAsset } from './assets'
 
-defineProps<{ language: string }>()
+defineProps<{ language: string; companionHref?: string }>()
 const emit = defineEmits<{ start: [] }>()
 const indexPage = config.pc.indexPage
 const siteLogo = resolveSiteAsset(config.logo)
@@ -34,7 +34,11 @@ const to = (url: string) => window.open(url, '_blank', 'noopener')
             >
               {{ indexPage.started[language] }}
             </mp-button>
-            <a v-if="indexPage.companion" class="maple-doc-index__companion-link" :href="indexPage.companion.href">
+            <a
+              v-if="indexPage.companion"
+              class="maple-doc-index__companion-link"
+              :href="companionHref ?? indexPage.companion.href"
+            >
               {{ indexPage.companion.label[language] }}
             </a>
             <mp-button
@@ -55,7 +59,7 @@ const to = (url: string) => window.open(url, '_blank', 'noopener')
           <p>{{ indexPage.companion.description[language] }}</p>
         </div>
         <div class="maple-doc-index__platforms">
-          <a :href="indexPage.companion.href"><span>01 / DESKTOP</span><strong>Cedar ↗</strong></a>
+          <a :href="companionHref ?? indexPage.companion.href"><span>01 / DESKTOP</span><strong>Cedar ↗</strong></a>
           <div aria-current="page"><span>02 / MOBILE</span><strong>Maple</strong></div>
         </div>
       </section>

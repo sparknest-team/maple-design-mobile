@@ -294,7 +294,7 @@ Date / DateRange allow manual entry by default; input-editable can disable it. T
 
 ### Intro
 
-Date selection **panel**. DatePicker demos are included on this page; there is no separate date-picker documentation route. See the range documentation for [`DateRangePicker`](/en-US/date-range/). Form fields: [`Date`](/en-US/date/) / [`DateRange`](/en-US/date-range/).
+Date selection **panel**. DatePicker demos are included on this page; there is no separate date-picker documentation route. See the range documentation for [`DateRangePicker`](/en-US/date-range/#daterangepicker). Form fields: [`Date`](/en-US/date/) / [`DateRange`](/en-US/date-range/).
 
 The embedded panel example explicitly sets `disable-confirm=false`: selecting a date edits the draft; the committed value updates only after confirmation. Changing week start or removing bounds does not commit a value. Restoring bounds does not clear the existing model; an out-of-bounds draft cannot be confirmed until a valid date is selected.
 

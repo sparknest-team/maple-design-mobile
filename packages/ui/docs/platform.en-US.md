@@ -132,4 +132,4 @@ The page should display a `Webpack 4 works` button with an icon. Clicking it set
 - When integrating, retain your application's entry, output, extensions and other loaders/plugins. Prefix aliases do not replace all `exports` mappings. Other exports, such as `package.json` or Maple's `json/*` and `highlight/*`, need mappings based on the installed version.
 - This configuration validates only the minimal application shown here. It does not guarantee ongoing Webpack 4 compatibility, provide runtime API polyfills or CSS fallbacks for older browsers, or verify every component's behavior.
 
-[LLM documentation](/en-US/llms/) · [Cedar](https://cedar.show) · [Maple](https://maple.show)
+[LLM documentation](/en-US/llms/) · [Cedar](https://cedar.show/en/) · [Maple](/en-US/)

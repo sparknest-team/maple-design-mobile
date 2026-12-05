@@ -329,7 +329,7 @@ Maple 使用 edit-mode="popup" 点击值区域打开编辑面板；direct 直接
 
 ### 快捷选项与日历视口
 
-DateRangePicker 同样支持 shortcuts、preview-shortcut、picker-value/default-picker-value。范围视口包含两个日期，锁定端点不能被快捷项改变；预览不提交。事件为 update:picker-value、picker-value-change(value, dates, texts)、select-shortcut(shortcut)。详见 [Date 日期](../date/) 的快捷选项示例；DateRange 字段直接接收这些属性并发出相应事件。
+DateRangePicker 同样支持 shortcuts、preview-shortcut、picker-value/default-picker-value。范围视口包含两个日期，锁定端点不能被快捷项改变；预览不提交。事件为 update:picker-value、picker-value-change(value, dates, texts)、select-shortcut(shortcut)。详见 [Date 日期](/zh-CN/date/#快捷选项与日历视口) 的快捷选项示例；DateRange 字段直接接收这些属性并发出相应事件。
 
 ### 当前端点选择
 
@@ -725,6 +725,8 @@ import { DateRange, DateRangePicker, type DateRangeProps, type DateRangePickerPr
 <!-- date-contract:end -->
 
 ## CSS Variables
+
+共用日历样式见 [Date 的 CSS 变量](/zh-CN/date/#css-variables)。
 
 <!-- component-css-variables:start -->
 
