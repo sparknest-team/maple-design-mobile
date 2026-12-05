@@ -1,5 +1,15 @@
 # @maple-design/ui-vue
 
+## 1.8.2
+
+### Patch Changes
+
+- [#94](https://github.com/sparknest-team/maple-design-mobile/pull/94) [`d854d15`](https://github.com/sparknest-team/maple-design-mobile/commit/d854d153435e5adc0cc1ea0d1b22dffca8078eba) Thanks [@sparknest-team](https://github.com/sparknest-team)! - 修复按需引入 Cascader 时搜索输入框缺少 Input 样式的问题。
+- Updated dependencies []:
+  - @maple-design/icons-vue@1.8.2
+  - @maple-design/shared-vue@1.8.2
+  - @maple-design/use-vue@1.8.2
+
 ## 1.8.1
 
 ### Patch Changes
