@@ -8,10 +8,6 @@ Basic demos follow the site language without changing business values or selecti
 
 A group of options for multiple choices.
 
-## Reading direction
-
-Checkbox labels and groups follow source dir without reversing value arrays. Space keeps its toggle meaning; disabled and readonly behavior remains effective. Changing direction does not select or clear options.
-
 ## Basic examples
 
 ### Basic Usage
@@ -50,6 +46,8 @@ Group inherits `disabled`, `readonly` and `error` from the form when omitted. An
 
 ### Vertical Direction
 
+Checkbox labels and groups follow source dir without reversing value arrays. Space keeps its toggle meaning; disabled and readonly behavior remains effective. Changing direction does not select or clear options.
+
 ```demo
 ../example/demos/en-US/vertical.vue
 ```
@@ -57,19 +55,6 @@ Group inherits `disabled`, `readonly` and `error` from the form when omitted. An
 ## Options and value model
 
 ### Standalone values and methods
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --------------- | ---------------------- | ---------------------------- |
-| `value` | Option identity | Standalone values and methods, Set State Value |
-| `default-value` | Initial uncontrolled value | Standalone values and methods |
-| `readonly` | Readonly; inherits Form when omitted | Standalone values and methods |
-| `disabled` | Disabled; inherits Form when omitted | Standalone values and methods |
-
-<!-- demo-config-notes:end -->
 
 
 Checkbox boolean models emit booleans. Array models add/remove the option value without mutating the input array. indeterminate is presentation-only and must be derived by the application.
@@ -108,20 +93,6 @@ Customize the format of the data in `options` through the `field-names` attribut
 ## Selection and bulk actions
 
 ### Maximum Number Of Checked
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --------------- | ---------------------------------- | ------------ |
-| `value` | Option identity | Maximum Number Of Checked |
-| `indeterminate` | Indeterminate state; highest style precedence | Indeterminate |
-| `disabled` | Disabled; inherits Form when omitted | Interaction state comparison |
-| `readonly` | Readonly; inherits Form when omitted | Interaction state comparison |
-| `error` | Error state; inherits Form when omitted | Interaction state comparison |
-
-<!-- demo-config-notes:end -->
 
 
 In a checkbox group, you can limit the maximum number of selections by setting `max`.
@@ -162,28 +133,25 @@ Use this example for agreement and independent checks. Adjust disabled, read-onl
 
 </details>
 
+Set `edit-mode` on the field, FormItem or Form, in that order of precedence. The default is `direct`. Confirm to save a draft or cancel to keep the original value.
+
+`before-commit(payload, done, context)` can guard saving the editor. FormItem validates the candidate first; invalid candidates keep the editor open. `open / default-open / update:open` control the editor. `#read="{ value, text }"` customizes read content. See the unified field presentation examples in Form.
+
+`empty-value` accepts explicit `null` (or `() => null`). Clearing publishes `null` unchanged; omitted values preserve the existing default. Editors render `null` as blank without converting ordinary empty-string input to `null`. In popup editing, clearing changes the draft; confirm commits it and cancel preserves the original model.
+
+The `options` prop accepts an array or `(query, { signal }) => array/Promise`. The component manages loading, cancellation and stale-result isolation; failures emit load-error. Single/multiple groups initialize with an empty-string query, searchable fields reload when the query changes, and root loading for tree fields remains independent of existing load-more child loading.
+
+Public focus/blur methods are callable from initial mount. Focus opens an editable deferred editor and targets it after readiness; disabled, readonly, or reading fields do not open. Blur only blurs the current target without reopening. Stored methods never bind an old editor; closure, mode changes, deactivation, or unmount cancel queued calls.
+
+CheckboxGroup checkAll/inverseAll change values only through an active editor. When a deferred editor is closed, deactivated, or unmounted, calls return an independent array copy of the current business value without opening the editor or publishing model changes.
+
 ```demo
-../example/demos/state-lab.vue
+../example/demos/state-lab.en-US.vue
 ```
 
 ## Control and slot customization
 
 ### Native controls and appearance
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| ----------------- | ---------------------------------- | ------------------------------ |
-| `unchecked-color` | Unchecked color | Modify The Icon And Color, Custom control slot |
-| `checked-color` | Checked color | Modify The Icon And Color, Custom control slot |
-| `name` | Native input name within the group | Native controls and appearance |
-| `indeterminate` | Indeterminate state; highest style precedence | Native controls and appearance |
-| `aria-label` | Accessible group name | Native controls and appearance |
-| `default-value` | Initial uncontrolled value | Native controls and appearance |
-
-<!-- demo-config-notes:end -->
 
 
 Both libraries use independently copied native checkbox and label bodies. Tab focuses, Space/Enter toggles. A readonly control stays focusable; a disabled control is not focusable. The native input exposes the mixed state through its `indeterminate` property after hydration; the component manages the native checked state and ignores a supplied `aria-checked`. The server-rendered first view cannot guarantee that assistive technologies receive the mixed state. A label click triggers one activation. Use aria-label when no visible label is supplied; name is forwarded to native inputs and inherited from the group.
@@ -230,50 +198,7 @@ Once / Capture / Passive native listener modifiers stay on the input rather than
 
 The nullable Checkbox model is preserved. checked in default / checkbox slots is always boolean, with null shown as false; rendering alone never proposes a new model.
 
-## Usage notes
-
-### Editing and confirmation
-
-This component supports `edit-mode` with field > FormItem > Form precedence. When unset, it defaults to `direct` and preserves `direct` editing. Supported values: `direct / popup`. Non-direct modes open the editor through the field value trigger and keep one draft; v-model updates only after confirmation. Cancel, reset or enabling readPretty discards the draft.
-
-Maple uses edit-mode="popup" to open the editor when the value area is clicked; direct edits immediately. readPretty is a reading-only setting, independent of readonly and disabled.
-
-`before-commit(payload, done, context)` can guard saving the editor. FormItem validates the candidate first; invalid candidates keep the editor open. `open / default-open / update:open` control the editor. `#read="{ value, text }"` customizes read content. See the unified field presentation examples in Form.
-
-`read-pretty` is an independent boolean alongside `readonly` and `disabled`. It inherits from field to FormItem to Form; explicit `false` overrides the parent. The default is `false`. Reading mode renders no editor.
-
-`empty-value` accepts explicit `null` (or `() => null`). Clearing publishes `null` unchanged; omitted values preserve the existing default. Editors render `null` as blank without converting ordinary empty-string input to `null`. In popup editing, clearing changes the draft; confirm commits it and cancel preserves the original model.
-
-The `options` prop accepts an array or `(query, { signal }) => array/Promise`. The component manages loading, cancellation and stale-result isolation; failures emit load-error. Single/multiple groups initialize with an empty-string query, searchable fields reload when the query changes, and root loading for tree fields remains independent of existing load-more child loading.
-
-Public focus/blur methods are callable from initial mount. Focus opens an editable deferred editor and targets it after readiness; disabled, readonly, or reading fields do not open. Blur only blurs the current target without reopening. Stored methods never bind an old editor; closure, mode changes, deactivation, or unmount cancel queued calls.
-
-CheckboxGroup checkAll/inverseAll change values only through an active editor. When a deferred editor is closed, deactivated, or unmounted, calls return an independent array copy of the current business value without opening the editor or publishing model changes.
-
 ## API
-
-### Parameters, presentation clearing and mount-time boundaries
-
-orientation accepts horizontal / vertical and falls back to horizontal after invalid-value diagnostics. max belongs to CheckboxGroup: valid values are finite nonnegative integers, zero forbids new choices, and omission is unlimited. Existing external values are never truncated. Invalid JavaScript callers retain the existing normalization after diagnostics: negatives become zero, fractions are floored, NaN is unlimited, and Infinity remains unlimited.
-
-icon-size accepts positive lengths. Numbers and numeric strings use px, including positive fractions such as 0.5. Invalid, nonpositive or nonfinite values diagnose and fall back to the theme; the Divider minimum of 1 does not apply. Business styles determine the final resolved value of CSS expressions.
-
-uninject-group-context decides group participation at mount. Changing it later does not reinject; change the key or remount. An isolated control still participates in Form. clearable / empty-value apply only to explicit presentation-layer clearing; native unchecking still proposes false or removes the array value and never uses empty-value. Ordinary event Promises do not participate in waiting; before-commit uses payload / done / context only when saving a deferred edit.
-
-During an explicit options request both group roots announce aria-busy and emit one load-error on failure. No loading prop or extra graphic is added, and loading/failure never proposes a new model.
-
-### Empty values and reading placeholders
-
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en-US/emptyValues/).
-
-| Prop | Type | Default and scope |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | Field > FormItem > Form > component-family default; replaces the whole list |
-| empty-text | string | Field > FormItem > Form > '-'; explicit '' is valid |
-
-These props belong to field presentation; pure panels do not gain reading mode. Form and FormItem provide inherited settings. The existing empty-value type and clear fallback remain component-specific.
-
-`string | number | boolean = string | number | boolean`；`boolean | (string | number | boolean)[] | null = boolean | (string | number | boolean)[] | null`；`string | number | boolean | null = string | number | boolean | null`。
 
 ### Checkbox Props
 
@@ -288,16 +213,16 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | indeterminate | Whether to display an indeterminate state | boolean | false |
 | checked-color | Instance checked color; error/disabled states take precedence | string | undefined |
 | unchecked-color | Instance unchecked color; error/disabled states take precedence | string | undefined |
-| icon-size | Positive length; invalid values diagnose and fall back to the theme | number \| string | undefined |
+| icon-size | Positive length; invalid values diagnose and fall back to the theme Numbers are pixels, including positive fractions. | number \| string | undefined |
 | ripple | Whether to enable ripple feedback | boolean | true |
-| uninject-group-context | Ignore surrounding CheckboxGroup; form state still applies | boolean | false |
+| uninject-group-context | Ignore surrounding CheckboxGroup; form state still applies Read on mount. Remount the field to change its group membership. | boolean | false |
 | name | Native field name; inherits from Group when omitted | string | undefined |
 | aria-label | Accessible name when no visible label exists | string | undefined |
 | edit-mode | Editing mode, inherited from FormItem and Form | `'direct' \| 'popup'` | `'direct'` |
 | read-pretty | Independent read presentation; explicit false overrides the parent | `boolean` | `false` |
 | clearable | Deferred editor clearing; does not change native deselection | `boolean` | `false` |
 | empty-value | Explicit presentation clear output; does not control native unchecking | `boolean \| (string \| number \| boolean)[] \| null \| (() => boolean \| (string \| number \| boolean)[] \| null)` | `false` |
-| empty-values | Empty-value recognition; field takes precedence over FormItem and Form | `readonly unknown[]` | `-` |
+| empty-values | Empty-value recognition; field takes precedence over FormItem and Form. [Empty value rules](/en-US/emptyValues/) | `readonly unknown[]` | `-` |
 | empty-text | Read empty text; an explicit empty string is valid | `string` | `'-'` |
 | before-commit | Guard before saving a deferred edit; return a boolean or Promise, or complete via done | `(payload: { value: unknown; previousValue: unknown }, done: (allow?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => void \| boolean \| Promise<void \| boolean>` | `-` |
 | open | Controlled editor visibility, separate from native input focus | `boolean` | `-` |
@@ -306,11 +231,13 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 
 ### CheckboxGroup Props
 
+During an explicit options request both group roots announce aria-busy and emit one load-error on failure. No loading prop or extra graphic is added, and loading/failure never proposes a new model.
+
 | Prop | Description | Type | Default |
 | --------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------ |
 | model-value (v-model) | Controlled value | (string \| number \| boolean)[] \| null | undefined |
 | default-value | Initial uncontrolled value | (string \| number \| boolean)[] | [] |
-| max | Maximum selection count | number | undefined |
+| max | Maximum selection count Zero prevents new selections and preserves existing checked values. | number | undefined |
 | options | Options; replaces default slot when supplied | Array<string \| number \| boolean \| CheckboxOption \| Record<string, unknown>> / `(query, { signal }) => Array / Promise` | `undefined` |
 | orientation | Horizontal/vertical arrangement of checkbox-group options, default horizontal; not text reading direction | Orientation<br>`'horizontal' \| 'vertical'` | 'horizontal' |
 | disabled | Disabled state; inherits from the form/group when omitted | boolean | undefined |
@@ -388,6 +315,17 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | default | Native child options when options is omitted | - |
 
 ## Types
+
+```ts
+import {
+  Checkbox,
+  CheckboxGroup,
+  type CheckboxProps,
+  type CheckboxInstance,
+  type CheckboxGroupProps,
+  type CheckboxGroupInstance,
+} from '@maple-design/ui-vue'
+```
 
 ### CheckboxOption
 

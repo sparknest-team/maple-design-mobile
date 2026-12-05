@@ -1,139 +1,78 @@
 <script setup>
 import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
-import ControlSizes from '../../field-decorator/example/demos/control-sizes.vue'
-import OrganizedAppearanceLab from './demos/appearance-lab.vue'
-import AsyncDevicesDemo from './demos/async-devices.vue'
-import SearchMatchingDemo from './demos/case-sensitive.vue'
-import AsyncDevicesEnglishDemo from './demos/en-US/async-devices.vue'
-import LoadMoreDemo from './demos/load-more.vue'
-import GroupedOpenTriggerTargetDemo from './demos/open-trigger-target.vue'
-import OrganizedPanelReview from './demos/panel-review.vue'
-import PassthroughOptionsDemo from './demos/passthrough-options.vue'
-import PlaceholderListMultipleDemo from './demos/placeholder-list-multiple.vue'
-import PlaceholderListDemo from './demos/placeholder-list.vue'
-import PlaceholderMultipleDemo from './demos/placeholder-multiple.vue'
-import PlaceholderPathModeDemo from './demos/placeholder-path-mode.vue'
-import PlaceholderPickerMultipleDemo from './demos/placeholder-picker-multiple.vue'
-import PlaceholderPickerDemo from './demos/placeholder-picker.vue'
 import PlaceholderDemo from './demos/placeholder.vue'
-import OrganizedStateLab from './demos/state-lab.vue'
+import PlaceholderDemoEn from './demos/en-US/placeholder.vue'
+import PlaceholderPathModeDemo from './demos/placeholder-path-mode.vue'
+import PlaceholderPathModeDemoEn from './demos/en-US/placeholder-path-mode.vue'
+import PlaceholderMultipleDemo from './demos/placeholder-multiple.vue'
+import PlaceholderMultipleDemoEn from './demos/en-US/placeholder-multiple.vue'
+import CaseSensitiveDemo from './demos/case-sensitive.vue'
+import CaseSensitiveDemoEn from './demos/en-US/case-sensitive.vue'
+import OpenTriggerTargetDemo from './demos/open-trigger-target.vue'
+import OpenTriggerTargetDemoEn from './demos/en-US/open-trigger-target.vue'
+import StateLabDemo from './demos/state-lab.vue'
+import StateLabDemoEn from './demos/en-US/state-lab.vue'
+import PassthroughOptionsDemo from './demos/passthrough-options.vue'
+import PassthroughOptionsDemoEn from './demos/en-US/passthrough-options.vue'
+import LoadMoreDemo from './demos/load-more.vue'
+import LoadMoreDemoEn from './demos/en-US/load-more.vue'
+import AsyncDevicesDemo from './demos/async-devices.vue'
+import AsyncDevicesDemoEn from './demos/en-US/async-devices.vue'
+import PanelReviewDemo from './demos/panel-review.vue'
+import PanelReviewDemoEn from './demos/en-US/panel-review.vue'
 
 onThemeChange()
 </script>
 
 <template>
-  <h2 class="mobile-demo-group-heading" data-demo-group="basic-examples" data-demo-component="cascader">
-    <span lang="zh-CN">基础示例</span>
-    <span lang="en-US">Basic examples</span>
+  <h2 class="mobile-demo-group-heading" data-demo-group="selection" data-demo-component="cascader">
+    <span lang="zh-CN">选择地区</span><span lang="en-US">Select a region</span>
   </h2>
-
   <section data-demo="placeholder">
-    <app-type>{{ english ? 'Please select a region' : '请选择地区' }}</app-type>
-    <PlaceholderDemo />
+    <app-type>{{ english ? 'Save the full path' : '保存完整路径' }}</app-type>
+    <component :is="english ? PlaceholderDemoEn : PlaceholderDemo" />
   </section>
-
-  <h2 class="mobile-demo-group-heading" data-demo-group="appearance-and-states">
-    <span lang="zh-CN">外观与状态</span>
-    <span lang="en-US">Appearance and states</span>
-  </h2>
-
-  <section data-demo="appearance-lab">
-    <app-type>{{ english ? 'Appearance combinations' : '外观组合' }}</app-type>
-    <OrganizedAppearanceLab />
-  </section>
-
-  <section data-demo="control-sizes">
-    <app-type>{{ english ? 'Form control size comparison' : '表单控件尺寸对照' }}</app-type><ControlSizes />
-  </section>
-
-  <h2 class="mobile-demo-group-heading" data-demo-group="selection-modes-and-paths">
-    <span lang="zh-CN">选择模式与路径</span>
-    <span lang="en-US">Selection modes and paths</span>
-  </h2>
-
-  <section data-demo="placeholder-multiple">
-    <app-type>{{ english ? 'Multiple cascade' : '级联多选' }}</app-type>
-    <PlaceholderMultipleDemo />
-  </section>
-
-  <section data-demo="placeholder-picker-multiple">
-    <app-type>{{ english ? 'Picker multiple' : 'Dialog 多选' }}</app-type>
-    <PlaceholderPickerMultipleDemo />
-  </section>
-
-  <section data-demo="placeholder-list-multiple">
-    <app-type>{{ english ? 'List multiple' : 'Popup 多选' }}</app-type>
-    <PlaceholderListMultipleDemo />
-  </section>
-
   <section data-demo="placeholder-path-mode">
-    <app-type>{{ english ? 'Non-path mode' : '非路径模式' }}</app-type>
-    <PlaceholderPathModeDemo />
+    <app-type>{{ english ? 'Save the leaf value' : '只保存末级值' }}</app-type>
+    <component :is="english ? PlaceholderPathModeDemoEn : PlaceholderPathModeDemo" />
   </section>
-
-  <h2 class="mobile-demo-group-heading" data-demo-group="search-and-presentation">
-    <span lang="zh-CN">搜索与展示</span>
-    <span lang="en-US">Search and presentation</span>
+  <section data-demo="placeholder-multiple">
+    <app-type>{{ english ? 'Multiple selection and confirmation' : '多选与确认' }}</app-type>
+    <component :is="english ? PlaceholderMultipleDemoEn : PlaceholderMultipleDemo" />
+  </section>
+  <h2 class="mobile-demo-group-heading" data-demo-group="search-and-editing">
+    <span lang="zh-CN">搜索与编辑</span><span lang="en-US">Search and editing</span>
   </h2>
-
-  <section data-demo="placeholder-list">
-    <app-type>{{ english ? 'List mode' : 'Popup 模式' }}</app-type>
-    <PlaceholderListDemo />
-  </section>
-
   <section data-demo="case-sensitive">
-    <app-type>搜索匹配规则 / Search matching</app-type>
-    <SearchMatchingDemo />
+    <app-type>{{ english ? 'Search along a path' : '按路径搜索' }}</app-type>
+    <component :is="english ? CaseSensitiveDemoEn : CaseSensitiveDemo" />
   </section>
-
-  <section data-demo="placeholder-picker">
-    <app-type>{{ english ? 'Picker mode' : 'Dialog 模式' }}</app-type>
-    <PlaceholderPickerDemo />
-  </section>
-
-  <section data-demo="panel-review">
-    <app-type>{{ english ? 'panel-review' : '子面板组合审查' }}</app-type>
-    <OrganizedPanelReview />
-  </section>
-
-  <h2 class="mobile-demo-group-heading" data-demo-group="interaction-and-control">
-    <span lang="zh-CN">交互与控制</span>
-    <span lang="en-US">Interaction and control</span>
-  </h2>
-
-  <section data-demo="state-lab">
-    <app-type>{{ english ? 'Interaction states' : '交互状态切换' }}</app-type>
-    <OrganizedStateLab />
-  </section>
-
-  <h2 class="mobile-demo-group-heading" data-demo-group="configuration-and-composition">
-    <span lang="zh-CN">配置与组合</span>
-    <span lang="en-US">Configuration and composition</span>
-  </h2>
-
-  <section data-demo="passthrough-options"><app-type>透传配置边界</app-type><PassthroughOptionsDemo /></section>
-
   <section data-demo="open-trigger-target">
-    <h3 class="app-type mobile-demo-case-heading">
-      <span lang="zh-CN">复制与编辑</span><span lang="en-US">Copying and editing</span>
-    </h3>
-    <GroupedOpenTriggerTargetDemo />
+    <app-type>{{ english ? 'Open from the icon' : '只从图标展开' }}</app-type>
+    <component :is="english ? OpenTriggerTargetDemoEn : OpenTriggerTargetDemo" />
   </section>
-
-  <h2 class="mobile-demo-group-heading" data-demo-group="async-loading-and-value-resolution">
-    <span lang="zh-CN">异步加载与回显</span>
-    <span lang="en-US">Async loading and value resolution</span>
+  <section data-demo="state-lab">
+    <app-type>{{ english ? 'Disabled, read-only and error states' : '禁用、只读与错误状态' }}</app-type>
+    <component :is="english ? StateLabDemoEn : StateLabDemo" />
+  </section>
+  <section data-demo="passthrough-options">
+    <app-type>{{ english ? 'Position the popup' : '控制弹层的位置' }}</app-type>
+    <component :is="english ? PassthroughOptionsDemoEn : PassthroughOptionsDemo" />
+  </section>
+  <h2 class="mobile-demo-group-heading" data-demo-group="async-and-panel">
+    <span lang="zh-CN">异步数据与独立面板</span><span lang="en-US">Async data and standalone panels</span>
   </h2>
-
   <section data-demo="load-more">
-    <app-type>{{ english ? 'Callback lazy-loading and retry' : '回调懒加载与重试' }}</app-type>
-    <LoadMoreDemo />
+    <app-type>{{ english ? 'Load children on demand' : '按需加载下一级' }}</app-type>
+    <component :is="english ? LoadMoreDemoEn : LoadMoreDemo" />
   </section>
-
   <section data-demo="async-devices">
-    <app-type>{{ english ? 'Async device labels' : '异步设备与 ID 回显' }}</app-type>
-    <AsyncDevicesEnglishDemo v-if="english" />
-    <AsyncDevicesDemo v-else />
+    <app-type>{{ english ? 'Display device names for saved IDs' : '用已保存的 ID 显示设备名称' }}</app-type>
+    <component :is="english ? AsyncDevicesDemoEn : AsyncDevicesDemo" />
+  </section>
+  <section data-demo="panel-review">
+    <app-type>{{ english ? 'Standalone selection panel' : '独立选择面板' }}</app-type>
+    <component :is="english ? PanelReviewDemoEn : PanelReviewDemo" />
   </section>
 </template>

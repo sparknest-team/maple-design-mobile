@@ -22,15 +22,6 @@
 
 ### 参数化配置
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `routes` | 路径数据（非空时优先；为空时使用默认插槽） | 参数化配置、下拉菜单、显示省略 |
-| `max-count` | 最多展示的正常面包屑项数量，不包含 more；`0` 表示不限制 | 显示省略 |
-<!-- demo-config-notes:end -->
-
 通过 `routes` 传递面包屑数据。默认仅为前面的层级渲染链接，最后一级保持文本；可用 `#item-render` 自定义渲染。
 
 ```demo
@@ -78,6 +69,14 @@
 ```
 
 routes 中含 children 的项目保留父路径链接，并提供独立的下拉按钮；选择子项时根组件派发 select(route, event)，由业务决定是否导航。手写 BreadcrumbItem 的 select 仍由该项监听。
+
+## 路由与当前项
+
+- 非空 `routes` 优先于默认插槽；空数组回退到插槽。默认路由渲染仅前面的项目带链接，最后一项标记 `aria-current="page"`；`item-render` 自行控制链接。
+- 分隔符优先级：子项插槽 → 子项属性 → 父级插槽 → 父级属性；支持 `0` 和空字符串。
+- `max-count` 为非负整数，0 表示不限制；设置 1 时按 2 处理，以保留首项和当前位置。正数小数向下取整后至少按 2 处理，负数或非有限数按 0 处理；无效值会在开发环境提示。总数大于有效数量加 1 才折叠，省略位置不触发原项的点击、链接或下拉菜单。
+- 内置下拉选择派发 `select(route, event)`。动态增删、重排及 SSR 会同步计算索引和分隔符。
+- 自定义属性作用于面包屑项的内容节点。
 
 ## API
 
@@ -133,22 +132,23 @@ routes 中含 children 的项目保留父路径链接，并提供独立的下拉
 ## Types
 
 ```ts
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  type BreadcrumbProps,
+  type BreadcrumbInstance,
+  type BreadcrumbItemProps,
+  type BreadcrumbItemInstance,
+} from '@maple-design/ui-vue'
+```
+
+```ts
 interface BreadcrumbRoute {
   label: string
   path: string
   children?: BreadcrumbRoute[]
 }
 ```
-
-## 使用说明
-
-
-
-- 非空 `routes` 优先于默认插槽；空数组回退到插槽。默认路由渲染仅前面的项目带链接，最后一项标记 `aria-current="page"`；`item-render` 自行控制链接。
-- 分隔符优先级：子项插槽 → 子项属性 → 父级插槽 → 父级属性；支持 `0` 和空字符串。
-- `max-count` 为非负整数，0 表示不限制；设置 1 时按 2 处理，以保留首项和当前位置。正数小数向下取整后至少按 2 处理，负数或非有限数按 0 处理；无效值会在开发环境提示。总数大于有效数量加 1 才折叠，省略位置不触发原项的点击、链接或下拉菜单。
-- 内置下拉选择派发 `select(route, event)`。动态增删、重排及 SSR 会同步计算索引和分隔符。
-- 自定义属性作用于面包屑项的内容节点。
 
 ## CSS Variables
 

@@ -7,43 +7,21 @@ A presentational list. Compose it with `InfiniteScroll` for pagination.
 ### basic usage
 
 ```demo
-../example/demos/basic-usage.vue
+../example/demos/basic-usage.en-US.vue
 ```
 
 ## Appearance and states
 
 ### states
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `data` | Data consumed by item slot | states |
-| `loading` | Initial loading/refresh feedback, not pagination state | states |
-<!-- demo-config-notes:end -->
-
 
 ```demo
-../example/demos/states.vue
+../example/demos/states.en-US.vue
 ```
 
 ## Scrolling and virtualization
 
 ### Bounded scrolling
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `data` | Data consumed by item slot | Bounded scrolling, Virtual navigation |
-| `size` | Implemented sizes only; xs/xl are not supported | Bounded scrolling, manual usage |
-| `max-height` | Maximum ordinary viewport height; number in px or CSS length, zero means unlimited | Bounded scrolling |
-| `scrollbar` | Ordinary viewport custom scrollbar; false uses native scrolling | Bounded scrolling |
-| `split` | Item/header/footer separators, independent of border | Bounded scrolling |
-| `virtual-list-props` | Data virtualization; ignored when default slot exists | Virtual navigation |
-<!-- demo-config-notes:end -->
 
 
 ```demo
@@ -69,15 +47,6 @@ Navigation uses rendered row bounds when available and updates virtual padding a
 ## Lifecycle
 
 ### Lifecycle
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `data` | Data consumed by item slot | Lifecycle |
-| `virtual-list-props` | Data virtualization; ignored when default slot exists | Lifecycle |
-<!-- demo-config-notes:end -->
 
 On KeepAlive reactivation, the virtual list restores its last recorded vertical and horizontal scroll positions within the current scrollable range. A new scroll command issued during reactivation takes precedence.
 
@@ -117,6 +86,8 @@ ListVirtualListProps supports height, threshold, fixedSize, estimatedSize, buffe
 
 ListScrollbarProps supports type: 'track'|'embed', outerClass, outerStyle, hide, disableHorizontal and disableVertical. JavaScript object fields use camelCase.
 
+List handles display and an optional virtual viewport. Compose InfiniteScroll status/target behavior for pagination rather than duplicating its loading state machine inside List.
+
 ### List Events / Methods
 
 - scroll(event: Event): one notification per real scroll event.
@@ -128,9 +99,9 @@ List slots: default (overrides data), item({ item, index }), header, footer, emp
 
 ## Types
 
-ListProps、ListSize、ListVirtualListProps、ListScrollbarProps、ListExpose、ListSlots、ListEmits、ListInstance、ListItemInstance。
-
-List handles display and an optional virtual viewport. Compose InfiniteScroll status/target behavior for pagination rather than duplicating its loading state machine inside List.
+```ts
+import { List, ListItem, type ListProps, type ListInstance, type ListItemInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

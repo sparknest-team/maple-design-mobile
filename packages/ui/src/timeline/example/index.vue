@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import { demoEnglish } from '@maple-design/cli-vue/demo-language'
 import { onThemeChange } from '@maple-design/cli-vue/client'
 import Demo0 from './demos/basic.vue'
 import Demo7 from './demos/custom.vue'
 import Demo6 from './demos/dot.vue'
 import Demo5 from './demos/icon.vue'
 import Demo2 from './demos/layout-comparison.vue'
+import Demo2English from './demos/layout-comparison.en-US.vue'
 import Demo4 from './demos/mode.vue'
 import Demo3 from './demos/pending.vue'
 import Demo1 from './demos/type.vue'
@@ -39,7 +41,7 @@ onThemeChange()
 
   <section data-demo="layout-comparison">
     <h2>layout-comparison</h2>
-    <Demo2 />
+    <component :is="demoEnglish ? Demo2English : Demo2" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="content-and-presentation">

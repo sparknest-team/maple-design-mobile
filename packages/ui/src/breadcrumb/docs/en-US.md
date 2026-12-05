@@ -22,15 +22,6 @@ Identify the page location in a hierarchy and navigate upward when needed. The A
 
 ### Route Configuration
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `routes` | Route data (used when default slot is empty) | Route Configuration, Dropdown, Max Count |
-| `max-count` | Max visible normal items, excluding more; `0` means unlimited | Max Count |
-<!-- demo-config-notes:end -->
-
 
 Pass breadcrumb data via `routes`. Ancestor paths render as native links; the current page remains text. Customize with `#item-render`.
 
@@ -49,7 +40,7 @@ Pass breadcrumb data via `routes`. Ancestor paths render as native links; the cu
 Limit visible items with `max-count`. Overflow is collapsed into an ellipsis. Customize with `#more-icon`.
 
 ```demo
-../example/demos/max-count.vue
+../example/demos/max-count.en-US.vue
 ```
 
 ### Link & Click
@@ -57,7 +48,7 @@ Limit visible items with `max-count`. Overflow is collapsed into an ellipsis. Cu
 Compare plain text, `href` links and `@click` actions. Activate an item to see the result below. Collapsed items do not emit `click`.
 
 ```demo
-../example/demos/click-event.vue
+../example/demos/click-event.en-US.vue
 ```
 
 ## Customization and slots
@@ -67,7 +58,7 @@ Compare plain text, `href` links and `@click` actions. Activate an item to see t
 Compare the separator slot, parent separator prop and child override. Child settings take precedence.
 
 ```demo
-../example/demos/separator.vue
+../example/demos/separator.en-US.vue
 ```
 
 ### Custom Icon
@@ -77,6 +68,14 @@ Compare the separator slot, parent separator prop and child override. Child sett
 ```
 
 For routes with children, the parent remains a link and a separate button opens the menu. Selecting a child emits select(route, event) from the root; the application decides whether to navigate. Listen on individual manually composed BreadcrumbItem components for their select events.
+
+## Routes and the current item
+
+- A nonempty `routes` array takes precedence over the default slot; an empty array falls back to the slot. Default route rendering links all items except the last, which has `aria-current="page"`. `item-render` controls links itself.
+- Separator precedence: child slot → child prop → parent slot → parent prop. `0` and an empty string are supported.
+- `max-count` is a nonnegative integer; 0 means unlimited. A value of 1 acts as 2 to preserve the first and current items. Positive fractions are rounded down and clamped to at least 2; negative or nonfinite values act as 0. Invalid values produce a development warning. Collapsing occurs only when the total exceeds the effective count plus 1; the overflow position does not trigger omitted items’ clicks, links or dropdowns.
+- Built-in dropdown selection emits `select(route, event)`. Indices and separators update with dynamic insertion, removal, reordering and SSR.
+- Custom attributes apply to the breadcrumb item content node.
 
 ## API
 
@@ -132,22 +131,23 @@ The `more-icon` slot receives omitted route data only in routes mode. With manua
 ## Types
 
 ```ts
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  type BreadcrumbProps,
+  type BreadcrumbInstance,
+  type BreadcrumbItemProps,
+  type BreadcrumbItemInstance,
+} from '@maple-design/ui-vue'
+```
+
+```ts
 interface BreadcrumbRoute {
   label: string
   path: string
   children?: BreadcrumbRoute[]
 }
 ```
-
-## Usage notes
-
-
-
-- A nonempty `routes` array takes precedence over the default slot; an empty array falls back to the slot. Default route rendering links all items except the last, which has `aria-current="page"`. `item-render` controls links itself.
-- Separator precedence: child slot → child prop → parent slot → parent prop. `0` and an empty string are supported.
-- `max-count` is a nonnegative integer; 0 means unlimited. A value of 1 acts as 2 to preserve the first and current items. Positive fractions are rounded down and clamped to at least 2; negative or nonfinite values act as 0. Invalid values produce a development warning. Collapsing occurs only when the total exceeds the effective count plus 1; the overflow position does not trigger omitted items’ clicks, links or dropdowns.
-- Built-in dropdown selection emits `select(route, event)`. Indices and separators update with dynamic insertion, removal, reordering and SSR.
-- Custom attributes apply to the breadcrumb item content node.
 
 ## CSS Variables
 

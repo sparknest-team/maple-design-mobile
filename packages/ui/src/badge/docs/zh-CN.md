@@ -14,18 +14,7 @@
 
 ### 状态和颜色
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `content` | 徽标显示的内容 | 状态和颜色、外观配置对比 |
-| `status` | 徽标的状态 | 状态和颜色 |
-| `mode` | 徽标的类型 | 状态和颜色 |
-| `description` | 徽标的描述文本 | 状态和颜色 |
-| `color` | 徽标的背景色，也可以设置自定义色值 | 状态和颜色 |
-| `text-color` | 徽标显示的内容颜色 | 状态和颜色 |
-<!-- demo-config-notes:end -->
+bg-color 兜底和 danger 填充均使用红色背景与白色文字：浅色主题为 danger 第 7 阶，暗色主题为第 4 阶。中性固定浅灰与 secondary/tertiary 灰阶是有意的组件配色；border-color 隔离环可按宿主表面覆盖。自定义 color/text-color 由调用方保证对比度。
 
 ```demo
 ../example/demos/color.vue
@@ -52,19 +41,6 @@
 
 ### 位置与偏移
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `position` | 浮动徽标在宿主盒子中的物理角落或左右中点，默认 top-right；只在 floating 模式生效，RTL 不反转 | 位置与偏移 |
-| `content` | 徽标显示的内容 | 位置与偏移 |
-| `dot` | 显示为小红点 | 位置与偏移 |
-| `offset-x` | 设置徽标位置的偏移X，mode为inline时无效。 | 位置与偏移 |
-| `offset-y` | 设置徽标位置的偏移Y。 | 位置与偏移 |
-| `mode` | 徽标的类型 | 位置与偏移 |
-<!-- demo-config-notes:end -->
-
 ```demo
 ../example/demos/position.vue
 ```
@@ -72,19 +48,6 @@
 ## 内容与展示
 
 ### 内联与独立展示
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `content` | 徽标显示的内容 | 内联与独立展示、小圆点、最大值与零值 |
-| `dot` | 显示为小红点 | 内联与独立展示、小圆点、显示与隐藏 |
-| `description` | 徽标的描述文本 | 内联与独立展示、显示与隐藏 |
-| `show-zero` | 徽标为0时是否显示 | 最大值与零值、显示与隐藏 |
-| `mode` | 徽标的类型 | 内联与独立展示 |
-| `inline-position` | 内联徽标位于宿主内容的逻辑 start 或 end，默认 end；仅 inline 模式生效 | 内联与独立展示 |
-<!-- demo-config-notes:end -->
 
 ```demo
 ../example/demos/inline.vue
@@ -112,25 +75,9 @@
 
 ### 自定义内容
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `content` | 徽标显示的内容 | 自定义内容 |
-| `mode` | 徽标的类型 | 自定义内容 |
-| `inline-position` | 内联徽标位于宿主内容的逻辑 start 或 end，默认 end；仅 inline 模式生效 | 自定义内容 |
-<!-- demo-config-notes:end -->
-
 ```demo
 ../example/demos/content.vue
 ```
-
-## 使用说明
-
-### 配置说明
-
-以下是全部公开 Badge 变量及默认值：
 
 ## API
 
@@ -142,14 +89,14 @@
 | 参数名          | 描述                                                                               | 类型                                                           |   默认值    |
 | --------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------- | :---------: |
 | description     | 徽标的描述文本                                                                     | `string`                                                       |     `-`     |
-| content         | 徽标显示的内容                                                                     | `number \| string`                                             |     `-`     |
+| content         | 徽标内容。省略时显示圆点。 | `number \| string`                                             |     `-`     |
 | max             | 徽标最大显示数值，如果content超过这个数值会显示为`${max}+`，content 为数字时有效。 | `number`                                                       |    `99`     |
 | dot             | 显示为小红点                                                                       | `boolean`                                                      |   `false`   |
 | offset-x        | 设置徽标位置的偏移X，mode为inline时无效。                                          | `number`                                                       |     `0`     |
 | offset-y        | 设置徽标位置的偏移Y。                                                              | `number`                                                       |     `0`     |
 | color           | 徽标的背景色，也可以设置自定义色值                                                 | `string`                                                       |     `-`     |
 | text-color      | 徽标显示的内容颜色                                                                 | `string`                                                       |     `-`     |
-| mode            | 徽标的类型                                                                         | `'floating' \| 'inline'`                                       | `floating`  |
+| mode            | 徽标的类型 没有默认插槽且 description 为空时，自动使用行内展示。 | `'floating' \| 'inline'`                                       | `floating`  |
 | position        | 浮动徽标在宿主盒子中的物理角落或左右中点，默认 top-right；只在 floating 模式生效，RTL 不反转 | `'top-right' \| 'top-left' \| 'bottom-right' \| 'bottom-left' \| 'left' \| 'right'` | `top-right` |
 | inline-position | 内联徽标位于宿主内容的逻辑 start 或 end，默认 end；仅 inline 模式生效 | `'start' \| 'end'`                                             |    `end`    |
 | size            | 徽标的尺寸                                                                         | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`                         |    `md`     |
@@ -173,12 +120,13 @@
 
 无公开方法。
 
-### 使用说明
-
-属性和插槽契约一致。没有 default 插槽且 description 为空时自动独立内联展示；未提供 content 时显示圆点。两端分别通过各自配置读取文字方向，主题颜色和 CSS 前缀由各端提供。
 <!-- same-source-api:end -->
 
 ## Types
+
+```ts
+import { Badge, type BadgeProps, type BadgeInstance } from '@maple-design/ui-vue'
+```
 
 ```ts
 type SemanticStatus = 'default' | 'success' | 'warning' | 'danger' | 'info' | 'primary' | 'secondary' | 'tertiary'
@@ -295,7 +243,3 @@ type BadgeSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 显式行内样式及直接写入同一 CSS 属性的 Props 优先于样式表默认值。Teleport 后，普通 CSS 变量按实际挂载位置继承；使用 ThemeProvider 时，请遵循其局部主题与弹层配置规则。局部定制请直接覆盖组件变量；仅修改后代的 system 变量不会重新计算从根继承的组件别名。内部变量不属于公共 API。
 
 <!-- component-css-variables:end -->
-
-### 颜色覆盖边界
-
-bg-color 兜底和 danger 填充均使用红色背景与白色文字：浅色主题为 danger 第 7 阶，暗色主题为第 4 阶。中性固定浅灰与 secondary/tertiary 灰阶是有意的组件配色；border-color 隔离环可按宿主表面覆盖。自定义 color/text-color 由调用方保证对比度。

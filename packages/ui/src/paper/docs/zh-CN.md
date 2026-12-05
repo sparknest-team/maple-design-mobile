@@ -16,19 +16,6 @@ Paper 是承载内容的底层表面：背景、圆角、可选边框与阴影�
 
 ### 边框与圆角对比
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `bordered` | 显示边框，与 elevation 独立 | 边框与圆角对比 |
-| `width` | 宽度 | 边框与圆角对比 |
-| `height` | 高度 | 边框与圆角对比 |
-| `elevation` | false 关闭；true 使用 2 级；数字为 0–24 | 边框与圆角对比 |
-| `round` | 50% 圆角；宽高相等时为圆形 | 边框与圆角对比 |
-| `radius` | 圆角，显式值优先于 round | 边框与圆角对比 |
-<!-- demo-config-notes:end -->
-
 比较边框、完全圆角和指定半径；动态属性与点击波纹另行展示。
 
 ```demo
@@ -54,20 +41,9 @@ Paper 是承载内容的底层表面：背景、圆角、可选边框与阴影�
 
 ### 动态属性
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `elevation` | false 关闭；true 使用 2 级；数字为 0–24 | 动态属性、ripple |
-| `width` | 宽度 | 动态属性、ripple |
-| `height` | 高度 | 动态属性、ripple |
-| `bordered` | 显示边框，与 elevation 独立 | 动态属性 |
-| `round` | 50% 圆角；宽高相等时为圆形 | 动态属性 |
-| `radius` | 圆角，显式值优先于 round | 动态属性 |
-<!-- demo-config-notes:end -->
-
 边框与阴影独立；显式 radius 优先于 round。内部按钮提供键盘语义，父级统计 Paper click，不将表面容器伪装成按钮。
+
+使用圆角和阴影调整表面外观，默认背景跟随主题。
 
 ```demo
 ../example/demos/live-properties.vue
@@ -115,19 +91,15 @@ click 只通知并传递原始 MouseEvent，包含冒泡的子元素点击；@cl
 ## Types
 
 ```ts
+import { Paper, type PaperProps, type PaperInstance } from '@maple-design/ui-vue'
+```
+
+```ts
 import Paper, { Paper as NamedPaper } from '@maple-design/ui-vue/paper'
 import type { PaperProps, PaperInstance } from '@maple-design/ui-vue'
 import type { PaperProps as SubPaperProps } from '@maple-design/ui-vue/paper'
 const surface: PaperProps = { onClick: (event: MouseEvent) => event.preventDefault() }
 ```
-
-## 使用说明
-
-
-
-默认背景使用主题表面色，默认不显示手形光标；通过尺寸、圆角、阴影和水波属性定制外观。
-
-内置动效遵循 `prefers-reduced-motion: reduce`：保留内容与状态反馈，关闭装饰性动画。自定义动画需由调用方适配该偏好。
 
 ## CSS Variables
 

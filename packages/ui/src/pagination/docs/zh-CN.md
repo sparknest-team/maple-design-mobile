@@ -14,19 +14,6 @@
 
 ### 五档尺寸与阴影
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `total` | 数据总数（必填） | 五档尺寸与阴影、禁用与单页隐藏 |
-| `show-page-size` | 显示条数选择器 | 五档尺寸与阴影、禁用与单页隐藏 |
-| `show-jumper` | 完整模式显示独立跳转框；简洁模式已有页码输入 | 五档尺寸与阴影、禁用与单页隐藏 |
-| `size` | 所有内部控件尺寸 | 五档尺寸与阴影 |
-| `elevation` | 页码按钮阴影；true 使用 2 级 | 五档尺寸与阴影 |
-| `disabled` | 禁用所有交互 | 禁用与单页隐藏 |
-<!-- demo-config-notes:end -->
-
 ```demo
 ../example/demos/size.vue
 ```
@@ -41,18 +28,7 @@
 
 ### 简洁模式
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `total` | 数据总数（必填） | 简洁模式、更多页码与省略跳转、总数、每页条数与跳页 |
-| `show-total` | 显示总数 | 简洁模式、总数、每页条数与跳页 |
-| `show-page-size` | 显示条数选择器 | 简洁模式、总数、每页条数与跳页 |
-| `responsive` | 按容器宽度自动切换简洁模式 | 更多页码与省略跳转、总数、每页条数与跳页 |
-| `simple` | 显式启用简洁模式 | 简洁模式 |
-| `default-value` | 非受控初始页码 | 更多页码与省略跳转 |
-<!-- demo-config-notes:end -->
+简洁模式直接用当前页输入框跳页。自定义页码、省略号和跳页框前后缀插槽用于完整模式。
 
 ```demo
 ../example/demos/simple.vue
@@ -66,7 +42,11 @@
 
 ### 总数、每页条数与跳页
 
+输入页码后按 Enter 或移出焦点即可跳页。超出范围的整数取最近的有效页码，其他无效输入恢复为当前页。页码按钮可用 Tab、Enter、Space 操作，当前页带有 `aria-current="page"`。
+
 比较三种分页附加能力。更改页码或每页条数时观察对应输出，数据总数与自动修正另行说明。
+
+通过 `page-size-props.placement` 设置条数选择器的弹出方向，默认 `bottom-start`；空间不足时自动调整。这项配置不改变分页器自身的布局。
 
 ```demo
 ../example/demos/auxiliary-controls-comparison.vue
@@ -76,19 +56,6 @@
 
 ### 自定义分页按钮与样式
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `total` | 数据总数（必填） | 自定义分页按钮与样式 |
-| `default-value` | 非受控初始页码 | 自定义分页按钮与样式 |
-| `buffer-size` | 当前页两侧的页码数 | 自定义分页按钮与样式 |
-| `responsive` | 按容器宽度自动切换简洁模式 | 自定义分页按钮与样式 |
-| `page-item-style` | 数字页码基础样式 | 自定义分页按钮与样式 |
-| `active-page-item-style` | 叠加到当前数字页码的样式 | 自定义分页按钮与样式 |
-<!-- demo-config-notes:end -->
-
 ```demo
 ../example/demos/custom-page-button.vue
 ```
@@ -97,24 +64,17 @@
 
 ### 容器宽度与窄屏布局
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
+容器宽度达到 compact-breakpoint 或更窄时，页码收起，仍可选择每页条数。设置 `:responsive="false"` 可保留完整页码。
 
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `total` | 数据总数（必填） | 容器宽度与窄屏布局、数据变化与自动调整、完整功能交互 |
-| `show-total` | 显示总数 | 容器宽度与窄屏布局、数据变化与自动调整、完整功能交互 |
-| `show-page-size` | 显示条数选择器 | 容器宽度与窄屏布局、数据变化与自动调整、完整功能交互 |
-| `show-jumper` | 完整模式显示独立跳转框；简洁模式已有页码输入 | 容器宽度与窄屏布局、完整功能交互 |
-| `responsive` | 按容器宽度自动切换简洁模式 | 容器宽度与窄屏布局 |
-| `auto-adjust` | 条数变化时保留首条位置；总数减少时修正越界页码 | 数据变化与自动调整 |
-<!-- demo-config-notes:end -->
+继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。页码与上一页/下一页含义保持不变，默认前后图形跟随阅读方向。输入页码、禁用边界和选择不因方向切换而改变；自定义图形插槽由业务决定方向。
 
 ```demo
 ../example/demos/responsive.vue
 ```
 
 ### 数据变化与自动调整
+
+`auto-adjust` 尽量保留原页面首条数据的位置。总数变为零时回到第一页；受控模式下由父组件接收页码更新。
 
 ```demo
 ../example/demos/auto-adjust.vue
@@ -125,16 +85,6 @@
 ```demo
 ../example/demos/all.vue
 ```
-
-## 阅读方向
-
-继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。页码与上一页/下一页含义保持不变，默认前后图形跟随阅读方向。输入页码、禁用边界和选择不因方向切换而改变；自定义图形插槽由业务决定方向。
-
-## 触发与定位
-
-### 弹层定位
-
-通过 `page-size-props.placement` 设置条数选择器的弹出方向，默认 `bottom-start`；空间不足时自动调整。这项配置不改变分页器自身的布局。
 
 ## API
 
@@ -208,20 +158,8 @@ auto-adjust 只在创建后的 total 或 page-size 变化时请求调整，初�
 ## Types
 
 ```ts
-import type { PaginationProps, PaginationInstance, PaginationPageSizeProps } from '@maple-design/ui-vue'
+import { Pagination, type PaginationProps, type PaginationInstance } from '@maple-design/ui-vue'
 ```
-
-## 行为说明
-
-容器宽度不超过 `compact-breakpoint` 时自动使用简洁模式；桌面侧栏与移动端规则相同。保留总数和条数选择器，辅助控件换行，上一页、下一页按钮跟随 size。设置 `responsive=false` 保留完整页码，极窄时仅页码列表横向滚动，不撑宽页面。
-
-简洁模式的当前页输入框承担跳转功能，不重复展示独立 jumper。`page-item`、`page-item-ellipsis`、`jumper-prepend`、`jumper-append` 仅在完整模式的对应控件中渲染。
-
-页码按钮支持 Tab、Enter、Space，当前页使用 `aria-current=page`。跳转框使用数字键盘提示，Enter 或失焦提交；空值、非数字、小数不跳转，整数越界限制到有效页码。禁用状态阻止所有提交。
-
-`auto-adjust` 在条数改变时尽量保留原页面首条数据的位置，总数减少时限制到最后一页，零条数据时页码回到 1。受控模式只发出更新请求，显示由父组件决定；父组件同一批更新明确设置 modelValue 时优先遵循该值。
-
-完整模式和简洁模式的“前往”输入框均显示当前页码。点击翻页、外部更新 modelValue 或切换每页条数触发页码调整时同步回显；非法输入恢复为当前页码。
 
 ### PaginationPageSizeProps
 

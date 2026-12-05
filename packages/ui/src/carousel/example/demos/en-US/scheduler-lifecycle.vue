@@ -9,12 +9,12 @@ const moves = ref(0)
 </script>
 <template>
   <div>
-    <mp-button @click="playing = !playing">Autoplay / 自动播放</mp-button>
-    <mp-button @click="active = !active">Activate / 停用与激活</mp-button>
-    <mp-button @click="mounted = !mounted">Mount / 卸载与挂载</mp-button>
+    <mp-button @click="playing = !playing">Autoplay / Autoplay</mp-button>
+    <mp-button @click="active = !active">Activate / Deactivate and reactivate</mp-button>
+    <mp-button @click="mounted = !mounted">Mount / Mount</mp-button>
     <p>
-      Current / 当前: {{ current }}; changes / 通知: {{ moves }}. Suspend during autoplay or loop settlement, then
-      activate. Old work must not replay.
+      Current / Active: {{ current }}; changes / Notification: {{ moves }}. Suspend during autoplay or loop settlement,
+      then activate. Old work must not replay.
     </p>
     <KeepAlive v-if="mounted">
       <mp-carousel
@@ -27,7 +27,7 @@ const moves = ref(0)
         mousewheel
         @change="moves++"
       >
-        <mp-carousel-item v-for="item in 3" :key="item">Slide / 幻灯片 {{ item }}</mp-carousel-item>
+        <mp-carousel-item v-for="item in 3" :key="item">Slide / Slide {{ item }}</mp-carousel-item>
       </mp-carousel>
     </KeepAlive>
   </div>

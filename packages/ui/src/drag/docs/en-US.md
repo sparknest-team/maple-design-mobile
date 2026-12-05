@@ -1,7 +1,5 @@
 # Drag
 
-### Intro
-
 Make the element draggable freely.
 
 ## Basic examples
@@ -9,79 +7,46 @@ Make the element draggable freely.
 ### Basic Use
 
 ```demo
-../example/demos/basic-use.vue
+../example/demos/basic-use.en-US.vue
 ```
 
 ## Appearance and states
 
 ### Disabled
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `disabled` | Whether disabled | Disabled |
-| `attraction` | Attraction direction, optional value is `x` `y` `xy` | Disabled |
-| `boundary` | Drag boundary | Disabled |
-| `popup-container` | The location where the dragged element is mounted | Disabled |
-| `z-index` | Drag element z-index | Disabled |
-<!-- demo-config-notes:end -->
-
 
 ```demo
-../example/demos/disabled.vue
+../example/demos/disabled.en-US.vue
 ```
 
 ## Direction and boundaries
 
 ### Direction
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `boundary` | Drag boundary | Direction, Boundary |
-| `popup-container` | The location where the dragged element is mounted | Direction, Boundary |
-| `axis` | Allowed drag axis, default xy: x is horizontal only, y vertical only, xy both. Not an expansion side | Direction |
-| `attraction` | Attraction direction, optional value is `x` `y` `xy` | Boundary |
-<!-- demo-config-notes:end -->
-
 
 ```demo
-../example/demos/direction.vue
+../example/demos/direction.en-US.vue
 ```
 
 ### Boundary
 
 ```demo
-../example/demos/boundary.vue
+../example/demos/boundary.en-US.vue
 ```
 
 ## Content and presentation
 
 ### Attraction Direction
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `attraction` | Attraction direction, optional value is `x` `y` `xy` | Attraction Direction, Reset Position |
-| `boundary` | Drag boundary | Attraction Direction, Reset Position |
-| `popup-container` | The location where the dragged element is mounted | Attraction Direction, Reset Position |
-<!-- demo-config-notes:end -->
-
 
 ```demo
-../example/demos/attraction.vue
+../example/demos/attraction.en-US.vue
 ```
 
 ### Reset Position
 
 ```demo
-../example/demos/reset.vue
+../example/demos/reset.en-US.vue
 ```
 
 ## API
@@ -131,6 +96,12 @@ Wait for snapping animation to finish before calling resize, to avoid capturing 
 import { Drag } from '@maple-design/ui-vue/drag'
 import type { DragProps, DragInstance, DragAxis, DragAttraction, DragBoundary, PopupContainer } from '@maple-design/ui-vue'
 ```
+## Types
+
+```ts
+import { Drag, type DragProps, type DragInstance } from '@maple-design/ui-vue'
+```
+
 ## CSS Variables
 
 <!-- component-css-variables:start -->

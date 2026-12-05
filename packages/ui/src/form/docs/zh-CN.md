@@ -27,6 +27,8 @@ FormItem 中只有一个延迟编辑的 Input 时，可见标签在关闭状态�
 
 ### 基础表单
 
+函数规则返回 true 表示通过，返回错误文字或 false 表示业务校验不通过。意外 throw 或 Promise 拒绝仍会使公开 `validate()` 拒绝，调用方需要处理该异常；当前任务会释放 validating，不合成新的业务错误，之前已有的业务错误消息继续保留。旧任务异常不会清理更新任务的等待状态。
+
 ```demo
 ../example/demos/example.vue
 ```
@@ -58,21 +60,6 @@ Form 与 FormItem 的 content-align 支持 start、end、left、center、right�
 ```
 
 ### 标签与内容装饰
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置               | 作用                                                                                   | 相关示例                                             |
-| ------------------ | -------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| `model`            | 表单数据对象，`FormItem` 通过 `field` 从中读取和写入数据                               | 布局切换与单项覆盖、标签与内容装饰、标签宽度方案对比 |
-| `layout`           | 表单项布局方式，可选值为 `vertical` `horizontal` `inline`；可被 `FormItem.layout` 覆盖 | 布局切换与单项覆盖、标签与内容装饰、标签宽度方案对比 |
-| `label-align`      | 标签对齐                                                                               | 标签宽度方案对比                                     |
-| `auto-label-width` | 对齐参与自动计算的横向标签最大自然宽度                                                 | 标签宽度方案对比                                     |
-| `label-col-flex`   | 标签 flex；单位字符串为宽度，数字为伸缩比例                                            | 标签宽度方案对比                                     |
-| `label-col-props`  | 横向标签 Col 参数，支持响应式断点                                                      | 标签宽度方案对比                                     |
-
-<!-- demo-config-notes:end -->
 
 ```demo
 ../example/demos/decoration.vue
@@ -186,18 +173,6 @@ horizontal 默认标签占 5/24、内容占 19/24；Cedar 默认 horizontal，Ma
 
 ### 跨字段校验与原生提交
 
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置       | 作用                                                     | 相关示例                                   |
-| ---------- | -------------------------------------------------------- | ------------------------------------------ |
-| `model`    | 表单数据对象，`FormItem` 通过 `field` 从中读取和写入数据 | 跨字段校验与原生提交、清空时校验、表单控制 |
-| `disabled` | 是否禁用                                                 | 表单控制                                   |
-| `readonly` | 是否只读                                                 | 表单控制                                   |
-
-<!-- demo-config-notes:end -->
-
 “暂停跨字段校验”示例通过手动返回结果模拟异步校验。提交等待期间修改依赖字段、重置表单或卸载组件，会使该次提交失效；确认当前输入后可重新提交。
 
 未暂停时确认规则立即比较当前源代码。先匹配通过，再修改源代码，主动只校验确认值或重新提交会显示依赖错误；改正确认值后可按 Enter 或提交按钮提交。原生重置清空模型、反馈和上次提交值，提交次数累计不清零。依赖由业务主动复验，单纯编辑不保证已有成功态仍有效；本地示例不等于任意异步提交竞争或外部持久化。
@@ -236,17 +211,6 @@ Button 使用 `html-type="submit"` / `html-type="reset"` 触发原生表单事�
 
 ### 字段展示与确认提交
 
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置     | 作用                                                                                   | 相关示例                         |
-| -------- | -------------------------------------------------------------------------------------- | -------------------------------- |
-| `layout` | 表单项布局方式，可选值为 `vertical` `horizontal` `inline`；可被 `FormItem.layout` 覆盖 | 字段展示与确认提交、校验展示状态 |
-| `model`  | 表单数据对象，`FormItem` 通过 `field` 从中读取和写入数据                               | 字段展示与确认提交               |
-
-<!-- demo-config-notes:end -->
-
 Form、FormItem、Input、Select 支持 edit-mode 继承：字段 > FormItem > Form。未设置时保留字段各自的默认值；Maple 支持 direct / popup。选择字段单选默认即选即提交、多选默认确认；其他字段保留各自确认方式，readPretty 只阅读。普通 v-model 和默认插槽保持不变。Select、Cascader、AutoComplete、Date／DateRange、Time／TimeRange 默认 popup，其余字段默认 direct。
 
 `edit-mode` 只控制字段编辑方式，不改变 `layout`、标签宽度或栅格比例。非 `vertical` 布局中，标签与右侧字段内容垂直居中，错误提示和帮助文字不参与居中。
@@ -280,19 +244,6 @@ Form 支持 `direct / popup`，未设置时保留字段各自的默认值；Form
 ## 动态与异步字段
 
 ### 多字段异步聚合
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置       | 作用                                                     | 相关示例                                                 |
-| ---------- | -------------------------------------------------------- | -------------------------------------------------------- |
-| `model`    | 表单数据对象，`FormItem` 通过 `field` 从中读取和写入数据 | 多字段异步聚合、禁用、只读与异步确认、异步校验的返回顺序 |
-| `disabled` | 是否禁用                                                 | 禁用、只读与异步确认、异步校验的返回顺序                 |
-| `readonly` | 是否只读                                                 | 禁用、只读与异步确认、异步校验的返回顺序                 |
-| `rules`    | 按字段名配置的表单校验规则                               | 禁用、只读与异步确认                                     |
-
-<!-- demo-config-notes:end -->
 
 显式调用validate()或validateField()会使等待中的旧原生submit失效：命令校验有自己的结果，不应让旧submit在完成后把旧错误或成功与当前模型混发。此后新的原生submit仍正常等待自己的字段校验并通知一次。该规则仅逻辑失效、不取消真实请求，不清空历史提交计数。等待中修改模型或规则也会使本次提交失效，需重新提交校验。
 
@@ -457,26 +408,9 @@ Form 支持 `direct / popup`，未设置时保留字段各自的默认值；Form
 ../example/demos/empty-text.vue
 ```
 
-## 使用说明
-
-### 校验结果与异常
-
-函数规则返回 true 表示通过，返回错误文字或 false 表示业务校验不通过。意外 throw 或 Promise 拒绝仍会使公开 `validate()` 拒绝，调用方需要处理该异常；当前任务会释放 validating，不合成新的业务错误，之前已有的业务错误消息继续保留。旧任务异常不会清理更新任务的等待状态。
-
 ## API
 
 通过 edit-mode 设置编辑方式，通过 read-pretty 设置阅读状态。内部描述符名称 fieldEditModeProp 不是 Form 或 FormItem 的公开属性。
-
-### 空值识别与阅读空文案
-
-Form / FormItem 通过 `empty-values` 提供空值识别策略；字段自己的 `empty-value` 决定清空输出。`empty-text` 仅在 `read-pretty` 空内容下展示，默认 `'-'`，字段 > FormItem > Form，自定义 read 插槽优先。显式配置 empty-values 后，内置 required 接入该策略，自定义校验仍收到原值。详见[统一说明](/zh-CN/emptyValues/)。
-
-| 参数         | 类型               | 缺省与范围                                            |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | 字段 > FormItem > Form > 组件族默认；完整覆盖，不合并 |
-| empty-text   | string             | 字段 > FormItem > Form > '-'；显式 '' 有效            |
-
-以上是字段展示层 API；纯面板不因此新增阅读模式。Form 与 FormItem 提供继承配置。empty-value 的现有类型与默认输出仍按该组件原 API 执行。
 
 ### Form Props
 
@@ -502,6 +436,21 @@ Form / FormItem 通过 `empty-values` 提供空值识别策略；字段自己的
 | `disabled`                 | 是否禁用                                                                                                | _boolean_                                | `-`                       |
 | `scroll-to-error`          | 校验失败后滚动到页面顺序的第一个（`start`）或最后一个（`end`）错误字段；不是视口对齐方式                | _'start' \| 'end'_                       | `-`                       |
 | `scroll-to-error-offset-y` | 滚动到校验不通过的表单项的位置偏移量                                                                    | _number \| string_                       | `0`                       |
+| `empty-values` | 后代字段用于展示和必填校验的空值列表，可由 FormItem 或字段覆盖。 [空值规则](/zh-CN/emptyValues/) | `readonly unknown[]` | 继承 |
+| `empty-text` | 纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。 | `string` | `'-'` |
+
+FormRules 是按字段名组织的 FormRule 或其数组。FormRule 支持函数或 Zod schema，不接受 Cedar FieldRule 规则对象；开发环境对不支持的规则结构给出属性诊断。必填校验和星号使用 FormItem.required，不使用只有装饰、没有实际校验的 rules.required 对象。函数接收 `(value, context)`，context 含当前 model 和 field；候选保存校验使用候选模型。正常返回 true 才表示通过，其他返回值按 String 转为错误文字；可返回 Promise。Zod 通过 safeParseAsync 运行，取首条 issue 的 message。
+
+意外 throw 或 Promise 拒绝会让公开 validate 拒绝，调用方用 try/catch 处理；最新任务会释放 validating，保留之前的业务错误，不转成业务失败通知。旧任务异常不会清除新任务的等待状态。FormItem 的 validate 事件仅通知最新正常结算的布尔结果，不承担任务执行。Form.useValidation、Form.useForm、Form.useFormItem 和 FormItem.useFormItem 保持现有组合扩展职责。
+
+```ts
+import type { FormRule, FormRules, FormRuleContext } from '@maple-design/ui-vue'
+const nameRule: FormRule<string> = async (value, context) => {
+  await Promise.resolve()
+  return value.length > 0 || `${context.field} is required`
+}
+const rules: FormRules = { name: nameRule }
+```
 
 ### Form Methods
 
@@ -513,6 +462,27 @@ Form / FormItem 通过 `empty-values` 提供空值识别策略；字段自己的
 | `clearValidate` | 清空表单项的校验信息，不传 `field` 则清空所有表单项             | `field?: string \| string[]`                               | `-`                                                    |
 | `setFields`     | 批量设置表单项的值或错误状态                                    | `Record<string, { value?; status?; message? }>`            | `-`                                                    |
 | `scrollToField` | 滚动到指定的表单项                                              | `field: string`                                            | `-`                                                    |
+
+Form 与 FormItem 的默认插槽没有作用域参数；FormItem 还提供 label、help、extra 插槽，均不通过参数操作模型。Form 使用 model 对象及字段路径管理状态，不以插槽参数替代业务模型。
+
+`validate(callback?)` 和 `validateField(fields, callback?)` 等待对应规则，成功返回 undefined，业务失败返回按字段聚合的错误对象；回调只通知当前有效任务。错误记录包含 field、message、label、value、type、isRequiredError。value 保留原字段值，不先转换成显示文字。
+
+submit-success 先于 submit 通知，业务校验失败时 submit-failed 先于 submit。编辑会话未完成的阻止分支只通知 submit-failed，其 errors.editing 只有 field="editing" 与 message，不伪造字段校验信息；公开类型 FormSubmitError 区分该提示与完整 ValidatedError。
+
+这些事件是通知，不等待监听器 Promise，也不自动执行请求或切换 loading。业务异步保存自行控制 loading。原生 reset 会阻止默认行为、执行 resetFields 后通知 reset；Form 的 resetFields 会写回 model，与 FilterForm 内部 Form 的职责不同。
+
+`beforeCommit` 属于支持编辑事务的字段组件，签名为 `(payload, done, context) => void | boolean | Promise<void | boolean>`；payload 含 value、previousValue，context 含 signal 和可选 event。返回 undefined 表示等待 done；返回布尔或 Promise 按结果结算。它不是 Form 的 submit 事件或通用加载入口。
+
+```ts
+import type {
+  FormProps, FormItemProps, FormInstance, FormItemInstance,
+  ValidatedError, FormValidateErrors, FieldData,
+  FormEmits, FormSlots, FormItemSlots, FormSubmitError,
+  BeforeFieldCommit,
+} from '@maple-design/ui-vue'
+```
+
+分区的属性和插槽见 [Section 内容分区](/zh-CN/section/)。
 
 ### Form Events
 
@@ -538,8 +508,6 @@ Form / FormItem 通过 `empty-values` 提供空值识别策略；字段自己的
 | `tooltip`           | 标签提示；支持悬停、键盘聚焦和触摸点击                                                                  | _string_                                               | `-`              |
 | `show-colon`        | 标签后显示冒号                                                                                          | _boolean_                                              | `false`          |
 | `label-component`   | 标签原生元素名                                                                                          | _string_                                               | `'label'`        |
-
-
 | `content-class`     | 内容容器 class                                                                                          | _string \| array \| object_                            | `-`              |
 | `content-flex`      | 内容层启用 flex；业务 Grid 布局可关闭                                                                   | _boolean_                                              | `true`           |
 | `layout`            | 布局方式，可选值为 `vertical` `horizontal` `inline`；未传时继承 `Form.layout`                           | _'vertical' \| 'horizontal' \| 'inline'_               | `-`              |
@@ -597,49 +565,22 @@ Form / FormItem 通过 `empty-values` 提供空值识别策略；字段自己的
 ## Types
 
 ```ts
+import {
+  Form,
+  FormItem,
+  type FormProps,
+  type FormInstance,
+  type FormItemProps,
+  type FormItemInstance,
+} from '@maple-design/ui-vue'
+```
+
+```ts
 type FormItemValidateTrigger = 'change' | 'input' | 'focus' | 'blur' | 'clear'
 type FormItemLayout = 'vertical' | 'horizontal' | 'inline'
 ```
 
 `read-pretty` 为独立布尔属性，与 `readonly`、`disabled` 同级；字段 > FormItem > Form 继承，显式 `false` 覆盖父级。默认 `false`。纯阅读不显示编辑器。
-
-### Maple 规则协议
-
-FormRules 是按字段名组织的 FormRule 或其数组。FormRule 支持函数或 Zod schema，不接受 Cedar FieldRule 规则对象；开发环境对不支持的规则结构给出属性诊断。必填校验和星号使用 FormItem.required，不使用只有装饰、没有实际校验的 rules.required 对象。函数接收 `(value, context)`，context 含当前 model 和 field；候选保存校验使用候选模型。正常返回 true 才表示通过，其他返回值按 String 转为错误文字；可返回 Promise。Zod 通过 safeParseAsync 运行，取首条 issue 的 message。
-
-意外 throw 或 Promise 拒绝会让公开 validate 拒绝，调用方用 try/catch 处理；最新任务会释放 validating，保留之前的业务错误，不转成业务失败通知。旧任务异常不会清除新任务的等待状态。FormItem 的 validate 事件仅通知最新正常结算的布尔结果，不承担任务执行。Form.useValidation、Form.useForm、Form.useFormItem 和 FormItem.useFormItem 保持现有组合扩展职责。
-
-```ts
-import type { FormRule, FormRules, FormRuleContext } from '@maple-design/ui-vue'
-const nameRule: FormRule<string> = async (value, context) => {
-  await Promise.resolve()
-  return value.length > 0 || `${context.field} is required`
-}
-const rules: FormRules = { name: nameRule }
-```
-
-### 公开校验与通知合同
-
-Form 与 FormItem 的默认插槽没有作用域参数；FormItem 还提供 label、help、extra 插槽，均不通过参数操作模型。Form 使用 model 对象及字段路径管理状态，不以插槽参数替代业务模型。
-
-`validate(callback?)` 和 `validateField(fields, callback?)` 等待对应规则，成功返回 undefined，业务失败返回按字段聚合的错误对象；回调只通知当前有效任务。错误记录包含 field、message、label、value、type、isRequiredError。value 保留原字段值，不先转换成显示文字。
-
-submit-success 先于 submit 通知，业务校验失败时 submit-failed 先于 submit。编辑会话未完成的阻止分支只通知 submit-failed，其 errors.editing 只有 field="editing" 与 message，不伪造字段校验信息；公开类型 FormSubmitError 区分该提示与完整 ValidatedError。
-
-这些事件是通知，不等待监听器 Promise，也不自动执行请求或切换 loading。业务异步保存自行控制 loading。原生 reset 会阻止默认行为、执行 resetFields 后通知 reset；Form 的 resetFields 会写回 model，与 FilterForm 内部 Form 的职责不同。
-
-`beforeCommit` 属于支持编辑事务的字段组件，签名为 `(payload, done, context) => void | boolean | Promise<void | boolean>`；payload 含 value、previousValue，context 含 signal 和可选 event。返回 undefined 表示等待 done；返回布尔或 Promise 按结果结算。它不是 Form 的 submit 事件或通用加载入口。
-
-```ts
-import type {
-  FormProps, FormItemProps, FormInstance, FormItemInstance,
-  ValidatedError, FormValidateErrors, FieldData,
-  FormEmits, FormSlots, FormItemSlots, FormSubmitError,
-  BeforeFieldCommit,
-} from '@maple-design/ui-vue'
-```
-
-分区的属性和插槽见 [Section 内容分区](/zh-CN/section/)。
 
 ## CSS Variables
 

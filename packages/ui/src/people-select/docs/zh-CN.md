@@ -71,17 +71,6 @@ setPropsDefaults 在挂载前配置一次，修改组件定义的默认属性；
 
 ## API
 
-### 空值识别与阅读空文案
-
-`empty-values` 用于空值识别，`empty-value` 保留原清空输出；`empty-text` 仅在 `read-pretty` 空内容下展示，默认 `'-'`，字段 > FormItem > Form，自定义 read 插槽优先。显式配置 empty-values 后，内置 required 接入该策略，自定义校验仍收到原值。详见[统一说明](/zh-CN/emptyValues/)。
-
-| 参数         | 类型               | 缺省与范围                                            |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | 字段 > FormItem > Form > 组件族默认；完整覆盖，不合并 |
-| empty-text   | string             | 字段 > FormItem > Form > '-'；显式 '' 有效            |
-
-以上是字段展示层 API；纯面板不因此新增阅读模式。Form 与 FormItem 提供继承配置。empty-value 的现有类型与默认输出仍按该组件原 API 执行。
-
 ### PeopleSelect Props
 
 | 属性 | 类型 | 默认值 | 说明 |
@@ -114,7 +103,7 @@ setPropsDefaults 在挂载前配置一次，修改组件定义的默认属性；
 | search-delay | number | 500 | 搜索通知与请求的防抖毫秒数。 |
 | clearable | boolean | false | 允许可编辑字段清空；确认模式先清草稿再提交；无需确认时清空直接提交。 |
 | empty-value | string / string[] / null / function | '' / [] | 清空提交值；单选默认 ''，多选默认 []，显式 null 原样保留。 |
-| empty-values | readonly unknown[] | undefined | 空值识别策略；字段、FormItem、Form 逐级继承。 |
+| empty-values | readonly unknown[]。[空值规则](/zh-CN/emptyValues/) | undefined | 空值识别策略；字段、FormItem、Form 逐级继承。 |
 | empty-text | string | undefined | 纯阅读空文案，继承后缺省为短横线。 |
 | loading | boolean | false | 编辑字段的手动等待展示，暂停选择与清空；不覆盖人员阅读内容。 |
 | loading-mode | 'default' / 'line' | 'default' | 编辑字段加载指示形式；不改写 disabled 或 readonly。 |
@@ -233,7 +222,11 @@ focus()/blur() 通过当前 Select 引用操作真实输入；允许编辑的延
 
 编辑入口枚举保留端侧差异：Cedar 为 direct / click / dblclick，Maple 为 direct / popup。
 
-后续验收（尚未完成）：使用真实读屏器（如 VoiceOver、NVDA）及受支持的浏览器，检查字段名称、异步加载与错误、单选和多选、键盘导航、已选人员名称以及电话和聊天操作的实际播报。
+## Types
+
+```ts
+import { PeopleSelect, type PeopleSelectProps, type PeopleSelectInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

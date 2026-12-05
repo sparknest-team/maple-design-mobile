@@ -29,12 +29,6 @@ FieldDecorator 是 Input、Textarea、Select 与日期时间控件的展示外�
 ../example/demos/loading.vue
 ```
 
-## 使用说明
-
-### Loading
-
-动态更换 `tag` 后，尺寸观察会绑定当前根节点和内容节点。KeepAlive 停用释放观察和排队测量；旧激活代次的帧不会修改当前布局。
-
 ## API
 
 ### FieldDecorator Props
@@ -75,6 +69,12 @@ FieldDecorator 是 Input、Textarea、Select 与日期时间控件的展示外�
 `clear(event)` 通知消费者更新值；`mousedown(event)` 供消费者管理焦点。外壳不自行修改模型。
 
 样式语义统一使用 `--c-field-*` / `--mp-field-*`；声明集中在各自 `style/token.less`，实现不跨库共享。不要在消费者中重复绘制边框。
+
+## Types
+
+```ts
+import { FieldDecorator, type FieldDecoratorProps, type FieldDecoratorInstance } from '@maple-design/ui-vue'
+```
 
 ## 键盘焦点
 

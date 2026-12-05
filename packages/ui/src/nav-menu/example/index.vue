@@ -1,9 +1,14 @@
 <script setup lang="ts">
+import { demoEnglish } from '@maple-design/cli-vue/demo-language'
 import { onThemeChange } from '@maple-design/cli-vue/client'
 import Basic from './demos/basic.vue'
+import BasicEnglish from './demos/basic.en-US.vue'
 import Controlled from './demos/controlled.vue'
+import ControlledEnglish from './demos/controlled.en-US.vue'
 import LongContent from './demos/long-content.vue'
+import LongContentEnglish from './demos/long-content.en-US.vue'
 import PanelState from './demos/panel-state.vue'
+import PanelStateEnglish from './demos/panel-state.en-US.vue'
 
 onThemeChange()
 </script>
@@ -17,7 +22,7 @@ onThemeChange()
     <h3 class="mobile-demo-case-heading">
       <span lang="zh-CN">横向筛选栏</span><span lang="en-US">Horizontal filters</span>
     </h3>
-    <Basic />
+    <component :is="demoEnglish ? BasicEnglish : Basic" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="layout-and-arrangement">
@@ -29,7 +34,7 @@ onThemeChange()
     <h3 class="mobile-demo-case-heading">
       <span lang="zh-CN">长内容与固定操作区</span><span lang="en-US">Long content and fixed actions</span>
     </h3>
-    <LongContent />
+    <component :is="demoEnglish ? LongContentEnglish : LongContent" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="data-and-state-control">
@@ -41,7 +46,7 @@ onThemeChange()
     <h3 class="mobile-demo-case-heading">
       <span lang="zh-CN">受控状态与禁用</span><span lang="en-US">Controlled state and disabled entries</span>
     </h3>
-    <Controlled />
+    <component :is="demoEnglish ? ControlledEnglish : Controlled" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="interaction-and-control">
@@ -53,6 +58,6 @@ onThemeChange()
     <h3 class="mobile-demo-case-heading">
       <span lang="zh-CN">面板状态与关闭</span><span lang="en-US">Panel state and closing</span>
     </h3>
-    <PanelState />
+    <component :is="demoEnglish ? PanelStateEnglish : PanelState" />
   </section>
 </template>

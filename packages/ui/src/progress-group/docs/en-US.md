@@ -1,7 +1,5 @@
 # ProgressGroup
 
-### Introduction
-
 Display multiple values as segments of a single progress track with a matching legend.
 
 ## Basic examples
@@ -16,39 +14,24 @@ Display multiple values as segments of a single progress track with a matching l
 
 ### Progress group sizes and colors
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `items` | Segment data | Progress group sizes and colors |
-| `size` | Track size | Progress group sizes and colors |
-| `color` | Default segment color | Progress group sizes and colors |
-| `show-text` | Show the summed percentage | Progress group sizes and colors |
-<!-- demo-config-notes:end -->
-
 
 Compare segment sizes and color overrides separately from orientation, circular layouts, overflow and keyboard interaction.
 
 ```demo
-../example/demos/appearance-comparison.vue
+../example/demos/appearance-comparison.en-US.vue
 ```
 
 ## Layout and arrangement
 
 ### Orientation
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
+Horizontal segments, highlights and hints share the same logical origin. Vertical progress remains top to bottom; rings retain their existing angles and data order.
 
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `items` | Segment data | Orientation |
-| `show-text` | Show the summed percentage | Orientation |
-| `orientation` | Horizontal/vertical orientation of the linear progress track, default horizontal; only used for mode=line | Orientation |
-| `size` | Track size | Orientation |
-<!-- demo-config-notes:end -->
+Built-in effects respect `prefers-reduced-motion: reduce`. Track thickness applies to both horizontal and vertical layouts; circle geometry remains prop-driven.
 
+`orientation` controls linear layout only; circle legend arrangement is unchanged. Circle `stroke-width` is a number in the 100×100 SVG coordinate system, not a CSS length. A `text` slot is displayed even when `show-text=false`. When `item.slot` is set, its prefix and `-leading`, `-label`, `-trailing` slots are used; missing dynamic slots use built-in content rather than generic `item-*` slots.
+
+The pointer can enter and remain over the tooltip; after leaving, the focused segment’s tooltip returns. Escape closes it. Tooltip content is descriptive and should not contain interactive form controls.
 
 ```demo
 ../example/demos/orientation.vue
@@ -58,18 +41,6 @@ Compare segment sizes and color overrides separately from orientation, circular 
 
 ### Circular Segments
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `mode` | Display mode | Circular Segments |
-| `items` | Segment data | Circular Segments |
-| `show-text` | Show the summed percentage | Circular Segments |
-| `circle-size` | Diameter in circle mode | Circular Segments |
-| `stroke-width` | Track width in circle mode | Circular Segments |
-<!-- demo-config-notes:end -->
-
 
 ```demo
 ../example/demos/circle.vue
@@ -78,19 +49,6 @@ Compare segment sizes and color overrides separately from orientation, circular 
 ## Interaction and control
 
 ### Overflow and keyboard
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `items` | Segment data | Overflow and keyboard, Custom Content |
-| `max` | Total used to calculate each share | Overflow and keyboard, Custom Content |
-| `show-text` | Show the summed percentage | Overflow and keyboard, Custom Content |
-| `tooltip` | Enable segment hover/focus tips | Overflow and keyboard |
-| `aria-label` | Accessible group name | Overflow and keyboard |
-| `mode` | Display mode | Overflow and keyboard |
-<!-- demo-config-notes:end -->
 
 
 The demo's parent updates `max`, `items` and `tooltip` for both shapes; these controls are not built-in editing events. Toggle capacity between 100/200, clear/restore data or disable/enable tooltips. Disabling tooltips removes segments from the Tab order, and clearing data removes their tips. Pointer hover takes precedence over keyboard focus; leaving the hovered segment restores the focused segment's tip.
@@ -106,22 +64,8 @@ All five size presets affect line thickness (2/4/8/12/16px), not circle diameter
 ### Custom Content
 
 ```demo
-../example/demos/custom.vue
+../example/demos/custom.en-US.vue
 ```
-
-## Reading direction
-
-Horizontal segments, highlights and hints share the same logical origin. Vertical progress remains top to bottom; rings retain their existing angles and data order.
-
-## Usage notes
-
-### Geometry and motion
-Built-in effects respect `prefers-reduced-motion: reduce`. Track thickness applies to both horizontal and vertical layouts; circle geometry remains prop-driven.
-
-
-`orientation` controls linear layout only; circle legend arrangement is unchanged. Circle `stroke-width` is a number in the 100×100 SVG coordinate system, not a CSS length. A `text` slot is displayed even when `show-text=false`. When `item.slot` is set, its prefix and `-leading`, `-label`, `-trailing` slots are used; missing dynamic slots use built-in content rather than generic `item-*` slots.
-
-The pointer can enter and remain over the tooltip; after leaving, the focused segment’s tooltip returns. Escape closes it. Tooltip content is descriptive and should not contain interactive form controls.
 
 ## API
 
@@ -160,6 +104,12 @@ The pointer can enter and remain over the tooltip; after leaving, the focused se
 | slot | Custom slot-name prefix | `string` |
 | class | Additional legend item class | `string` |
 | tip | Custom hint text | `string` |
+
+## Types
+
+```ts
+import { ProgressGroup, type ProgressGroupProps, type ProgressGroupInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

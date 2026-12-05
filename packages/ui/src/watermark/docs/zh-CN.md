@@ -16,19 +16,6 @@
 
 ### 多行文本
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `content` | 单行或多行文字；图片加载失败时作为回退内容 | 多行文本、图片水印、全屏 |
-| `image` | 图片地址，优先于文字 | 图片水印 |
-| `width` | 单块水印宽度，默认按内容测量 | 图片水印 |
-| `height` | 单块水印高度，默认按内容测量 | 图片水印 |
-| `font` | 文字样式 | 图片水印 |
-| `fullscreen` | 是否固定覆盖整个视口 | 全屏 |
-<!-- demo-config-notes:end -->
-
 ```demo
 ../example/demos/multiline.vue
 ```
@@ -53,26 +40,13 @@
 
 ### 水印间距、偏移与旋转
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `content` | 单行或多行文字；图片加载失败时作为回退内容 | 水印间距、偏移与旋转 |
-| `gap` | 水印间距 `[x, y]` | 水印间距、偏移与旋转 |
-| `offset` | 第一块水印相对容器的偏移，默认是间距的一半 | 水印间距、偏移与旋转 |
-| `rotate` | 旋转角度 | 水印间距、偏移与旋转 |
-<!-- demo-config-notes:end -->
-
 比较水印重复间距、起始偏移和旋转角度；图片加载与全屏定位保持独立。
 
 ```demo
 ../example/demos/geometry-comparison.vue
 ```
 
-## 使用说明
-
-### 尺寸与重绘
+## 尺寸与重绘
 
 - `gap` 和 `offset` 应为包含两个有限数的数组；建议 `gap` 非负。当前负间距仅在计算平铺尺寸时按 0 处理，绘制和背景偏移仍使用原值，因此不要依赖负间距实现重叠。`width`、`height` 和 `font.fontSize`、`font.lineHeight` 应为有限正数；宽高实际至少为 1。`rotate` 应为有限角度，`zIndex` 应为有限数。非法输入不保证自动纠正；`alpha` 的合法范围为有限的 0 到 1。
 - `lineHeight` 未指定时为 `Math.round(fontSize * 1.4)`。文字颜色由 Canvas 解析：优先使用 `font.color`，否则使用计算后的颜色变量；应传 Canvas 支持的颜色值，不保证直接解析 CSS 变量表达式。异步字体就绪后不会自动重绘，可调用 `redraw()`。
@@ -119,6 +93,10 @@
 | `default` | 被水印覆盖的页面内容 |
 
 ## Types
+
+```ts
+import { Watermark, type WatermarkProps, type WatermarkInstance } from '@maple-design/ui-vue'
+```
 
 ### WatermarkFont
 

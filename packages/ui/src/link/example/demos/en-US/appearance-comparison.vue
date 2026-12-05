@@ -12,7 +12,7 @@ const scene1 = demoProxyRefs(
 <template>
   <div class="demo-comparison">
     <section class="demo-comparison-case demo-comparison-case--1" data-comparison-scene="size">
-      <h4><span lang="zh-CN">五种尺寸</span><span lang="en-US">Sizes</span></h4>
+      <h4>Sizes</h4>
       <mp-space direction="column" size="md">
         <mp-space v-for="size in scene1.sizes" :key="size" wrap size="md" align="center">
           <mp-link :size="size" status="primary">{{ size }} Link</mp-link>
@@ -23,7 +23,7 @@ const scene1 = demoProxyRefs(
     </section>
 
     <section class="demo-comparison-case demo-comparison-case--2" data-comparison-scene="semantic-status">
-      <h4><span lang="zh-CN">语义状态</span><span lang="en-US">Semantic Status</span></h4>
+      <h4>Semantic Status</h4>
       <mp-space wrap size="sm">
         <mp-link>Default link</mp-link>
         <mp-link status="primary">Primary link</mp-link>
@@ -52,9 +52,5 @@ const scene1 = demoProxyRefs(
 .demo-comparison-case > h4 {
   margin: 0 0 12px;
   font-size: 14px;
-}
-html:not([lang='en-US']) .demo-comparison-case > h4 > [lang='en-US'],
-html[lang='en-US'] .demo-comparison-case > h4 > [lang='zh-CN'] {
-  display: none;
 }
 </style>

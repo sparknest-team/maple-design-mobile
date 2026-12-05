@@ -1,7 +1,5 @@
 # Overlay
 
-### Intro
-
 Create an overlay layer to emphasize specific page elements.
 
 ## Basic examples
@@ -9,7 +7,7 @@ Create an overlay layer to emphasize specific page elements.
 ### Basic Usage
 
 ```demo
-../example/demos/overlay-base.vue
+../example/demos/overlay-base.en-US.vue
 ```
 
 ## Content and presentation
@@ -17,7 +15,7 @@ Create an overlay layer to emphasize specific page elements.
 ### Overlay Content
 
 ```demo
-../example/demos/overlay-content.vue
+../example/demos/overlay-content.en-US.vue
 ```
 
 ## Interaction and control
@@ -25,14 +23,8 @@ Create an overlay layer to emphasize specific page elements.
 ### Click Event
 
 ```demo
-../example/demos/click-event.vue
+../example/demos/click-event.en-US.vue
 ```
-
-## Usage notes
-
-### Configuration
-
-These are actual :root defaults. Prefer component variables for business customization; internal positioning variables are not public API.
 
 ## API
 
@@ -66,6 +58,12 @@ These are actual :root defaults. Prefer component variables for business customi
 | Slot | Description | Prop |
 | --------- | ---------- | ---- |
 | `default` | Default slot | `-` |
+
+## Types
+
+```ts
+import { Overlay, type OverlayProps, type OverlayInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

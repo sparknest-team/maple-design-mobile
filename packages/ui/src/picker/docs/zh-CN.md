@@ -1,12 +1,12 @@
 # 多列选择器
 
-### 介绍
-
 提供了函数和组件两种调用方式。同时支持级联模式，可以处理多级联动。
 
 ## 基础示例
 
-### single picker
+### 单列选择
+
+列按阅读顺序排列，选中标记位于逻辑终点；上下键、滚轮、禁用项和数据顺序保持原有语义。
 
 ```demo
 ../example/demos/single-picker.vue
@@ -14,40 +14,31 @@
 
 ## 选择模式与选项
 
-### multiple picker
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `columns` | 列内容 | multiple picker、cascade picker、area picker |
-| `cascade` | 是否开启级联模式 | cascade picker、area picker、columns count |
-<!-- demo-config-notes:end -->
+### 多列选择
 
 ```demo
 ../example/demos/multiple-picker.vue
 ```
 
-### cascade picker
+### 级联选择
 
 ```demo
 ../example/demos/cascade-picker.vue
 ```
 
-### area picker
+### 地区选择
 
 ```demo
 ../example/demos/area-picker.vue
 ```
 
-### columns count
+### 显示列数
 
 ```demo
 ../example/demos/columns-count.vue
 ```
 
-### value mapping
+### 显示文字与保存值
 
 ```demo
 ../example/demos/value-mapping.vue
@@ -57,461 +48,39 @@
 
 ### 禁用选择器
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `columns` | 列内容 | 禁用选择器、two way binding |
-| `disabled` | 禁用选项点击、触摸、键盘选择及确认 | 禁用选择器 |
-| `toolbar` | 是否显示上方工具栏 | 禁用选择器 |
-<!-- demo-config-notes:end -->
-
 勾选时无法通过点击、触摸或键盘改变选择；解除禁用后继续使用原模型值。
 
 ```demo
 ../example/demos/disabled.vue
 ```
 
-### two way binding
+### 双向绑定
 
 ```demo
 ../example/demos/two-way-binding.vue
 ```
 
-### function call
+### 函数调用
+
+函数调用的通知回调不控制任务完成。服务的选择或关闭结果独立于回调异常结算，关闭完成时仍会清理所属宿主。异常继续通过调用方或 Vue 错误通道传递；回调返回 Promise 不控制 loading 或关闭。
 
 ```demo
 ../example/demos/function-call.vue
 ```
 
-## 函数调用
+## 键盘与减少动效
 
-### 单列选择
-
-函数会返回用户选择的信息和用户最后的动作 `state`。 `state` 可能是 `confirm`, `cancel`, `close`。
-
-```html
-<script setup>
-  import { Message, Picker } from '@maple-design/ui-vue'
-
-  async function picker() {
-    const { state, values, indexes, options } = await Picker({
-      columns: [[{ text: 'A' }, { text: 'B' }, { text: 'C' }, { text: 'D' }, { text: 'E' }]],
-      onChange(values, indexes) {
-        Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
-      },
-    })
-  }
-</script>
-
-<template>
-  <mp-button status="primary" block @click="picker">单列选择</mp-button>
-</template>
-```
-
-### 多列选择
-
-```html
-<script setup>
-  import { Message, Picker } from '@maple-design/ui-vue'
-
-  async function picker() {
-    const { state, values, indexes, options } = await Picker({
-      columns: [
-        [{ text: 'A' }, { text: 'B' }, { text: 'C' }, { text: 'D' }, { text: 'E' }],
-        [{ text: 'A' }, { text: 'B' }, { text: 'C' }, { text: 'D' }, { text: 'E' }],
-        [{ text: 'A' }, { text: 'B' }, { text: 'C' }, { text: 'D' }, { text: 'E' }],
-      ],
-      onChange(values, indexes) {
-        Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
-      },
-    })
-  }
-</script>
-
-<template>
-  <mp-button status="primary" block @click="picker">多列选择</mp-button>
-</template>
-```
-
-### 级联选择
-
-设置 `cascade` 属性开启级联滚动。
-
-```html
-<script setup>
-  import { Message, Picker } from '@maple-design/ui-vue'
-
-  async function picker() {
-    const { state, values, indexes } = await Picker({
-      cascade: true,
-      columns: [
-        {
-          text: '四川省',
-          children: [
-            {
-              text: '成都市',
-              children: [
-                {
-                  text: '温江区',
-                },
-                {
-                  text: '青羊区',
-                },
-              ],
-            },
-          ],
-        },
-        {
-          text: '江苏省',
-          children: [
-            {
-              text: '无锡市',
-              children: [
-                {
-                  text: '新吴区',
-                },
-                {
-                  text: '滨湖区',
-                },
-              ],
-            },
-          ],
-        },
-      ],
-      onChange(values, indexes) {
-        Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
-      },
-    })
-  }
-</script>
-
-<template>
-  <mp-button status="primary" block @click="picker">级联选择</mp-button>
-</template>
-```
-
-### 地区选择
-
-组件库提供了中国省市区的级联数据，可以直接使用。
-
-```html
-<script setup>
-  import { Message, Picker } from '@maple-design/ui-vue'
-  import columns from '@maple-design/ui-vue/json/area.json'
-
-  async function picker() {
-    const { state, values, indexes } = await Picker({
-      cascade: true,
-      columns,
-      onChange(values, indexes) {
-        Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
-      },
-    })
-  }
-</script>
-
-<template>
-  <mp-button status="primary" block @click="picker">地区选择</mp-button>
-</template>
-```
-
-### 列数量
-
-通过 `columnsCount` 设置最大显示列的数量，在级联模式下十分有用。
-
-```html
-<script setup>
-  import { Message, Picker } from '@maple-design/ui-vue'
-  import columns from '@maple-design/ui-vue/json/area.json'
-
-  async function picker() {
-    const { state, values, indexes } = await Picker({
-      cascade: true,
-      columns,
-      columnsCount: 2,
-      onChange(values, indexes) {
-        Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
-      },
-    })
-  }
-</script>
-
-<template>
-  <mp-button status="primary" block @click="picker">配置显示列</mp-button>
-</template>
-```
-
-### 值映射
-
-```html
-<script setup>
-  import { Message, Picker } from '@maple-design/ui-vue'
-
-  async function picker() {
-    const { state, values, indexes, options } = await Picker({
-      columns: [
-        [
-          { text: 'A', value: 1 },
-          { text: 'B', value: 2 },
-          { text: 'C', value: 3 },
-          { text: 'D', value: 4 },
-        ],
-        [
-          { text: 'A', value: 1 },
-          { text: 'B', value: 2 },
-          { text: 'C', value: 3 },
-          { text: 'D', value: 4 },
-        ],
-        [
-          { text: 'A', value: 1 },
-          { text: 'B', value: 2 },
-          { text: 'C', value: 3 },
-          { text: 'D', value: 4 },
-        ],
-      ],
-      onChange(values, indexes) {
-        Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
-      },
-    })
-  }
-</script>
-
-<template>
-  <mp-button status="primary" block @click="picker">值映射</mp-button>
-</template>
-```
-
-## 组件调用
-
-### 单列选择
-
-```html
-<script setup>
-  import { ref } from 'vue'
-  import { Message } from '@maple-design/ui-vue'
-
-  const columns = ref([[{ text: 'A' }, { text: 'B' }, { text: 'C' }, { text: 'D' }, { text: 'E' }]])
-
-  function handleChange(values, indexes) {
-    Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
-  }
-</script>
-
-<template>
-  <mp-picker :columns="columns" @change="handleChange" />
-</template>
-```
-
-### 多列选择
-
-```html
-<script setup>
-  import { ref } from 'vue'
-  import { Message } from '@maple-design/ui-vue'
-
-  const columns = ref([
-    [{ text: 'A' }, { text: 'B' }, { text: 'C' }, { text: 'D' }, { text: 'E' }],
-    [{ text: 'A' }, { text: 'B' }, { text: 'C' }, { text: 'D' }, { text: 'E' }],
-    [{ text: 'A' }, { text: 'B' }, { text: 'C' }, { text: 'D' }, { text: 'E' }],
-  ])
-
-  function handleChange(values, indexes) {
-    Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
-  }
-</script>
-
-<template>
-  <mp-picker :columns="columns" @change="handleChange" />
-</template>
-```
-
-### 级联选择
-
-```html
-<script setup>
-  import { ref } from 'vue'
-  import { Message } from '@maple-design/ui-vue'
-
-  const columns = ref([
-    {
-      text: '四川省',
-      children: [
-        {
-          text: '成都市',
-          children: [
-            {
-              text: '温江区',
-            },
-            {
-              text: '青羊区',
-            },
-          ],
-        },
-      ],
-    },
-    {
-      text: '江苏省',
-      children: [
-        {
-          text: '无锡市',
-          children: [
-            {
-              text: '新吴区',
-            },
-            {
-              text: '滨湖区',
-            },
-          ],
-        },
-      ],
-    },
-  ])
-
-  function handleChange(values, indexes) {
-    Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
-  }
-</script>
-
-<template>
-  <mp-picker cascade :columns="columns" @change="handleChange" />
-</template>
-```
-
-### 地区选择
-
-```html
-<script setup>
-  import { ref } from 'vue'
-  import { Message } from '@maple-design/ui-vue'
-  import area from '@maple-design/ui-vue/json/area.json'
-
-  const columns = ref(area)
-
-  function handleChange(values, indexes) {
-    Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
-  }
-</script>
-
-<template>
-  <mp-picker cascade :columns="columns" @change="handleChange" />
-</template>
-```
-
-### 列数量
-
-```html
-<script setup>
-  import { ref } from 'vue'
-  import { Message } from '@maple-design/ui-vue'
-  import area from '@maple-design/ui-vue/json/area.json'
-
-  const columns = ref(area)
-
-  function handleChange(values, indexes) {
-    Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
-  }
-</script>
-
-<template>
-  <mp-picker cascade :columns="columns" :columns-count="2" @change="handleChange" />
-</template>
-```
-
-### 值的映射
-
-```html
-<script setup>
-  import { ref } from 'vue'
-  import { Message } from '@maple-design/ui-vue'
-
-  const columns = ref([
-    [
-      { text: 'A', value: 1 },
-      { text: 'B', value: 2 },
-      { text: 'C', value: 3 },
-      { text: 'D', value: 4 },
-    ],
-    [
-      { text: 'A', value: 1 },
-      { text: 'B', value: 2 },
-      { text: 'C', value: 3 },
-      { text: 'D', value: 4 },
-    ],
-    [
-      { text: 'A', value: 1 },
-      { text: 'B', value: 2 },
-      { text: 'C', value: 3 },
-      { text: 'D', value: 4 },
-    ],
-  ])
-
-  function handleChange(values, indexes) {
-    Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
-  }
-</script>
-
-<template>
-  <mp-picker :columns="columns" @change="handleChange" />
-</template>
-```
-
-### 双向绑定
-
-```html
-<script setup>
-  import { ref } from 'vue'
-  import { Message } from '@maple-design/ui-vue'
-
-  const values = ref(['A', 'B', 'C'])
-  const columns = ref([
-    [{ text: 'A' }, { text: 'B' }, { text: 'C' }, { text: 'D' }, { text: 'E' }],
-    [{ text: 'A' }, { text: 'B' }, { text: 'C' }, { text: 'D' }, { text: 'E' }],
-    [{ text: 'A' }, { text: 'B' }, { text: 'C' }, { text: 'D' }, { text: 'E' }],
-  ])
-
-  function resetValues() {
-    values.value = ['A', 'B', 'C']
-  }
-
-  function handleChange(values, indexes) {
-    Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
-  }
-</script>
-
-<template>
-  <mp-space direction="column" size="lg">
-    <mp-button status="primary" @click="resetValues">values: {{ values }} 点击重置</mp-button>
-    <mp-picker :columns="columns" v-model="values" @change="handleChange" />
-  </mp-space>
-</template>
-```
-
-## 阅读方向
-
-列按阅读顺序排列，选中标记位于逻辑终点；上下键、滚轮、禁用项和数据顺序保持原有语义。
-
-## 使用说明
-
-### 键盘与减少动效
 每个可操作列为一个 listbox，可用 Tab 聚焦；方向键上下移动，Home/End 到首尾可用项，跳过禁用项。aria-selected 表达当前滚轮项；selected-values 只表达额外勾选标记，两者职责不同。空列和全禁用列不进入 Tab 顺序。
 
 在 FormItem 内，每个滚轮列会合并调用方的 `aria-describedby` 和当前表单错误；表单错误时各列的 `aria-invalid` 为 `true`，清除错误后恢复调用方的值和描述。
 
 减少动效偏好下，选择立即提交且不等待 transitionend；偏好动态切换时收束待提交滚动，卸载时移除监听。
 
-### 函数调用回调
-
-函数调用的通知回调不控制任务完成。服务的选择或关闭结果独立于回调异常结算，关闭完成时仍会清理所属宿主。异常继续通过调用方或 Vue 错误通道传递；回调返回 Promise 不控制 loading 或关闭。
-
 ## API
 
-### 主值与默认值
+### Picker Props
 
 使用普通 `v-model`。`modelValue` 表示选中列值数组；`defaultValue` 仅在创建时初始化非受控值，后续修改不会重置当前状态。显式绑定值优先，初始化不发出 `update:modelValue`。
-
-### Picker Props
 
 | 参数                         | 说明                                              | 类型                                             | 默认值   |
 | ---------------------------- | ------------------------------------------------- | ------------------------------------------------ | -------- |
@@ -573,14 +142,14 @@
 | `defaultValue` | 服务非受控初始值 | `(string \| number)[]` | `[]` |
 | `popupContainer` | 服务挂载容器，遵守共享容器协议；false 保持原位 | `string \| HTMLElement \| false` | `body` |
 
-### PickerColumnOption Methods
+### Picker Methods
 
 | 方法名    | 说明                            | 参数 | 返回值 |
 | --------- | ------------------------------- | ---- | ------ |
 | `confirm` | 立刻停止滚动并触发 confirm 事件 | `-`  | `-`    |
 | `cancel`  | 立刻停止滚动并触发 cancel 事件  | `-`  | `-`    |
 
-### PickerColumnOption Events
+### Picker Events
 
 | 事件名       | 说明               | 参数                                                                                                                                        |
 | ------------ | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -596,7 +165,7 @@
 | `closed` | 动态弹层关闭动画完成 | `()` |
 | `click-overlay` | 动态弹层遮罩点击 | `(event: MouseEvent)` |
 
-### PickerColumnOption Slots
+### Picker Slots
 
 | 插槽名    | 说明         | 参数 |
 | --------- | ------------ | ---- |
@@ -624,6 +193,10 @@ import { Picker, type PickerOptions, type PickerColumnOption,
 ```
 
 ## Types
+
+```ts
+import { Picker, type PickerProps, type PickerInstance } from '@maple-design/ui-vue'
+```
 
 ### PickerColumnOption
 

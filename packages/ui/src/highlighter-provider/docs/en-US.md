@@ -9,7 +9,7 @@ Provide a shared syntax highlighter configuration to code displays.
 ### Basic usage
 
 ```demo
-../example/demos/basic.vue
+../example/demos/basic.en-US.vue
 ```
 
 ## API
@@ -29,6 +29,12 @@ Provide a shared syntax highlighter configuration to code displays.
 | `default` | Component content | `-` |
 
 Import the `Highlighter` and `CodeToHtmlOptions` types from the package root or `highlighter-provider` entry. `codeToHtml` can return an HTML string synchronously or a Promise. The nearest nested provider replaces the outer configuration as a whole; an unset `highlighter` is not inherited. `tag` is the rendered native container element. The creator owns external highlighters and their resources; the provider does not dispose them.
+## Types
+
+```ts
+import { HighlighterProvider, type HighlighterProviderProps, type HighlighterProviderInstance } from '@maple-design/ui-vue'
+```
+
 ## CSS Variables
 
 <!-- component-css-variables:start -->

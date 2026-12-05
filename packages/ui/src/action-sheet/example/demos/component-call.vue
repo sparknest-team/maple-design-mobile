@@ -4,46 +4,46 @@ import { ActionSheet, Message } from '@maple-design/ui-vue'
 
 const rawActions = [
   {
-    name: 'Item 01',
+    name: '选项 01',
     icon: 'user-circle-fill',
   },
   {
-    name: 'Item 02',
+    name: '选项 02',
     icon: 'notebook',
   },
   {
-    name: 'Item 03',
+    name: '选项 03',
     icon: 'wifi',
   },
 ]
 const rawDisabledActions = [
   {
-    name: 'Item 01',
+    name: '选项 01',
     icon: 'user-circle-fill',
   },
   {
-    name: 'Item 02',
+    name: '选项 02',
     icon: 'notebook',
   },
   {
-    name: 'Item 03',
+    name: '选项 03',
     icon: 'wifi',
     disabled: true,
   },
 ]
 const rawCustomStyleActions = [
   {
-    name: 'Item 01',
+    name: '选项 01',
     icon: 'user-circle-fill',
     color: 'var(--mp-color-success)',
   },
   {
-    name: 'Item 02',
+    name: '选项 02',
     icon: 'notebook',
     color: 'var(--mp-color-warning)',
   },
   {
-    name: 'Item 03',
+    name: '选项 03',
     icon: 'wifi',
     color: 'var(--mp-color-info)',
   },
@@ -74,15 +74,15 @@ function disableCloseOnClickAction() {
   ActionSheet({
     actions: [
       {
-        name: 'Item 01',
+        name: '选项 01',
         icon: 'user-circle-fill',
       },
       {
-        name: 'Item 02',
+        name: '选项 02',
         icon: 'notebook',
       },
       {
-        name: 'Item 03',
+        name: '选项 03',
         icon: 'wifi',
       },
     ],

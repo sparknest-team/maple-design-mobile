@@ -138,5 +138,5 @@ Do not interpolate class names such as `mp-bg-${status}`; Uno / TW only scans co
 ### Basic usage
 
 ```demo
-../example/basic.vue
+../example/basic.en-US.vue
 ```

@@ -45,7 +45,7 @@ Form、FormItem 与字段可继承阅读展示和编辑方式，字段可以覆�
 
 演示方法：切换阅读态、直接编辑和确认后提交，再查看单项覆盖。
 
-[Open example](/en-US/form/#configuration-reference-for-this-comparison-2) · 相关组件：[Form 表单](/en-US/form/)、[Input 输入框](/en-US/input/)、[Textarea 文本域](/en-US/textarea/)、[InputNumber 数字输入框](/en-US/input-number/)、[Select 下拉框](/en-US/select/)、[PeopleSelect 人员选择](/en-US/people-select/)、[Date 日期字段](/en-US/date/)、[Time 时间字段](/en-US/time/)、[Upload 上传](/en-US/upload/)
+[Open example](/en-US/form/#field-presentation-and-confirmed-commits) · 相关组件：[Form 表单](/en-US/form/)、[Input 输入框](/en-US/input/)、[Textarea 文本域](/en-US/textarea/)、[InputNumber 数字输入框](/en-US/input-number/)、[Select 下拉框](/en-US/select/)、[PeopleSelect 人员选择](/en-US/people-select/)、[Date 日期字段](/en-US/date/)、[Time 时间字段](/en-US/time/)、[Upload 上传](/en-US/upload/)
 
 ### 日期时间字段和独立面板分别使用
 
@@ -95,7 +95,7 @@ Cedar 的 click/dblclick 原位编辑还包含字段切换与面板键盘优先�
 
 演示方法：先打开、搜索和移动候选，再选择与确认，对照更新次数与真实事件。
 
-[Open example](/en-US/select/#configuration-reference-for-this-comparison-4) · 相关组件：[Select 下拉框](/en-US/select/)、[AutoComplete 自动补全](/en-US/auto-complete/)、[PeopleSelect 人员选择](/en-US/people-select/)、[Cascader 级联选择](/en-US/cascader/)、[Form 表单](/en-US/form/)
+[Open example](/en-US/select/#candidate-highlighting-and-form-data-flow) · 相关组件：[Select 下拉框](/en-US/select/)、[AutoComplete 自动补全](/en-US/auto-complete/)、[PeopleSelect 人员选择](/en-US/people-select/)、[Cascader 级联选择](/en-US/cascader/)、[Form 表单](/en-US/form/)
 
 ### 远程搜索与已选 ID 回显分工
 

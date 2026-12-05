@@ -3,7 +3,9 @@ import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import PickerFieldsDemo from '../../date-range/example/demos/string-values.vue'
 import ControlSizes from '../../field-decorator/example/demos/control-sizes.vue'
+import ControlSizesEnglish from '../../field-decorator/example/demos/control-sizes.en-US.vue'
 import OrganizedAppearanceLab from './demos/appearance-lab.vue'
+import OrganizedAppearanceLabEnglish from './demos/appearance-lab.en-US.vue'
 import BasicUsageDemo from './demos/basic-usage.vue'
 import CalendarModeDemo from './demos/calendar-mode.vue'
 import CurrentRangeDemo from './demos/current-range.vue'
@@ -40,8 +42,10 @@ import LocaleIsolationDemo from './demos/locale-isolation.vue'
 import MonthLabelsDemo from './demos/month-labels.vue'
 import MultipleDemo from './demos/multiple.vue'
 import GroupedOpenTriggerTargetDemo from './demos/open-trigger-target.vue'
+import GroupedOpenTriggerTargetDemoEnglish from './demos/open-trigger-target.en-US.vue'
 import PanelToolsDemo from './demos/panel-tools.vue'
 import PassthroughOptionsDemo from './demos/passthrough-options.vue'
+import PassthroughOptionsDemoEnglish from './demos/passthrough-options.en-US.vue'
 import PickerBasicDemo from './demos/picker-basic.vue'
 import PickerCalendarDemo from './demos/picker-calendar.vue'
 import PickerDateTimeDemo from './demos/picker-date-time.vue'
@@ -83,12 +87,12 @@ onThemeChange()
 
   <section data-demo="appearance-lab">
     <app-type>{{ english ? 'Appearance combinations' : '外观组合' }}</app-type>
-    <OrganizedAppearanceLab />
+    <component :is="english ? OrganizedAppearanceLabEnglish : OrganizedAppearanceLab" />
   </section>
 
   <section data-demo="control-sizes">
     <h3>Form controls / 表单控件尺寸对照</h3>
-    <ControlSizes />
+    <component :is="english ? ControlSizesEnglish : ControlSizes" />
   </section>
 
   <section data-demo="type">
@@ -197,13 +201,16 @@ onThemeChange()
     <EnEntryBoundaryDemo v-if="english" /><EntryBoundaryDemo v-else />
   </section>
 
-  <section data-demo="passthrough-options"><app-type>透传配置边界</app-type><PassthroughOptionsDemo /></section>
+  <section data-demo="passthrough-options">
+    <app-type>透传配置边界</app-type
+    ><component :is="english ? PassthroughOptionsDemoEnglish : PassthroughOptionsDemo" />
+  </section>
 
   <section data-demo="open-trigger-target">
     <h3 class="app-type mobile-demo-case-heading">
       <span lang="zh-CN">复制与编辑</span><span lang="en-US">Copying and editing</span>
     </h3>
-    <GroupedOpenTriggerTargetDemo />
+    <component :is="english ? GroupedOpenTriggerTargetDemoEnglish : GroupedOpenTriggerTargetDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="datepicker">

@@ -43,7 +43,7 @@ Form、FormItem 与字段可继承阅读展示和编辑方式，字段可以覆�
 
 演示方法：切换阅读态、直接编辑和确认后提交，再查看单项覆盖。
 
-[打开对应示例](/zh-CN/form/#本组配置对照-2) · 相关组件：[Form 表单](/zh-CN/form/)、[Input 输入框](/zh-CN/input/)、[Textarea 文本域](/zh-CN/textarea/)、[InputNumber 数字输入框](/zh-CN/input-number/)、[Select 下拉框](/zh-CN/select/)、[PeopleSelect 人员选择](/zh-CN/people-select/)、[Date 日期字段](/zh-CN/date/)、[Time 时间字段](/zh-CN/time/)、[Upload 上传](/zh-CN/upload/)
+[打开对应示例](/zh-CN/form/#字段展示与确认提交) · 相关组件：[Form 表单](/zh-CN/form/)、[Input 输入框](/zh-CN/input/)、[Textarea 文本域](/zh-CN/textarea/)、[InputNumber 数字输入框](/zh-CN/input-number/)、[Select 下拉框](/zh-CN/select/)、[PeopleSelect 人员选择](/zh-CN/people-select/)、[Date 日期字段](/zh-CN/date/)、[Time 时间字段](/zh-CN/time/)、[Upload 上传](/zh-CN/upload/)
 
 ### 日期时间字段和独立面板分别使用
 
@@ -93,7 +93,7 @@ Cedar 的 click/dblclick 原位编辑还包含字段切换与面板键盘优先�
 
 演示方法：先打开、搜索和移动候选，再选择与确认，对照更新次数与真实事件。
 
-[打开对应示例](/zh-CN/select/#本组配置对照-4) · 相关组件：[Select 下拉框](/zh-CN/select/)、[AutoComplete 自动补全](/zh-CN/auto-complete/)、[PeopleSelect 人员选择](/zh-CN/people-select/)、[Cascader 级联选择](/zh-CN/cascader/)、[Form 表单](/zh-CN/form/)
+[打开对应示例](/zh-CN/select/#候选高亮与表单数据流) · 相关组件：[Select 下拉框](/zh-CN/select/)、[AutoComplete 自动补全](/zh-CN/auto-complete/)、[PeopleSelect 人员选择](/zh-CN/people-select/)、[Cascader 级联选择](/zh-CN/cascader/)、[Form 表单](/zh-CN/form/)
 
 ### 远程搜索与已选 ID 回显分工
 

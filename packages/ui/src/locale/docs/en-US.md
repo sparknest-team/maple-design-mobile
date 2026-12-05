@@ -1,7 +1,5 @@
 # Locale
 
-### Intro
-
 Component library uses Chinese as the default language, support multi-language switch.
 
 ### Multi-language Switch (Functional)
@@ -58,7 +56,7 @@ function switchLocale() {
 </template>
 ```
 
-### Notes
+### Locale scope and server rendering
 
 - `Locale.use` operates on a singleton language instance context. Do not call it on the server. It is recommended for client-side rendering scenarios.
 - `LocaleProvider` is only valid for the sub-components it wraps, and is invalid for functional calls to components. It is recommended for server-side rendering scenarios.
@@ -79,7 +77,7 @@ function switchLocale() {
 ### Local language comparison
 
 ```demo
-../../locale-provider/example/demos/basic.vue
+../../locale-provider/example/demos/basic.en-US.vue
 ```
 
 ## API
@@ -103,6 +101,12 @@ function switchLocale() {
 The root `Locale` is a global singleton with only `zh-CN` registered and active by default. Add another built-in language with `Locale.add` before selecting it with `Locale.use`. Japanese is available as `Locale.jaJP`; the `locale` entry has no separate named `jaJP` export. `Locale.useLocale()` (or the named `useLocale` export from `@maple-design/ui-vue/locale`) creates an independent instance; it differs from Cedar's global language-switching function of the same name.
 
 `add(lang, message)` writes `lang` to the supplied object. After replacing the current language's data, call `use` again to update the current reference. `merge(lang, partial)` shallow-merges and selects that language. `t` looks up a complete key, returns `undefined` for missing keys, and does not provide generic interpolation or nested-path lookup. Changing language does not automatically change reading direction.
+
+## Types
+
+```ts
+import { Locale } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

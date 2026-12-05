@@ -14,19 +14,6 @@
 
 ### 自定义位置
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `target-container` | 滚动容器；省略时为页面 | 自定义位置 |
-| `popup-container` | 挂载容器；false 原地渲染 | 自定义位置 |
-| `visible-height` | 显示阈值（含边界）；数字字符串按 px，不支持 CSS 单位 | 自定义位置 |
-| `right` | 右侧偏移；数字按 px，字符串支持 CSS 长度 | 自定义位置 |
-| `bottom` | 底部偏移；数字按 px，字符串支持 CSS 长度 | 自定义位置 |
-| `aria-label` | 无障碍名称 | 自定义位置 |
-<!-- demo-config-notes:end -->
-
 ```demo
 ../example/demos/custom-position.vue
 ```
@@ -34,19 +21,6 @@
 ## 交互与控制
 
 ### 切换滚动容器
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `target-container` | 滚动容器；省略时为页面 | 切换滚动容器、自定义内容与事件 |
-| `popup-container` | 挂载容器；false 原地渲染 | 切换滚动容器、自定义内容与事件 |
-| `visible-height` | 显示阈值（含边界）；数字字符串按 px，不支持 CSS 单位 | 切换滚动容器、自定义内容与事件 |
-| `right` | 右侧偏移；数字按 px，字符串支持 CSS 长度 | 切换滚动容器、自定义内容与事件 |
-| `bottom` | 底部偏移；数字按 px，字符串支持 CSS 长度 | 切换滚动容器、自定义内容与事件 |
-| `aria-label` | 无障碍名称 | 切换滚动容器、自定义内容与事件 |
-<!-- demo-config-notes:end -->
 
 ```demo
 ../example/demos/target-container.vue
@@ -64,26 +38,11 @@
 
 ### 调度生命周期
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `target-container` | 滚动容器；省略时为页面 | 调度生命周期 |
-| `popup-container` | 挂载容器；false 原地渲染 | 调度生命周期 |
-| `duration` | 回顶动画毫秒数，0 立即回顶 | 调度生命周期 |
-| `easing` | 内置曲线或输入/输出 0–1 的自定义缓动函数 | 调度生命周期 |
-<!-- demo-config-notes:end -->
+duration 必须是有限非负毫秒数；0 立即回顶。非法时长在开发环境由 Vue 属性校验提示，运行时沿用立即完成回退。easing 内置值只有 linear、quartOut、easeInOutCubic，非法名称提示后回退 quartOut。自定义函数输入为 0–1 进度：有限返回值夹取到 0–1，非有限或非数字返回值使用当前线性进度；不等待 Promise。函数抛出的错误原样交给调用环境报告，该帧不再安排后续动画，可以再次调用 scrollToTop 重试；不会伪造 click 成功或新增错误事件。
 
 ```demo
 ../example/demos/scheduler-lifecycle.vue
 ```
-
-## 使用说明
-
-### 缓动与异常
-
-duration 必须是有限非负毫秒数；0 立即回顶。非法时长在开发环境由 Vue 属性校验提示，运行时沿用立即完成回退。easing 内置值只有 linear、quartOut、easeInOutCubic，非法名称提示后回退 quartOut。自定义函数输入为 0–1 进度：有限返回值夹取到 0–1，非有限或非数字返回值使用当前线性进度；不等待 Promise。函数抛出的错误原样交给调用环境报告，该帧不再安排后续动画，可以再次调用 scrollToTop 重试；不会伪造 click 成功或新增错误事件。
 
 ## API
 
@@ -113,7 +72,7 @@ duration 必须是有限非负毫秒数；0 立即回顶。非法时长在开发
 ## Types
 
 ```ts
-import type { BackTopProps, BackTopInstance, BackTopTarget, BackTopEasing } from '@maple-design/ui-vue'
+import { BackTop, type BackTopProps, type BackTopInstance } from '@maple-design/ui-vue'
 ```
 
 ### 导入与事件类型

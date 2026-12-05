@@ -37,6 +37,12 @@ Input、Textarea、Select、Cascader、Date、Time、DateRange、TimeRange 等�
 
 输入框、文本域和数字输入框的光标使用 `currentColor`，与当前输入文字颜色一致；错误态不单独覆盖光标颜色。
 
+## Types
+
+```ts
+import { FieldDecorator, type FieldDecoratorInstance, type FieldDecoratorProps } from '@maple-design/ui-vue'
+```
+
 ## CSS Variables
 
 <!-- component-css-variables:start -->
@@ -45,62 +51,62 @@ Input、Textarea、Select、Cascader、Date、Time、DateRange、TimeRange 等�
 
 <div class="token-reference-table" style="max-width: 100%; overflow-x: auto;">
 
-| 变量 | 默认值／条件 | 影响的样式 |
-| --- | --- | --- |
-| `--mp-field-blur-color` | `var(--mp-sys-color-content-tertiary)` | `border-bottom`, `color` |
-| `--mp-field-border-radius` | `var(--mp-sys-radius-md)` | `border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius` |
-| `--mp-field-border-width` | `1px` | `border`, `border-bottom`, `margin-inline-start`, `min-height`, `outline`, `outline-offset`, `padding-inline-start` |
-| `--mp-field-caret-color` | `currentColor` | `caret-color` |
-| `--mp-field-clear-icon-color` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-field-clear-icon-size` | `var(--mp-field-icon-size)` | `font-size` |
-| `--mp-field-clear-padding` | `4px` | `padding` |
-| `--mp-field-clear-radius` | `50%` | `border-radius` |
-| `--mp-field-clear-visibility` | `visible` | `visibility` |
-| `--mp-field-content-gap` | `8px` | `gap`, `padding-inline-end`, `padding-inline-start` |
-| `--mp-field-content-padding-vertical` | `8px` | `padding`, `top` |
-| `--mp-field-control-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-field-control-text-color-disabled` | `var(--mp-sys-color-content-disabled)` | `-webkit-text-fill-color`, `color` |
-| `--mp-field-error-color` | `var(--mp-sys-color-status-danger)` | `border-bottom-color`, `border-color`, `color` |
-| `--mp-field-focus-color` | `var(--mp-sys-color-action-primary)` | `border-bottom-color`, `color`, `outline` |
-| `--mp-field-hint-duration` | `0.2s` | `transition` |
-| `--mp-field-hint-scale` | `0.75` | `font-size`, `top`, `transform` |
-| `--mp-field-hint-space` | `4px` | `padding`, `padding-inline-start` |
-| `--mp-field-icon-size` | `20px` | `font-size` |
-| `--mp-field-line-height` | `1.5` | `line-height`, `top` |
-| `--mp-field-loading-color` | `var(--mp-field-focus-color)` | `color` |
-| `--mp-field-loading-duration` | `1s` | `animation` |
-| `--mp-field-loading-line-size` | `2px` | `height` |
-| `--mp-field-padding-horizontal` | `16px` | `inset-inline-start`, `margin-inline-end`, `margin-inline-start`, `max-width`, `padding`, `padding-inline-end`, `padding-inline-start`, `width` |
-| `--mp-field-placeholder-text-color` | `var(--mp-sys-color-content-tertiary)` | `color` |
-| `--mp-field-prefix-text-color` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-field-size-lg-font-size` | `16px` | `font-size` |
-| `--mp-field-size-lg-height` | `56px` | `flex`, `height`, `min-height` |
-| `--mp-field-size-md-font-size` | `16px` | `font-size` |
-| `--mp-field-size-md-height` | `48px` | `flex`, `height`, `min-height` |
-| `--mp-field-size-sm-font-size` | `14px` | `font-size` |
-| `--mp-field-size-sm-height` | `40px` | `flex`, `height`, `min-height` |
-| `--mp-field-size-xl-font-size` | `18px` | `font-size` |
-| `--mp-field-size-xl-height` | `64px` | `flex`, `height`, `min-height` |
-| `--mp-field-size-xs-font-size` | `12px` | `font-size` |
-| `--mp-field-size-xs-height` | `32px` | `flex`, `height`, `min-height` |
-| `--mp-field-suffix-text-color` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-field-variant-filled-background` | `var(--mp-sys-color-surface-muted)` | `background` |
-| `--mp-field-variant-filled-background-disabled` | `var(--mp-color-fill-2)` | `background` |
-| `--mp-field-variant-filled-background-error` | `var(--mp-color-danger-light-1)` | `background` |
-| `--mp-field-variant-filled-background-focus` | `var(--mp-color-fill-3)` | `background` |
-| `--mp-field-variant-filled-background-hover` | `var(--mp-sys-color-state-hover)` | `background` |
-| `--mp-field-variant-outline-background` | `transparent` | `background` |
-| `--mp-field-variant-outline-border-color` | `var(--mp-sys-color-border-default)` | `border`, `border-color` |
-| `--mp-field-variant-outline-border-color-disabled` | `var(--mp-sys-color-border-subtle)` | `border-color` |
-| `--mp-field-variant-outline-border-color-error` | `var(--mp-sys-color-status-danger)` | `border-color` |
-| `--mp-field-variant-outline-border-color-focus` | `var(--mp-sys-color-action-primary)` | `border-color` |
-| `--mp-field-variant-outline-border-color-hover` | `color-mix(in srgb, var(--mp-field-variant-outline-border-color) 80%, var(--mp-sys-color-border-strong))` | `border-color` |
-| `--mp-field-variant-standard-line-color` | `var(--mp-field-blur-color)` | `border-bottom` |
-| `--mp-field-variant-standard-line-color-disabled` | `var(--mp-sys-color-border-subtle)` | `border-bottom-color` |
-| `--mp-field-variant-standard-line-color-error` | `var(--mp-field-error-color)` | `border-bottom-color` |
-| `--mp-field-variant-standard-line-color-focus` | `var(--mp-field-focus-color)` | `border-bottom-color` |
-| `--mp-field-variant-standard-line-size` | `1px` | `border-bottom` |
-| `--mp-field-variant-standard-line-size-focus` | `2px` | `border-bottom-width` |
+| 变量                                               | 默认值／条件                                                                                              | 影响的样式                                                                                                                                      |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--mp-field-blur-color`                            | `var(--mp-sys-color-content-tertiary)`                                                                    | `border-bottom`, `color`                                                                                                                        |
+| `--mp-field-border-radius`                         | `var(--mp-sys-radius-md)`                                                                                 | `border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius`                     |
+| `--mp-field-border-width`                          | `1px`                                                                                                     | `border`, `border-bottom`, `margin-inline-start`, `min-height`, `outline`, `outline-offset`, `padding-inline-start`                             |
+| `--mp-field-caret-color`                           | `currentColor`                                                                                            | `caret-color`                                                                                                                                   |
+| `--mp-field-clear-icon-color`                      | `var(--mp-sys-color-content-secondary)`                                                                   | `color`                                                                                                                                         |
+| `--mp-field-clear-icon-size`                       | `var(--mp-field-icon-size)`                                                                               | `font-size`                                                                                                                                     |
+| `--mp-field-clear-padding`                         | `4px`                                                                                                     | `padding`                                                                                                                                       |
+| `--mp-field-clear-radius`                          | `50%`                                                                                                     | `border-radius`                                                                                                                                 |
+| `--mp-field-clear-visibility`                      | `visible`                                                                                                 | `visibility`                                                                                                                                    |
+| `--mp-field-content-gap`                           | `8px`                                                                                                     | `gap`, `padding-inline-end`, `padding-inline-start`                                                                                             |
+| `--mp-field-content-padding-vertical`              | `8px`                                                                                                     | `padding`, `top`                                                                                                                                |
+| `--mp-field-control-text-color`                    | `var(--mp-sys-color-content-primary)`                                                                     | `color`                                                                                                                                         |
+| `--mp-field-control-text-color-disabled`           | `var(--mp-sys-color-content-disabled)`                                                                    | `-webkit-text-fill-color`, `color`                                                                                                              |
+| `--mp-field-error-color`                           | `var(--mp-sys-color-status-danger)`                                                                       | `border-bottom-color`, `border-color`, `color`                                                                                                  |
+| `--mp-field-focus-color`                           | `var(--mp-sys-color-action-primary)`                                                                      | `border-bottom-color`, `color`, `outline`                                                                                                       |
+| `--mp-field-hint-duration`                         | `0.2s`                                                                                                    | `transition`                                                                                                                                    |
+| `--mp-field-hint-scale`                            | `0.75`                                                                                                    | `font-size`, `top`, `transform`                                                                                                                 |
+| `--mp-field-hint-space`                            | `4px`                                                                                                     | `padding`, `padding-inline-start`                                                                                                               |
+| `--mp-field-icon-size`                             | `20px`                                                                                                    | `font-size`                                                                                                                                     |
+| `--mp-field-line-height`                           | `1.5`                                                                                                     | `line-height`, `top`                                                                                                                            |
+| `--mp-field-loading-color`                         | `var(--mp-field-focus-color)`                                                                             | `color`                                                                                                                                         |
+| `--mp-field-loading-duration`                      | `1s`                                                                                                      | `animation`                                                                                                                                     |
+| `--mp-field-loading-line-size`                     | `2px`                                                                                                     | `height`                                                                                                                                        |
+| `--mp-field-padding-horizontal`                    | `16px`                                                                                                    | `inset-inline-start`, `margin-inline-end`, `margin-inline-start`, `max-width`, `padding`, `padding-inline-end`, `padding-inline-start`, `width` |
+| `--mp-field-placeholder-text-color`                | `var(--mp-sys-color-content-tertiary)`                                                                    | `color`                                                                                                                                         |
+| `--mp-field-prefix-text-color`                     | `var(--mp-sys-color-content-secondary)`                                                                   | `color`                                                                                                                                         |
+| `--mp-field-size-lg-font-size`                     | `16px`                                                                                                    | `font-size`                                                                                                                                     |
+| `--mp-field-size-lg-height`                        | `56px`                                                                                                    | `flex`, `height`, `min-height`                                                                                                                  |
+| `--mp-field-size-md-font-size`                     | `16px`                                                                                                    | `font-size`                                                                                                                                     |
+| `--mp-field-size-md-height`                        | `48px`                                                                                                    | `flex`, `height`, `min-height`                                                                                                                  |
+| `--mp-field-size-sm-font-size`                     | `14px`                                                                                                    | `font-size`                                                                                                                                     |
+| `--mp-field-size-sm-height`                        | `40px`                                                                                                    | `flex`, `height`, `min-height`                                                                                                                  |
+| `--mp-field-size-xl-font-size`                     | `18px`                                                                                                    | `font-size`                                                                                                                                     |
+| `--mp-field-size-xl-height`                        | `64px`                                                                                                    | `flex`, `height`, `min-height`                                                                                                                  |
+| `--mp-field-size-xs-font-size`                     | `12px`                                                                                                    | `font-size`                                                                                                                                     |
+| `--mp-field-size-xs-height`                        | `32px`                                                                                                    | `flex`, `height`, `min-height`                                                                                                                  |
+| `--mp-field-suffix-text-color`                     | `var(--mp-sys-color-content-secondary)`                                                                   | `color`                                                                                                                                         |
+| `--mp-field-variant-filled-background`             | `var(--mp-sys-color-surface-muted)`                                                                       | `background`                                                                                                                                    |
+| `--mp-field-variant-filled-background-disabled`    | `var(--mp-color-fill-2)`                                                                                  | `background`                                                                                                                                    |
+| `--mp-field-variant-filled-background-error`       | `var(--mp-color-danger-light-1)`                                                                          | `background`                                                                                                                                    |
+| `--mp-field-variant-filled-background-focus`       | `var(--mp-color-fill-3)`                                                                                  | `background`                                                                                                                                    |
+| `--mp-field-variant-filled-background-hover`       | `var(--mp-sys-color-state-hover)`                                                                         | `background`                                                                                                                                    |
+| `--mp-field-variant-outline-background`            | `transparent`                                                                                             | `background`                                                                                                                                    |
+| `--mp-field-variant-outline-border-color`          | `var(--mp-sys-color-border-default)`                                                                      | `border`, `border-color`                                                                                                                        |
+| `--mp-field-variant-outline-border-color-disabled` | `var(--mp-sys-color-border-subtle)`                                                                       | `border-color`                                                                                                                                  |
+| `--mp-field-variant-outline-border-color-error`    | `var(--mp-sys-color-status-danger)`                                                                       | `border-color`                                                                                                                                  |
+| `--mp-field-variant-outline-border-color-focus`    | `var(--mp-sys-color-action-primary)`                                                                      | `border-color`                                                                                                                                  |
+| `--mp-field-variant-outline-border-color-hover`    | `color-mix(in srgb, var(--mp-field-variant-outline-border-color) 80%, var(--mp-sys-color-border-strong))` | `border-color`                                                                                                                                  |
+| `--mp-field-variant-standard-line-color`           | `var(--mp-field-blur-color)`                                                                              | `border-bottom`                                                                                                                                 |
+| `--mp-field-variant-standard-line-color-disabled`  | `var(--mp-sys-color-border-subtle)`                                                                       | `border-bottom-color`                                                                                                                           |
+| `--mp-field-variant-standard-line-color-error`     | `var(--mp-field-error-color)`                                                                             | `border-bottom-color`                                                                                                                           |
+| `--mp-field-variant-standard-line-color-focus`     | `var(--mp-field-focus-color)`                                                                             | `border-bottom-color`                                                                                                                           |
+| `--mp-field-variant-standard-line-size`            | `1px`                                                                                                     | `border-bottom`                                                                                                                                 |
+| `--mp-field-variant-standard-line-size-focus`      | `2px`                                                                                                     | `border-bottom-width`                                                                                                                           |
 
 </div>
 

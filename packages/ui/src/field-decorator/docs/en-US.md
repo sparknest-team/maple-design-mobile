@@ -7,22 +7,18 @@ See the [Chinese documentation](/en-US/field-decorator/) for the full API.
 ### Basic usage
 
 ```demo
-../example/demos/control-sizes.vue
+../example/demos/control-sizes.en-US.vue
 ```
 
 ## Loading and waiting
 
 ### Shared field loading
 
-```demo
-../example/demos/loading.vue
-```
-
-## Usage notes
-
-### Loading
-
 Changing `tag` rebinds size observation to the current root and content nodes. KeepAlive deactivation releases observation and queued measurements; a frame from an earlier activation cannot change current layout.
+
+```demo
+../example/demos/loading.en-US.vue
+```
 
 ## API
 
@@ -64,6 +60,12 @@ The floating hint leaves a gap in the outline, aligned with the content column. 
 `clear(event)` asks the consumer to update the value; `mousedown(event)` lets the consumer manage focus. The wrapper does not mutate the model itself.
 
 Style semantics use `--c-field-*` / `--mp-field-*`, declared in each library's `style/token.less`. Implementations are not shared across libraries. Consumers must not draw a second border.
+
+## Types
+
+```ts
+import { FieldDecorator, type FieldDecoratorProps, type FieldDecoratorInstance } from '@maple-design/ui-vue'
+```
 
 ## Keyboard focus
 

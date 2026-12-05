@@ -1,6 +1,9 @@
 <script setup>
+import { demoEnglish } from '@maple-design/cli-vue/demo-language'
 import BasicDemo from './demos/basic.vue'
+import BasicDemoEnglish from './demos/basic.en-US.vue'
 import LocalThemeDemo from './demos/local-theme.vue'
+import LocalThemeDemoEnglish from './demos/local-theme.en-US.vue'
 </script>
 
 <template>
@@ -10,7 +13,7 @@ import LocalThemeDemo from './demos/local-theme.vue'
   </h2>
 
   <section data-demo="basic">
-    <BasicDemo />
+    <component :is="demoEnglish ? BasicDemoEnglish : BasicDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="local-themes">
@@ -18,5 +21,5 @@ import LocalThemeDemo from './demos/local-theme.vue'
     <span lang="en-US">Local themes</span>
   </h2>
 
-  <section data-demo="local-theme"><LocalThemeDemo /></section>
+  <section data-demo="local-theme"><component :is="demoEnglish ? LocalThemeDemoEnglish : LocalThemeDemo" /></section>
 </template>

@@ -22,10 +22,10 @@ const lower = () => {
 </script>
 <template>
   <div style="position: relative">
-    <mp-button @click="lower">Scroll down / 滚动到底部</mp-button>
-    <mp-button @click="alternate = !alternate">Switch target / 切换目标</mp-button>
-    <mp-button @click="active = !active">Activate / 停用与激活</mp-button>
-    <mp-button @click="retained?.scrollToTop()">Retained command / 保留命令</mp-button>
+    <mp-button @click="lower">Scroll down / Scroll down</mp-button>
+    <mp-button @click="alternate = !alternate">Switch target / Switch target</mp-button>
+    <mp-button @click="active = !active">Activate / Deactivate and reactivate</mp-button>
+    <mp-button @click="retained?.scrollToTop()">Retained command / Retained command</mp-button>
     <p>Start an animation, switch or deactivate before completion. Old work must not resume.</p>
     <div ref="first" style="height: 100px; overflow: auto"><div style="height: 500px">Target A</div></div>
     <div ref="second" style="height: 100px; overflow: auto"><div style="height: 500px">Target B</div></div>

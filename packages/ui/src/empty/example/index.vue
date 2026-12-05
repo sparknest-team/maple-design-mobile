@@ -2,7 +2,9 @@
 import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import BasicUsageDemo from './demos/basic-usage.vue'
+import BasicUsageDemoEnglish from './demos/basic-usage.en-US.vue'
 import ContentContentComparison from './demos/content-comparison.vue'
+import ContentContentComparisonEnglish from './demos/content-comparison.en-US.vue'
 import ImageSizeDemo from './demos/image-size.vue'
 import ShowDemo from './demos/show.vue'
 
@@ -17,7 +19,7 @@ onThemeChange()
 
   <section data-demo="basic-usage">
     <app-type>{{ english ? 'Basic Usage' : '基础用法' }}</app-type>
-    <BasicUsageDemo />
+    <component :is="english ? BasicUsageDemoEnglish : BasicUsageDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="appearance-and-states">
@@ -39,7 +41,7 @@ onThemeChange()
     <h3 class="mobile-demo-case-heading">
       <span lang="zh-CN">空态图形与补充操作</span><span lang="en-US">Empty-state image and actions</span>
     </h3>
-    <ContentContentComparison />
+    <component :is="english ? ContentContentComparisonEnglish : ContentContentComparison" />
   </section>
 
   <section data-demo="show">

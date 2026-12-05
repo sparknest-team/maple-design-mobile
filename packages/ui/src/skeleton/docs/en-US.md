@@ -1,7 +1,5 @@
 # Skeleton
 
-### Intro
-
 Display some space occupying elements with transition effect to optimize the loading process.
 
 ## Basic examples
@@ -9,7 +7,7 @@ Display some space occupying elements with transition effect to optimize the loa
 ### Basic Usage
 
 ```demo
-../example/demos/basic-usage.vue
+../example/demos/basic-usage.en-US.vue
 ```
 
 ## Content and presentation
@@ -19,13 +17,17 @@ Display some space occupying elements with transition effect to optimize the loa
 Compare text-row placeholders with avatar and card shapes according to the final content layout.
 
 ```demo
-../example/demos/content-comparison.vue
+../example/demos/content-comparison.en-US.vue
 ```
 
 ### Animation
 
+Built-in motion respects `prefers-reduced-motion: reduce`, keeping content and state feedback while disabling decorative animations. Adapt custom animations to that preference in your application.
+
+Built-in Skeleton placeholders and standalone Line/Shape primitives default to `aria-hidden="true"`. The root exposes waiting through `aria-busy`. Custom `template` content and the loaded default content remain accessible and can supply business status messages.
+
 ```demo
-../example/demos/animation.vue
+../example/demos/animation.en-US.vue
 ```
 
 ### Fullscreen Mode
@@ -33,7 +35,7 @@ Compare text-row placeholders with avatar and card shapes according to the final
 The demo restores content after two seconds using its own timer. Skeleton neither fetches data nor finishes loading automatically; control `loading` from the result of your application request.
 
 ```demo
-../example/demos/fullscreen-mode.vue
+../example/demos/fullscreen-mode.en-US.vue
 ```
 
 ## Customization and slots
@@ -41,8 +43,14 @@ The demo restores content after two seconds using its own timer. Skeleton neithe
 ### Custom Template
 
 ```demo
-../example/demos/custom-template.vue
+../example/demos/custom-template.en-US.vue
 ```
+
+## Fullscreen coverage
+
+`fullscreen` renders an inline `position: fixed` placeholder without automatically teleporting to body. It covers the viewport when no ancestor establishes a fixed positioning containing block. An ancestor with `transform`, a relevant `will-change`, or `contain` may limit coverage to that ancestor. To cover the viewport, place Skeleton outside those ancestors or arrange its position with Vue Teleport in the application. This loading placeholder does not manage modal focus. See [CSS Positioned Layout fixed containing blocks](https://www.w3.org/TR/css-position-3/#fixed-cb).
+
+Omitted size props use their theme tokens. A `-` in the table means there is no Prop default, rather than no placeholder size. Both Line and the main component normalize non-finite and negative row counts to zero and round fractions down.
 
 ## API
 
@@ -91,21 +99,21 @@ The package also exports `SkeletonLine` and `SkeletonShape`, available as `Skele
 
 Line and Shape have no dedicated events, slots or instance methods; native attributes fall through. The main component has no dedicated instance methods.
 
-## Usage notes
+## Types
 
-
-
-
-
-Built-in motion respects `prefers-reduced-motion: reduce`, keeping content and state feedback while disabling decorative animations. Adapt custom animations to that preference in your application.
-
-Built-in Skeleton placeholders and standalone Line/Shape primitives default to `aria-hidden="true"`. The root exposes waiting through `aria-busy`. Custom `template` content and the loaded default content remain accessible and can supply business status messages.
-
-### Fullscreen coverage
-
-`fullscreen` renders an inline `position: fixed` placeholder without automatically teleporting to body. It covers the viewport when no ancestor establishes a fixed positioning containing block. An ancestor with `transform`, a relevant `will-change`, or `contain` may limit coverage to that ancestor. To cover the viewport, place Skeleton outside those ancestors or arrange its position with Vue Teleport in the application. This loading placeholder does not manage modal focus. See [CSS Positioned Layout fixed containing blocks](https://www.w3.org/TR/css-position-3/#fixed-cb).
-
-Omitted size props use their theme tokens. A `-` in the table means there is no Prop default, rather than no placeholder size. Both Line and the main component normalize non-finite and negative row counts to zero and round fractions down.
+```ts
+import {
+  Skeleton,
+  SkeletonLine,
+  SkeletonShape,
+  type SkeletonProps,
+  type SkeletonInstance,
+  type SkeletonLineProps,
+  type SkeletonLineInstance,
+  type SkeletonShapeProps,
+  type SkeletonShapeInstance,
+} from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 
