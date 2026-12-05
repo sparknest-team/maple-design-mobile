@@ -156,6 +156,12 @@ const mapleComponents = new Set([
   'TabsNavs',
   'TabItem',
   'Table',
+  'TableColumn',
+  'Thead',
+  'Tbody',
+  'Tr',
+  'Th',
+  'Td',
   'Tabs',
   'TabsItems',
   'Tag',
@@ -173,6 +179,12 @@ const mapleComponents = new Set([
 ])
 
 const styleDirAliases: Record<string, string> = {
+  TableColumn: 'table',
+  Thead: 'table',
+  Tbody: 'table',
+  Tr: 'table',
+  Th: 'table',
+  Td: 'table',
   CascaderPanel: 'cascader',
   Optgroup: 'select',
   imagePreview: 'image',

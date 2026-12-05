@@ -39,17 +39,6 @@ SSR 限制：触发插槽内的同一节点同时使用 `v-for` 和 `v-memo` 时
 
 ### 位置、偏移与触发
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `content` | 提示内容 | 位置、偏移与触发 |
-| `placement` | 浮层相对触发元素的首选方位，默认 top；启用默认的 auto-fit-position 时，空间不足会自动翻转并约束到可视区域，不保证最终停在该侧 | 位置、偏移与触发 |
-| `popup-translate` | 屏幕轴附加平移 | 位置、偏移与触发 |
-| `trigger` | 触发方式 | 位置、偏移与触发 |
-<!-- demo-config-notes:end -->
-
 ```demo
 ../example/demos/placement.vue
 ```
@@ -66,22 +55,12 @@ SSR 限制：触发插槽内的同一节点同时使用 `v-for` 和 `v-memo` 时
 
 ### 内容、主题与颜色
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `content` | 提示内容 | 内容、主题与颜色、事件与禁用 |
-| `color` | 自定义背景色 | 内容、主题与颜色 |
-| `text-color` | 自定义文字色 | 内容、主题与颜色 |
-| `disabled` | 禁止打开 | 事件与禁用 |
-<!-- demo-config-notes:end -->
-
 ```demo
 ../example/demos/content-slot.vue
 ```
 
 
+使用 Teleport 时，变量需放在实际 popup 的作用域中（例如通过 `popup-style`）；触发按钮上的变量不会自动继承到浮层。
 
 ```demo
 ../example/demos/custom-color.vue
@@ -96,14 +75,6 @@ SSR 限制：触发插槽内的同一节点同时使用 `v-for` 和 `v-memo` 时
 ```demo
 ../example/demos/disabled.vue
 ```
-
-## 使用说明
-
-### 配置说明
-
-以下为实际 :root 默认值。业务定制优先使用组件变量；内部定位变量不属于公开 API。
-
-使用 Teleport 时，变量需放在实际 popup 的作用域中（例如通过 `popup-style`）；触发按钮上的变量不会自动继承到浮层。
 
 ## API
 
@@ -132,15 +103,15 @@ Tooltip 继承 Trigger 的定位、容器、受控状态和关闭策略。默认
 
 ### Tooltip Events
 
-| 事件名 | 说明 |
-| --- | --- |
-| update:open | 请求修改受控打开状态 |
-| open-change | 请求修改打开状态 |
-| open | 开始打开 |
-| opened | 入场动画完成 |
-| close | 开始关闭 |
-| closed | 离场动画完成 |
-| click-outside | 点击浮层外部 |
+| 事件 | 触发时机 | 监听器参数 |
+| --- | --- | --- |
+| `update:open` | 请求同步打开状态，供 v-model:open 使用。 | `open: boolean` |
+| `open-change` | 请求展开或收起。 | `open: boolean` |
+| `open` | 开始进入。 | 无参数 |
+| `opened` | 进入动画结束。 | 无参数 |
+| `close` | 开始离开。 | 无参数 |
+| `closed` | 离开动画结束。 | 无参数 |
+| `click-outside` | 最上层浮层收到外部点击。 | `event: Event` |
 
 ### Tooltip Slots
 
@@ -168,6 +139,12 @@ Tooltip 继承 Trigger 的定位、容器、受控状态和关闭策略。默认
 `open()`、`close()`、`resize()`、`allowClose()`、`getReference()`、`setReference()`、`focusReference()`。
 
 内容具有 `role="tooltip"`，打开时通过 `aria-describedby` 与实际触发元素关联，并与原有描述合并去重；关闭、更换引用或卸载时移除提示 ID 并保留原有描述。两端独立保存同一份实现，不提供 `backgroundColor` 或布尔 `xs` 兼容入口。
+
+## Types
+
+```ts
+import { Tooltip, type TooltipProps, type TooltipInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

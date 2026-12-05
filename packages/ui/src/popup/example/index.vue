@@ -3,12 +3,17 @@ import { reactive, toRefs } from 'vue'
 import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import BasicDemo from './demos/basic.vue'
+import BasicDemoEnglish from './demos/basic.en-US.vue'
 import MotionTokenDemoEn from './demos/en-US/motion-token.vue'
 import EventDemo from './demos/event.vue'
+import EventDemoEnglish from './demos/event.en-US.vue'
 import ExplicitLoadingDemo from './demos/loading.vue'
+import ExplicitLoadingDemoEnglish from './demos/loading.en-US.vue'
 import MotionTokenDemo from './demos/motion-token.vue'
 import OverlayStyleDemo from './demos/overlay-style.vue'
+import OverlayStyleDemoEnglish from './demos/overlay-style.en-US.vue'
 import PopupPositionDemo from './demos/popup-position.vue'
+import PopupPositionDemoEnglish from './demos/popup-position.en-US.vue'
 
 const values = reactive({
   center: false,
@@ -31,7 +36,7 @@ onThemeChange()
     <span lang="en-US">Basic examples</span>
   </h2>
 
-  <section data-demo="basic"><BasicDemo /></section>
+  <section data-demo="basic"><component :is="english ? BasicDemoEnglish : BasicDemo" /></section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="positioning-and-overlay">
     <span lang="zh-CN">位置与遮罩</span>
@@ -40,12 +45,12 @@ onThemeChange()
 
   <section data-demo="popup-position">
     <app-type>{{ english ? 'Placement' : '弹出位置' }}</app-type>
-    <PopupPositionDemo />
+    <component :is="english ? PopupPositionDemoEnglish : PopupPositionDemo" />
   </section>
 
   <section data-demo="overlay-style">
     <app-type>{{ english ? 'Overlay style' : '遮罩样式' }}</app-type>
-    <OverlayStyleDemo />
+    <component :is="english ? OverlayStyleDemoEnglish : OverlayStyleDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="events-and-motion">
@@ -55,7 +60,7 @@ onThemeChange()
 
   <section data-demo="event">
     <app-type>{{ english ? 'Events' : '事件' }}</app-type>
-    <EventDemo />
+    <component :is="english ? EventDemoEnglish : EventDemo" />
   </section>
 
   <section data-demo="motion-token">
@@ -70,6 +75,6 @@ onThemeChange()
 
   <section data-demo="loading">
     <h3>受控加载 / Controlled loading</h3>
-    <ExplicitLoadingDemo />
+    <component :is="english ? ExplicitLoadingDemoEnglish : ExplicitLoadingDemo" />
   </section>
 </template>

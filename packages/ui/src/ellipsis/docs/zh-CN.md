@@ -14,17 +14,6 @@
 
 ### 受控展开
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `tooltip` | Tooltip 配置，false 禁用 | 受控展开、自定义提示 |
-| `expand` | 受控展开状态，配合 v-model:expand | 受控展开 |
-| `line-clamp` | 正数行数，向下取整；未传或无效为单行 | 受控展开 |
-| `expand-trigger` | 启用点击与 Enter / Space 展开 | 受控展开 |
-<!-- demo-config-notes:end -->
-
 ```demo
 ../example/demos/two-way-binding.vue
 ```
@@ -39,6 +28,8 @@
 
 ### 多行省略
 
+expand-trigger 仅支持 click；非法值在开发环境由 Vue 属性校验提示，运行时不启用按钮角色、点击或键盘展开。line-clamp 接受有限数字或数字字符串，至少 1 行，向下取整；不足 1、非有限或非法字符串提示后回退普通单行，清除旧多行样式。推荐正文使用纯文本或无独立交互的行内内容；默认 Tooltip 仍不检测是否实际溢出，开启时可通过 Tab 聚焦，自定义提示与展开的受控协议保持不变。
+
 ```demo
 ../example/demos/multiple-line.vue
 ```
@@ -47,25 +38,9 @@
 
 ### 交互展开
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `line-clamp` | 正数行数，向下取整；未传或无效为单行 | 交互展开 |
-| `expand-trigger` | 启用点击与 Enter / Space 展开 | 交互展开 |
-| `tooltip` | Tooltip 配置，false 禁用 | 交互展开 |
-<!-- demo-config-notes:end -->
-
 ```demo
 ../example/demos/expand.vue
 ```
-
-## 使用说明
-
-### 行数与内容边界
-
-expand-trigger 仅支持 click；非法值在开发环境由 Vue 属性校验提示，运行时不启用按钮角色、点击或键盘展开。line-clamp 接受有限数字或数字字符串，至少 1 行，向下取整；不足 1、非有限或非法字符串提示后回退普通单行，清除旧多行样式。推荐正文使用纯文本或无独立交互的行内内容；默认 Tooltip 仍不检测是否实际溢出，开启时可通过 Tab 聚焦，自定义提示与展开的受控协议保持不变。
 
 ## API
 
@@ -91,7 +66,7 @@ expand-trigger 仅支持 click；非法值在开发环境由 Vue 属性校验提
 ## Types
 
 ```ts
-import type { EllipsisProps, EllipsisInstance, EllipsisExpandTrigger } from '@maple-design/ui-vue'
+import { Ellipsis, type EllipsisProps, type EllipsisInstance } from '@maple-design/ui-vue'
 ```
 
 ### 导入与事件类型

@@ -71,6 +71,12 @@ Use the default slot for content and extra for actions. The title and descriptio
 | description | Supporting description |
 | extra | Header actions |
 
+## Types
+
+```ts
+import { Section, type SectionProps, type SectionInstance } from '@maple-design/ui-vue'
+```
+
 ## CSS Variables
 
 <!-- component-css-variables:start -->

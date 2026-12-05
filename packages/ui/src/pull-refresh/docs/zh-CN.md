@@ -18,11 +18,9 @@
 
 ## API
 
-### 主值与默认值
+### PullRefresh Props
 
 使用普通 `v-model`。`modelValue` 表示刷新加载状态；异步完成时仍由父级绑定值设为 false；`defaultValue` 仅在创建时初始化非受控值，后续修改不会重置当前状态。显式绑定值优先，初始化不发出 `update:modelValue`。
-
-### PullRefresh Props
 
 | 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
@@ -49,6 +47,12 @@
 | 名称 | 说明 |
 | --- | --- |
 | `default` | 列表内容 |
+
+## Types
+
+```ts
+import { PullRefresh, type PullRefreshProps, type PullRefreshInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

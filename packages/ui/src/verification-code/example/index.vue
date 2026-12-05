@@ -1,6 +1,7 @@
 <script setup>
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import GroupedAppearanceLabDemo from './demos/appearance-lab.vue'
+import GroupedAppearanceLabDemoEnglish from './demos/appearance-lab.en-US.vue'
 import appearance from './demos/appearance.vue'
 import basic from './demos/basic.vue'
 import appearanceEn from './demos/en-US/appearance.vue'
@@ -30,7 +31,7 @@ import states from './demos/states.vue'
     <h3 class="app-type mobile-demo-case-heading">
       <span lang="zh-CN">外观组合</span><span lang="en-US">Appearance combinations</span>
     </h3>
-    <GroupedAppearanceLabDemo />
+    <component :is="english ? GroupedAppearanceLabDemoEnglish : GroupedAppearanceLabDemo" />
   </section>
 
   <section data-demo="states"><component :is="english ? statesEn : states" /></section>

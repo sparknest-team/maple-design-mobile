@@ -12,19 +12,23 @@ function replaceImages() {
 </script>
 <template>
   <div>
-    <mp-button @click="open = true">Open / 打开</mp-button>
-    <mp-button @click="active = !active">Activate / 停用与激活</mp-button>
-    <mp-button @click="loop = !loop">Loop / 循环</mp-button>
-    <mp-button @click="replaceImages">Replace images / 等长换图</mp-button>
+    <mp-button @click="open = true">Open / Open</mp-button>
+    <mp-button @click="active = !active">Activate / Deactivate and reactivate</mp-button>
+    <mp-button @click="loop = !loop">Loop / Loop</mp-button>
+    <mp-button @click="replaceImages">Replace images / Replace images</mp-button>
     <p>
-      Current / 当前: {{ current }}. Navigate across the loop edge; deactivate, close or replace images. Old work must
+      Current / Active: {{ current }}. Navigate across the loop edge; deactivate, close or replace images. Old work must
       not replay.
     </p>
     <KeepAlive>
       <mp-image-preview-group v-if="active" v-model:open="open" v-model="current" :images="images" :loop="loop">
         <template #actions>
-          <mp-image-preview-action name="Replace images / 换图" @click="replaceImages">换图</mp-image-preview-action>
-          <mp-image-preview-action name="Deactivate / 停用" @click="active = false">停用</mp-image-preview-action>
+          <mp-image-preview-action name="Replace images / Change image" @click="replaceImages"
+            >Change image</mp-image-preview-action
+          >
+          <mp-image-preview-action name="Deactivate / Deactivate" @click="active = false"
+            >Deactivate</mp-image-preview-action
+          >
         </template>
       </mp-image-preview-group>
     </KeepAlive>

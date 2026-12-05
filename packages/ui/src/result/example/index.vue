@@ -3,6 +3,7 @@ import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import BasicUsageDemo from './demos/basic-usage.vue'
 import TypeDemo from './demos/type.vue'
+import TypeDemoEnglish from './demos/type.en-US.vue'
 
 onThemeChange()
 </script>
@@ -25,6 +26,6 @@ onThemeChange()
 
   <section data-demo="type">
     <app-type>{{ english ? 'Status' : '状态' }}</app-type>
-    <TypeDemo />
+    <component :is="english ? TypeDemoEnglish : TypeDemo" />
   </section>
 </template>

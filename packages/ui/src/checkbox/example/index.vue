@@ -32,6 +32,7 @@ import OptionDataDemo from './demos/option-data.vue'
 import SetStateDemo from './demos/set-state.vue'
 import SetStyleDemo from './demos/set-style.vue'
 import OrganizedStateLab from './demos/state-lab.vue'
+import OrganizedStateLabEnglish from './demos/state-lab.en-US.vue'
 import VerticalDemo from './demos/vertical.vue'
 
 const values = reactive({
@@ -150,7 +151,7 @@ onThemeChange()
     <h3 class="mobile-demo-case-heading">
       <span lang="zh-CN">交互状态对比</span><span lang="en-US">Interaction state comparison</span>
     </h3>
-    <OrganizedStateLab />
+    <component :is="english ? OrganizedStateLabEnglish : OrganizedStateLab" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="control-and-slot-customization">

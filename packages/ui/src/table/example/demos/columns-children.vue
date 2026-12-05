@@ -4,7 +4,7 @@
 
 <script lang="ts" setup>
 import { reactive } from 'vue'
-import type { TableColumnData } from '../../types'
+import type { TableColumnData } from '@maple-design/ui-vue/table'
 
 const columns: TableColumnData[] = [
   {

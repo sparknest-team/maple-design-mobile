@@ -7,7 +7,7 @@ NavMenu provides horizontal filter entries with key/label options, independent s
 ### Horizontal filters
 
 ```demo
-../example/demos/basic.vue
+../example/demos/basic.en-US.vue
 ```
 
 All panels fill the viewport width below the entire filter bar. The default popup-layout="full-width" uses content height, capped by the remaining visible height. popup-layout="full" fills all remaining visible height. Custom content owns draft, apply/reset actions and sticky footer layout. Input keyboard and viewport changes update the available region.
@@ -19,7 +19,7 @@ All panels fill the viewport width below the entire filter bar. The default popu
 Long lists scroll inside the available panel height. A full panel keeps its actions visible while its body scrolls independently, with background scrolling locked.
 
 ```demo
-../example/demos/long-content.vue
+../example/demos/long-content.en-US.vue
 ```
 
 ## Data and state control
@@ -29,7 +29,7 @@ Long lists scroll inside the available panel height. A full panel keeps its acti
 An initially open menu item renders its panel on the server, both inside a menu and on its own. The trigger references the rendered panel with `aria-controls`. When using the default body container, include Vue’s body Teleport output in the server response.
 
 ```demo
-../example/demos/controlled.vue
+../example/demos/controlled.en-US.vue
 ```
 
 ## Interaction and control
@@ -37,7 +37,7 @@ An initially open menu item renders its panel on the server, both inside a menu 
 ### Panel state and closing
 
 ```demo
-../example/demos/panel-state.vue
+../example/demos/panel-state.en-US.vue
 ```
 
 ### Cross-platform contract
@@ -112,6 +112,17 @@ Events: update:model-value, update:open, select(key, option, event), click(event
 Slots: default (entry contents), label, icon, content (replaces the default options panel), option-label, option-icon and option-extra. Entry/content slots receive `{ modelValue, selectedOption, active, open, select, close }`; option slots receive `{ option, active, expanded, level }`.
 
 ## Types
+
+```ts
+import {
+  NavMenu,
+  NavMenuItem,
+  type NavMenuProps,
+  type NavMenuInstance,
+  type NavMenuItemProps,
+  type NavMenuItemInstance,
+} from '@maple-design/ui-vue'
+```
 
 NavMenuKey is string | number. NavMenuOption uses key, label, icon, extra, children, disabled, show and props, with type item/group/divider. label/icon/extra accept VNodes or context render functions. Numeric 0 and empty strings are valid keys; missing or duplicate item keys throw. Disabled state is inherited by descendants; hidden items and their subtrees are omitted. All types are exported from @maple-design/ui-vue.
 

@@ -1,7 +1,5 @@
 # 悬浮动作按钮
 
-### 介绍
-
 悬浮动作按钮组件，按下可显示一组动作按钮。
 
 右侧示例提供实时预览区，初始展开动作，点击动作后弹出 Message 并收起。调整方向时会将按钮移到可容纳菜单的一侧，避免菜单跑出屏幕。hover 适合鼠标操作，触摸设备建议使用 click。
@@ -14,6 +12,8 @@
 
 ### 基础用法
 
+按需直接导入时，请同时导入 `@maple-design/ui-vue/fab/style`；也可使用全量样式 `@maple-design/ui-vue/style`。
+
 ```demo
 ../example/demos/basic.vue
 ```
@@ -21,17 +21,6 @@
 ## 外观与状态
 
 ### 主题色按钮
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `fixed` | 是否使用固定定位，设置为 `false` 可开启绝对定位（绝对定位无法使用拖拽） | 主题色按钮、禁用 |
-| `popup-container` | 组件挂载的元素 | 主题色按钮、禁用 |
-| `status` | 状态，可选值为 `default` `primary` `secondary` `tertiary` `info` `success` `warning` `danger` | 主题色按钮、禁用 |
-| `disabled` | 是否禁用 | 禁用 |
-<!-- demo-config-notes:end -->
 
 ```demo
 ../example/demos/status.vue
@@ -47,16 +36,6 @@
 
 ### 触发器位置
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `fixed` | 是否使用固定定位，设置为 `false` 可开启绝对定位（绝对定位无法使用拖拽） | 触发器位置 |
-| `popup-container` | 组件挂载的元素 | 触发器位置 |
-| `position` | 按钮自身在屏幕或定位容器中的角落，默认 bottom-right；四角统一使用上下在前的拼写 | 触发器位置 |
-<!-- demo-config-notes:end -->
-
 ```demo
 ../example/demos/position.vue
 ```
@@ -64,19 +43,6 @@
 ## 动作与交互
 
 ### 触发方式
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `popup-container` | 组件挂载的元素 | 触发方式、动作菜单弹出方向、开启拖拽 |
-| `fixed` | 是否使用固定定位，设置为 `false` 可开启绝对定位（绝对定位无法使用拖拽） | 触发方式、动作菜单弹出方向、整体显示/隐藏 |
-| `status` | 状态，可选值为 `default` `primary` `secondary` `tertiary` `info` `success` `warning` `danger` | 触发方式、动作菜单弹出方向、整体显示/隐藏 |
-| `trigger` | 触发方式 `click` `hover` | 触发方式 |
-| `position` | 按钮自身在屏幕或定位容器中的角落，默认 bottom-right；四角统一使用上下在前的拼写 | 动作菜单弹出方向 |
-| `placement` | 动作菜单相对按钮的放置侧，默认 top；不会自动翻转，不改变按钮自身 position | 动作菜单弹出方向 |
-<!-- demo-config-notes:end -->
 
 ```demo
 ../example/demos/trigger.vue
@@ -121,12 +87,6 @@
 hover 模式支持触发器上的 Enter/Space；焦点仍在触发器或动作区时鼠标离开不会收起，焦点与鼠标均离开时收起。Escape 请求关闭，焦点位于动作区时回到触发器。动作点击不会自动关闭，业务可使用 `v-model:open` 收起。
 
 `open`/`close` 表示交互请求，受控父级可以拒绝；外部改变 `open` 或禁用时的状态变化不保证产生相应请求事件。`opened`/`closed` 在动画结束时提供动作区元素。位置与展开方向均是物理方向，动作区不会自动翻转；`FabDrag` 为 boolean 或包含 `axis`、`attraction`、`boundary` 的对象。
-
-## 使用说明
-
-### 配置说明
-
-按需直接导入时，请同时导入 `@maple-design/ui-vue/fab/style`；也可使用全量样式 `@maple-design/ui-vue/style`。
 
 ## API
 
@@ -176,6 +136,12 @@ hover 模式支持触发器上的 Enter/Space；焦点仍在触发器或动作�
 | --- | --- | --- |
 | `default` | 动作菜单 |  `-` |
 | `trigger` | 触发器 | `{ open: boolean, triggerProps: FabTriggerProps }` |
+
+## Types
+
+```ts
+import { Fab, type FabProps, type FabInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

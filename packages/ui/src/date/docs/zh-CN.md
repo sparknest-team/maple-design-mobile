@@ -1,16 +1,6 @@
 # Date 日期
 
-年份面板仅在内部滚动区域定位已选年份（无选中时定位当前年），不会滚动外层页面。定位在挂载完成后执行，并换算弹层缩放过渡中的布局坐标；卸载和停用取消待执行的定位。
-
-展开时，原生 combobox 通过 `aria-controls` 关联当前实例的命名弹层；关闭后同步更新状态并移除关联。`aria-label`、`aria-describedby` 可传递给原生控件。自定义 selected/触发插槽需自行保留可访问名称、键盘操作和状态关联。
-
-浮动面板按可视视口限制高度。正常高度完整展示日历；横屏或矮窗口仅在内容确实放不下时滚动，确认操作保持可见。可用 `--mp-date-picker-popover-max-height` 限制面板最大高度（默认 `100dvh - 32px`）。品牌样式通过主题变量注入，切回默认／Maple 时移除品牌覆盖。
-
-纯面板不接收 open/default-open、popup-container、placement、trigger-props、placeholder、variant、clearable。确认区由 disable-confirm 控制；actions 插槽提供 { confirm, disabled }。DatePicker/DateRangePicker 可以单独 app.use 安装，根入口和 date/date-range 子路径导出组件、Props、Instance、Type、Options、Emits；没有独立 date-picker/date-range-picker npm 子路径。
-
-安装 Date 时会一并注册 DatePicker，也可通过静态成员 `Date.Picker` 使用。
-
-单选时，格式字符串对应字符串值，`value-format="Date"` 返回日期对象，`value-format="timestamp"` 返回数字时间戳。范围和多选使用数组；清空时返回配置的空值。
+选择日期，或开启 show-time 同时选择时刻。
 
 ## 基础示例
 
@@ -23,21 +13,6 @@
 ## 外观与日期展示
 
 ### 外观组合
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置           | 作用                                           | 相关示例                     |
-| -------------- | ---------------------------------------------- | ---------------------------- |
-| `value-format` | 模型格式、Date 或 timestamp                    | 外观组合、日期语言的实例隔离 |
-| `placeholder`  | 占位符                                         | 表单控件尺寸对照、选择类型   |
-| `disabled`     | 是否禁用                                       | 表单控件尺寸对照             |
-| `readonly`     | 是否只读                                       | 表单控件尺寸对照             |
-| `presentation` | 面板形态：`calendar` `picker` `calendarPicker` | 表单控件尺寸对照             |
-| `size`         | 尺寸，可选值 `xs` `sm` `md` `lg` `xl`          | 表单控件尺寸对照             |
-
-<!-- demo-config-notes:end -->
 
 适用于选择单个日期。调整变体、尺寸，用相同数据观察变化。内容保持一致，便于比较不同设置的实际效果。
 
@@ -53,10 +28,6 @@
 ../../field-decorator/example/demos/control-sizes.vue
 ```
 
-### 日期值格式
-
-年、月、日模型默认格式为 `YYYY`、`YYYY-MM`、`YYYY-MM-DD`，日期时间默认包含秒；分钟精度设置 `time-fields="['hour', 'minute']"`。`format` 控制显示，`value-format` 控制模型，支持自定义格式、`Date` 与 `timestamp`。周面板按月列出整周，受 day-start-of-week 控制，默认模型为周首日（YYYY-MM-DD）。季度面板按年列出四个季度，默认模型为季度首月（YYYY-MM）。
-
 ### 介绍
 
 表单日期字段。direct 使用锚定输入框的 popover；edit-mode="popup" / "dialog" 使用统一编辑外壳，关闭丢弃草稿，底部确认后写回模型。
@@ -67,31 +38,29 @@
 ../example/demos/type.vue
 ```
 
-### 语言与嵌套日历参数
-
-日期标签、标题和操作按钮的语言由全局 Locale 和 Provider 配置。切换语言不会选择或提交日期。
-
 ### 日期语言的实例隔离
 
 日期组件使用当前库的 Locale/Provider 配置，周起始日由各实例的 `day-start-of-week` 控制，不会修改应用中 Dayjs 的默认语言或基础语言配置。
 
 `value-format` 是稳定英文日期协议（包括月份名称 token），`format` 的显示及手输文本使用界面语言。切换语言不会改写模型，也不会令英文月份名称模型失效。默认数字协议、Date 对象、时间戳不变。中文核心语言与 Maple 内置语言数据已接入；其他日期格式优先使用已注册 Dayjs 语言数据，未加载的语言安全回退英文。
 
+日期标题、星期和操作按钮跟随当前实例的语言配置。需要为一部分页面切换语言时，用 LocaleProvider 包住这部分组件。
+
 ```demo
 ../example/demos/locale-isolation.vue
 ```
 
-### 手输格式的边界
-
-日期输入按 `format` 严格解析，再按 `value-format` 输出，并校验禁用规则及范围。默认允许手输，点击输入编辑，日历按钮或 ArrowDown 打开面板，Enter / 失焦提交。设置 `input-editable=false` 可仅通过面板选择。multiple 模式或函数 format 不支持文本逆解析，输入保持只读；函数 format 应配合关闭 `input-editable` 使用。
-
-### 真实端侧能力
-
-Cedar 字段使用桌面日历，范围字段直接接收面板属性。Maple 使用 DateWheelOptions 与 DateRangeCalendarOptions 配置滚轮和范围内嵌日历。单值字段通过 `Date.datePickerProps` 配置面板，范围字段直接接收面板属性；Cedar 使用 `timePickerProps` 配置内嵌时间展示，Maple 使用 `pickerProps` 配置滚轮。初始日期时间放在顶层 `defaultValue`。
-
 ## 时间与选择规则
 
 ### 时区、夏令时与三种日历视图
+
+`time-zone="Asia/Shanghai"` 使用 IANA 时区名。`Date`、毫秒时间戳表示真实时刻，切换时区只改变展示；字符串按目标时区的当地时间解释。`min`、`max`、手输、快捷项、事件和禁用规则使用相同协议；事件中的 `Date` 仍是真实时刻。未设置时保持浏览器本地时区行为。夏令时不存在的时间拒绝选择，重复出现的时间取第一次，非法时区禁止提交。
+
+`interactive-mode` 支持 `page`（默认）、`scroll`、`line`。`scroll` 在 `min` / `max` 间展示多月，默认开启 `use-virtual-scroll`，只渲染视口附近月份；未提供边界时使用初始视口前后各一年。`line` 使用独立星期表头和一行日期，复用日历日期按钮的圆形选中态；标题显示本周起止日期，前后按钮按周切换。浏览和翻周不会提交表单；选择、取消、确认仍沿用 Maple 字段草稿机制。
+
+这两个视图支持日精度日期与日期时间，日期时间继续使用原有快捷时间和详细时间滚轮；范围端点摘要、单端点锁定、反序反馈及确认／取消继续由原封装管理。年／月／周精度沿用原有面板。设置 `use-virtual-scroll="false"` 会渲染全部月份，大范围建议保持虚拟滚动。
+
+布局可覆盖 `--mp-date-calendar-scroll-height`、`--mp-date-calendar-month-height`、`--mp-date-calendar-row-height` 和 `--mp-date-calendar-line-height`；月份使用固定六周网格。虚拟滚动要求月份等高，调整行高时同步调整月高度，避免内容溢出。颜色复用日历既有主题 token，支持 Alps / Firefly 亮暗主题。
 
 ```demo
 ../example/demos/time-zone-views.vue
@@ -105,6 +74,8 @@ Cedar 字段使用桌面日历，范围字段直接接收面板属性。Maple �
 
 ### 日期时间
 
+只显示时、分时，设置 `:time-fields="['hour', 'minute']"`。要让输入框和保存的字符串也只显示到分钟，同时设置 `format` 和 `value-format`。
+
 ```demo
 ../example/demos/date-time.vue
 ```
@@ -113,20 +84,7 @@ Cedar 字段使用桌面日历，范围字段直接接收面板属性。Maple �
 
 ### 模型格式与显示格式
 
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置             | 作用                                                   | 相关示例                                                               |
-| ---------------- | ------------------------------------------------------ | ---------------------------------------------------------------------- |
-| `format`         | 展示格式或格式化函数                                   | 模型格式与显示格式、字符串模型：年月日、年月与月日范围、手输与面板选择 |
-| `value-format`   | 模型格式、Date 或 timestamp                            | 模型格式与显示格式、字符串模型：年月日、年月与月日范围                 |
-| `type`           | 选择类型，可选值 `year` `month` `date` `week` `quarter`                 | 字符串模型：年月日、年月与月日范围                                     |
-| `min`            | 可选最小日期                                           | 手输与面板选择                                                         |
-| `max`            | 可选最大日期                                           | 手输与面板选择                                                         |
-| `input-editable` | 是否允许手输；默认 true，函数 format/multiple 保持只读 | 手输与面板选择                                                         |
-
-<!-- demo-config-notes:end -->
+用 value-format 选择保存格式。年份、月份、日期分别默认保存为 YYYY、YYYY-MM、YYYY-MM-DD。
 
 ```demo
 ../example/demos/value-formats.vue
@@ -141,6 +99,8 @@ Cedar 字段使用桌面日历，范围字段直接接收面板属性。Maple �
 ```
 
 ### 手输与面板选择
+
+手动输入按 format 解析，按 value-format 保存。函数形式的 format 只负责展示。
 
 ```demo
 ../example/demos/text-entry.vue
@@ -159,17 +119,7 @@ Cedar 字段使用桌面日历，范围字段直接接收面板属性。Maple �
 
 ### 日历模式
 
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置          | 作用                                                  | 相关示例                |
-| ------------- | ----------------------------------------------------- | ----------------------- |
-| `placeholder` | 占位符                                                | 日历模式、搭配 FormItem |
-| `clearable`   | 是否可清除                                            | 日历模式、搭配 FormItem |
-| `panel-type`  | 面板模式，可选值 `picker` `calendar` `calendarPicker` | 日历模式                |
-
-<!-- demo-config-notes:end -->
+字段用 panel-type 选择日历或滚轮，独立面板用 presentation。
 
 ```demo
 ../example/demos/calendar-mode.vue
@@ -184,21 +134,6 @@ Cedar 字段使用桌面日历，范围字段直接接收面板属性。Maple �
 ## 交互与字段配置
 
 ### 交互状态对比
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置                | 作用                                                   | 相关示例                                               |
-| ------------------- | ------------------------------------------------------ | ------------------------------------------------------ |
-| `panel-type`        | 面板模式，可选值 `picker` `calendar` `calendarPicker`  | 受控关闭被拒绝、字段视口与快捷项事件、字段与嵌入式面板 |
-| `disabled`          | 是否禁用                                               | 交互状态对比、统一字段与提交                           |
-| `open`              | 弹层显隐受控                                           | 受控关闭被拒绝、透传配置边界与优先级                   |
-| `input-editable`    | 是否允许手输；默认 true，函数 format/multiple 保持只读 | 字段视口与快捷项事件、复制与编辑                       |
-| `date-picker-props` | 透传给 `mp-date-picker` 的属性                         | 字段视口与快捷项事件、字段与嵌入式面板                 |
-| `placeholder`       | 占位符                                                 | 统一字段与提交、字段与嵌入式面板                       |
-
-<!-- demo-config-notes:end -->
 
 在同一实例上切换禁用、只读和错误状态后再操作控件，比较可编辑性和交互反馈。恢复开关位于目标控件外；错误外观本身不会执行校验。
 
@@ -219,6 +154,8 @@ Cedar 字段使用桌面日历，范围字段直接接收面板属性。Maple �
 
 父级可以拒绝 `update:open(false)`，面板继续展开。同一选择重复确认不会再次提交或请求关闭；受控模型回写相同值不重置已确认状态。选择新日期后会开启新事务，可以再次确认。示例显示模型、提交次数和关闭请求次数。
 
+弹窗中先修改草稿，确认后更新 v-model，取消会保留原值。可用 before-commit 校验本次保存。
+
 ```demo
 ../example/demos/rejected-close.vue
 ```
@@ -235,33 +172,11 @@ Cedar 字段使用桌面日历，范围字段直接接收面板属性。Maple �
 
 点击日历箭头即可翻月。选择快捷项后，点击确定提交。
 
+修改每周起始日会重新排列日历，保留当前选中值。
+
 ```demo
 ../example/demos/field-panel-tools.vue
 ```
-
-### 展示模式只在根设置
-
-`Date` / `DateRange` 字段通过根 `panel-type` 选择内容，独立日期面板通过根 `presentation` 选择内容；独立面板内容默认 `calendarPicker`，不带时间时显示日历；字段的 popup 内容默认 `calendar`。在 DateRange 字段上直接配置周起始、视口和快捷项。单值根支持 picker/calendar/calendarPicker，范围根支持 picker/calendar/calendarPicker；Cedar 只有桌面日历，不提供这些空模式。
-
-### 周起始日的响应式展示
-
-`dayStartOfWeek` 更新时，日历表头与日期列位置同步更新，不改变选中值或提交草稿。日期范围字段和面板均直接使用 `day-start-of-week`，单值字段使用 `datePickerProps`；滚轮视图不使用星期列。
-
-### 动态日期限制
-
-更新或移除 `min` / `max` 只影响可选日期，不自动修改已有模型或草稿。日历的日/月/年导航状态根据当前视口和两端限制派生；移除一端限制只恢复对应方向，不释放另一端，也不触发选择或提交。
-
-### 编辑与确认
-
-本组件支持 `edit-mode`，字段 > FormItem > Form 逐层继承；未指定时为 `popup`，点击值区域打开编辑面板。支持值：`direct / popup`。非 direct 编辑模式通过字段值入口打开编辑面板，并维护单份草稿；确认后才更新 v-model，取消、重置或启用 readPretty 时丢弃草稿。
-
-Maple 使用 edit-mode="popup" 点击值区域打开编辑面板；direct 直接编辑。 readPretty 为纯阅读属性，与 readonly、disabled 独立。
-
-`before-commit(payload, done, context)` 可拦截弹层保存；FormItem 先校验候选值，失败保持编辑。`open / default-open / update:open` 控制编辑层。`#read="{ value, text }"` 可自定义阅读内容。集中示例见 Form 的“各类字段统一展示”。
-
-日期／时间字段在 inline 下沿用原确认策略；在 popover/popup 中，内部纯面板隐藏确认工具栏，由编辑层提供唯一一组确认／取消。独立 DatePicker、DateRangePicker、TimePicker、TimeRangePicker 保留原有面板 API 和确认行为，不继承 Form 的字段展示。
-
-移动端日期字段通过 `panel-type` 选择日历／滚轮内容；`edit-mode` 仅表示字段编辑方式。独立面板的内容形态以各自 API 为准，不由字段 edit-mode 控制。
 
 ### 统一字段与提交
 
@@ -270,10 +185,6 @@ Date / DateRange 默认允许手输，可通过 input-editable 关闭；Time 是
 ```demo
 ../example/demos/field-protocol.vue
 ```
-
-### 介绍
-
-日期选择**面板**，可单独嵌入页面使用。本页聚合 DatePicker 示例，没有独立的 date-picker 文档路由。日期范围面板请参阅 [`DateRangePicker`](/zh-CN/date-range/#daterangepicker) 所在的范围文档；表单字段请使用 [`Date`](/zh-CN/date/) / [`DateRange`](/zh-CN/date-range/)。
 
 ### 字段与嵌入式面板
 
@@ -307,23 +218,15 @@ import type { DatePopupOptions } from '@maple-design/ui-vue'
 
 通过 open-trigger-target 独立控制打开区域；icon 模式下点击、聚焦和输入不会自动展开。input-editable / filterable 仍负责是否可编辑或搜索。右侧按钮、显式键盘展开和受控 open 可打开面板。
 
+popup-container 指定编辑层的挂载位置。
+
+展开时，原生 combobox 通过 `aria-controls` 关联当前实例的命名弹层；关闭后同步更新状态并移除关联。`aria-label`、`aria-describedby` 可传递给原生控件。自定义 selected/触发插槽需自行保留可访问名称、键盘操作和状态关联。
+
 ```demo
 ../example/demos/open-trigger-target.vue
 ```
 
-### 共享字段加载
-
-`loading` 控制共享字段加载状态；`loading-mode` 为 `default`（指示器）或 `line`（底部不定进度线），默认 `default`。渲染统一由 FieldDecorator 负责，不隐式改变 disabled/readonly；需要禁止编辑时单独设置。
-
 ## 布局与排列
-
-### 编辑容器与面板复用
-
-DatePicker / DateRangePicker 独立使用时自带表面背景和操作区；actions 插槽替换整个默认操作区。嵌入 Form 的弹层时，统一外壳负责标题、关闭与底部确认，日期面板只贡献此刻等辅助操作，避免重复确认。关闭放弃草稿，确认失败仍保留草稿。
-
-独立 DatePicker / DateRangePicker 与 inline 共用面板尺寸：单个日历基准宽度为 265px，带时间时宽屏左右布局、窄屏换行。独立面板保留自身的确认按钮和 actions 插槽，不继承 Form 的 presentation。
-
-`read-pretty` 为独立布尔属性，与 `readonly`、`disabled` 同级；字段 > FormItem > Form 继承，显式 `false` 覆盖父级。默认 `false`。纯阅读不显示编辑器。
 
 ### 面板操作
 
@@ -334,19 +237,13 @@ DatePicker / DateRangePicker 独立使用时自带表面背景和操作区；act
 
 单日期、单日期时间面板在独立面板、字段浮层和弹层中均不显示顶部摘要；日期时间的当前日期、时间和时钟／日历切换保留在底部。范围组件仍通过顶部摘要切换起止端。
 
-# 时区与多月日历
-
-`time-zone="Asia/Shanghai"` 使用 IANA 时区名。`Date`、毫秒时间戳表示真实时刻，切换时区只改变展示；字符串按目标时区的当地时间解释。`min`、`max`、手输、快捷项、事件和禁用规则使用相同协议；事件中的 `Date` 仍是真实时刻。未设置时保持浏览器本地时区行为。夏令时不存在的时间拒绝选择，重复出现的时间取第一次，非法时区禁止提交。
-
-`interactive-mode` 支持 `page`（默认）、`scroll`、`line`。`scroll` 在 `min` / `max` 间展示多月，默认开启 `use-virtual-scroll`，只渲染视口附近月份；未提供边界时使用初始视口前后各一年。`line` 使用独立星期表头和一行日期，复用日历日期按钮的圆形选中态；标题显示本周起止日期，前后按钮按周切换。浏览和翻周不会提交表单；选择、取消、确认仍沿用 Maple 字段草稿机制。
-
-这两个视图支持日精度日期与日期时间，日期时间继续使用原有快捷时间和详细时间滚轮；范围端点摘要、单端点锁定、反序反馈及确认／取消继续由原封装管理。年／月／周精度沿用原有面板。设置 `use-virtual-scroll="false"` 会渲染全部月份，大范围建议保持虚拟滚动。
-
-布局可覆盖 `--mp-date-calendar-scroll-height`、`--mp-date-calendar-month-height`、`--mp-date-calendar-row-height` 和 `--mp-date-calendar-line-height`；月份使用固定六周网格。虚拟滚动要求月份等高，调整行高时同步调整月高度，避免内容溢出。颜色复用日历既有主题 token，支持 Alps / Firefly 亮暗主题。
-
 ## DatePicker
 
 ### 基本使用
+
+在页面中直接使用面板，自定义 actions 插槽即可替换底部操作区。
+
+日期选择**面板**，可单独嵌入页面使用。本页聚合 DatePicker 示例，没有独立的 date-picker 文档路由。日期范围面板请参阅 [`DateRangePicker`](/zh-CN/date-range/#daterangepicker) 所在的范围文档；表单字段请使用 [`Date`](/zh-CN/date/) / [`DateRange`](/zh-CN/date-range/)。
 
 ```demo
 ../example/demos/picker-basic.vue
@@ -364,21 +261,6 @@ DatePicker / DateRangePicker 独立使用时自带表面背景和操作区；act
 
 ### 内嵌时间与滚轮展示
 
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置             | 作用                                                   | 相关示例                             |
-| ---------------- | ------------------------------------------------------ | ------------------------------------ |
-| `value-format`   | 模型格式、Date 或 timestamp                            | 时区、夏令时与三种日历视图、日期时间 |
-| `show-time`      | 是否选择时间                                           | 时区、夏令时与三种日历视图、日期时间 |
-| `clearable`      | 是否可清除                                             | 多选、日期时间                       |
-| `input-editable` | 是否允许手输；默认 true，函数 format/multiple 保持只读 | 时区、夏令时与三种日历视图           |
-| `presentation`   | 面板形态：`calendar` `picker` `calendarPicker`         | 时区、夏令时与三种日历视图           |
-| `min`            | 可选最小日期                                           | 时区、夏令时与三种日历视图           |
-
-<!-- demo-config-notes:end -->
-
 `picker-props` 使用 `DateWheelOptions`：`optionHeight`、`optionCount`、`class`、`style`，对单值/范围的日期和时间滚轮生效。不能覆盖内部生成的列、模型、工具条、字段映射或弹层状态。打开时间入口后明确展示时钟。
 
 ```demo
@@ -386,6 +268,8 @@ DatePicker / DateRangePicker 独立使用时自带表面背景和操作区；act
 ```
 
 ### 独立面板窄屏与组合布局
+
+组件继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部方向覆盖。日历日期、月份、年份按阅读顺序排列，前后翻页图形随方向调整，日期值与起止顺序保持原义。分页网格中左右键按视觉方向移动焦点，上下键移动一行，Home/End 移至当前行首尾并跳过禁用项；焦点移动不提交，Enter/Space 沿用选值行为，边界停留在当前显示网格。弹层继承字段来源方向。
 
 面板随容器宽度收缩；可通过闪电按钮选择快捷项，也可切换时间形式，检查导航、时间与确认操作。
 
@@ -458,6 +342,8 @@ actions 插槽提供 `{ confirm, disabled, selectNow, nowDisabled }`。自定义
 
 通过 `min` 和 `max` 属性来控制可选择的日期范围，使用 `disabled-date` 属性禁用不可选择的日期。
 
+调整 min 或 max 会立即改变可选范围，已选日期由绑定值决定。
+
 ```demo
 ../example/demos/picker-limit.vue
 ```
@@ -475,71 +361,7 @@ actions 插槽提供 `{ confirm, disabled, selectNow, nowDisabled }`。自定义
 ../example/demos/picker-date-time.vue
 ```
 
-## 阅读方向
-
-组件继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部方向覆盖。日历日期、月份、年份按阅读顺序排列，前后翻页图形随方向调整，日期值与起止顺序保持原义。分页网格中左右键按视觉方向移动焦点，上下键移动一行，Home/End 移至当前行首尾并跳过禁用项；焦点移动不提交，Enter/Space 沿用选值行为，边界停留在当前显示网格。弹层继承字段来源方向。
-
-## 触发与定位
-
-### 弹层定位
-
-Date 字段默认从输入框下方 bottom-start 打开。需要时通过 popupProps.placement 覆盖首选方位，由底层 Trigger 定位；不是透传给 Popup 或 Popover。DatePicker 是独立日期面板，没有输入框锚点；弹层位置通过 Date 字段配置。
-
-公共 focus/blur 从首次挂载即可调用。focus 会打开可编辑的延迟编辑器，等待其就绪后定位；禁用、只读或纯阅读时不因此打开。blur 只失焦当前目标，不重新打开。保存的方法不会绑定旧编辑器，关闭、切换模式、停用或卸载会取消排队调用。
-
-## 使用说明
-
-### 面板配置
-
-DatePicker 与 DateRangePicker 用于独立日期选择。通过 `show-current` 控制当前日期高亮，使用 `picker-value` 或 `default-picker-value` 设置面板显示的日期。
-
-控制当前日期高亮使用 showCurrent，选择当前按钮使用 showNowButton；定位面板视口使用 pickerValue 或 defaultPickerValue，约束可选值使用 min、max 和 disabledDate。已有的列字段、缩写、滚轮配置、外观和真实面板功能继续保留。loading-icon 没有接通到该面板或日期字段的公共插槽，不列为可用能力。
-
-
-<!-- date-contract:start -->
-
-### 值与格式
-
-DateValue 为 string、number 或原生 Date。数值按时间戳处理，0 不按空值处理；modelValue=null 是显式空值。范围使用宽数组并允许不完整端点，不把现有协议强制改成二元组；提交仍校验完整性与合法性。Maple 通用 DatePicker/Date 的多选能力不扩展到 Cedar 单值 Props。
-
-属性表列出实际公开集合；继承及按精度说明表示有效缺省，原始 Props 可为 undefined。format 控制显示与手输，valueFormat 控制模型协议。week/quarter 的显示标签与模型格式不同；函数 format 无反向解析，不能据此开启手输。
-
-min/max 包含端点；非法的已提供边界阻止确认，不静默当作未设置。动态收紧规则不清空已有业务模型。disabledDate/disabledTime 是明确校验回调，不是异步事件任务，时间禁用回调返回 DateDisabledTime 的禁用列表。
-
-### Date Slots / Methods
-
-字段 default 可替换触发区；prefix/selected/suffix 替换相应内容，范围还支持 separator。替换原生控件时保留名称、起止区别及键盘入口。read 接收 { value, text }，suffix-icon 接收 { focus, popupOpen }，clear-icon 接收受保护的 clear(event?)；不直接绕过 emptyValue 或禁用/只读守卫。
-
-actions 的参数为 { confirm, disabled, selectNow, nowDisabled }，两个动作返回 void；没有时间面板的 canConfirm/value 参数。disabled=true 时不能确认。独立面板可以替换整块操作区；托管编辑的最终保存由外层编辑壳负责，面板只贡献辅助操作，不把其 confirm 当作外层保存方法。
-
-Cedar 和 Maple 的日期范围面板默认显示“此刻”。点击后只更新正在编辑的开始值或结束值，确认后才提交整个范围。可用 `:show-now-button="false"` 隐藏按钮。单值面板开启即时提交时，Cedar 点击“此刻”即可提交，Maple 仍需确认。
-
-Cedar cell 定制日历格，参数含 date，范围另含 type=start/end；两端均可使用 `#extra` 在面板主体与操作区之间添加内容。Maple Date/DatePicker 在 page 日历摘要中支持 year({year})、month({year,month})、date({week,year,month,date})、range({choose})、multiple({choose})；后两者按实际模式使用。Maple DateRange/DateRangePicker 不转发这些单值摘要槽，scroll/line 视口也不承诺摘要槽。
-
-loading-icon 尚未接通到日期字段或纯面板，不因底层装饰器支持而列为可用槽。字段 focus(index?)、blur() 委托真实控件；Cedar/直接字段 blur 会关闭字段浮层，Maple 范围持久 reference 的 blur 只清其焦点，不冒充外层 Drawer 关闭。纯面板没有公开 focus/blur 方法。
-
-### 展示配置与日期范围
-
-Date.datePickerProps 只配置展示，不能覆盖根模型、规则、类型或控制事件；Maple 范围内部 datePickerProps 另用日历白名单。popupProps 保留宽字典入口，推荐公开 DatePopupOptions/DateRangePopupOptions，运行时仍过滤所有者字段。Cedar timePickerProps 只配置内嵌时间展示；Maple 使用 pickerProps 配置滚轮。
-
-弹出模式下，空范围只显示一条默认或自定义字符串提示；数组可分别指定起止提示；readonly 与 disabled 分开，未设置字段值时继承表单。Maple 范围字段和范围面板支持 `exchange-time`。显式设为 true 时，面板反选会连同时刻交换两端；设为 false 时只交换日期，保留各端时刻。省略此属性且按日期和时间分组时，日历反选只交换日期并保留两端各自的时刻；同一天在滚轮上选反时自动交换时刻；按起止编辑时保留反序草稿并提示修正。锁定端点、手输、快捷项、此刻和外部模型均不自动重排。
-
 ## API
-
-### 空值识别与阅读空文案
-
-`empty-values` 用于空值识别，`empty-value` 保留原清空输出；`empty-text` 仅在 `read-pretty` 空内容下展示，默认 `'-'`，字段 > FormItem > Form，自定义 read 插槽优先。显式配置 empty-values 后，内置 required 接入该策略，自定义校验仍收到原值。详见[统一说明](/zh-CN/emptyValues/)。
-
-| 参数         | 类型               | 缺省与范围                                            |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | 字段 > FormItem > Form > 组件族默认；完整覆盖，不合并 |
-| empty-text   | string             | 字段 > FormItem > Form > '-'；显式 '' 有效            |
-
-以上是字段展示层 API；纯面板不因此新增阅读模式。Form 与 FormItem 提供继承配置。empty-value 的现有类型与默认输出仍按该组件原 API 执行。
-
-### 值与事件
-
-`DateValue = Date | string | number`。无效日期、不完整或逆序范围不能提交。min/max 包含边界，字符串按 value-format 解析，也可直接传 Date 或时间戳。确认时重新校验规则。`disabledTime` 返回 `disabledHours()`、`disabledMinutes(hour)`、`disabledSeconds(hour, minute)` 数字列表。纯面板通过校验后触发 `confirm(value, date(s), text(s))`；字段展开使用 `update:open` / `open-change`。嵌套面板和弹层 props 只配置展示，不能覆盖顶层模型、规则与状态事件。范围 disabled 支持 `[起点禁用, 终点禁用]`，锁定端点不能被清除或修改。
 
 ### Date Props
 
@@ -548,7 +370,7 @@ Date.datePickerProps 只配置展示，不能覆盖根模型、规则、类型�
 | `before-commit` | 显式字段保存守卫，使用 payload、done、context | `BeforeFieldCommit` | `undefined` |
 | `blur-color` | 失焦时的颜色 | `string` | 主题缺省 |
 | `clearable` | 允许清除；不会绕过禁用、只读或等待状态 | `boolean` | `true` |
-| `date-fields` | 日期滚轮列及顺序；显式列表决定可见列 | `readonly DatePickerField[]`<br>`DatePickerField: 'month' \| 'year' \| 'day'` | 按精度推导 |
+| `date-fields` | 按数组顺序显示日期滚轮列，例如 `['month', 'day']` 显示月、日。 | `readonly DatePickerField[]`<br>`DatePickerField: 'month' \| 'year' \| 'day'` | 由 `type` 决定 |
 | `shortcuts` | 点击闪电按钮展开的快捷项 | `DateShortcut[]` | — |
 | `date-picker-props` | 日期面板展示选项，根拥有模型、规则和类型 | `DatePickerOptions` | `{}` |
 | `default-open` | 非受控初始开关，仅创建时读取 | `boolean` | `false` |
@@ -560,7 +382,7 @@ Date.datePickerProps 只配置展示，不能覆盖根模型、规则、类型�
 | `edit-mode` | 字段编辑模式；未设时继承 FormItem/Form | `FieldEditMode`<br>`'direct' \| 'popup'` | 继承，最终 popup |
 | `empty-text` | 纯阅读模式的空内容文字 | `string` | 继承，最终 '-' |
 | `empty-value` | 清空输出或同步工厂，不改变 emptyValues 识别 | `DateValue \| null \| (() => DateValue \| null \| undefined)` | `undefined` |
-| `empty-values` | 空值识别列表，覆盖而不合并 | `readonly unknown[]` | 继承/组件族默认 |
+| `empty-values` | 空值识别列表，覆盖而不合并。[空值规则](/zh-CN/emptyValues/) | `readonly unknown[]` | 继承/组件族默认 |
 | `error` | 字段错误展示；未设时继承 | `boolean` | 继承，最终 false |
 | `focus-color` | 聚焦时的颜色 | `string` | 主题缺省 |
 | `format` | 显示与手输格式；函数只展示，无反向手输解析 | `string \| ((date: Date) => string)` | 按精度/时间配置 |
@@ -569,7 +391,7 @@ Date.datePickerProps 只配置展示，不能覆盖根模型、规则、类型�
 | `interactive-mode` | Maple 日历视口模式；不是字段编辑模式 | `page \| scroll \| line` | `page` |
 | `line` | 显示外壳边框或底线 | `boolean` | `true` |
 | `loading` | 手动加载反馈，不从事件返回值推导 | `boolean` | `false` |
-| `loading-mode` | 字段加载展示模式 | `default \| line` | default |
+| `loading-mode` | 加载指示器样式。default 显示指示器，line 在底部显示进度线。 需要禁止编辑时单独设置。 | `default \| line` | default |
 | `max` | 包含上界，非法的已提供边界不会被静默忽略 | `DateValue` | `undefined` |
 | `min` | 包含下界，非法的已提供边界不会被静默忽略 | `DateValue` | `undefined` |
 | `model-value` | 外部日期值；undefined 为非受控，null 为显式空值 | `DateValue \| DateValue[] \| null` | `undefined` |
@@ -587,7 +409,7 @@ Date.datePickerProps 只配置展示，不能覆盖根模型、规则、类型�
 | `show-time` | 启用时刻精度和时间选择，可见精度由格式决定 | `boolean` | `false` |
 | `size` | 五档尺寸；字段遵循表单继承 | `ComponentSize`<br>`'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | 继承，最终 md |
 | `text-color` | 内容文字颜色 | `string` | 主题缺省 |
-| `time-fields` | 滚轮列及顺序；显式列表决定可见列，不改格式或模型 | `readonly TimePickerField[]`<br>`TimePickerField: 'hour' \| 'minute' \| 'second'` | 按格式推导 |
+| `time-fields` | 开启 `show-time` 后，按数组顺序显示时间滚轮列。 | `readonly TimePickerField[]`<br>`TimePickerField: 'hour' \| 'minute' \| 'second'` | 时、分、秒 |
 | `time-zone` | IANA 时区；无效时区不会回退成有效可选值 | `string` | 系统本地时区 |
 | `type` | 日期精度 | `date \| month \| year \| week \| quarter` | `date` |
 | `use-virtual-scroll` | Maple scroll 视口使用虚拟渲染 | `boolean` | `true` |
@@ -596,7 +418,22 @@ Date.datePickerProps 只配置展示，不能覆盖根模型、规则、类型�
 
 ### Date Events
 
-字段与面板的完整事件分别见本页对应完整列表。
+| 事件 | 触发时机 | 监听器参数 |
+| --- | --- | --- |
+| `update:modelValue` | 提交值时请求同步 v-model。 | `value: Date \| string \| number \| (Date \| string \| number \| null \| undefined)[] \| null \| undefined` |
+| `change` | 提交值发生变化。 | `value: Date \| string \| number \| (Date \| string \| number \| null \| undefined)[] \| null \| undefined, dates: Date \| undefined \| (Date \| undefined)[], texts: string \| string[]` |
+| `select` | 用户选择候选值，更新草稿。 | `value: Date \| string \| number \| (Date \| string \| number \| null \| undefined)[] \| null \| undefined, dates: Date \| undefined \| (Date \| undefined)[], texts: string \| string[]` |
+| `update:pickerValue` | 导航时请求更新可见日期。 | `value: Date \| string \| number` |
+| `picker-value-change` | 日历视口发生变化。 | `value: Date \| string \| number, dates: Date \| undefined, texts: string` |
+| `select-shortcut` | 快捷项被成功选用，传入原配置项。 | `shortcut: NonNullable<DateProps['shortcuts']>[number]` |
+| `clear` | 用户执行清空操作。 | 无参数 |
+| `click` | 用户点击字段触发区。 | `event: Event` |
+| `focus` | 焦点进入字段。 | 无参数 |
+| `blur` | 焦点离开字段。 | 无参数 |
+| `update:open` | 请求同步打开状态，供 v-model:open 使用。 | `open: boolean` |
+| `open-change` | 请求展开或收起。 | `open: boolean` |
+
+监听器按顺序接收独立参数。`value` 由 `value-format` 决定，`dates` 是解析后的日期，`texts` 是按 `format` 得到的显示文本。
 
 ### Date Methods
 
@@ -610,6 +447,7 @@ Date.datePickerProps 只配置展示，不能覆盖根模型、规则、类型�
 | 插槽名        | 说明         | 参数                                 |
 | ------------- | ------------ | ------------------------------------ |
 | `selected`    | 选择区域内容 | `-`                                  |
+| `read` | 自定义纯阅读内容 | `{ value, text }` |
 | `prefix`      | 前缀         | `-`                                  |
 | `clear-icon`  | 清除图标     | `clear: (e: Event) => void`          |
 | `suffix`      | 后缀         | `-`                                  |
@@ -622,7 +460,7 @@ Date.datePickerProps 只配置展示，不能覆盖根模型、规则、类型�
 | `abbreviation` | 月份网格使用缩写，false 使用完整月份名 | `boolean` | `true` |
 | `button-elevation` | Maple 内部日历按钮阴影 | `boolean \| number` | `true` |
 | `color` | Maple 日历主题色 | `string` | 主题缺省 |
-| `date-fields` | 日期滚轮列及顺序；显式列表决定可见列 | `readonly DatePickerField[]`<br>`DatePickerField: 'month' \| 'year' \| 'day'` | 按精度推导 |
+| `date-fields` | 按数组顺序显示日期滚轮列，例如 `['month', 'day']` 显示月、日。 | `readonly DatePickerField[]`<br>`DatePickerField: 'month' \| 'year' \| 'day'` | 由 `type` 决定 |
 | `day-start-of-week` | 每周第一天，仅日历展示，整数 0～6 | `DateWeekStart` | `0` |
 | `default-picker-value` | 初始日历视口，仅初始化读取；优先已选值，再用当前日期 | `Date \| string \| number \| (Date \| string \| number \| null \| undefined)[] \| null \| undefined` | `undefined` |
 | `default-value` | 非受控初始值，仅创建时读取 | `DateValue \| DateValue[]` | `undefined` |
@@ -649,7 +487,7 @@ Date.datePickerProps 只配置展示，不能覆盖根模型、规则、类型�
 | `show-current` | 仅高亮当前日期，不改变选择或模型 | `boolean` | `true` |
 | `show-now-button` | 显示“此刻”按钮，多选模式下隐藏 | `boolean` | `true` |
 | `show-time` | 启用时刻精度和时间选择，可见精度由格式决定 | `boolean` | `false` |
-| `time-fields` | 滚轮列及顺序；显式列表决定可见列，不改格式或模型 | `readonly TimePickerField[]`<br>`TimePickerField: 'hour' \| 'minute' \| 'second'` | 按格式推导 |
+| `time-fields` | 开启 `show-time` 后，按数组顺序显示时间滚轮列。 | `readonly TimePickerField[]`<br>`TimePickerField: 'hour' \| 'minute' \| 'second'` | 时、分、秒 |
 | `time-zone` | IANA 时区；无效时区不会回退成有效可选值 | `string` | 系统本地时区 |
 | `title-color` | Maple 摘要标题背景色，优先于 color | `string` | 主题缺省 |
 | `touchable` | Maple 日历的触摸翻页；仍受视口模式和只读约束 | `boolean` | `true` |
@@ -659,7 +497,17 @@ Date.datePickerProps 只配置展示，不能覆盖根模型、规则、类型�
 
 ### DatePicker Events
 
-字段与面板的完整事件分别见本页对应完整列表。
+| 事件 | 触发时机 | 监听器参数 |
+| --- | --- | --- |
+| `update:modelValue` | 提交值时请求同步 v-model。 | `value: Date \| string \| number \| (Date \| string \| number \| null \| undefined)[] \| null \| undefined` |
+| `change` | 提交值发生变化。 | `value: Date \| string \| number \| (Date \| string \| number \| null \| undefined)[] \| null \| undefined, dates: Date \| undefined \| (Date \| undefined)[], texts: string \| string[]` |
+| `select` | 用户选择候选值，更新草稿。 | `value: Date \| string \| number \| (Date \| string \| number \| null \| undefined)[] \| null \| undefined, dates: Date \| undefined \| (Date \| undefined)[], texts: string \| string[]` |
+| `confirm` | 用户确认有效选择。 | `value: Date \| string \| number \| (Date \| string \| number \| null \| undefined)[] \| null \| undefined, dates: Date \| undefined \| (Date \| undefined)[], texts: string \| string[]` |
+| `update:pickerValue` | 导航时请求更新可见日期。 | `value: Date \| string \| number \| (Date \| string \| number)[]` |
+| `picker-value-change` | 日历视口发生变化。 | `value: Date \| string \| number \| (Date \| string \| number)[], dates: Date \| undefined \| (Date \| undefined)[], texts: string \| string[]` |
+| `select-shortcut` | 快捷项被成功选用，传入原配置项。 | `shortcut: NonNullable<DatePickerProps['shortcuts']>[number]` |
+
+监听器按顺序接收独立参数。`value` 由 `value-format` 决定，`dates` 是解析后的日期，`texts` 是按 `format` 得到的显示文本。
 
 ### DatePicker Slots
 
@@ -672,70 +520,25 @@ Date.datePickerProps 只配置展示，不能覆盖根模型、规则、类型�
 | `date`     | 自定义标题中的日期 | `year: YYYY` <br> `month: MM` <br> `date: DD` <br> `week: weekIndex` |
 | `range`    | 自定义标题中的范围 | `choose: [startData, endDate]`                                       |
 | `multiple` | 自定义标题中的多选 | `choose: ['YYYY-MM-DD' \| 'YYYY-MM']`                                |
-| `actions`  | 自定义确认操作     | `{ confirm, disabled }`                                              |
+| `actions` | 自定义面板底部的确认和“此刻”按钮 | `{ confirm, disabled, selectNow, nowDisabled }` |
+| `extra` | 在面板底部按钮上方添加内容 | — |
 
-## 配置清空后的值
 
-`empty-value` 指定当前组件已有清空动作的输出；省略时采用该组件默认返回。具体类型以组件 API 为准。它不改变 empty-values 的识别规则，也不改变 Form reset 的初始值。
 
-## 滚轮可见字段
 
-`date-fields` 与 `time-fields` 分别控制日期、时间滚轮列的显隐及顺序，两组不会交错排列。范围起止两端共用配置，字段与独立面板使用相同属性。
-
-| 属性          | 类型                       | 默认值                   | 说明                                                        |
-| ------------- | -------------------------- | ------------------------ | ----------------------------------------------------------- |
-| `date-fields` | readonly DatePickerField[]<br>`DatePickerField: 'month' \| 'year' \| 'day'` | 按 type 生成年、月、日列 | 可选 year、month、day；只影响列式日期选择，不改变日历网格。 |
-| `time-fields` | readonly TimePickerField[]<br>`TimePickerField: 'hour' \| 'minute' \| 'second'` | 时、分、秒               | 可选 hour、minute、second；也控制日历内的时间滚轮。         |
-
-数组需非空、无重复，显式数组严格决定可见列与顺序；未传属性时采用默认列。两组字段各自校验，不能混用。隐藏字段保留已有值，编辑合并回完整草稿；更改字段配置不会提交主值。嵌套展示配置不能覆盖根属性。
-
-Date/DateRange 的时间区域仅在 show-time 开启时生效。`format` 控制输入显示，`value-format` 控制保存格式，均不决定面板列。未指定格式时日期时间默认保存到秒；只需分钟字符串时，另行设置 format 与 value-format。隐藏年份仍使用完整草稿中的年份；仅保存 MM-DD 无法表达跨年范围，闰年和跨年业务应保存完整日期。
 
 ## Types
 
-### 字段事件参数类型
-
-| 事件 | 参数 |
-| --- | --- |
-| `update:modelValue` | `DateEmits['update:modelValue']` |
-| `change` | `DateEmits['change']` |
-| `select` | `DateEmits['select']` |
-| `clear` | `DateEmits['clear']` |
-| `click` | `DateEmits['click']` |
-| `focus` | `DateEmits['focus']` |
-| `blur` | `DateEmits['blur']` |
-| `update:open` | `DateEmits['update:open']` |
-| `open-change` | `DateEmits['open-change']` |
-| `update:pickerValue` | `DateEmits['update:pickerValue']` |
-| `picker-value-change` | `DateEmits['picker-value-change']` |
-| `select-shortcut` | `DateEmits['select-shortcut']` |
-
-字段值及视口通知参数使用对应公开 Emits 元组；DateChangeArgs 包含 value、date(s)、text(s)。普通监听器 Promise 不被等待，不驱动 loading。beforeCommit 使用 payload、done、context，payload 含 value/previousValue，context 含 signal/可选 event；返回 undefined 等待 done。
-
-### 面板事件参数类型
-
-独立面板只有下表七类事件，没有旧 preview 事件；导航使用 picker-value-change 和 update:pickerValue。导航、悬停/聚焦快捷预览不等于选中或提交。确认只有通过校验时才通知，选中草稿 select 与正式 change 分开。
-
-| 事件 | 参数 |
-| --- | --- |
-| `update:modelValue` | `DatePickerEmits['update:modelValue']` |
-| `change` | `DatePickerEmits['change']` |
-| `select` | `DatePickerEmits['select']` |
-| `confirm` | `DatePickerEmits['confirm']` |
-| `update:pickerValue` | `DatePickerEmits['update:pickerValue']` |
-| `picker-value-change` | `DatePickerEmits['picker-value-change']` |
-| `select-shortcut` | `DatePickerEmits['select-shortcut']` |
-
-### 类型导入
-
 ```ts
-import { Date as DateField, DatePicker, type DateProps, type DatePickerProps,
-  type DateEmits, type DatePickerEmits, type DateValue,
-  type DateChangeArgs, type DateRules, type DateShortcut
+import {
+  Date as DateField,
+  DatePicker,
+  type DateProps,
+  type DateInstance,
+  type DatePickerProps,
+  type DatePickerInstance,
 } from '@maple-design/ui-vue'
 ```
-
-<!-- date-contract:end -->
 
 ## CSS Variables
 
@@ -756,7 +559,7 @@ import { Date as DateField, DatePicker, type DateProps, type DatePickerProps,
 | `--mp-date-calendar-scroll-height` | `320px` | `height` |
 | `--mp-date-calendar-selected-background` | `var(--mp-sys-color-action-primary)` | `background` |
 | `--mp-date-calendar-selected-color` | `var(--mp-button-solid-text-color)` | `color` |
-| `--mp-date-calendar-today-color` | `var(--mp-button-default-foreground-color)` | `background`, `color` |
+| `--mp-date-calendar-today-color` | `var(--mp-sys-color-content-brand)` | `background`, `color` |
 | `--mp-date-input-trigger-outline-color` | `var(--mp-sys-color-action-primary)` | `outline` |
 | `--mp-date-input-trigger-outline-offset` | `var(--mp-sys-space-1)` | `outline-offset` |
 | `--mp-date-input-trigger-outline-width` | `var(--mp-sys-space-1)` | `outline` |

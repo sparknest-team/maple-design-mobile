@@ -9,9 +9,9 @@ const options = Array.from({ length: 200 }, (_, index) => 'Item ' + (index + 1))
 </script>
 <template>
   <div>
-    <mp-button @click="open = !open">Open / 关闭与打开</mp-button>
-    <mp-button @click="active = !active">Activate / 停用与激活</mp-button>
-    <mp-button @click="mounted = !mounted">Mount / 卸载与挂载</mp-button>
+    <mp-button @click="open = !open">Open / Close and open</mp-button>
+    <mp-button @click="active = !active">Activate / Deactivate and reactivate</mp-button>
+    <mp-button @click="mounted = !mounted">Mount / Mount</mp-button>
     <p>
       Scroll the menu, deactivate or unmount, then reopen. Old scrollbar events must not move or notify the new active
       phase. Native smooth/Thumb dragging still needs separate browser validation.

@@ -36,6 +36,8 @@
 ../example/demos/search-options.vue
 ```
 
+禁用或只读时暂停请求。请求失败时，`load-error` 返回原始错误；过期请求不会覆盖新结果。编辑器关闭时也可用 `refresh()` 重试当前查询。
+
 ### 异步搜索与阅读态反显
 
 输入 `@xiaoming` 并选择小明，再搜索 `@lisi`。切换阅读态后，已选人员的姓名仍然可见；再次切回编辑态，模型中的 ID 保持不变。示例用模拟请求提供候选，并用 `fallback-option` 反显初始化的 ID。
@@ -55,17 +57,6 @@
 ## 自定义与插槽
 
 ### 自定义触发字符
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置     | 作用                 | 相关示例       |
-| -------- | -------------------- | -------------- |
-| `options`   | 用于自动补全的数据   | 自定义触发字符 |
-| `prefix` | 触发自动补全的关键字 | 自定义触发字符 |
-
-<!-- demo-config-notes:end -->
 
 指定 `prefix` 来自定义触发字符。默认为 `@`，可以自定义为任意字符。
 
@@ -100,17 +91,6 @@
 
 ## API
 
-### 空值识别与阅读空文案
-
-`empty-values` 用于空值识别，`empty-value` 保留原清空输出；`empty-text` 仅在 `read-pretty` 空内容下展示，默认 `'-'`，字段 > FormItem > Form，自定义 read 插槽优先。显式配置 empty-values 后，内置 required 接入该策略，自定义校验仍收到原值。详见[统一说明](/guide/empty-values/)。
-
-| 参数         | 类型               | 缺省与范围                                            |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | 字段 > FormItem > Form > 组件族默认；完整覆盖，不合并 |
-| empty-text   | string             | 字段 > FormItem > Form > '-'；显式 '' 有效            |
-
-以上是字段展示层 API；纯面板不因此新增阅读模式。Form 与 FormItem 提供继承配置。empty-value 的现有类型与默认输出仍按该组件原 API 执行。
-
 ### Mention Props
 
 | 属性 | 说明 | 类型 | 默认值 |
@@ -119,21 +99,21 @@
 | atomic | 启用编码存储和整体编辑的提及项 | boolean | false |
 | fallback-option | 同步返回未匹配 ID 的展示选项 | `(value: string \| number \| boolean) => SelectOptionData \| null \| undefined` | undefined |
 | default-value | 非受控初始文本 | string | '' |
-| options | 候选数组或显式加载函数，支持嵌套分组 | readonly (string \| number \| SelectOptionData \| SelectOptionGroup)[] \| ((query: string, context: { signal: AbortSignal }) => Array \| `Promise<Array>`) | undefined |
+| options | 候选数组或显式加载函数，支持嵌套分组。分组标题不可选，禁用项无法提交；没有可用项时菜单关闭。 | readonly (string \| number \| SelectOptionData \| SelectOptionGroup)[] \| ((query: string, context: { signal: AbortSignal }) => Array \| `Promise<Array>`) | undefined |
 | min-search-length | 开始搜索所需的最少字符数 | number | 0 |
 | search-delay | 远程搜索防抖时间（毫秒） | number | 0 |
 | auto-commit-single | 自动提交唯一可选结果 | boolean | false |
-| prefix | 触发前缀；支持多字符和多个前缀 | string \| string[] | '@' |
+| prefix | 触发前缀；支持多字符和多个前缀。选择后只替换光标前匹配的前缀和关键词，保留光标后的文本。 | string \| string[] | '@' |
 | split | 提及前后的分隔符 | string | ' ' |
-| type | 输入形态 | input \| textarea | input |
+| type | 输入形态。input 使用 combobox，textarea 保留多行 textbox。两者通过 aria-autocomplete、aria-controls 和 aria-activedescendant 关联候选列表与活动项。关闭列表或进入只读态会解除活动关联，方向键移动候选时焦点保留在输入框。 | input \| textarea | input |
 | disabled | 未设置时继承 Form，显式 false 覆盖 | boolean | undefined |
 | readonly | 未设置时继承 Form，显式 false 覆盖 | boolean | undefined |
 | clearable | 允许清空文本或编辑草稿 | boolean | false |
-| loading | 手动等待反馈，不隐式禁用文本编辑 | boolean | false |
-| edit-mode | 编辑模式，继承 FormItem 和 Form | `'direct' \| 'popup'` | `'direct'` |
+| loading | 手动等待反馈，不隐式禁用文本编辑。与候选请求的加载状态合并，等待期间输入框设置 aria-busy，仍可编辑。 | boolean | false |
+| edit-mode | 编辑模式，继承 FormItem 和 Form。延迟编辑时 Enter 或 F2 打开编辑器；确认提交，Escape 或取消丢弃草稿。 | `'direct' \| 'popup'` | `'direct'` |
 | read-pretty | 独立阅读状态，显式 false 覆盖父级 | `boolean` | `false` |
 | empty-value | 清空输出；显式 null 原样提交 | `string \| null \| (() => string \| null)` | `''` |
-| empty-values | 空值识别策略，字段优先于 FormItem 和 Form | `readonly unknown[]` | `-` |
+| empty-values | 空值识别策略，字段优先于 FormItem 和 Form。[空值规则](/zh-CN/emptyValues/) | `readonly unknown[]` | `-` |
 | empty-text | 阅读空文案，显式空字符串有效 | `string` | `'-'` |
 | before-commit | 延迟编辑保存前守卫；返回布尔值、Promise 或通过 done 完成 | `(payload: { value: unknown; previousValue: unknown }, done: (allow?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => void \| boolean \| Promise<void \| boolean>` | `-` |
 | open | 受控编辑层开关，不是内部原生输入焦点 | `boolean` | `-` |
@@ -146,7 +126,7 @@
 | --- | --- |
 | update:modelValue | value: string \| null |
 | change | value: string \| null；不附带原生 Event |
-| search | query: string, prefix: string |
+| search | query: string, prefix: string。监听器返回 Promise 不会触发加载状态。 |
 | select | value: SelectOptionValue \| undefined；来自实际叶子候选 |
 | clear | event: Event |
 | focus / blur | event: FocusEvent |
@@ -163,11 +143,13 @@ options 是显式数据加载入口；search、change、select 和 load-error �
 | blur | 失焦当前目标，不打开编辑器 | void |
 | refresh | 重试当前 options 查询，沿用取消与失败协议，不打开编辑器；静态数组不发请求 | `Promise<void>` |
 
+公共 focus/blur 从首次挂载即可调用。focus 会打开可编辑的延迟编辑器，等待其就绪后定位；禁用、只读或纯阅读时不因此打开。blur 只失焦当前目标，不重新打开。保存的方法不会绑定旧编辑器，关闭、切换模式、停用或卸载会取消排队调用。
+
 ### Mention Slots
 
 | 插槽 | 说明与参数 |
 | --- | --- |
-| option | 两种输入形态的候选内容；data: SelectOptionInfo，含 key、raw、value、label |
+| option | 两种输入形态的候选内容；data: SelectOptionInfo，含 key、raw、value、label。支持值为 0 或空字符串的候选。 |
 | read | 两种输入形态的阅读内容；value: string \| null, text: string |
 | prefix / suffix | 仅 type=input 的输入框前后缀 |
 | clear-icon | 两种输入形态的清空节点；clear(event?: Event): void |
@@ -176,49 +158,13 @@ clear-icon 替换整个清空节点，自定义节点需要调用 clear，并自
 
 ## Types
 
-组件导出以下类型定义
-
 ```ts
-import type { MentionProps, MentionInstance, MentionEmits, MentionSlots, MentionExpose } from "@maple-design/ui-vue";
+import { Mention, type MentionProps, type MentionInstance } from '@maple-design/ui-vue'
 ```
 
-Mention 复用 Input／Textarea 的排版和间距，测量镜像复制原生输入框计算样式。自定义请覆盖对应输入组件变量；不再提供无效的 mention-font-size、mention-line-height 或 mention-padding-*。
-
-### 编辑与确认
-
-Maple 使用 edit-mode="popup" 在字段附近打开编辑浮层，Enter/F2 也可进入；取消/Escape 丢弃草稿，确认后提交。readPretty 为独立阅读属性，与 readonly、disabled 分开。
-
-## 配置清空后的值
-
-`empty-value` 指定当前组件已有清空动作的输出；省略时采用该组件默认返回。具体类型以组件 API 为准。它不改变 empty-values 的识别规则，也不改变 Form reset 的初始值。
-
-`empty-value` 可显式设为 `null`（或 `() => null`），清空时原样提交 null；省略时保留组件原默认值。界面把 null 显示为空，不会把普通输入的空字符串自动转成 null。支持弹出编辑的字段中，清空先修改草稿，确认后提交，取消则保留原值。
-
-候选属性 `options` 支持数组或 `(query, { signal }) => 数组/Promise`。加载、取消、过期结果隔离由组件内部处理，失败触发 load-error。单选/多选分组初始化以空字符串查询，搜索型字段在查询变化时调用；树形字段根数据与原有 load-more 子节点懒加载独立。
-
-input 与 textarea 都显示手动 loading 和当前显式 options 加载函数的等待。等待显示不会隐式禁用编辑；search 通知返回 Promise 不启动任务。旧数据请求不会清理新请求的指示器，load-error 保留原始错误。
-
-公共 focus/blur 从首次挂载即可调用。focus 会打开可编辑的延迟编辑器，等待其就绪后定位；禁用、只读或纯阅读时不因此打开。blur 只失焦当前目标，不重新打开。保存的方法不会绑定旧编辑器，关闭、切换模式、停用或卸载会取消排队调用。
-
-### 提及范围与分组选项
-
-prefix 支持单字符、多字符及字符串数组。选择时只替换光标前已匹配的前缀和查询文本，保留光标后内容；textarea 镜像使用实际命中的前缀。options 中的嵌套分组只展示标题，只有叶子选项可选；禁用叶子不提交。option 插槽接收规范化候选，数值 0 和空字符串也是有效身份，不跳过定制。
-
-### 候选反馈与实例边界
-
-显式 options 加载的等待统一显示在当前 Input/Textarea 字段，原生输入声明 aria-busy；手动 loading 与数据请求的等待合并，文本仍可编辑。没有可用候选时不打开提及菜单。失败结束当前等待并通知原始 load-error，业务决定错误展示；不会把异常字符串自动插进候选或文本。refresh 等待一次读取结束，失败通过 load-error 通知，不等待错误监听器的 Promise。
-
-disabled/readonly 会暂停数据请求，停用、卸载和过期响应不能继续更新；refresh 在关闭的编辑层也可读取数据而不自动打开。候选菜单仍属于内部输入，公开 open/default-open 只控制延迟字段编辑层。MentionProps、MentionEmits、MentionSlots、MentionExpose 在根入口和 mention 子入口一致导出；MeasureInfo 为内部测量状态。
-
-Mention 同时在 Cedar 和 Maple 提供。
-
-### 输入与候选关联
-
-input 使用 combobox，textarea 保留支持多行的 textbox；两者都以 aria-autocomplete、aria-controls 和 aria-activedescendant 关联实际 listbox 与活动候选。候选关闭或字段只读后撤下活动关联；方向键移动候选时原生输入保留 DOM 焦点。这里验证的是 DOM 关系和键盘行为，不代表已完成所有读屏软件和真机组合的认证。
-
-后续验收（尚未完成）：使用真实读屏器（如 VoiceOver、NVDA）及受支持的浏览器，检查原子提及初始化姓名、候选导航与选择、编辑和整体删除时的实际播报。
-
 ## CSS Variables
+
+Mention 的字号、行高和内边距沿用 Input 或 Textarea，可通过对应输入组件的变量调整。
 
 <!-- component-css-variables:start -->
 

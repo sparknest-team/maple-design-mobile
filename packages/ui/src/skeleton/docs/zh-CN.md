@@ -1,7 +1,5 @@
 # 骨架屏
 
-### 介绍
-
 显示一些带过渡效果的占位元素，优化加载过程。
 
 ## 基础示例
@@ -24,6 +22,10 @@
 
 ### 动画
 
+内置动效遵循 `prefers-reduced-motion: reduce`：保留内容与状态反馈，关闭装饰性动画。自定义动画需由调用方适配该偏好。
+
+内置 Skeleton 占位及独立 Line、Shape 为装饰内容，默认 `aria-hidden="true"`；根节点通过 `aria-busy` 表示等待。自定义 `template` 和加载结束后的业务内容保持可访问，可按需提供业务状态文案。
+
 ```demo
 ../example/demos/animation.vue
 ```
@@ -43,6 +45,12 @@
 ```demo
 ../example/demos/custom-template.vue
 ```
+
+## 全屏覆盖范围
+
+`fullscreen` 使用当前位置的内联 `position: fixed` 占位，不会自动传送到 body。没有建立固定定位包含块的祖先时覆盖视口；祖先的 `transform`、相应 `will-change` 或 `contain` 可让覆盖范围变为该祖先。需要覆盖视口时，将 Skeleton 放在这些祖先之外，或由业务使用 Vue Teleport 安排位置。它是加载占位，不提供模态焦点管理。参见 [CSS Positioned Layout 固定定位包含块](https://www.w3.org/TR/css-position-3/#fixed-cb)。
+
+尺寸属性未传值时使用对应主题 token；表中的 `-` 表示没有 Prop 默认值，并不表示占位没有尺寸。Line 与主体都将非有限行数归零，对负数取零，对小数向下取整。
 
 ## API
 
@@ -91,21 +99,21 @@
 
 Line 和 Shape 没有专属事件、插槽或实例方法；支持透传原生属性。主体实例没有专属方法。
 
-## 使用说明
+## Types
 
-
-
-
-
-内置动效遵循 `prefers-reduced-motion: reduce`：保留内容与状态反馈，关闭装饰性动画。自定义动画需由调用方适配该偏好。
-
-内置 Skeleton 占位及独立 Line、Shape 为装饰内容，默认 `aria-hidden="true"`；根节点通过 `aria-busy` 表示等待。自定义 `template` 和加载结束后的业务内容保持可访问，可按需提供业务状态文案。
-
-### 全屏覆盖范围
-
-`fullscreen` 使用当前位置的内联 `position: fixed` 占位，不会自动传送到 body。没有建立固定定位包含块的祖先时覆盖视口；祖先的 `transform`、相应 `will-change` 或 `contain` 可让覆盖范围变为该祖先。需要覆盖视口时，将 Skeleton 放在这些祖先之外，或由业务使用 Vue Teleport 安排位置。它是加载占位，不提供模态焦点管理。参见 [CSS Positioned Layout 固定定位包含块](https://www.w3.org/TR/css-position-3/#fixed-cb)。
-
-尺寸属性未传值时使用对应主题 token；表中的 `-` 表示没有 Prop 默认值，并不表示占位没有尺寸。Line 与主体都将非有限行数归零，对负数取零，对小数向下取整。
+```ts
+import {
+  Skeleton,
+  SkeletonLine,
+  SkeletonShape,
+  type SkeletonProps,
+  type SkeletonInstance,
+  type SkeletonLineProps,
+  type SkeletonLineInstance,
+  type SkeletonShapeProps,
+  type SkeletonShapeInstance,
+} from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

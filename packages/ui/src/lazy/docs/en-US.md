@@ -1,7 +1,5 @@
 # Lazy
 
-### Intro
-
 Load when the image is visible.
 
 ## Basic examples
@@ -94,6 +92,12 @@ createApp().use(Lazy, {
 Changing the source, background argument or inline `lazy-loading`, `lazy-error`, `lazy-attempt` options invalidates the previous job. Unmount cancels queued frames and preload listeners; already-delivered stale callbacks cannot update a replacement job or detached node. Background URLs use quoted CSS escaping.
 
 Default configuration, the 100-entry FIFO cache and visibility scheduling are module-wide. Reinstall updates defaults for future jobs and rebinds pending elements to the new event list; existing jobs retain their resource options. Final teardown releases registrations and scheduled checks. `events` and `throttleWait` are plugin options, not inline `lazy-throttle-wait` attributes. Visibility uses the viewport; ancestor scrolling triggers checks without promising clipping-aware preloading.
+## Types
+
+```ts
+import { Lazy, type LazyInstance } from '@maple-design/ui-vue'
+```
+
 ## CSS Variables
 
 <!-- component-css-variables:start -->

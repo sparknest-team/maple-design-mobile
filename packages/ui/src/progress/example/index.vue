@@ -3,6 +3,7 @@ import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import AdvancedDemo from './demos/advanced.vue'
 import ContentAppearanceComparison from './demos/appearance-comparison.vue'
+import ContentAppearanceComparisonEnglish from './demos/appearance-comparison.en-US.vue'
 import BasicUsageDemo from './demos/basic-usage.vue'
 import CircleDemo from './demos/circle.vue'
 import IndeterminateProgressDemo from './demos/indeterminate-progress.vue'
@@ -33,7 +34,7 @@ onThemeChange()
     <h3 class="mobile-demo-case-heading">
       <span lang="zh-CN">进度尺寸与状态</span><span lang="en-US">Progress sizes and states</span>
     </h3>
-    <ContentAppearanceComparison />
+    <component :is="english ? ContentAppearanceComparisonEnglish : ContentAppearanceComparison" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="content-and-presentation">

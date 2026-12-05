@@ -14,23 +14,17 @@ Display loading progress at the top of the page.
 
 ### Basic Usage
 
-```demo
-../example/demos/en-US/basic.vue
-```
-
-## Reading direction
-
-The loading bar grows from the document's inline start. Direction changes do not alter timers, progress or completion. Programmatic calls use document direction.
-
-## Usage notes
-
-### Configuration
-
 Repeated finish deduplicates; start/error cancel old tasks. Completion unmounts the service; the next call remounts it. setDefaultOptions replaces the entire config; resetDefaultOptions clears all options. SSR creates no DOM/timers.
 
 After Teleport, theme variables follow actual DOM ancestors. Variables inside content do not propagate upward to service-created containers.
 
 When importing on demand, also import `@maple-design/ui-vue/loading-bar/style`, or use the full stylesheet `@maple-design/ui-vue/style`.
+
+The loading bar grows from the document's inline start. Direction changes do not alter timers, progress or completion. Programmatic calls use document direction.
+
+```demo
+../example/demos/en-US/basic.vue
+```
 
 ## API
 
@@ -55,6 +49,12 @@ Use `LoadingBarOptions` for service configuration; `LoadingBarProps` describes i
 | `height` | LoadingBar height | _string \| number_ | `-` |
 | `top` | LoadingBar top | _string \| number_ | `-` |
 | `finishDelay` ***3.3.13*** | The delay time of the finish function, which can be used to increase the duration of loading animation | _number_ | `-` |
+
+## Types
+
+```ts
+import { LoadingBar, type LoadingBarProps, type LoadingBarInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

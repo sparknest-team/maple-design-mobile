@@ -10,6 +10,8 @@
 
 使用 Card 和 Space 组合返回、主标题、副标题及操作区。点击返回、关注或创建任务，查看消息反馈；通过 `show-back` 在标题左侧显示返回箭头，并将主要操作放在底部。
 
+返回按钮可用鼠标或键盘操作。
+
 ```demo
 ../example/demos/basic-usage.vue
 ```
@@ -41,19 +43,11 @@
 
 使用 Card、Space、Cell、Grid、Statistic 和 Divider 组合完整页头，无需自定义样式。与 PC 示例展示相同的项目资料、统计和操作；返回箭头与标题处于同一行，面包屑独立放在 `header` 插槽，标题和资料纵向排列，将“创建任务”放在底部。
 
+继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。返回按钮位于阅读起点，默认返回图形在 RTL 下指向右侧。标题、副标题与扩展区沿阅读顺序排列；自定义返回插槽不自动镜像。
+
 ```demo
 ../example/demos/complete.vue
 ```
-
-## 阅读方向
-
-继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。返回按钮位于阅读起点，默认返回图形在 RTL 下指向右侧。标题、副标题与扩展区沿阅读顺序排列；自定义返回插槽不自动镜像。
-
-## 使用说明
-
-### 配置说明
-
-返回按钮在支持悬停的鼠标指针和键盘聚焦时显示圆形反馈，反馈圆不影响标题布局。
 
 ## API
 
@@ -87,6 +81,12 @@
 | `extra`    | 右侧附加内容                 |
 | `default`  | 页头正文内容                 |
 | `footer`   | 页头底部内容                 |
+
+## Types
+
+```ts
+import { PageHeader, type PageHeaderProps, type PageHeaderInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

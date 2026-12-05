@@ -13,9 +13,12 @@ import EnSpaceDemo from './demos/en-US/space.vue'
 import EnVerticalDemo from './demos/en-US/vertical.vue'
 import EnWrapDemo from './demos/en-US/wrap.vue'
 import InteractiveLayoutDemo from './demos/interactive-layout.vue'
+import InteractiveLayoutDemoEn from './demos/en-US/interactive-layout.vue'
 import OrganizedLayoutLab from './demos/layout-lab.vue'
+import OrganizedLayoutLabEn from './demos/en-US/layout-lab.vue'
 import SpaceDemo from './demos/space.vue'
 import SplitWrappingDemo from './demos/split-wrapping.vue'
+import SplitWrappingDemoEn from './demos/en-US/split-wrapping.vue'
 import VerticalDemo from './demos/vertical.vue'
 import WrapDemo from './demos/wrap.vue'
 
@@ -83,7 +86,7 @@ onThemeChange()
 
   <section data-demo="layout-lab">
     <app-type>{{ english ? 'Layout and alignment' : '布局与对齐' }}</app-type>
-    <OrganizedLayoutLab />
+    <component :is="english ? OrganizedLayoutLabEn : OrganizedLayoutLab" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="interaction-and-control">
@@ -93,7 +96,7 @@ onThemeChange()
 
   <section data-demo="interactive-layout">
     <app-type>{{ english ? 'Interactive layout' : '动态布局' }}</app-type>
-    <InteractiveLayoutDemo />
+    <component :is="english ? InteractiveLayoutDemoEn : InteractiveLayoutDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="separators-and-wrapping">
@@ -105,6 +108,6 @@ onThemeChange()
     <h3 class="mobile-demo-case-heading">
       <span lang="zh-CN">分隔换行与内容状态</span><span lang="en-US">Split wrapping and content state</span>
     </h3>
-    <SplitWrappingDemo />
+    <component :is="english ? SplitWrappingDemoEn : SplitWrappingDemo" />
   </section>
 </template>

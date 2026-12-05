@@ -5,6 +5,7 @@ import DemoBasic from './demos/basic.vue'
 import DemoControls from './demos/controls.vue'
 import DemoFixChange from './demos/fix-change.vue'
 import ContentOffsetContainerComparison from './demos/offset-container-comparison.vue'
+import ContentOffsetContainerComparisonEnglish from './demos/offset-container-comparison.en-US.vue'
 
 onThemeChange()
 </script>
@@ -28,7 +29,7 @@ onThemeChange()
     <h3 class="mobile-demo-case-heading">
       <span lang="zh-CN">吸附方向、偏移与容器</span><span lang="en-US">Affix direction, offset and container</span>
     </h3>
-    <ContentOffsetContainerComparison />
+    <component :is="english ? ContentOffsetContainerComparisonEnglish : ContentOffsetContainerComparison" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="interaction-and-control">

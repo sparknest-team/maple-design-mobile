@@ -1,7 +1,5 @@
 # 悬停指令
 
-### 介绍
-
 指针悬停在绑定元素上时进行样式绑定，也可以通过函数获得当前悬停的状态，支持在桌面端或移动端中选择性启用。
 
 ## 基础示例
@@ -9,6 +7,10 @@
 ### 样式绑定
 
 指针悬停在绑定元素上时进行样式绑定, 离开元素时取消样式绑定。
+
+对象样式只覆盖传入的属性，离开或停用时恢复这些属性原有的内联值和 `!important` 优先级；动态切换 desktop/mobile 参数会清理旧监听。
+
+HoverOverlay 的透明度过渡遵循 `prefers-reduced-motion: reduce`，减少动态效果时关闭过渡。
 
 ```demo
 ../example/demos/style-binding.vue
@@ -51,11 +53,17 @@
 
 `useHoverOverlay()` 返回 `hovering` 和 `handleHovering(boolean)`；它可配合指令回调使用。遮层不提供声明事件、插槽或业务实例方法，不接管交互；宿主需建立定位上下文。
 
-## 使用说明
+## Types
 
-### 动效
-
-对象样式只覆盖传入的属性，离开或停用时恢复这些属性原有的内联值和 `!important` 优先级；动态切换 desktop/mobile 参数会清理旧监听。
+```ts
+import {
+  Hover,
+  HoverOverlay,
+  type HoverInstance,
+  type HoverOverlayProps,
+  type HoverOverlayInstance,
+} from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 
@@ -84,7 +92,3 @@
 显式行内样式及直接写入同一 CSS 属性的 Props 优先于样式表默认值。Teleport 后，普通 CSS 变量按实际挂载位置继承；使用 ThemeProvider 时，请遵循其局部主题与弹层配置规则。局部定制请直接覆盖组件变量；仅修改后代的 system 变量不会重新计算从根继承的组件别名。内部变量不属于公共 API。
 
 <!-- component-css-variables:end -->
-
-### 动效
-
-HoverOverlay 的透明度过渡遵循 `prefers-reduced-motion: reduce`，减少动态效果时关闭过渡。

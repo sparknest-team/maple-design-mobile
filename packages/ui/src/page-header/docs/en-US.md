@@ -11,7 +11,7 @@ Displays the current page title, context and related actions. Use application-le
 Compose the heading and actions with Card and Space. Tap Back, Follow or Create task to show a message. Use `show-back` to display a back arrow to the left of the title and place the primary action at the bottom.
 
 ```demo
-../example/demos/basic-usage.vue
+../example/demos/basic-usage.en-US.vue
 ```
 
 ## Content and presentation
@@ -29,31 +29,25 @@ Use Card for the surface, the `header` slot for breadcrumbs, and Space to stack 
 
 #### Transparent background
 
+Use the back button with a mouse or keyboard.
+
 The page header is transparent by default. A tonal Card supplies the outer surface without custom background styles.
 
 </details>
 
 ```demo
-../example/demos/surface-comparison.vue
+../example/demos/surface-comparison.en-US.vue
 ```
 
 ### Complete structure
 
 Compose the header with Card, Space, Cell, Grid, Statistic and Divider without custom styles. The project details, statistics and actions match the desktop example. The back arrow sits beside the title, while breadcrumbs occupy the separate `header` slot. Mobile stacks the title and project details and places Create task at the bottom.
 
-```demo
-../example/demos/complete.vue
-```
-
-## Reading direction
-
 Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. The back button sits at inline start; its default icon points right in RTL. Title, subtitle and extra content follow reading order. Custom back slots are not mirrored automatically.
 
-## Usage notes
-
-### Configuration
-
-The back button shows circular feedback for hover-capable mouse pointers and keyboard focus. The feedback circle does not affect title layout.
+```demo
+../example/demos/complete.en-US.vue
+```
 
 ## API
 
@@ -87,6 +81,12 @@ The back button uses the current locale’s back text by default. Use `back-butt
 | `extra` | Extra content on the right |
 | `default` | Main page-header content |
 | `footer` | Footer content |
+
+## Types
+
+```ts
+import { PageHeader, type PageHeaderProps, type PageHeaderInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

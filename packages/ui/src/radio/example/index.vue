@@ -31,6 +31,7 @@ import ReadonlyDemo from './demos/readonly.vue'
 import SetStateDemo from './demos/set-state.vue'
 import SetStyleDemo from './demos/set-style.vue'
 import OrganizedStateLab from './demos/state-lab.vue'
+import OrganizedStateLabEnglish from './demos/state-lab.en-US.vue'
 import VerticalDemo from './demos/vertical.vue'
 
 onThemeChange()
@@ -121,7 +122,7 @@ onThemeChange()
 
   <section data-demo="state-lab">
     <app-type>{{ english ? 'Interaction states' : '交互状态切换' }}</app-type>
-    <OrganizedStateLab />
+    <component :is="english ? OrganizedStateLabEnglish : OrganizedStateLab" />
   </section>
 
   <section data-demo="keyboard-navigation">

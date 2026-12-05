@@ -8,7 +8,7 @@ const trimmed = ref('')
   <mp-space direction="column">
     <mp-textarea v-model="value" clearable placeholder="Enter multiple lines" aria-label="Controlled text" />
     <p role="status">Current value: {{ value || '(empty)' }}</p>
-    <mp-textarea default-value="An uncontrolled initial value" aria-label="非Controlled text" />
+    <mp-textarea default-value="An uncontrolled initial value" aria-label="Non- Controlled text" />
     <mp-textarea
       v-model.trim="trimmed"
       placeholder="Enter surrounding whitespace and inspect the model"

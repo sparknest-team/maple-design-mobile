@@ -24,15 +24,6 @@
 
 ### 自定义状态
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `target` | 滚动容器或 CSS 选择器 | 自定义状态 |
-| `bottom-offset` | 触底阈值 | 自定义状态 |
-<!-- demo-config-notes:end -->
-
 ```demo
 ../example/demos/custom-status.vue
 ```
@@ -41,30 +32,57 @@
 
 ### 测量绑定生命周期
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `target` | 滚动容器或 CSS 选择器 | 测量绑定生命周期 |
-| `immediate` | 挂载后是否立即检查 | 测量绑定生命周期 |
-<!-- demo-config-notes:end -->
+未提供 `target` 时自动查找最近的滚动父级；也可传 CSS 选择器或 `HTMLElement`。数字 `bottomOffset` 按 px，字符串按完整 CSS length 换算，支持 `rem`、`em`、`vh`、`vw` 与 `calc(...)`。
 
 ```demo
 ../example/demos/scheduler-lifecycle.vue
 ```
 
-## 使用说明
+## 错误插槽
+
+自定义重试操作请使用按钮，支持键盘 Enter/Space。示例中的模拟请求会在卸载或停用时清理计时器，避免离开页面后继续回写。
+
+基础、自定义状态和错误重试示例均清理模拟请求；KeepAlive 恢复后可从 idle 状态重新加载，不复用取消前的计时器。
+
+默认错误区可点击重试。自定义错误区可使用同一个 `retry` 方法：
+
+```html
+<template #error="{ retry }">
+  <mp-button html-type="button" @click="retry">重新加载</mp-button>
+</template>
+```
+
+## 与 PullRefresh 组合
+
+刷新期间使用 `disabled` 暂停分页。刷新完成后替换数据、重置 `status`，再启用并检查：
+
+```ts
+async function refresh() {
+  infiniteDisabled.value = true
+  const firstPage = await fetchFirstPage()
+  items.value = firstPage.items
+  status.value = firstPage.hasMore ? 'idle' : 'finished'
+  infiniteDisabled.value = false
+  await nextTick()
+  infiniteScrollRef.value?.check()
+}
+```
+
+隐藏的 Tab 不会触发加载，重新激活后会自动检查；也可在业务激活回调中调用 `check()`。
+
+`target` 为选择器时，目标必须在绑定时已存在；`check()` 只检查当前绑定，不重新解析选择器。目标稍后出现时，请改传元素或变更 `target` 触发重新绑定。使用 `v-model:status` 接收组件发出的 `loading`，请求结束后再设为 `idle`、`error` 或 `finished`；仅重复赋值原来的 `idle` 不会解除请求锁。数字负阈值表示越过底部后才触发；字符串作为 CSS 宽度解析，负长度无效并回退 0，百分比按测量元素的 CSS 包含块宽度计算。
+
+## 加载下一页
 
 ```html
 <script setup lang="ts">
   import { ref } from 'vue'
   import type { InfiniteScrollStatus } from '@maple-design/ui-vue'
 
-  const status = ref<InfiniteScrollStatus>('idle')
+const status = ref<InfiniteScrollStatus>('idle')
   const items = ref([])
 
-  async function loadMore() {
+async function loadMore() {
     try {
       const next = await fetchNextPage()
       items.value.push(...next.items)
@@ -87,44 +105,6 @@
 ```
 
 组件触底时先同步发出 `update:status('loading')`，再发出 `load`，并立即加锁。父组件完成请求后必须把状态设为 `idle`、`error` 或 `finished`。`retry()` 只发出 `retry`，不会额外发出 `load`。
-
-## 错误插槽
-
-自定义重试操作请使用按钮，支持键盘 Enter/Space。示例中的模拟请求会在卸载或停用时清理计时器，避免离开页面后继续回写。
-
-基础、自定义状态和错误重试示例均清理模拟请求；KeepAlive 恢复后可从 idle 状态重新加载，不复用取消前的计时器。
-
-默认错误区可点击重试。自定义错误区可使用同一个 `retry` 方法：
-
-```html
-<template #error="{ retry }">
-  <mp-button html-type="button" @click="retry">重新加载</mp-button>
-</template>
-```
-
-## 滚动容器与阈值
-
-未提供 `target` 时自动查找最近的滚动父级；也可传 CSS 选择器或 `HTMLElement`。数字 `bottomOffset` 按 px，字符串按完整 CSS length 换算，支持 `rem`、`em`、`vh`、`vw` 与 `calc(...)`。
-
-## 与 PullRefresh 组合
-
-刷新期间使用 `disabled` 暂停分页。刷新完成后替换数据、重置 `status`，再启用并检查：
-
-```ts
-async function refresh() {
-  infiniteDisabled.value = true
-  const firstPage = await fetchFirstPage()
-  items.value = firstPage.items
-  status.value = firstPage.hasMore ? 'idle' : 'finished'
-  infiniteDisabled.value = false
-  await nextTick()
-  infiniteScrollRef.value?.check()
-}
-```
-
-隐藏的 Tab 不会触发加载，重新激活后会自动检查；也可在业务激活回调中调用 `check()`。
-
-`target` 为选择器时，目标必须在绑定时已存在；`check()` 只检查当前绑定，不重新解析选择器。目标稍后出现时，请改传元素或变更 `target` 触发重新绑定。使用 `v-model:status` 接收组件发出的 `loading`，请求结束后再设为 `idle`、`error` 或 `finished`；仅重复赋值原来的 `idle` 不会解除请求锁。数字负阈值表示越过底部后才触发；字符串作为 CSS 宽度解析，负长度无效并回退 0，百分比按测量元素的 CSS 包含块宽度计算。
 
 ## API
 
@@ -161,6 +141,12 @@ async function refresh() {
 | --------- | -------------------- |
 | `check()` | 主动检查是否到达阈值 |
 | `retry()` | 在错误状态发起重试   |
+
+## Types
+
+```ts
+import { InfiniteScroll, type InfiniteScrollProps, type InfiniteScrollInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

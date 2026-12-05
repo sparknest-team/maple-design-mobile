@@ -2,18 +2,22 @@
 import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import ControlSizes from '../../field-decorator/example/demos/control-sizes.vue'
+import ControlSizesEnglish from '../../field-decorator/example/demos/control-sizes.en-US.vue'
 import DemoBasic from './demos/basic.vue'
 import DemoBlock from './demos/block.vue'
 import OrganizedButtonGroupContent from './demos/button-group-content.vue'
 import OrganizedButtonGroupLayout from './demos/button-group-layout.vue'
 import DemoButtonGroup from './demos/button-group.vue'
 import DemoControlledLoading from './demos/controlled-loading.vue'
+import DemoControlledLoadingEnglish from './demos/controlled-loading.en-US.vue'
 import DemoCustomColor from './demos/custom-color.vue'
 import DemoDisabled from './demos/disabled.vue'
 import OrganizedFeedback from './demos/feedback.vue'
 import DemoIcons from './demos/icons.vue'
+import DemoIconsEnglish from './demos/icons.en-US.vue'
 import DemoLoadingAppearance from './demos/loading-appearance.vue'
 import DemoLoading from './demos/loading.vue'
+import DemoLoadingEnglish from './demos/loading.en-US.vue'
 import DemoNativeEvents from './demos/native-events.vue'
 import DemoSize from './demos/size.vue'
 import DemoVariants from './demos/variants.vue'
@@ -65,7 +69,7 @@ onThemeChange()
 
   <section data-demo="icons">
     <app-type>{{ english ? 'Icons and label layouts' : '图标与图文布局' }}</app-type>
-    <DemoIcons />
+    <component :is="english ? DemoIconsEnglish : DemoIcons" />
   </section>
 
   <section data-demo="block">
@@ -100,7 +104,7 @@ onThemeChange()
 
   <section data-demo="control-sizes">
     <h3>Form controls / 表单控件尺寸对照</h3>
-    <ControlSizes />
+    <component :is="english ? ControlSizesEnglish : ControlSizes" />
   </section>
 
   <section data-demo="native-events">
@@ -114,7 +118,9 @@ onThemeChange()
   </h2>
 
   <section data-demo="loading">
-    <app-type>{{ english ? 'Loading animations, layouts and sizes' : '加载动画、布局与尺寸' }}</app-type><DemoLoading />
+    <app-type>{{ english ? 'Loading animations, layouts and sizes' : '加载动画、布局与尺寸' }}</app-type><component
+      :is="english ? DemoLoadingEnglish : DemoLoading"
+    />
   </section>
 
   <section data-demo="loading-appearance">
@@ -128,6 +134,6 @@ onThemeChange()
 
   <section data-demo="controlled-loading">
     <app-type>{{ english ? 'Controlled loading and failure recovery' : '受控加载与失败恢复' }}</app-type>
-    <DemoControlledLoading />
+    <component :is="english ? DemoControlledLoadingEnglish : DemoControlledLoading" />
   </section>
 </template>

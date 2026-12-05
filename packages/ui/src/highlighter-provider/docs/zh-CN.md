@@ -31,6 +31,12 @@
 | `default` | 组件内容 | `-` |
 
 `Highlighter` 和 `CodeToHtmlOptions` 可从组件库根入口或 `highlighter-provider` 子入口作为类型导入。`codeToHtml` 可同步返回 HTML 字符串，也可返回 Promise。嵌套时最近的 Provider 整体覆盖外层配置，未设置的 `highlighter` 不会从外层继承。`tag` 是实际渲染的原生容器标签；外部着色器及其资源由创建者管理，Provider 不负责销毁。
+## Types
+
+```ts
+import { HighlighterProvider, type HighlighterProviderProps, type HighlighterProviderInstance } from '@maple-design/ui-vue'
+```
+
 ## CSS Variables
 
 <!-- component-css-variables:start -->

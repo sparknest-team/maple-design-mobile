@@ -2,6 +2,7 @@
 import { AppType } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import OrganizedAppearanceLab from './demos/appearance-lab.vue'
+import OrganizedAppearanceLabEnglish from './demos/appearance-lab.en-US.vue'
 import EnglishDemo9 from './demos/en-US/accessibility.vue'
 import EnglishDemo0 from './demos/en-US/basic.vue'
 import EnglishDemo2 from './demos/en-US/case-sensitive.vue'
@@ -12,7 +13,9 @@ import EnglishDemo1 from './demos/en-US/opening-policy.vue'
 import EnglishDemo3 from './demos/en-US/remote.vue'
 import EnglishDemo5 from './demos/en-US/virtual-list.vue'
 import PassthroughOptionsDemo from './demos/passthrough-options.vue'
+import PassthroughOptionsDemoEnglish from './demos/passthrough-options.en-US.vue'
 import OrganizedStateLab from './demos/state-lab.vue'
+import OrganizedStateLabEnglish from './demos/state-lab.en-US.vue'
 import Demo9 from './demos/zh-CN/accessibility.vue'
 import Demo0 from './demos/zh-CN/basic.vue'
 import Demo2 from './demos/zh-CN/case-sensitive.vue'
@@ -49,7 +52,7 @@ import Demo5 from './demos/zh-CN/virtual-list.vue'
     <h3 class="mobile-demo-case-heading">
       <span lang="zh-CN">外观配置对比</span><span lang="en-US">Appearance configuration comparison</span>
     </h3>
-    <OrganizedAppearanceLab />
+    <component :is="english ? OrganizedAppearanceLabEnglish : OrganizedAppearanceLab" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="matching-and-suggestions">
@@ -101,7 +104,7 @@ import Demo5 from './demos/zh-CN/virtual-list.vue'
     <h3 class="mobile-demo-case-heading">
       <span lang="zh-CN">交互状态对比</span><span lang="en-US">Interaction state comparison</span>
     </h3>
-    <OrganizedStateLab />
+    <component :is="english ? OrganizedStateLabEnglish : OrganizedStateLab" />
   </section>
 
   <section data-demo="accessibility">
@@ -119,5 +122,8 @@ import Demo5 from './demos/zh-CN/virtual-list.vue'
     <EnglishDemo3 v-if="english" /><Demo3 v-else />
   </section>
 
-  <section data-demo="passthrough-options"><app-type>透传配置边界</app-type><PassthroughOptionsDemo /></section>
+  <section data-demo="passthrough-options">
+    <app-type>透传配置边界</app-type
+    ><component :is="english ? PassthroughOptionsDemoEnglish : PassthroughOptionsDemo" />
+  </section>
 </template>

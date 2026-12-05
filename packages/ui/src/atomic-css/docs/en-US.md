@@ -1,7 +1,5 @@
 # Atomic CSS
 
-### Intro
-
 | Layer | Package | When |
 | ---------------------- | -------------------------------------------------------------------- | ---------------------------------------- |
 | Fixed utilities `mp-*` | `utilities.css` | Use without Uno/TW |
@@ -102,5 +100,5 @@ The phone preview includes a numeric spacing demo for 4px, 8px, 16px, and indepe
 ### Basic usage
 
 ```demo
-../example/basic.vue
+../example/basic.en-US.vue
 ```

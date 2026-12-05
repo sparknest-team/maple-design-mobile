@@ -16,19 +16,6 @@
 
 ### 尺寸与形状对比
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `shape` | 头像形状 | 尺寸与形状对比、颜色与边框、头像可悬停 |
-| `image-url` | 图片地址 | 尺寸与形状对比、头像可悬停 |
-| `alt` | 图片替代文本 | 尺寸与形状对比、头像可悬停 |
-| `bordered` | 是否显示描边 | 颜色与边框、头像可悬停 |
-| `size` | 头像宽高；数字为 px，字符串为 CSS 长度 | 尺寸与形状对比 |
-| `color` | 头像背景色 | 颜色与边框 |
-<!-- demo-config-notes:end -->
-
 先比较相同内容在各尺寸下的占位，再比较圆形和方形边界；图片适配与错误回退保持独立。
 
 <details>
@@ -68,17 +55,6 @@
 
 ### 头像组排列与溢出
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `image-url` | 图片地址 | 头像组排列与溢出 |
-| `alt` | 图片替代文本 | 头像组排列与溢出 |
-| `bordered` | 是否显示描边 | 头像组排列与溢出 |
-| `color` | 头像背景色 | 头像组排列与溢出 |
-<!-- demo-config-notes:end -->
-
 比较横向和纵向头像组，观察最大数量、重叠顺序和溢出提示。
 
 <details>
@@ -101,19 +77,6 @@
 ## 内容与展示
 
 ### 文字自适应
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `image-url` | 图片地址 | 图片头像、图片填充、加载与回退 |
-| `alt` | 图片替代文本 | 图片头像、图片填充、加载与回退 |
-| `size` | 头像宽高；数字为 px，字符串为 CSS 长度 | 图片头像、图片填充、加载与回退 |
-| `shape` | 头像形状 | 文字自适应、图片头像 |
-| `auto-fix-font-size` | 是否自动缩放过长的文字内容 | 文字自适应 |
-| `object-fit` | 图片填充方式 | 图片填充 |
-<!-- demo-config-notes:end -->
 
 默认会按头像宽度缩放过长文字。插槽文本更新后会重新测量；改回可容纳的短文本时恢复原始比例。将 `auto-fix-font-size` 设为 `false` 后保持原始字号。
 
@@ -148,17 +111,6 @@
 ## 交互与控制
 
 ### 交互图标
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `image-url` | 图片地址 | 交互图标 |
-| `alt` | 图片替代文本 | 交互图标 |
-| `size` | 头像宽高；数字为 px，字符串为 CSS 长度 | 交互图标 |
-| `trigger-type` | 交互图标展示方式 | 交互图标 |
-<!-- demo-config-notes:end -->
 
 使用 `trigger-icon` 插槽添加交互入口。`triggerType` 支持独立按钮（`button`）和悬浮背景层（`overlay`）两种形式；点击会触发 `click`。
 
@@ -240,15 +192,14 @@
 ## Types
 
 ```ts
-import type {
-  AvatarGroupInstance,
-  AvatarGroupProps,
-  AvatarInstance,
-  AvatarProps,
-  AvatarObjectFit,
-  AvatarShape,
-  AvatarTriggerType,
-} from '@maple-design/ui-vue';
+import {
+  Avatar,
+  AvatarGroup,
+  type AvatarProps,
+  type AvatarInstance,
+  type AvatarGroupProps,
+  type AvatarGroupInstance,
+} from '@maple-design/ui-vue'
 ```
 
 ## CSS Variables

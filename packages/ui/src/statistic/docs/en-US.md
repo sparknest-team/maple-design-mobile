@@ -1,7 +1,5 @@
 # Statistic
 
-### Introduction
-
 Highlight a number or a group of numbers with an optional description.
 
 Use the standalone [Countdown](/en-US/countdown/) component for timers. You can also embed [CountTo](/en-US/count-to/) as the value.
@@ -13,31 +11,18 @@ Use the standalone [Countdown](/en-US/countdown/) component for timers. You can 
 Use `title` for the description and `value` for the number. `value` accepts a number or a string.
 
 ```demo
-../example/demos/basic-usage.vue
+../example/demos/basic-usage.en-US.vue
 ```
 
 ## Content and presentation
 
 ### Tabular Numbers
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `title` | Displayed-value title | Tabular Numbers, Extra, Animation |
-| `value` | Displayed value | Tabular Numbers, Extra, Animation |
-| `suffix` | Value suffix | Tabular Numbers, Animation |
-| `value-style` | Custom style of the value | Tabular Numbers |
-| `tabular-nums` | Whether to use tabular numbers | Tabular Numbers |
-| `prefix` | Value prefix | Extra |
-<!-- demo-config-notes:end -->
-
 
 Enable `tabular-nums` so every digit occupies the same width. This is useful for frequently changing values and vertically aligned numbers. Compare equal-length values such as `1111` and `8888`: proportional numbers may change total width, while tabular numbers remain stable.
 
 ```demo
-../example/demos/tabular-nums.vue
+../example/demos/tabular-nums.en-US.vue
 ```
 
 ### Extra
@@ -45,17 +30,21 @@ Enable `tabular-nums` so every digit occupies the same width. This is useful for
 Show extra information below the value with `extra` or the `extra` slot.
 
 ```demo
-../example/demos/extra.vue
+../example/demos/extra.en-US.vue
 ```
 
 ### Animation
+
+Placeholder text updates when the default slot appears/disappears. Animation pauses on unmount/KeepAlive deactivation.
 
 Turn on `animation` to tween the number. Control playback with `start`.
 
 The demo's Start button changes the parent's `start` from `false` to `true`, playing from `value-from` to the target. Repeated clicks do not replay it. Setting `start=false` pauses; switching back to `true` restarts from `value-from`, not the paused position. A replay button should set it to `false`, wait for one Vue update, then set it to `true`.
 
+Duration is finite nonnegative milliseconds. Zero reaches the target on the next frame. Negative, NaN and infinite values produce development prop diagnostics and safely behave as zero without continuing to request frames. Pausing or unmounting before that frame cancels completion. Changing animation-duration replays enabled numeric animation according to the existing rules.
+
 ```demo
-../example/demos/animation.vue
+../example/demos/animation.en-US.vue
 ```
 
 ### Countdown
@@ -63,31 +52,18 @@ The demo's Start button changes the parent's `start` from `false` to `true`, pla
 When `value` is omitted, the default slot can embed [Countdown](/en-US/countdown/).
 
 ```demo
-../example/demos/countdown.vue
+../example/demos/countdown.en-US.vue
 ```
 
 ## Customization and slots
 
 ### Prefix / Suffix
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `title` | Displayed-value title | Prefix / Suffix, Custom Value |
-| `suffix` | Value suffix | Prefix / Suffix, Custom Value |
-| `value` | Displayed value | Prefix / Suffix |
-| `prefix` | Value prefix | Prefix / Suffix |
-| `show-group-separator` | Whether to show the group separator | Prefix / Suffix |
-| `precision` | Decimal places (number mode) | Prefix / Suffix |
-<!-- demo-config-notes:end -->
-
 
 Add a unit, currency symbol, or trend with `prefix` / `suffix` or the same-named slots.
 
 ```demo
-../example/demos/prefix-suffix.vue
+../example/demos/prefix-suffix.en-US.vue
 ```
 
 ### Custom Value
@@ -95,12 +71,12 @@ Add a unit, currency symbol, or trend with `prefix` / `suffix` or the same-named
 When `value` is omitted, the default slot can render custom content such as `CountTo`.
 
 ```demo
-../example/demos/custom-value.vue
+../example/demos/custom-value.en-US.vue
 ```
 
-## Animation duration boundaries
+## Animation configuration and lifecycle
 
-Duration is finite nonnegative milliseconds. Zero reaches the target on the next frame. Negative, NaN and infinite values produce development prop diagnostics and safely behave as zero without continuing to request frames. Pausing or unmounting before that frame cancels completion. Changing animation-duration replays enabled numeric animation according to the existing rules.
+With `start=true`, dynamically enabling `animation` or changing the numeric target, `valueFrom` or `animationDuration` replays from the currently configured start. Formatting-only changes, such as precision or separators, do not replay. Disabling `animation` or switching to string/date immediately shows the target and stops frames. `start=false` pauses the current number; explicitly returning to `true` replays. Configuration changes while paused prepare a new start without scheduling frames. KeepAlive deactivation pauses; activation resumes unchanged configuration or resynchronizes changed configuration. Unmount releases frames.
 
 ## API
 
@@ -137,15 +113,11 @@ Duration is finite nonnegative milliseconds. Zero reaches the target on the next
 | `suffix` | Suffix | `-` |
 | `extra` | Extra content | `-` |
 
-## Usage notes
+## Types
 
-
-
-Placeholder text updates when the default slot appears/disappears. Animation pauses on unmount/KeepAlive deactivation.
-
-### Animation configuration and lifecycle
-
-With `start=true`, dynamically enabling `animation` or changing the numeric target, `valueFrom` or `animationDuration` replays from the currently configured start. Formatting-only changes, such as precision or separators, do not replay. Disabling `animation` or switching to string/date immediately shows the target and stops frames. `start=false` pauses the current number; explicitly returning to `true` replays. Configuration changes while paused prepare a new start without scheduling frames. KeepAlive deactivation pauses; activation resumes unchanged configuration or resynchronizes changed configuration. Unmount releases frames.
+```ts
+import { Statistic, type StatisticProps, type StatisticInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

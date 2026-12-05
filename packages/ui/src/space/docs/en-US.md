@@ -1,10 +1,6 @@
 # Space
 
-### Intro
-
-The component library provides a layout component,
-`<mp-space>`,
-so that you can do flex layout more efficiently.
+Add spacing between adjacent items in a row or column.
 
 ## Basic examples
 
@@ -18,21 +14,15 @@ so that you can do flex layout more efficiently.
 
 ### Space Size
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `wrap` | Whether to exceed the line break | Space Size, xs / sm / md / lg / xl |
-| `size` | Gap: `xs`/`sm`/`md`/`lg`/`xl` or [rowGap, columnGap], supporting CSS lengths | Space Size, xs / sm / md / lg / xl |
-<!-- demo-config-notes:end -->
-
+Use `:size="12"` for equal spacing, or `:size="[8, 24]"` for an 8px row gap and a 24px column gap. Switching direction keeps those gaps on the same axes.
 
 ```demo
 ../example/demos/en-US/space.vue
 ```
 
 ### xs / sm / md / lg / xl
+
+The default row × column gaps in pixels are xs 4×4, sm 8×6, md 12×8, lg 16×12 and xl 24×16.
 
 ```demo
 ../example/demos/en-US/demo-8.vue
@@ -42,24 +32,13 @@ so that you can do flex layout more efficiently.
 
 ### Vertical
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `size` | Gap: `xs`/`sm`/`md`/`lg`/`xl` or [rowGap, columnGap], supporting CSS lengths | Vertical, Main-axis alignment comparison, Explicit Wrapping |
-| `justify` | Main axis arrangement, Can be set to `flex-start` `flex-end` `center` `space-around` `space-between` `space-evenly` | Main-axis alignment comparison, Space Around, Layout and alignment |
-| `direction` | Row/column order of children, default row; column stacks them vertically. Does not use horizontal/vertical values | Vertical, Layout and alignment |
-| `wrap` | Whether to exceed the line break | Explicit Wrapping, Layout and alignment |
-| `align` | Cross-axis alignment: `stretch`/`center`/`flex-start`/`flex-end`/`baseline`. Omitted values follow `direction`: `row` → `center`, `column` → `stretch` | Layout and alignment |
-<!-- demo-config-notes:end -->
-
-
 ```demo
 ../example/demos/en-US/vertical.vue
 ```
 
 ### Main-axis alignment comparison
+
+Inherits the nearest native `dir`. `direction="row"` follows reading order; `column` remains top to bottom. justify/align flex-start and flex-end follow their respective flex axes. `size=[rowGap,columnGap]` always describes row and `column` gaps without swapping in RTL. Wrapping and split slots follow content order. Direction changes do not reverse data or recreate children with stable keys.
 
 Compare end, center and space-between alignment while observing how remaining space is allocated.
 
@@ -84,28 +63,17 @@ Compare end, center and space-between alignment while observing how remaining sp
 Use this example for space. Adjust direction, cross-axis alignment, main-axis distribution and compare the component with the same data. Keep the content unchanged while comparing the available settings.
 
 ```demo
-../example/demos/layout-lab.vue
+../example/demos/en-US/layout-lab.vue
 ```
 
 ## Interaction and control
 
 ### Interactive layout
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `wrap` | Whether to exceed the line break | Interactive layout |
-| `size` | Gap: `xs`/`sm`/`md`/`lg`/`xl` or [rowGap, columnGap], supporting CSS lengths | Interactive layout |
-| `direction` | Row/column order of children, default row; column stacks them vertically. Does not use horizontal/vertical values | Interactive layout |
-<!-- demo-config-notes:end -->
-
-
 Toggle direction, column gap and wrapping, or add/remove items. Row gap stays 8px; column gap switches between 8px and 24px. Direction does not swap these geometric axes. The narrow preview scrolls horizontally without wrapping.
 
 ```demo
-../example/demos/interactive-layout.vue
+../example/demos/en-US/interactive-layout.vue
 ```
 
 ## Separators and wrapping
@@ -115,36 +83,21 @@ Toggle direction, column gap and wrapping, or add/remove items. Row gap stays 8p
 Change wrapping, direction and order after typing a draft. A separator stays with its preceding item and may appear at a line end.
 
 ```demo
-../example/demos/split-wrapping.vue
+../example/demos/en-US/split-wrapping.vue
 ```
 
-## Reading direction
-
-Inherits the nearest native `dir`. `direction="row"` follows reading order; `column` remains top to bottom. justify/align flex-start and flex-end follow their respective flex axes. `size=[rowGap,columnGap]` always describes row and `column` gaps without swapping in RTL. Wrapping and split slots follow content order. Direction changes do not reverse data or recreate children with stable keys.
-
 ## API
-
-### Children and size boundaries
-
-Reordering keyed Fragment groups preserves local child identity. Whitespace, empty text, comments and empty Fragments do not generate spacing items. Meaningful text, numeric zero and empty elements are retained. Empty split content does not produce separators.
-
-With wrap and split, a separator follows the previous item and may appear at a line end; hiding separators at every line boundary is not guaranteed. An item wider than its available line may still overflow. Without wrap, existing Flex gap and justify allocation remain. Layout switches do not recreate content nodes.
-
-block switches the container between flex and inline-flex. align=stretch stretches the internal item wrapper without guaranteeing that its control fills it. Use the child control's block or width:100% when needed.
-
-Invalid size shapes, negative/nonfinite numbers and arrays other than pairs fall back to md with development diagnostics. Array entries are lengths and do not accept preset names. CSS var/calc expressions remain supported; the browser handles syntax and resolved lengths.
-
 
 ### Space Props
 
 | Prop | Description | Type | Default |
 | ------------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------ |
-| `direction` | Row/column order of children, default row; column stacks them vertically. Does not use horizontal/vertical values | _string_ | `row` |
+| `direction` | Lay items out in a row or column | _string_ | `row` |
 | `justify` | Main axis arrangement, Can be set to `flex-start` `flex-end` `center` `space-around` `space-between` `space-evenly` | _string_ | `flex-start` |
 | `align` | Cross-axis alignment: `stretch`/`center`/`flex-start`/`flex-end`/`baseline`. Omitted values follow `direction`: `row` → `center`, `column` → `stretch` | _string_ | `-` |
-| `size` | Gap: `xs`/`sm`/`md`/`lg`/`xl` or [rowGap, columnGap], supporting CSS lengths | _string \| number \| [string \| number, string \| number]_ | `md` |
-| `wrap` | Whether to exceed the line break | _boolean_ | `false` |
-| `block` | Use flex instead of inline-flex | _boolean_ | `true` |
+| `size` | Preset, length or `[rowGap, columnGap]`. Numbers are pixels. Each array entry is a length. | _string \| number \| [string \| number, string \| number]_ | `md` |
+| `wrap` | Wrap items when space runs out | _boolean_ | `false` |
+| `block` | Fill the available width. Set to false for inline layout. | _boolean_ | `true` |
 
 ### Space Slots
 
@@ -156,7 +109,7 @@ Invalid size shapes, negative/nonfinite numbers and arrays other than pairs fall
 ## Types
 
 ```ts
-import type { SpaceProps, SpaceSize, SpaceDirection, SpaceAlign, SpaceJustify, SpaceInternalSize, SpaceInstance } from '@maple-design/ui-vue'
+import { Space, type SpaceProps, type SpaceInstance } from '@maple-design/ui-vue'
 ```
 
 ## CSS Variables

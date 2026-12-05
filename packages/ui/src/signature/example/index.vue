@@ -6,6 +6,7 @@ import CustomStyleDemo from './demos/custom-style.vue'
 import BasicUsageDemoEn from './demos/en-US/basic-usage.vue'
 import CustomStyleDemoEn from './demos/en-US/custom-style.vue'
 import SessionLifecycleDemo from './demos/session-lifecycle.vue'
+import SessionLifecycleDemoEnglish from './demos/session-lifecycle.en-US.vue'
 
 onThemeChange()
 </script>
@@ -38,6 +39,6 @@ onThemeChange()
 
   <section data-demo="session-lifecycle">
     <app-type>{{ english ? 'Writing session cancellation' : '书写会话取消' }}</app-type>
-    <SessionLifecycleDemo />
+    <component :is="english ? SessionLifecycleDemoEnglish : SessionLifecycleDemo" />
   </section>
 </template>

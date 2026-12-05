@@ -1,7 +1,5 @@
 # Paper
 
-### Intro
-
 An easier container using elevation and water effects.
 
 ## Basic examples
@@ -15,19 +13,6 @@ An easier container using elevation and water effects.
 ## Content and presentation
 
 ### Borders and corner radii
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `bordered` | Show a border independently of elevation | Borders and corner radii |
-| `width` | Width | Borders and corner radii |
-| `height` | Surface height | Borders and corner radii |
-| `elevation` | false disables; true uses level 2; numeric levels 0–24 | Borders and corner radii |
-| `round` | 50% radius; a circle only with equal width and height | Borders and corner radii |
-| `radius` | Explicit radius, taking priority over round | Borders and corner radii |
-<!-- demo-config-notes:end -->
 
 
 Compare borders, fully rounded corners and explicit radii independently of live updates and ripple interaction.
@@ -44,28 +29,17 @@ Compare borders, fully rounded corners and explicit radii independently of live 
 Paper is a low-level surface, not a structured Card. It has no variant/status and no default padding. Borders and elevation are independent. Use it for custom panels, form sections or the surface inside a popup; positioning, focus and button semantics remain outside Paper.
 
 ```demo
-../example/demos/slot.vue
+../example/demos/slot.en-US.vue
 ```
 
 ## Interaction and control
 
 ### Live properties
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `elevation` | false disables; true uses level 2; numeric levels 0–24 | Live properties, Ripple Effect |
-| `width` | Width | Live properties, Ripple Effect |
-| `height` | Surface height | Live properties, Ripple Effect |
-| `bordered` | Show a border independently of elevation | Live properties |
-| `round` | 50% radius; a circle only with equal width and height | Live properties |
-| `radius` | Explicit radius, taking priority over round | Live properties |
-<!-- demo-config-notes:end -->
-
 
 Border and shadow are independent. An explicit radius overrides round. The inner native button provides keyboard semantics; its click bubbles to Paper and updates parent-owned feedback.
+
+Use radius and elevation to adjust the surface. Its default background follows the theme.
 
 ```demo
 ../example/demos/live-properties.vue
@@ -113,19 +87,15 @@ click only notifies with the original MouseEvent, including bubbling clicks from
 ## Types
 
 ```ts
+import { Paper, type PaperProps, type PaperInstance } from '@maple-design/ui-vue'
+```
+
+```ts
 import Paper, { Paper as NamedPaper } from '@maple-design/ui-vue/paper'
 import type { PaperProps, PaperInstance } from '@maple-design/ui-vue'
 import type { PaperProps as SubPaperProps } from '@maple-design/ui-vue/paper'
 const surface: PaperProps = { onClick: (event: MouseEvent) => event.preventDefault() }
 ```
-
-## Usage notes
-
-
-
-The default background uses the theme surface color without a pointer cursor. Customize appearance through size, radius, elevation and ripple props.
-
-Built-in motion respects `prefers-reduced-motion: reduce`, keeping content and state feedback while disabling decorative animations. Adapt custom animations to that preference in your application.
 
 ## CSS Variables
 

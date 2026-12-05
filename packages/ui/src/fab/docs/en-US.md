@@ -1,7 +1,5 @@
 # Fab
 
-### Intro
-
 The floating action button component, press to display a group of action buttons.
 
 The live preview starts expanded. Actions show a Message and collapse the menu. Changing direction moves the button to a compatible edge. Use click on touch devices; hover is intended for a mouse.
@@ -14,49 +12,30 @@ The preview and button remain visible when toggling dragging. Switching it off s
 
 ### Basic Usage
 
+When importing on demand, also import `@maple-design/ui-vue/fab/style`, or use the full stylesheet `@maple-design/ui-vue/style`.
+
 ```demo
-../example/demos/basic.vue
+../example/demos/basic.en-US.vue
 ```
 
 ## Appearance and states
 
 ### Theme Color Button
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `fixed` | Whether to use fixed positioning, set to `false` to enable absolute positioning (absolute positioning prohibited from dragging) | Theme Color Button, Disabled |
-| `popup-container` | element to which the component mounts | Theme Color Button, Disabled |
-| `status` | Semantic status, optional values are `default` `primary` `secondary` `tertiary` `info` `success` `warning` `danger` | Theme Color Button, Disabled |
-| `disabled` | Whether disabled | Disabled |
-<!-- demo-config-notes:end -->
-
 
 ```demo
-../example/demos/status.vue
+../example/demos/status.en-US.vue
 ```
 
 ### Disabled
 
 ```demo
-../example/demos/disabled.vue
+../example/demos/disabled.en-US.vue
 ```
 
 ## Appearance and positioning
 
 ### Trigger Position
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `fixed` | Whether to use fixed positioning, set to `false` to enable absolute positioning (absolute positioning prohibited from dragging) | Trigger Position |
-| `popup-container` | element to which the component mounts | Trigger Position |
-| `position` | Corner of the button itself within the screen or positioning container, default bottom-right. Corner values use vertical-first spelling | Trigger Position |
-<!-- demo-config-notes:end -->
 
 
 ```demo
@@ -66,19 +45,6 @@ The preview and button remain visible when toggling dragging. Switching it off s
 ## Actions and interaction
 
 ### Trigger Method
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `popup-container` | element to which the component mounts | Trigger Method, Action Menu Popup Direction, Drag |
-| `fixed` | Whether to use fixed positioning, set to `false` to enable absolute positioning (absolute positioning prohibited from dragging) | Trigger Method, Action Menu Popup Direction, Trigger Show/Hide |
-| `status` | Semantic status, optional values are `default` `primary` `secondary` `tertiary` `info` `success` `warning` `danger` | Trigger Method, Action Menu Popup Direction, Trigger Show/Hide |
-| `trigger` | Trigger: `click`/`hover` | Trigger Method |
-| `position` | Corner of the button itself within the screen or positioning container, default bottom-right. Corner values use vertical-first spelling | Action Menu Popup Direction |
-| `placement` | Action-menu placement relative to the button, default top; no automatic flipping. Does not change the button position | Action Menu Popup Direction |
-<!-- demo-config-notes:end -->
 
 
 ```demo
@@ -94,19 +60,19 @@ The preview and button remain visible when toggling dragging. Switching it off s
 ### Drag
 
 ```demo
-../example/demos/drag.vue
+../example/demos/drag.en-US.vue
 ```
 
 ### Trigger Show/Hide
 
 ```demo
-../example/demos/visibility.vue
+../example/demos/visibility.en-US.vue
 ```
 
 ### Action Menu Expand/Collapse
 
 ```demo
-../example/demos/controlled.vue
+../example/demos/controlled.en-US.vue
 ```
 
 ### Custom Trigger
@@ -124,12 +90,6 @@ The default icon button has a localized name; pass `aria-label` or `aria-labelle
 Hover mode supports Enter/Space on the trigger. It stays open while focus remains on the trigger or actions after the pointer leaves, and closes when both pointer and focus leave. Escape requests close and returns focus to the trigger when focus was in the actions. Action clicks do not close automatically; control `v-model:open` in the application when desired.
 
 `open` and `close` are interaction requests which a controlled parent may reject. External model changes and disabling do not necessarily emit matching request events. `opened`/`closed` receive the action element after the animation. Position and placement use physical sides without automatic flipping; `FabDrag` is a boolean or an object with `axis`, `attraction`, and `boundary`.
-
-## Usage notes
-
-### Configuration
-
-When importing on demand, also import `@maple-design/ui-vue/fab/style`, or use the full stylesheet `@maple-design/ui-vue/style`.
 
 ## API
 
@@ -179,6 +139,12 @@ When importing on demand, also import `@maple-design/ui-vue/fab/style`, or use t
 | --- | --- | --- |
 | `default` | Action menu | `-` |
 | `trigger` | Trigger | `{ open: boolean, triggerProps: FabTriggerProps }` |
+
+## Types
+
+```ts
+import { Fab, type FabProps, type FabInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

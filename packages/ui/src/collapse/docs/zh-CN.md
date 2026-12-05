@@ -26,18 +26,6 @@
 
 ### 嵌套面板
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `default-value` | 非受控初始展开面板 | 嵌套面板、展开图标位置 |
-| `destroy-on-hide` | 是否在隐藏时销毁内容 | 嵌套面板 |
-| `offset` | 展开面板是否显示间距 | 展开间距 |
-| `expand-icon-position` | 展开图标在标题区域的 left 或 right 位置，默认 left；不控制内容展开方向 | 展开图标位置 |
-| `show-expand-icon` | 是否显示展开图标；未设置时由子项决定 | 展开图标位置 |
-<!-- demo-config-notes:end -->
-
 面板多层嵌套。
 
 ```demo
@@ -56,6 +44,8 @@
 
 通过 `expand-icon-position` 属性设置展开图标的位置。
 
+继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。标题文字与扩展内容继承阅读方向，展开状态不因切换方向改变。expand-icon-position 的 left/right 始终表示物理侧，不改为逻辑起止；自定义展开图形不额外镜像。
+
 ```demo
 ../example/demos/icon-position.vue
 ```
@@ -63,18 +53,6 @@
 ## 内容与展示
 
 ### 手风琴模式
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `default-value` | 非受控初始展开面板 | 手风琴模式、边框与分隔线、展开图标 |
-| `accordion` | 手风琴模式，同时最多展开一项 | 手风琴模式 |
-| `bordered` | 是否显示边框 | 边框与分隔线 |
-| `divider` | 是否显示面板分割线 | 边框与分隔线 |
-| `destroy-on-hide` | 是否在隐藏时销毁内容 | 隐藏时销毁 |
-<!-- demo-config-notes:end -->
 
 通过 `accordion` 开启手风琴模式，同时只能打开一个面板。手风琴模式下 `modelValue` 仍为数组，最多包含一项。
 
@@ -131,15 +109,6 @@
 
 ### 自定义样式
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `default-value` | 非受控初始展开面板 | 自定义样式 |
-| `bordered` | 是否显示边框 | 自定义样式 |
-<!-- demo-config-notes:end -->
-
 自定义面板样式。
 
 ```demo
@@ -155,10 +124,6 @@
 ```demo
 ../example/demos/toggle-all.vue
 ```
-
-## 阅读方向
-
-继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。标题文字与扩展内容继承阅读方向，展开状态不因切换方向改变。expand-icon-position 的 left/right 始终表示物理侧，不改为逻辑起止；自定义展开图形不额外镜像。
 
 ## API
 
@@ -230,6 +195,17 @@
 | default | 面板内容 | `—` |
 
 ## Types
+
+```ts
+import {
+  Collapse,
+  CollapseItem,
+  type CollapseProps,
+  type CollapseInstance,
+  type CollapseItemProps,
+  type CollapseItemInstance,
+} from '@maple-design/ui-vue'
+```
 
 ### CollapseToggleAllOptions
 

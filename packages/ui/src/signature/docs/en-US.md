@@ -1,7 +1,5 @@
 # Signature
 
-### Intro
-
 Signature component based on `Canvas`.
 
 ## Basic examples
@@ -33,7 +31,7 @@ A stroke belongs to its initiating single touch identifier. Extra contacts do no
 `end` means interaction ended, including cancellation; it is not a save/validation task. Cancellation retains already drawn ink, while explicit reset clears it before notifying `end`. Ordinary event handler return Promises are not awaited. The demo schedules business-owned reset/pause from a start notification and clears its timer when the session ends; it does not dispatch fake browser cancellation events. See the size and export contract below.
 
 ```demo
-../example/demos/session-lifecycle.vue
+../example/demos/session-lifecycle.en-US.vue
 ```
 
 ## Drawing and export boundaries
@@ -68,6 +66,12 @@ PNG keeps transparency. JPEG uses a white background, so white ink may be invisi
 | --- | --- | --- | --- |
 | `reset` | Reset canvas | `-` | `-` |
 | `confirm` | Return an image data URL; empty canvas returns an empty string, and an unmounted canvas returns undefined | `-` | `string \| undefined` |
+
+## Types
+
+```ts
+import { Signature, type SignatureProps, type SignatureInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

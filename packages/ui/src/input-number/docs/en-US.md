@@ -1,7 +1,6 @@
 # InputNumber
 
 
-
 Long-press stepping stops on release, cancellation, deactivation or unmounting. Starting a new hold replaces the previous one. Reactivation requires a new gesture instead of resuming an old hold. CSS motion variables do not control the repeat cadence.
 
 InputNumber edits and commits numeric values.
@@ -16,10 +15,6 @@ InputNumber edits and commits numeric values.
 
 Native inputs always use `autocomplete="off"`; native attribute bags cannot enable autofill.
 
-## Reading direction
-
-The numeric input inherits its source `dir`; step buttons follow reading order. Values, precision and vertical keys retain their meaning: ArrowUp increases and ArrowDown decreases. Neither values nor display strings are reversed.
-
 ## Basic examples
 
 ### Basic states
@@ -32,26 +27,11 @@ The numeric input inherits its source `dir`; step buttons follow reading order. 
 
 ### Appearance combinations
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| ------------- | --------------------------- | ------------------------------------ |
-| `size` | All five sizes implemented; inheritable | Form control size comparison, Sizes and variants |
-| `variant` | Field variant; inherits InputGroup | Form control size comparison, Sizes and variants |
-| `placeholder` | Placeholder | Form control size comparison, Sizes and variants |
-| `min` | Minimum | Appearance combinations |
-| `max` | Maximum | Appearance combinations |
-| `disabled` | Disabled; inherits when omitted | Form control size comparison |
-
-<!-- demo-config-notes:end -->
-
 
 Use this example for quantities and numeric limits. Adjust variant, size and compare the component with the same data. Keep the content unchanged while comparing the available settings.
 
 ```demo
-../example/demos/appearance-lab.vue
+../example/demos/appearance-lab.en-US.vue
 ```
 
 ### Form control size comparison
@@ -59,10 +39,14 @@ Use this example for quantities and numeric limits. Adjust variant, size and com
 Compare Input, Button, Select, date/time fields and other single-line controls at the same size. Field variants share the height scale; Button uses outline here. DatePicker/TimePicker are panels; this example uses Date/Time fields. The example includes selected and clearable values, removable tags and long multiple selections. Select/Cascader keep the same size height with tag-nowrap. Long tag text uses ellipsis while removal icons remain available; tags scroll horizontally while clear and arrow controls stay outside the scrolling area. Hover, focus or tap truncated tag text to read its full content; dismiss with an outside click or Escape without changing the selected value. Restore values after clearing to repeat the comparison. Multiline text and wrapping multiple selections can grow with content.
 
 ```demo
-../../field-decorator/example/demos/control-sizes.vue
+../../field-decorator/example/demos/control-sizes.en-US.vue
 ```
 
 ### Control layouts
+
+The numeric input inherits its source `dir`; step buttons follow reading order. Values, precision and vertical keys retain their meaning: ArrowUp increases and ArrowDown decreases. Neither values nor display strings are reversed.
+
+IME composition preserves the native text being entered; external model updates do not replace it before completion. Existing formatting and controlled-owner acceptance apply afterward. Queued restoration from an earlier input cannot replace a later edit's text or caret. Numeric updates still follow model-event, with unchanged blur/Enter commit timing.
 
 ```demo
 ../example/demos/en-US/field-modes.vue
@@ -78,24 +62,8 @@ Compare Input, Button, Select, date/time fields and other single-line controls a
 
 ### Quantity controls and commit guards
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| ----------- | ---------------------------- | -------------------------------------------------- |
-| `clearable` | Allow clearing an editable field | Quantity controls and commit guards, Formatting and slots, Small steps and boundaries |
-| `mode` | Step-button layout | Quantity controls and commit guards, Formatting and slots |
-| `min` | Minimum | Quantity controls and commit guards, Small steps and boundaries |
-| `max` | Maximum | Quantity controls and commit guards, Small steps and boundaries |
-| `step` | Positive finite step; scientific notation supported | Quantity controls and commit guards, Small steps and boundaries |
-| `formatter` | Display formatting only; does not change the number | Formatting and slots, Small steps and boundaries |
-
-<!-- demo-config-notes:end -->
-
 
 `disable-input` prevents typing and clearing while keeping buttons and arrow keys usable. `disable-increment` / `disable-decrement` block one direction; `increment-button` / `decrement-button` control visibility and also block the hidden direction on the keyboard. `press=false` disables repeat.
-
 
 
 `step(value, direction, event)` reports accepted changes only, with direction plus or minus. No event is emitted for rejected, blocked, hidden-direction or boundary operations, or external updates.
@@ -137,21 +105,6 @@ Configure empty-values and empty-value when an API uses -1 for missing data. Ini
 
 ### Interaction states
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| ----------- | ----------------------------- | -------------------------- |
-| `disabled` | Disabled; inherits when omitted | Interaction states, Form inheritance |
-| `readonly` | Read-only; allows focus/copy but no mutations | Interaction states, Form inheritance |
-| `clearable` | Allow clearing an editable field | Controlled values and events, Form inheritance |
-| `min` | Minimum | Interaction states |
-| `max` | Maximum | Interaction states |
-| `error` | Error state; inherits FormItem when omitted | Interaction states |
-
-<!-- demo-config-notes:end -->
-
 
 Use this example for quantities and numeric limits. Adjust disabled, read-only, error feedback and compare the component with the same data. The controls remain available to restore editing; error appearance alone does not run validation.
 
@@ -171,25 +124,9 @@ Use this example for quantities and numeric limits. Adjust disabled, read-only, 
 ../example/demos/en-US/form-inheritance.vue
 ```
 
-### Shared field loading
+## Editing and confirmation
 
-`loading` displays the shared field indicator. `loading-mode` is `default` (indicator) or `line` (an indeterminate bottom line); it defaults to `default`. Rendering belongs to FieldDecorator. Loading does not implicitly disable editing or change readonly. Set those states separately.
-
-## Composition input
-
-IME composition preserves the native text being entered; external model updates do not replace it before completion. Existing formatting and controlled-owner acceptance apply afterward. Queued restoration from an earlier input cannot replace a later edit's text or caret. Numeric updates still follow model-event, with unchanged blur/Enter commit timing.
-
-## Usage notes
-
-### Editing and confirmation
-
-This component supports `edit-mode` with field > FormItem > Form precedence. When unset, it defaults to `direct` and preserves `direct` editing. Supported values: `direct / popup`. Non-direct modes open the editor through the field value trigger and keep one draft; v-model updates only after confirmation. Cancel, reset or enabling readPretty discards the draft.
-
-Maple uses edit-mode="popup" to open the editor when the value area is clicked; direct edits immediately. readPretty is a reading-only setting, independent of readonly and disabled.
-
-
-
-`read-pretty` is an independent boolean alongside `readonly` and `disabled`. It inherits from field to FormItem to Form; explicit `false` overrides the parent. The default is `false`. Reading mode renders no editor.
+Set `edit-mode` on the field, FormItem or Form, in that order of precedence. The default is `direct`. Confirm to save a draft or cancel to keep the original value.
 
 `--mp-field-caret-color` defaults to `currentColor` and sets shared caret color. `--mp-input-number-caret-color` overrides this component, default `var(--mp-field-caret-color)`.
 
@@ -200,17 +137,6 @@ Deferred `change` preserves the real confirmation event when available (for exam
 Public focus/blur methods are callable from initial mount. Focus opens an editable deferred editor and targets it after readiness; disabled, readonly, or reading fields do not open. Blur only blurs the current target without reopening. Stored methods never bind an old editor; closure, mode changes, deactivation, or unmount cancel queued calls.
 
 ## API
-
-### Empty values and reading placeholders
-
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en-US/emptyValues/).
-
-| Prop | Type | Default and scope |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | Field > FormItem > Form > component-family default; replaces the whole list |
-| empty-text | string | Field > FormItem > Form > '-'; explicit '' is valid |
-
-These props belong to field presentation; pure panels do not gain reading mode. Form and FormItem provide inherited settings. The existing empty-value type and clear fallback remain component-specific.
 
 ### Clear output
 
@@ -249,14 +175,14 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | readonly | Whether readonly | `boolean` | `false` |
 | edit-mode | Editor mode; inherits FormItem/Form | `direct / popup` | `undefined` |
 | read-pretty | Reading presentation; inherits FormItem/Form | `boolean` | `undefined` |
-| empty-values | Empty-value recognition set; an explicit set replaces inherited values | `readonly unknown[]` | Inherited component-family policy |
+| empty-values | Empty-value recognition set; an explicit set replaces inherited values. [Empty value rules](/en-US/emptyValues/) | `readonly unknown[]` | Inherited component-family policy |
 | empty-text | Empty reading text, inherited from FormItem/Form | `string` | `'-'` |
 | before-commit | Direct commit and deferred save approval: (payload, done, context) | `BeforeFieldCommit` | `undefined` |
 | open | Controlled editor visibility in deferred modes | `boolean` | `undefined` |
 | default-open | Uncontrolled initial editor visibility; creation-only | `boolean` | `false` |
 | popup-container | Deferred editor portal target; false renders in place | `PopupContainer` | `undefined` |
 | loading | Manual loading presentation; remains editable | `boolean` | `false` |
-| loading-mode | Indicator layout | `default / line` | `default` |
+| loading-mode | Loading indicator style. Use default for the spinner or line for a progress line beneath the field. Loading does not implicitly disable editing or change readonly. Set those states separately. | `default / line` | `default` |
 
 Min may be finite or -Infinity; max may be finite or Infinity. Negative values and 0 are valid. Invalid individual bounds use Vue prop-validation diagnostics and fall back to their unbounded defaults. An inverted range diagnoses both bounds and becomes unbounded, without swapping values. Input commits, stepping, and ARIA share the effective bounds; clear markers still follow empty-value.
 
@@ -305,20 +231,7 @@ Approved clearing notifies **clear → input → update:modelValue → change**.
 ## Types
 
 ```ts
-import type {
-  InputNumberFormatter,
-  InputNumberInstance,
-  InputNumberMode,
-  InputNumberModelEvent,
-  InputNumberParser,
-  InputNumberEmits,
-  InputNumberSlots,
-  InputNumberExpose,
-  InputNumberInstance,
-  InputNumberProps,
-  InputNumberSize,
-  InputNumberVariant,
-} from '@maple-design/ui-vue'
+import { InputNumber, type InputNumberProps, type InputNumberInstance } from '@maple-design/ui-vue'
 ```
 
 ## CSS Variables

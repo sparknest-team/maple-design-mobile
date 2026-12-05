@@ -1,7 +1,5 @@
 # 索引栏
 
-### 介绍
-
 用于跳转到页面指定位置。
 
 ## 基础示例
@@ -79,6 +77,17 @@
 | `scrollTo` | 滚动到指定锚点 | `index: number \| string, options?: IndexBarScrollToOptions` | `-`    |
 
 ## Types
+
+```ts
+import {
+  IndexBar,
+  IndexAnchor,
+  type IndexBarProps,
+  type IndexBarInstance,
+  type IndexAnchorProps,
+  type IndexAnchorInstance,
+} from '@maple-design/ui-vue'
+```
 
 ### IndexBarScrollToOptions
 

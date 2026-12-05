@@ -8,10 +8,6 @@
 
 默认长度按 UTF-16 码元计算（emoji 通常占 2）；默认截断不会拆开有效的代理对，边界不足时舍去整个字符。若需按用户感知字符（字素簇）计数和裁剪，请配套提供 `word-length` 与 `word-slice`；自定义裁剪结果由业务负责。
 
-## 阅读方向
-
-多行输入继承来源 `dir`，文字默认按阅读起点对齐，计数按阅读终点排列。切换方向保留原生编辑器、焦点与选区，不交换原生光标或换行键。
-
 ## 基础示例
 
 ### 基础用法与值模型
@@ -20,6 +16,8 @@
 
 `v-model.trim` 遵循 Vue 模型事件规则：输入时的 `update:modelValue` 已去除首尾空白；`input` 仍通知经过长度归一化的原始文本。非受控输入可在编辑时保留空白，提交时归一化本地显示；提交不重复发布已通知的同一个模型值。受控显示始终由父级最终值决定，`change` 仍表示提交。
 
+使用输入法组合文字时保留正在输入的文本，组合完成前外部模型更新不替换这段文本。组合结束后再按原有格式化和受控接受规则处理；旧输入的排队回填不会改写后续编辑或组合的文本与光标。长度限制和修饰符按组合结束后的既有输入/提交时机处理。
+
 ```demo
 ../example/demos/demo-1.vue
 ```
@@ -27,21 +25,6 @@
 ## 外观与状态
 
 ### Hint
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置          | 作用                                     | 相关示例         |
-| ------------- | ---------------------------------------- | ---------------- |
-| `rows`        | 原生可见行数，仍受 min-height Token 约束 | Hint、尺寸、状态 |
-| `placeholder` | 占位提示文字                             | Hint、尺寸       |
-| `hint`        | 浮动提示；未设置时继承分组/库默认        | Hint             |
-| `size`        | `xs \\                                   | sm \\            | md \\     | lg \\ | xl` | 尺寸 |
-| `variant`     | `filled \\                               | outline \\       | standard` | 尺寸  |
-| `readonly`    | 是否只读                                 | 状态             |
-
-<!-- demo-config-notes:end -->
 
 ```demo
 ../example/demos/demo-3.vue
@@ -72,6 +55,8 @@
 
 </details>
 
+多行输入继承来源 `dir`，文字默认按阅读起点对齐，计数按阅读终点排列。切换方向保留原生编辑器、焦点与选区，不交换原生光标或换行键。
+
 ```demo
 ../example/demos/appearance-lab.vue
 ```
@@ -79,21 +64,6 @@
 ## 内容与展示
 
 ### 外边框与字数限制
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置              | 作用                                     | 相关示例         |
-| ----------------- | ---------------------------------------- | ---------------- |
-| `clearable`       | 是否允许清空                             | 外边框与字数限制 |
-| `max-length`      | 有限非负长度或 `{ length, errorOnly? }`；0 不限；非法值提示并回退不限 | 外边框与字数限制 |
-| `show-word-limit` | 是否显示字数统计                         | 外边框与字数限制 |
-| `placeholder`     | 占位提示文字                             | 外边框与字数限制 |
-| `resize`          | 是否允许纵向拖动调整尺寸                 | 外边框与字数限制 |
-| `rows`            | 原生可见行数，仍受 min-height Token 约束 | 外边框与字数限制 |
-
-<!-- demo-config-notes:end -->
 
 ```demo
 ../example/demos/demo-5.vue
@@ -105,22 +75,17 @@
 
 ### 交互状态切换
 
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置          | 作用                              | 相关示例       |
-| ------------- | --------------------------------- | -------------- |
-| `disabled`    | 是否禁用                          | 交互状态切换   |
-| `readonly`    | 是否只读                          | 交互状态切换   |
-| `error`       | 是否显示错误状态                  | 交互状态切换   |
-| `hint`        | 浮动提示；未设置时继承分组/库默认 | 主体与事件契约 |
-| `clearable`   | 是否允许清空                      | 主体与事件契约 |
-| `placeholder` | 占位提示文字                      | 主体与事件契约 |
-
-<!-- demo-config-notes:end -->
-
 适用于备注、说明等多行输入。调整禁用、只读、错误反馈，用相同数据观察变化。控制区始终可用，可以随时恢复编辑；错误外观本身不会触发表单校验。
+
+在弹窗中清空后，确认才会更新绑定值；取消会保留原值。
+
+编辑方式依次取字段、FormItem、Form 的 `edit-mode`，默认 `direct`。弹出编辑时，确认保存草稿，取消保留原值。
+
+FormItem 先校验候选值，失败时保持编辑；通过后再执行 before-commit 审批。审批参数与完成规则见上方属性说明。
+
+`open / default-open / update:open / open-change` 控制和通知编辑层开关；`#read="{ value, text }"` 定制阅读内容。集中示例见 Form。
+
+统一光标色通过 `--mp-field-caret-color` 设置（默认 `currentColor`）；本组件可用 `--mp-textarea-caret-color` 单独覆盖，默认 `var(--mp-field-caret-color)`。
 
 ```demo
 ../example/demos/state-lab.vue
@@ -142,10 +107,6 @@
 ../example/demos/body-contract.vue
 ```
 
-### 共享字段加载
-
-`loading` 控制共享字段加载状态；`loading-mode` 为 `default`（指示器）或 `line`（底部不定进度线），默认 `default`。渲染统一由 FieldDecorator 负责，不隐式改变 disabled/readonly；需要禁止编辑时单独设置。
-
 ## 值模型与交互
 
 ### 动态清空策略
@@ -156,13 +117,7 @@ empty-value 或其工厂函数变化会用于下一次清空；empty-values 变�
 ../example/demos/empty-policy.vue
 ```
 
-## 组合输入
-
-使用输入法组合文字时保留正在输入的文本，组合完成前外部模型更新不替换这段文本。组合结束后再按原有格式化和受控接受规则处理；旧输入的排队回填不会改写后续编辑或组合的文本与光标。长度限制和修饰符按组合结束后的既有输入/提交时机处理。
-
-## 使用说明
-
-### 尺寸与原生方法
+## 尺寸与原生方法
 
 size 支持 xs/sm/md/lg/xl 的 FieldDecorator 外壳密度；文本域高度/文字度量仍由 rows、auto-size 和 Textarea Token 控制。Cedar 默认允许手动 resize，Maple 默认关闭。继承 InputGroup 与 Form 状态，子项显式值优先；提供 focus(options?)、blur()、select() 和 textareaRef。
 
@@ -170,32 +125,7 @@ size 支持 xs/sm/md/lg/xl 的 FieldDecorator 外壳密度；文本域高度/文
 
 原生方法：`focus(options?: FocusOptions)`、`blur()`、`select()`；`textareaRef` 为原生元素。
 
-### 编辑与确认
-
-通过 `edit-mode` 配置编辑方式；未指定时依次继承 FormItem、Form，默认 `direct`。支持值：`direct / popup`。非 direct 编辑模式通过字段值入口打开编辑面板，并维护单份草稿；确认后才更新 v-model，取消、重置或启用 readPretty 时丢弃草稿。
-
-Maple 使用 edit-mode="popup" 点击值区域打开编辑面板；direct 直接编辑。 readPretty 为纯阅读属性，与 readonly、disabled 独立。
-
-FormItem 先校验候选值，失败时保持编辑；通过后再执行 before-commit 审批。审批参数与完成规则见上方属性说明。
-
-`open / default-open / update:open / open-change` 控制和通知编辑层开关；`#read="{ value, text }"` 定制阅读内容。集中示例见 Form。
-
-`read-pretty` 为独立布尔属性，与 `readonly`、`disabled` 同级；字段 > FormItem > Form 继承，显式 `false` 覆盖父级。默认 `false`。纯阅读不显示编辑器。
-
-统一光标色通过 `--mp-field-caret-color` 设置（默认 `currentColor`）；本组件可用 `--mp-textarea-caret-color` 单独覆盖，默认 `var(--mp-field-caret-color)`。
-
 ## API
-
-### 空值识别与阅读空文案
-
-`empty-values` 用于空值识别，`empty-value` 保留原清空输出；`empty-text` 仅在 `read-pretty` 空内容下展示，默认 `'-'`，字段 > FormItem > Form，自定义 read 插槽优先。显式配置 empty-values 后，内置 required 接入该策略，自定义校验仍收到原值。详见[统一说明](/zh-CN/emptyValues/)。
-
-| 参数         | 类型               | 缺省与范围                                            |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | 字段 > FormItem > Form > 组件族默认；完整覆盖，不合并 |
-| empty-text   | string             | 字段 > FormItem > Form > '-'；显式 '' 有效            |
-
-以上是字段展示层 API；纯面板不因此新增阅读模式。Form 与 FormItem 提供继承配置。empty-value 的现有类型与默认输出仍按该组件原 API 执行。
 
 ### Textarea Props
 
@@ -229,14 +159,14 @@ FormItem 先校验候选值，失败时保持编辑；通过后再执行 before-
 | auto-size | 自动高度；行高预算须为正有限数，且 minRows 不大于 maxRows；非法配置提示并关闭测量 | `boolean \| { minRows?: number; maxRows?: number }` | `false` |
 | edit-mode | 编辑模式；继承 FormItem/Form | `direct / popup` | `undefined` |
 | read-pretty | 纯阅读展示；继承 FormItem/Form | `boolean` | `undefined` |
-| empty-values | 空值识别集合；显式配置完整覆盖继承值 | `readonly unknown[]` | 继承组件族策略 |
+| empty-values | 空值识别集合；显式配置完整覆盖继承值。[空值规则](/zh-CN/emptyValues/) | `readonly unknown[]` | 继承组件族策略 |
 | empty-text | 纯阅读空值文案；继承 FormItem/Form | `string` | `'-'` |
 | before-commit | 延迟保存审批：(payload, done, context) | `BeforeFieldCommit` | `undefined` |
 | open | 延迟编辑层的受控打开状态 | `boolean` | `undefined` |
 | default-open | 非受控编辑层初始打开状态；仅创建时读取 | `boolean` | `false` |
 | popup-container | 延迟编辑层挂载目标；false 原地渲染 | `PopupContainer` | `undefined` |
 | loading | 手动加载展示；保持可编辑 | `boolean` | `false` |
-| loading-mode | 加载呈现布局 | `default / line` | `default` |
+| loading-mode | 加载指示器样式。default 显示指示器，line 在底部显示进度线。 需要禁止编辑时单独设置。 | `default / line` | `default` |
 
 `rows` 接受正整数或可转换为正整数的数字字符串；非法值由 Vue Prop 校验提示，并按未设置恢复原生默认行数。`auto-size` 的 minRows/maxRows 接受正有限行高倍数，包含小数；同时设置时 minRows 不大于 maxRows。非法对象关闭自动测量并清理旧计算样式，null 按未设置处理。
 
@@ -256,6 +186,8 @@ FormItem 先校验候选值，失败时保持编辑；通过后再执行 before-
 | focus | 原生输入获得焦点 | `event: FocusEvent` |
 | blur | 原生输入失去焦点 | `event: FocusEvent` |
 
+延迟编辑的 `change` 在有来源时保留真实确认事件，例如保存按钮事件；程序触发的编辑器接力没有 DOM 事件，第二个参数可缺省。事件 target 可能是确认控件，不保证是输入元素。`change` 只通知，不等待监听器返回的 Promise；异步审批请使用 `before-commit`。
+
 ### Textarea Slots
 
 | 插槽名 | 说明 | 参数 |
@@ -274,32 +206,13 @@ FormItem 先校验候选值，失败时保持编辑；通过后再执行 before-
 | select | 全选已挂载编辑器的文本 | `select(): void` |
 | textareaRef | 已挂载的原生文本域引用 | `HTMLTextAreaElement \| undefined` |
 
+公共 focus/blur 从首次挂载即可调用。focus 会打开可编辑的延迟编辑器，等待其就绪后定位；禁用、只读或纯阅读时不因此打开。blur 只失焦当前目标，不重新打开。保存的方法不会绑定旧编辑器，关闭、切换模式、停用或卸载会取消排队调用。
+
 ## Types
 
 ```ts
-import type {
-  TextareaEmits,
-  TextareaSlots,
-  TextareaExpose,
-  TextareaInstance,
-  TextareaAutoSize,
-  TextareaMaxLength,
-  TextareaProps,
-  TextareaVariant,
-  WordLength,
-  WordSlice,
-} from '@maple-design/ui-vue'
+import { Textarea, type TextareaProps, type TextareaInstance } from '@maple-design/ui-vue'
 ```
-
-## 配置清空后的值
-
-`empty-value` 指定当前组件已有清空动作的输出；省略时采用该组件默认返回。具体类型以组件 API 为准。它不改变 empty-values 的识别规则，也不改变 Form reset 的初始值。
-
-`empty-value` 可显式设为 `null`（或 `() => null`），清空时原样提交 null；省略时保留组件原默认值。界面把 null 显示为空，不会把普通输入的空字符串自动转成 null。支持弹出编辑的字段中，清空先修改草稿，确认后提交，取消则保留原值。
-
-延迟编辑的 `change` 在有来源时保留真实确认事件，例如保存按钮事件；程序触发的编辑器接力没有 DOM 事件，第二个参数可缺省。事件 target 可能是确认控件，不保证是输入元素。`change` 只通知，不等待监听器返回的 Promise；异步审批请使用 `before-commit`。
-
-公共 focus/blur 从首次挂载即可调用。focus 会打开可编辑的延迟编辑器，等待其就绪后定位；禁用、只读或纯阅读时不因此打开。blur 只失焦当前目标，不重新打开。保存的方法不会绑定旧编辑器，关闭、切换模式、停用或卸载会取消排队调用。
 
 ## CSS Variables
 

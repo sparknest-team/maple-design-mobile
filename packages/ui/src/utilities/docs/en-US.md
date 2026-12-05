@@ -1,7 +1,5 @@
 # Utilities Overview
 
-### Intro
-
 Maple / Cedar share utility structure; **class names must use library prefixes** (`mp-` / `c-`), variables `--mp-*` / `--c-*`.  
 No unprefixed aliases and no backward-compat shims.
 

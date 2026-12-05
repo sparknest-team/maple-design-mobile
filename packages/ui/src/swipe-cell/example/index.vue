@@ -1,8 +1,13 @@
 <script setup>
+import { demoEnglish } from '@maple-design/cli-vue/demo-language'
 import BasicDemo from './demos/basic.vue'
+import BasicDemoEnglish from './demos/basic.en-US.vue'
 import BeforeCloseDemo from './demos/before-close.vue'
+import BeforeCloseDemoEnglish from './demos/before-close.en-US.vue'
 import BothSidesDemo from './demos/both-sides.vue'
+import BothSidesDemoEnglish from './demos/both-sides.en-US.vue'
 import ExplicitLoadingDemo from './demos/loading.vue'
+import ExplicitLoadingDemoEnglish from './demos/loading.en-US.vue'
 </script>
 
 <template>
@@ -12,7 +17,7 @@ import ExplicitLoadingDemo from './demos/loading.vue'
   </h2>
 
   <section data-demo="basic">
-    <BasicDemo />
+    <component :is="demoEnglish ? BasicDemoEnglish : BasicDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="directions-and-actions">
@@ -21,7 +26,7 @@ import ExplicitLoadingDemo from './demos/loading.vue'
   </h2>
 
   <section data-demo="both-sides">
-    <BothSidesDemo />
+    <component :is="demoEnglish ? BothSidesDemoEnglish : BothSidesDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="async-closing-control">
@@ -30,7 +35,7 @@ import ExplicitLoadingDemo from './demos/loading.vue'
   </h2>
 
   <section data-demo="before-close">
-    <BeforeCloseDemo />
+    <component :is="demoEnglish ? BeforeCloseDemoEnglish : BeforeCloseDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="loading-and-waiting">
@@ -40,6 +45,6 @@ import ExplicitLoadingDemo from './demos/loading.vue'
 
   <section data-demo="loading">
     <h3>受控加载 / Controlled loading</h3>
-    <ExplicitLoadingDemo />
+    <component :is="demoEnglish ? ExplicitLoadingDemoEnglish : ExplicitLoadingDemo" />
   </section>
 </template>

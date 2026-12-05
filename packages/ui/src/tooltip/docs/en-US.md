@@ -9,7 +9,7 @@ Provides a short description for a control, icon, or truncated text. It responds
 ### Basic usage
 
 ```demo
-../example/demos/basic-usage.vue
+../example/demos/basic-usage.en-US.vue
 ```
 
 ## Appearance and states
@@ -32,23 +32,12 @@ Use this example for supplementary descriptions on hover. Adjust status, size an
 </details>
 
 ```demo
-../example/demos/appearance-lab.vue
+../example/demos/appearance-lab.en-US.vue
 ```
 
 ## Layout and arrangement
 
 ### Placement, offset and trigger
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `content` | Hint content | Placement, offset and trigger |
-| `placement` | Preferred popup side relative to the trigger, default top. With the default auto-fit-position enabled, Trigger may flip and constrain it to the viewport when space is limited; this is not a fixed final position | Placement, offset and trigger |
-| `popup-translate` | Additional screen-axis translation | Placement, offset and trigger |
-| `trigger` | Interaction | Placement, offset and trigger |
-<!-- demo-config-notes:end -->
 
 
 ```demo
@@ -56,56 +45,40 @@ Use this example for supplementary descriptions on hover. Adjust status, size an
 ```
 
 ```demo
-../example/demos/offset.vue
+../example/demos/offset.en-US.vue
 ```
 
 ```demo
-../example/demos/trigger.vue
+../example/demos/trigger.en-US.vue
 ```
 
 ## Content and presentation
 
 ### Content, status and color
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `content` | Hint content | Content, status and color, Events and disabled state |
-| `color` | Background color | Content, status and color |
-| `text-color` | Custom text color | Content, status and color |
-| `disabled` | Prevent opening | Events and disabled state |
-<!-- demo-config-notes:end -->
-
 
 ```demo
-../example/demos/content-slot.vue
+../example/demos/content-slot.en-US.vue
 ```
 
 
+These are actual :root defaults. Prefer component variables for business customization; internal positioning variables are not public API.
+
+With Teleport, variables must be in the actual popup scope, for example through `popup-style`. Trigger-button variables do not automatically inherit into popups.
 
 ```demo
-../example/demos/custom-color.vue
+../example/demos/custom-color.en-US.vue
 ```
 
 ### Events and disabled state
 
 ```demo
-../example/demos/events.vue
+../example/demos/events.en-US.vue
 ```
 
 ```demo
-../example/demos/disabled.vue
+../example/demos/disabled.en-US.vue
 ```
-
-## Usage notes
-
-### Configuration
-
-These are actual :root defaults. Prefer component variables for business customization; internal positioning variables are not public API.
-
-With Teleport, variables must be in the actual popup scope, for example through `popup-style`. Trigger-button variables do not automatically inherit into popups.
 
 ## API
 
@@ -134,15 +107,15 @@ Tooltip inherits Trigger positioning, container, controlled state, and `close` p
 
 ### Tooltip Events
 
-| Event | Description |
-| --- | --- |
-| update:open | Requests a controlled open-state change |
-| open-change | Requests any open-state change |
-| open | Opening starts |
-| opened | Enter transition completes |
-| close | Closing starts |
-| closed | Leave transition completes |
-| click-outside | Clicked outside the popup |
+| Event | When it fires | Listener arguments |
+| --- | --- | --- |
+| `update:open` | Requests an update to v-model:open. | `open: boolean` |
+| `open-change` | Opening or closing is requested. | `open: boolean` |
+| `open` | The enter transition starts. | None |
+| `opened` | The enter transition finishes. | None |
+| `close` | The leave transition starts. | None |
+| `closed` | The leave transition finishes. | None |
+| `click-outside` | A click occurs outside the topmost popup. | `event: Event` |
 
 ### Tooltip Slots
 
@@ -170,6 +143,12 @@ Use the default slot for a native element or a single-root component that forwar
 `open()`、`close()`、`resize()`、`allowClose()`、`getReference()`、`setReference()`、`focusReference()`。
 
 Tooltip content has role="tooltip". While open, its ID is added to the actual reference aria-describedby without duplicating existing descriptions. Closing, changing references or unmounting removes only that tooltip ID and preserves other descriptions. Use color for backgrounds and text-color for text; backgroundColor and boolean xs props are not supported.
+
+## Types
+
+```ts
+import { Tooltip, type TooltipProps, type TooltipInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

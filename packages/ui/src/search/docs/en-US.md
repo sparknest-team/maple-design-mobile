@@ -20,17 +20,6 @@ Search is used to enter keywords and trigger queries in lists, result pages, or 
 
 ### Search Shape
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| ------------- | ------------------------------------- | ---------- |
-| `placeholder` | Placeholder | Search Shape |
-| `shape` | Inner field shape: `round` or `square` | Search Shape |
-
-<!-- demo-config-notes:end -->
-
 
 ```demo
 ../example/demos/en-US/shape.vue
@@ -39,21 +28,6 @@ Search is used to enter keywords and trigger queries in lists, result pages, or 
 ## Data and options
 
 ### Search Button
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| ----------------- | ------------------------------------------------- | ---------------------------------- |
-| `recent-searches` | Controlled search history | Search Button, Field Select, Search History |
-| `placeholder` | Placeholder | Search Button, Search History |
-| `show-action` | Whether to show the mobile action | Search Button, Search History |
-| `action-type` | Action type: `cancel` or `search` | Search Button, Search History |
-| `action-text` | Action button text | Search Button, Search History |
-| `edit-mode` | Search editing mode: direct searches in place; popup opens the search editor in a popup | Search Button, Field Select |
-
-<!-- demo-config-notes:end -->
 
 
 ```demo
@@ -78,21 +52,6 @@ Persistence is application-owned; save `result.recentSearches` from the `search`
 
 ### History presentation and slots
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| ----------------- | ------------------------------------------------- | -------------- |
-| `edit-mode` | Search editing mode: direct searches in place; popup opens the search editor in a popup | History presentation and slots |
-| `recent-searches` | Controlled search history | History presentation and slots |
-| `label` | Label contents; the outer label associates with the keyword input | History presentation and slots |
-| `placeholder` | Placeholder | History presentation and slots |
-| `clearable` | Whether the value can be cleared | History presentation and slots |
-| `show-action` | Whether to show the mobile action | History presentation and slots |
-
-<!-- demo-config-notes:end -->
-
 
 ```demo
 ../example/demos/en-US/presentation.vue
@@ -101,18 +60,6 @@ Persistence is application-owned; save `result.recentSearches` from the `search`
 ## Content and presentation
 
 ### Cancel Button
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| ------------- | ---------------- | -------- |
-| `placeholder` | Placeholder | Cancel Button |
-| `show-action` | Whether to show the mobile action | Cancel Button |
-| `action-text` | Action button text | Cancel Button |
-
-<!-- demo-config-notes:end -->
 
 
 ```demo
@@ -123,24 +70,11 @@ Persistence is application-owned; save `result.recentSearches` from the `search`
 
 ### Interaction states
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| ------------- | ------------------------------------- | ------------------ |
-| `placeholder` | Placeholder | Interaction states, States |
-| `disabled` | Whether disabled | Interaction states, States |
-| `shape` | Inner field shape: `round` or `square` | Interaction states |
-| `readonly` | Whether readonly | Interaction states |
-
-<!-- demo-config-notes:end -->
-
 
 Use this example for keyword input and search submission. Adjust disabled, read-only and compare the component with the same data. The controls remain available to restore editing; error appearance alone does not run validation.
 
 ```demo
-../example/demos/state-lab.vue
+../example/demos/state-lab.en-US.vue
 ```
 
 ### States
@@ -148,10 +82,6 @@ Use this example for keyword input and search submission. Adjust disabled, read-
 ```demo
 ../example/demos/en-US/state.vue
 ```
-
-### Shared field loading
-
-`loading-mode="line"` uses FieldDecorator's shared loading line; default mode retains the component's existing indicator. Loading does not imply disabled or readonly.
 
 ### Native form and popup ownership
 
@@ -166,17 +96,6 @@ Popup input immediately updates v-model. cancel ends the history interface; busi
 ```
 
 ## API
-
-### Empty values and reading placeholders
-
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en-US/emptyValues/).
-
-| Prop | Type | Default and scope |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | Field > FormItem > Form > component-family default; replaces the whole list |
-| empty-text | string | Field > FormItem > Form > '-'; explicit '' is valid |
-
-These props belong to field presentation; pure panels do not gain reading mode. Form and FormItem provide inherited settings. The existing empty-value type and clear fallback remain component-specific.
 
 ### Search Props
 
@@ -213,7 +132,7 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | `max-length` | Finite nonnegative length or `{ length, errorOnly? }`; 0 is unlimited; invalid values diagnose and fall back to no limit | `InputMaxLength` | `0` |
 | `enterkeyhint` | Virtual keyboard Enter hint | _string_ | `search` |
 | `read-pretty` | Reading presentation; inherits FormItem/Form | `boolean` | `undefined` |
-| `loading-mode` | Editing indicator or bottom loading line; reading mode uses shared waiting feedback | `default / line` | `default` |
+| `loading-mode` | Loading indicator style. Use default for the spinner or line for a progress line beneath the field. | `default / line` | `default` |
 | `model-modifiers` | Model modifiers; follows Input trim behavior | `{ trim?: boolean }` | `{}` |
 | `type` | Keyword input type; follows Input type constraints | `InputType`<br>`'number' \| 'text' \| 'email' \| 'tel' \| 'password'` | `text` |
 | `aria-label` | Accessible keyword name; takes precedence over label | `string` | `undefined` |
@@ -223,6 +142,8 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | `blur-color` | Unfocused hint color | `string` | `undefined` |
 | `error` | Error state; inherits FormItem | `boolean` | `undefined` |
 | `empty-value` | Clear output; omission uses an empty string, null or a factory is supported | `string \| null \| (() => string \| null)` | `undefined` |
+| `empty-values` | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](/en-US/emptyValues/) | `readonly unknown[]` | Inherited |
+| `empty-text` | Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid. | `string` | `'-'` |
 
 ### Search Events
 
@@ -261,6 +182,10 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 
 ## Types
 
+```ts
+import { Search, type SearchProps, type SearchInstance } from '@maple-design/ui-vue'
+```
+
 ### SearchField
 
 | Prop | Description | Type |
@@ -295,10 +220,6 @@ Editing emits `input → update:modelValue`; changed commits emit `change`. Clea
 ### Platform differences
 
 Both platforms default to edit-mode=direct. Cedar defaults to shape=square, while Maple defaults to shape=round. Cedar retains an outer InputGroup; Maple uses a mobile search-bar layout and touch spacing. Input supports five sizes, and Search CSS variables control the outer density.
-
-### Public types
-
-`SearchEditMode`、`SearchProps`, `SearchEmits`, `SearchSlots`, `SearchExpose`, `SearchField`, `SearchResult`.
 
 ### Forwarded Input props
 

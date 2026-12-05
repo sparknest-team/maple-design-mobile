@@ -19,7 +19,7 @@ One theme boundary for the entire application or a subtree. A provider around th
 Switch the brand and light/dark mode in the theme menu. Compare the same booking form, including editable fields, selection, switches and validation. Submission stays local. The booking fixture currently uses Chinese labels.
 
 ```demo
-../example/BrandForm.vue
+../example/BrandForm.en-US.vue
 ```
 
 ## Local themes and customization
@@ -29,7 +29,7 @@ Switch the brand and light/dark mode in the theme menu. Compare the same booking
 Choose a color. Only the customized button changes; the other button follows the page theme. This example overrides button colors and corners without changing the global theme.
 
 ```demo
-../example/LocalTheme.vue
+../example/LocalTheme.en-US.vue
 ```
 
 ## Brands and states
@@ -47,7 +47,7 @@ Keep the existing status × variant API: yellow primary, neutral secondary and v
 Expand a group when you need to compare field variants, sizes, disabled, readonly, error or upload states. Controls remain available so you can restore the example.
 
 ```demo
-../example/ThemeDetails.vue
+../example/ThemeDetails.en-US.vue
 ```
 
 ## ThemeProvider examples
@@ -55,13 +55,13 @@ Expand a group when you need to compare field variants, sizes, disabled, readonl
 ### Variable overrides
 
 ```demo
-../../theme-provider/example/demos/basic.vue
+../../theme-provider/example/demos/basic.en-US.vue
 ```
 
 ### Application roots and nesting
 
 ```demo
-../../theme-provider/example/demos/local-theme.vue
+../../theme-provider/example/demos/local-theme.en-US.vue
 ```
 
 ```vue
@@ -174,6 +174,10 @@ Defaults apply to subsequently created instances; explicit props take precedence
 The default slot supplies component content. No events.
 
 ## Types
+
+```ts
+import { Themes } from '@maple-design/ui-vue'
+```
 
 Exports ThemeProvider, themeProviderProps, ThemeProviderProps, ThemeProviderInstance, ThemeProviderDefaults, ThemeProviderTheme, ThemeProviderMode, StyleVarName and StyleVars. Variables accept full --mp- names or camelCase names with the library prefix; values are CSS strings and dimensions require units.
 

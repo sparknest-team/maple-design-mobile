@@ -1,7 +1,5 @@
 # 国际化
 
-### 介绍
-
 组件库使用中文作为默认语言，支持多语言切换。
 
 ### 多语言切换 (函数式)
@@ -58,7 +56,7 @@ function switchLocale() {
 </template>
 ```
 
-### 注意事项
+### 语言作用域与服务端渲染
 
 - `Locale.use` 操作的是单例语言实例，请不要在服务端使用，推荐用于客户端渲染的场景。
 - `LocaleProvider` 仅对组件包裹的子孙组件有效，对组件的函数式调用无效，推荐用于服务端渲染的场景。
@@ -105,6 +103,12 @@ function switchLocale() {
 根入口的 `Locale` 是全局单例；默认只注册并启用 `zh-CN`。使用其他内置语言前先调用 `Locale.add`，再调用 `Locale.use`。日语通过 `Locale.jaJP` 取得；`locale` 子入口没有单独的 `jaJP` 命名导出。`Locale.useLocale()`（或从 `@maple-design/ui-vue/locale` 命名导入 `useLocale`）创建独立实例，它与 Cedar 的同名全局切换函数含义不同。
 
 `add(lang, message)` 会把 `lang` 写入传入对象；替换当前语言的数据后需再次 `use` 才会更新当前引用。`merge(lang, partial)` 浅合并并切换到该语言。`t` 以完整键查找，缺失返回 `undefined`，不负责通用插值或嵌套路径解析。语言切换不会自动改变阅读方向。
+
+## Types
+
+```ts
+import { Locale } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

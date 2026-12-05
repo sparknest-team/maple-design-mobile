@@ -11,9 +11,9 @@ const switchSource = () => {
 </script>
 <template>
   <div>
-    <mp-button @click="open = true">Open / 打开预览</mp-button>
-    <mp-button @click="active = !active">Activate / 停用与激活</mp-button>
-    <p>Long presses / 长按通知: {{ presses }}. Cancel or deactivate; old input must not replay.</p>
+    <mp-button @click="open = true">Open / Open</mp-button>
+    <mp-button @click="active = !active">Activate / Deactivate and reactivate</mp-button>
+    <p>Long presses / Long-press notification: {{ presses }}. Cancel or deactivate; old input must not replay.</p>
     <KeepAlive>
       <mp-image-preview
         v-if="active"
@@ -24,8 +24,12 @@ const switchSource = () => {
         @long-press="presses++"
       >
         <template #actions>
-          <mp-image-preview-action name="Switch source / 换图" @click="switchSource">换图</mp-image-preview-action>
-          <mp-image-preview-action name="Deactivate / 停用" @click="active = false">停用</mp-image-preview-action>
+          <mp-image-preview-action name="Switch source / Change image" @click="switchSource"
+            >Change image</mp-image-preview-action
+          >
+          <mp-image-preview-action name="Deactivate / Deactivate" @click="active = false"
+            >Deactivate</mp-image-preview-action
+          >
         </template>
       </mp-image-preview>
     </KeepAlive>

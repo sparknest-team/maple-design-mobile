@@ -1,10 +1,8 @@
 # 代码块
 
-### 介绍
-
 代码块组件，用于代码着色
 
-### 注意事项
+### 提供语法高亮器
 
 - `Code` 不内置代码着色器，需要通过 `HighlighterProvider` 提供一个实现了 `codeToHtml` 的着色器。
 - Shiki 只是推荐方案，并不是组件的强制依赖。项目已经有兼容的着色器时，不需要安装 Shiki。
@@ -19,6 +17,8 @@
 
 ### 基本使用
 
+没有着色器或着色失败时显示经过转义的原始代码；异步转换只采用最新结果。转换器返回的 HTML 会直接渲染，请确保其输出可信。`word-wrap` 控制代码溢出时换行；组件不提供业务事件、插槽或公开方法。
+
 ```demo
 ../example/demos/basic-usage.vue
 ```
@@ -27,27 +27,11 @@
 
 ### 自动换行
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `code` | 代码片段 | 自动换行 |
-| `language` | 语言 | 自动换行 |
-| `word-wrap` | 是否开启在代码溢出时自动换行 | 自动换行 |
-<!-- demo-config-notes:end -->
-
 设置 `word-wrap` 支持在代码溢出时自动换行。
 
 ```demo
 ../example/demos/word-wrap.vue
 ```
-
-## 使用说明
-
-### 配置说明
-
-没有着色器或着色失败时显示经过转义的原始代码；异步转换只采用最新结果。转换器返回的 HTML 会直接渲染，请确保其输出可信。`word-wrap` 控制代码溢出时换行；组件不提供业务事件、插槽或公开方法。
 
 ## API
 
@@ -70,6 +54,10 @@
 | `tag`         | 自定义标签名 | _string_      | `div`  |
 
 ## Types
+
+```ts
+import { Code, type CodeProps, type CodeInstance } from '@maple-design/ui-vue'
+```
 
 ### Highlighter
 

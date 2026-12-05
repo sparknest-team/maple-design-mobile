@@ -4,6 +4,7 @@ import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import DemoAccordion from './demos/accordion.vue'
 import DemoBasic from './demos/basic.vue'
 import ContentBorderComparison from './demos/border-comparison.vue'
+import ContentBorderComparisonEnglish from './demos/border-comparison.en-US.vue'
 import DemoCustom from './demos/custom.vue'
 import DemoDestroy from './demos/destroy.vue'
 import DemoDisabled from './demos/disabled.vue'
@@ -71,7 +72,7 @@ onThemeChange()
     <h3 class="mobile-demo-case-heading">
       <span lang="zh-CN">边框与分隔线</span><span lang="en-US">Borders and dividers</span>
     </h3>
-    <ContentBorderComparison />
+    <component :is="english ? ContentBorderComparisonEnglish : ContentBorderComparison" />
   </section>
 
   <section data-demo="extra">

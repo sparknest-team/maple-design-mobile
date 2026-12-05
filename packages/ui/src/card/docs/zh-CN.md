@@ -4,6 +4,8 @@
 
 ### 基础用法与副标题
 
+需要在卡片上显示加载遮罩时，可使用 Loading 指令。
+
 ```demo
 ../example/demos/basic.vue
 ```
@@ -11,16 +13,6 @@
 ## 外观与状态
 
 ### 外观配置对比
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `title` | 标题 | 外观配置对比、悬浮样式 |
-| `description` | 描述 | 外观配置对比 |
-| `hoverable` | 悬浮样式 | 悬浮样式 |
-<!-- demo-config-notes:end -->
 
 选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。可切换其他配置检查组合效果；输入类预览共享一个值。
 
@@ -55,19 +47,7 @@
 
 ### 图片与三种布局
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `direction` | 封面与正文的排列顺序，默认 column；支持 row、column、row-reverse，不表示卡片自身位置 | 图片与三种布局 |
-| `title` | 标题 | 图片与三种布局 |
-| `image-src` | 封面图片地址；cover 插槽优先 | 图片与三种布局 |
-| `image-alt` | 封面图片替代文本 | 图片与三种布局 |
-| `image-fit` | 封面图片填充方式，默认 cover | 图片与三种布局 |
-| `image-height` | 封面图片高度，数字单位为 px | 图片与三种布局 |
-| `image-width` | 封面图片宽度，数字单位为 px | 图片与三种布局 |
-<!-- demo-config-notes:end -->
+标题、内容和操作沿阅读顺序排列，默认浮动操作位于阅读终点，不镜像图片或自定义插槽。
 
 ```demo
 ../example/demos/image.vue
@@ -97,16 +77,6 @@ Maple 当前没有 TypographyTitle 组件，分组使用原生标题。
 
 ### 自定义标题区域
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `title` | 标题 | 自定义标题区域 |
-| `top-divider` | 上分割线 | 内容插槽 |
-| `bottom-divider` | 下分割线 | 内容插槽 |
-<!-- demo-config-notes:end -->
-
 ```demo
 ../example/demos/no-padding.vue
 ```
@@ -120,17 +90,6 @@ Maple 当前没有 TypographyTitle 组件，分组使用原生标题。
 ## 交互与控制
 
 ### 水波与点击事件
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `title` | 标题 | 水波与点击事件、浮动展开与关闭 |
-| `ripple` | 点击水波 | 水波与点击事件 |
-| `floating` | 浮动展开状态，支持 v-model:floating | 浮动展开与关闭 |
-| `floating-duration` | 浮动展开与关闭动画时长，单位 ms | 浮动展开与关闭 |
-<!-- demo-config-notes:end -->
 
 ```demo
 ../example/demos/ripple.vue
@@ -146,24 +105,9 @@ Maple 当前没有 TypographyTitle 组件，分组使用原生标题。
 
 ### Floating scheduler lifecycle / 浮起调度生命周期
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `floating` | 浮动展开状态，支持 v-model:floating | Floating scheduler lifecycle / 浮起调度生命周期 |
-| `ripple` | 点击水波 | Floating scheduler lifecycle / 浮起调度生命周期 |
-| `floating-duration` | 浮动展开与关闭动画时长，单位 ms | Floating scheduler lifecycle / 浮起调度生命周期 |
-| `title` | 标题 | Floating scheduler lifecycle / 浮起调度生命周期 |
-<!-- demo-config-notes:end -->
-
 ```demo
 ../example/demos/scheduler-lifecycle.vue
 ```
-
-## 阅读方向
-
-标题、内容和操作沿阅读顺序排列，默认浮动操作位于阅读终点，不镜像图片或自定义插槽。
 
 ## API
 
@@ -191,7 +135,7 @@ Card 展开时保留原有 DOM 位置和表单归属。支持 Popover API 的浏
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
 | variant | 卡片外观 | `default / outline / tonal` | `outline` |
-| size | 内容密度；省略时按平台规则回退，见下方说明 | `xs / sm / md / lg / xl` | `undefined` |
+| size | 内容密度。省略时 Cedar 继承全局尺寸（xs/sm 使用 sm，其余使用 md），Maple 使用 md。 | `xs / sm / md / lg / xl` | `undefined` |
 | heading-level | 标题语义层级，同时调整标题字号 | `1 / 2 / 3 / 4 / 5 / 6` | `undefined` |
 | footer-align | 页脚内容对齐，start 和 end 随阅读方向 | `start / center / end` | `end` |
 | direction | 封面与正文的排列顺序，默认 column；支持 row、column、row-reverse，不表示卡片自身位置 | `row / column / row-reverse` | `column` |
@@ -243,11 +187,13 @@ Card 展开时保留原有 DOM 位置和表单归属。支持 Popover API 的浏
 
 无公开方法。
 
-### 使用说明
-
-属性、事件参数及插槽契约一致。Cedar 省略 size 时继承全局尺寸（xs/sm 映射 sm，其余映射 md）；Maple 回退 md。需要一致密度时显式传入 size。主题和 CSS 前缀分别使用各端配置。
-Card 通过 Loading 指令组合加载遮罩。
 <!-- same-source-api:end -->
+
+## Types
+
+```ts
+import { Card, type CardProps, type CardInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

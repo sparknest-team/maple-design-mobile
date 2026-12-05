@@ -1,7 +1,5 @@
 # Ripple Directive
 
-### Intro
-
 When the element is clicked, a water wave spreading effect is generated.
 
 ## Basic examples
@@ -11,7 +9,7 @@ When the element is clicked, a water wave spreading effect is generated.
 Supports touch, primary mouse clicks and host Enter / Space. Mouse ripples expand from the press location and end on release or window blur. Nonprimary buttons and compatibility mouse events after touch are ignored. Keyboard ripples expand from the center; use native buttons for interactive hosts.
 
 ```demo
-../example/demos/basic-usage.vue
+../example/demos/basic-usage.en-US.vue
 ```
 
 ## Appearance and states
@@ -19,18 +17,20 @@ Supports touch, primary mouse clicks and host Enter / Space. Mouse ripples expan
 ### Custom Color
 
 ```demo
-../example/demos/custom-color.vue
+../example/demos/custom-color.en-US.vue
 ```
 
 ### Disabled Status
 
 ```demo
-../example/demos/disabled-status.vue
+../example/demos/disabled-status.en-US.vue
 ```
 
 ## Content and presentation
 
 ### Longer motion tokens
+
+Repeated release does not duplicate work. Disabling/unmounting cleans owned timers/direct child ripples without removing nested instances. Document listeners bind to the mount-time ownerDocument; rebinding after cross-document movement is out of scope. Enter/Space activate on this host and end only on matching keyup/blur. Plain divs must provide their own interactive semantics, keyboard behavior and accessible names; v-ripple supplies none.
 
 ```demo
 ../example/demos/en-US/motion-token.vue
@@ -40,12 +40,6 @@ Supports touch, primary mouse clicks and host Enter / Space. Mouse ripples expan
 
 MapleResolver directive resolution automatically imports `@maple-design/ui-vue/ripple/style`. When registering Ripple without the resolver, explicitly import that style in the application entry. Runtime code does not import CSS, so the package can be imported on the server. Unmounting or disabling cancels pending animations; keyboard state belongs to each instance.
 
-## Usage notes
-
-### Motion
-
-Repeated release does not duplicate work. Disabling/unmounting cleans owned timers/direct child ripples without removing nested instances. Document listeners bind to the mount-time ownerDocument; rebinding after cross-document movement is out of scope. Enter/Space activate on this host and end only on matching keyup/blur. Plain divs must provide their own interactive semantics, keyboard behavior and accessible names; v-ripple supplies none.
-
 ## API
 
 ### Ripple Options
@@ -54,6 +48,12 @@ Repeated release does not duplicate work. Disabling/unmounting cleans owned time
 | --- | --- | --- | --- |
 | `color` | `currentColor` | _string_ | `currentColor` |
 | `disabled` | Whether to disable ripple decoration | _boolean_ | `false` |
+
+## Types
+
+```ts
+import { Ripple, type RippleInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

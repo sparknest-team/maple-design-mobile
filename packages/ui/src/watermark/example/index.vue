@@ -2,10 +2,14 @@
 import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import FullscreenDemo from './demos/fullscreen.vue'
+import FullscreenDemoEnglish from './demos/fullscreen.en-US.vue'
 import ContentGeometryComparison from './demos/geometry-comparison.vue'
+import ContentGeometryComparisonEnglish from './demos/geometry-comparison.en-US.vue'
 import ImageWatermarkDemo from './demos/image-watermark.vue'
+import ImageWatermarkDemoEnglish from './demos/image-watermark.en-US.vue'
 import MultilineDemo from './demos/multiline.vue'
 import TextWatermarkDemo from './demos/text-watermark.vue'
+import TextWatermarkDemoEnglish from './demos/text-watermark.en-US.vue'
 
 onThemeChange()
 </script>
@@ -18,7 +22,7 @@ onThemeChange()
 
   <section data-demo="text-watermark">
     <app-type>{{ english ? 'Text Watermark' : '文字水印' }}</app-type>
-    <TextWatermarkDemo />
+    <component :is="english ? TextWatermarkDemoEnglish : TextWatermarkDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="content-and-presentation">
@@ -33,12 +37,12 @@ onThemeChange()
 
   <section data-demo="image-watermark">
     <app-type>{{ english ? 'Image Watermark' : '图片水印' }}</app-type>
-    <ImageWatermarkDemo />
+    <component :is="english ? ImageWatermarkDemoEnglish : ImageWatermarkDemo" />
   </section>
 
   <section data-demo="fullscreen">
     <app-type>{{ english ? 'Fullscreen' : '全屏' }}</app-type>
-    <FullscreenDemo />
+    <component :is="english ? FullscreenDemoEnglish : FullscreenDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="customization-and-slots">
@@ -50,6 +54,6 @@ onThemeChange()
     <h3 class="mobile-demo-case-heading">
       <span lang="zh-CN">水印间距、偏移与旋转</span><span lang="en-US">Watermark spacing, offset and rotation</span>
     </h3>
-    <ContentGeometryComparison />
+    <component :is="english ? ContentGeometryComparisonEnglish : ContentGeometryComparison" />
   </section>
 </template>

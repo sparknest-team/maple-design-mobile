@@ -1,7 +1,5 @@
 # 统计数值
 
-### 介绍
-
 突出展示某个或某组数字、带描述的统计类数据。
 
 倒计时请使用独立的 [Countdown](/zh-CN/countdown/) 组件；滚动数字也可嵌入 [CountTo](/zh-CN/count-to/)。
@@ -20,19 +18,6 @@
 
 ### 等宽数字
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `title` | 数值展示的标题 | 等宽数字、额外信息、数值动画 |
-| `value` | 数值展示的值 | 等宽数字、额外信息、数值动画 |
-| `suffix` | 数值后缀 | 等宽数字、数值动画 |
-| `value-style` | 自定义显示值的样式 | 等宽数字 |
-| `tabular-nums` | 是否使用等宽数字 | 等宽数字 |
-| `prefix` | 数值前缀 | 额外信息 |
-<!-- demo-config-notes:end -->
-
 开启 `tabular-nums` 后，每个数字字符占用相同宽度，适合数值频繁变化或纵向对齐的场景。对比相同位数的 `1111` 和 `8888`：比例数字的总宽度可能变化，等宽数字的总宽度保持稳定。
 
 ```demo
@@ -49,9 +34,15 @@
 
 ### 数值动画
 
+默认插槽动态出现/消失时同步切换占位文字；动画在卸载及 KeepAlive 停用时暂停。
+
 通过 `animation` 开启数值滚动动画，可用 `start` 控制播放时机。
 
 本例“开始”将父级 `start` 从 `false` 改为 `true`，从 `value-from` 播放到目标值；重复点击不会重播。`start=false` 暂停，随后切回 `true` 会从 `value-from` 重新播放，不是从暂停位置继续。需要可重播按钮时，由父级先设为 `false`，等待一次 Vue 更新后再设为 `true`。
+
+`start=true` 时，动态开启 `animation`、更改数字目标、`valueFrom` 或 `animationDuration` 会从当前配置的起点重播；只改精度、分隔符等格式不会重播。关闭动画或切换为字符串/日期立即展示目标值并停止调度帧。`start=false` 暂停当前数值，后续显式切回 `true` 重播；暂停时改配置只准备新起点，不调度帧。KeepAlive 停用暂停，配置未变则激活后续跑；配置改变则激活时重新同步。卸载释放调度帧。
+
+时长为有限非负毫秒数。0 在下一帧到达目标；负数、NaN 和无穷值会产生开发环境属性诊断，并安全地按 0 处理，不会持续请求动画帧。下一帧执行前暂停或卸载会取消本次完成。启用数值动画时，修改 animation-duration 按已有规则重新播放。
 
 ```demo
 ../example/demos/animation.vue
@@ -69,19 +60,6 @@
 
 ### 前缀 / 后缀
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `title` | 数值展示的标题 | 前缀 / 后缀、自定义数值 |
-| `suffix` | 数值后缀 | 前缀 / 后缀、自定义数值 |
-| `value` | 数值展示的值 | 前缀 / 后缀 |
-| `prefix` | 数值前缀 | 前缀 / 后缀 |
-| `show-group-separator` | 是否展示进位分隔符（数字模式使用） | 前缀 / 后缀 |
-| `precision` | 小数保留位数（数字模式使用） | 前缀 / 后缀 |
-<!-- demo-config-notes:end -->
-
 通过 `prefix` / `suffix` 或同名插槽为数值添加单位、货币符号或趋势。
 
 ```demo
@@ -95,10 +73,6 @@
 ```demo
 ../example/demos/custom-value.vue
 ```
-
-## 动画时长边界
-
-时长为有限非负毫秒数。0 在下一帧到达目标；负数、NaN 和无穷值会产生开发环境属性诊断，并安全地按 0 处理，不会持续请求动画帧。下一帧执行前暂停或卸载会取消本次完成。启用数值动画时，修改 animation-duration 按已有规则重新播放。
 
 ## API
 
@@ -135,15 +109,11 @@
 | `suffix` | 后缀 | `-` |
 | `extra` | 额外内容 | `-` |
 
-## 使用说明
+## Types
 
-
-
-默认插槽动态出现/消失时同步切换占位文字；动画在卸载及 KeepAlive 停用时暂停。
-
-### 动画配置与生命周期
-
-`start=true` 时，动态开启 `animation`、更改数字目标、`valueFrom` 或 `animationDuration` 会从当前配置的起点重播；只改精度、分隔符等格式不会重播。关闭动画或切换为字符串/日期立即展示目标值并停止调度帧。`start=false` 暂停当前数值，后续显式切回 `true` 重播；暂停时改配置只准备新起点，不调度帧。KeepAlive 停用暂停，配置未变则激活后续跑；配置改变则激活时重新同步。卸载释放调度帧。
+```ts
+import { Statistic, type StatisticProps, type StatisticInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

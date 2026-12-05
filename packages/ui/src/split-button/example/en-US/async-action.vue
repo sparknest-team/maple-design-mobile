@@ -12,7 +12,7 @@ const publish = async () => {
   try {
     await new Promise<void>((resolve) => setTimeout(resolve, 800))
     completed.value += 1
-    Message.info('发布成功 / Published')
+    Message.info('Published')
   } finally {
     publishing.value = false
   }

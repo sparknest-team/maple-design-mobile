@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import type { CascaderOption } from '../../types'
+import type { CascaderOption } from '@maple-design/ui-vue'
 
 const value = ref<string | number | (string | number)[] | (string | number)[][]>()
 const multiple = ref(false)

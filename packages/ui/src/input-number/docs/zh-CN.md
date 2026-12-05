@@ -12,10 +12,6 @@ InputNumber 用于编辑和提交业务数字。
 
 所有原生输入统一使用 `autocomplete="off"`，传入原生属性也不会开启自动填充。
 
-## 阅读方向
-
-数字输入继承来源 `dir`，增减按钮随阅读顺序排列。数值、精度和上下键语义保持不变：ArrowUp 增加，ArrowDown 减少；不对数值或显示字符串做反转。
-
 ## 基础示例
 
 ### 基础与状态
@@ -27,21 +23,6 @@ InputNumber 用于编辑和提交业务数字。
 ## 外观与布局
 
 ### 外观组合
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置          | 作用                        | 相关示例                             |
-| ------------- | --------------------------- | ------------------------------------ |
-| `size`        | 五档均完整实现，可继承      | 表单控件尺寸对照、五档尺寸与字段外观 |
-| `variant`     | 字段外观，可继承 InputGroup | 表单控件尺寸对照、五档尺寸与字段外观 |
-| `placeholder` | 输入提示                    | 表单控件尺寸对照、五档尺寸与字段外观 |
-| `min`         | 最小值                      | 外观组合                             |
-| `max`         | 最大值                      | 外观组合                             |
-| `disabled`    | 禁用；未设置时继承          | 表单控件尺寸对照                     |
-
-<!-- demo-config-notes:end -->
 
 适用于数量、配额等数值输入。调整变体、尺寸，用相同数据观察变化。内容保持一致，便于比较不同设置的实际效果。
 
@@ -59,6 +40,10 @@ InputNumber 用于编辑和提交业务数字。
 
 ### 三种布局
 
+数字输入继承来源 `dir`，增减按钮随阅读顺序排列。数值、精度和上下键语义保持不变：ArrowUp 增加，ArrowDown 减少；不对数值或显示字符串做反转。
+
+使用输入法组合文字时保留正在输入的文本，组合完成前外部模型更新不替换这段文本。组合结束后再按原有格式化和受控接受规则处理；旧输入的排队回填不会改写后续编辑或组合的文本与光标。数值更新仍遵守 model-event，失焦或 Enter 的提交时机不变。
+
 ```demo
 ../example/demos/field-modes.vue
 ```
@@ -73,23 +58,7 @@ InputNumber 用于编辑和提交业务数字。
 
 ### 数量控制与提交拦截
 
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置        | 作用                         | 相关示例                                           |
-| ----------- | ---------------------------- | -------------------------------------------------- |
-| `clearable` | 允许清空可编辑字段           | 数量控制与提交拦截、格式化与插槽、小步长与范围边界 |
-| `mode`      | 步进按钮布局                 | 数量控制与提交拦截、格式化与插槽                   |
-| `min`       | 最小值                       | 数量控制与提交拦截、小步长与范围边界               |
-| `max`       | 最大值                       | 数量控制与提交拦截、小步长与范围边界               |
-| `step`      | 正的有限步长，支持科学计数法 | 数量控制与提交拦截、小步长与范围边界               |
-| `formatter` | 只格式化展示，不改变业务数字 | 格式化与插槽、小步长与范围边界                     |
-
-<!-- demo-config-notes:end -->
-
 `disable-input` 只禁止手输与清空，按钮和方向键仍可步进。`disable-increment` / `disable-decrement` 分别禁用方向；`increment-button` / `decrement-button` 控制显示，隐藏的方向同样不能通过键盘触发。`press=false` 关闭连续长按。
-
 
 
 `step(value, direction, event)` 只在已允许且实际改变的步进发生时触发，direction 为 `plus` 或 `minus`。外部回填、拒绝、边界、隐藏或禁用的方向均不触发。
@@ -131,21 +100,6 @@ InputNumber 用于编辑和提交业务数字。
 
 ### 交互状态切换
 
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置        | 作用                          | 相关示例                   |
-| ----------- | ----------------------------- | -------------------------- |
-| `disabled`  | 禁用；未设置时继承            | 交互状态切换、表单继承     |
-| `readonly`  | 只读；允许聚焦复制，禁止改值  | 交互状态切换、表单继承     |
-| `clearable` | 允许清空可编辑字段            | 受控值与事件顺序、表单继承 |
-| `min`       | 最小值                        | 交互状态切换               |
-| `max`       | 最大值                        | 交互状态切换               |
-| `error`     | 错误态；未设置时继承 FormItem | 交互状态切换               |
-
-<!-- demo-config-notes:end -->
-
 适用于数量、配额等数值输入。调整禁用、只读、错误反馈，用相同数据观察变化。控制区始终可用，可以随时恢复编辑；错误外观本身不会触发表单校验。
 
 ```demo
@@ -164,25 +118,9 @@ InputNumber 用于编辑和提交业务数字。
 ../example/demos/form-inheritance.vue
 ```
 
-### 共享字段加载
+## 编辑与确认
 
-`loading` 控制共享字段加载状态；`loading-mode` 为 `default`（指示器）或 `line`（底部不定进度线），默认 `default`。渲染统一由 FieldDecorator 负责，不隐式改变 disabled/readonly；需要禁止编辑时单独设置。
-
-## 组合输入
-
-使用输入法组合文字时保留正在输入的文本，组合完成前外部模型更新不替换这段文本。组合结束后再按原有格式化和受控接受规则处理；旧输入的排队回填不会改写后续编辑或组合的文本与光标。数值更新仍遵守 model-event，失焦或 Enter 的提交时机不变。
-
-## 使用说明
-
-### 编辑与确认
-
-通过 `edit-mode` 配置编辑方式；未指定时依次继承 FormItem、Form，默认 `direct`。支持值：`direct / popup`。非 direct 编辑模式通过字段值入口打开编辑面板，并维护单份草稿；确认后才更新 v-model，取消、重置或启用 readPretty 时丢弃草稿。
-
-Maple 使用 edit-mode="popup" 点击值区域打开编辑面板；direct 直接编辑。 readPretty 为纯阅读属性，与 readonly、disabled 独立。
-
-
-
-`read-pretty` 为独立布尔属性，与 `readonly`、`disabled` 同级；字段 > FormItem > Form 继承，显式 `false` 覆盖父级。默认 `false`。纯阅读不显示编辑器。
+编辑方式依次取字段、FormItem、Form 的 `edit-mode`，默认 `direct`。弹出编辑时，确认保存草稿，取消保留原值。
 
 统一光标色通过 `--mp-field-caret-color` 设置（默认 `currentColor`）；本组件可用 `--mp-input-number-caret-color` 单独覆盖，默认 `var(--mp-field-caret-color)`。
 
@@ -193,17 +131,6 @@ Maple 使用 edit-mode="popup" 点击值区域打开编辑面板；direct 直接
 公共 focus/blur 从首次挂载即可调用。focus 会打开可编辑的延迟编辑器，等待其就绪后定位；禁用、只读或纯阅读时不因此打开。blur 只失焦当前目标，不重新打开。保存的方法不会绑定旧编辑器，关闭、切换模式、停用或卸载会取消排队调用。
 
 ## API
-
-### 空值识别与阅读空文案
-
-`empty-values` 用于空值识别，`empty-value` 保留原清空输出；`empty-text` 仅在 `read-pretty` 空内容下展示，默认 `'-'`，字段 > FormItem > Form，自定义 read 插槽优先。显式配置 empty-values 后，内置 required 接入该策略，自定义校验仍收到原值。详见[统一说明](/zh-CN/emptyValues/)。
-
-| 参数         | 类型               | 缺省与范围                                            |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | 字段 > FormItem > Form > 组件族默认；完整覆盖，不合并 |
-| empty-text   | string             | 字段 > FormItem > Form > '-'；显式 '' 有效            |
-
-以上是字段展示层 API；纯面板不因此新增阅读模式。Form 与 FormItem 提供继承配置。empty-value 的现有类型与默认输出仍按该组件原 API 执行。
 
 ### 清空输出
 
@@ -242,14 +169,14 @@ Maple 使用 edit-mode="popup" 点击值区域打开编辑面板；direct 直接
 | readonly | 是否只读 | `boolean` | `false` |
 | edit-mode | 编辑模式；继承 FormItem/Form | `direct / popup` | `undefined` |
 | read-pretty | 纯阅读展示；继承 FormItem/Form | `boolean` | `undefined` |
-| empty-values | 空值识别集合，显式配置完整替换继承值 | `readonly unknown[]` | 继承组件族策略 |
+| empty-values | 空值识别集合，显式配置完整替换继承值。[空值规则](/zh-CN/emptyValues/) | `readonly unknown[]` | 继承组件族策略 |
 | empty-text | 纯阅读空值文案，继承 FormItem/Form | `string` | `'-'` |
 | before-commit | 直接提交与延迟保存审批：(payload, done, context) | `BeforeFieldCommit` | `undefined` |
 | open | 延迟编辑层的受控打开状态 | `boolean` | `undefined` |
 | default-open | 非受控编辑层初始打开状态；仅创建时读取 | `boolean` | `false` |
 | popup-container | 延迟编辑层挂载目标；false 原地渲染 | `PopupContainer` | `undefined` |
 | loading | 手动加载展示；保持可编辑 | `boolean` | `false` |
-| loading-mode | 加载呈现布局 | `default / line` | `default` |
+| loading-mode | 加载指示器样式。default 显示指示器，line 在底部显示进度线。 需要禁止编辑时单独设置。 | `default / line` | `default` |
 
 min 可为有限数或 -Infinity，max 可为有限数或 Infinity；负数和 0 合法。非法单边界经 Vue Prop 校验提示后回退到对应无界值；min 大于 max 时两端提示并按整体无界处理，不自动交换边界。输入提交、步进和 ARIA 范围共用生效边界，清空标记仍遵循 empty-value。
 
@@ -298,20 +225,7 @@ min 可为有限数或 -Infinity，max 可为有限数或 Infinity；负数和 0
 ## Types
 
 ```ts
-import type {
-  InputNumberFormatter,
-  InputNumberInstance,
-  InputNumberMode,
-  InputNumberModelEvent,
-  InputNumberParser,
-  InputNumberEmits,
-  InputNumberSlots,
-  InputNumberExpose,
-  InputNumberInstance,
-  InputNumberProps,
-  InputNumberSize,
-  InputNumberVariant,
-} from '@maple-design/ui-vue'
+import { InputNumber, type InputNumberProps, type InputNumberInstance } from '@maple-design/ui-vue'
 ```
 
 ## CSS Variables

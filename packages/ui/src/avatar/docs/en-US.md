@@ -9,25 +9,12 @@ Both libraries use the same implementation and examples; package prefixes, theme
 Avatars default to a circle at the default size. Use the default slot for text or icons, or pass an image.
 
 ```demo
-../example/demos/basic.vue
+../example/demos/basic.en-US.vue
 ```
 
 ## Appearance and states
 
 ### Size and shape comparison
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `shape` | Avatar shape | Size and shape comparison, Color and border, Hoverable |
-| `image-url` | Image URL | Size and shape comparison, Hoverable |
-| `alt` | Image alternative text | Size and shape comparison, Hoverable |
-| `bordered` | Whether to show a border | Color and border, Hoverable |
-| `size` | Avatar width and height; numbers are px, strings are CSS lengths | Size and shape comparison |
-| `color` | Background color | Color and border |
-<!-- demo-config-notes:end -->
 
 
 Compare space used at each size, then round and square boundaries. Image fitting and fallback remain separate.
@@ -46,7 +33,7 @@ Compare space used at each size, then round and square boundaries. Image fitting
 </details>
 
 ```demo
-../example/demos/shape-size-comparison.vue
+../example/demos/shape-size-comparison.en-US.vue
 ```
 
 ### Color and border
@@ -54,7 +41,7 @@ Compare space used at each size, then round and square boundaries. Image fitting
 `color` sets the background. `bordered` / `borderColor` control the outline.
 
 ```demo
-../example/demos/style.vue
+../example/demos/style.en-US.vue
 ```
 
 ### Hoverable
@@ -62,23 +49,12 @@ Compare space used at each size, then round and square boundaries. Image fitting
 `hoverable` scales the avatar on hover, alone or inside a group.
 
 ```demo
-../example/demos/hoverable.vue
+../example/demos/hoverable.en-US.vue
 ```
 
 ## Layout and arrangement
 
 ### Group direction and overflow
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `image-url` | Image URL | Group direction and overflow |
-| `alt` | Image alternative text | Group direction and overflow |
-| `bordered` | Whether to show a border | Group direction and overflow |
-| `color` | Background color | Group direction and overflow |
-<!-- demo-config-notes:end -->
 
 
 Compare horizontal and vertical groups, maximum counts, stacking and overflow indicators.
@@ -97,31 +73,18 @@ Compare horizontal and vertical groups, maximum counts, stacking and overflow in
 </details>
 
 ```demo
-../example/demos/group-comparison.vue
+../example/demos/group-comparison.en-US.vue
 ```
 
 ## Content and presentation
 
 ### Auto-fit text
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `image-url` | Image URL | Image avatar, Image fit, Loading and fallback |
-| `alt` | Image alternative text | Image avatar, Image fit, Loading and fallback |
-| `size` | Avatar width and height; numbers are px, strings are CSS lengths | Image avatar, Image fit, Loading and fallback |
-| `shape` | Avatar shape | Auto-fit text, Image avatar |
-| `auto-fix-font-size` | Whether to shrink long text automatically | Auto-fit text |
-| `object-fit` | Image fitting mode | Image fit |
-<!-- demo-config-notes:end -->
-
 
 Long text scales to the avatar width by default. Updated slot text is measured after rendering; shortening it restores the original scale when it fits. Set `auto-fix-font-size` to `false` to keep the original size.
 
 ```demo
-../example/demos/auto-fix.vue
+../example/demos/auto-fix.en-US.vue
 ```
 
 ### Image avatar
@@ -129,7 +92,7 @@ Long text scales to the avatar width by default. Updated slot text is measured a
 Set `imageUrl` and provide `alt`. You can also put `img` / `picture` in the default slot.
 
 ```demo
-../example/demos/image.vue
+../example/demos/image.en-US.vue
 ```
 
 ### Image fit
@@ -145,29 +108,18 @@ Set `imageUrl` and provide `alt`. You can also put `img` / `picture` in the defa
 `lazy` enables lazy loading. `loading` is the placeholder. Failed loads can use an `error` image or the `error` slot.
 
 ```demo
-../example/demos/fallback.vue
+../example/demos/fallback.en-US.vue
 ```
 
 ## Interaction and control
 
 ### Trigger icon
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `image-url` | Image URL | Trigger icon |
-| `alt` | Image alternative text | Trigger icon |
-| `size` | Avatar width and height; numbers are px, strings are CSS lengths | Trigger icon |
-| `trigger-type` | How the action icon is shown | Trigger icon |
-<!-- demo-config-notes:end -->
-
 
 The `trigger-icon` slot adds an action. `triggerType` is `button` or `overlay`; clicks emit `click`.
 
 ```demo
-../example/demos/trigger.vue
+../example/demos/trigger.en-US.vue
 ```
 
 ## API
@@ -244,15 +196,14 @@ Group `shape` and `auto-fix-font-size` override item values, and a supplied grou
 ## Types
 
 ```ts
-import type {
-  AvatarGroupInstance,
-  AvatarGroupProps,
-  AvatarInstance,
-  AvatarProps,
-  AvatarObjectFit,
-  AvatarShape,
-  AvatarTriggerType,
-} from '@maple-design/ui-vue';
+import {
+  Avatar,
+  AvatarGroup,
+  type AvatarProps,
+  type AvatarInstance,
+  type AvatarGroupProps,
+  type AvatarGroupInstance,
+} from '@maple-design/ui-vue'
 ```
 
 ## CSS Variables
