@@ -351,7 +351,7 @@ Use open-trigger-target to control pointer opening independently. In icon mode, 
 
 ### Shortcuts and calendar viewport
 
-DateRangePicker also supports shortcuts, preview-shortcut and picker-value/default-picker-value. Range viewports have two dates; shortcuts cannot change locked endpoints and previews do not commit. Events: update:picker-value, picker-value-change(value, dates, texts), select-shortcut(shortcut). See [Date](../date/) shortcuts. DateRange accepts these props and emits these events directly.
+DateRangePicker also supports shortcuts, preview-shortcut and picker-value/default-picker-value. Range viewports have two dates; shortcuts cannot change locked endpoints and previews do not commit. Events: update:picker-value, picker-value-change(value, dates, texts), select-shortcut(shortcut). See [Date](/en-US/date/#shortcuts-and-calendar-viewport) shortcuts. DateRange accepts these props and emits these events directly.
 
 ### Current endpoint selection
 
@@ -713,6 +713,8 @@ import { DateRange, DateRangePicker, type DateRangeProps, type DateRangePickerPr
 <!-- date-contract:end -->
 
 ## CSS Variables
+
+For shared calendar styles, see [Date CSS variables](/en-US/date/#css-variables).
 
 <!-- component-css-variables:start -->
 

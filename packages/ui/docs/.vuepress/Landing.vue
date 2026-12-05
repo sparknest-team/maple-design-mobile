@@ -10,8 +10,8 @@ const router = useRouter()
 <template>
   <Layout>
     <template #default>
-      <main class="maple-landing">
-        <MapleLanding :language="lang" @start="router.push('/' + lang + '/quickstart/')" />
+      <main id="main-content" class="maple-landing" tabindex="-1">
+        <MapleLanding :language="lang" :companion-href="lang === 'en-US' ? 'https://cedar.show/en/' : undefined" @start="router.push('/' + lang + '/quickstart/')" />
       </main>
     </template>
   </Layout>

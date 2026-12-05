@@ -1,6 +1,6 @@
 # Quick start
 
-Start with an existing Vue 3 + Vite project and render a button with explicit imports. See [Import on demand](#/importOnDemand?language=en-US) for automatic imports and other integration options.
+Start with an existing Vue 3 + Vite project and render a button with explicit imports. See [Import on demand](/en-US/importOnDemand/) for automatic imports and other integration options.
 
 ## 1. Install
 
@@ -31,8 +31,8 @@ The component style entry includes the required foundation styles. Run your proj
 
 ## Next steps
 
-- [Import on demand](#/importOnDemand?language=en-US): configure automatic imports, manual imports or full registration.
-- [Defaults and global configuration](#/defaultsCustomization?language=en-US): configure component defaults, overlay z-index and ripple behavior.
+- [Import on demand](/en-US/importOnDemand/): configure automatic imports, manual imports or full registration.
+- [Defaults and global configuration](/en-US/defaultsCustomization/): configure component defaults, overlay z-index and ripple behavior.
 
 ### Optional global reset
 

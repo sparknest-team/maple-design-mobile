@@ -3,10 +3,6 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import catalog from './component-catalog.json'
 
-const mobileURL =
-  typeof window !== 'undefined' && /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)
-    ? 'http://localhost:8080/#/zh-CN/showcase'
-    : 'https://maple.show/#/zh-CN/showcase'
 const route = useRoute()
 const mobile = true
 const english = computed(() => route.path.startsWith('/en/') || route.path.startsWith('/en-US/'))
@@ -149,7 +145,7 @@ function restart() {
         <RouterLink :to="link(mobile ? 'showcaseStrengths' : 'strengths')">核心特点 →</RouterLink
         ><RouterLink :to="`/${language}/showcasePractices`">最佳实践 →</RouterLink
         ><RouterLink :to="link(mobile ? 'showcaseComponents' : 'components')">对照 10 个组件库 ↗</RouterLink
-        ><a v-if="!mobile" :href="mobileURL" target="_blank" rel="noopener noreferrer">移动端专栏 ↗</a>
+        >
       </div>
       <dl class="showcase-hub__metrics">
         <div>
