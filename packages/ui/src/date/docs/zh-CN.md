@@ -273,7 +273,7 @@ Date / DateRange 默认允许手输，可通过 input-editable 关闭；Time 是
 
 ### 介绍
 
-日期选择**面板**，可单独嵌入页面使用。本页聚合 DatePicker 示例，没有独立的 date-picker 文档路由。日期范围面板请参阅 [`DateRangePicker`](/zh-CN/date-range/) 所在的范围文档；表单字段请使用 [`Date`](/zh-CN/date/) / [`DateRange`](/zh-CN/date-range/)。
+日期选择**面板**，可单独嵌入页面使用。本页聚合 DatePicker 示例，没有独立的 date-picker 文档路由。日期范围面板请参阅 [`DateRangePicker`](/zh-CN/date-range/#daterangepicker) 所在的范围文档；表单字段请使用 [`Date`](/zh-CN/date/) / [`DateRange`](/zh-CN/date-range/)。
 
 ### 字段与嵌入式面板
 

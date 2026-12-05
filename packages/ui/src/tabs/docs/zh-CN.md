@@ -273,7 +273,7 @@ TabNav 与 TabItem 使用相同的 `name` 建立对应关系；`name` 在同组�
 公开类型包括 TabsEmits、TabsSlots、TabPaneSlots、TabsNavsSlots、TabNavSlots、TabsItemsSlots、TabItemSlots、TabsNavsExpose。自有实例方法仅 TabsNavs.resize()；其余成员没有自有命令式方法或通知事件，选择及编辑事件归属 Tabs。
 ### 配置说明
 
-相同 token 后缀在两端意义一致，只有默认值不同。[完整跨端对比与设计依据](./comparison.md)。
+相同 token 后缀在两端意义一致，只有默认值不同。[完整跨端对比与设计依据](https://github.com/sparknest-team/maple-design-mobile/blob/main/packages/ui/src/tabs/docs/comparison.md)。
 
 ## CSS Variables
 

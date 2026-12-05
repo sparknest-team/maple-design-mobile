@@ -17,7 +17,7 @@ Some scenario descriptions and demo labels are currently in Chinese. Component m
 ../src/select/example/demos/async-source.vue
 ```
 
-演示后返回[专栏总览](/zh-CN/showcase)继续下一站。
+Return to the [showcase overview](/en-US/showcase/) to continue.
 
 ## 连续修改时的异步校验
 
