@@ -90,6 +90,12 @@ Embed the options directly in the page. Switch the selection and path modes to c
 ../example/demos/en-US/panel-review.vue
 ```
 
+### Field appearance
+
+```demo
+../example/demos/en-US/appearance-lab.vue
+```
+
 ## API
 
 ### Cascader Props

@@ -1,4 +1,6 @@
 <script setup>
+import Appearance from './demos/appearance-lab.vue'
+import EnglishAppearance from './demos/en-US/appearance-lab.vue'
 import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import PlaceholderDemo from './demos/placeholder.vue'
@@ -74,5 +76,9 @@ onThemeChange()
   <section data-demo="panel-review">
     <app-type>{{ english ? 'Standalone selection panel' : '独立选择面板' }}</app-type>
     <component :is="english ? PanelReviewDemoEn : PanelReviewDemo" />
+  </section>
+  <section data-demo="appearance-lab">
+    <app-type>{{ english ? 'Field appearance' : '字段外观' }}</app-type>
+    <component :is="english ? EnglishAppearance : Appearance" />
   </section>
 </template>

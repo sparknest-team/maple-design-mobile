@@ -21220,6 +21220,13 @@
           "source": "src/cascader/example/demos/panel-review.vue",
           "enTitle": "Standalone selection panel",
           "enAnchor": "standalone-selection-panel"
+        },
+        {
+          "title": "字段外观",
+          "anchor": "字段外观",
+          "source": "src/cascader/example/demos/appearance-lab.vue",
+          "enTitle": "Field appearance",
+          "enAnchor": "field-appearance"
         }
       ],
       "featurePoints": [
@@ -21237,6 +21244,21 @@
               "url": "https://github.com/tusen-ai/naive-ui/blob/fe69c62663f7648c249a9786dea3565979526a38/src/cascader/demos/zhCN/size.demo.vue"
             }
           ]
+        },
+        {
+          "id": "variant",
+          "label": "变体与视觉层次",
+          "status": "demo",
+          "demos": [
+            {
+              "title": "字段外观",
+              "anchor": "字段外观",
+              "source": "src/cascader/example/demos/appearance-lab.vue",
+              "enTitle": "Field appearance",
+              "enAnchor": "field-appearance"
+            }
+          ],
+          "evidence": []
         },
         {
           "id": "disabled",
