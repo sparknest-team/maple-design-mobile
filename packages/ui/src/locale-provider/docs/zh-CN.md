@@ -29,6 +29,11 @@
 | --- | --- | --- |
 | `default` | 组件内容 | `-` |
 
+## Types
+
+```ts
+import { LocaleProvider, type LocaleProviderProps, type LocaleProviderInstance } from '@maple-design/ui-vue'
+```
 
 ## 阅读方向
 

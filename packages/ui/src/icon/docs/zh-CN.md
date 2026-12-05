@@ -8,6 +8,8 @@
 
 ### 基础用法
 
+图标默认继承文字大小和颜色。设置 `size="20"` 可固定为 20px。
+
 ```demo
 ../example/demos/basic.vue
 ```
@@ -15,15 +17,6 @@
 ## 外观与状态
 
 ### 图标尺寸与颜色
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `size` | `inherit` | 图标尺寸与颜色 |
-| `color` | 图标颜色 | 图标尺寸与颜色 |
-<!-- demo-config-notes:end -->
 
 比较相同图标的尺寸和颜色，旋转/动画与点击行为另行展示。
 
@@ -34,16 +27,6 @@
 ## 内容与展示
 
 ### 旋转与持续旋转
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `size` | `inherit` | 旋转与持续旋转 |
-| `rotate` | 旋转角度 | 旋转与持续旋转 |
-| `spin` | 是否持续旋转 | 旋转与持续旋转 |
-<!-- demo-config-notes:end -->
 
 `rotate` 设置静态角度，`spin` 开启持续旋转动画，两者可以组合使用。
 
@@ -63,15 +46,6 @@
 
 ### 自定义图标
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `size` | `inherit` | 自定义图标 |
-| `color` | 图标颜色 | 自定义图标 |
-<!-- demo-config-notes:end -->
-
 在默认插槽内放入自定义 SVG，尺寸和颜色由 Icon 容器统一控制。
 
 ```demo
@@ -81,17 +55,6 @@
 ## 交互与控制
 
 ### 点击事件
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `size` | `inherit` | 点击事件、动态名称 |
-| `color` | 图标颜色 | 点击事件 |
-| `name` | 已注册图标名称；默认插槽优先 | 动态名称 |
-| `transition` | 过渡动画时间（ms） | 动态名称 |
-<!-- demo-config-notes:end -->
 
 ```demo
 ../example/demos/click-event.vue
@@ -108,16 +71,6 @@
 ## 生命周期与边界
 
 ### 名称切换与生命周期
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `name` | 已注册图标名称；默认插槽优先 | 名称切换与生命周期 |
-| `transition` | 过渡动画时间（ms） | 名称切换与生命周期 |
-| `size` | `inherit` | 名称切换与生命周期 |
-<!-- demo-config-notes:end -->
 
 ```demo
 ../example/demos/lifecycle.vue
@@ -180,16 +133,8 @@ import '@maple-design/icons-vue/style.css'
 ## Types
 
 ```ts
-import type { IconProps, IconInstance } from '@maple-design/ui-vue'
+import { Icon, type IconProps, type IconInstance } from '@maple-design/ui-vue'
 ```
-
-## 使用说明
-
-
-
-只解析当前应用已注册的图标。连续切换 name 时只展示最新请求的图标，卸载后停止切换。
-
-两端 Icon 默认继承宿主字号。需要固定 20px 的场景请显式设置 size="20" 或 icon-size 变量；size 属性优先于变量，颜色默认继承宿主。
 
 ## CSS Variables
 

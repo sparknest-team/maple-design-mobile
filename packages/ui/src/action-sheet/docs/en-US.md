@@ -1,404 +1,30 @@
 # ActionSheet
 
-### Intro
-
 An action sheet pops up to give the user the ability to select options.
 `ActionSheet` supports service and component calls. The service uses a separate application and mounts to body; the component uses its host application context and `popup-container`.
 The function returns a `Promise`, on selection return `action`. Click modal close to return `close`.
 
 ## Basic examples
 
-### Function Call
+### Function call
 
 ```demo
-../example/demos/function-call.vue
+../example/demos/en-US/function-call.vue
 ```
 
 ## Declarative usage and state
 
 ### Component Call
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `actions` | Action list | Component Call |
-| `title` | Action sheet title | Component Call |
-| `close-on-click-action` | Whether to close the actions sheet when clicking action | Component Call |
-<!-- demo-config-notes:end -->
-
-
-```demo
-../example/demos/component-call.vue
-```
-
-## Function calls
-
-### Basic usage
-
-```html
-<script setup>
-  import { ActionSheet, Message } from '@maple-design/ui-vue'
-
-  async function createBasic() {
-    const action = await ActionSheet({
-      actions: [
-        {
-          name: 'Item 01',
-          icon: 'user-circle-fill',
-        },
-        {
-          name: 'Item 02',
-          icon: 'notebook',
-        },
-        {
-          name: 'Item 03',
-          icon: 'wifi',
-        },
-      ],
-    })
-
-    action !== 'close' && Message(`Selected: ${action.name}`)
-  }
-</script>
-
-<template>
-  <mp-button status="primary" block @click="createBasic">Basic usage</mp-button>
-</template>
-```
-
-### Custom title
-
-```html
-<script setup>
-  import { ActionSheet, Message } from '@maple-design/ui-vue'
-
-  async function handleSelect() {
-    const action = await ActionSheet({
-      actions: [
-        {
-          name: 'Item 01',
-          icon: 'user-circle-fill',
-        },
-        {
-          name: 'Item 02',
-          icon: 'notebook',
-        },
-        {
-          name: 'Item 03',
-          icon: 'wifi',
-        },
-      ],
-      title: 'Choose an option',
-    })
-
-    action !== 'close' && Message(`Selected: ${action.name}`)
-  }
-</script>
-
-<template>
-  <mp-button status="primary" block @click="handleSelect">Custom title</mp-button>
-</template>
-```
-
-### Disabled options
-
-Set `disabled` on options to disable them.
-
-```html
-<script setup>
-  import { ActionSheet, Message } from '@maple-design/ui-vue'
-
-  async function handleSelect() {
-    const action = await ActionSheet({
-      actions: [
-        {
-          name: 'Item 01',
-          icon: 'user-circle-fill',
-        },
-        {
-          name: 'Item 02',
-          icon: 'notebook',
-        },
-        {
-          name: 'Item 03',
-          icon: 'wifi',
-          disabled: true,
-        },
-      ],
-    })
-
-    action !== 'close' && Message(`Selected: ${action.name}`)
-  }
-</script>
-
-<template>
-  <mp-button status="primary" block @click="handleSelect">Disabled options</mp-button>
-</template>
-```
-
-### Keep actions open after selection
-
-`closeOnClickAction` prevents `ActionSheet` from closing automatically on selection, allowing repeated choices.
-Since a `Promise` resolves only once, use `onSelect` to observe repeated user choices.
-
-```html
-<script setup>
-  import { ActionSheet, Message } from '@maple-design/ui-vue'
-
-  async function handleSelect() {
-    await ActionSheet({
-      actions: [
-        {
-          name: 'Item 01',
-          icon: 'user-circle-fill',
-        },
-        {
-          name: 'Item 02',
-          icon: 'notebook',
-        },
-        {
-          name: 'Item 03',
-          icon: 'wifi',
-        },
-      ],
-      closeOnClickAction: false,
-      onSelect: (action) => Message(`Selected: ${action.name}`),
-    })
-  }
-</script>
-
-<template>
-  <mp-button status="primary" block @click="handleSelect">Keep actions open</mp-button>
-</template>
-```
-
-### Custom option styles
-
-Options accept style configuration; see the Action data structure for all fields.
-
-```html
-<script setup>
-  import { ActionSheet, Message } from '@maple-design/ui-vue'
-
-  async function handleSelect() {
-    const action = await ActionSheet({
-      actions: [
-        {
-          name: 'Item 01',
-          icon: 'user-circle-fill',
-          color: 'var(--color-success)',
-        },
-        {
-          name: 'Item 02',
-          icon: 'notebook',
-          color: 'var(--color-warning)',
-        },
-        {
-          name: 'Item 03',
-          icon: 'wifi',
-          color: 'var(--color-info)',
-        },
-      ],
-    })
-
-    action !== 'close' && Message(`Selected: ${action.name}`)
-  }
-</script>
-
-<template>
-  <mp-button status="primary" block @click="handleSelect">Custom option styles</mp-button>
-</template>
-```
-
-## Component calls
-
-### Basic usage
-
-```html
-<script setup>
-  import { ref } from 'vue'
-  import { Message } from '@maple-design/ui-vue'
-
-  const show = ref(false)
-  const actions = ref([
-    {
-      name: 'Item 01',
-      icon: 'user-circle-fill',
-    },
-    {
-      name: 'Item 02',
-      icon: 'notebook',
-    },
-    {
-      name: 'Item 03',
-      icon: 'wifi',
-    },
-  ])
-
-  function handleSelect(action) {
-    Message(`Selected: ${action.name}`)
-  }
-</script>
-
-<template>
-  <mp-button status="warning" block @click="show = true">Basic usage</mp-button>
-  <mp-action-sheet :actions="actions" v-model:open="show" @select="handleSelect" />
-</template>
-```
-
-### Custom title
-
-```html
-<script setup>
-  import { ref } from 'vue'
-  import { Message } from '@maple-design/ui-vue'
-
-  const show = ref(false)
-  const actions = ref([
-    {
-      name: 'Item 01',
-      icon: 'user-circle-fill',
-    },
-    {
-      name: 'Item 02',
-      icon: 'notebook',
-    },
-    {
-      name: 'Item 03',
-      icon: 'wifi',
-    },
-  ])
-
-  function handleSelect(action) {
-    Message(`Selected: ${action.name}`)
-  }
-</script>
-
-<template>
-  <mp-button status="warning" block @click="show = true">Custom title</mp-button>
-  <mp-action-sheet title="Choose an option" :actions="actions" v-model:open="show" @select="handleSelect" />
-</template>
-```
-
-### Disabled options
-
-```html
-<script setup>
-  import { ref } from 'vue'
-  import { Message } from '@maple-design/ui-vue'
-
-  const show = ref(false)
-  const actions = ref([
-    {
-      name: 'Item 01',
-      icon: 'user-circle-fill',
-    },
-    {
-      name: 'Item 02',
-      icon: 'notebook',
-    },
-    {
-      name: 'Item 03',
-      icon: 'wifi',
-      disabled: true,
-    },
-  ])
-
-  function handleSelect(action) {
-    Message(`Selected: ${action.name}`)
-  }
-</script>
-
-<template>
-  <mp-button status="warning" block @click="show = true">Disabled options</mp-button>
-  <mp-action-sheet :actions="actions" v-model:open="show" @select="handleSelect" />
-</template>
-```
-
-### Keep actions open after selection
-
-```html
-<script setup>
-  import { ref } from 'vue'
-  import { Message } from '@maple-design/ui-vue'
-
-  const show = ref(false)
-  const actions = ref([
-    {
-      name: 'Item 01',
-      icon: 'user-circle-fill',
-    },
-    {
-      name: 'Item 02',
-      icon: 'notebook',
-    },
-    {
-      name: 'Item 03',
-      icon: 'wifi',
-    },
-  ])
-
-  function handleSelect(action) {
-    Message(`Selected: ${action.name}`)
-  }
-</script>
-
-<template>
-  <mp-button status="warning" block @click="show = true">Keep actions open</mp-button>
-  <mp-action-sheet :close-on-click-action="false" :actions="actions" v-model:open="show" @select="handleSelect" />
-</template>
-```
-
-### Custom option styles
-
-```html
-<script setup>
-  import { ref } from 'vue'
-  import { Message } from '@maple-design/ui-vue'
-
-  const show = ref(false)
-  const actions = ref([
-    {
-      name: 'Item 01',
-      icon: 'user-circle-fill',
-      color: 'var(--color-success)',
-    },
-    {
-      name: 'Item 02',
-      icon: 'notebook',
-      color: 'var(--color-warning)',
-    },
-    {
-      name: 'Item 03',
-      icon: 'wifi',
-      color: 'var(--color-info)',
-    },
-  ])
-
-  function handleSelect(action) {
-    Message(`Selected: ${action.name}`)
-  }
-</script>
-
-<template>
-  <mp-button status="warning" block @click="show = true">Custom option styles</mp-button>
-  <mp-action-sheet :actions="actions" v-model:open="show" @select="handleSelect" />
-</template>
-```
-
-## Keyboard and dialog name
+When an action is selected, `close-on-click-action` requests an `open` update. A controlled parent that keeps `open=true` keeps the sheet `open`. Without `open`, `default-open` initializes internal state.
 
 Default actions use native buttons; disabled actions cannot be focused or selected. The title or title slot names the dialog, unless an explicit `aria-label` or `aria-labelledby` overrides it. The visible cancel button requests closure through the close guard.
 
-## Controlled state
+```demo
+../example/demos/en-US/component-call.vue
+```
 
-When an action is selected, `close-on-click-action` requests an `open` update. A controlled parent that keeps `open=true` keeps the sheet `open`. Without `open`, `default-open` initializes internal state.
-
-## Usage notes
-
-### Closing from the title dropdown
+## Closing from the title dropdown
 
 `swipe-to-close` defaults to false. When enabled, the header can be dragged down to close; `swipe-threshold` defaults to 40 CSS px. Custom title slots use the surrounding header handle. Body options and header buttons do not initiate dragging. See Popup for gesture details.
 `before-close` forwards to Popup. Overlay, Esc, route, dropdown and post-action `open` changes may be rejected asynchronously. Exceptions emit `close-error(error, reason)`. An action `select` event does not mean closing was approved.
@@ -497,6 +123,12 @@ The service sets `open=true` after creation and forces body as its mount target;
 | --------- | ------------ | ---- |
 | `actions` | Action list | `-` |
 | `title` | Action sheet title | `-` |
+
+## Types
+
+```ts
+import { ActionSheet, type ActionSheetProps, type ActionSheetInstance } from '@maple-design/ui-vue'
+```
 
 ## Close guards
 

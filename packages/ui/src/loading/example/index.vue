@@ -2,9 +2,13 @@
 import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import ContentAppearanceComparison from './demos/appearance-comparison.vue'
+import ContentAppearanceComparisonEnglish from './demos/appearance-comparison.en-US.vue'
 import BasicDemo from './demos/basic.vue'
+import BasicDemoEnglish from './demos/basic.en-US.vue'
 import DirectiveDemo from './demos/directive.vue'
+import DirectiveDemoEnglish from './demos/directive.en-US.vue'
 import WrapDemo from './demos/wrap.vue'
+import WrapDemoEnglish from './demos/wrap.en-US.vue'
 
 onThemeChange()
 </script>
@@ -15,7 +19,7 @@ onThemeChange()
     <span lang="en-US">Basic examples</span>
   </h2>
 
-  <section data-demo="basic"><BasicDemo /></section>
+  <section data-demo="basic"><component :is="english ? BasicDemoEnglish : BasicDemo" /></section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="appearance-and-states">
     <span lang="zh-CN">外观与状态</span>
@@ -26,7 +30,7 @@ onThemeChange()
     <h3 class="mobile-demo-case-heading">
       <span lang="zh-CN">加载图形、尺寸与颜色</span><span lang="en-US">Loading shape, size and color</span>
     </h3>
-    <ContentAppearanceComparison />
+    <component :is="english ? ContentAppearanceComparisonEnglish : ContentAppearanceComparison" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="layout-and-arrangement">
@@ -36,7 +40,7 @@ onThemeChange()
 
   <section data-demo="wrap">
     <app-type>{{ english ? 'Wrap' : '包裹内容' }}</app-type>
-    <WrapDemo />
+    <component :is="english ? WrapDemoEnglish : WrapDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="content-and-presentation">
@@ -46,6 +50,6 @@ onThemeChange()
 
   <section data-demo="directive">
     <app-type>{{ english ? 'Loading Directive' : '加载指令' }}</app-type>
-    <DirectiveDemo />
+    <component :is="english ? DirectiveDemoEnglish : DirectiveDemo" />
   </section>
 </template>

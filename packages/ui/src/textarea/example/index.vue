@@ -2,6 +2,7 @@
 import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import OrganizedAppearanceLab from './demos/appearance-lab.vue'
+import OrganizedAppearanceLabEnglish from './demos/appearance-lab.en-US.vue'
 import AutoSizeDemo from './demos/auto-size.vue'
 import BodyDemo from './demos/body-contract.vue'
 import Demo1 from './demos/demo-1.vue'
@@ -10,6 +11,7 @@ import Demo4 from './demos/demo-4.vue'
 import Demo5 from './demos/demo-5.vue'
 import Demo6 from './demos/demo-6.vue'
 import EmptyPolicyDemo from './demos/empty-policy.vue'
+import EmptyPolicyDemoEnglish from './demos/empty-policy.en-US.vue'
 import EnAutoSizeDemo from './demos/en-US/auto-size.vue'
 import EnBodyDemo from './demos/en-US/body-contract.vue'
 import EnDemo1 from './demos/en-US/demo-1.vue'
@@ -18,6 +20,7 @@ import EnDemo4 from './demos/en-US/demo-4.vue'
 import EnDemo5 from './demos/en-US/demo-5.vue'
 import EnDemo6 from './demos/en-US/demo-6.vue'
 import OrganizedStateLab from './demos/state-lab.vue'
+import OrganizedStateLabEnglish from './demos/state-lab.en-US.vue'
 
 onThemeChange()
 </script>
@@ -54,7 +57,7 @@ onThemeChange()
     <h3 class="mobile-demo-case-heading">
       <span lang="zh-CN">外观配置对比</span><span lang="en-US">Appearance configuration comparison</span>
     </h3>
-    <OrganizedAppearanceLab />
+    <component :is="english ? OrganizedAppearanceLabEnglish : OrganizedAppearanceLab" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="content-and-presentation">
@@ -75,7 +78,7 @@ onThemeChange()
 
   <section data-demo="state-lab">
     <app-type>{{ english ? 'Interaction states' : '交互状态切换' }}</app-type>
-    <OrganizedStateLab />
+    <component :is="english ? OrganizedStateLabEnglish : OrganizedStateLab" />
   </section>
 
   <section data-demo="auto-size">
@@ -95,6 +98,6 @@ onThemeChange()
 
   <section data-demo="empty-policy">
     <h3>动态清空策略 / Dynamic empty values</h3>
-    <EmptyPolicyDemo />
+    <component :is="english ? EmptyPolicyDemoEnglish : EmptyPolicyDemo" />
   </section>
 </template>

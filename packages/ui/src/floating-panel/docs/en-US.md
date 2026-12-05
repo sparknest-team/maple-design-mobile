@@ -1,6 +1,5 @@
 # FloatingPanel
 
-### Intro
 A panel floating at the bottom of the page, is often used to provide additional functionality or information, allowing users to freely drag up and down through content.
 
 ## Basic examples
@@ -9,23 +8,17 @@ A panel floating at the bottom of the page, is often used to provide additional 
 
 The demo is confined to a 400px container using `popup-container=false` and a local fixed-position containing block, so it does not cover the documentation. Application panels still default to the window bottom. Custom anchors are 80, 180 and 320px; the header-only example lets content scroll without resizing the panel.
 
-```demo
-../example/demos/basic.vue
-```
-
-## Usage notes
-
-### Configuration
-
 Native `id`, `aria-*`, class, style and event listeners apply to the actual panel root. Internal transforms merge with business styles.
+
+```demo
+../example/demos/basic.en-US.vue
+```
 
 ## API
 
-### Value and default value
+### FloatingPanel Props
 
 Use normal `v-model`. `modelValue` is the strictly controlled docked height in px. `defaultValue` initializes uncontrolled state once and later changes do not reset it. An explicit binding takes precedence; initialization does not emit `update:modelValue`. Dragging shows a temporary height. Ending notifies the candidate anchor; a refusing parent restores the effective bound anchor. `touchcancel`, deactivation, or model/anchor changes during dragging cancel without committing.
-
-### FloatingPanel Props
 
 | Prop | Description | Type | Default |
 | ------------------ | ----------------------------------------------------------------- | ---------- | ---------------- |
@@ -66,6 +59,12 @@ import type { FloatingPanelProps, FloatingPanelInstance, PopupContainer } from '
 ```
 
 No custom public instance methods. Eight props, two events and two unscoped slots. PopupContainer accepts HTMLElement, selectors and false; the shared type is authoritative.
+
+## Types
+
+```ts
+import { FloatingPanel, type FloatingPanelProps, type FloatingPanelInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

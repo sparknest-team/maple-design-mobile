@@ -76,7 +76,7 @@ onUnmounted(cleanup)
 <template>
   <mp-space class="radio-async-demo" direction="column">
     <p>Values survive loading and removing options:{{ value }}</p>
-    <mp-checkbox v-model="manual" @change="remove">Manual responses / 手动返回</mp-checkbox>
+    <mp-checkbox v-model="manual" @change="remove">Manual responses / Manual responses</mp-checkbox>
     <mp-space wrap>
       <mp-button size="sm" @click="load">Load options</mp-button>
       <mp-button size="sm" @click="remove">Remove options</mp-button>

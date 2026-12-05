@@ -1,7 +1,5 @@
 # NumberKeyboard
 
-### Intro
-
 A bottom popup virtual keyboard for numeric or password input flows.
 
 The default completion-button text uses the nearest LocaleProvider and falls back to the global locale; an explicit `close-button-text` takes precedence.
@@ -11,7 +9,7 @@ The default completion-button text uses the nearest LocaleProvider and falls bac
 ### Basic Usage
 
 ```demo
-../example/demos/basic.vue
+../example/demos/basic.en-US.vue
 ```
 
 ## Reading direction
@@ -30,13 +28,11 @@ Input and visibility use local passive state and emit updates; parents should ac
 
 `open/defaultOpen` control current/initial uncontrolled panel visibility. Use `v-model:open` for two-way binding. defaultOpen is read once without initialization writeback.
 
-### Value and default value
+### NumberKeyboard Props
 
 Use ordinary `v-model`. `modelValue` is input text; `defaultValue` initializes uncontrolled state once without later resets. Explicit binding wins; initialization emits no `update:modelValue`.
 
 The keyboard panel uses an independent `open/defaultOpen` model with `update:open`. Text and panel opening are separate states.
-
-### NumberKeyboard Props
 
 | Prop | Description | Type | Default |
 | ----------------------- | -------------------------- | --------------------------- | ---------- |
@@ -76,6 +72,12 @@ The keyboard panel uses an independent `open/defaultOpen` model with `update:ope
 | `opened` | Emitted after open transition | `-` |
 | `closed` | Emitted after close transition | `-` |
 | `key-escape` | Emitted on Escape | `-` |
+
+## Types
+
+```ts
+import { NumberKeyboard, type NumberKeyboardProps, type NumberKeyboardInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

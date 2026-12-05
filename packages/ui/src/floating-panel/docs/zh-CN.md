@@ -1,6 +1,5 @@
 # 浮动面板
 
-### 介绍
 浮动在页面底部的面板，常用于提供额外的功能或信息，用户可灵活上下滑动浏览内容。
 
 ## 基础示例
@@ -9,23 +8,17 @@
 
 演示面板限制在 400px 高的独立容器中，不覆盖文档页面；使用 `popup-container=false` 与局部固定定位包含块。业务页面不传该属性时仍默认浮动在窗口底部。自定义锚点为 80、180、320px；“仅头部拖拽”中内容只滚动，不改变面板高度。
 
+原生 `id`、`aria-*`、class、style 和事件监听器作用于实际面板根节点；内置变换与业务样式合并。
+
 ```demo
 ../example/demos/basic.vue
 ```
 
-## 使用说明
-
-### 配置说明
-
-原生 `id`、`aria-*`、class、style 和事件监听器作用于实际面板根节点；内置变换与业务样式合并。
-
 ## API
 
-### 主值与默认值
+### FloatingPanel Props
 
 使用普通 `v-model`。`modelValue` 表示严格受控的当前停靠高度，单位 px；`defaultValue` 仅在创建时初始化非受控值，后续修改不会重置当前状态。显式绑定值优先，初始化不发出 `update:modelValue`。拖动中显示临时高度；结束时通知候选锚点，父级未接受时恢复绑定值对应的有效锚点。`touchcancel`、停用及拖动中修改主值或锚点均取消本次手势，不提交。
-
-### FloatingPanel Props
 
 | 参数              | 说明                                                             | 类型     | 默认值        |
 |------------------|----------------------------------------------------------------- |----------|----------------|
@@ -66,6 +59,12 @@ import type { FloatingPanelProps, FloatingPanelInstance, PopupContainer } from '
 ```
 
 没有自有公开实例方法。8 个属性、2 个事件、2 个无参数插槽；PopupContainer 包含 HTMLElement、选择器和 false，以公共类型为准。
+
+## Types
+
+```ts
+import { FloatingPanel, type FloatingPanelProps, type FloatingPanelInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

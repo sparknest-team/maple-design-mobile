@@ -9,6 +9,18 @@ const { parseAst } = await import(viteRequire.resolve('rollup/parseAst'))
 const transform = (source, options, id = '/src/demo.js') =>
   MapleStyleImports(options).transform.call({ parse: parseAst }, source, id)
 
+test('table subcomponents resolve from the public entry and use the table styles', async () => {
+  const { MapleResolver } = await import('../lib/index.js')
+  const resolver = MapleResolver().find((item) => item.type === 'component')
+  for (const name of ['TableColumn', 'Thead', 'Tbody', 'Tr', 'Th', 'Td']) {
+    assert.deepEqual(resolver.resolve('Mp' + name), {
+      from: '@maple-design/ui-vue',
+      name: '_' + name + 'Component',
+      sideEffects: ['@maple-design/ui-vue/table/style'],
+    })
+  }
+})
+
 test('explicit functions and aliases add the original export styles', () => {
   const source = "import { Message as notify, Dialog } from '@maple-design/ui-vue'; notify('hello')"
   const result = transform(source)

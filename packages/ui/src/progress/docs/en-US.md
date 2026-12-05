@@ -14,42 +14,20 @@ Displays determinate or indeterminate task progress.
 
 ### Progress sizes and states
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `size` | xs/sm/md/lg/xl or CSS length; line thickness / circle diameter | Progress sizes and states |
-| `percent` | Decimal 0–100; numeric strings supported; invalid values become zero, out-of-range values clamp | Progress sizes and states |
-| `mode` | Line or circle | Progress sizes and states |
-| `stroke-width` | Overrides thickness, numbers in px | Progress sizes and states |
-| `status` | default/primary/secondary/tertiary/info/success/warning/danger; default becomes success at 100 unless indeterminate | Progress sizes and states |
-<!-- demo-config-notes:end -->
-
 
 Compare sizes and semantic states independently of circular, stepped and indeterminate models.
 
+Linear progress grows from inline start, and active/indeterminate animation follows reading direction. Percentages, numeric values and ring angles do not reverse. Reduced-motion preferences still apply.
+
 ```demo
-../example/demos/appearance-comparison.vue
+../example/demos/appearance-comparison.en-US.vue
 ```
 
 ## Content and presentation
 
 ### circle
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `percent` | Decimal 0–100; numeric strings supported; invalid values become zero, out-of-range values clamp | circle, step, loop |
-| `mode` | Line or circle | circle, loop, advanced |
-| `size` | xs/sm/md/lg/xl or CSS length; line thickness / circle diameter | circle, step, More styles and indeterminate progress |
-| `color` | Solid or gradient stops; overrides status | circle, advanced, More styles and indeterminate progress |
-| `status` | default/primary/secondary/tertiary/info/success/warning/danger; default becomes success at 100 unless indeterminate | circle, step, More styles and indeterminate progress |
-| `track` | Show track and buffer decoration | circle, advanced |
-<!-- demo-config-notes:end -->
-
+Determinate circular success/danger states show completion/failure icons, including xs. The text slot overrides these; ARIA numeric values remain.
 
 ```demo
 ../example/demos/circle.vue
@@ -83,17 +61,7 @@ Compare sizes and semantic states independently of circular, stepped and indeter
 ../example/demos/indeterminate-progress.vue
 ```
 
-## Reading direction
-
-Linear progress grows from inline start, and active/indeterminate animation follows reading direction. Percentages, numeric values and ring angles do not reverse. Reduced-motion preferences still apply.
-
-## Usage notes
-
-### Configuration
-
-Determinate circular success/danger states show completion/failure icons, including xs. The text slot overrides these; ARIA numeric values remain.
-
-### Layout updates
+## Layout updates
 
 Circular `stroke-width` is resolved in the component CSS context, including `1em`, `calc()`, `var()` and percentages; a percentage is relative to the circle diameter. Font, variable and size changes update the geometry, and stroke width is capped at 99% of the diameter.
 
@@ -139,7 +107,9 @@ Indeterminate progress shows an ellipsis by default; use the text slot for busin
 
 ## Types
 
-Exports `ProgressProps`, `ProgressInstance`, `ProgressSize`, `ProgressMode`, `ProgressStatus`, `ProgressColor` and runtime `progressProps`.
+```ts
+import { Progress, type ProgressProps, type ProgressInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

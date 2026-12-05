@@ -16,18 +16,11 @@ SSR 限制：触发插槽内的同一节点同时使用 `v-for` 和 `v-memo` 时
 
 ### 位置、偏移与宽度
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `placement` | 浮层相对触发元素的首选方位，默认 bottom；启用默认的 auto-fit-position 时，空间不足会自动翻转并约束到可视区域，不保证最终停在该侧 | 位置、偏移与宽度 |
-| `popup-translate` | 屏幕轴附加平移 | 位置、偏移与宽度 |
-| `trigger` | 触发方式 | 触发方式、受控状态与事件 |
-| `disabled` | 禁止打开 | 触发方式、受控状态与事件 |
-<!-- demo-config-notes:end -->
+自定义弹层主题时，把变量设在弹层实际挂载的容器上。
 
 依次触发浮层，对比锚点方向、偏移与触发器宽度适配。关闭当前浮层后比较下一种配置。
+
+继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。内容默认对齐阅读起点，弹层继承来源方向；逻辑 start/end 对齐随方向变化，显式 left/right 方位保持物理语义。
 
 ```demo
 ../example/demos/positioning-comparison.vue
@@ -55,25 +48,11 @@ SSR 限制：触发插槽内的同一节点同时使用 `v-for` 和 `v-memo` 时
 
 ### 交互内容与状态保留
 
+开启 `hide-empty` 时，无标题且正文仅包含注释或空白文本则隐藏面板，不修改 open 状态；标题或正文出现后自动显示。组件节点视为有内容。
+
 ```demo
 ../example/demos/interactive.vue
 ```
-
-## 空内容
-
-开启 `hide-empty` 时，无标题且正文仅包含注释或空白文本则隐藏面板，不修改 open 状态；标题或正文出现后自动显示。组件节点视为有内容。
-
-## 阅读方向
-
-继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。内容默认对齐阅读起点，弹层继承来源方向；逻辑 start/end 对齐随方向变化，显式 left/right 方位保持物理语义。
-
-## 使用说明
-
-### 配置说明
-
-以下为实际 :root 默认值。业务定制优先使用组件变量；内部定位变量不属于公开 API。
-
-使用 Teleport 时，变量需放在实际 popup 的作用域中（例如通过 `popup-style`）；触发按钮上的变量不会自动继承到浮层。
 
 ## API
 
@@ -100,15 +79,15 @@ Popover 继承 Trigger 的定位、容器、受控状态和关闭策略。默认
 
 ### Popover Events
 
-| 事件名 | 说明 |
-| --- | --- |
-| update:open | 请求修改受控打开状态 |
-| open-change | 请求修改打开状态 |
-| open | 开始打开 |
-| opened | 入场动画完成 |
-| close | 开始关闭 |
-| closed | 离场动画完成 |
-| click-outside | 点击浮层外部 |
+| 事件 | 触发时机 | 监听器参数 |
+| --- | --- | --- |
+| `update:open` | 请求同步打开状态，供 v-model:open 使用。 | `open: boolean` |
+| `open-change` | 请求展开或收起。 | `open: boolean` |
+| `open` | 开始进入。 | 无参数 |
+| `opened` | 进入动画结束。 | 无参数 |
+| `close` | 开始离开。 | 无参数 |
+| `closed` | 离开动画结束。 | 无参数 |
+| `click-outside` | 最上层浮层收到外部点击。 | `event: Event` |
 
 ### Popover Slots
 
@@ -137,6 +116,12 @@ Popover 继承 Trigger 的定位、容器、受控状态和关闭策略。默认
 `open()`、`close()`、`resize()`、`allowClose()`、`getReference()`、`setReference()`、`focusReference()`。
 
 触发元素通过 `aria-controls`、`aria-expanded` 与面板关联。面板为普通 group，默认不声明 aria-haspopup；在触发元素上显式设置弹出类型时，调用方需要确保与实际内容语义一致。无样式定位使用 Trigger；不提供 `defaultStyle`、`popoverClass` 或 `elevation`，自定义外观使用 Token、`content-class` 或 `content-style`。
+
+## Types
+
+```ts
+import { Popover, type PopoverProps, type PopoverInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

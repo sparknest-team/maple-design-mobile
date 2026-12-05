@@ -4,10 +4,6 @@
 
 在 Vue 3.2–3.4 的服务端渲染中，如果多个异步组件在服务端和客户端以不同顺序完成，自动生成的 ID 可能导致浮动提示标签与输入框的关联不一致。此场景请为每个 Input 提供在服务端和客户端一致、页面内唯一的 `id`，例如 `<Input id="account-name" />`。
 
-## 阅读方向
-
-输入框继承页面或局部容器的 `dir`；前后缀、清除操作和输入框组按阅读顺序排列。运行时切换方向保留原生输入节点、焦点和选区；光标、选区、混合文字与输入法组合由浏览器处理，不交换左右编辑键。父级重绘时保留正在组合的原生文本；旧选区恢复任务不会覆盖新的组合缓冲。
-
 ## 基础示例
 
 ### 基础用法
@@ -34,19 +30,6 @@
 
 ### 外观配置对比
 
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置          | 作用                                       | 相关示例           |
-| ------------- | ------------------------------------------ | ------------------ |
-| `placeholder` | 占位符，也可作为浮动提示文字               | 表单反馈、提示文字 |
-| `hint`        | 是否将 placeholder 用作浮动提示文字        | 表单反馈、提示文字 |
-| `clearable`   | 是否可清除；有值且可编辑时清除图标常驻显示 | 表单反馈           |
-| `variant`     | `filled`、`outline` 或 `standard`          | 提示文字           |
-
-<!-- demo-config-notes:end -->
-
 选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。可切换其他配置检查组合效果；输入类预览共享一个值。
 
 <details>
@@ -58,6 +41,10 @@
 
 </details>
 
+Input 自身提供以下变量；容器外观相关变量请参考 [FieldDecorator](/zh-CN/field-decorator/)。
+
+公开类型 / Public types: `InputEmits`, `InputSlots`, `InputExpose`, `InputGroupSlots`, `InputPasswordEmits`, `InputPasswordSlots`, `InputPasswordExpose`.
+
 ```demo
 ../example/demos/appearance-lab.vue
 ```
@@ -65,6 +52,10 @@
 ### 表单反馈
 
 FormItem 的 `feedback` 配合 `validate-status` 显示校验反馈。有外置 FormItem 标签时自动关闭内部浮动提示。
+
+当内部没有 loading 或提交等待时，Input 保留原生 aria-busy 提示；内部等待优先于外部 false。仅设置 aria-busy 不会创建加载图标或异步任务。
+
+支持 `edit-mode`：`direct / popup`。未设置时继承 FormItem/Form，独立使用时默认 direct；readPretty 以纯文本阅读，编辑弹层默认确认后更新 v-model。可选 before-commit 在候选校验通过后拦截保存。使用方式与对比 Demo 统一见 Form 文档。
 
 ```demo
 ../example/demos/form-feedback.vue
@@ -82,21 +73,6 @@ FormItem 的 `feedback` 配合 `validate-status` 显示校验反馈。有外置 
 
 ### 字数限制
 
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置            | 作用                                                       | 相关示例                               |
-| --------------- | ---------------------------------------------------------- | -------------------------------------- |
-| `placeholder`   | 占位符，也可作为浮动提示文字                               | 字数限制、前缀和后缀、自定义清除图标   |
-| `clearable`     | 是否可清除；有值且可编辑时清除图标常驻显示                 | 字数限制、自定义清除图标、组合状态继承 |
-| `max-length`    | 有限非负长度或 `{ length, errorOnly? }`；0 不限；非法值提示并回退不限 | 字数限制                               |
-| `hint`          | 是否将 placeholder 用作浮动提示文字                        | 输入框组合                             |
-| `default-value` | 非受控初始值，仅创建时读取；后续修改不重置输入，不回写父级 | 组合状态继承                           |
-| `disabled`      | 是否禁用                                                   | 组合状态继承                           |
-
-<!-- demo-config-notes:end -->
-
 ```demo
 ../example/demos/max-length.vue
 ```
@@ -112,6 +88,8 @@ FormItem 的 `feedback` 配合 `validate-status` 显示校验反馈。有外置 
 ```
 
 ### 前缀和后缀
+
+输入框继承页面或局部容器的 `dir`；前后缀、清除操作和输入框组按阅读顺序排列。运行时切换方向保留原生输入节点、焦点和选区；光标、选区、混合文字与输入法组合由浏览器处理，不交换左右编辑键。父级重绘时保留正在组合的原生文本；旧选区恢复任务不会覆盖新的组合缓冲。
 
 ```demo
 ../example/demos/prefix-suffix.vue
@@ -145,17 +123,6 @@ FormItem 的 `feedback` 配合 `validate-status` 显示校验反馈。有外置 
 
 ### 输入类型
 
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置          | 作用                                           | 相关示例 |
-| ------------- | ---------------------------------------------- | -------- |
-| `type`        | `text`、`password`、`number`、`tel` 或 `email` | 输入类型 |
-| `placeholder` | 占位符，也可作为浮动提示文字                   | 输入类型 |
-
-<!-- demo-config-notes:end -->
-
 ```demo
 ../example/demos/type.vue
 ```
@@ -163,21 +130,6 @@ FormItem 的 `feedback` 配合 `validate-status` 显示校验反馈。有外置 
 ## 值模型与交互
 
 ### 默认值与双向绑定
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置            | 作用                                                       | 相关示例                             |
-| --------------- | ---------------------------------------------------------- | ------------------------------------ |
-| `placeholder`   | 占位符，也可作为浮动提示文字                               | 输入修饰符、主体与事件契约、原生属性 |
-| `aria-label`    | 输入框无障碍标签                                           | 默认值与双向绑定、原生属性           |
-| `clearable`     | 是否可清除；有值且可编辑时清除图标常驻显示                 | 主体与事件契约、清空按钮与手动删空   |
-| `default-value` | 非受控初始值，仅创建时读取；后续修改不重置输入，不回写父级 | 默认值与双向绑定                     |
-| `disabled`      | 是否禁用                                                   | 交互状态对比                         |
-| `readonly`      | 是否只读                                                   | 交互状态对比                         |
-
-<!-- demo-config-notes:end -->
 
 `modelValue` 是受控值，通过普通 `v-model` 绑定；父级提供的值优先，包括空字符串。`defaultValue` 是非受控初始值，仅在组件创建时读取；之后由组件内部保存用户输入。修改 `defaultValue` 不会重置现有文字，重新挂载才会重新读取，也不会在初始化时触发 `update:modelValue` 或写入父级表单。
 
@@ -230,6 +182,8 @@ FormItem 的 `feedback` 配合 `validate-status` 显示校验反馈。有外置 
 
 ### 原生属性
 
+使用输入法组合文字时保留正在输入的文本，组合完成前外部模型更新不替换这段文本。组合结束后再按原有格式化和受控接受规则处理；旧输入的排队回填不会改写后续编辑或组合的文本与光标。长度限制和修饰符按组合结束后的既有输入/提交时机处理。
+
 ```demo
 ../example/demos/native-attrs.vue
 ```
@@ -242,10 +196,6 @@ FormItem 的 `feedback` 配合 `validate-status` 显示校验反馈。有外置 
 
 <demo src="../example/demos/commit-protocol.vue"></demo>
 
-### 共享字段加载
-
-`loading` 控制共享字段加载状态；`loading-mode` 为 `default`（指示器）或 `line`（底部不定进度线），默认 `default`。渲染统一由 FieldDecorator 负责，不隐式改变 disabled/readonly；需要禁止编辑时单独设置。
-
 ## 加载与等待
 
 ### 加载状态
@@ -256,43 +206,13 @@ FormItem 的 `feedback` 配合 `validate-status` 显示校验反馈。有外置 
 ../example/demos/loading.vue
 ```
 
-## 组合输入
-
-使用输入法组合文字时保留正在输入的文本，组合完成前外部模型更新不替换这段文本。组合结束后再按原有格式化和受控接受规则处理；旧输入的排队回填不会改写后续编辑或组合的文本与光标。长度限制和修饰符按组合结束后的既有输入/提交时机处理。
-
-## 使用说明
-
-### 表单展示继承
-
-支持 `edit-mode`：`direct / popup`。未设置时继承 FormItem/Form，独立使用时默认 direct；readPretty 以纯文本阅读，编辑弹层默认确认后更新 v-model。可选 before-commit 在候选校验通过后拦截保存。使用方式与对比 Demo 统一见 Form 文档。
-
-### 原生等待状态
-
-当内部没有 loading 或提交等待时，Input 保留原生 aria-busy 提示；内部等待优先于外部 false。仅设置 aria-busy 不会创建加载图标或异步任务。
-### 配置说明
-
-Input 自身提供以下变量；容器外观相关变量请参考 [FieldDecorator](/zh-CN/field-decorator/)。
-
-公开类型 / Public types: `InputEmits`, `InputSlots`, `InputExpose`, `InputGroupSlots`, `InputPasswordEmits`, `InputPasswordSlots`, `InputPasswordExpose`.
-
-### 输入光标主题
+## 输入光标主题
 
 延迟编辑的 `change` 在有来源时保留真实确认事件，例如保存按钮事件；程序触发的编辑器接力没有 DOM 事件，第二个参数可缺省。事件 target 可能是确认控件，不保证是输入元素。`change` 只通知，不等待监听器返回的 Promise；异步审批请使用 `before-commit`。
 
 InputPassword 透传 Input 的全部属性、事件和插槽。`open` 仅控制延迟编辑层；direct 模式没有编辑层。初始 open/default-open 不触发初始化关闭，后续修改 default-open 不会重新打开编辑器。
 
 ## API
-
-### 空值识别与阅读空文案
-
-`empty-values` 用于空值识别，`empty-value` 保留原清空输出；`empty-text` 仅在 `read-pretty` 空内容下展示，默认 `'-'`，字段 > FormItem > Form，自定义 read 插槽优先。显式配置 empty-values 后，内置 required 接入该策略，自定义校验仍收到原值。详见[统一说明](/zh-CN/emptyValues/)。
-
-| 参数         | 类型               | 缺省与范围                                            |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | 字段 > FormItem > Form > 组件族默认；完整覆盖，不合并 |
-| empty-text   | string             | 字段 > FormItem > Form > '-'；显式 '' 有效            |
-
-以上是字段展示层 API；纯面板不因此新增阅读模式。Form 与 FormItem 提供继承配置。empty-value 的现有类型与默认输出仍按该组件原 API 执行。
 
 ### Input Props
 
@@ -329,7 +249,9 @@ InputPassword 透传 Input 的全部属性、事件和插槽。`open` 仅控制�
 | `before-commit` | 延迟保存审批：(payload, done, context) | `BeforeFieldCommit` | `undefined` |
 | `popup-container` | 延迟编辑层挂载目标；false 原地渲染 | `PopupContainer` | `undefined` |
 | `loading` | 手动加载展示；保持可编辑 | `boolean` | `false` |
-| `loading-mode` | 加载呈现布局 | `default / line` | `default` |
+| `loading-mode` | 加载指示器样式。default 显示指示器，line 在底部显示进度线。 需要禁止编辑时单独设置。 | `default / line` | `default` |
+| `empty-values` | 判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/zh-CN/emptyValues/) | `readonly unknown[]` | 继承 |
+| `empty-text` | 纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。 | `string` | `'-'` |
 
 校验规则配置在 `mp-form-item` 上，详见 [Form 组件](/zh-CN/form/)。
 
@@ -377,6 +299,24 @@ InputPassword 透传 Input 的全部属性、事件和插槽。`open` 仅控制�
 | `mp-input-password`    | `visibility-change`, `update:visibility`                | 可见性变化时触发，参数为 `boolean`                    |
 | `mp-input-group`       | `size`, `variant`, `disabled`, `readonly`, `hint`       | 子 Input/Password 默认继承；`variant` 默认为 `outline` |
 | `mp-input-group-label` | 默认插槽                                                | 组合输入框的文字附加项                                |
+
+## Types
+
+```ts
+import {
+  Input,
+  InputPassword,
+  InputGroup,
+  InputGroupLabel,
+  type InputProps,
+  type InputInstance,
+  type InputPasswordProps,
+  type InputPasswordInstance,
+  type InputGroupProps,
+  type InputGroupInstance,
+  type InputGroupLabelInstance,
+} from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

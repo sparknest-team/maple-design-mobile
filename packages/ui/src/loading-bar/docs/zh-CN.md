@@ -1,30 +1,22 @@
 # 加载条
 
-### 介绍
-
 页面顶部显示加载进度。
 
 ## 基础示例
 
 ### 基本使用
 
-```demo
-../example/demos/basic.vue
-```
-
-## 阅读方向
-
-加载条从文档阅读起点增长，计时、进度和完成状态不因方向切换改变。函数式调用使用文档方向。
-
-## 使用说明
-
-### 配置说明
-
 重复 finish 去重，start/error 取消旧任务。完成后服务卸载，下次调用重新挂载。setDefaultOptions 替换整份配置，resetDefaultOptions 清除所有已设置选项；不在 SSR 建立 DOM／计时器。
 
 Teleport 后主题变量按实际 DOM 祖先继承；放在内容内部的变量不会向上传到服务创建的容器。
 
 按需直接导入时，请同时导入 `@maple-design/ui-vue/loading-bar/style`；也可使用全量样式 `@maple-design/ui-vue/style`。
+
+加载条从文档阅读起点增长，计时、进度和完成状态不因方向切换改变。函数式调用使用文档方向。
+
+```demo
+../example/demos/basic.vue
+```
 
 ## API
 
@@ -49,6 +41,12 @@ Teleport 后主题变量按实际 DOM 祖先继承；放在内容内部的变量
 | `height`     | 加载条的高度       | _string \| number_ | `-` |
 | `top`        | 加载条距离页面顶部的距离 | _string \| number_ | `-` |
 | `finishDelay` ***3.3.13*** | 结束加载的延时时间(单位 ms)，可用于增加加载动画的持续时间 | _number_ | `-` |
+
+## Types
+
+```ts
+import { LoadingBar, type LoadingBarProps, type LoadingBarInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

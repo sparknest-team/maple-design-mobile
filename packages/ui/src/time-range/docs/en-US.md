@@ -7,7 +7,7 @@
 Tapping either input opens the paired wheels. Editing only changes the draft until Confirm. Moving focus between inputs does not blur the whole field.
 
 ```demo
-../example/demos/basic-usage.vue
+../example/demos/basic-usage.en-US.vue
 ```
 
 ### 24hr And Seconds
@@ -44,6 +44,10 @@ When the end time is earlier than the start, `show-next-day` treats the end as t
 
 Choose an endpoint to edit with `endpoint`. With `part`, edit both times side by side.
 
+See [`TimeRangePicker`](#timerangepicker) for panel style variables.
+
+Range values stay `[start, end]`. LTR/RTL changes affect layout without swapping endpoints or changing cross-day meaning. Time columns and start/end panels follow reading order. Left/Right moves focus visually, including across endpoints. Cedar Up/Down moves focus and Enter/Space selects; Maple Up/Down retains wheel selection semantics. Existing draft/confirmation configuration is preserved, and popovers inherit source field direction.
+
 ```demo
 ../example/demos/en-US/range-grouping.vue
 ```
@@ -51,21 +55,6 @@ Choose an endpoint to edit with `endpoint`. With `part`, edit both times side by
 ## Appearance and presentation
 
 ### Field appearance and nested options
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| `format` | String parse, display and output format | Field appearance and nested options, Range formats and 12-hour clocks, Visible wheel fields |
-| `placeholder` | Endpoint placeholders; a string labels both endpoints | Field appearance and nested options, Range formats and 12-hour clocks, separator |
-| `clearable` | Whether the value can be cleared | Range formats and 12-hour clocks, separator, next day |
-| `separator` | Display separator | Field appearance and nested options, separator |
-| `show-next-day` | Allow end before start as next day. Otherwise reversed drafts show a red warning and disable confirmation. Endpoints never swap | Range formats and 12-hour clocks, next day |
-| `variant` | Variant: `filled` `standard` `outline` | Field appearance and nested options |
-
-<!-- demo-config-notes:end -->
 
 
 hint controls the floating label (both Cedar and Maple default to false) and is suppressed by an outer Form label. line defaults to true; text-color/focus-color/blur-color accept optional color strings. An unset error inherits Form state; explicit false overrides it. TimeRange separator defaults to `~` and accepts an empty string. Cedar and Maple fields both default to outline; filled and standard remain explicit options.
@@ -86,11 +75,15 @@ The panel owns one draft and confirmation flow; presentation content only render
 
 Compare minute, second and 12-hour range displays and edit both endpoints. Next-day rules and model formats remain separate.
 
+Inherited, format-derived and effective-step defaults describe resolved behavior; raw Props may be undefined. Without format, the default is HH:mm:ss, or hh:mm:ss a with use12Hours=true. Bounds use 24-hour clock times, separate from Date-family valueFormat/time-zone rules.
+
 ```demo
 ../example/demos/en-US/format-comparison.vue
 ```
 
 ### Visible wheel fields
+
+Both endpoints use the same `time-fields`. Showing only hours and minutes preserves existing seconds. To save minute-only strings, set `format="HH:mm"`.
 
 ```demo
 ../../time/example/demos/en-US/time-fields.vue
@@ -99,7 +92,7 @@ Compare minute, second and 12-hour range displays and edit both endpoints. Next-
 ### separator
 
 ```demo
-../example/demos/separator.vue
+../example/demos/separator.en-US.vue
 ```
 
 ### next day
@@ -113,21 +106,6 @@ The demo enables text entry and shows the model, preserving 22:00→next-day06:0
 ## Value model and selection rules
 
 ### Model types and literals
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| -------------- | ------------------------------------------- | ------------------------------------------ |
-| `format` | String parse, display and output format | Model types and literals, Hour/minute/second steps, Time bounds |
-| `min` | Minimum selectable time | Time bounds, Wheel constraints |
-| `max` | Maximum selectable time | Time bounds, Wheel constraints |
-| `presentation` | Panel mode: `picker` | Hour/minute/second steps |
-| `use12-hours` | Twelve-hour panel; defaults to hh:mm:ss a without an explicit format | Hour/minute/second steps |
-| `step` | Candidate steps anchored at midnight; invalid values use 1 | Hour/minute/second steps |
-
-<!-- demo-config-notes:end -->
 
 
 ```demo
@@ -164,41 +142,14 @@ Changing bounds does not rewrite the external model. Commits must satisfy bounds
 
 ### With FormItem
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| ------------- | ---------------------------------------- | ------------- |
-| `format` | String parse, display and output format | With FormItem |
-| `placeholder` | Endpoint placeholders; a string labels both endpoints | With FormItem |
-| `clearable` | Whether the value can be cleared | With FormItem |
-
-<!-- demo-config-notes:end -->
-
 
 ```demo
-../example/demos/with-form-item.vue
+../example/demos/with-form-item.en-US.vue
 ```
 
 ## Input and state control
 
 ### Interaction state comparison
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| ---------------- | -------------------------------- | -------------------------------------------- |
-| `format` | String parse, display and output format | Interaction state comparison, Text entry, Default and controlled values |
-| `clearable` | Whether the value can be cleared | Text entry, Default and controlled values, Selection and commit |
-| `disabled` | Whether disabled | Interaction state comparison, Selection and commit |
-| `readonly` | Whether readonly | Interaction state comparison, Selection and commit |
-| `input-editable` | Allow text entry; panel selection remains available | Text entry, Copying and editing |
-| `presentation` | Panel mode: `picker` | Default and controlled values, Copying and editing |
-
-<!-- demo-config-notes:end -->
 
 
 Toggle disabled, read-only and error states, then interact with the same instance. Recovery controls remain outside the target; error appearance alone does not validate data.
@@ -215,6 +166,14 @@ Disabled callbacks match Cedar: disabled-hours, disabled-minutes and disabled-se
 Use this example for time ranges such as opening hours. Adjust disabled, read-only, error feedback and compare the component with the same data. The controls remain available to restore editing; error appearance alone does not run validation.
 
 </details>
+
+Set `edit-mode` on the field, FormItem or Form, in that order of precedence. The default is `popup`. Confirm to save a draft or cancel to keep the original value.
+
+`before-commit(payload, done, context)` can guard saving the editor. FormItem validates the candidate first; invalid candidates keep the editor open. `open / default-open / update:open` control the editor. `#read="{ value, text }"` customizes read content. See the unified field presentation examples in Form.
+
+Inline date/time fields retain existing confirmation policies. In popover/popup, pure panels hide confirmation tools and the editor provides one confirm/cancel pair. Standalone DatePicker/DateRangePicker/TimePicker/TimeRangePicker retain panel APIs/confirmation without inheriting Form field presentation.
+
+Mobile date fields use `panel-type` to select calendar/wheel content; `edit-mode` controls only field editing. Standalone panel content follows each panel API and is not controlled by the field `edit-mode`.
 
 ```demo
 ../example/demos/state-lab.vue
@@ -267,29 +226,18 @@ Replacing the model from the parent resets the draft without emitting `select` o
 Use open-trigger-target to control pointer opening independently. In icon mode, clicking, focusing and typing do not automatically open the panel. input-editable / filterable still controls editing or search. The suffix button, explicit keyboard commands and controlled open can open it.
 
 ```demo
-../example/demos/open-trigger-target.vue
+../example/demos/open-trigger-target.en-US.vue
 ```
-
-### Shared field loading
-
-`loading` displays the shared field indicator. `loading-mode` is `default` (indicator) or `line` (an indeterminate bottom line); it defaults to `default`. Rendering belongs to FieldDecorator. Loading does not implicitly disable editing or change readonly. Set those states separately.
 
 ## TimeRangePicker
 
 ### Panel confirmation and disabled options
 
-<!-- demo-config-notes:start -->
+Headers follow hour/minute/second format and align with both wheel groups; 12-hour mode adds AM/PM. A small dot beside the caption marks the active wheel group. Left edits start, right edits end; cross-day status appears below the right group.
 
-#### Configuration reference for this comparison
+Shared style variables:
 
-| Configuration | Purpose | Related examples |
-| ------------- | ---------------------------------------- | ---------- |
-| `format` | String parse, display and output format | picker seconds |
-| `placeholder` | Endpoint placeholders; a string labels both endpoints | picker seconds |
-| `clearable` | Whether the value can be cleared | picker seconds |
-
-<!-- demo-config-notes:end -->
-
+Range panels provide Now by default. Start is initially current; using the right wheel makes end current. Now changes only that endpoint's draft. Even with `disable-confirm`, Now/subsequent edits require confirmation; cancel discards them. Format/step/disabling rules apply, and next-day/order checks update immediately. Fields, independent panels and popups behave alike; top-level `:show-now-button="false"` hides it. Custom `actions` can use `selectNow()`/`nowDisabled`.
 
 ```demo
 ../example/demos/en-US/panel-behavior.vue
@@ -393,55 +341,11 @@ With `show-next-day`, an earlier end is next day and marked accordingly. Otherwi
 </template>
 ```
 
-## Reading direction
-
-Range values stay `[start, end]`. LTR/RTL changes affect layout without swapping endpoints or changing cross-day meaning. Time columns and start/end panels follow reading order. Left/Right moves focus visually, including across endpoints. Cedar Up/Down moves focus and Enter/Space selects; Maple Up/Down retains wheel selection semantics. Existing draft/confirmation configuration is preserved, and popovers inherit source field direction.
-
-## Usage notes
-
-### Editing and confirmation
-
-This component supports `edit-mode` with field > FormItem > Form precedence. When unset, it defaults to `popup` and opens an editor when the value area is clicked. Supported values: `direct / popup`. Non-direct modes open the editor through the field value trigger and keep one draft; v-model updates only after confirmation. Cancel, reset or enabling readPretty discards the draft.
-
-Maple uses edit-mode="popup" to open the editor when the value area is clicked; direct edits immediately. readPretty is a reading-only setting, independent of readonly and disabled.
-
-`before-commit(payload, done, context)` can guard saving the editor. FormItem validates the candidate first; invalid candidates keep the editor open. `open / default-open / update:open` control the editor. `#read="{ value, text }"` customizes read content. See the unified field presentation examples in Form.
-
-Inline date/time fields retain existing confirmation policies. In popover/popup, pure panels hide confirmation tools and the editor provides one confirm/cancel pair. Standalone DatePicker/DateRangePicker/TimePicker/TimeRangePicker retain panel APIs/confirmation without inheriting Form field presentation.
-
-Mobile date fields use `panel-type` to select calendar/wheel content; `edit-mode` controls only field editing. Standalone panel content follows each panel API and is not controlled by the field `edit-mode`.
-
-`read-pretty` is an independent boolean alongside `readonly` and `disabled`. It inherits from field to FormItem to Form; explicit `false` overrides the parent. The default is `false`. Reading mode renders no editor.
-
-### Panel actions
-
-Headers follow hour/minute/second format and align with both wheel groups; 12-hour mode adds AM/PM. A small dot beside the caption marks the active wheel group. Left edits start, right edits end; cross-day status appears below the right group.
-
-Shared style variables:
-
-
-Range panels provide Now by default. Start is initially current; using the right wheel makes end current. Now changes only that endpoint's draft. Even with `disable-confirm`, Now/subsequent edits require confirmation; cancel discards them. Format/step/disabling rules apply, and next-day/order checks update immediately. Fields, independent panels and popups behave alike; top-level `:show-now-button="false"` hides it. Custom `actions` can use `selectNow()`/`nowDisabled`.
-
-### Forwarded configuration boundaries
+## Forwarded configuration boundaries
 
 The time field manages open/defaultOpen, disabled, trigger, closeOnClickReference, preventFocus and visibility updates. An explicit top-level popup-container takes precedence over nested configuration; popupClass is merged. Inline presentation fixes popupOffset=4, and Maple also fixes unmountOnClose=true, so those nested fields may not control the final values.
 
-### Configuration
-
-See [`TimeRangePicker`](#timerangepicker) for panel style variables.
-
 ## API
-
-### Empty values and reading placeholders
-
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en-US/emptyValues/).
-
-| Prop | Type | Default and scope |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | Field > FormItem > Form > component-family default; replaces the whole list |
-| empty-text | string | Field > FormItem > Form > '-'; explicit '' is valid |
-
-These props belong to field presentation; pure panels do not gain reading mode. Form and FormItem provide inherited settings. The existing empty-value type and clear fallback remain component-specific.
 
 `popup-props` configures the anchored Trigger popover on both platforms. It cannot replace field open/disabled/trigger ownership. Top-level popup-container, including false, takes precedence. Panel and popup options are separate. `click(event)` fires once for an enabled field; readonly fields notify but do not open. Use `open-change(false)` for close requests, not proof that a controlled state changed.
 
@@ -485,17 +389,16 @@ When FormItem's `for` explicitly targets one input, unnamed range endpoints use 
 | `edit-mode` | Field editing mode, inherited from FormItem/Form when unset | `FieldEditMode`<br>`'direct' \| 'popup'` | Inherited, finally popup |
 | `empty-text` | Empty text in read-pretty mode | `string` | Inherited, finally '-' |
 | `empty-value` | Clear output or factory, independent of empty-value recognition | `TimeValue[] \| null \| (() => TimeValue[] \| null \| undefined)` | `undefined` |
-| `empty-values` | Empty-value recognition list, replaced rather than merged | `readonly unknown[]` | Inherited/family default |
+| `empty-values` | Empty-value recognition list, replaced rather than merged. [Empty value rules](/en-US/emptyValues/) | `readonly unknown[]` | Inherited/family default |
 | `error` | Field error presentation, inherited when unset | `boolean` | Inherited, finally false |
 | `focus-color` | Color while focused | `string` | Theme default |
 | `format` | String parsing, display and output format; 12-hour defaults include a | `string` | From use12Hours |
 | `hide-disabled-options` | Hide disabled time options; clocks retain tick positions | `boolean` | `false` |
 | `hint` | Floating placeholder hint, suppressed by an outer Form label | `boolean` | `false` |
 | `input-editable` | Allow text input without removing panel selection | `boolean` | `false` |
-
 | `line` | Show the field border or underline | `boolean` | `true` |
 | `loading` | Manual loading feedback, independent of event return values | `boolean` | `false` |
-| `loading-mode` | Field loading presentation mode | `default \| line` | `default` |
+| `loading-mode` | Loading indicator style. Use default for the spinner or line for a progress line beneath the field. Loading does not implicitly disable editing or change readonly. Set those states separately. | `default \| line` | `default` |
 | `max` | Maximum inclusive clock time in HH:mm or HH:mm:ss | `string` | `undefined` |
 | `min` | Minimum inclusive clock time in HH:mm or HH:mm:ss | `string` | `undefined` |
 | `model-value` | External value; numbers and Dates retain their input kind, while normal commits output formatted strings | `TimeRangeModelValue` | `undefined` |
@@ -521,7 +424,17 @@ When FormItem's `for` explicitly targets one input, unnamed range endpoints use 
 
 ### TimeRange Events
 
-See the complete field events and slots section on this page for all field notifications.
+| Event | When it fires | Listener arguments |
+| --- | --- | --- |
+| `update:modelValue` | Requests a v-model update when a value is committed. | `value: (Date \| string \| number)[] \| null \| undefined` |
+| `change` | The committed value changes. | `value: (Date \| string \| number)[] \| null \| undefined, dates: (Date \| undefined)[] \| undefined` |
+| `select` | The user selects a candidate and updates the draft. | `value: (string \| undefined)[] \| undefined, dates: (Date \| undefined)[] \| undefined` |
+| `clear` | The user clears the field. | None |
+| `click` | The user clicks the field trigger. | `event: Event` |
+| `focus` | Focus enters the field. | None |
+| `blur` | Focus leaves the field. | None |
+| `update:open` | Requests an update to v-model:open. | `open: boolean` |
+| `open-change` | Opening or closing is requested. | `open: boolean` |
 
 Pure-panel `disable-confirm: boolean = false` skips confirmation and commits immediately. Custom `actions` must call slot `confirm()` and disable invalid submissions according to `canConfirm`.
 
@@ -557,45 +470,20 @@ Clock/wheels share three callbacks returning disabled-value arrays; hours always
 
 ### TimeRangePicker Events
 
-See the complete pure-panel events section on this page for all panel business notifications.
+| Event | When it fires | Listener arguments |
+| --- | --- | --- |
+| `update:modelValue` | Requests a v-model update when a value is committed. | `value: (string \| undefined)[]` |
+| `change` | The committed value changes. | `value: (string \| undefined)[], dates: (Date \| undefined)[] \| undefined` |
+| `select` | The user selects a candidate and updates the draft. | `value: (string \| undefined)[], dates: (Date \| undefined)[] \| undefined` |
+| `confirm` | A valid selection is confirmed. | `value: (string \| undefined)[], dates: (Date \| undefined)[] \| undefined` |
+
+With `disable-confirm`, a valid selection confirms immediately. An unchanged value can still emit `confirm`; only a changed value emits `change`.
 
 ### TimeRangePicker Slots
 
 | Name | Description | Arguments |
 | --------- | ---------------- | ----------------------------------------------------- |
 | `actions` | Replace panel confirmation action | _{ confirm: () => boolean, canConfirm: boolean, value }_ |
-
-## Types
-
-### Value types
-
-```ts
-export type TimeValue = string | number | Date
-```
-
-## Configuring the cleared value
-
-`empty-value` defines the output of an existing clear action. Omission preserves the component fallback; supported types remain component-specific. It does not change empty-values recognition or Form reset defaults.
-
-## Visible wheel fields
-
-`time-fields` controls time-wheel visibility/order, shared by both endpoints and by fields/independent panels.
-
-| Prop | Type | Default | Description |
-| ------------- | -------------------------- | ------------------ | --------------------------------------------------- |
-| `time-fields` | readonly TimePickerField[]<br>`TimePickerField: 'hour' \| 'minute' \| 'second'` | Generated from the time-format protocol | Controls time wheels, including those embedded in calendars. |
-
-Arrays must be nonempty and unique; explicit arrays strictly determine column visibility/order. Omission uses defaults. Date/time field groups validate separately and cannot mix. Hidden units retain existing values and merge back into the complete draft. Changing field configuration does not commit the model. Nested display options cannot override root props.
-
-Time/TimeRange format retains parsing/display/output semantics. time-fields controls panel columns only. Hidden units already in the model retain their values. 12-hour mode adds AM/PM automatically when hour is visible.
-
-```vue
-../../time/example/demos/en-US/time-fields.vue
-```
-
-Public focus/blur methods are callable from initial mount. Focus opens an editable deferred editor and targets it after readiness; disabled, readonly, or reading fields do not open. Blur only blurs the current target without reopening. Stored methods never bind an old editor; closure, mode changes, deactivation, or unmount cancel queued calls.
-
-During deferred editing, clearing retains the configured valid empty-value and confirmation submits that empty value; null is not replaced by midnight. A newly created empty wheel panel may initialize a visible candidate without selecting or committing a model. Later explicit empty drafts in that panel are not automatically refilled. Reopening and cancelling does not publish another value.
 
 ### Field notifications and public types
 
@@ -608,40 +496,12 @@ Field read receives { value, text } with a nullable model; suffix-icon receives 
 
 <!-- time-contract:start -->
 
-### Defaults and format
-
-Inherited, format-derived and effective-step defaults describe resolved behavior; raw Props may be undefined. Without format, the default is HH:mm:ss, or hh:mm:ss a with use12Hours=true. Bounds use 24-hour clock times, separate from Date-family valueFormat/time-zone rules.
-
-### Field event and slot parameter types
-
 Events notify only; listener Promises are not collected. update:modelValue and change include null, 0, Date or range arrays allowed by the clearing policy. select reports formatted draft rather than saving. Field update:open/open-change are opening requests; initialization does not notify automatically.
 
-| Event | Arguments |
-| --- | --- |
-| `update:modelValue` | `TimeRangeModelValue` |
-| `change` | `TimeRangeModelValue, (Date \| undefined)[] \| undefined` |
-| `select` | `(string \| undefined)[] \| undefined, (Date \| undefined)[] \| undefined` |
-| `clear` | `()` |
-| `click` | `Event` |
-| `focus` | `()` |
-| `blur` | `()` |
-| `update:open` | `boolean` |
-| `open-change` | `boolean` |
 
 Field focus(index?)/blur() target the actual input or trigger without changing model. read receives value/text, suffix-icon receives focus/popupOpen, and clear-icon receives guarded clear(event?). prefix, selected, suffix and extra are unscoped; ranges also have separator. Cedar direct mode has a custom default trigger slot; Maple does not.
 
 actions/extra belong to panel draft: Cedar direct forwards them, Maple direct does not, and deferred editing forwards them. Panel confirm() is not the outer field final-save entry point. Pure panels have actions/extra, without field read/clear-icon/loading-icon slots. Standalone panels expose no ref.confirm() method; custom confirmation uses actions.confirm.
-
-### Panel event parameter types
-
-Arguments are tuples from the corresponding public event type. Date arguments are parsed from formatted clock times and do not promise to preserve an input Date calendar day.
-
-| Event | Arguments |
-| --- | --- |
-| `update:modelValue` | `TimeRangePickerEmits['update:modelValue']` |
-| `change` | `TimeRangePickerEmits['change']` |
-| `select` | `TimeRangePickerEmits['select']` |
-| `confirm` | `TimeRangePickerEmits['confirm']` |
 
 ### Panel Events
 
@@ -658,15 +518,26 @@ type PanelActionsScope = { confirm: () => boolean; canConfirm: boolean; value: A
 
 beforeCommit(payload, done, context) belongs to field saving. payload contains value/previousValue; context has signal and optional event. Returning undefined waits for done, while boolean/Promise results settle by their result. FormItem validates candidates first; failure retains draft. Ordinary select/change/confirm/click listener returns do not use this task protocol.
 
-### Type imports
+<!-- time-contract:end -->
+
+## Types
 
 ```ts
-import { TimeRange, TimeRangePicker, type TimeRangeProps, type TimeRangeEmits,
-  type TimeRangeSlots, type TimeRangeInstance, type TimeRangePickerProps,
-  type TimeRangePickerEmits, type TimeRangePickerSlots } from '@maple-design/ui-vue'
+import {
+  TimeRange,
+  TimeRangePicker,
+  type TimeRangeProps,
+  type TimeRangeInstance,
+  type TimeRangePickerProps,
+  type TimeRangePickerInstance,
+} from '@maple-design/ui-vue'
 ```
 
-<!-- time-contract:end -->
+### Value types
+
+```ts
+export type TimeValue = string | number | Date
+```
 
 ## CSS Variables
 

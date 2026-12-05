@@ -7,13 +7,11 @@ const items = ref(['A', 'B', 'C'])
 </script>
 <template>
   <mp-space wrap :size="8">
-    <mp-button data-space-toggle-wrap @click="wrap = !wrap">换行 / Wrap</mp-button>
-    <mp-button data-space-toggle-direction @click="direction = direction === 'row' ? 'column' : 'row'"
-      >方向 / Direction</mp-button
-    >
-    <mp-button data-space-reorder @click="items = [...items].reverse()">重排 / Reorder</mp-button>
+    <mp-button data-space-toggle-wrap @click="wrap = !wrap">换行</mp-button>
+    <mp-button data-space-toggle-direction @click="direction = direction === 'row' ? 'column' : 'row'">方向</mp-button>
+    <mp-button data-space-reorder @click="items = [...items].reverse()">重排</mp-button>
   </mp-space>
-  <p>输入草稿后切换布局或重排，文字仍跟随对应项。Drafts stay with their items.</p>
+  <p>输入草稿后切换布局或重排，文字仍跟随对应项。</p>
   <div style="max-width: 100%; overflow: auto">
     <mp-space
       data-space-split-demo
@@ -24,14 +22,14 @@ const items = ref(['A', 'B', 'C'])
     >
       <template v-for="item in items" :key="item">
         <label class="space-split-field">
-          <span>Item {{ item }}</span>
-          <mp-input edit-mode="direct" :aria-label="'Draft ' + item" placeholder="草稿 / Draft" />
+          <span>项目 {{ item }}</span>
+          <mp-input edit-mode="direct" :aria-label="'草稿 ' + item" placeholder="草稿" />
         </label>
       </template>
       <template #split><span aria-hidden="true">/</span></template>
     </mp-space>
   </div>
-  <p>分隔符跟随前项，允许位于行尾。Separators stay with the preceding item.</p>
+  <p>分隔符跟随前项，允许位于行尾。</p>
 </template>
 <style scoped>
 .space-split-field {

@@ -14,21 +14,6 @@ Verification-code input supporting whole-code distribution, formatting and form 
 
 ### appearance
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --------------- | ------------------------------- | ---------------------------- |
-| `default-value` | Uncontrolled initial value | appearance, states |
-| `length` | Positive integer cell count, measured in Unicode code points | appearance, Appearance combinations |
-| `aria-label` | Group name and numbered cell labels | appearance, states |
-| `masked` | Visual character masking only, not encryption | appearance |
-| `mask-symbol` | Use the first Unicode code point | appearance |
-| `variant` | Input variant | appearance |
-
-<!-- demo-config-notes:end -->
-
 
 ```demo
 ../example/demos/en-US/appearance.vue
@@ -39,7 +24,7 @@ Verification-code input supporting whole-code distribution, formatting and form 
 Use this example for segmented verification-code input. Adjust variant, size and compare the component with the same data. Keep the content unchanged while comparing the available settings.
 
 ```demo
-../example/demos/appearance-lab.vue
+../example/demos/appearance-lab.en-US.vue
 ```
 
 ### states
@@ -52,19 +37,9 @@ Use this example for segmented verification-code input. Adjust variant, size and
 
 ### formatting
 
-<!-- demo-config-notes:start -->
+initial means no public override. CSS reads size fallbacks at the component element. Override through component style or theme.
 
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| ----------------- | ------------------------------------------------------------------------- | -------------------- |
-| `type` | Character set | formatting |
-| `paste-transform` | Paste preprocessing, before type/formatter | formatting |
-| `formatter` | Per-character formatting: false rejects; true/undefined retains. A returned string contributes its first valid code point | formatting |
-| `aria-label` | Group name and numbered cell labels | formatting |
-
-<!-- demo-config-notes:end -->
-
+Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Verification codes are LTR content: rendering, pasting and focus movement use the original string order, while outer align start/end follows reading direction. RTL does not reverse code characters. Numeric and text codes share this order contract.
 
 ```demo
 ../example/demos/en-US/formatting.vue
@@ -76,41 +51,15 @@ Use this example for segmented verification-code input. Adjust variant, size and
 
 Use this example for segmented verification-code input. Adjust disabled, read-only, error feedback and compare the component with the same data. The controls remain available to restore editing; error appearance alone does not run validation.
 
+Set `edit-mode` on the field, FormItem or Form, in that order of precedence. The default is `direct`. Confirm to save a draft or cancel to keep the original value.
+
+`before-commit(payload, done, context)` can guard saving the editor. FormItem validates the candidate first; invalid candidates keep the editor open. `open / default-open / update:open` control the editor. `#read="{ value, text }"` customizes read content. See the unified field presentation examples in Form.
+
 ```demo
 ../example/demos/state-lab.vue
 ```
 
-## Reading direction
-
-Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Verification codes are LTR content: rendering, pasting and focus movement use the original string order, while outer align start/end follows reading direction. RTL does not reverse code characters. Numeric and text codes share this order contract.
-
-## Usage notes
-
-### Editing and confirmation
-
-This component supports `edit-mode` with field > FormItem > Form precedence. When unset, it defaults to `direct` and preserves `direct` editing. Supported values: `direct / popup`. Non-direct modes open the editor through the field value trigger and keep one draft; v-model updates only after confirmation. Cancel, reset or enabling readPretty discards the draft.
-
-Maple uses edit-mode="popup" to open the editor when the value area is clicked; direct edits immediately. readPretty is a reading-only setting, independent of readonly and disabled.
-
-`before-commit(payload, done, context)` can guard saving the editor. FormItem validates the candidate first; invalid candidates keep the editor open. `open / default-open / update:open` control the editor. `#read="{ value, text }"` customizes read content. See the unified field presentation examples in Form.
-
-`read-pretty` is an independent boolean alongside `readonly` and `disabled`. It inherits from field to FormItem to Form; explicit `false` overrides the parent. The default is `false`. Reading mode renders no editor.
-### Configuration
-
-initial means no public override. CSS reads size fallbacks at the component element. Override through component style or theme.
-
 ## API
-
-### Empty values and reading placeholders
-
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en-US/emptyValues/).
-
-| Prop | Type | Default and scope |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | Field > FormItem > Form > component-family default; replaces the whole list |
-| empty-text | string | Field > FormItem > Form > '-'; explicit '' is valid |
-
-These props belong to field presentation; pure panels do not gain reading mode. Form and FormItem provide inherited settings. The existing empty-value type and clear fallback remain component-specific.
 
 Explicit null is a controlled empty code and never falls back to default-value, which applies only when model-value is absent. reset() still proposes an empty string. Presentation clearing can submit null through empty-value=null; finish never receives null. An omitted model-value remains uncontrolled.
 
@@ -142,10 +91,9 @@ In deferred mode input / paste describe editing, while finish describes the fina
 | `text-color` | Custom per-instance text color; prefer tokens for static themes | `string` | `undefined` |
 | `focus-color` | Custom per-instance focused color; prefer tokens for static themes | `string` | `undefined` |
 | `blur-color` | Custom per-instance unfocused color; prefer tokens for static themes | `string` | `undefined` |
-
 | `empty-value` | Presentation clear output; defaults to an empty string and accepts explicit null | `string \| null \| (() => string \| null)` | `''` |
 | `clearable` | Deferred editor clearing; does not change individual input cells | `boolean` | `false` |
-| `empty-values` | Empty-value recognition; field takes precedence over FormItem and Form | `readonly unknown[]` | `-` |
+| `empty-values` | Empty-value recognition; field takes precedence over FormItem and Form. [Empty value rules](/en-US/emptyValues/) | `readonly unknown[]` | `-` |
 | `empty-text` | Read empty text; an explicit empty string is valid | `string` | `'-'` |
 | `edit-mode` | Editing mode, inherited from FormItem and Form | `'direct' \| 'popup'` | `'direct'` |
 | `read-pretty` | Independent read presentation; explicit false overrides the parent | `boolean` | `false` |
@@ -197,7 +145,9 @@ InputGroup/Form state is inherited, with explicit disabled/readonly/error/size t
 
 ## Types
 
-VerificationCodeProps、VerificationCodeType、VerificationCodeAlign、VerificationCodeVariant、VerificationCodeFormatter、VerificationCodeSeparator、VerificationCodeEmits、VerificationCodeSlots、VerificationCodeExpose、VerificationCodeInstance。
+```ts
+import { VerificationCode, type VerificationCodeProps, type VerificationCodeInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

@@ -4,6 +4,7 @@ import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import OrganizedResponsivePanels from './../../date/example/demos/responsive-panels.vue'
 import EnglishResponsivePanels from './../../date/example/demos/en-US/responsive-panels.vue'
 import OrganizedAppearanceLab from './demos/appearance-lab.vue'
+import OrganizedAppearanceLabEnglish from './demos/appearance-lab.en-US.vue'
 import BasicUsageDemo from './demos/basic-usage.vue'
 import ContractDemo from './demos/boundaries.vue'
 import CalendarModeDemo from './demos/calendar-mode.vue'
@@ -30,13 +31,16 @@ import EndpointLockDemo from './demos/endpoint-lock.vue'
 import EntryBoundaryDemo from './demos/entry-boundary.vue'
 import FieldPanelToolsDemo from './demos/field-panel-tools.vue'
 import GroupedOpenTriggerTargetDemo from './demos/open-trigger-target.vue'
+import GroupedOpenTriggerTargetDemoEnglish from './demos/open-trigger-target.en-US.vue'
 import PassthroughOptionsDemo from './demos/passthrough-options.vue'
+import PassthroughOptionsDemoEnglish from './demos/passthrough-options.en-US.vue'
 import PickerBasicDemo from './demos/picker-basic.vue'
 import PickerCalendarDemo from './demos/picker-calendar.vue'
 import PickerDateTimeDemo from './demos/picker-date-time.vue'
 import PickerReadonlyDemo from './demos/picker-readonly.vue'
 import PickerTypeDemo from './demos/picker-type.vue'
 import ReferenceClearDemo from './demos/reference-clear.vue'
+import ReferenceClearDemoEnglish from './demos/reference-clear.en-US.vue'
 import RejectedCloseDemo from './demos/rejected-close.vue'
 import SeparatorDemo from './demos/separator.vue'
 import OrganizedStateLab from './demos/state-lab.vue'
@@ -94,7 +98,7 @@ onThemeChange()
 
   <section data-demo="appearance-lab">
     <app-type>{{ english ? 'Appearance combinations' : '外观组合' }}</app-type>
-    <OrganizedAppearanceLab />
+    <component :is="english ? OrganizedAppearanceLabEnglish : OrganizedAppearanceLab" />
   </section>
 
   <section data-demo="separator">
@@ -186,18 +190,21 @@ onThemeChange()
     <EnEntryBoundaryDemo v-if="english" /><EntryBoundaryDemo v-else />
   </section>
 
-  <section data-demo="passthrough-options"><app-type>透传配置边界</app-type><PassthroughOptionsDemo /></section>
+  <section data-demo="passthrough-options">
+    <app-type>透传配置边界</app-type
+    ><component :is="english ? PassthroughOptionsDemoEnglish : PassthroughOptionsDemo" />
+  </section>
 
   <section data-demo="open-trigger-target">
     <h3 class="app-type mobile-demo-case-heading">
       <span lang="zh-CN">复制与编辑</span><span lang="en-US">Copying and editing</span>
     </h3>
-    <GroupedOpenTriggerTargetDemo />
+    <component :is="english ? GroupedOpenTriggerTargetDemoEnglish : GroupedOpenTriggerTargetDemo" />
   </section>
 
   <section data-demo="reference-clear">
     <app-type>{{ english ? 'Clear, review and confirm' : '清空、检查草稿与确认' }}</app-type>
-    <ReferenceClearDemo />
+    <component :is="english ? ReferenceClearDemoEnglish : ReferenceClearDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="daterangepicker">

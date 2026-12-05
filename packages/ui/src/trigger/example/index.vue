@@ -2,7 +2,9 @@
 import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import BasicDemo from './demos/basic.vue'
+import BasicDemoEnglish from './demos/basic.en-US.vue'
 import ControlledDemo from './demos/controlled.vue'
+import ControlledDemoEnglish from './demos/controlled.en-US.vue'
 import PlacementDemo from './demos/placement.vue'
 
 onThemeChange()
@@ -16,7 +18,7 @@ onThemeChange()
 
   <section data-demo="basic">
     <app-type>{{ english ? 'Basic usage' : '基础用法' }}</app-type>
-    <BasicDemo />
+    <component :is="english ? BasicDemoEnglish : BasicDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="layout-and-arrangement">
@@ -36,6 +38,6 @@ onThemeChange()
 
   <section data-demo="controlled">
     <app-type>{{ english ? 'Controlled state and offset' : '受控状态与偏移' }}</app-type>
-    <ControlledDemo />
+    <component :is="english ? ControlledDemoEnglish : ControlledDemo" />
   </section>
 </template>

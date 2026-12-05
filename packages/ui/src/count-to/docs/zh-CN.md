@@ -1,7 +1,5 @@
 # 数字动画
 
-### 介绍
-
 展示起始数值到目标数值的数字动画。
 
 ## 基础示例
@@ -17,17 +15,6 @@
 ## 内容与展示
 
 ### 精度、时长与动画曲线
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `to` | 目标值 | 精度、时长与动画曲线 |
-| `precision` | 精度 | 精度、时长与动画曲线 |
-| `duration` | 动画持续时间（单位：毫秒） | 精度、时长与动画曲线 |
-| `timing-function` | 动画曲线函数 | 精度、时长与动画曲线 |
-<!-- demo-config-notes:end -->
 
 比较小数精度对最终文本的影响，以及时长和缓动曲线对数字变化过程的影响；手动启动、暂停另行展示。
 
@@ -64,16 +51,9 @@
 
 ### 手动控制
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `to` | 目标值 | 手动控制 |
-| `auto-start` | 是否自动开始播放动画 | 手动控制 |
-<!-- demo-config-notes:end -->
-
 调用 `start`、`pause`、`reset` 方法，手动控制动画的开始、暂停、重置。
+
+KeepAlive 停用时暂停动画，再次激活后恢复。
 
 ```demo
 ../example/demos/manual-control.vue
@@ -91,6 +71,8 @@ precision 支持 -292 到 292 的整数。非整数及非有限精度回退为 0
 
 ### 零时长与重新播放
 
+时长为有限非负毫秒数。0 在下一帧到达目标；负数、NaN 和无穷值会产生开发环境属性诊断，并安全地按 0 处理，不会持续请求动画帧。下一帧执行前暂停或卸载会取消本次完成。字符串时长保留原有 parseFloat 转换；reset 重新读取 auto-start。end 仍为普通通知，不等待监听器返回的 Promise。
+
 ```demo
 ../example/demos/zero-duration.vue
 ```
@@ -102,10 +84,6 @@ precision 支持 -292 到 292 的整数。非整数及非有限精度回退为 0
 ```demo
 ../example/demos/easing-replay.vue
 ```
-
-## 动画时长边界
-
-时长为有限非负毫秒数。0 在下一帧到达目标；负数、NaN 和无穷值会产生开发环境属性诊断，并安全地按 0 处理，不会持续请求动画帧。下一帧执行前暂停或卸载会取消本次完成。字符串时长保留原有 parseFloat 转换；reset 重新读取 auto-start。end 仍为普通通知，不等待监听器返回的 Promise。
 
 ## API
 
@@ -142,11 +120,11 @@ precision 支持 -292 到 292 的整数。非整数及非有限精度回退为 0
 | `pause` | 暂停动画                                                | `-`  | `-`    |
 | `reset` | 重置动画，若 `auto-start` 为 `true`，重置后会自动开始播放 | `-`  | `-`    |
 
-## 使用说明
+## Types
 
-
-
-动画在卸载及 KeepAlive 停用时暂停，重新激活后恢复；各实例的数值和动画状态独立。
+```ts
+import { CountTo, type CountToProps, type CountToInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

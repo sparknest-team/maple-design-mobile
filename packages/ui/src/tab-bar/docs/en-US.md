@@ -1,7 +1,5 @@
 # TabBar
 
-### Intro
-
 Display navigation and key actions at the bottom of the page.
 
 ## Basic examples
@@ -9,28 +7,18 @@ Display navigation and key actions at the bottom of the page.
 ### Basic Usage
 
 ```demo
-../example/demos/basic-usage.vue
+../example/demos/basic-usage.en-US.vue
 ```
 
 ## Appearance and content
 
 ### Pill indicator
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `variant` | Appearance | Pill indicator, Show Badge |
-| `active-color` | Color of active tab item | Custom Color |
-| `fab-props` | Fab button props | Fab |
-<!-- demo-config-notes:end -->
-
 
 Set `variant="pill"` to show a pill behind the selected icon. The default `standard` style changes the selected color.
 
 ```demo
-../example/demos/variant.vue
+../example/demos/variant.en-US.vue
 ```
 
 ### Show Badge
@@ -38,13 +26,13 @@ Set `variant="pill"` to show a pill behind the selected icon. The default `stand
 TabBar badges default to size xs and extend outside the top-right edge of the icon. The badge object can override size, position, offsetX and offsetY. Dots, counts and max are supported in both standard and pill styles.
 
 ```demo
-../example/demos/show-badge.vue
+../example/demos/show-badge.en-US.vue
 ```
 
 ### Custom Color
 
 ```demo
-../example/demos/custom-color.vue
+../example/demos/custom-color.en-US.vue
 ```
 
 ### Fab
@@ -54,15 +42,17 @@ Use the floating button for a primary action such as creating a post, taking a p
 The button is centered for an even number of tabs and right aligned for an odd number. Use the separate control to compare these layouts.
 
 ```demo
-../example/demos/fab.vue
+../example/demos/fab.en-US.vue
 ```
 
 ### Custom selected label
 
 Use the default slot’s `active` parameter to make the selected label bold.
 
+Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Navigation items follow reading order without changing selection values or item order. Automatic space for a floating button is at inline end; a center button remains centered. Explicit Badge placements remain physical corners.
+
 ```demo
-../example/demos/custom-label.vue
+../example/demos/custom-label.en-US.vue
 ```
 
 ## Value model and interaction
@@ -70,7 +60,7 @@ Use the default slot’s `active` parameter to make the selected label bold.
 ### Match By Name
 
 ```demo
-../example/demos/match-by-name.vue
+../example/demos/match-by-name.en-US.vue
 ```
 
 ### Click and value-change events
@@ -78,13 +68,13 @@ Use the default slot’s `active` parameter to make the selected label bold.
 Click the current and a different item to distinguish click notifications from value changes.
 
 ```demo
-../example/demos/event-comparison.vue
+../example/demos/event-comparison.en-US.vue
 ```
 
 ### Uncontrolled selection
 
 ```demo
-../example/demos/uncontrolled.vue
+../example/demos/uncontrolled.en-US.vue
 ```
 
 ### Stable keys and selection
@@ -92,7 +82,7 @@ Click the current and a different item to distinguish click notifications from v
 Use the same stable identifier for `key` (node identity) and `name` (selection). Avoid array indices as keys.
 
 ```demo
-../example/demos/stable-key.vue
+../example/demos/stable-key.en-US.vue
 ```
 
 ## Async navigation
@@ -100,7 +90,7 @@ Use the same stable identifier for `key` (node identity) and `name` (selection).
 ### Async selection guards
 
 ```demo
-../example/demos/async-change.vue
+../example/demos/async-change.en-US.vue
 ```
 
 ## Loading and waiting
@@ -117,12 +107,8 @@ External loading blocks tab switching; internal before-hook waiting is merged fo
 Set loading explicitly to display feedback. Ordinary event return values do not drive loading. Before hooks retain their documented pending behavior.
 
 ```demo
-../example/demos/loading.vue
+../example/demos/loading.en-US.vue
 ```
-
-## Reading direction
-
-Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Navigation items follow reading order without changing selection values or item order. Automatic space for a floating button is at inline end; a center button remains centered. Explicit Badge placements remain physical corners.
 
 ## API
 
@@ -136,11 +122,9 @@ Emitted once after a switching guard fails, with `(error, value)`.
 
 TabBar uses a group of buttons for state selection, with aria-pressed on the selected item. Give the root an aria-label when needed. Applications handle routing; ordinary events do not await return values.
 
-### Value and default value
+### TabBar Props
 
 Use ordinary `v-model`. `modelValue` is the selected child name; unnamed positional mode uses zero-based indices. `defaultValue` initializes uncontrolled state once without later resets. Explicit binding wins, without initialization `update:modelValue`.
-
-### TabBar Props
 
 | Prop | Description | Type | Default |
 | ------------------ | ----------------- | ---- | ---- |
@@ -197,6 +181,19 @@ When model-value is omitted the component manages selection; when provided it on
 | ---- | ----------------------- | ---- |
 | `default` | Bottom-navigation content | `-` |
 | `fab` | Support for inserting a custom Fab button into a component | `-` |
+
+## Types
+
+```ts
+import {
+  TabBar,
+  TabBarItem,
+  type TabBarProps,
+  type TabBarInstance,
+  type TabBarItemProps,
+  type TabBarItemInstance,
+} from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

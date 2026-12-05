@@ -2,7 +2,6 @@
 
 Separate content sections in lists and layouts.
 
-Inherits the nearest `dir="ltr|rtl"`. Horizontal text start/end follows reading order; vertical start/end remains top/bottom. Inset controls along-line indentation and spacing controls perpendicular margins. Paired horizontal inset and vertical spacing uses logical start/end. Vertical borders use inline start; hairline, border type and aria-orientation retain their meaning. Direction changes preserve content nodes.
 
 ## Basic examples
 
@@ -11,174 +10,91 @@ Inherits the nearest `dir="ltr|rtl"`. Horizontal text start/end follows reading 
 Separate adjacent content sections.
 
 ```demo
-../example/demos/basic-usage.vue
+../example/demos/basic-usage.en-US.vue
 ```
 
 ## Layout and arrangement
 
 ### Vertical Divider
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `orientation` | Horizontal/vertical orientation of the divider itself, default horizontal; does not control text alignment | Vertical Divider |
-| `type` | Line style | Vertical Divider |
-| `text-align` | Text position along the line; start/end follow logical direction | Vertical Divider |
-| `description` | Description text; the default slot takes priority | Vertical Divider |
-<!-- demo-config-notes:end -->
+Vertical text aligns from top to bottom. The separator exposes its orientation through `aria-orientation`.
 
 
 Set `orientation="vertical"` in a flex container with available height. Text follows the vertical direction.
 
 ```demo
-../example/demos/vertical.vue
+../example/demos/vertical.en-US.vue
 ```
 
 ## Content and presentation
 
 ### With Text
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `text-align` | Text position along the line; start/end follow logical direction | With Text |
-| `description` | Description text; the default slot takes priority | With Text |
-| `inset` | Inset along the line: left/right horizontally, top/bottom vertically | Line size, style and color |
-| `spacing` | Outer spacing across the line: top/bottom horizontally, left/right vertically | Line size, style and color |
-| `orientation` | Horizontal/vertical orientation of the divider itself, default horizontal; does not control text alignment | Line size, style and color |
-| `type` | Line style | Line size, style and color |
-<!-- demo-config-notes:end -->
-
 
 Use `description` and `text-align` to position text at the start, center or end. Toggle RTL to inspect logical start/end alignment.
 
 ```demo
-../example/demos/with-desc.vue
+../example/demos/with-desc.en-US.vue
 ```
 
 ### Line size, style and color
 
-Compare thickness or insets, line style and color. Text and custom content remain separate.
-
-<details>
-<summary>Configuration details and limits</summary>
-
-#### Spacing & Inset
-
-Compare five presets, numbers, CSS lengths and asymmetric pairs. The vertical example shows how spacing follows orientation.
-
-#### Color, Thickness & Opacity
-
-Customize the line using `color`, `thickness` and `opacity`. Zero opacity preserves layout; `hairline` takes priority over `thickness`.
-
-#### Line Style
-
-Compare solid, dashed, dotted and double lines using `type`. Use a `thickness` of at least 3px for a visible double line.
-
-</details>
+Give a horizontal line 12px above and 24px below with `:spacing="[12, 24]"`. Use `:inset="[8, 32]"` to shorten the start and end by different amounts. On a vertical line, the inset runs from top to bottom.
 
 ```demo
-../example/demos/line-appearance-comparison.vue
+../example/demos/line-appearance-comparison.en-US.vue
 ```
 
 ## Customization and slots
 
 ### Custom Content
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `type` | Line style | Custom Content |
-| `description` | Description text; the default slot takes priority | Custom Content |
-<!-- demo-config-notes:end -->
-
 
 The default slot takes priority over `description`. Provide padding for custom content in the caller.
 
 ```demo
-../example/demos/custom.vue
+../example/demos/custom.en-US.vue
 ```
 
 ## Interaction and control
 
 ### Live Properties
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `orientation` | Horizontal/vertical orientation of the divider itself, default horizontal; does not control text alignment | Live Properties |
-| `opacity` | Opacity of the entire divider, including text, from 0 to 1; zero preserves layout | Live Properties |
-| `hairline` | Scale the theme line width by half; 0.5px with the default theme | Live Properties |
-| `thickness` | Finite line width of at least 1px; omission uses the 1px theme default; hairline takes precedence | Live Properties |
-| `inset` | Inset along the line: left/right horizontally, top/bottom vertically | Live Properties |
-| `spacing` | Outer spacing across the line: top/bottom horizontally, left/right vertically | Live Properties |
-<!-- demo-config-notes:end -->
-
 
 Toggle orientation, default slot text, opacity and hairline to inspect updates and restoration.
 
 ```demo
-../example/demos/live-properties.vue
+../example/demos/live-properties.en-US.vue
 ```
 
 ## Content and layout
 
 ### Content height and minimum thickness
 
-Explicit thickness accepts finite numbers greater than or equal to 1. hairline still takes priority, using half the theme width. Values below 1 (including zero and negative values), and non-finite values, are ignored and use the theme width; development builds warn.
-
 Multiline descriptions and custom content occupy their full height, including spacing=0. Subsequent content stays below the divider.
 
 ```demo
-../example/demos/content-flow.vue
+../example/demos/content-flow.en-US.vue
 ```
-
-## Usage notes
-
-### Configuration
-
-Presets read the active platform theme. Text spacing is 16px on desktop and 8px on mobile.
 
 ## API
 
 ### Divider Props
 
+Both `inset` and `spacing` accept a theme preset (`xs` through `xl`), pixels or a CSS length. A single value or one-item array applies to both sides. Use a pair of lengths such as `[8, "2rem"]` for different sides.
+
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
 | `orientation` | Horizontal/vertical orientation of the divider itself, default horizontal; does not control text alignment | `horizontal` \| `vertical` | `horizontal` |
-| `type` | Line style | `solid` \| `dashed` \| `dotted` \| `double` | `solid` |
+| `type` | Line style. Use at least 3px for a visible double line. | `solid` \| `dashed` \| `dotted` \| `double` | `solid` |
 | `text-align` | Text position along the line; start/end follow logical direction | `start` \| `center` \| `end` | `center` |
 | `description` | Description text; the default slot takes priority | `string` | — |
-| `inset` | Inset along the line: left/right horizontally, top/bottom vertically | `DividerSize` | — |
-| `spacing` | Outer spacing across the line: top/bottom horizontally, left/right vertically | `DividerSize` | `md` |
+| `inset` | Inset along the line. Pairs follow reading order horizontally and top to bottom vertically. | `DividerSize` | — |
+| `spacing` | Gap to adjacent content. Pairs run top to bottom for horizontal lines and in reading order for vertical lines. | `DividerSize` | `md` |
 | `thickness` | Finite line width of at least 1px; omission uses the 1px theme default; hairline takes precedence | `number` | — |
 | `hairline` | Scale the theme line width by half; 0.5px with the default theme | `boolean` | `false` |
 | `color` | Line color; defaults to the theme border color | `string` | — |
 | `opacity` | Opacity of the entire divider, including text, from 0 to 1; zero preserves layout | `number` | — |
-
-### Spacing values
-
-`DividerSize = number | string | [number | string] | [number | string, number | string]`
-
-`inset` controls the ends of the line; `spacing` controls the outer gap between the line and adjacent content. Both accept presets `xs`, `sm`, `md`, `lg`, `xl`, a number in px, a CSS length, or an array. A scalar or single-item array applies to both ends; `[start, end]` sets each end separately. Array entries are lengths, not preset names.
-
-| Direction | inset array order | spacing array order |
-| --- | --- | --- |
-| horizontal | Inline start/end inset; right/left in RTL | Top/bottom margin |
-| vertical | Top/bottom inset | Inline start/end margin; right/left in RTL |
-
-`inset` has no inset by default; `spacing` defaults to the platform’s `md` spacing. Presets use platform theme tokens, so pixel values may differ.
-
-
-Development checks cover orientation, text-align, type, spacing shape, thickness and opacity. Invalid enums use defaults; invalid inset produces no indentation, invalid spacing falls back to md, and invalid opacity does not override styles. opacity must be finite and within 0–1. Arrays accept one or two lengths and no preset names. Finite negative margins and CSS var/calc expressions remain supported; browsers parse their CSS syntax.
 
 ### Divider Slots
 
@@ -189,7 +105,7 @@ Development checks cover orientation, text-align, type, spacing shape, thickness
 ## Types
 
 ```ts
-import type { DividerProps, DividerInstance, DividerSize, DividerSizePreset, DividerOrientation, DividerTextAlign, DividerType } from '@maple-design/ui-vue'
+import { Divider, type DividerProps, type DividerInstance } from '@maple-design/ui-vue'
 ```
 
 ## CSS Variables

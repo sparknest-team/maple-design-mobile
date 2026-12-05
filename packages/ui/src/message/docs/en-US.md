@@ -11,32 +11,25 @@ Displays lightweight, nonmodal global feedback without locking scrolling or bloc
 ### Function Calls
 
 ```demo
-../example/demos/function-call.vue
+../example/demos/function-call.en-US.vue
 ```
 
 ## Appearance and states
 
 ### Statuses
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `variant` | Visual emphasis | Appearance combinations |
-| `status` | Semantic status | Appearance combinations |
-<!-- demo-config-notes:end -->
-
 
 The standard statuses are `default / primary / info / success / warning / danger`. The convenience method is named `error`, while the component receives `status="danger"`. Call `Message(...)` for a default message; there is no `normal` alias.
 
 ```demo
-../example/demos/type.vue
+../example/demos/type.en-US.vue
 ```
 
 ### Visual variants
 
 The five variants are `default` (filled), `standard` (tinted with a subtle border), `text`, `outline`, and `tonal` (tinted without a border).
+
+Exceptions from close/closed notification callbacks do not retain closed entries or empty manager hosts. Resource cleanup is independent of callback execution.
 
 ```demo
 ../example/demos/variant.en-US.vue
@@ -56,49 +49,13 @@ Use this example for immediate feedback after an action. Adjust variant, status 
 
 ### Component Usage
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `position` | Region of the message itself in the viewport: top/center/bottom, default top. Not positioned relative to a trigger | Component Usage |
-| `duration` | Auto-close duration in ms; `0` disables automatic closing | Component Usage |
-| `closable` | Show the close button | Component Usage |
-| `status` | Semantic status | Component Usage |
-<!-- demo-config-notes:end -->
-
-
-```demo
-../example/demos/component-call.vue
-```
-
-## Behavior
-
-- `duration` is milliseconds; `0` stays open. `Message.loading(...)` stays open by default.
-- Within one mount container/position, the same `id` updates the instance without duplicate DOM. Omitting the ID creates a new message with an unused ID in that queue.
-- Only `resetOnUpdate`=`true` restarts the full duration on same-id updates.
-- `pauseOnHover` saves remaining time and resumes it on pointer leave.
-- Display deadlines are independent of CSS motion. Restarting, hover pause, cleanup/unmount invalidate old timer callbacks, which recheck open before running.
-- KeepAlive deactivation cancels timers; reactivation restarts the current full duration. Updates while deactivated/retained restart after unmount do not schedule work.
-- Resuming exhausted positive hover timing requests closing; resetting duration to 0 keeps it open. Only finite positive durations auto-close; negative/nonfinite values do not schedule.
-- Services await actual leave completion rather than forcing 150ms/200ms exits. Closing/clearing before mount cleans up directly and reports service onClosed without inventing component open/opened/close animation events. Business duration stays independent of CSS transitions.
-- Local reduced motion cancels transitions/displacement while retaining independent-message static horizontal/center positioning, colors and display deadlines. No global tiny-duration fallback is required.
-- Queues isolate by `popupContainer + position`; `Message.clear(position?)` clears per position.
-
-## Reading direction
+`Message.Component` forwards `id`, `class`, `style`, `aria-*` and native event listeners to its actual `role="alert"` region: the Cedar message root or the Maple inner visible panel. Each attribute is applied once. Required internal roles and classes remain; component lifecycle listeners such as `open` are not bound as DOM listeners. Native attributes update with the parent in both inline and Teleport modes. `dir` continues to determine reading direction. A function service `id` identifies the message for updates and is separate from a component native DOM `id`.
 
 Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Content, icons and close-button spacing follow reading order. Direction changes do not alter message type, timers or closing. Programmatic calls use explicit configuration or document direction.
 
-## Usage notes
-
-### Component attribute forwarding
-
-`Message.Component` forwards `id`, `class`, `style`, `aria-*` and native event listeners to its actual `role="alert"` region: the Cedar message root or the Maple inner visible panel. Each attribute is applied once. Required internal roles and classes remain; component lifecycle listeners such as `open` are not bound as DOM listeners. Native attributes update with the parent in both inline and Teleport modes. `dir` continues to determine reading direction. A function service `id` identifies the message for updates and is separate from a component native DOM `id`.
-### Configuration
-
-The five variants are `default` (filled), `standard` (tinted with a subtle border), `text`, `outline`, and `tonal` (tinted without a border).
-
-Exceptions from close/closed notification callbacks do not retain closed entries or empty manager hosts. Resource cleanup is independent of callback execution.
+```demo
+../example/demos/component-call.en-US.vue
+```
 
 ## API
 
@@ -129,6 +86,14 @@ Exceptions from close/closed notification callbacks do not retain closed entries
 Function options additionally accept `onOpen / onOpened / onClose / onClosed`. Close callbacks receive the current `id`.
 
 ### Message Events
+
+| Event | When it fires | Listener arguments |
+| --- | --- | --- |
+| `update:open` | The message requests dismissal with false. | `open: boolean` |
+| `open` | The enter transition starts. | None |
+| `opened` | The enter transition finishes. | None |
+| `close` | The leave transition starts. | None |
+| `closed` | The leave transition finishes. | None |
 
 `update:open`, `open`, `opened`, `close`, and `closed`, emitted once per visibility cycle. When an initially open message hydrates, it skips the initial enter animation and emits `opened` after `open` on mount.
 
@@ -167,6 +132,12 @@ duration must be finite and nonnegative. Negative values, NaN and Infinity do no
 A teleported Message keeps its placement and actions through its leave transition when a Card is expanded. Standalone messages center horizontally. The message queue uses `--mp-message-margin` for spacing between items.
 
 Messages automatically stay above active popups in the current document and track newly opened popups and explicit `zIndex` changes. They do not take over dialog focus or Esc handling. `--mp-message-z-index` sets the minimum message stacking level. Custom mount containers must still avoid ancestor stacking contexts and clipping constraints.
+
+## Types
+
+```ts
+import { Message, type MessageProps, type MessageInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

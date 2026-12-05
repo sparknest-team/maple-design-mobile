@@ -2,18 +2,28 @@
 import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import ActiveRenderingDemo from './demos/active-rendering.vue'
+import ActiveRenderingDemoEnglish from './demos/active-rendering.en-US.vue'
 import ContextMenuDemo from './demos/context-menu.vue'
+import ContextMenuDemoEnglish from './demos/context-menu.en-US.vue'
 import ControlledDemo from './demos/controlled.vue'
+import ControlledDemoEnglish from './demos/controlled.en-US.vue'
 import DisabledStateDemo from './demos/disabled-state.vue'
+import DisabledStateDemoEnglish from './demos/disabled-state.en-US.vue'
 import PositioningEnglishDemo from './demos/en-US/positioning.vue'
 import FooterDemo from './demos/footer.vue'
+import FooterDemoEnglish from './demos/footer.en-US.vue'
 import OverflowActionsDemo from './demos/overflow-actions.vue'
+import OverflowActionsDemoEnglish from './demos/overflow-actions.en-US.vue'
 import PlacementDemo from './demos/placement.vue'
 import PopupMaxHeightDemo from './demos/popup-max-height.vue'
+import PopupMaxHeightDemoEnglish from './demos/popup-max-height.en-US.vue'
 import PositioningDemo from './demos/positioning.vue'
 import SelectionDemo from './demos/selection.vue'
+import SelectionDemoEnglish from './demos/selection.en-US.vue'
 import ContentStructureComparison from './demos/structure-comparison.vue'
+import ContentStructureComparisonEnglish from './demos/structure-comparison.en-US.vue'
 import TriggerDemo from './demos/trigger.vue'
+import TriggerDemoEnglish from './demos/trigger.en-US.vue'
 
 onThemeChange()
 </script>
@@ -26,7 +36,7 @@ onThemeChange()
 
   <section data-demo="overflow-actions">
     <app-type>{{ english ? 'Overflow Actions' : '更多操作' }}</app-type>
-    <OverflowActionsDemo />
+    <component :is="english ? OverflowActionsDemoEnglish : OverflowActionsDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="appearance-and-states">
@@ -36,7 +46,7 @@ onThemeChange()
 
   <section data-demo="disabled-state">
     <app-type>{{ english ? 'Disabled State' : '禁用状态' }}</app-type>
-    <DisabledStateDemo />
+    <component :is="english ? DisabledStateDemoEnglish : DisabledStateDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="options-and-hierarchy">
@@ -48,12 +58,12 @@ onThemeChange()
     <h3 class="mobile-demo-case-heading">
       <span lang="zh-CN">分组、子菜单与选项内容</span><span lang="en-US">Groups, submenus and option content</span>
     </h3>
-    <ContentStructureComparison />
+    <component :is="english ? ContentStructureComparisonEnglish : ContentStructureComparison" />
   </section>
 
   <section data-demo="active-rendering">
     <app-type>{{ english ? 'Selection and Visual Emphasis' : '选中与视觉强调' }}</app-type>
-    <ActiveRenderingDemo />
+    <component :is="english ? ActiveRenderingDemoEnglish : ActiveRenderingDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="triggers-and-positioning">
@@ -63,12 +73,12 @@ onThemeChange()
 
   <section data-demo="context-menu">
     <app-type>{{ english ? 'Context Menu' : '右键菜单' }}</app-type>
-    <ContextMenuDemo />
+    <component :is="english ? ContextMenuDemoEnglish : ContextMenuDemo" />
   </section>
 
   <section data-demo="trigger">
     <app-type>{{ english ? 'Trigger' : '触发方式' }}</app-type>
-    <TriggerDemo />
+    <component :is="english ? TriggerDemoEnglish : TriggerDemo" />
   </section>
 
   <section data-demo="placement">
@@ -84,7 +94,7 @@ onThemeChange()
 
   <section data-demo="popup-max-height">
     <app-type>{{ english ? 'Popup Max Height' : '高度限制' }}</app-type>
-    <PopupMaxHeightDemo />
+    <component :is="english ? PopupMaxHeightDemoEnglish : PopupMaxHeightDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="state-and-content-customization">
@@ -94,16 +104,16 @@ onThemeChange()
 
   <section data-demo="selection">
     <app-type>{{ english ? 'Selected Value and Select Event' : '选中值与 select 事件' }}</app-type>
-    <SelectionDemo />
+    <component :is="english ? SelectionDemoEnglish : SelectionDemo" />
   </section>
 
   <section data-demo="controlled">
     <app-type>{{ english ? 'Controlled Open State' : '受控打开状态' }}</app-type>
-    <ControlledDemo />
+    <component :is="english ? ControlledDemoEnglish : ControlledDemo" />
   </section>
 
   <section data-demo="footer">
     <app-type>{{ english ? 'Footer' : '页脚' }}</app-type>
-    <FooterDemo />
+    <component :is="english ? FooterDemoEnglish : FooterDemo" />
   </section>
 </template>

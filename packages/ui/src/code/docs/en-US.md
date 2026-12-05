@@ -1,10 +1,8 @@
 # Code
 
-### Intro
-
 Code Block component, used for code highlighted
 
-### Notes
+### Providing a syntax highlighter
 
 - `Code` does not bundle a syntax highlighter. Provide one that implements `codeToHtml` through `HighlighterProvider`.
 - Shiki is a recommended integration, not a required dependency. You do not need to install Shiki if your project already has a compatible highlighter.
@@ -19,6 +17,8 @@ The examples below use Shiki only to demonstrate how highlighting is injected in
 
 ### Basic Usage
 
+Without a highlighter, or if highlighting fails, escaped source remains readable. Only the latest asynchronous result is used. The converter returns HTML that is rendered directly, so its output must be trusted. `word-wrap` controls wrapping on overflow; Code has no component events, slots, or public methods.
+
 ```demo
 ../example/demos/basic-usage.vue
 ```
@@ -27,28 +27,12 @@ The examples below use Shiki only to demonstrate how highlighting is injected in
 
 ### Word Wrap
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `code` | Code Snippet | Word Wrap |
-| `language` | Code Language | Word Wrap |
-| `word-wrap` | Whether to support automatic line wrapping when code overflows | Word Wrap |
-<!-- demo-config-notes:end -->
-
 
 Set `word-wrap` to support automatic line wrapping when code overflows.
 
 ```demo
 ../example/demos/word-wrap.vue
 ```
-
-## Usage notes
-
-### Configuration
-
-Without a highlighter, or if highlighting fails, escaped source remains readable. Only the latest asynchronous result is used. The converter returns HTML that is rendered directly, so its output must be trusted. `word-wrap` controls wrapping on overflow; Code has no component events, slots, or public methods.
 
 ## API
 
@@ -71,6 +55,10 @@ Without a highlighter, or if highlighting fails, escaped source remains readable
 | `tag` | Custom tag name | _string_ | `div` |
 
 ## Types
+
+```ts
+import { Code, type CodeProps, type CodeInstance } from '@maple-design/ui-vue'
+```
 
 ### Highlighter
 

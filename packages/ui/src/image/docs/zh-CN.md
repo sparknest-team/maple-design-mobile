@@ -14,19 +14,6 @@
 
 ### 填充模式
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `width` | 图片宽度 | 填充模式、图片说明与附加内容、错误状态 |
-| `src` | 图片地址 | 填充模式、图片说明与附加内容、错误状态 |
-| `height` | 图片高度 | 填充模式、错误状态、加载状态 |
-| `preview-disabled` | 是否禁用点击预览 | 填充模式、加载状态、懒加载与回退 |
-| `object-fit` | 填充模式, 可选值为 `fill contain cover none scale-down` | 填充模式、懒加载与回退 |
-| `title` | 图片描述，透传给 `img` 的 `title` 属性 | 图片说明与附加内容 |
-<!-- demo-config-notes:end -->
-
 通过 `object-fit` 控制图片如何适应容器。
 
 ```demo
@@ -81,19 +68,6 @@
 ## 预览入口与分组
 
 ### 禁用预览
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `width` | 图片宽度 | 禁用预览、预览入口与受控、图片预览组 |
-| `src` | 图片地址 | 禁用预览、预览入口与受控、图片预览组 |
-| `height` | 图片高度 | 预览入口与受控、图片预览组 |
-| `object-fit` | 填充模式, 可选值为 `fill contain cover none scale-down` | 预览入口与受控、图片预览组 |
-| `preview-disabled` | 是否禁用点击预览 | 禁用预览 |
-| `preview-src` | 预览大图地址，默认与 `src` 相同 | 预览入口与受控 |
-<!-- demo-config-notes:end -->
 
 设置 `preview-disabled` 后点击图片不会打开预览。
 
@@ -187,6 +161,8 @@ export default defineConfig({
 
 `ImagePreviewGroup` 可以收集子 Image，集合状态只由 Group 管理。
 
+继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。预览集合的上一张/下一张、水平键与滑动沿阅读方向工作，值数组不反转。方向切换取消尚未完成的手势并保持当前图片、缩放与旋转；图片本身和放大后的拖拽坐标不自动镜像。图片序号保持 LTR 数值显示。
+
 ```demo
 ../example/demos/preview-group.vue
 ```
@@ -202,19 +178,6 @@ export default defineConfig({
 ## 预览定制与交互
 
 ### 水波与行内
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `width` | 图片宽度 | 水波与行内、点击背景层关闭、错误时仍显示 Footer |
-| `src` | 图片地址 | 水波与行内、点击背景层关闭、错误时仍显示 Footer |
-| `height` | 图片高度 | 水波与行内、点击背景层关闭、尺寸、圆角与位置 |
-| `object-fit` | 填充模式, 可选值为 `fill contain cover none scale-down` | 水波与行内、点击背景层关闭、尺寸、圆角与位置 |
-| `preview-disabled` | 是否禁用点击预览 | 水波与行内、错误时仍显示 Footer、尺寸、圆角与位置 |
-| `preview-props` | 透传给 `ImagePreview` 的配置 | 点击背景层关闭、指定挂载容器 |
-<!-- demo-config-notes:end -->
 
 `ripple` 开启点击水波；`block` 设为 `false` 时作为行内元素排列。
 
@@ -280,13 +243,7 @@ export default defineConfig({
 ../example/demos/controller-lifecycle.vue
 ```
 
-## 阅读方向
-
-继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。预览集合的上一张/下一张、水平键与滑动沿阅读方向工作，值数组不反转。方向切换取消尚未完成的手势并保持当前图片、缩放与旋转；图片本身和放大后的拖拽坐标不自动镜像。图片序号保持 LTR 数值显示。
-
-## 使用说明
-
-### 图片预览组序号
+## 图片预览组序号
 
 `modelValue/defaultValue` 从 **1** 开始，`1` 表示第 1 张。`open(imageNumber = 1)`、`to(imageNumber)` 接收相同序号，无效或非整数序号会被忽略。`prev()/next()` 在循环边界也回传同一规则的序号。模型事件为 `update:modelValue(imageNumber)`，切换通知为 `change(imageNumber, previousImageNumber)`；外部赋值不补发切换通知。长按通知为 `long-press(imageNumber)`，指示器插槽参数为 `{ imageNumber, length }`。内部数组下标仍从 0 开始。
 
@@ -520,6 +477,24 @@ export default defineConfig({
 | 插槽 | 说明 | 作用域 |
 | --- | --- | --- |
 | default | 动作按钮内容 | - |
+
+## Types
+
+```ts
+import {
+  Image,
+  ImagePreview,
+  ImagePreviewGroup,
+  ImagePreviewAction,
+  type ImageProps,
+  type ImageInstance,
+  type ImagePreviewProps,
+  type ImagePreviewInstance,
+  type ImagePreviewGroupProps,
+  type ImagePreviewGroupInstance,
+  type ImagePreviewActionInstance,
+} from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

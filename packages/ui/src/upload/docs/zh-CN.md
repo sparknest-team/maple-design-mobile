@@ -56,7 +56,13 @@
 
 ### 选择文件夹
 
+通过 `trigger-position="before"` 或 `trigger-position="after"` 将内置上传入口放在文件列表之前或之后，默认 after。该配置同样适用于 `trigger` 插槽和拖拽入口；前后表示 DOM 顺序，不因 RTL 改写。完全外置的按钮仍可设置 `:show-upload-button="false"`，再调用实例方法 `chooseFile()`。
+
+两端公共后缀一致，所有默认值见下表（前缀分别为c/mp）。
+
 选择文件夹后查看其中的文件；普通多选入口用于不支持文件夹选择的浏览器或移动设备。
+
+选择照片时设置 `accept="image/*"`；不设置 `capture` 或设置 `:capture="false"` 可保留系统文件 / 相册入口。仅在需要直接拍照时使用 `capture`，具体可用入口由设备和浏览器决定。
 
 ```demo
 ../example/demos/directory.vue
@@ -93,6 +99,8 @@
 ### 手动上传、进度与重试
 
 选择文件或加入示例文件，再点击开始上传。上传中可取消；开启模拟失败后，首次失败可通过重试恢复。本例使用本地定时器模拟请求。
+
+`beforeUpload` 返回 `false` 或兑现为 `false` 属于业务否决：不发起请求，文件保持 `ready`，不触发 `error` 或 `rejected`。同步抛错或 Promise 拒绝属于准备异常：不发起请求，文件变为 `error`，通过已有 `error(item)` 事件报告一次，原始原因保存在 `item.error`。该事件覆盖准备和传输失败，并不代表已经发送 HTTP 请求。两种结果都允许后续以合法守卫结果重新提交；普通通知返回的 Promise 不延长准备任务，旧尝试或取消后的异常不得报告为新错误。
 
 ```demo
 ../example/demos/manual-upload.vue
@@ -140,25 +148,15 @@
 ../example/demos/clipboard.vue
 ```
 
-## 使用说明
+## 编辑与确认
 
-### 文件选择与设备支持
+编辑方式依次取字段、FormItem、Form 的 `edit-mode`，默认 `direct`。弹出编辑时，确认保存草稿，取消保留原值。
 
-选择照片时设置 `accept="image/*"`；不设置 `capture` 或设置 `:capture="false"` 可保留系统文件 / 相册入口。仅在需要直接拍照时使用 `capture`，具体可用入口由设备和浏览器决定。
-
-### 编辑与确认
-
-通过 `edit-mode` 配置编辑方式；未指定时依次继承 FormItem、Form，默认 `direct`。支持值：`direct / popup`。非 direct 编辑模式通过字段值入口打开编辑面板，并维护单份草稿；确认后才更新 v-model，取消、重置或启用 readPretty 时丢弃草稿。
-
-Maple 使用 edit-mode="popup" 点击值区域打开编辑面板；direct 直接编辑。 readPretty 为纯阅读属性，与 readonly、disabled 独立。
-
-`before-commit(value, { previousValue, signal })` 可拦截弹层保存；FormItem 先校验候选值，失败保持编辑。`open / default-open / update:open` 控制编辑层。`#read="{ value, text }"` 可自定义阅读内容。集中示例见 Form 的“各类字段统一展示”。
+需要校验保存操作时使用 `before-commit`。校验失败会保留编辑状态。
 
 附件确认提交的是文件列表关系，无法撤销已经发生的远程上传或永久删除；需要延迟网络副作用时配置 `auto-upload="false"`，由业务在最终提交后执行上传。
 
-`read-pretty` 为独立布尔属性，与 `readonly`、`disabled` 同级；字段 > FormItem > Form 继承，显式 `false` 覆盖父级。默认 `false`。纯阅读不显示编辑器。
-
-### 覆盖已有附件与视频时长
+## 覆盖已有附件与视频时长
 
 `reupload` 默认 `false`。开启后，每个附件显示「替换」按钮；达到 `max-files` 后仍可替换已有项。也可调用 `replace(file, replacement?)`：未传 replacement 时选择一个文件，传入 `File` 时直接校验并提出替换。替换选择器不支持多选，且遵守 request-choose、disabled 与 readonly。
 
@@ -176,8 +174,7 @@ Maple 使用 edit-mode="popup" 点击值区域打开编辑面板；direct 直接
 
 示例的完整表单使用 data-url 保留本地附件草稿，切换弹层时不依赖临时 object URL。生产上传成功后应由业务写入服务器 URL；object-url 的生命周期仍由创建它的组件与预览引用管理。
 
-
-### 异步操作反馈
+## 异步操作反馈
 
 before-* 等待期间显示加载反馈并标记 aria-busy；拒绝或失败后恢复，重复提交不再启动同一操作。普通事件返回的 Promise 不参与加载。不同文件保持并发，加载反馈汇总所有当前守卫任务，不把普通 change/progress 事件当成任务。
 
@@ -187,27 +184,7 @@ before-* 等待期间显示加载反馈并标记 aria-busy；拒绝或失败后�
 
 使用字段确认模式时，文件准备或 before 钩子尚未完成期间不能确认；关闭编辑器仍可取消当前编辑。
 
-### 准备否决与异常
-
-`beforeUpload` 返回 `false` 或兑现为 `false` 属于业务否决：不发起请求，文件保持 `ready`，不触发 `error` 或 `rejected`。同步抛错或 Promise 拒绝属于准备异常：不发起请求，文件变为 `error`，通过已有 `error(item)` 事件报告一次，原始原因保存在 `item.error`。该事件覆盖准备和传输失败，并不代表已经发送 HTTP 请求。两种结果都允许后续以合法守卫结果重新提交；普通通知返回的 Promise 不延长准备任务，旧尝试或取消后的异常不得报告为新错误。
-### 配置说明
-
-通过 `trigger-position="before"` 或 `trigger-position="after"` 将内置上传入口放在文件列表之前或之后，默认 after。该配置同样适用于 `trigger` 插槽和拖拽入口；前后表示 DOM 顺序，不因 RTL 改写。完全外置的按钮仍可设置 `:show-upload-button="false"`，再调用实例方法 `chooseFile()`。
-
-两端公共后缀一致，所有默认值见下表（前缀分别为c/mp）。
-
 ## API
-
-### 空值识别与阅读空文案
-
-`empty-values` 用于空值识别，`empty-value` 保留原清空输出；`empty-text` 仅在 `read-pretty` 空内容下展示，默认 `'-'`，字段 > FormItem > Form，自定义 read 插槽优先。显式配置 empty-values 后，内置 required 接入该策略，自定义校验仍收到原值。详见[统一说明](/zh-CN/emptyValues/)。
-
-| 参数         | 类型               | 缺省与范围                                            |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | 字段 > FormItem > Form > 组件族默认；完整覆盖，不合并 |
-| empty-text   | string             | 字段 > FormItem > Form > '-'；显式 '' 有效            |
-
-以上是字段展示层 API；纯面板不因此新增阅读模式。Form 与 FormItem 提供继承配置。empty-value 的现有类型与默认输出仍按该组件原 API 执行。
 
 ### Upload Props
 
@@ -257,18 +234,26 @@ before-* 等待期间显示加载反馈并标记 aria-busy；拒绝或失败后�
 | show-download-button | `boolean` | `false` | 显示下载按钮；禁用时不可操作 |
 | elevation | `boolean \| number` | `false` | 上传入口的阴影层级 |
 | ripple | `boolean` | `true` | 启用上传入口的涟漪效果 |
+| `empty-values` | `readonly unknown[]` | 继承 | 判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/zh-CN/emptyValues/) |
+| `empty-text` | `string` | `'-'` | 纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。 |
 
 UploadFileItem 的 uid、status、percent 必填，name/size/type/file/url/thumbnailUrl/fit/response/error 可选。status为ready/reading/uploading/success/error/canceled/removed。
 
 ### Upload Events
 
-- update:model-value(files)，change(files, changedFile?)：队列提议顺序，Form每次change仅一次。进度与状态更新也属于change。
-- read(item)：读取完成，可自行接管业务上传；不是服务端成功。
-- rejected(UploadRejectedFile[])：reason为accept/before-add/before-read/read-error/max-file-size/max-total-size/max-files。
-- exceed(nativeFiles, acceptedList)：超过数量时通知。
-- progress(item,event?)、success(item)、error(item)：当前有效请求通知；旧请求/取消回调不生效。
-- remove(item)：通过删除钩子后的删除提议。
-- preview(item, UploadPreviewEvent)：调用event.preventDefault()取消内建图片/视频预览；程序调用也可取消，originalEvent可选。
+| 事件 | 触发时机 | 监听器参数 |
+| --- | --- | --- |
+| `update:modelValue` | 请求更新文件列表。 | `files: UploadFileItem[] \| null` |
+| `change` | 文件队列或文件状态更新；有对应文件时通过第二个参数传入。 | `files: UploadFileItem[] \| null, file?: UploadFileItem` |
+| `read` | 成功读取本地文件。 | `file: UploadFileItem` |
+| `rejected` | 文件未通过筛选、读取或数量、大小限制。 | `files: UploadRejectedFile[]` |
+| `exceed` | 选择的文件超过数量限制。 | `files: File[], fileList: UploadFileItem[]` |
+| `progress` | 当前上传请求报告进度。 | `file: UploadFileItem, event?: ProgressEvent` |
+| `success` | 当前上传请求成功。 | `file: UploadFileItem` |
+| `error` | 当前上传请求失败。 | `file: UploadFileItem` |
+| `replace` | 新文件替换已有文件。 | `file: UploadFileItem, previous: UploadFileItem` |
+| `remove` | 删除守卫通过，组件请求移除文件。 | `file: UploadFileItem` |
+| `preview` | 请求预览文件，可调用 event.preventDefault() 取消内置预览。 | `file: UploadFileItem, event: UploadPreviewEvent` |
 
 ### Upload Slots
 
@@ -308,7 +293,9 @@ chooseFile、replace、submit、retry、remove 返回 `Promise<void>`，保留�
 
 ## Types
 
-UploadProps、UploadEmits、UploadSlots、UploadExpose、UploadPublicMethods、UploadFileItem、UploadStatus、UploadListType、UploadTriggerPosition、UploadResolveType、UploadImageFit、UploadCapture、UploadRejectedFile、UploadRejectedReason、UploadRequestOptions、UploadRequest、UploadCustomRequest、UploadProgressEvent、UploadData、UploadHeaders、UploadBeforeRead、UploadBeforeUpload、UploadBeforeRemove、UploadCreateThumbnailUrl、UploadIsSuccessResponse、UploadRequestChoose、UploadPreviewEvent、UseUploaderOptions、UploadInstance。
+```ts
+import { Upload, type UploadProps, type UploadInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

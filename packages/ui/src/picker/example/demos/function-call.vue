@@ -1,7 +1,6 @@
 <script setup>
 import { ref } from 'vue'
 import { Message, Picker } from '@maple-design/ui-vue'
-import area from '../../../../json/area.json'
 
 const columns = ref([[{ text: 'A' }, { text: 'B' }, { text: 'C' }, { text: 'D' }, { text: 'E' }]])
 const columns2 = ref([
@@ -43,7 +42,10 @@ const columns3 = ref([
     ],
   },
 ])
-const columns4 = ref(area)
+const columns4 = ref([
+  { text: '四川省', children: [{ text: '成都市', children: [{ text: '温江区' }, { text: '青羊区' }] }] },
+  { text: '江苏省', children: [{ text: '无锡市', children: [{ text: '滨湖区' }, { text: '新吴区' }] }] },
+])
 const columns5 = ref([
   [
     { text: 'A', value: 1 },
@@ -69,7 +71,7 @@ async function picker() {
   await Picker({
     columns: columns.value,
     onChange(values, indexes) {
-      Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
+      Message(`选中值：${values.toString()}，索引：${indexes.toString()}`)
     },
   })
 }
@@ -77,7 +79,7 @@ async function picker2() {
   await Picker({
     columns: columns2.value,
     onChange(values, indexes) {
-      Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
+      Message(`选中值：${values.toString()}，索引：${indexes.toString()}`)
     },
   })
 }
@@ -86,7 +88,7 @@ async function picker3() {
     cascade: true,
     columns: columns3.value,
     onChange(values, indexes) {
-      Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
+      Message(`选中值：${values.toString()}，索引：${indexes.toString()}`)
     },
   })
 }
@@ -95,7 +97,7 @@ async function picker4() {
     columns: columns4.value,
     cascade: true,
     onChange(values, indexes) {
-      Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
+      Message(`选中值：${values.toString()}，索引：${indexes.toString()}`)
     },
   })
 }
@@ -103,7 +105,7 @@ async function picker5() {
   await Picker({
     columns: columns5.value,
     onChange(values, indexes) {
-      Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
+      Message(`选中值：${values.toString()}，索引：${indexes.toString()}`)
     },
   })
 }
@@ -113,7 +115,7 @@ async function picker6() {
     cascade: true,
     columnsCount: 2,
     onChange(values, indexes) {
-      Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
+      Message(`选中值：${values.toString()}，索引：${indexes.toString()}`)
     },
   })
 }

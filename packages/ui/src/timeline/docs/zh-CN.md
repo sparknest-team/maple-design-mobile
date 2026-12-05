@@ -23,17 +23,6 @@
 
 ### 时间线方向与标签
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `mode` | 时间轴的展示类型：时间轴在左侧，时间轴在右侧, 交替出现。 | 时间线方向与标签 |
-| `label-position` | 设置标签文本的位置 | 时间线方向与标签 |
-| `orientation` | 时间轴主线的横纵朝向，默认 vertical；约束节点侧别的可用方向 | 时间线方向与标签 |
-| `pending` | 追加待完成节点；true 无文案，字符串显示为节点内容。 | 时间线方向与标签 |
-<!-- demo-config-notes:end -->
-
 比较排列方向、顺序与标签位置；待完成状态和自定义节点不与布局混合。
 
 <details>
@@ -132,10 +121,15 @@
 
 ## Types
 
-组件导出以下类型定义
-
 ```ts
-import type { TimelineProps, TimelineItemProps, TimelineSlots, TimelineItemSlots, TimelineMode, TimelineLabelPosition, TimelineDotType, TimelineLineType, TimelineItemContentPlacement, TimelineInstance, TimelineItemInstance } from '@maple-design/ui-vue'
+import {
+  Timeline,
+  TimelineItem,
+  type TimelineProps,
+  type TimelineInstance,
+  type TimelineItemProps,
+  type TimelineItemInstance,
+} from '@maple-design/ui-vue'
 ```
 
 ## 阅读方向与键盘交互

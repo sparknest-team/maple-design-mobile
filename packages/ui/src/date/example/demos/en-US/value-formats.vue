@@ -8,7 +8,7 @@ const objectValue = ref(new Date(2026, 8, 16))
   <div class="date-contract-demo">
     <mp-date v-model="timestamp" value-format="timestamp" format="DD/MM/YYYY" />
     <p>Timestamp model：{{ timestamp }}</p>
-    <mp-date v-model="objectValue" value-format="Date" format="YYYY年MM月DD日" />
+    <mp-date v-model="objectValue" value-format="Date" format="YYYY year MM Month DD Day" />
     <p>Date object model：{{ objectValue }}</p>
   </div>
 </template>

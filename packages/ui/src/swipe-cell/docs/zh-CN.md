@@ -26,6 +26,8 @@
 
 `Dialog.confirm(...)` 返回动作值，只有 `confirm` 允许收起；取消或关闭返回 `false`，保留已展开的操作区。普通示例中的“删除”只演示关闭动作，业务删除需自行处理。
 
+before-* 等待期间显示加载反馈并标记 aria-busy；拒绝或失败后恢复，重复提交不再启动同一操作。普通事件返回的 Promise 不参与加载。守卫失败通过 guard-error 通知，close() 结束等待并保持展开，不再向调用方抛出拒绝；新手势可取消旧关闭请求。
+
 ```demo
 ../example/demos/before-close.vue
 ```
@@ -113,13 +115,15 @@ const cell = ref<SwipeCellInstance>()
 | `open` | 打开侧栏 | `left \| right` |
 | `close` | 通过关闭守卫请求收起；返回 `Promise<void>`，不能凭返回值判断是否关闭 | `-` |
 
-### 异步操作反馈
-
-before-* 等待期间显示加载反馈并标记 aria-busy；拒绝或失败后恢复，重复提交不再启动同一操作。普通事件返回的 Promise 不参与加载。守卫失败通过 guard-error 通知，close() 结束等待并保持展开，不再向调用方抛出拒绝；新手势可取消旧关闭请求。
-
 ### guard-error
 
 关闭守卫失败后通知一次，参数为 `(error, position)`。
+
+## Types
+
+```ts
+import { SwipeCell, type SwipeCellProps, type SwipeCellInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

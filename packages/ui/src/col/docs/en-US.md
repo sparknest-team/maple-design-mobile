@@ -20,18 +20,6 @@
 
 ### Flexible ratios and fixed widths
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `flex` | Ratio, fixed length or CSS flex value | Flexible ratios and fixed widths |
-| `xs` | Responsive span or object containing span, offset and order | Responsive objects and visibility |
-| `sm` | Responsive span or object containing span, offset and order | Responsive objects and visibility |
-| `md` | Responsive span or object containing span, offset and order | Responsive objects and visibility |
-| `span` | Column span; 0 hides | Responsive objects and visibility |
-<!-- demo-config-notes:end -->
-
 
 ```demo
 ../example/demos/flex.vue
@@ -39,6 +27,10 @@
 
 ### Responsive objects and visibility
 
+
+Row resolves responsive gutter with JavaScript matchMedia, using xs for SSR and synchronizing the viewport after mounting. Col uses CSS media queries: SSR already emits all configured classes without waiting for measurement. Breakpoints use viewport width: xs is the base; sm ≥576, md ≥768, lg ≥992, xl ≥1200 and xxl ≥1600px. Only configured fields override earlier values. Offset starts at the logical inline edge and mirrors in RTL. Order affects visual positioning while preserving DOM, keyboard and assistive technology reading order.
+
+Span, offset and their breakpoint fields accept integers from 0 through 24. A zero span hides the column; offset 24 shifts it by a full row width. Order accepts finite integers, including negative values and values above 24, subject to browser CSS order computation. Gutter accepts finite nonnegative numbers, six-breakpoint objects or exactly two entries [horizontal, vertical]. Development diagnostics report unknown breakpoints, invalid numbers and enum values. Invalid span falls back to 24; invalid offset/order is ignored; breakpoint objects retain valid fields; invalid gutter components fall back to zero.
 
 ```demo
 ../example/demos/responsive.vue
@@ -48,15 +40,6 @@
 
 ### Ordering and resetting to zero
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `span` | Column span; 0 hides | Ordering and resetting to zero |
-| `order` | Order; 0 resets | Ordering and resetting to zero |
-<!-- demo-config-notes:end -->
-
 
 ```demo
 ../example/demos/order.vue
@@ -65,6 +48,7 @@
 ## API
 
 <!-- same-source-api:start -->
+
 ### Col Props
 
 | Prop | Description | Type | Default |
@@ -82,9 +66,9 @@
 
 ### Col Events
 
-| Event | Description |
-| --- | --- |
-| click | Native MouseEvent, emitted once per click |
+| Event | When it fires | Listener arguments |
+| --- | --- | --- |
+| `click` | The root element is clicked. | `event: MouseEvent` |
 
 ### Col Slots
 
@@ -100,17 +84,13 @@
 
 The order example restores every column to `order: 0` when reverse is turned off. Responsive breakpoints use the browser viewport rather than the demo card width; widening the card alone does not activate a breakpoint. `span: 0` hides a column, and a matching larger breakpoint can restore it.
 
-## Responsiveness and accessibility
+## Types
 
-Row resolves responsive gutter with JavaScript matchMedia, using xs for SSR and synchronizing the viewport after mounting. Col uses CSS media queries: SSR already emits all configured classes without waiting for measurement. Breakpoints use viewport width: xs is the base; sm ≥576, md ≥768, lg ≥992, xl ≥1200 and xxl ≥1600px. Only configured fields override earlier values. Offset starts at the logical inline edge and mirrors in RTL. Order affects visual positioning while preserving DOM, keyboard and assistive technology reading order.
+Import Row and Col from the library root or their own entry points. Use Grid.Item for children of Grid.
 
-Span, offset and their breakpoint fields accept integers from 0 through 24. A zero span hides the column; offset 24 shifts it by a full row width. Order accepts finite integers, including negative values and values above 24, subject to browser CSS order computation. Gutter accepts finite nonnegative numbers, six-breakpoint objects or exactly two entries [horizontal, vertical]. Development diagnostics report unknown breakpoints, invalid numbers and enum values. Invalid span falls back to 24; invalid offset/order is ignored; breakpoint objects retain valid fields; invalid gutter components fall back to zero.
-
-## Imports
-
-Grid contains only Grid.Item. Import the independent Row and Col components from the library root or their row/col subpaths; installing Grid does not register them. 
-
-`flex` overrides column width while preserving `offset`, `order` and responsive configuration. `span: 0`, including breakpoint values, still hides the column; a matching nonzero span restores visibility while `flex` controls width. Removing `flex` restores the span width. Visual ordering does not change DOM or keyboard navigation `order`.
+```ts
+import { Col, type ColProps, type ColInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

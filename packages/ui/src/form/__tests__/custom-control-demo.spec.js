@@ -9,7 +9,11 @@ import EnglishDemo from '../example/demos/en-US/custom-control.vue'
 
 vi.mock('@maple-design/ui-vue', async () => {
   const form = await import('..')
-  return { Form: form.default, useFormErrorDescription: form.useFormErrorDescription }
+  return {
+    Button: (await import('../../button')).default,
+    Form: form.default,
+    useFormErrorDescription: form.useFormErrorDescription,
+  }
 })
 
 test.each([ChineseDemo, EnglishDemo])(

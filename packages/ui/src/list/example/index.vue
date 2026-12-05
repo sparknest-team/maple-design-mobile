@@ -2,11 +2,13 @@
 import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import BasicUsageDemo from './demos/basic-usage.vue'
+import BasicUsageDemoEnglish from './demos/basic-usage.en-US.vue'
 import BoundedDemo from './demos/bounded-scroll.vue'
 import BoundedEnDemo from './demos/en-US/bounded-scroll.vue'
 import VirtualEnDemo from './demos/en-US/virtual-navigation.vue'
 import ManualUsageDemo from './demos/manual-usage.vue'
 import StatesDemo from './demos/states.vue'
+import StatesDemoEnglish from './demos/states.en-US.vue'
 import OrganizedVirtualLifecycle from './demos/virtual-lifecycle.vue'
 import VirtualDemo from './demos/virtual-navigation.vue'
 
@@ -21,7 +23,7 @@ onThemeChange()
 
   <section data-demo="basic-usage">
     <app-type>{{ english ? 'basic usage' : 'basic usage' }}</app-type>
-    <BasicUsageDemo />
+    <component :is="english ? BasicUsageDemoEnglish : BasicUsageDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="appearance-and-states">
@@ -31,7 +33,7 @@ onThemeChange()
 
   <section data-demo="states">
     <app-type>{{ english ? 'states' : 'states' }}</app-type>
-    <StatesDemo />
+    <component :is="english ? StatesDemoEnglish : StatesDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="scrolling-and-virtualization">

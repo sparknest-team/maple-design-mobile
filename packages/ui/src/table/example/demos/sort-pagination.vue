@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
-import type { TableColumnData } from '../../types'
+import type { TableColumnData } from '@maple-design/ui-vue/table'
 
 const columns: TableColumnData[] = [
   { title: 'Name', dataIndex: 'name', sortable: { sortDirections: ['ascend', 'descend'] } },

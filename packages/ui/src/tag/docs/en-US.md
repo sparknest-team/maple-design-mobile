@@ -1,7 +1,5 @@
 # Tag
 
-### Intro
-
 Tag is used for marking, categorizing, and filtering. The API aligns with Cedar Design Web (PC) Tag, with mobile-friendly extras such as round shape and custom text color.
 
 ## Basic examples
@@ -11,39 +9,28 @@ Tag is used for marking, categorizing, and filtering. The API aligns with Cedar 
 Set the theme color with `status`. Options match Button: `default` `primary` `secondary` `tertiary` `info` `success` `warning` `danger`.
 
 ```demo
-../example/demos/theme-color-tag.vue
+../example/demos/theme-color-tag.en-US.vue
 ```
 
 ## Appearance and states
 
 ### Round
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `variant` | Variant: `default` (filled) / `outline` | Round, Custom Color |
-| `round` | Whether to use a pill shape | Round |
-| `status` | Theme color: `default` `primary` `secondary` `tertiary` `info` `success` `warning` `danger` | Round |
-| `closable` | Whether closable | Round |
-| `color` | Custom background (border color when outline) | Custom Color |
-| `text-color` | Custom text color | Custom Color |
-<!-- demo-config-notes:end -->
-
 
 Enable the pill shape with `round`.
 
 ```demo
-../example/demos/round-tag.vue
+../example/demos/round-tag.en-US.vue
 ```
 
 ### Custom Color
 
 Override status colors with `color` and `text-color`. With `variant="outline"`, `color` is used as the border color.
 
+Preset outline stays transparent; loading does not trigger preset fill hover. Dark backgrounds consume bg/bg-hover with instance overrides. Preset icon-color is separate from text-color. Unchecked presets remain neutral, while an explicit color still applies. Preset/custom colors do not guarantee contrast on arbitrary backgrounds.
+
 ```demo
-../example/demos/custom-color-tag.vue
+../example/demos/custom-color-tag.en-US.vue
 ```
 
 ### Appearance configuration comparison
@@ -68,30 +55,18 @@ Use this example for short labels and category markers. Adjust variant, status, 
 </details>
 
 ```demo
-../example/demos/appearance-lab.vue
+../example/demos/appearance-lab.en-US.vue
 ```
 
 ## Content and presentation
 
 ### Checkable
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `status` | Theme color: `default` `primary` `secondary` `tertiary` `info` `success` `warning` `danger` | Checkable, Icon |
-| `checkable` | Whether checkable | Checkable |
-| `default-value` | Default checked state when checkable | Checkable |
-| `variant` | Variant: `default` (filled) / `outline` | Checkable |
-| `loading` | Loading state | Checkable |
-<!-- demo-config-notes:end -->
-
 
 Make the tag toggleable with `checkable` and `v-model`.
 
 ```demo
-../example/demos/checkable-tag.vue
+../example/demos/checkable-tag.en-US.vue
 ```
 
 ### Icon
@@ -99,32 +74,22 @@ Make the tag toggleable with `checkable` and `v-model`.
 Customize the leading icon with the `icon` slot, and the close icon with `close-icon`.
 
 ```demo
-../example/demos/icon-tag.vue
+../example/demos/icon-tag.en-US.vue
 ```
 
 ## Interaction and control
 
 ### Closable
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `status` | Theme color: `default` `primary` `secondary` `tertiary` `info` `success` `warning` `danger` | Closable, Loading |
-| `show` | Visibility (v-model) | Closable |
-| `closable` | Whether closable | Closable |
-| `round` | Whether to use a pill shape | Closable |
-| `loading` | Loading state | Loading |
-<!-- demo-config-notes:end -->
-
 
 Close buttons support Space / Enter without selecting the tag. Selectable tags also support Space / Enter. Controlled checked is accepted by the parent; otherwise the component stores its state. Loading blocks selection.
 
 Show a close button with `closable`. Use `v-model:show` or manage a list yourself.
 
+The application updates controlled show / checked values. Hiding retains the fade-out effect; class / style apply to the actual tag. CSS variables customize mobile touch sizing.
+
 ```demo
-../example/demos/closable-tag.vue
+../example/demos/closable-tag.en-US.vue
 ```
 
 ### Loading
@@ -132,7 +97,7 @@ Show a close button with `closable`. Use `v-model:show` or manage a list yoursel
 Show a loading state with `loading`.
 
 ```demo
-../example/demos/loading-tag.vue
+../example/demos/loading-tag.en-US.vue
 ```
 
 ## API
@@ -142,11 +107,9 @@ Loading preserves the checked state and exposes disabled and busy semantics on c
 
 The close button name defaults to the current locale’s close text and can be overridden with `close-button-aria-label`. The tag root remains single-line; `nowrap` mainly enables the inner truncation wrapper and does not control multiline wrapping.
 
-### Value and default value
+### Tag Props
 
 Use ordinary `v-model`. `modelValue` is a selectable tag's boolean checked state. `defaultValue` initializes uncontrolled state once; later changes do not reset it. Explicit binding takes precedence, without initialization `update:modelValue`.
-
-### Tag Props
 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
@@ -186,20 +149,14 @@ Use ordinary `v-model`. `modelValue` is a selectable tag's boolean checked state
 ## Types
 
 ```ts
+import { Tag, type TagProps, type TagInstance } from '@maple-design/ui-vue'
+```
+
+```ts
 type TagStatus = 'default' | 'primary' | 'secondary' | 'tertiary' | 'info' | 'success' | 'warning' | 'danger'
 type TagSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 type TagVariant = 'default' | 'outline'
 ```
-
-## Usage notes
-
-
-
-The application updates controlled show / checked values. Hiding retains the fade-out effect; class / style apply to the actual tag. CSS variables customize mobile touch sizing.
-
-### Color override boundaries
-
-Preset outline stays transparent; loading does not trigger preset fill hover. Dark backgrounds consume bg/bg-hover with instance overrides. Preset icon-color is separate from text-color. Unchecked presets remain neutral, while an explicit color still applies. Preset/custom colors do not guarantee contrast on arbitrary backgrounds.
 
 ## CSS Variables
 

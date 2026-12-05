@@ -6,10 +6,6 @@ Native inputs always use `autocomplete="off"`; native attribute bags cannot enab
 
 A multiline plain-text editor for comments, feedback, and other longer content.
 
-## Reading direction
-
-The textarea inherits source `dir`, aligns text to inline start and its counter to inline end. Runtime direction changes retain the native editor, focus and selection; native caret and newline keys keep their meanings.
-
 ## Basic examples
 
 ### Basic usage and value models
@@ -27,21 +23,6 @@ Default length counts UTF-16 code units (an emoji usually uses 2). Default trunc
 ## Appearance and states
 
 ### Hint
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| ------------- | ---------------------------------------- | ---------------- |
-| `rows` | Native visible row count | Hint, Sizes, States |
-| `placeholder` | Placeholder text | Hint, Sizes |
-| `hint` | Floating hint; inherits Group/library default | Hint |
-| `size` | `xs \\ | sm \\ | md \\ | lg \\ | xl` | Size |
-| `variant` | `filled \\ | outline \\ | standard` | Size |
-| `readonly` | Whether readonly | States |
-
-<!-- demo-config-notes:end -->
 
 
 ```demo
@@ -73,28 +54,15 @@ Use this example for notes and multi-line descriptions. Adjust variant, size and
 
 </details>
 
+The textarea inherits source `dir`, aligns text to inline start and its counter to inline end. Runtime direction changes retain the native editor, focus and selection; native caret and newline keys keep their meanings.
+
 ```demo
-../example/demos/appearance-lab.vue
+../example/demos/appearance-lab.en-US.vue
 ```
 
 ## Content and presentation
 
 ### Length and resize
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| ----------------- | ---------------------------------------- | ---------------- |
-| `clearable` | Enables the clear action | Length and resize |
-| `max-length` | Finite nonnegative length or `{ length, errorOnly? }`; 0 is unlimited; invalid values diagnose and fall back to no limit | Length and resize |
-| `show-word-limit` | Show the character counter | Length and resize |
-| `placeholder` | Placeholder text | Length and resize |
-| `resize` | Allows vertical manual resizing | Length and resize |
-| `rows` | Native visible row count | Length and resize |
-
-<!-- demo-config-notes:end -->
 
 
 ```demo
@@ -107,26 +75,21 @@ Use this example for notes and multi-line descriptions. Adjust variant, size and
 
 ### Interaction states
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| ------------- | --------------------------------- | -------------- |
-| `disabled` | Whether disabled | Interaction states |
-| `readonly` | Whether readonly | Interaction states |
-| `error` | Show the error state | Interaction states |
-| `hint` | Floating hint; inherits Group/library default | Body and event contract |
-| `clearable` | Enables the clear action | Body and event contract |
-| `placeholder` | Placeholder text | Body and event contract |
-
-<!-- demo-config-notes:end -->
-
 
 Use this example for notes and multi-line descriptions. Adjust disabled, read-only, error feedback and compare the component with the same data. The controls remain available to restore editing; error appearance alone does not run validation.
 
+Clearing in the popup updates the bound value when you confirm. Cancel keeps the original value.
+
+Set `edit-mode` on the field, FormItem or Form, in that order of precedence. The default is `direct`. Confirm to save a draft or cancel to keep the original value.
+
+FormItem validates the candidate first and keeps editing open on failure; before-commit approval runs after validation succeeds. See the property section above for approval parameters and completion rules.
+
+`open / default-open / update:open / open-change` control and report editor visibility; `#read="{ value, text }"` customizes reading content. See Form for composed examples.
+
+`--mp-field-caret-color` defaults to `currentColor` and sets shared caret color. `--mp-textarea-caret-color` overrides this component, default `var(--mp-field-caret-color)`.
+
 ```demo
-../example/demos/state-lab.vue
+../example/demos/state-lab.en-US.vue
 ```
 
 ### Auto Size
@@ -145,10 +108,6 @@ Input notifies input → update:modelValue. Clearing notifies clear → input �
 ../example/demos/en-US/body-contract.vue
 ```
 
-### Shared field loading
-
-`loading` displays the shared field indicator. `loading-mode` is `default` (indicator) or `line` (an indeterminate bottom line); it defaults to `default`. Rendering belongs to FieldDecorator. Loading does not implicitly disable editing or change readonly. Set those states separately.
-
 ## Value model and interaction
 
 ### Dynamic empty values
@@ -156,16 +115,14 @@ Input notifies input → update:modelValue. Clearing notifies clear → input �
 Changing empty-value (including its factory) affects the next clear operation. Changing empty-values reformats the existing model without emitting a model update. Direct clear publishes immediately; deferred clear remains a draft until confirmation.
 
 ```demo
-../example/demos/empty-policy.vue
+../example/demos/empty-policy.en-US.vue
 ```
 
 ## Composition input
 
 IME composition preserves the native text being entered; external model updates do not replace it before composition completes. Existing formatting and controlled-owner acceptance apply after completion. Queued restoration from an earlier input cannot replace the text or caret of a later edit or composition. Length limits and modifiers retain their existing post-composition input/commit timing.
 
-## Usage notes
-
-### Sizing and native methods
+## Sizing and native methods
 
 size supports five FieldDecorator densities: xs/sm/md/lg/xl. rows, auto-size and Textarea tokens still control textarea height/text metrics. Cedar allows manual resize by default; Maple does not. InputGroup/Form state is inherited, with explicit child values taking precedence. Exposes focus(options?), blur(), select() and textareaRef.
 
@@ -173,32 +130,7 @@ size supports five FieldDecorator densities: xs/sm/md/lg/xl. rows, auto-size and
 
 Native methods: `focus(options?: FocusOptions)`, `blur()`, `select()`; `textareaRef` is the native element.
 
-### Editing and confirmation
-
-This component supports `edit-mode` with field > FormItem > Form precedence. When unset, it defaults to `direct` and preserves `direct` editing. Supported values: `direct / popup`. Non-direct modes open the editor through the field value trigger and keep one draft; v-model updates only after confirmation. Cancel, reset or enabling readPretty discards the draft.
-
-Maple uses edit-mode="popup" to open the editor when the value area is clicked; direct edits immediately. readPretty is a reading-only setting, independent of readonly and disabled.
-
-FormItem validates the candidate first and keeps editing open on failure; before-commit approval runs after validation succeeds. See the property section above for approval parameters and completion rules.
-
-`open / default-open / update:open / open-change` control and report editor visibility; `#read="{ value, text }"` customizes reading content. See Form for composed examples.
-
-`read-pretty` is an independent boolean alongside `readonly` and `disabled`. It inherits from field to FormItem to Form; explicit `false` overrides the parent. The default is `false`. Reading mode renders no editor.
-
-`--mp-field-caret-color` defaults to `currentColor` and sets shared caret color. `--mp-textarea-caret-color` overrides this component, default `var(--mp-field-caret-color)`.
-
 ## API
-
-### Empty values and reading placeholders
-
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en-US/emptyValues/).
-
-| Prop | Type | Default and scope |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | Field > FormItem > Form > component-family default; replaces the whole list |
-| empty-text | string | Field > FormItem > Form > '-'; explicit '' is valid |
-
-These props belong to field presentation; pure panels do not gain reading mode. Form and FormItem provide inherited settings. The existing empty-value type and clear fallback remain component-specific.
 
 ### Textarea Props
 
@@ -232,14 +164,14 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | auto-size | Automatic height; row budgets must be positive and finite, with minRows no greater than maxRows. Invalid configurations diagnose and disable measurement | `boolean \| { minRows?: number; maxRows?: number }` | `false` |
 | edit-mode | Editor mode; inherits FormItem/Form | `direct / popup` | `undefined` |
 | read-pretty | Reading presentation; inherits FormItem/Form | `boolean` | `undefined` |
-| empty-values | Empty-value recognition set; an explicit value replaces the inherited set | `readonly unknown[]` | Inherited component-family policy |
+| empty-values | Empty-value recognition set; an explicit value replaces the inherited set. [Empty value rules](/en-US/emptyValues/) | `readonly unknown[]` | Inherited component-family policy |
 | empty-text | Empty reading text; inherits FormItem/Form | `string` | `'-'` |
 | before-commit | Deferred save approval: (payload, done, context) | `BeforeFieldCommit` | `undefined` |
 | open | Controlled editor visibility in deferred modes | `boolean` | `undefined` |
 | default-open | Uncontrolled initial editor visibility; creation-only | `boolean` | `false` |
 | popup-container | Deferred editor portal target; false renders in place | `PopupContainer` | `undefined` |
 | loading | Manual loading presentation; remains editable | `boolean` | `false` |
-| loading-mode | Indicator layout | `default / line` | `default` |
+| loading-mode | Loading indicator style. Use default for the spinner or line for a progress line beneath the field. Loading does not implicitly disable editing or change readonly. Set those states separately. | `default / line` | `default` |
 
 `rows` accepts a positive integer or a numeric string convertible to one. Invalid values use Vue prop-validation diagnostics and restore native default `rows`. `auto-size` minRows/maxRows accept positive finite line-height multiples, including fractions; minRows must not exceed maxRows. Invalid objects disable automatic measurement and clear its previous calculated styles. Null is treated as unset.
 
@@ -259,6 +191,8 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | focus | Native editor receives focus | `event: FocusEvent` |
 | blur | Native editor loses focus | `event: FocusEvent` |
 
+Deferred `change` preserves the real confirmation event when available (for example, the save button). Programmatic editor handoff has no DOM event, so its second argument is optional. The event target can be the confirmation control rather than the input. `change` is a notification: its returned Promise is not awaited; use `before-commit` to approve asynchronous saves.
+
 ### Textarea Slots
 
 | Slot | Description | Prop |
@@ -277,32 +211,13 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | select | Select all text in the mounted editor | `select(): void` |
 | textareaRef | Reference to the mounted native textarea | `HTMLTextAreaElement \| undefined` |
 
+Public focus/blur methods are callable from initial mount. Focus opens an editable deferred editor and targets it after readiness; disabled, readonly, or reading fields do not open. Blur only blurs the current target without reopening. Stored methods never bind an old editor; closure, mode changes, deactivation, or unmount cancel queued calls.
+
 ## Types
 
 ```ts
-import type {
-  TextareaEmits,
-  TextareaSlots,
-  TextareaExpose,
-  TextareaInstance,
-  TextareaAutoSize,
-  TextareaMaxLength,
-  TextareaProps,
-  TextareaVariant,
-  WordLength,
-  WordSlice,
-} from '@maple-design/ui-vue'
+import { Textarea, type TextareaProps, type TextareaInstance } from '@maple-design/ui-vue'
 ```
-
-## Configuring the cleared value
-
-`empty-value` defines the output of an existing clear action. Omission preserves the component fallback; supported types remain component-specific. It does not change empty-values recognition or Form reset defaults.
-
-`empty-value` accepts explicit `null` (or `() => null`). Clearing publishes `null` unchanged; omitted values preserve the existing default. Editors render `null` as blank without converting ordinary empty-string input to `null`. In popup editing, clearing changes the draft; confirm commits it and cancel preserves the original model.
-
-Deferred `change` preserves the real confirmation event when available (for example, the save button). Programmatic editor handoff has no DOM event, so its second argument is optional. The event target can be the confirmation control rather than the input. `change` is a notification: its returned Promise is not awaited; use `before-commit` to approve asynchronous saves.
-
-Public focus/blur methods are callable from initial mount. Focus opens an editable deferred editor and targets it after readiness; disabled, readonly, or reading fields do not open. Blur only blurs the current target without reopening. Stored methods never bind an old editor; closure, mode changes, deactivation, or unmount cancel queued calls.
 
 ## CSS Variables
 

@@ -8,73 +8,52 @@ Shows structured, interactive content after the reference is clicked. Use Toolti
 
 ### Basic usage
 
+Set theme variables on the container that receives the popup.
+
 ```demo
-../example/demos/basic-usage.vue
+../example/demos/basic-usage.en-US.vue
 ```
 
 ## Content and presentation
 
 ### Placement, offset and width
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `placement` | Preferred popup side relative to the trigger, default bottom. With the default auto-fit-position enabled, Trigger may flip and constrain it to the viewport when space is limited; this is not a fixed final position | Placement, offset and width |
-| `popup-translate` | Additional screen-axis translation | Placement, offset and width |
-| `trigger` | Interaction | Trigger and controlled state |
-| `disabled` | Prevent opening | Trigger and controlled state |
-<!-- demo-config-notes:end -->
-
 
 Open popovers one at a time to compare placement, offsets and trigger-width fitting.
 
+Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Content defaults to inline-start alignment and popovers inherit source direction. Logical start/end follow reading direction; explicit left/right placements remain physical.
+
 ```demo
-../example/demos/positioning-comparison.vue
+../example/demos/positioning-comparison.en-US.vue
 ```
 
 ### Trigger and controlled state
 
 ```demo
-../example/demos/trigger.vue
+../example/demos/trigger.en-US.vue
 ```
 
 ```demo
-../example/demos/two-way-binding.vue
+../example/demos/two-way-binding.en-US.vue
 ```
 
 ```demo
-../example/demos/events.vue
+../example/demos/events.en-US.vue
 ```
 
 ```demo
-../example/demos/disabled.vue
+../example/demos/disabled.en-US.vue
 ```
 
 ## Interaction and control
 
 ### Interactive content and retained state
 
-```demo
-../example/demos/interactive.vue
-```
-
-## Empty content
-
 With `hide-empty`, the panel is hidden when the title is empty and the body contains only comments or whitespace. The open state is unchanged and the panel appears when content becomes available. Component nodes count as content.
 
-## Reading direction
-
-Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Content defaults to inline-start alignment and popovers inherit source direction. Logical start/end follow reading direction; explicit left/right placements remain physical.
-
-## Usage notes
-
-### Configuration
-
-These are actual :root defaults. Prefer component variables for business customization; internal positioning variables are not public API.
-
-With Teleport, variables must be in the actual popup scope, for example through `popup-style`. Trigger-button variables do not automatically inherit into popups.
+```demo
+../example/demos/interactive.en-US.vue
+```
 
 ## API
 
@@ -101,15 +80,15 @@ Popover inherits Trigger positioning, container, controlled state and `close` po
 
 ### Popover Events
 
-| Event | Description |
-| --- | --- |
-| update:open | Requests a controlled open-state change |
-| open-change | Requests any open-state change |
-| open | Opening starts |
-| opened | Enter transition completes |
-| close | Closing starts |
-| closed | Leave transition completes |
-| click-outside | Clicked outside the popup |
+| Event | When it fires | Listener arguments |
+| --- | --- | --- |
+| `update:open` | Requests an update to v-model:open. | `open: boolean` |
+| `open-change` | Opening or closing is requested. | `open: boolean` |
+| `open` | The enter transition starts. | None |
+| `opened` | The enter transition finishes. | None |
+| `close` | The leave transition starts. | None |
+| `closed` | The leave transition finishes. | None |
+| `click-outside` | A click occurs outside the topmost popup. | `event: Event` |
 
 ### Popover Slots
 
@@ -138,6 +117,12 @@ Use the default slot for a native element or a single-root component that forwar
 `open()`、`close()`、`resize()`、`allowClose()`、`getReference()`、`setReference()`、`focusReference()`。
 
 The reference is connected to the panel with `aria-controls` and `aria-expanded`. The panel is a group and does not declare aria-haspopup by default. When setting an explicit popup type on the trigger element, ensure it matches the actual content semantics. Use Trigger for unstyled positioning. Popover has no `defaultStyle`, `popoverClass`, or `elevation`; customize with tokens, `content-class`, or `content-style`.
+
+## Types
+
+```ts
+import { Popover, type PopoverProps, type PopoverInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

@@ -8,24 +8,22 @@ Error text uses `role="alert"`; additional guidance remains ordinary text. Withi
 
 When both `help` and `extra` are present, a field in the error state references the current validation message or help text. Additional guidance stays visible separately.
 
-## Reading direction
-
-Inherits source dir. Errors align to inline start, extra information to inline end, and their spacing follows reading direction.
-
 ## Basic examples
 
 ### Basic usage
 
 ```demo
-../example/demos/basic.vue
+../example/demos/basic.en-US.vue
 ```
 
 ## Customization and slots
 
 ### Custom helper content
 
+Inherits source dir. Errors align to inline start, extra information to inline end, and their spacing follows reading direction.
+
 ```demo
-../example/demos/extra-slot.vue
+../example/demos/extra-slot.en-US.vue
 ```
 
 ## API
@@ -42,6 +40,12 @@ Inherits source dir. Errors align to inline start, extra information to inline e
 | Slot | Description | Prop |
 | --- | --- | --- |
 | `extra-message` | Extra message | `-` |
+
+## Types
+
+```ts
+import { FormDetails, type FormDetailsProps, type FormDetailsInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

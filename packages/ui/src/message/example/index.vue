@@ -4,8 +4,11 @@ import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import OrganizedAppearanceLab from './demos/appearance-lab.vue'
 import OrganizedAppearanceLabEn from './demos/appearance-lab.en-US.vue'
 import ComponentCallDemo from './demos/component-call.vue'
+import ComponentCallDemoEnglish from './demos/component-call.en-US.vue'
 import FunctionCallDemo from './demos/function-call.vue'
+import FunctionCallDemoEnglish from './demos/function-call.en-US.vue'
 import TypeDemo from './demos/type.vue'
+import TypeDemoEnglish from './demos/type.en-US.vue'
 import VariantDemo from './demos/variant.vue'
 import VariantDemoEn from './demos/variant.en-US.vue'
 
@@ -20,7 +23,7 @@ onThemeChange()
 
   <section data-demo="function-call">
     <app-type>{{ english ? 'Function Calls' : '函数调用' }}</app-type>
-    <FunctionCallDemo />
+    <component :is="english ? FunctionCallDemoEnglish : FunctionCallDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="appearance-and-states">
@@ -30,7 +33,7 @@ onThemeChange()
 
   <section data-demo="type">
     <app-type>{{ english ? 'Statuses' : '消息状态' }}</app-type>
-    <TypeDemo />
+    <component :is="english ? TypeDemoEnglish : TypeDemo" />
   </section>
 
   <section data-demo="variant">
@@ -50,6 +53,6 @@ onThemeChange()
 
   <section data-demo="component-call">
     <app-type>{{ english ? 'Component Usage' : '组件调用' }}</app-type>
-    <ComponentCallDemo />
+    <component :is="english ? ComponentCallDemoEnglish : ComponentCallDemo" />
   </section>
 </template>

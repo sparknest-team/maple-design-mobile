@@ -1,7 +1,5 @@
 # Link
 
-### Intro
-
 Link component for hyperlink to web pages.
 
 ## Basic examples
@@ -15,19 +13,6 @@ Link component for hyperlink to web pages.
 ## Appearance and states
 
 ### Link sizes and semantic colors
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `status` | Semantic status: `default` `primary` `secondary` `tertiary` `info` `success` `warning` `danger` | Link sizes and semantic colors, Link Mode, Underline |
-| `href` | Same as the native `href` attribute | Link Mode, Hover Background |
-| `icon` | Whether to show the default link icon | Link sizes and semantic colors |
-| `loading` | Loading state; navigation and click are disabled | Link sizes and semantic colors |
-| `target` | Same as the native `target` attribute | Link Mode |
-| `rel` | Same as the native `rel` attribute | Link Mode |
-<!-- demo-config-notes:end -->
 
 
 Compare sizes and semantic colors independently of navigation, disabled interception and loading.
@@ -76,15 +61,6 @@ Disabled or loading links remove href / target / rel, block click and leave the 
 ## Content and presentation
 
 ### Icon
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `icon` | Whether to show the default link icon | Icon |
-| `status` | Semantic status: `default` `primary` `secondary` `tertiary` `info` `success` `warning` `danger` | Firefly palette |
-<!-- demo-config-notes:end -->
 
 
 ```demo
@@ -148,7 +124,7 @@ On first activation, business code prepares the report. Once ready, activation u
 ## Types
 
 ```ts
-import type { LinkProps, LinkSize, LinkUnderline, LinkInstance } from '@maple-design/ui-vue'
+import { Link, type LinkProps, type LinkInstance } from '@maple-design/ui-vue'
 ```
 
 ## CSS Variables

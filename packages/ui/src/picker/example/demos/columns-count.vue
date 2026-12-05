@@ -1,24 +1,17 @@
 <script setup>
 import { ref } from 'vue'
-import { Message, Picker } from '@maple-design/ui-vue'
-import area from '../../../../json/area.json'
+import { Message } from '@maple-design/ui-vue'
 
-const columns = ref([[{ text: 'A' }, { text: 'B' }, { text: 'C' }, { text: 'D' }, { text: 'E' }]])
-const columns4 = ref(area)
-const values = ref(['A', 'B', 'C'])
-async function picker() {
-  await Picker({
-    columns: columns.value,
-    onChange(values, indexes) {
-      Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
-    },
-  })
-}
+const regions = ref([
+  { text: '四川省', children: [{ text: '成都市', children: [{ text: '温江区' }, { text: '青羊区' }] }] },
+  { text: '江苏省', children: [{ text: '无锡市', children: [{ text: '滨湖区' }, { text: '新吴区' }] }] },
+])
+
 function handleChange(values, indexes) {
-  Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
+  Message(`选中值：${values.toString()}，索引：${indexes.toString()}`)
 }
 </script>
 
 <template>
-  <mp-picker :columns="columns4" cascade :columns-count="2" @change="handleChange" />
+  <mp-picker :columns="regions" cascade :columns-count="2" @change="handleChange" />
 </template>

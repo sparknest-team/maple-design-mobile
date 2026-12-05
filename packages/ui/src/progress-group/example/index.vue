@@ -2,9 +2,11 @@
 import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import ContentAppearanceComparison from './demos/appearance-comparison.vue'
+import ContentAppearanceComparisonEnglish from './demos/appearance-comparison.en-US.vue'
 import BasicDemo from './demos/basic.vue'
 import CircleDemo from './demos/circle.vue'
 import CustomDemo from './demos/custom.vue'
+import CustomDemoEnglish from './demos/custom.en-US.vue'
 import OrientationDemo from './demos/orientation.vue'
 import OverflowKeyboardDemo from './demos/overflow-keyboard.vue'
 
@@ -31,7 +33,7 @@ onThemeChange()
     <h3 class="mobile-demo-case-heading">
       <span lang="zh-CN">进度组尺寸与颜色</span><span lang="en-US">Progress group sizes and colors</span>
     </h3>
-    <ContentAppearanceComparison />
+    <component :is="english ? ContentAppearanceComparisonEnglish : ContentAppearanceComparison" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="layout-and-arrangement">
@@ -65,6 +67,6 @@ onThemeChange()
 
   <section data-demo="custom">
     <app-type>{{ english ? 'Custom Content' : '自定义内容' }}</app-type>
-    <CustomDemo />
+    <component :is="english ? CustomDemoEnglish : CustomDemo" />
   </section>
 </template>

@@ -32,8 +32,8 @@ async function load() {
         aria-label="展示方式"
         :style="{ width: '200px' }"
         :options="[
-          { label: 'inline', value: 'inline' },
-          { label: 'popup', value: 'popup' },
+          { label: '直接编辑', value: 'direct' },
+          { label: '弹窗编辑', value: 'popup' },
         ]"
         variant="button"
         size="sm"

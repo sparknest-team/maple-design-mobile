@@ -75,6 +75,12 @@ heading-line 在标题后绘制装饰线，操作放入 extra 插槽。
 | description | 补充说明 |
 | extra | 标题操作 |
 
+## Types
+
+```ts
+import { Section, type SectionProps, type SectionInstance } from '@maple-design/ui-vue'
+```
+
 ## CSS Variables
 
 <!-- component-css-variables:start -->

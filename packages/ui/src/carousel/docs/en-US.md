@@ -14,19 +14,6 @@ Autoplay interval is business playback cadence (business-clock), not CSS duratio
 
 ### Vertical Carousel
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `slides-per-view` | Visible count; auto uses item size | Multiple Slides Per View, Centered Slides, auto-sized |
-| `space-between` | Item gap; numbers/numeric strings are px | Multiple Slides Per View, Centered Slides, auto-sized |
-| `draggable` | Mouse dragging, independent of touch | Multiple Slides Per View, auto-sized |
-| `centered-slides` | Center active slide | Centered Slides, auto-sized |
-| `orientation` | Horizontal/vertical axis of carousel sliding, default horizontal; does not determine indicator position | Vertical Carousel |
-| `model-value` | Controlled one-based slide number | Multiple Slides Per View |
-<!-- demo-config-notes:end -->
-
 
 ```demo
 ../example/demos/vertical.vue
@@ -37,7 +24,7 @@ Autoplay interval is business playback cadence (business-clock), not CSS duratio
 The demo shows 2.5 items and lets you drag or toggle acceptance and looping. Current is the parent-accepted page index starting at 1, Proposal records requests, and Changes counts change notifications. When updates are rejected, a request or change does not mean the model changed. Accepted updates allow dragging in either direction; disabling looping prevents crossing the ends.
 
 ```demo
-../example/demos/multi-slides.vue
+../example/demos/multi-slides.en-US.vue
 ```
 
 ### Centered Slides
@@ -63,23 +50,12 @@ Drag to the last item, then enable Wider cards (80px added per item) and the 300
 Items have different widths. Dragging keeps the current item centered and can loop across either end. Current shows the accepted page index starting at 1; Changes counts change notifications.
 
 ```demo
-../example/demos/auto-sized.vue
+../example/demos/auto-sized.en-US.vue
 ```
 
 ## Navigation and effects
 
 ### Navigation Arrows
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `show-arrow` | Arrow visibility | Navigation Arrows |
-| `indicator-type` | Indicator appearance | Indicator style and position |
-| `indicator-position` | Indicator edge or outer region of the carousel container, default bottom. Not a trigger-relative popup placement | Indicator style and position |
-| `effect` | Effect; all supported by both libraries | Transition effects |
-<!-- demo-config-notes:end -->
 
 
 Use `show-arrow` to control when arrows appear: `always`, `hover`, or `never`. Both libraries default to `always`.
@@ -102,7 +78,7 @@ Use `indicator-type` for `dot`, `line`, or `slider`. Hide indicators with `indic
 </details>
 
 ```demo
-../example/demos/indicator-comparison.vue
+../example/demos/indicator-comparison.en-US.vue
 ```
 
 ### Transition effects
@@ -123,31 +99,18 @@ The active slide uses full scale and opacity; neighboring slides are scaled down
 </details>
 
 ```demo
-../example/demos/effect-comparison.vue
+../example/demos/effect-comparison.en-US.vue
 ```
 
 ### Custom Indicator
 
 ```demo
-../example/demos/custom-indicator.vue
+../example/demos/custom-indicator.en-US.vue
 ```
 
 ## Playback and interaction
 
 ### Forbid Loop
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `height` | Container height; numbers are px | Autoplay, controlled, interactive-content |
-| `keyboard` | Scoped arrow/Home/End navigation | Keyboard Control, controlled, interactive-content |
-| `auto-play` | Autoplay configuration | Autoplay, Autoplay with Hover to Pause |
-| `draggable` | Mouse dragging, independent of touch | controlled、interactive-content |
-| `loop` | Loop without duplicating instances | Forbid Loop |
-| `trigger` | Indicator trigger | Trigger with Hover |
-<!-- demo-config-notes:end -->
 
 
 ```demo
@@ -199,7 +162,7 @@ Wheeling over the carousel changes slides without scrolling the outer page. With
 ### controlled
 
 ```demo
-../example/demos/controlled.vue
+../example/demos/controlled.en-US.vue
 ```
 
 ### interactive-content
@@ -207,24 +170,12 @@ Wheeling over the carousel changes slides without scrolling the outer page. With
 The current index and change count expose the controlled model. Arrow/Home/End keys and mouse text selection inside inputs remain native editing actions, not slide navigation. Drag the background or focus the carousel container and press an arrow key to change slides; returning to a slide retains its input text. This example does not demonstrate saving text externally or physical touch selection.
 
 ```demo
-../example/demos/interactive-content.vue
+../example/demos/interactive-content.en-US.vue
 ```
 
 ## Lifecycle
 
 ### Scheduler lifecycle
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `auto-play` | Autoplay configuration | Scheduler lifecycle |
-| `move-speed` | Explicit duration in milliseconds | Scheduler lifecycle |
-| `height` | Container height; numbers are px | Scheduler lifecycle |
-| `keyboard` | Scoped arrow/Home/End navigation | Scheduler lifecycle |
-| `mousewheel` | Wheel navigation | Scheduler lifecycle |
-<!-- demo-config-notes:end -->
 
 
 Changing content, restarting navigation or unmounting cancels pending slide movement. Autoplay timing is independent of CSS transitions.
@@ -237,9 +188,7 @@ Changing content, restarting navigation or unmounting cancels pending slide move
 
 Displays a collection of items that can be scrolled and swiped. Demos match Cedar Design Web; `effect` and `centered-slides` are shared.
 
-## Usage notes
-
-### Looping and autoplay
+## Looping and autoplay
 
 Each slide always has one component instance. Ordinary previous/next navigation recycles positions after the departing slide exits. Multi-slide or centered jumps that would require one slide in two positions settle immediately without animation, cloning interactive content or queuing unlimited transitions. Fewer items than visible slides are not cloned to fill space. Accessible names follow global Locale; explicit label props take precedence.
 
@@ -255,11 +204,9 @@ Slide numbers start at 1; finite fractions are truncated toward zero and then wr
 
 ## API
 
-### Value and default value
+### Carousel Props
 
 Use ordinary `v-model`. `modelValue` is the current slide number, starting at 1. `defaultValue` initializes uncontrolled state only on creation; later changes do not reset it. An explicit bound value takes precedence. Initialization does not emit `update:modelValue`.
-
-### Carousel Props
 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
@@ -320,7 +267,17 @@ auto-play=true uses 3000ms and pauses on hover; a number sets milliseconds witho
 CarouselItem has no own props, events or methods. Its default slot supplies slide content.
 
 ## Types
-CarouselProps, CarouselItemProps, CarouselInstance, CarouselItemInstance, CarouselEmits, CarouselSlots, CarouselItemSlots, CarouselExpose, CarouselSlotScope, CarouselToOptions, CarouselChangeData, CarouselOrientation, CarouselEffect, CarouselAutoPlayConfig, CarouselArrowType, CarouselIndicatorType, CarouselIndicatorPosition, CarouselTriggerEvent.
+
+```ts
+import {
+  Carousel,
+  CarouselItem,
+  type CarouselProps,
+  type CarouselInstance,
+  type CarouselItemProps,
+  type CarouselItemInstance,
+} from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

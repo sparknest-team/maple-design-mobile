@@ -1,6 +1,5 @@
 # 海拔 Elevation
 
-### 介绍
 组件库提供阴影海拔效果（`mp-elevation--0` … `mp-elevation--24`），用来表现元素的立体感，按需由 Maple 全量样式提供。  
 Cedar 对应 `c-elevation--0` … `--24`（随 box-shadow 工具层）。
 

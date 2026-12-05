@@ -2,6 +2,7 @@
 import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import OrganizedAppearanceLab from './demos/appearance-lab.vue'
+import OrganizedAppearanceLabEnglish from './demos/appearance-lab.en-US.vue'
 import DemoBasic from './demos/basic.vue'
 import SizesAndHeadingsEn from './demos/en-US/sizes-and-headings.vue'
 import DemoTooltipEn from './demos/en-US/tooltip.vue'
@@ -9,6 +10,7 @@ import DemoFloating from './demos/floating.vue'
 import DemoHoverable from './demos/hoverable.vue'
 import DemoImage from './demos/image.vue'
 import DemoNestedTabs from './demos/nested-tabs.vue'
+import DemoNestedTabsEnglish from './demos/nested-tabs.en-US.vue'
 import DemoNoPadding from './demos/no-padding.vue'
 import DemoRipple from './demos/ripple.vue'
 import OrganizedSchedulerLifecycle from './demos/scheduler-lifecycle.vue'
@@ -38,7 +40,7 @@ onThemeChange()
     <h3 class="mobile-demo-case-heading">
       <span lang="zh-CN">外观配置对比</span><span lang="en-US">Appearance configuration comparison</span>
     </h3>
-    <OrganizedAppearanceLab />
+    <component :is="english ? OrganizedAppearanceLabEnglish : OrganizedAppearanceLab" />
   </section>
 
   <section data-demo="sizes-and-headings">
@@ -61,7 +63,7 @@ onThemeChange()
 
   <section data-demo="nested-tabs">
     <app-type>{{ english ? 'Composing Tabs and nested cards' : '组合 Tabs 与嵌套卡片' }}</app-type>
-    <DemoNestedTabs />
+    <component :is="english ? DemoNestedTabsEnglish : DemoNestedTabs" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="content-and-presentation">

@@ -9,9 +9,9 @@ const options = Array.from({ length: 200 }, (_, index) => 'Item ' + (index + 1))
 </script>
 <template>
   <div>
-    <mp-button @click="open = !open">Open / 关闭与打开</mp-button>
-    <mp-button @click="active = !active">Activate / 停用与激活</mp-button>
-    <mp-button @click="mounted = !mounted">Mount / 卸载与挂载</mp-button>
+    <mp-button @click="open = !open">Open / Close and open</mp-button>
+    <mp-button @click="active = !active">Activate / Deactivate and reactivate</mp-button>
+    <mp-button @click="mounted = !mounted">Mount / Mount</mp-button>
     <p>
       Drag the menu thumb, release/context-cancel/blur, then move again. Hover the footer target during drag to suspend.
       Fresh activation must not replay old input.
@@ -27,7 +27,7 @@ const options = Array.from({ length: 200 }, (_, index) => 'Item ' + (index + 1))
         style="width: 240px"
       >
         <template #footer>
-          <mp-button @mouseenter="active = false">Hover to deactivate / 移入停用</mp-button>
+          <mp-button @mouseenter="active = false">Hover to deactivate / Deactivate on hover</mp-button>
         </template>
       </mp-select>
     </KeepAlive>

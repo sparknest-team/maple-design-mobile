@@ -117,6 +117,17 @@ Item 的选中值、展开状态、事件、插槽上下文及 `select/close/set
 
 ## Types
 
+```ts
+import {
+  NavMenu,
+  NavMenuItem,
+  type NavMenuProps,
+  type NavMenuInstance,
+  type NavMenuItemProps,
+  type NavMenuItemInstance,
+} from '@maple-design/ui-vue'
+```
+
 NavMenuKey 为 string | number。NavMenuOption 使用 key、label、icon、extra、children、disabled、show、props，type 为 item/group/divider。label/icon/extra 支持 VNode 或上下文渲染函数。数字 0 和空字符串是有效 key；普通项缺少 key 或重复 key 抛错。禁用向子项继承，隐藏项及其子树不展示。所有类型从 @maple-design/ui-vue 导出。
 
 ## 阅读方向与键盘交互

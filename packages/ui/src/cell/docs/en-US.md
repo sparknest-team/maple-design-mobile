@@ -1,7 +1,5 @@
 # Cell
 
-### Intro
-
 The cell is a single display item in the list. `title` renders the main text; the default slot overrides it when provided.
 
 ## Basic examples
@@ -9,24 +7,12 @@ The cell is a single display item in the list. `title` renders the main text; th
 ### Basic Usage
 
 ```demo
-../example/demos/basic-usage.vue
+../example/demos/basic-usage.en-US.vue
 ```
 
 ## Content and presentation
 
 ### Icons, descriptions and dividers
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `border` | Whether to show border | Icons, descriptions and dividers, Use As List Item |
-| `title` | Main title; overridden by the default slot | Icons, descriptions and dividers |
-| `description` | Cell description | Icons, descriptions and dividers |
-| `ripple` | Whether to enable the water wave effect | Use As List Item |
-| `border-offset` | Border offset | Use As List Item |
-<!-- demo-config-notes:end -->
 
 
 Compare leading icons, supplementary descriptions and row separators according to information hierarchy.
@@ -44,19 +30,17 @@ The leading icon, title/description text block, and trailing content are vertica
 
 </details>
 
+Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Icons, labels, values and extra content follow reading order, with logical start/end spacing. Explicit device safe-area and physical-position contracts do not reverse.
+
 ```demo
-../example/demos/content-comparison.vue
+../example/demos/content-comparison.en-US.vue
 ```
 
 ### Use As List Item
 
 ```demo
-../example/demos/list.vue
+../example/demos/list.en-US.vue
 ```
-
-## Reading direction
-
-Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Icons, labels, values and extra content follow reading order, with logical start/end spacing. Explicit device safe-area and physical-position contracts do not reverse.
 
 ## API
 
@@ -93,6 +77,12 @@ Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overri
 | `icon` | Custom left-icon area | `-` |
 | `description` | Description content | `-` |
 | `extra` | Extra of cell | `-` |
+
+## Types
+
+```ts
+import { Cell, type CellProps, type CellInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

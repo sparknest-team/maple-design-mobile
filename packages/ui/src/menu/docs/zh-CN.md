@@ -28,16 +28,6 @@
 
 ### 分组、子菜单与选项内容
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `options` | 命令树 | 分组、子菜单与选项内容、选中与视觉强调 |
-| `hide-on-select` | 激活命令后关闭浮层 | 选中与视觉强调 |
-| `submenu-trigger` | 各级子菜单的展开方式，对所有层级统一生效 | 选中与视觉强调 |
-<!-- demo-config-notes:end -->
-
 比较平级分组、层级菜单和自定义选项内容。展开子菜单或选择选项，观察各自的数据层级；受控选中与外部定位独立展示。
 
 <details>
@@ -79,19 +69,6 @@
 
 ### 右键菜单
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `trigger` | 根菜单触发方式 | 右键菜单、触发方式 |
-| `options` | 命令树 | 右键菜单、定位策略 |
-| `align-point` | 按触发时的鼠标坐标定位；打开后保持该位置，再次右键时更新 | 右键菜单 |
-| `placement` | 浮层相对触发元素的首选方位，默认 bottom；启用默认的 auto-fit-position 时，空间不足会自动翻转并约束到可视区域，不保证最终停在该侧 | 弹出方向 |
-| `strategy` | 根菜单及全部子菜单的定位策略 | 定位策略 |
-| `submenu-trigger` | 各级子菜单的展开方式，对所有层级统一生效 | 定位策略 |
-<!-- demo-config-notes:end -->
-
 在目标区域内点击鼠标右键触发，需要同时设置 `trigger="contextMenu"` 和 `align-point`。菜单固定在本次右键触发的位置，移动鼠标不会改变位置；再次右键时才更新定位点。
 
 ```demo
@@ -109,6 +86,9 @@
 ```
 
 ### 弹出方向
+
+继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。子级沿阅读方向展开；进入子级与返回父级的左右键跟随当前方向，上下键与首尾定位保持顺序并跳过禁用项。挂载到外部容器的菜单继承来源方向，切换方向不改变选中值。
+
 使用 `placement` 设置菜单相对触发元素的首选方位，可选值见 Menu Props。空间不足时允许自动调整，最终位置可能与首选方位不同。
 
 ```demo
@@ -155,21 +135,15 @@
 ../example/demos/footer.vue
 ```
 
-## 阅读方向
-
-继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。子级沿阅读方向展开；进入子级与返回父级的左右键跟随当前方向，上下键与首尾定位保持顺序并跳过禁用项。挂载到外部容器的菜单继承来源方向，切换方向不改变选中值。
-
 ## 键盘操作
 
 在触发元素上按 Enter、Space 或方向键进入菜单。菜单内使用上下键、Home/End 在可用选项间移动，Enter 或 Space 激活选项。前进方向键进入子菜单，后退方向键返回，方向随阅读方向变化。Escape 请求关闭最上层菜单，关闭后焦点返回触发元素。Tab 请求关闭并继续浏览器焦点导航；可编辑输入保留文本编辑按键。
 
 ## API
 
-### 主值与默认值
+### Menu Props
 
 使用普通 `v-model`。`modelValue` 表示选中选项的 value；`defaultValue` 仅在创建时初始化非受控值，后续修改不会重置当前状态。显式绑定值优先，初始化不发出 `update:modelValue`。
-
-### Menu Props
 
 | 参数名 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
@@ -249,6 +223,17 @@
 `click` 事件在未禁用时触发；`default`、`icon`、`suffix` 插槽统一接收 `{ option, active, level }`。`label` 渲染函数也接收同一对象。
 
 ## Types
+
+```ts
+import {
+  Menu,
+  MenuOption,
+  type MenuProps,
+  type MenuInstance,
+  type MenuOptionProps,
+  type MenuOptionInstance,
+} from '@maple-design/ui-vue'
+```
 
 ### MenuOptionData
 

@@ -16,15 +16,6 @@
 
 ### 图片尺寸
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `image-size` | 图片/图标尺寸 | 图片尺寸 |
-| `description` | 描述内容，缺省时使用国际化文案 | 图片尺寸 |
-<!-- demo-config-notes:end -->
-
 通过 `image-size` 控制图标尺寸，可选值为 `xs` `sm` `md` `lg` `xl`，也可传入数值。
 
 ```demo
@@ -34,18 +25,6 @@
 ## 内容与展示
 
 ### 空态图形与补充操作
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `description` | 描述内容，缺省时使用国际化文案 | 空态图形与补充操作、显示与隐藏 |
-| `image-url` | 自定义图片地址 | 空态图形与补充操作 |
-| `alt` | 图片替代文本 | 空态图形与补充操作 |
-| `show-icon` | 是否显示图标 | 显示与隐藏 |
-| `show-description` | 是否显示描述 | 显示与隐藏 |
-<!-- demo-config-notes:end -->
 
 对比自定义图形和补充操作，观察替换默认内容与保留业务操作入口的区别。
 
@@ -106,6 +85,10 @@ Reload 只更新本地刷新次数和描述，不请求服务；真实业务请�
 | `extra` | 额外操作 |
 
 ## Types
+
+```ts
+import { Empty, type EmptyProps, type EmptyInstance } from '@maple-design/ui-vue'
+```
 
 ```ts
 type EmptyImageSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | number | string

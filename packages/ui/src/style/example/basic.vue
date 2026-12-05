@@ -16,9 +16,7 @@ const elevations = Array.from({ length: 25 }).map((_, index) => index)
   </mp-space>
 </template>
 
-<style lang="less">
-@import '../../style/elevation';
-</style>
+<style lang="less"></style>
 
 <style>
 .elevation-example-list {

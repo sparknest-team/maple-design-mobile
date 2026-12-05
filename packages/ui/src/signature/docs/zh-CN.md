@@ -1,7 +1,5 @@
 # 签名
 
-### 介绍
-
 基于 `Canvas` 的签名组件。
 
 ## 基础示例
@@ -68,6 +66,12 @@ PNG 保留透明背景；JPEG 使用白色背景，因此白色笔迹在 JPEG �
 | --- | --- | --- | --- |
 | `reset` | 重置签名 | `-` | `-` |
 | `confirm` | 返回图片 data URL；空画布返回空字符串，画布未挂载时返回 undefined | `-` | `string \| undefined` |
+
+## Types
+
+```ts
+import { Signature, type SignatureProps, type SignatureInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

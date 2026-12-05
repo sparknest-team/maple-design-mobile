@@ -5,6 +5,7 @@ import BasicUsageDemo from './demos/basic-usage.vue'
 import LivePropertiesDemo from './demos/live-properties.vue'
 import RippleDemo from './demos/ripple.vue'
 import SlotDemo from './demos/slot.vue'
+import SlotDemoEnglish from './demos/slot.en-US.vue'
 import ContentSurfaceComparison from './demos/surface-comparison.vue'
 
 onThemeChange()
@@ -40,7 +41,7 @@ onThemeChange()
 
   <section data-demo="slot">
     <app-type>{{ english ? 'Use Slot' : 'slot' }}</app-type>
-    <SlotDemo />
+    <component :is="english ? SlotDemoEnglish : SlotDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="interaction-and-control">

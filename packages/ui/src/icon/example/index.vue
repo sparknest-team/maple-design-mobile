@@ -2,14 +2,21 @@
 import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import ContentAppearanceComparison from './demos/appearance-comparison.vue'
+import ContentAppearanceComparisonEnglish from './demos/appearance-comparison.en-US.vue'
 import BasicDemo from './demos/basic.vue'
+import BasicDemoEnglish from './demos/basic.en-US.vue'
 import ClickEventDemo from './demos/click-event.vue'
+import ClickEventDemoEnglish from './demos/click-event.en-US.vue'
 import CustomDemo from './demos/custom.vue'
+import CustomDemoEnglish from './demos/custom.en-US.vue'
 import OrganizedLifecycleEn from './demos/en-US/lifecycle.vue'
 import IconAnimationDemo from './demos/icon-animation.vue'
+import IconAnimationDemoEnglish from './demos/icon-animation.en-US.vue'
 import IconListDemo from './demos/icon-list.vue'
+import IconListDemoEnglish from './demos/icon-list.en-US.vue'
 import OrganizedLifecycle from './demos/lifecycle.vue'
 import RotateAndSpinDemo from './demos/rotate-and-spin.vue'
+import RotateAndSpinDemoEnglish from './demos/rotate-and-spin.en-US.vue'
 
 onThemeChange()
 </script>
@@ -22,7 +29,7 @@ onThemeChange()
 
   <section data-demo="basic">
     <app-type>{{ english ? 'Basic Usage' : '基础用法' }}</app-type>
-    <BasicDemo />
+    <component :is="english ? BasicDemoEnglish : BasicDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="appearance-and-states">
@@ -34,7 +41,7 @@ onThemeChange()
     <h3 class="mobile-demo-case-heading">
       <span lang="zh-CN">图标尺寸与颜色</span><span lang="en-US">Icon size and color</span>
     </h3>
-    <ContentAppearanceComparison />
+    <component :is="english ? ContentAppearanceComparisonEnglish : ContentAppearanceComparison" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="content-and-presentation">
@@ -44,12 +51,12 @@ onThemeChange()
 
   <section data-demo="rotate-and-spin">
     <app-type>{{ english ? 'Rotate and Spin' : '旋转与持续旋转' }}</app-type>
-    <RotateAndSpinDemo />
+    <component :is="english ? RotateAndSpinDemoEnglish : RotateAndSpinDemo" />
   </section>
 
   <section data-demo="icon-list">
     <app-type>{{ english ? 'All Icons' : '全部图标' }}</app-type>
-    <IconListDemo />
+    <component :is="english ? IconListDemoEnglish : IconListDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="customization-and-slots">
@@ -59,7 +66,7 @@ onThemeChange()
 
   <section data-demo="custom">
     <app-type>{{ english ? 'Custom Icon' : '自定义图标' }}</app-type>
-    <CustomDemo />
+    <component :is="english ? CustomDemoEnglish : CustomDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="interaction-and-control">
@@ -69,12 +76,12 @@ onThemeChange()
 
   <section data-demo="click-event">
     <app-type>{{ english ? 'Click Event' : '点击事件' }}</app-type>
-    <ClickEventDemo />
+    <component :is="english ? ClickEventDemoEnglish : ClickEventDemo" />
   </section>
 
   <section data-demo="icon-animation">
     <app-type>{{ english ? 'Dynamic Name' : '动态名称' }}</app-type>
-    <IconAnimationDemo />
+    <component :is="english ? IconAnimationDemoEnglish : IconAnimationDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="lifecycle-and-edge-cases">

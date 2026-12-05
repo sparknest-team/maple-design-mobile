@@ -1,14 +1,8 @@
 # 单选框
 
-### 介绍
-
 基础示例随站点语言切换显示文案，业务值和选中状态不会随语言变化。分组示例覆盖父级接受/拒绝更新、只读和异步选项回显；移除选项不会清空业务值。外层 Space 纵向布局使用 `direction="column"`，选择组自身纵向使用 `orientation="vertical"`。
 
 在一组备选项中进行单选。
-
-## 阅读方向
-
-单选组继承来源 dir。RTL 的左右方向键按可见方向移动，跳过禁用项；上下键、Home/End 保持逻辑顺序。普通与按钮式单选组均保留单一 Tab 入口，方向切换不修改已选业务值。
 
 ## 基础示例
 
@@ -21,17 +15,6 @@
 ## 外观与状态
 
 ### 禁用
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置       | 作用                   | 相关示例 |
-| ---------- | ---------------------- | -------- |
-| `disabled` | 禁用，未设置时继承表单 | 禁用     |
-| `readonly` | 只读，未设置时继承表单 | 只读     |
-
-<!-- demo-config-notes:end -->
 
 ```demo
 ../example/demos/disabled.vue
@@ -69,6 +52,8 @@
 
 ### 垂直布局
 
+单选组继承来源 dir。RTL 的左右方向键按可见方向移动，跳过禁用项；上下键、Home/End 保持逻辑顺序。普通与按钮式单选组均保留单一 Tab 入口，方向切换不修改已选业务值。
+
 > 单选框及单选框组的表单校验请使用 [FormItem 组件](/zh-CN/form-item/)。
 
 ```demo
@@ -96,19 +81,6 @@ Group 的 `disabled`、`readonly`、`error` 未设置时继承表单，显式 `f
 ## 选项与值模型
 
 ### 独立值模型与方法
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置            | 作用                   | 相关示例                     |
-| --------------- | ---------------------- | ---------------------------- |
-| `value`         | 选项标识               | 独立值模型与方法、设置状态值 |
-| `default-value` | 非受控初始值           | 独立值模型与方法             |
-| `readonly`      | 只读，未设置时继承表单 | 独立值模型与方法             |
-| `disabled`      | 禁用，未设置时继承表单 | 独立值模型与方法             |
-
-<!-- demo-config-notes:end -->
 
 Radio 的值为 string / number / boolean 或 null，null 表示未选中；重复点击已选项不会取消，父级可写 null 清空。
 两端统一使用 `default-value` 初始化非受控值；受控提议被拒绝时保持原值。用户选择按 `update:modelValue → change(value, event?)` 通知，命令式调用的 event 为 undefined。
@@ -147,20 +119,17 @@ RadioGroup 默认 `null`，表示未选中；外部写入 `null` 清空。`''` �
 
 ### 交互状态切换
 
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置       | 作用                     | 相关示例     |
-| ---------- | ------------------------ | ------------ |
-| `value`    | 选项标识                 | 交互状态切换 |
-| `disabled` | 禁用，未设置时继承表单   | 交互状态切换 |
-| `readonly` | 只读，未设置时继承表单   | 交互状态切换 |
-| `error`    | 错误态，未设置时继承表单 | 交互状态切换 |
-
-<!-- demo-config-notes:end -->
-
 适用于互斥选项。调整禁用、只读、错误反馈，用相同数据观察变化。控制区始终可用，可以随时恢复编辑；错误外观本身不会触发表单校验。
+
+编辑方式依次取字段、FormItem、Form 的 `edit-mode`，默认 `direct`。弹出编辑时，确认保存草稿，取消保留原值。
+
+需要校验保存操作时使用 `before-commit`。校验失败会保留编辑状态。
+
+`empty-value` 可显式设为 `null`（或 `() => null`），清空时原样提交 null；省略时保留组件原默认值。界面把 null 显示为空，不会把普通输入的空字符串自动转成 null。支持弹出编辑的字段中，清空先修改草稿，确认后提交，取消则保留原值。
+
+候选属性 `options` 支持数组或 `(query, { signal }) => 数组/Promise`。加载、取消、过期结果隔离由组件内部处理，失败触发 load-error。单选/多选分组初始化以空字符串查询，搜索型字段在查询变化时调用；树形字段根数据与原有 load-more 子节点懒加载独立。
+
+公共 focus/blur 从首次挂载即可调用。focus 会打开可编辑的延迟编辑器，等待其就绪后定位；禁用、只读或纯阅读时不因此打开。blur 只失焦当前目标，不重新打开。保存的方法不会绑定旧编辑器，关闭、切换模式、停用或卸载会取消排队调用。
 
 ```demo
 ../example/demos/state-lab.vue
@@ -177,20 +146,6 @@ Tab 进入已选项（没有已选项时进入第一个可用项）；方向键�
 ## 控件与内容定制
 
 ### 原生控件与自定义图标
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置              | 作用                   | 相关示例                             |
-| ----------------- | ---------------------- | ------------------------------------ |
-| `checked-color`   | 选中状态的颜色         | 原生控件与自定义图标、修改图标和颜色 |
-| `value`           | 选项标识               | 原生控件与自定义图标                 |
-| `icon-size`       | 图标尺寸               | 原生控件与自定义图标                 |
-| `readonly`        | 只读，未设置时继承表单 | 原生控件与自定义图标                 |
-| `unchecked-color` | 未选中状态的颜色       | 修改图标和颜色                       |
-
-<!-- demo-config-notes:end -->
 
 两端均使用原生 radio input。Group 的 name 供原生表单提交，子项可覆盖。aria-label 作用于 input；组件管理的 type、checked、disabled、tabindex 不允许覆盖。图标插槽仅替换图标；#radio 替换全部可见内容，使用时须提供可访问名称。
 
@@ -227,57 +182,14 @@ Tab 进入已选项（没有已选项时进入第一个可用项）；方向键�
 原生监听的 Once / Capture / Passive 修饰符保留在 input，不会因插槽中嵌套按钮而错误触发。原生键盘监听 preventDefault() 可以阻止 Enter / Space 的组件激活及 RadioGroup 方向键导航；被取消的 Space 不留下延迟释放动作。组件仍管理 checked、disabled、输入类型及分组的 Tab 焦点规则。
 
 
-## 使用说明
-
-### 原生属性与外观补齐
+## 原生属性与外观补齐
 
 | 组件               | 属性        | 说明                     | 类型                | 默认值    |
 | ------------------ | ----------- | ------------------------ | ------------------- | --------- |
 | Radio / RadioGroup | name        | 原生字段名，子项覆盖分组 | string              | undefined |
 | Radio              | aria-label  | 原生控件的无障碍名称     | string              | undefined |
 
-### 编辑与确认
-
-通过 `edit-mode` 配置编辑方式；未指定时依次继承 FormItem、Form，默认 `direct`。支持值：`direct / popup`。非 direct 编辑模式通过字段值入口打开编辑面板，并维护单份草稿；确认后才更新 v-model，取消、重置或启用 readPretty 时丢弃草稿。
-
-Maple 使用 edit-mode="popup" 点击值区域打开编辑面板；direct 直接编辑。 readPretty 为纯阅读属性，与 readonly、disabled 独立。
-
-`before-commit(payload, done, context)` 可拦截弹层保存；FormItem 先校验候选值，失败保持编辑。`open / default-open / update:open` 控制编辑层。`#read="{ value, text }"` 可自定义阅读内容。集中示例见 Form 的“各类字段统一展示”。
-
-`read-pretty` 为独立布尔属性，与 `readonly`、`disabled` 同级；字段 > FormItem > Form 继承，显式 `false` 覆盖父级。默认 `false`。纯阅读不显示编辑器。
-
-`empty-value` 可显式设为 `null`（或 `() => null`），清空时原样提交 null；省略时保留组件原默认值。界面把 null 显示为空，不会把普通输入的空字符串自动转成 null。支持弹出编辑的字段中，清空先修改草稿，确认后提交，取消则保留原值。
-
-候选属性 `options` 支持数组或 `(query, { signal }) => 数组/Promise`。加载、取消、过期结果隔离由组件内部处理，失败触发 load-error。单选/多选分组初始化以空字符串查询，搜索型字段在查询变化时调用；树形字段根数据与原有 load-more 子节点懒加载独立。
-
-公共 focus/blur 从首次挂载即可调用。focus 会打开可编辑的延迟编辑器，等待其就绪后定位；禁用、只读或纯阅读时不因此打开。blur 只失焦当前目标，不重新打开。保存的方法不会绑定旧编辑器，关闭、切换模式、停用或卸载会取消排队调用。
-
 ## API
-
-### 参数、展示清空与挂载边界
-
-orientation 仅接受 horizontal / vertical，非法值诊断后按 horizontal 展示。max 仅用于 CheckboxGroup：合法值为有限非负整数，0 表示不能新增选择，省略为不限；不裁剪已有外部模型。非法 JS 值诊断后保留既有归一化：负数按 0、小数向下取整、NaN 按不限，Infinity 仍按不限处理。
-
-icon-size 接受正长度，数值和纯数字字符串按 px，允许 0.5 这样的正小数；无效、非正或非有限数值诊断并回退主题，不套用 Divider 的最小 1。CSS 表达式的最终解析值由业务样式负责。
-
-uninject-group-context 在挂载时决定是否接入分组；运行中修改不会重新注入，需改变 key 或重新挂载，脱离分组后仍参与 Form。clearable / empty-value 只控制延迟展示层的显式清空；原生取消勾选仍输出 false 或从数组移除该值，不会使用 empty-value。普通事件返回 Promise 不参与等待；before-commit 仅在延迟保存时按 payload / done / context 协议执行。
-
-显式 options 加载期间，两端分组通过 aria-busy 通知等待，失败发一次 load-error；不增加 loading 属性或额外图形，也不因加载或失败提议新模型。
-
-普通圆形 Radio 的图标不随 Group.size 缩放；size 五档用于 button 外观，圆形尺寸使用 icon-size 或主题。radio 插槽替换圆形的完整可见内容，原生 input 保留；button 外观使用 default 标签，不使用 radio 插槽。
-
-### 空值识别与阅读空文案
-
-`empty-values` 用于空值识别，`empty-value` 保留原清空输出；`empty-text` 仅在 `read-pretty` 空内容下展示，默认 `'-'`，字段 > FormItem > Form，自定义 read 插槽优先。显式配置 empty-values 后，内置 required 接入该策略，自定义校验仍收到原值。详见[统一说明](/zh-CN/emptyValues/)。
-
-| 参数         | 类型               | 缺省与范围                                            |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | 字段 > FormItem > Form > 组件族默认；完整覆盖，不合并 |
-| empty-text   | string             | 字段 > FormItem > Form > '-'；显式 '' 有效            |
-
-以上是字段展示层 API；纯面板不因此新增阅读模式。Form 与 FormItem 提供继承配置。empty-value 的现有类型与默认输出仍按该组件原 API 执行。
-
-`string | number | boolean = string | number | boolean`；`boolean | (string | number | boolean)[] | null = boolean | (string | number | boolean)[] | null`；`string | number | boolean | null = string | number | boolean | null`。
 
 ### Radio Props
 
@@ -294,7 +206,7 @@ uninject-group-context 在挂载时决定是否接入分组；运行中修改不
 | read-pretty | 独立阅读状态，显式 false 覆盖父级 | `boolean` | `false` |
 | clearable | 延迟编辑层清空操作，不改变原生取消选择 | `boolean` | `false` |
 | empty-value | 展示层显式清空输出，不控制原生取消勾选 | `string \| number \| boolean \| null \| (() => string \| number \| boolean \| null)` | `null` |
-| empty-values | 空值识别策略，字段优先于 FormItem 和 Form | `readonly unknown[]` | `-` |
+| empty-values | 空值识别策略，字段优先于 FormItem 和 Form。[空值规则](/zh-CN/emptyValues/) | `readonly unknown[]` | `-` |
 | empty-text | 阅读空文案，显式空字符串有效 | `string` | `'-'` |
 | before-commit | 延迟编辑保存前守卫；返回布尔值、Promise 或通过 done 完成 | `(payload: { value: unknown; previousValue: unknown }, done: (allow?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => void \| boolean \| Promise<void \| boolean>` | `-` |
 | open | 受控编辑层开关，不是内部原生输入焦点 | `boolean` | `-` |
@@ -302,13 +214,15 @@ uninject-group-context 在挂载时决定是否接入分组；运行中修改不
 | popup-container | 编辑层挂载容器 | `string \| HTMLElement \| false` | `-` |
 | checked-color | 实例选中颜色；错误和禁用优先 | string | undefined |
 | unchecked-color | 实例未选中颜色 | string | undefined |
-| icon-size | 正长度；非法值诊断并回退主题 | number \| string | undefined |
+| icon-size | 正长度；非法值诊断并回退主题 数值按 px，可用正小数。 | number \| string | undefined |
 | ripple | 是否启用波纹 | boolean | true |
 | name | 原生字段名，未设置时继承 Group | string | undefined |
 | aria-label | 无可见标签时的无障碍名称 | string | undefined |
-| uninject-group-context | 挂载时决定是否脱离分组，仍参与 Form | boolean | false |
+| uninject-group-context | 挂载时决定是否脱离分组，仍参与 Form 此设置在挂载时生效；运行中切换需重新挂载。 | boolean | false |
 
 ### RadioGroup Props
+
+显式 options 加载期间，两端分组通过 aria-busy 通知等待，失败发一次 load-error；不增加 loading 属性或额外图形，也不因加载或失败提议新模型。
 
 | 属性                  | 说明                                                        | 类型                                                                                                    | 默认值         |
 | --------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | -------------- |
@@ -369,7 +283,7 @@ uninject-group-context 在挂载时决定是否接入分组；运行中修改不
 
 | 插槽名 | 说明         | 参数                                     |
 | ------ | ------------ | ---------------------------------------- |
-| radio  | 自定义单选框 | `checked:boolean`<br/>`disabled:boolean` |
+| radio  | 自定义单选框 替换圆形图标，保留原生输入框。按钮外观使用 default 插槽。 | `checked:boolean`<br/>`disabled:boolean` |
 | read | 自定义阅读内容，优先于 empty-text | value: string \| number \| boolean \| null, text: string |
 | default | button 标签或默认圆形标签 | checked: boolean, disabled: boolean |
 | checked-icon | 默认圆形选中图标 | - |
@@ -385,6 +299,17 @@ uninject-group-context 在挂载时决定是否接入分组；运行中修改不
 | default | 未提供 options 时的原生子选项 | - |
 
 ## Types
+
+```ts
+import {
+  Radio,
+  RadioGroup,
+  type RadioProps,
+  type RadioInstance,
+  type RadioGroupProps,
+  type RadioGroupInstance,
+} from '@maple-design/ui-vue'
+```
 
 ### RadioOption
 

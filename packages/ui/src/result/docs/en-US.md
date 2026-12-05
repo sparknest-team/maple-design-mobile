@@ -1,7 +1,5 @@
 # Result
 
-### Intro
-
 It is used to show the results to users.
 
 ## Basic examples
@@ -18,21 +16,11 @@ Next status cycles six local result states and updates the title and graphic; Re
 
 ### Status
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `status` | info / success / warning / danger / question / empty / 403 / 404 / 500 | Status |
-| `title` | Title | Status |
-| `subtitle` | Description | Status |
-<!-- demo-config-notes:end -->
-
 
 Result supports `info`, `success`, `warning`, `danger`, `question`, `empty`, `403`, `404`, and `500`. Built-in graphic entry animation follows `animation` and the system reduced-motion preference. The `icon` slot replaces the built-in graphic and receives the normalized `size`; its content controls its own size and animation.
 
 ```demo
-../example/demos/type.vue
+../example/demos/type.en-US.vue
 ```
 
 ## API
@@ -56,6 +44,12 @@ Result supports `info`, `success`, `warning`, `danger`, `question`, `empty`, `40
 | `subtitle` | Custom description | `-` |
 | `extra` | Custom action area | `-` |
 | `default` | Additional result details | `-` |
+
+## Types
+
+```ts
+import { Result, type ResultProps, type ResultInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

@@ -2,21 +2,28 @@
 import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import AutoSizedDemo from './demos/auto-sized.vue'
+import AutoSizedDemoEnglish from './demos/auto-sized.en-US.vue'
 import AutoplayHoverPauseDemo from './demos/autoplay-hover-pause.vue'
 import AutoplayDemo from './demos/autoplay.vue'
 import BasicUsageDemo from './demos/basic-usage.vue'
 import CenteredSlidesDemo from './demos/centered-slides.vue'
 import ControlledDemo from './demos/controlled.vue'
+import ControlledDemoEnglish from './demos/controlled.en-US.vue'
 import CustomIndicatorDemo from './demos/custom-indicator.vue'
+import CustomIndicatorDemoEnglish from './demos/custom-indicator.en-US.vue'
 import ContentEffectComparison from './demos/effect-comparison.vue'
+import ContentEffectComparisonEnglish from './demos/effect-comparison.en-US.vue'
 import AutoplayDemoEn from './demos/en-US/autoplay.vue'
 import ForbidLoopDemo from './demos/forbid-loop.vue'
 import HandleChangeDemo from './demos/handle-change.vue'
 import ContentIndicatorComparison from './demos/indicator-comparison.vue'
+import ContentIndicatorComparisonEnglish from './demos/indicator-comparison.en-US.vue'
 import InteractiveContentDemo from './demos/interactive-content.vue'
+import InteractiveContentDemoEnglish from './demos/interactive-content.en-US.vue'
 import KeyboardDemo from './demos/keyboard.vue'
 import MousewheelDemo from './demos/mousewheel.vue'
 import MultiSlidesDemo from './demos/multi-slides.vue'
+import MultiSlidesDemoEnglish from './demos/multi-slides.en-US.vue'
 import NavigationDemo from './demos/navigation.vue'
 import OrganizedSchedulerLifecycle from './demos/scheduler-lifecycle.vue'
 import TriggerHoverDemo from './demos/trigger-hover.vue'
@@ -48,7 +55,7 @@ onThemeChange()
 
   <section data-demo="multi-slides">
     <app-type>{{ english ? 'Multiple Slides Per View' : '多图同屏' }}</app-type>
-    <MultiSlidesDemo />
+    <component :is="english ? MultiSlidesDemoEnglish : MultiSlidesDemo" />
   </section>
 
   <section data-demo="centered-slides">
@@ -57,7 +64,9 @@ onThemeChange()
   </section>
 
   <section data-demo="auto-sized">
-    <app-type>{{ english ? 'auto-sized' : 'auto-sized' }}</app-type><AutoSizedDemo />
+    <app-type>{{ english ? 'auto-sized' : 'auto-sized' }}</app-type><component
+      :is="english ? AutoSizedDemoEnglish : AutoSizedDemo"
+    />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="navigation-and-effects">
@@ -74,19 +83,19 @@ onThemeChange()
     <h3 class="mobile-demo-case-heading">
       <span lang="zh-CN">指示器样式与位置</span><span lang="en-US">Indicator style and position</span>
     </h3>
-    <ContentIndicatorComparison />
+    <component :is="english ? ContentIndicatorComparisonEnglish : ContentIndicatorComparison" />
   </section>
 
   <section data-demo="effect-comparison">
     <h3 class="mobile-demo-case-heading">
       <span lang="zh-CN">切换效果对比</span><span lang="en-US">Transition effects</span>
     </h3>
-    <ContentEffectComparison />
+    <component :is="english ? ContentEffectComparisonEnglish : ContentEffectComparison" />
   </section>
 
   <section data-demo="custom-indicator">
     <app-type>{{ english ? 'Custom Indicator' : '自定义指示器' }}</app-type>
-    <CustomIndicatorDemo />
+    <component :is="english ? CustomIndicatorDemoEnglish : CustomIndicatorDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="playback-and-interaction">
@@ -130,11 +139,15 @@ onThemeChange()
   </section>
 
   <section data-demo="controlled">
-    <app-type>{{ english ? 'controlled' : 'controlled' }}</app-type><ControlledDemo />
+    <app-type>{{ english ? 'controlled' : 'controlled' }}</app-type><component
+      :is="english ? ControlledDemoEnglish : ControlledDemo"
+    />
   </section>
 
   <section data-demo="interactive-content">
-    <app-type>{{ english ? 'interactive-content' : 'interactive-content' }}</app-type><InteractiveContentDemo />
+    <app-type>{{ english ? 'interactive-content' : 'interactive-content' }}</app-type><component
+      :is="english ? InteractiveContentDemoEnglish : InteractiveContentDemo"
+    />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="lifecycle">

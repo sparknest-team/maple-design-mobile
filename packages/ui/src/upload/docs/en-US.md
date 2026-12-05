@@ -58,6 +58,8 @@ Use max-files="1" with reupload. Click the replacement action to choose a new im
 
 Select a folder to list its files. Use ordinary multiple selection on browsers or devices without directory support.
 
+For photos, use `accept="image/*"`. Leave `capture` unset or set `:capture="false"` to keep the system file/photo picker. Use `capture` only for direct camera capture; available choices depend on the browser and device.
+
 ```demo
 ../example/demos/en-US/directory.vue
 ```
@@ -93,6 +95,8 @@ Customize the trigger and remove action with slots, and use the preview event to
 ### Manual upload, progress and retry
 
 Choose files or add a sample, then start uploading. Cancel active uploads and retry a simulated first failure. A local timer simulates requests without sending files.
+
+`beforeUpload` returning `false` or resolving to `false` is a business veto: no transport starts, the item stays `ready`, and neither `error` nor `rejected` is emitted. Throwing or rejecting is a preparation failure: no transport starts, the item becomes `error`, and the existing `error(item)` event reports the original cause as `item.error` exactly once. This event covers preparation and transport failures; it does not imply an HTTP request was sent. Both outcomes permit a later submission with a valid hook result. Notification return Promises do not hold the preparation task open. Obsolete or canceled attempts cannot report a new `error`.
 
 ```demo
 ../example/demos/en-US/manual-upload.vue
@@ -140,25 +144,15 @@ Paste images into the input area and use useUploader.addFiles to reuse reading a
 ../example/demos/en-US/clipboard.vue
 ```
 
-## Usage notes
+## Editing and confirmation
 
-### File selection and device support
+Set `edit-mode` on the field, FormItem or Form, in that order of precedence. The default is `direct`. Confirm to save a draft or cancel to keep the original value.
 
-For photos, use `accept="image/*"`. Leave `capture` unset or set `:capture="false"` to keep the system file/photo picker. Use `capture` only for direct camera capture; available choices depend on the browser and device.
-
-### Editing and confirmation
-
-This component supports `edit-mode` with field > FormItem > Form precedence. When unset, it defaults to `direct` and preserves `direct` editing. Supported values: `direct / popup`. Non-direct modes open the editor through the field value trigger and keep one draft; v-model updates only after confirmation. Cancel, reset or enabling readPretty discards the draft.
-
-Maple uses edit-mode="popup" to open the editor when the value area is clicked; direct edits immediately. readPretty is a reading-only setting, independent of readonly and disabled.
-
-`before-commit(value, { previousValue, signal })` can reject an overlay save. FormItem validates the candidate first and keeps the editor open on failure. `open / default-open / update:open` control the editor. Use `#read="{ value, text }"` to customize display. See the full field comparison in Form.
+Use `before-commit` to validate a save. A failed check keeps the editor open.
 
 Attachment confirmation commits file-list relationships; it cannot undo completed remote uploads or permanent deletion. To defer network side effects, set `auto-upload="false"` and upload after the final business submission.
 
-`read-pretty` is an independent boolean alongside `readonly` and `disabled`. It inherits from field to FormItem to Form; explicit `false` overrides the parent. The default is `false`. Reading mode renders no editor.
-
-### Replacing attachments and video duration
+## Replacing attachments and video duration
 
 `reupload` defaults to `false`. When enabled, each attachment has Replace, including at `max-files`. `replace(file, replacement?)` opens a single-file chooser when replacement is omitted or directly validates/proposes a supplied `File`. The replacement chooser respects request-choose/disabled/readonly and does not support multiple selection.
 
@@ -176,8 +170,7 @@ New files pass before-add, before-read, accept, individual/total size/count chec
 
 The complete-form example uses data-url to retain local attachment drafts across popup switches without temporary object URLs. Production uploads should store server URLs after success. The creating component/preview references still own object-url lifetimes.
 
-
-### Async operation feedback
+## Async operation feedback
 
 Awaited before-* hooks show loading feedback and aria-busy. Rejection/failure restores interaction, and repeated input does not restart the same operation. Ordinary event return Promises do not participate. Files remain concurrent; feedback aggregates all current guard tasks without treating change/progress notifications as tasks.
 
@@ -187,27 +180,13 @@ Calling `reset()` while disabled or readonly is a no-op and does not clear the p
 
 In field confirmation mode, confirmation waits for file preparation and before hooks; closing the editor still cancels the current edit.
 
-### Preparation vetoes and exceptions
-
-`beforeUpload` returning `false` or resolving to `false` is a business veto: no transport starts, the item stays `ready`, and neither `error` nor `rejected` is emitted. Throwing or rejecting is a preparation failure: no transport starts, the item becomes `error`, and the existing `error(item)` event reports the original cause as `item.error` exactly once. This event covers preparation and transport failures; it does not imply an HTTP request was sent. Both outcomes permit a later submission with a valid hook result. Notification return Promises do not hold the preparation task open. Obsolete or canceled attempts cannot report a new `error`.
-### Configuration
+## Selecting files
 
 Use `trigger-position="before"` or `trigger-position="after"` to place the built-in entry before or after the file list; the default is after. This also applies to the `trigger` slot and drag-and-drop entry. Values describe DOM order and are not rewritten in RTL. For fully external buttons, set `:show-upload-button="false"` and call the instance method `chooseFile()`.
 
 Public variable suffixes match across platforms; all defaults appear below with c/mp prefixes respectively.
 
 ## API
-
-### Empty values and reading placeholders
-
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en-US/emptyValues/).
-
-| Prop | Type | Default and scope |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | Field > FormItem > Form > component-family default; replaces the whole list |
-| empty-text | string | Field > FormItem > Form > '-'; explicit '' is valid |
-
-These props belong to field presentation; pure panels do not gain reading mode. Form and FormItem provide inherited settings. The existing empty-value type and clear fallback remain component-specific.
 
 ### Upload Props
 
@@ -257,18 +236,26 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | show-download-button | `boolean` | `false` | Show the download button; disabled prevents interaction |
 | elevation | `boolean \| number` | `false` | Elevation of the upload trigger |
 | ripple | `boolean` | `true` | Enable the upload trigger ripple |
+| `empty-values` | `readonly unknown[]` | Inherited | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](/en-US/emptyValues/) |
+| `empty-text` | `string` | `'-'` | Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid. |
 
 UploadFileItem requires uid, status and percent. name/size/type/file/url/thumbnailUrl/fit/response/error are optional. status is ready/reading/uploading/success/error/canceled/removed.
 
 ### Upload Events
 
-- update:model-value(files), change(files, changedFile?): queue proposal order; Form receives one change notification per change, including progress/state updates.
-- read(item): reading completed; business code may take over uploading. It does not indicate server success.
-- rejected(UploadRejectedFile[]): reason is accept/before-add/before-read/read-error/max-file-size/max-total-size/max-files.
-- exceed(nativeFiles, acceptedList): file-count limit exceeded.
-- progress(item,event?), success(item), error(item): active-request notifications. Stale/canceled callbacks have no effect.
-- remove(item): removal proposal after removal hooks accept it.
-- preview(item, UploadPreviewEvent): event.preventDefault() cancels built-in image/video preview. Programmatic previews are cancelable too; originalEvent is optional.
+| Event | When it fires | Listener arguments |
+| --- | --- | --- |
+| `update:modelValue` | Requests an updated file list. | `files: UploadFileItem[] \| null` |
+| `change` | The queue or file state changes. The second argument identifies the affected file when available. | `files: UploadFileItem[] \| null, file?: UploadFileItem` |
+| `read` | A local file has been read. | `file: UploadFileItem` |
+| `rejected` | Files fail filtering, reading, count or size checks. | `files: UploadRejectedFile[]` |
+| `exceed` | The selection exceeds the file count limit. | `files: File[], fileList: UploadFileItem[]` |
+| `progress` | The active upload request reports progress. | `file: UploadFileItem, event?: ProgressEvent` |
+| `success` | The active upload request succeeds. | `file: UploadFileItem` |
+| `error` | The active upload request fails. | `file: UploadFileItem` |
+| `replace` | A new file replaces an existing file. | `file: UploadFileItem, previous: UploadFileItem` |
+| `remove` | Removal is requested after the removal guard accepts the file. | `file: UploadFileItem` |
+| `preview` | Preview is requested. Call event.preventDefault() to cancel the built-in preview. | `file: UploadFileItem, event: UploadPreviewEvent` |
 
 ### Upload Slots
 
@@ -308,7 +295,9 @@ Cancellation covers before-upload, asynchronous headers/data/name and asynchrono
 
 ## Types
 
-UploadProps、UploadEmits、UploadSlots、UploadExpose、UploadPublicMethods、UploadFileItem、UploadStatus、UploadListType、UploadTriggerPosition、UploadResolveType、UploadImageFit、UploadCapture、UploadRejectedFile、UploadRejectedReason、UploadRequestOptions、UploadRequest、UploadCustomRequest、UploadProgressEvent、UploadData、UploadHeaders、UploadBeforeRead、UploadBeforeUpload、UploadBeforeRemove、UploadCreateThumbnailUrl、UploadIsSuccessResponse、UploadRequestChoose、UploadPreviewEvent、UseUploaderOptions、UploadInstance。
+```ts
+import { Upload, type UploadProps, type UploadInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

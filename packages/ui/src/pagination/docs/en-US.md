@@ -14,19 +14,6 @@ Pagination with a shared API and container-responsive layout.
 
 ### Five sizes and elevation
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `total` | Total item count; required | Five sizes and elevation, Disabled and hide on single page |
-| `show-page-size` | Show page size selector | Five sizes and elevation, Disabled and hide on single page |
-| `show-jumper` | Show separate jumper in full mode; simple mode includes input | Five sizes and elevation, Disabled and hide on single page |
-| `size` | Size of all controls | Five sizes and elevation |
-| `elevation` | Page button shadow; true uses level 2 | Five sizes and elevation |
-| `disabled` | Disable all interactions | Disabled and hide on single page |
-<!-- demo-config-notes:end -->
-
 
 ```demo
 ../example/demos/size.vue
@@ -42,18 +29,7 @@ Pagination with a shared API and container-responsive layout.
 
 ### Simple mode
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `total` | Total item count; required | Simple mode, Page window and ellipsis, Totals, page sizes and jumpers |
-| `show-total` | Show total | Simple mode, Totals, page sizes and jumpers |
-| `show-page-size` | Show page size selector | Simple mode, Totals, page sizes and jumpers |
-| `responsive` | Automatically use simple mode by container width | Page window and ellipsis, Totals, page sizes and jumpers |
-| `simple` | Explicit simple mode | Simple mode |
-| `default-value` | Initial uncontrolled page | Page window and ellipsis |
-<!-- demo-config-notes:end -->
+In compact mode the current-page input doubles as the jumper. Custom page, ellipsis and jumper prefix/suffix slots apply in full mode.
 
 
 ```demo
@@ -68,28 +44,19 @@ Pagination with a shared API and container-responsive layout.
 
 ### Totals, page sizes and jumpers
 
+Enter a page and press Enter or leave the field to jump. Out-of-range integers go to the nearest page. Invalid input restores the current page. Page buttons support Tab, Enter and Space, and the current page has `aria-current="page"`.
+
 Compare total labels, page-size selection and page jumpers. Change the available controls and observe their output.
 
+Use `page-size-props.placement` for the page-size selector popup, defaulting to `bottom-start`. The position adjusts when space is limited. This option does not change pagination layout.
+
 ```demo
-../example/demos/auxiliary-controls-comparison.vue
+../example/demos/auxiliary-controls-comparison.en-US.vue
 ```
 
 ## Page size, navigation and buttons
 
 ### Custom page slots and styles
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `total` | Total item count; required | Custom page slots and styles |
-| `default-value` | Initial uncontrolled page | Custom page slots and styles |
-| `buffer-size` | Pages on either side of current page | Custom page slots and styles |
-| `responsive` | Automatically use simple mode by container width | Custom page slots and styles |
-| `page-item-style` | Base numeric page style | Custom page slots and styles |
-| `active-page-item-style` | Additional active numeric page style | Custom page slots and styles |
-<!-- demo-config-notes:end -->
 
 
 ```demo
@@ -100,25 +67,17 @@ Compare total labels, page-size selection and page jumpers. Change the available
 
 ### Container width and compact layout
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
+At or below compact-breakpoint, the page list collapses and the page-size selector stays available. Set `:responsive="false"` to keep the full list.
 
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `total` | Total item count; required | Container width and compact layout, Data changes and auto adjustment, Full feature controls |
-| `show-total` | Show total | Container width and compact layout, Data changes and auto adjustment, Full feature controls |
-| `show-page-size` | Show page size selector | Container width and compact layout, Data changes and auto adjustment, Full feature controls |
-| `show-jumper` | Show separate jumper in full mode; simple mode includes input | Container width and compact layout, Full feature controls |
-| `responsive` | Automatically use simple mode by container width | Container width and compact layout |
-| `auto-adjust` | Preserve first record on size change; clamp after total shrinks | Data changes and auto adjustment |
-<!-- demo-config-notes:end -->
-
+Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Page numbers and previous/next meanings remain unchanged; default navigation icons follow reading direction. Page entry, disabled boundaries and selection do not change. Business code controls direction for custom icon slots.
 
 ```demo
 ../example/demos/responsive.vue
 ```
 
 ### Data changes and auto adjustment
+
+With `auto-adjust`, changing page size keeps the first visible item in view when possible. An empty result returns to page one. In controlled mode the parent accepts the page update.
 
 ```demo
 ../example/demos/auto-adjust.vue
@@ -129,16 +88,6 @@ Compare total labels, page-size selection and page jumpers. Change the available
 ```demo
 ../example/demos/all.vue
 ```
-
-## Reading direction
-
-Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Page numbers and previous/next meanings remain unchanged; default navigation icons follow reading direction. Page entry, disabled boundaries and selection do not change. Business code controls direction for custom icon slots.
-
-## Triggers and positioning
-
-### Popup placement
-
-Use `page-size-props.placement` for the page-size selector popup, defaulting to `bottom-start`. The position adjusts when space is limited. This option does not change pagination layout.
 
 ## API
 
@@ -212,20 +161,8 @@ auto-adjust requests an adjustment only when total or page-size changes after cr
 ## Types
 
 ```ts
-import type { PaginationProps, PaginationInstance, PaginationPageSizeProps } from '@maple-design/ui-vue'
+import { Pagination, type PaginationProps, type PaginationInstance } from '@maple-design/ui-vue'
 ```
-
-## Behavior
-
-Containers at or below `compact-breakpoint` automatically use compact mode, consistently in desktop sidebars and mobile. Totals/page-size selectors remain; auxiliary controls wrap. Previous and next buttons follow the configured size. `responsive=false` retains full page numbers; extremely narrow page lists scroll internally without widening the page.
-
-The compact current-page input also serves as the jumper, so no duplicate jumper appears. `page-item`, `page-item-ellipsis`, `jumper-prepend` and `jumper-append` render only in their full-mode controls.
-
-Page buttons support Tab/Enter/Space, with `aria-current=page` on the current page. The jumper requests a numeric keyboard and submits on Enter/blur. Empty, nonnumeric or fractional values do not navigate; out-of-range integers clamp to valid pages. Disabled blocks all commits.
-
-`auto-adjust` tries to preserve the previous page's first item when page size changes, clamps to the last page after total reductions and returns to page 1 for zero items. Controlled mode proposes updates only; the parent decides the display. An explicit parent modelValue in the same update batch takes precedence.
-
-Both full and compact jumper inputs show the current page. Navigation, external modelValue changes and page-size adjustments update them together. Invalid input restores the current page number.
 
 ### PaginationPageSizeProps
 

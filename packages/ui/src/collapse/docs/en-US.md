@@ -26,18 +26,6 @@ Disable a panel with `disabled`.
 
 ### Nested panels
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `default-value` | Uncontrolled initial expanded names | Nested panels, Icon position |
-| `destroy-on-hide` | Destroy content when hidden | Nested panels |
-| `offset` | Gap between expanded panels | Expanded offset |
-| `expand-icon-position` | Expand-icon position within the header: left or right, default left. Does not control content expansion direction | Icon position |
-| `show-expand-icon` | Whether to show expansion icons; child items decide when omitted | Icon position |
-<!-- demo-config-notes:end -->
-
 
 Panels can be nested.
 
@@ -57,6 +45,8 @@ Control the gap between expanded panels with `offset`.
 
 Set `expand-icon-position` to `left` or `right`.
 
+Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Header and expanded content inherit reading direction; changing direction preserves expansion. expand-icon-position left/right remain physical sides. Custom expansion graphics are not mirrored automatically.
+
 ```demo
 ../example/demos/icon-position.vue
 ```
@@ -64,18 +54,6 @@ Set `expand-icon-position` to `left` or `right`.
 ## Content and presentation
 
 ### Accordion
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `default-value` | Uncontrolled initial expanded names | Accordion, Borders and dividers, Expand icon |
-| `accordion` | Accordion mode; at most one open panel | Accordion |
-| `bordered` | Whether to show border | Borders and dividers |
-| `divider` | Show dividers | Borders and dividers |
-| `destroy-on-hide` | Destroy content when hidden | Destroy on hide |
-<!-- demo-config-notes:end -->
 
 
 Use `accordion` so only one panel is open. `modelValue` remains an array with at most one item.
@@ -102,7 +80,7 @@ Control item dividers with `divider`.
 </details>
 
 ```demo
-../example/demos/border-comparison.vue
+../example/demos/border-comparison.en-US.vue
 ```
 
 ### Extra
@@ -133,15 +111,6 @@ Destroy panel content after collapse with `destroy-on-hide`.
 
 ### Custom style
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `default-value` | Uncontrolled initial expanded names | Custom style |
-| `bordered` | Whether to show border | Custom style |
-<!-- demo-config-notes:end -->
-
 
 Customize panel styles.
 
@@ -158,10 +127,6 @@ Use `toggleAll` to expand or collapse all panels. It is a no-op in accordion mod
 ```demo
 ../example/demos/toggle-all.vue
 ```
-
-## Reading direction
-
-Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Header and expanded content inherit reading direction; changing direction preserves expansion. expand-icon-position left/right remain physical sides. Custom expansion graphics are not mirrored automatically.
 
 ## API
 
@@ -233,6 +198,17 @@ Choose `heading-level` for the page structure; set `:region="false"` when many p
 | default | Panel content | `—` |
 
 ## Types
+
+```ts
+import {
+  Collapse,
+  CollapseItem,
+  type CollapseProps,
+  type CollapseInstance,
+  type CollapseItemProps,
+  type CollapseItemInstance,
+} from '@maple-design/ui-vue'
+```
 
 ### CollapseToggleAllOptions
 

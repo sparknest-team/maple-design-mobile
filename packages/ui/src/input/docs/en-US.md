@@ -4,10 +4,6 @@
 
 With Vue 3.2–3.4, when multiple asynchronous components resolve in a different order on the server and client, generated IDs may cause floating labels to reference the wrong inputs. In this scenario, give each Input an `id` that is unique on the page and identical on the server and client, for example `<Input id="account-name" />`.
 
-## Reading direction
-
-The input inherits `dir` from its page or local scope. Affixes, clear actions and input groups follow reading order. Runtime changes retain the native editor, focus and selection; the browser handles caret movement, mixed text and composition without swapping editing keys. Parent rerenders preserve the native composition buffer; older selection-restoration tasks do not overwrite a newer composition.
-
 ## Basic examples
 
 ### Basic Usage
@@ -23,7 +19,7 @@ Default length counts UTF-16 code units (an emoji usually uses 2). Default trunc
 Compare Input, Button, Select, date/time fields and other single-line controls at the same size. Field variants share the height scale; Button uses outline here. DatePicker/TimePicker are panels; this example uses Date/Time fields. The example includes selected and clearable values, removable tags and long multiple selections. Select/Cascader keep the same size height with tag-nowrap. Long tag text uses ellipsis while removal icons remain available; tags scroll horizontally while clear and arrow controls stay outside the scrolling area. Hover, focus or tap truncated tag text to read its full content; dismiss with an outside click or Escape without changing the selected value. Restore values after clearing to repeat the comparison. Multiline text and wrapping multiple selections can grow with content.
 
 ```demo
-../../field-decorator/example/demos/control-sizes.vue
+../../field-decorator/example/demos/control-sizes.en-US.vue
 ```
 
 ### Introduction
@@ -33,19 +29,6 @@ Use Input for single-line text entry. It supports multiple variants, floating hi
 ## Appearance and states
 
 ### Appearance configuration comparison
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| ------------- | ------------------------------------------ | ------------------ |
-| `placeholder` | Placeholder or floating hint text | Form Feedback, Hint |
-| `hint` | Use the placeholder as a floating hint | Form Feedback, Hint |
-| `clearable` | Show a persistent clear icon while editable and nonempty | Form Feedback |
-| `variant` | `filled`, `outline`, or `standard` | Hint |
-
-<!-- demo-config-notes:end -->
 
 
 Choose a dimension to compare all its values side by side while keeping other settings and content identical. Change the other settings to inspect combinations; input specimens share one model.
@@ -59,13 +42,21 @@ Use this example for single-line form inputs. Adjust variant, size and compare t
 
 </details>
 
+Input exposes these variables; see [FieldDecorator](/en-US/field-decorator/) for container appearance.
+
+Public types: `InputEmits`, `InputSlots`, `InputExpose`, `InputGroupSlots`, `InputPasswordEmits`, `InputPasswordSlots`, `InputPasswordExpose`.
+
 ```demo
-../example/demos/appearance-lab.vue
+../example/demos/appearance-lab.en-US.vue
 ```
 
 ### Form Feedback
 
 Use FormItem `feedback` and `validate-status` for validation feedback. An outer FormItem label disables the Input floating hint to avoid duplicate labels.
+
+When neither loading nor commit waiting is active, Input preserves native aria-busy metadata. Internal busy takes precedence over an external false hint. Setting aria-busy alone does not create an indicator or async task.
+
+Supports `edit-mode`: `direct / popup`. Inherits FormItem/Form when unset; standalone usage defaults to direct. readPretty displays plain text; popup editing updates v-model after confirmation by default. Optional before-commit can intercept saving after candidate validation. See the Form documentation for usage and comparison demos.
 
 ```demo
 ../example/demos/en-US/form-feedback.vue
@@ -83,21 +74,6 @@ With `hint`, the placeholder floats on focus or when a value exists. Disable it 
 
 ### Character Limit
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --------------- | ---------------------------------------------------------- | -------------------------------------- |
-| `placeholder` | Placeholder or floating hint text | Character Limit, Prefix and Suffix, Custom Clear Icon |
-| `clearable` | Show a persistent clear icon while editable and nonempty | Character Limit, Custom Clear Icon, Group State Inheritance |
-| `max-length` | Finite nonnegative length or `{ length, errorOnly? }`; 0 is unlimited; invalid values diagnose and fall back to no limit | Character Limit |
-| `hint` | Use the placeholder as a floating hint | Input Group |
-| `default-value` | Uncontrolled initial value; read only at creation, never written into the parent | Group State Inheritance |
-| `disabled` | Whether disabled | Group State Inheritance |
-
-<!-- demo-config-notes:end -->
-
 
 ```demo
 ../example/demos/en-US/max-length.vue
@@ -114,6 +90,8 @@ With `hint`, the placeholder floats on focus or when a value exists. Disable it 
 ```
 
 ### Prefix and Suffix
+
+The input inherits `dir` from its page or local scope. Affixes, clear actions and input groups follow reading order. Runtime changes retain the native editor, focus and selection; the browser handles caret movement, mixed text and composition without swapping editing keys. Parent rerenders preserve the native composition buffer; older selection-restoration tasks do not overwrite a newer composition.
 
 ```demo
 ../example/demos/en-US/prefix-suffix.vue
@@ -147,17 +125,6 @@ Explicit child props override group defaults, including `false`. Nested groups i
 
 ### Input Types
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| ------------- | ---------------------------------------------- | -------- |
-| `type` | `text`, `password`, `number`, `tel`, or `email` | Input Types |
-| `placeholder` | Placeholder or floating hint text | Input Types |
-
-<!-- demo-config-notes:end -->
-
 
 ```demo
 ../example/demos/en-US/type.vue
@@ -166,21 +133,6 @@ Explicit child props override group defaults, including `false`. Nested groups i
 ## Value model and interaction
 
 ### Default value and v-model
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --------------- | ---------------------------------------------------------- | ------------------------------------ |
-| `placeholder` | Placeholder or floating hint text | Model Modifier, Body and event contract, Native Attributes |
-| `aria-label` | Accessible label | Default value and v-model, Native Attributes |
-| `clearable` | Show a persistent clear icon while editable and nonempty | Body and event contract, Clear icon and manual deletion |
-| `default-value` | Uncontrolled initial value; read only at creation, never written into the parent | Default value and v-model |
-| `disabled` | Whether disabled | Interaction state comparison |
-| `readonly` | Whether readonly | Interaction state comparison |
-
-<!-- demo-config-notes:end -->
 
 
 `modelValue` is the controlled value bound through ordinary `v-model`. It takes precedence, including an empty string. `defaultValue` initializes uncontrolled state only when the component is created; subsequent user input is stored internally. Changing `defaultValue` does not reset existing text. Remounting reads it again. Initialization emits no `update:modelValue` and does not write to a parent form.
@@ -221,7 +173,7 @@ Use this example for single-line form inputs. Adjust disabled, read-only, error 
 </details>
 
 ```demo
-../example/demos/state-lab.vue
+../example/demos/state-lab.en-US.vue
 ```
 
 ### Body and event contract
@@ -234,6 +186,8 @@ Input notifies input → update:modelValue. Clearing notifies clear → input �
 
 ### Native Attributes
 
+IME composition preserves the native text being entered; external model updates do not replace it before composition completes. Existing formatting and controlled-owner acceptance apply after completion. Queued restoration from an earlier input cannot replace the text or caret of a later edit or composition. Length limits and modifiers retain their existing post-composition input/commit timing.
+
 ```demo
 ../example/demos/en-US/native-attrs.vue
 ```
@@ -244,10 +198,6 @@ Cancellable hooks use `(payload, done, context)`: closure payloads contain `{ ac
 
 <demo src="../example/demos/en-US/commit-protocol.vue"></demo>
 
-### Shared field loading
-
-`loading` displays the shared field indicator. `loading-mode` is `default` (indicator) or `line` (an indeterminate bottom line); it defaults to `default`. Rendering belongs to FieldDecorator. Loading does not implicitly disable editing or change readonly. Set those states separately.
-
 ## Loading and waiting
 
 ### Loading
@@ -255,46 +205,16 @@ Cancellable hooks use `(payload, done, context)`: closure payloads contain `{ ac
 Toggle loading to compare the default indicator and bottom line. Input remains editable while loading.
 
 ```demo
-../example/demos/loading.vue
+../example/demos/loading.en-US.vue
 ```
 
-## Composition input
-
-IME composition preserves the native text being entered; external model updates do not replace it before composition completes. Existing formatting and controlled-owner acceptance apply after completion. Queued restoration from an earlier input cannot replace the text or caret of a later edit or composition. Length limits and modifiers retain their existing post-composition input/commit timing.
-
-## Usage notes
-
-### Form presentation inheritance
-
-Supports `edit-mode`: `direct / popup`. Inherits FormItem/Form when unset; standalone usage defaults to direct. readPretty displays plain text; popup editing updates v-model after confirmation by default. Optional before-commit can intercept saving after candidate validation. See the Form documentation for usage and comparison demos.
-
-### Native busy metadata
-
-When neither loading nor commit waiting is active, Input preserves native aria-busy metadata. Internal busy takes precedence over an external false hint. Setting aria-busy alone does not create an indicator or async task.
-### Configuration
-
-Input exposes these variables; see [FieldDecorator](/en-US/field-decorator/) for container appearance.
-
-Public types: `InputEmits`, `InputSlots`, `InputExpose`, `InputGroupSlots`, `InputPasswordEmits`, `InputPasswordSlots`, `InputPasswordExpose`.
-
-### Input caret theme
+## Input caret theme
 
 Deferred `change` preserves the real confirmation event when available (for example, the save button). Programmatic editor handoff has no DOM event, so its second argument is optional. The event target can be the confirmation control rather than the input. `change` is a notification: its returned Promise is not awaited; use `before-commit` to approve asynchronous saves.
 
 InputPassword forwards all Input props, events and slots. `open` controls only the deferred editor; direct mode has no editor. Initial `open`/default-`open` does not request an initialization close, and later default-`open` changes do not reopen the editor.
 
 ## API
-
-### Empty values and reading placeholders
-
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en-US/emptyValues/).
-
-| Prop | Type | Default and scope |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | Field > FormItem > Form > component-family default; replaces the whole list |
-| empty-text | string | Field > FormItem > Form > '-'; explicit '' is valid |
-
-These props belong to field presentation; pure panels do not gain reading mode. Form and FormItem provide inherited settings. The existing empty-value type and clear fallback remain component-specific.
 
 ### Input Props
 
@@ -331,7 +251,9 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | `before-commit` | Deferred save approval: (payload, done, context) | `BeforeFieldCommit` | `undefined` |
 | `popup-container` | Deferred editor portal target; false renders in place | `PopupContainer` | `undefined` |
 | `loading` | Manual loading presentation; remains editable | `boolean` | `false` |
-| `loading-mode` | Indicator layout | `default / line` | `default` |
+| `loading-mode` | Loading indicator style. Use default for the spinner or line for a progress line beneath the field. Loading does not implicitly disable editing or change readonly. Set those states separately. | `default / line` | `default` |
+| `empty-values` | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](/en-US/emptyValues/) | `readonly unknown[]` | Inherited |
+| `empty-text` | Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid. | `string` | `'-'` |
 
 Configure validation rules on `mp-form-item`; see [Form](/en-US/form/).
 
@@ -379,6 +301,24 @@ Configure validation rules on `mp-form-item`; see [Form](/en-US/form/).
 | `mp-input-password` | `visibility-change`, `update:visibility` | Emitted on visibility changes with a `boolean` argument |
 | `mp-input-group` | `size`, `variant`, `disabled`, `readonly`, `hint` | Child Input/Password components inherit by default; `variant` defaults to `outline` |
 | `mp-input-group-label` | Default slot | Text attachment for grouped inputs |
+
+## Types
+
+```ts
+import {
+  Input,
+  InputPassword,
+  InputGroup,
+  InputGroupLabel,
+  type InputProps,
+  type InputInstance,
+  type InputPasswordProps,
+  type InputPasswordInstance,
+  type InputGroupProps,
+  type InputGroupInstance,
+  type InputGroupLabelInstance,
+} from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

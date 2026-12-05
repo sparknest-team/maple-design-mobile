@@ -1,7 +1,5 @@
 # 通知栏
 
-### 介绍
-
 用于展示临时性的系统通知或运营消息。
 
 ## 基础示例
@@ -61,6 +59,12 @@
 | `default` | 通知内容 |
 | `icon` | 左侧图标 |
 | `action` | 右侧操作区 |
+
+## Types
+
+```ts
+import { NoticeBar, type NoticeBarProps, type NoticeBarInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

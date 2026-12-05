@@ -137,6 +137,10 @@ SafeArea.setInsets(null) // 移除覆盖，恢复浏览器或继承值
 ## Types
 
 ```ts
+import { SafeArea, type SafeAreaProps, type SafeAreaInstance } from '@maple-design/ui-vue'
+```
+
+```ts
 import SafeArea from '@maple-design/ui-vue/safe-area'
 import type { SafeAreaProps, SafeAreaInstance, SafeAreaEdge, SafeAreaInsets } from '@maple-design/ui-vue'
 import type { SafeAreaProps as SubSafeAreaProps } from '@maple-design/ui-vue/safe-area'

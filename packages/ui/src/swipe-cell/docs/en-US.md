@@ -11,7 +11,7 @@ Swipe cell content left/right to reveal actions, commonly for deletion/favorites
 Swipe left to reveal the right-side action.
 
 ```demo
-../example/demos/basic.vue
+../example/demos/basic.en-US.vue
 ```
 
 ## Directions and actions
@@ -19,15 +19,17 @@ Swipe left to reveal the right-side action.
 ### Both Sides
 
 ```demo
-../example/demos/both-sides.vue
+../example/demos/both-sides.en-US.vue
 ```
 
 ## Async closing control
 
 ### Before Close
 
+Awaited before-* hooks show loading feedback and aria-busy. Rejection/failure restores interaction; repeated input does not restart the same operation. Ordinary event return Promises do not participate. Guard failure emits guard-error. close() ends waiting and leaves the cell open instead of rejecting its caller. A new gesture can cancel an earlier close request.
+
 ```demo
-../example/demos/before-close.vue
+../example/demos/before-close.en-US.vue
 ```
 
 `Dialog.confirm(...)` resolves with an action. Only `confirm` allows closing; `cancel` and `close` preserve the revealed actions. The basic Delete button demonstrates closing only; implement data deletion in your application.
@@ -46,7 +48,7 @@ External loading blocks close/switch requests; internal before-hook waiting is m
 Set loading explicitly to display feedback. Ordinary event return values do not drive loading. Before hooks retain their documented pending behavior.
 
 ```demo
-../example/demos/loading.vue
+../example/demos/loading.en-US.vue
 ```
 
 Left and right are physical sides. Widths accept `auto`, finite numbers, or numeric strings in pixels; negative or invalid values resolve to zero. Automatic widths are remeasured before opening and observed while supported. An outside touch requests close; an outside mouse click does not. `click` reports cell, left, or right; `outside` is a close reason.
@@ -113,13 +115,15 @@ const cell = ref<SwipeCellInstance>()
 | `open` | Open the sidebar | `left \| right` |
 | `close` | Request close through the guard; resolves `Promise<void>` without indicating whether the cell closed | `-` |
 
-### Async operation feedback
-
-Awaited before-* hooks show loading feedback and aria-busy. Rejection/failure restores interaction; repeated input does not restart the same operation. Ordinary event return Promises do not participate. Guard failure emits guard-error. close() ends waiting and leaves the cell open instead of rejecting its caller. A new gesture can cancel an earlier close request.
-
 ### guard-error
 
 Emitted once after a closing guard fails, with `(error, position)`.
+
+## Types
+
+```ts
+import { SwipeCell, type SwipeCellProps, type SwipeCellInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

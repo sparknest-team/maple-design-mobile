@@ -4,10 +4,6 @@
 
 标签自动换行，最多显示三行，超出后在输入框内滚动。候选面板仅在输入非空搜索内容且达到 `min-search-length` 时展示，空输入聚焦不会展开，也不显示默认下拉箭头。
 
-## 阅读方向
-
-标签按阅读顺序排列，标签值的数组顺序保持不变。空输入时 Backspace 删除业务数组中最后一个可关闭标签；Enter 添加标签，输入法组合期间不触发标签提交或删除。
-
 ## 基础示例
 
 ### 基础用法
@@ -21,21 +17,6 @@
 ## 外观与状态
 
 ### 标签输入尺寸与状态
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置            | 作用                 | 相关示例           |
-| --------------- | -------------------- | ------------------ |
-| `default-value` | 默认值（非受控状态） | 标签输入尺寸与状态 |
-| `placeholder`   | 占位符               | 标签输入尺寸与状态 |
-| `size`          | 输入框的大小         | 标签输入尺寸与状态 |
-| `clearable`     | 是否允许清空         | 标签输入尺寸与状态 |
-| `disabled`      | 是否禁用             | 标签输入尺寸与状态 |
-| `readonly`      | 是否为只读模式       | 标签输入尺寸与状态 |
-
-<!-- demo-config-notes:end -->
 
 比较尺寸和禁用/只读/错误外观，操作可编辑实例观察标签布局；空值协议保持独立。
 
@@ -52,6 +33,8 @@
 
 </details>
 
+标签按阅读顺序排列，标签值的数组顺序保持不变。空输入时 Backspace 删除业务数组中最后一个可关闭标签；Enter 添加标签，输入法组合期间不触发标签提交或删除。
+
 ```demo
 ../example/demos/appearance-state-comparison.vue
 ```
@@ -60,20 +43,11 @@
 
 ### 最多展示标签数量
 
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置            | 作用                               | 相关示例         |
-| --------------- | ---------------------------------- | ---------------- |
-| `default-value` | 默认值（非受控状态）               | 最多展示标签数量 |
-| `placeholder`   | 占位符                             | 最多展示标签数量 |
-| `max-tag-count` | 最多展示的标签个数，`0` 表示不限制 | 最多展示标签数量 |
-| `clearable`     | 是否允许清空                       | 最多展示标签数量 |
-
-<!-- demo-config-notes:end -->
-
 设置最多展示标签数量。
+
+标签和关闭按钮的外观由 Tag 控制；禁用、只读及不可关闭的标签不能通过关闭按钮移除。
+
+标签关闭按钮的无障碍名称由本地化的关闭文字和标签显示名称组成，例如“关闭 小明”。自定义标签插槽的显示内容无法提取为纯文本时使用标签的 label；可通过对应项的 `tagProps.closeButtonAriaLabel` 指定完整名称。
 
 ```demo
 ../example/demos/max.vue
@@ -144,24 +118,7 @@
 ../example/demos/async-fallback-restore.vue
 ```
 
-## 使用说明
-
-### 键盘操作
-
-后续验收（尚未完成）：使用真实读屏器（如 VoiceOver、NVDA）及受支持的浏览器，检查输入框名称、标签名称、创建与删除、键盘操作以及表单错误提示的实际播报。
-
 ## API
-
-### 空值识别与阅读空文案
-
-`empty-values` 用于空值识别，`empty-value` 保留原清空输出；`empty-text` 仅在 `read-pretty` 空内容下展示，默认 `'-'`，字段 > FormItem > Form，自定义 read 插槽优先。显式配置 empty-values 后，内置 required 接入该策略，自定义校验仍收到原值。详见[统一说明](/guide/empty-values/)。
-
-| 参数         | 类型               | 缺省与范围                                            |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | 字段 > FormItem > Form > 组件族默认；完整覆盖，不合并 |
-| empty-text   | string             | 字段 > FormItem > Form > '-'；显式 '' 有效            |
-
-以上是字段展示层 API；纯面板不因此新增阅读模式。Form 与 FormItem 提供继承配置。empty-value 的现有类型与默认输出仍按该组件原 API 执行。
 
 `unique-value` 按合并后的 `field-names.value` 判断对象与字符串标签的唯一性；数字 `1` 和字符串 `"1"` 不同。默认允许重复，每个出现项拥有独立稳定节点，折叠占位不占用任何业务值。数量限制只控制展示，不截断模型。
 
@@ -194,11 +151,10 @@
 | unique-value              | 是否仅创建唯一的值                 | `boolean`                                         |  `false`   |
 | field-names               | 自定义 `TagData` 中的字段          | `InputTagFieldNames`                              |    `-`     |
 | tag-nowrap                | 标签内容不换行                     | `boolean`                                         |  `false`   |
-
 | loading | 业务控制的加载状态，不禁止输入 | `boolean` | `false` |
 | loading-mode | 共享字段反馈形态，不是 Loading 动画类型 | `'default' \| 'line'` | `'default'` |
 | empty-value | 清空输出；多值默认 []，单值默认 null | `InputTagValue \| (() => InputTagValue)` | `[]` |
-| empty-values | 空值识别策略，字段优先于 FormItem 和 Form | `readonly unknown[]` | `-` |
+| empty-values | 空值识别策略，字段优先于 FormItem 和 Form。[空值规则](/zh-CN/emptyValues/) | `readonly unknown[]` | `-` |
 | empty-text | 阅读空文案，显式空字符串有效 | `string` | `'-'` |
 | edit-mode | 编辑模式；字段优先于 FormItem 和 Form | `'direct' \| 'popup'` | `'direct'` |
 | read-pretty | 独立阅读状态，显式 false 覆盖父级 | `boolean` | `false` |
@@ -247,6 +203,10 @@
 
 ## Types
 
+```ts
+import { InputTag, type InputTagProps, type InputTagInstance } from '@maple-design/ui-vue'
+```
+
 ### TagData
 
 | 参数名   | 描述       | 类型               | 默认值  |
@@ -262,12 +222,6 @@
 import type { InputTagProps, InputTagValue, InputTagEmits, InputTagSlots, InputTagExpose, InputTagInstance, InputTagFieldNames, TagData } from "@maple-design/ui-vue";
 ```
 
-## 标签与关闭按钮
-
-标签和关闭按钮的外观由 Tag 控制；禁用、只读及不可关闭的标签不能通过关闭按钮移除。
-
-标签关闭按钮的无障碍名称由本地化的关闭文字和标签显示名称组成，例如“关闭 小明”。自定义标签插槽的显示内容无法提取为纯文本时使用标签的 label；可通过对应项的 `tagProps.closeButtonAriaLabel` 指定完整名称。
-
 ## InputTag 外壳与内容职责
 
 InputTag 的 outline / filled / standard 外观使用 FieldDecorator 的变量。filled 的默认、悬停和聚焦背景分别使用 fill-1、fill-2、fill-3。Form 负责校验提示。
@@ -282,6 +236,8 @@ InputTag 的内容密度、默认标签底色和禁用文字由 input-tag-* 控�
 
 ### 编辑与确认
 
+在弹窗中清空后，确认才会更新绑定值；取消会保留原值。
+
 通过 `edit-mode` 配置编辑方式；未指定时依次继承 FormItem、Form，默认 `direct`。支持值：`direct / popup`。非 direct 编辑模式通过字段值入口打开编辑面板，并维护单份草稿；确认后才更新 v-model，取消、重置或启用 readPretty 时丢弃草稿。
 
 Maple 使用 edit-mode="popup" 在字段附近打开编辑浮层，Enter/F2 也可进入；取消/Escape 丢弃草稿，确认后提交。readPretty 为独立阅读属性，与 readonly、disabled 分开。
@@ -289,12 +245,6 @@ Maple 使用 edit-mode="popup" 在字段附近打开编辑浮层，Enter/F2 也�
 `before-commit(payload, done, context)` 可拦截弹层保存；FormItem 先校验候选值，失败保持编辑。`open / default-open / update:open` 控制编辑层。`#read="{ value, text }"` 可自定义阅读内容。集中示例见 Form 的“各类字段统一展示”。
 
 `read-pretty` 为独立布尔属性，与 `readonly`、`disabled` 同级；字段 > FormItem > Form 继承，显式 `false` 覆盖父级。默认 `false`。纯阅读不显示编辑器。
-
-## 配置清空后的值
-
-`empty-value` 指定当前组件已有清空动作的输出；省略时采用该组件默认返回。具体类型以组件 API 为准。它不改变 empty-values 的识别规则，也不改变 Form reset 的初始值。
-
-`empty-value` 可显式设为 `null`（或 `() => null`），清空时原样提交 null；省略时保留组件原默认值。界面把 null 显示为空，不会把普通输入的空字符串自动转成 null。支持弹出编辑的字段中，清空先修改草稿，确认后提交，取消则保留原值。
 
 ## CSS Variables
 

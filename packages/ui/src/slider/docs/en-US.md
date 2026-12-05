@@ -18,19 +18,6 @@ A horizontal slider follows the reading direction of its assigned slot in an ope
 
 ### Vertical
 
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| -------------- | --------------------------------------------------------- | -------- |
-| `orientation` | Horizontal/vertical axis of the slider track and interaction, default horizontal; not the direction of value increments | Vertical |
-| `aria-label` | Name, or separate names for range thumbs | Vertical |
-| `range` | Fixed low/high thumbs; initial reversed values are sorted | Vertical |
-| `show-tooltip` | true on hover/focus/drag, false hidden, always persistent | Vertical |
-
-<!-- demo-config-notes:end -->
-
 
 The parent provides a 300px height. Moving up increases the value; moving down decreases it. Range endpoints cannot cross. There is no separate reverse prop.
 
@@ -41,18 +28,6 @@ The parent provides a 300px height. Moving up increases the value; moving down d
 ## Content and presentation
 
 ### Tooltips and Custom Handles
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| -------------- | --------------------------------------------- | ---------------------------------- |
-| `show-tooltip` | true on hover/focus/drag, false hidden, always persistent | Tooltips and Custom Handles, Slider thumbs and value labels |
-| `range` | Fixed low/high thumbs; initial reversed values are sorted | slider-size, Slider thumbs and value labels |
-| `aria-label` | Name, or separate names for range thumbs | Tooltips and Custom Handles |
-
-<!-- demo-config-notes:end -->
 
 
 ```demo
@@ -76,27 +51,12 @@ The parent provides a 300px height. Moving up increases the value; moving down d
 Drag the sliders to compare custom thumbs and value labels independently of steps, ranges and keyboard models.
 
 ```demo
-../example/demos/thumb-label-comparison.vue
+../example/demos/thumb-label-comparison.en-US.vue
 ```
 
 ## Interaction and control
 
 ### Interaction state comparison
-
-<!-- demo-config-notes:start -->
-
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| -------------- | ----------------------------------------------- | -------------------------------------------- |
-| `range` | Fixed low/high thumbs; initial reversed values are sorted | Ticks, Marks and Numeric Input, Controlled and Non-crossing Range, dual-thumb |
-| `step` | Positive finite step aligned to min; max remains reachable | Ticks, Marks and Numeric Input, step-size |
-| `aria-label` | Name, or separate names for range thumbs | Ticks, Marks and Numeric Input, Controlled and Non-crossing Range |
-| `show-tooltip` | true on hover/focus/drag, false hidden, always persistent | Controlled and Non-crossing Range, range |
-| `marks` | Map positions within the finite range to text | Ticks, Marks and Numeric Input |
-| `show-ticks` | Show step ticks; dense ticks are reduced, up to 1000 | Ticks, Marks and Numeric Input |
-
-<!-- demo-config-notes:end -->
 
 
 Toggle disabled, read-only and error states, then interact with the same instance. Recovery controls remain outside the target; error appearance alone does not validate data.
@@ -109,6 +69,12 @@ Toggle disabled, read-only and error states, then interact with the same instanc
 Use this example for adjusting values within a continuous range. Adjust disabled, read-only, error feedback and compare the component with the same data. The controls remain available to restore editing; error appearance alone does not run validation.
 
 </details>
+
+Set `edit-mode` on the field, FormItem or Form, in that order of precedence. The default is `direct`. Confirm to save a draft or cancel to keep the original value.
+
+Use `before-commit` to validate a save. A failed check keeps the editor open.
+
+`empty-value` accepts explicit `null` (or `() => null`). Clearing publishes `null` unchanged; omitted values preserve the existing default. Editors render `null` as blank without converting ordinary empty-string input to `null`. In popup editing, clearing changes the draft; confirm commits it and cancel preserves the original model.
 
 ```demo
 ../example/demos/state-lab.vue
@@ -151,24 +117,10 @@ The range accepts model updates. The fixed-value slider records proposals withou
 ### Pointer session cancellation
 
 ```demo
-../example/demos/interaction-session.vue
+../example/demos/interaction-session.en-US.vue
 ```
 
-## Usage notes
-
-### Editing and confirmation
-
-This component supports `edit-mode` with field > FormItem > Form precedence. When unset, it defaults to `direct` and preserves `direct` editing. Supported values: `direct / popup`. Non-direct modes open the editor through the field value trigger and keep one draft; v-model updates only after confirmation. Cancel, reset or enabling readPretty discards the draft.
-
-Maple uses edit-mode="popup" to open the editor when the value area is clicked; direct edits immediately. readPretty is a reading-only setting, independent of readonly and disabled.
-
-`before-commit({ value, previousValue }, done, { signal })` can reject an overlay save. FormItem validates the candidate first and keeps the editor open on failure. `open / default-open / update:open` control the editor. Use `#read="{ value, text }"` to customize display. See the full field comparison in Form.
-
-`read-pretty` is an independent boolean alongside `readonly` and `disabled`. It inherits from field to FormItem to Form; explicit `false` overrides the parent. The default is `false`. Reading mode renders no editor.
-
-`empty-value` accepts explicit `null` (or `() => null`). Clearing publishes `null` unchanged; omitted values preserve the existing default. Editors render `null` as blank without converting ordinary empty-string input to `null`. In popup editing, clearing changes the draft; confirm commits it and cancel preserves the original model.
-
-### Pointer session cancellation
+## Pointer session cancellation
 
 Every accepted pointer `start` has one `end`, including cancellation by disabling/readonly, bounds/step/orientation/range changes, capture loss, owner-window blur, KeepAlive deactivation, or unmount. `end` carries the last proposal from that gesture, or its initial value if it never proposed a `change`; changing range mode does not convert the old gesture's payload shape. Cancellation ends interaction, does not roll back earlier `change` proposals, and does not manufacture another model update. The parent still controls whether to accept proposals. A late pointerup/move cannot `end` the same gesture twice. Notification return Promises are not awaited.
 
@@ -177,17 +129,6 @@ Public focus/blur methods are callable from initial mount. Focus opens an editab
 Steps align to a decimal grid anchored at min, retaining exact endpoints and range constraints; representable decimal and exponential steps are supported. The public model remains Number; increments below its representable spacing cannot be expressed. format-tooltip only changes display. Numeric inputs follow their normal blur commit and validation flow; Slider does not add another value publication.
 
 ## API
-
-### Empty values and reading placeholders
-
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en-US/emptyValues/).
-
-| Prop | Type | Default and scope |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | Field > FormItem > Form > component-family default; replaces the whole list |
-| empty-text | string | Field > FormItem > Form > '-'; explicit '' is valid |
-
-These props belong to field presentation; pure panels do not gain reading mode. Form and FormItem provide inherited settings. The existing empty-value type and clear fallback remain component-specific.
 
 ### Slider Props
 
@@ -224,7 +165,7 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | popup-container | PopupContainer | undefined | Deferred editor mount target: selector, HTMLElement or false. |
 | clearable | boolean | false | Provide clearing in the deferred editor; does not add a clear button to the inline slider. |
 | empty-value | SliderProps['emptyValue'] | undefined | Published clear override, including explicit null. |
-| empty-values | readonly unknown[] | undefined | Empty-value recognition inherited through field, FormItem and Form. |
+| empty-values | readonly unknown[]. [Empty value rules](/en-US/emptyValues/) | undefined | Empty-value recognition inherited through field, FormItem and Form. |
 | empty-text | string | undefined | Default empty reading text; defaults to a dash after inheritance. |
 
 In range mode, `aria-labelledby` names the range group; an `aria-label` array still names the two thumbs. An explicit `role` takes precedence.
@@ -246,11 +187,22 @@ Controlled display changes only after parent updates; normalization does not emi
 | start | — | Interaction starts |
 | end | `SliderValue` | Final proposal when interaction ends |
 
-### Slider Slots / Methods
+### Slider Slots
 
-The button slot receives { currentValue, index }; custom content retains keyboard behavior, ARIA and tooltips. The read slot receives { value, text }, retaining null/undefined and range models; text is the formatted value. focus(index=0) focuses the displayed thumb; blur() blurs the currently focused owned element, including show-input numeric controls, without affecting outside controls.
+| Slot | Description | Parameters |
+| --- | --- | --- |
+| button | Customize the thumb while keeping keyboard controls, accessibility semantics and tooltips. | `{ currentValue, index }` |
+| read | Read view. value retains the model value and text is the formatted label. | `{ value, text }` |
 
-Exports SliderProps, SliderValue, SliderOrientation, SliderTooltipFormatter, SliderTooltipVisibility, SliderEmits, SliderSlots, SliderExpose, SliderInstance and runtime sliderProps.
+### Slider Methods
+
+Call `focus(index = 0)` to focus a thumb in display order. Call `blur()` to clear focus from the active thumb or numeric input.
+
+## Types
+
+```ts
+import { Slider, type SliderProps, type SliderInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

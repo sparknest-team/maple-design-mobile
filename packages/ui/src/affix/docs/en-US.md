@@ -14,38 +14,16 @@ The same scenarios, parameters and interactions as Cedar. Only component prefixe
 
 ### Affix direction, offset and container
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `target` | Scroller or selector; finds nearest scrolling ancestor when omitted, falling back to window | Affix direction, offset and container |
-| `offset-top` | Distance from the scroll container top; accepts CSS lengths | Affix direction, offset and container |
-| `offset-bottom` | Distance from the bottom; takes precedence over offset-top, including 0 | Affix direction, offset and container |
-<!-- demo-config-notes:end -->
-
 
 Scroll each bordered area separately to compare top/bottom affixing and offsets within an explicit scroll container.
 
 ```demo
-../example/demos/offset-container-comparison.vue
+../example/demos/offset-container-comparison.en-US.vue
 ```
 
 ## Interaction and control
 
 ### Change event
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `target` | Scroller or selector; finds nearest scrolling ancestor when omitted, falling back to window | Change event, Disabled, CSS mode and manual update |
-| `offset-top` | Distance from the scroll container top; accepts CSS lengths | Change event, Disabled, CSS mode and manual update |
-| `disabled` | Disable affixing | Disabled, CSS mode and manual update |
-| `css-mode` | Use native position: sticky, subject to ancestor overflow and container boundaries | Disabled, CSS mode and manual update |
-| `z-index` | Stacking level | Disabled, CSS mode and manual update |
-<!-- demo-config-notes:end -->
 
 
 ```demo
@@ -91,9 +69,6 @@ Scroll each bordered area separately to compare top/bottom affixing and offsets 
 | --- | --- | --- | --- |
 | updatePosition | Rebind scrollers and recalculate on the next animation frame | — | `Promise<void>` |
 
-### Usage notes
-
-Props, event arguments, slots and public methods match across platforms. CSS mode follows browser sticky rules; examples use independent scroll containers.
 <!-- same-source-api:end -->
 
 `change` only reports transitions in fixed state: repeated measurements while fixed do not repeat true, and disabling releases fixation with false and 0. Viewport units are reevaluated on measurement. CSS mode delegates valid lengths to native sticky; JS mode resolves numbers, numeric strings, px, rem, vw, vh, vmin and vmax. target controls listeners and JS measurement, while native sticky remains constrained by actual CSS ancestors. After deactivation, a pending `updatePosition()` cannot restore listeners from an older activation.
@@ -115,6 +90,12 @@ const options: AffixProps = { onChange: (fixed: boolean, offset: number) => fixe
 ### Units and diagnostics
 
 JS mode parses only finite numbers, decimal/scientific numeric strings, and px, rem, vw, vh, vmin or vmax, including negative offsets. Unsupported JS lengths such as em, %, calc() and var() warn in development and measure as zero instead of treating a numeric prefix as pixels. CSS mode delegates to native sticky, converting numeric strings to px and leaving other valid CSS expressions to the browser. NaN/Infinity/blank values receive Vue prop validation warnings. Invalid CSS offsets are removed and JS measurement falls back to zero. target changes listeners and JS measurement, not the actual native sticky scroll ancestor or clipping boundary.
+
+## Types
+
+```ts
+import { Affix, type AffixProps, type AffixInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

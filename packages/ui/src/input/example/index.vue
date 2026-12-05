@@ -2,7 +2,9 @@
 import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import ControlSizes from '../../field-decorator/example/demos/control-sizes.vue'
+import ControlSizesEnglish from '../../field-decorator/example/demos/control-sizes.en-US.vue'
 import OrganizedAppearanceLab from './demos/appearance-lab.vue'
+import OrganizedAppearanceLabEnglish from './demos/appearance-lab.en-US.vue'
 import BasicDemo from './demos/basic.vue'
 import GroupedCommitProtocolDemo from './demos/commit-protocol.vue'
 import CustomClearIconDemo from './demos/custom-clear-icon.vue'
@@ -29,12 +31,14 @@ import GroupStateDemo from './demos/group-state.vue'
 import GroupDemo from './demos/group.vue'
 import HintDemo from './demos/hint.vue'
 import LoadingDemo from './demos/loading.vue'
+import LoadingDemoEnglish from './demos/loading.en-US.vue'
 import MaxLengthDemo from './demos/max-length.vue'
 import ModelModifierDemo from './demos/model-modifier.vue'
 import NativeAttrsDemo from './demos/native-attrs.vue'
 import PasswordDemo from './demos/password.vue'
 import PrefixSuffixDemo from './demos/prefix-suffix.vue'
 import OrganizedStateLab from './demos/state-lab.vue'
+import OrganizedStateLabEnglish from './demos/state-lab.en-US.vue'
 import TypeDemo from './demos/type.vue'
 
 onThemeChange()
@@ -54,7 +58,7 @@ onThemeChange()
 
   <section data-demo="control-sizes">
     <h3>Form controls / 表单控件尺寸对照</h3>
-    <ControlSizes />
+    <component :is="english ? ControlSizesEnglish : ControlSizes" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="appearance-and-states">
@@ -66,7 +70,7 @@ onThemeChange()
     <h3 class="mobile-demo-case-heading">
       <span lang="zh-CN">外观配置对比</span><span lang="en-US">Appearance configuration comparison</span>
     </h3>
-    <OrganizedAppearanceLab />
+    <component :is="english ? OrganizedAppearanceLabEnglish : OrganizedAppearanceLab" />
   </section>
 
   <section data-demo="form-feedback">
@@ -158,7 +162,7 @@ onThemeChange()
     <h3 class="mobile-demo-case-heading">
       <span lang="zh-CN">交互状态对比</span><span lang="en-US">Interaction state comparison</span>
     </h3>
-    <OrganizedStateLab />
+    <component :is="english ? OrganizedStateLabEnglish : OrganizedStateLab" />
   </section>
 
   <section data-demo="event-pipeline">
@@ -187,6 +191,6 @@ onThemeChange()
 
   <section data-demo="loading">
     <app-type>{{ english ? 'Loading' : '加载状态' }}</app-type>
-    <LoadingDemo />
+    <component :is="english ? LoadingDemoEnglish : LoadingDemo" />
   </section>
 </template>

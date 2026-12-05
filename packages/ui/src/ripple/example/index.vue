@@ -2,8 +2,11 @@
 import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import BasicUsageDemo from './demos/basic-usage.vue'
+import BasicUsageDemoEnglish from './demos/basic-usage.en-US.vue'
 import CustomColorDemo from './demos/custom-color.vue'
+import CustomColorDemoEnglish from './demos/custom-color.en-US.vue'
 import DisabledStatusDemo from './demos/disabled-status.vue'
+import DisabledStatusDemoEnglish from './demos/disabled-status.en-US.vue'
 import MotionTokenDemoEn from './demos/en-US/motion-token.vue'
 import MotionTokenDemo from './demos/motion-token.vue'
 
@@ -18,7 +21,7 @@ onThemeChange()
 
   <section data-demo="basic-usage">
     <app-type>{{ english ? 'Basic Usage' : '基本使用' }}</app-type>
-    <BasicUsageDemo />
+    <component :is="english ? BasicUsageDemoEnglish : BasicUsageDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="appearance-and-states">
@@ -28,12 +31,12 @@ onThemeChange()
 
   <section data-demo="custom-color">
     <app-type>{{ english ? 'Custom Color' : '自定义颜色' }}</app-type>
-    <CustomColorDemo />
+    <component :is="english ? CustomColorDemoEnglish : CustomColorDemo" />
   </section>
 
   <section data-demo="disabled-status">
     <app-type>{{ english ? 'Disabled Status' : '禁用状态' }}</app-type>
-    <DisabledStatusDemo />
+    <component :is="english ? DisabledStatusDemoEnglish : DisabledStatusDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="content-and-presentation">

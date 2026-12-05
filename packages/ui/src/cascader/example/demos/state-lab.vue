@@ -1,5 +1,5 @@
 <script setup>
-import { reactive as __demoReactive, ref } from 'vue'
+import { reactive, ref } from 'vue'
 
 const value = ref('shanghai')
 const options = [
@@ -12,15 +12,15 @@ const options = [
     ],
   },
 ]
-const __demoState = __demoReactive({ disabled: false, readonly: false, error: false })
+const state = reactive({ disabled: false, readonly: false, error: false })
 </script>
 <template>
   <mp-space direction="column" :size="16">
     <mp-space wrap>
-      <mp-checkbox v-model="__demoState['disabled']">disabled</mp-checkbox>
-      <mp-checkbox v-model="__demoState['readonly']">readonly</mp-checkbox>
-      <mp-checkbox v-model="__demoState['error']">error</mp-checkbox>
+      <mp-checkbox v-model="state.disabled">禁用</mp-checkbox>
+      <mp-checkbox v-model="state.readonly">只读</mp-checkbox>
+      <mp-checkbox v-model="state.error">错误</mp-checkbox>
     </mp-space>
-    <mp-cascader v-model="value" :options="options" clearable v-bind="__demoState"></mp-cascader>
+    <mp-cascader v-model="value" :options="options" clearable v-bind="state"></mp-cascader>
   </mp-space>
 </template>

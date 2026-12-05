@@ -22,17 +22,9 @@
 
 ### 双向间距与响应式间距
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
+Row 的响应式 gutter 通过 JavaScript matchMedia 计算，SSR 使用 xs，挂载后同步视口。Col 的断点由 CSS 媒体查询实现，SSR 已输出所有配置类，不依赖挂载后测量。断点依据视口：xs 为基础，sm ≥576、md ≥768、lg ≥992、xl ≥1200、xxl ≥1600px；仅覆盖已配置字段。offset 从逻辑行内起点偏移，RTL 自动镜像。order 只改变视觉顺序，不改变 DOM、键盘或辅助技术阅读顺序。
 
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `gutter` | 间距：数值、响应式对象或 [水平, 垂直] | 双向间距与响应式间距、水平与垂直对齐、换行与普通容器模式 |
-| `justify` | 水平对齐 | 水平与垂直对齐、布局与对齐 |
-| `align` | 垂直对齐 | 水平与垂直对齐、布局与对齐 |
-| `wrap` | 是否换行 | 换行与普通容器模式 |
-| `div` | Row 与 Col 均作为普通容器，移除全部布局样式 | 换行与普通容器模式 |
-<!-- demo-config-notes:end -->
+span、offset 及断点中的对应字段接受 0–24 整数；span=0 隐藏，offset=24 偏移整行。order 接受有限整数，支持负数和大于 24 的排序值，最终按浏览器 CSS order 规则计算。gutter 接受有限非负数、六断点对象或恰好两个成员的 [水平, 垂直] 数组。开发环境诊断未知断点、无效数值及枚举；无效 span 回退 24，无效 offset/order 忽略，断点对象保留有效字段，无效 gutter 分量按 0 处理。
 
 ```demo
 ../example/demos/gutter.vue
@@ -68,6 +60,7 @@
 ## API
 
 <!-- same-source-api:start -->
+
 ### Row Props
 
 | 属性 | 说明 | Type | Default |
@@ -80,9 +73,9 @@
 
 ### Row Events
 
-| Event | Description |
-| --- | --- |
-| click | 原生 MouseEvent，每次点击一次 |
+| 事件 | 触发时机 | 监听器参数 |
+| --- | --- | --- |
+| `click` | 点击根元素时触发。 | `event: MouseEvent` |
 
 ### Row Slots
 
@@ -98,15 +91,13 @@
 
 换行示例分别切换换行与普通 `div` 模式。普通模式移除 Row 布局样式及子 Col 间距；间距示例区分水平与垂直间距。Row 使用 Flex，不依赖 CSS Grid。
 
-## 响应式与可访问性
+## Types
 
-Row 的响应式 gutter 通过 JavaScript matchMedia 计算，SSR 使用 xs，挂载后同步视口。Col 的断点由 CSS 媒体查询实现，SSR 已输出所有配置类，不依赖挂载后测量。断点依据视口：xs 为基础，sm ≥576、md ≥768、lg ≥992、xl ≥1200、xxl ≥1600px；仅覆盖已配置字段。offset 从逻辑行内起点偏移，RTL 自动镜像。order 只改变视觉顺序，不改变 DOM、键盘或辅助技术阅读顺序。
+Row、Col 从库根入口或各自的子入口导入。Grid.Item 用于 Grid 的子项。
 
-span、offset 及断点中的对应字段接受 0–24 整数；span=0 隐藏，offset=24 偏移整行。order 接受有限整数，支持负数和大于 24 的排序值，最终按浏览器 CSS order 规则计算。gutter 接受有限非负数、六断点对象或恰好两个成员的 [水平, 垂直] 数组。开发环境诊断未知断点、无效数值及枚举；无效 span 回退 24，无效 offset/order 忽略，断点对象保留有效字段，无效 gutter 分量按 0 处理。
-
-## 导入
-
-Grid 仅包含 Grid.Item。Row、Col 是独立组件，请从库根入口或对应的 row/col 子入口导入；安装 Grid 不会注册 Row 或 Col。旧 Grid.Row/Grid.Col 以及 GridRowInstance/GridColInstance 不再提供。
+```ts
+import { Row, type RowProps, type RowInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

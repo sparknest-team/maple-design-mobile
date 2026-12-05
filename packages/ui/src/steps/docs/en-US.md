@@ -1,7 +1,5 @@
 # Steps
 
-### Intro
-
 Steps is a navigation bar that guides users through the steps of a task. Progress is controlled by `modelValue`, counted from **1** (aligned with Pagination / PC).
 
 ## Basic examples
@@ -9,30 +7,18 @@ Steps is a navigation bar that guides users through the steps of a task. Progres
 ### Basic Usage
 
 ```demo
-../example/demos/basic-usage.vue
+../example/demos/basic-usage.en-US.vue
 ```
 
 ## Appearance and states
 
 ### Appearance combinations
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `model-value` | Current step (controlled, 1-based) | Appearance combinations |
-| `content-placement` | Content side relative to the step node: right or bottom, default right. Dot steps derive it from orientation; navigation steps always use right | Appearance combinations |
-| `type` | Display type | Step types and states |
-| `status` | Current step status | Step types and states |
-| `changeable` | Whether steps can be switched by click | Step types and states |
-<!-- demo-config-notes:end -->
-
 
 Use this example for the current state of a multi-step flow. Adjust status, size and compare the component with the same data. Keep the content unchanged while comparing the available settings.
 
 ```demo
-../example/demos/appearance-lab.vue
+../example/demos/appearance-lab.en-US.vue
 ```
 
 ### Step types and states
@@ -51,53 +37,30 @@ All four types share one current-step and status model. Click a step or select 1
 
 </details>
 
+content-placement shares side vocabulary and spelling, not an identical set across all components. Steps implements only right/bottom; dot and navigation variants have derived rules. Unsupported sides are not added for naming uniformity.
+
 ```demo
-../example/demos/types.vue
+../example/demos/types.en-US.vue
 ```
 
 ## Layout and arrangement
 
 ### Vertical Mode
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `orientation` | Horizontal/vertical axis of the step flow, default horizontal; arrow and navigation variants remain horizontal | Vertical Mode |
-| `model-value` | Current step (controlled, 1-based) | Vertical Mode |
-| `status` | Current step status | Vertical Mode |
-<!-- demo-config-notes:end -->
-
 
 ```demo
-../example/demos/vertical.vue
+../example/demos/vertical.en-US.vue
 ```
 
 ## Interaction and control
 
 ### Changeable
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `status` | Current step status | Changeable |
-| `content-placement` | Content side relative to the step node: right or bottom, default right. Dot steps derive it from orientation; navigation steps always use right | Changeable |
-| `changeable` | Whether steps can be switched by click | Changeable |
-<!-- demo-config-notes:end -->
-
+The current step uses a one-based index. A step with error status can still be current.
 
 ```demo
-../example/demos/changeable.vue
+../example/demos/changeable.en-US.vue
 ```
-
-## Triggers and positioning
-
-### Popup placement
-
-content-placement shares side vocabulary and spelling, not an identical set across all components. Steps implements only right/bottom; dot and navigation variants have derived rules. Unsupported sides are not added for naming uniformity.
 
 ## API
 
@@ -117,6 +80,8 @@ Use ordinary `v-model`. `modelValue` is the current step, starting at 1. `defaul
 | `show-line` | Whether to show connectors | _boolean_ | `true` |
 | `changeable` | Whether steps can be switched by click | _boolean_ | `false` |
 
+Step values are nonnegative safe integers: 0 gives every step an automatic waiting status, and values beyond the step count give every step an automatic finished status; an individual status can override it. Invalid values warn in development and render as 1. The node slot is not rendered for arrow type, and the icon slot is not rendered for dot type. Text and native decorations in the default slot do not consume step indices.
+
 ### Step Props
 
 | Prop | Description | Type | Default |
@@ -128,7 +93,7 @@ Use ordinary `v-model`. `modelValue` is the current step, starting at 1. `defaul
 
 ### Step Events
 
-Step values are nonnegative safe integers: 0 gives every step an automatic waiting status, and values beyond the step count give every step an automatic finished status; an individual status can override it. Invalid values warn in development and render as 1. The node slot is not rendered for arrow type, and the icon slot is not rendered for dot type. Text and native decorations in the default slot do not consume step indices.
+Step has no custom events. Listen to change on Steps when a step is selected.
 
 ### Steps Events
 
@@ -155,13 +120,11 @@ Step values are nonnegative safe integers: 0 gives every step an automatic waiti
 | `icon` | Custom node icon | `index`、`status`、`active`、`disabled` |
 | `description` | Step description | `index`、`status`、`active`、`disabled` |
 
-## Usage notes
+## Types
 
-
-
-
-
-`active` indicates only whether the current one-based step index matches modelValue, independently of wait/process/finish/error status. A current error step remains `active`. Focus/hover do not change `active`.
+```ts
+import { Steps, Step, type StepsProps, type StepsInstance, type StepProps, type StepInstance } from '@maple-design/ui-vue'
+```
 
 ## Reading direction and keyboard interaction
 

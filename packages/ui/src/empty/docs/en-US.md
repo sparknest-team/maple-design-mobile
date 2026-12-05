@@ -9,21 +9,12 @@ Shown when the current view has no data. Examples match Cedar Design Web, with a
 Basic empty state. Without `description`, the i18n copy is used.
 
 ```demo
-../example/demos/basic-usage.vue
+../example/demos/basic-usage.en-US.vue
 ```
 
 ## Appearance and states
 
 ### Image Size
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `image-size` | Image/icon size | Image Size |
-| `description` | Description; falls back to i18n | Image Size |
-<!-- demo-config-notes:end -->
 
 
 `image-size` accepts `xs` `sm` `md` `lg` `xl`, or a number.
@@ -35,18 +26,6 @@ Basic empty state. Without `description`, the i18n copy is used.
 ## Content and presentation
 
 ### Empty-state image and actions
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `description` | Description; falls back to i18n | Empty-state image and actions, Show and Hide |
-| `image-url` | Custom image URL | Empty-state image and actions |
-| `alt` | Image alternative text | Empty-state image and actions |
-| `show-icon` | Whether to show the icon | Show and Hide |
-| `show-description` | Whether to show the description | Show and Hide |
-<!-- demo-config-notes:end -->
 
 
 Compare custom artwork and extra actions to distinguish content replacement from supplemental controls.
@@ -67,7 +46,7 @@ Add actions with the `extra` slot.
 </details>
 
 ```demo
-../example/demos/content-comparison.vue
+../example/demos/content-comparison.en-US.vue
 ```
 
 ### Show and Hide
@@ -108,6 +87,10 @@ Use the two buttons to toggle the image and description independently, then rest
 | `extra` | Extra actions |
 
 ## Types
+
+```ts
+import { Empty, type EmptyProps, type EmptyInstance } from '@maple-design/ui-vue'
+```
 
 ```ts
 type EmptyImageSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | number | string

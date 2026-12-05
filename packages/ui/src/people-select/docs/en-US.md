@@ -69,17 +69,6 @@ Type “Test” in the bottom popup to load 20 sample people. With the keyboard 
 
 ## API
 
-### Empty values and reading placeholders
-
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en-US/emptyValues/).
-
-| Prop | Type | Default and scope |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | Field > FormItem > Form > component-family default; replaces the whole list |
-| empty-text | string | Field > FormItem > Form > '-'; explicit '' is valid |
-
-These props belong to field presentation; pure panels do not gain reading mode. Form and FormItem provide inherited settings. The existing empty-value type and clear fallback remain component-specific.
-
 ### PeopleSelect Props
 
 | Prop | Type | Default | Description |
@@ -112,7 +101,7 @@ These props belong to field presentation; pure panels do not gain reading mode. 
 | search-delay | number | 500 | Debounce delay in milliseconds for search notifications and requests. |
 | clearable | boolean | false | Allow clearing an editable field; confirmation mode clears the draft and publishes after confirmation; immediate mode clears and commits directly. |
 | empty-value | string / string[] / null / function | '' / [] | Value emitted when clearing; defaults to '' in single mode and [] in multiple mode. Explicit null is preserved. |
-| empty-values | readonly unknown[] | undefined | Empty-value recognition, inherited through field, FormItem and Form. |
+| empty-values | readonly unknown[]. [Empty value rules](/en-US/emptyValues/) | undefined | Empty-value recognition, inherited through field, FormItem and Form. |
 | empty-text | string | undefined | Empty reading text; defaults to a dash after inheritance. |
 | loading | boolean | false | Manual waiting feedback for the editor field; pauses selection and clearing without covering person reading content. |
 | loading-mode | 'default' / 'line' | 'default' | Editor loading indicator; does not rewrite disabled or readonly. |
@@ -231,7 +220,11 @@ Public SelectInstance/SelectExpose and PeopleSelectInstance/PeopleSelectExpose r
 
 Editing entry enums retain platform differences: Cedar uses direct / click / dblclick; Maple uses direct / popup.
 
-Follow-up acceptance testing (not yet completed): use real screen readers, such as VoiceOver and NVDA, with supported browsers to verify spoken field names, asynchronous loading and errors, single and multiple selection, keyboard navigation, selected people’s names, and phone and chat actions.
+## Types
+
+```ts
+import { PeopleSelect, type PeopleSelectProps, type PeopleSelectInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

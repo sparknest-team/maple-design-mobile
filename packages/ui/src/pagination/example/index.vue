@@ -4,6 +4,7 @@ import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import Demo7 from './demos/all.vue'
 import Demo10 from './demos/auto-adjust.vue'
 import ContentAuxiliaryControlsComparison from './demos/auxiliary-controls-comparison.vue'
+import ContentAuxiliaryControlsComparisonEnglish from './demos/auxiliary-controls-comparison.en-US.vue'
 import Demo0 from './demos/basic.vue'
 import Demo8 from './demos/custom-page-button.vue'
 import Demo9 from './demos/disabled.vue'
@@ -54,7 +55,7 @@ onThemeChange()
     <h3 class="mobile-demo-case-heading">
       <span lang="zh-CN">总数、每页条数与跳页</span><span lang="en-US">Totals, page sizes and jumpers</span>
     </h3>
-    <ContentAuxiliaryControlsComparison />
+    <component :is="english ? ContentAuxiliaryControlsComparisonEnglish : ContentAuxiliaryControlsComparison" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="page-size-navigation-and-buttons">

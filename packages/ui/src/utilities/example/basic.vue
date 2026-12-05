@@ -1,4 +1,5 @@
 <script setup>
+import '@maple-design/ui-vue/utilities/style'
 const statusColors = ['primary', 'success', 'warning', 'danger', 'info']
 const textLevels = [1, 2, 3, 4]
 const spaceSamples = [
@@ -67,7 +68,4 @@ const spaceSamples = [
   </div>
 </template>
 
-<style lang="less">
-@import '../../style/theme/css-variables.less';
-@import '../style/utilities.less';
-</style>
+<style lang="less"></style>

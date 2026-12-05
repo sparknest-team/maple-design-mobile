@@ -5,12 +5,14 @@ import BasicDemo from './demos/basic.vue'
 import ColumnSizingDemo from './demos/column-sizing.vue'
 import ColumnsChildrenDemo from './demos/columns-children.vue'
 import EmptyStateDemo from './demos/empty-state.vue'
+import EmptyStateDemoEnglish from './demos/empty-state.en-US.vue'
 import ColumnSizingDemoEn from './demos/en-US/column-sizing.vue'
 import OrderSummaryDemoEn from './demos/en-US/order-summary.vue'
 import PagedSelectionDemoEn from './demos/en-US/paged-selection.vue'
 import TabsFrozenDemoEn from './demos/en-US/tabs-frozen.vue'
 import VirtualDetailsDemoEn from './demos/en-US/virtual-details.vue'
 import FixedColumnAndHeaderDemo from './demos/fixed-column-and-header.vue'
+import FixedColumnAndHeaderDemoEnglish from './demos/fixed-column-and-header.en-US.vue'
 import LoadingDemo from './demos/loading.vue'
 import OrderSummaryDemo from './demos/order-summary.vue'
 import PagedSelectionDemo from './demos/paged-selection.vue'
@@ -54,7 +56,9 @@ onThemeChange()
   </section>
 
   <section data-demo="fixed-column-and-header">
-    <app-type>{{ english ? 'Fixed columns and header' : '固定列和表头' }}</app-type><FixedColumnAndHeaderDemo />
+    <app-type>{{ english ? 'Fixed columns and header' : '固定列和表头' }}</app-type><component
+      :is="english ? FixedColumnAndHeaderDemoEnglish : FixedColumnAndHeaderDemo"
+    />
   </section>
 
   <section data-demo="virtual-list-props">
@@ -89,7 +93,9 @@ onThemeChange()
   </section>
 
   <section data-demo="empty-state">
-    <app-type>{{ english ? 'Empty state' : '空数据' }}</app-type><EmptyStateDemo />
+    <app-type>{{ english ? 'Empty state' : '空数据' }}</app-type><component
+      :is="english ? EmptyStateDemoEnglish : EmptyStateDemo"
+    />
   </section>
 
   <section data-demo="loading">

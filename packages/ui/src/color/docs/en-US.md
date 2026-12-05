@@ -1,7 +1,5 @@
 # Color
 
-### Intro
-
 Semantic color utilities with prefix `mp-` (Cedar uses `c-*`), variables `--mp-*`.  
 Full scales: [Palette](/en-US/palette/).
 
@@ -31,14 +29,3 @@ import '@maple-design/ui-vue/utilities/style'
 ```demo
 ../example/basic.vue
 ```
-
-## Empty-value recognition and reading placeholders
-
-`empty-values` recognizes empty data; `empty-value` keeps existing clear output. `empty-text` defaults to `'-'` under `read-pretty`, with Field > FormItem > Form precedence and custom read slots first. With explicit `empty-values`, built-in required uses the policy; custom validators receive original data. See the [shared guide](/en-US/emptyValues/).
-
-| Prop | Type | Default and scope |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | Field > FormItem > Form > component-family default; replaces the whole list |
-| empty-text | string | Field > FormItem > Form > '-'; explicit '' is valid |
-
-These props belong to field presentation; pure panels do not gain reading mode. Form and FormItem provide inherited settings. The existing empty-value type and clear fallback remain component-specific.

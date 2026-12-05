@@ -14,17 +14,6 @@ Single-line or multi-line truncation with optional expansion and Tooltip.
 
 ### Controlled expansion
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `tooltip` | Tooltip configuration; false disables it | Controlled expansion, Custom tooltip |
-| `expand` | Controlled expansion | Controlled expansion |
-| `line-clamp` | Positive line count; omitted or invalid means single line | Controlled expansion |
-| `expand-trigger` | Enable click / Enter / Space toggling | Controlled expansion |
-<!-- demo-config-notes:end -->
-
 
 ```demo
 ../example/demos/en-US/two-way-binding.vue
@@ -40,6 +29,8 @@ Single-line or multi-line truncation with optional expansion and Tooltip.
 
 ### Multiple lines
 
+expand-trigger supports only click. Invalid values produce Vue prop validation warnings in development and do not enable button semantics, click or keyboard expansion. line-clamp accepts finite numbers or numeric strings of at least one row and floors decimals. Values below one, nonfinite values and invalid strings warn and fall back to ordinary single-line mode, clearing old multiline styles. Prefer plain text or inline content without independent interactions. The default Tooltip still does not detect actual overflow and remains focusable with Tab when enabled. Custom tooltip content and controlled expansion remain unchanged.
+
 ```demo
 ../example/demos/en-US/multiple-line.vue
 ```
@@ -48,26 +39,10 @@ Single-line or multi-line truncation with optional expansion and Tooltip.
 
 ### Interactive expansion
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `line-clamp` | Positive line count; omitted or invalid means single line | Interactive expansion |
-| `expand-trigger` | Enable click / Enter / Space toggling | Interactive expansion |
-| `tooltip` | Tooltip configuration; false disables it | Interactive expansion |
-<!-- demo-config-notes:end -->
-
 
 ```demo
 ../example/demos/en-US/expand.vue
 ```
-
-## Usage notes
-
-### Rows and content boundaries
-
-expand-trigger supports only click. Invalid values produce Vue prop validation warnings in development and do not enable button semantics, click or keyboard expansion. line-clamp accepts finite numbers or numeric strings of at least one row and floors decimals. Values below one, nonfinite values and invalid strings warn and fall back to ordinary single-line mode, clearing old multiline styles. Prefer plain text or inline content without independent interactions. The default Tooltip still does not detect actual overflow and remains focusable with Tab when enabled. Custom tooltip content and controlled expansion remain unchanged.
 
 ## API
 
@@ -93,7 +68,7 @@ Providing `expand` makes the component request updates from its parent rather th
 ## Types
 
 ```ts
-import type { EllipsisProps, EllipsisInstance, EllipsisExpandTrigger } from '@maple-design/ui-vue'
+import { Ellipsis, type EllipsisProps, type EllipsisInstance } from '@maple-design/ui-vue'
 ```
 
 ### Imports and event types

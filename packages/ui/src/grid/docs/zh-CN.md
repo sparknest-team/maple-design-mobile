@@ -20,15 +20,7 @@ CSS Grid 布局：列数、跨列、间距、折叠与后缀。24 栏 Flex 布�
 
 ### 响应式列数、间距与跨列
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `cols` | 每行列数，最少为 1 | 响应式列数、间距与跨列 |
-| `col-gap` | 列间距（px） | 响应式列数、间距与跨列 |
-| `row-gap` | 行间距（px） | 响应式列数、间距与跨列 |
-<!-- demo-config-notes:end -->
+断点基于浏览器视口：xs 为基础值，sm ≥576、md ≥768、lg ≥992、xl ≥1200、xxl ≥1600px；从最大匹配断点向下取已配置值。SSR 首屏使用 xs，挂载后响应视口；Grid 折叠和动态排序在挂载后计算。组件为布局容器，不增加键盘快捷键；内容语义及可聚焦元素由调用者提供。没有公开方法和专用主题 Token。
 
 ```demo
 ../example/demos/responsive.vue
@@ -37,18 +29,6 @@ CSS Grid 布局：列数、跨列、间距、折叠与后缀。24 栏 Flex 布�
 ## 自定义与插槽
 
 ### 折叠行数与后缀插槽
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `cols` | 每行列数，最少为 1 | 折叠行数与后缀插槽 |
-| `col-gap` | 列间距（px） | 折叠行数与后缀插槽 |
-| `row-gap` | 行间距（px） | 折叠行数与后缀插槽 |
-| `collapsed` | 折叠超出的行 | 折叠行数与后缀插槽 |
-| `collapsed-rows` | 折叠时保留行数，最少为 1 | 折叠行数与后缀插槽 |
-<!-- demo-config-notes:end -->
 
 示例由父级保存 `collapsed` 和行数；More/Less 与开关修改同一状态。4列折叠1行时展示3项及后缀，2行时展示7项及后缀；展开后展示全部9项及后缀。后缀占一个网格位置，不是浮在内容之上的额外按钮。
 
@@ -59,17 +39,6 @@ CSS Grid 布局：列数、跨列、间距、折叠与后缀。24 栏 Flex 布�
 ## 交互与控制
 
 ### 动态插入、删除与排序
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `cols` | 每行列数，最少为 1 | 动态插入、删除与排序 |
-| `col-gap` | 列间距（px） | 动态插入、删除与排序 |
-| `row-gap` | 行间距（px） | 动态插入、删除与排序 |
-| `collapsed` | 折叠超出的行 | 动态插入、删除与排序 |
-<!-- demo-config-notes:end -->
 
 按钮只修改本例的数据数组；删除至空时禁用 Remove first，后缀显示 End。重新插入后恢复布局与删除能力。Grid 本身不提供新增/删除业务事件。
 
@@ -94,8 +63,7 @@ CSS Grid 布局：列数、跨列、间距、折叠与后缀。24 栏 Flex 布�
 
 ### Grid Events
 
-| Event | Description |
-| --- | --- |
+Grid 没有自定义事件。
 
 ### Grid Slots
 
@@ -119,13 +87,20 @@ CSS Grid 布局：列数、跨列、间距、折叠与后缀。24 栏 Flex 布�
 
 默认插槽参数 `{ overflow: boolean }` 表示父 Grid 是否因折叠隐藏了普通项，所有 GridItem（含后缀）读取同一个整体状态，并非当前项自身溢出；展开时为 false。SSR 和挂载前先显示全部项，挂载后再计算折叠，首屏可能出现布局变化。offset 从逻辑行内起点留空，RTL 自动镜像；span 表示内容跨列数，offset 另计入轨道预算。没有自定义事件或公开方法。
 
-## 响应式与可访问性
+## Types
 
-断点基于浏览器视口：xs 为基础值，sm ≥576、md ≥768、lg ≥992、xl ≥1200、xxl ≥1600px；从最大匹配断点向下取已配置值。SSR 首屏使用 xs，挂载后响应视口；Grid 折叠和动态排序在挂载后计算。组件为布局容器，不增加键盘快捷键；内容语义及可聚焦元素由调用者提供。没有公开方法和专用主题 Token。
+Row、Col 从库根入口或各自的子入口导入。Grid.Item 用于 Grid 的子项。
 
-## 导入
-
-Grid 仅包含 Grid.Item。Row、Col 是独立组件，请从库根入口或对应的 row/col 子入口导入；安装 Grid 不会注册 Row 或 Col。旧 Grid.Row/Grid.Col 以及 GridRowInstance/GridColInstance 不再提供。
+```ts
+import {
+  Grid,
+  GridItem,
+  type GridProps,
+  type GridInstance,
+  type GridItemProps,
+  type GridItemInstance,
+} from '@maple-design/ui-vue'
+```
 
 ## 数值和折叠预算
 

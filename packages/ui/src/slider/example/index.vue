@@ -6,12 +6,14 @@ import ControlledRangeDemo from './demos/controlled-range.vue'
 import CustomStyleDemo from './demos/custom-style.vue'
 import DualThumbDemo from './demos/dual-thumb.vue'
 import InteractionSessionDemo from './demos/interaction-session.vue'
+import InteractionSessionDemoEnglish from './demos/interaction-session.en-US.vue'
 import KeyboardInputDemo from './demos/keyboard-input.vue'
 import RangeDemo from './demos/range.vue'
 import SliderSizeDemo from './demos/slider-size.vue'
 import OrganizedStateLab from './demos/state-lab.vue'
 import StepSizeDemo from './demos/step-size.vue'
 import ContentThumbLabelComparison from './demos/thumb-label-comparison.vue'
+import ContentThumbLabelComparisonEnglish from './demos/thumb-label-comparison.en-US.vue'
 import TouchAndLabelsDemo from './demos/touch-and-labels.vue'
 import VerticalDemo from './demos/vertical.vue'
 
@@ -63,7 +65,7 @@ onThemeChange()
     <h3 class="mobile-demo-case-heading">
       <span lang="zh-CN">滑块按钮与数值标签</span><span lang="en-US">Slider thumbs and value labels</span>
     </h3>
-    <ContentThumbLabelComparison />
+    <component :is="english ? ContentThumbLabelComparisonEnglish : ContentThumbLabelComparison" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="interaction-and-control">
@@ -105,6 +107,6 @@ onThemeChange()
 
   <section data-demo="interaction-session">
     <app-type>{{ english ? 'Canceled pointer interactions' : '指针交互取消收尾' }}</app-type>
-    <InteractionSessionDemo />
+    <component :is="english ? InteractionSessionDemoEnglish : InteractionSessionDemo" />
   </section>
 </template>

@@ -18,19 +18,6 @@ Button 的禁用配色按变体区分：彩色实心使用淡化状态背景；t
 
 ### 变体、状态与尺寸
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `variant` | 外观；省略时继承按钮组，否则 outline | 变体、状态与尺寸、自定义颜色 |
-| `size` | 尺寸；省略时继承按钮组，否则 md | 变体、状态与尺寸、五档尺寸 |
-| `status` | 主题色；省略时继承按钮组，否则 default | 变体、状态与尺寸 |
-| `disabled` | 禁用；省略时继承按钮组，显式 false 可覆盖 | 禁用与链接拦截 |
-| `component` | 根标签，链接属性通过 attrs 传入 | 禁用与链接拦截 |
-| `loading` | 加载状态，禁止点击和链接跳转 | 禁用与链接拦截 |
-<!-- demo-config-notes:end -->
-
 选择变体和尺寸，同时对比八种状态色。实心适合主要操作，text 和 outline 适合次要操作；可切换卡片背景，对照透明按钮在不同背景上的表现。 变体、尺寸和背景选项较少，使用按钮式 RadioGroup 直接展示；Form/FormItem 提供标准字段布局，Card 承载背景对照。
 
 ```demo
@@ -61,18 +48,7 @@ Button 的禁用配色按变体区分：彩色实心使用淡化状态背景；t
 
 ### 图标与图文布局
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `status` | 主题色；省略时继承按钮组，否则 default | 图标与图文布局 |
-| `variant` | 外观；省略时继承按钮组，否则 outline | 图标与图文布局 |
-| `size` | 尺寸；省略时继承按钮组，否则 md | 图标与图文布局 |
-| `stacked` | 图标文字纵向排列；省略时继承按钮组 | 图标与图文布局 |
-| `round` | 圆形按钮 | 图标与图文布局 |
-| `block` | 占满可用宽度 | 块级按钮 |
-<!-- demo-config-notes:end -->
+继承最近的 `dir="ltr|rtl"`，支持运行时切换和局部覆盖。图标与内容按阅读顺序排列，stacked 仍由上到下排列，不整体镜像插槽图形。ButtonGroup 的横向排列、拼接边框与首尾圆角由组方向决定，子按钮可以单独设置文字方向；单个按钮保留完整圆角，纵向组保持上下顺序。使用原生 Tab、Enter、Space 操作，普通按钮组不额外接管左右键；禁用和加载规则保持不变。
 
 使用内置图标，切换四种变体和五档尺寸，对比纯图标、横排图文、上下堆叠。堆叠按钮按内容撑高，上下至少保留 8px 内边距。纯图标只传 icon 插槽；round 控制圆形，stacked 控制上下排列。
 
@@ -89,16 +65,6 @@ Button 的禁用配色按变体区分：彩色实心使用淡化状态背景；t
 ## 按钮组
 
 ### 按钮组继承与覆盖
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `status` | 主题色；省略时继承按钮组，否则 default | 按钮组继承与覆盖 |
-| `disabled` | 禁用；省略时继承按钮组，显式 false 可覆盖 | 按钮组继承与覆盖 |
-| `loading` | 加载状态，禁止点击和链接跳转 | 按钮组图文与加载 |
-<!-- demo-config-notes:end -->
 
 切换组尺寸和禁用状态，观察子按钮继承配置。子按钮可独立覆盖状态色，显式 disabled=false 可覆盖组禁用。
 
@@ -128,17 +94,6 @@ Button 的禁用配色按变体区分：彩色实心使用淡化状态背景；t
 
 ### 表单控件尺寸对照
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `size` | 尺寸；省略时继承按钮组，否则 md | 表单控件尺寸对照 |
-| `variant` | 外观；省略时继承按钮组，否则 outline | 表单控件尺寸对照 |
-| `html-type` | 原生按钮类型 | 原生表单、焦点与触摸事件 |
-| `focusable` | 允许 Tab 顺序聚焦；不影响通过代码聚焦 | 原生表单、焦点与触摸事件 |
-<!-- demo-config-notes:end -->
-
 切换五档 size 和三种字段变体，比较 Input、Button、Select、日期时间及其他单行表单控件的高度。Button 在这里固定使用 outline。DatePicker/TimePicker 是面板，此处使用带输入框的 Date/Time 字段。示例同时展示有值、可清空、标签删除与长标签多选；Select/Cascader 设置 tag-nowrap 时保持同档高度，长标签文字省略、删除图标保留；标签行可横向滚动，清空按钮和箭头固定在外侧。被省略的标签正文支持悬停、键盘聚焦或点按查看完整文字，点外部或按 Esc 关闭，不改变选中值。可清空后恢复选中值重复比较。多行文本和允许换行的多选内容按内容撑高。
 
 ```demo
@@ -154,19 +109,6 @@ Button 的禁用配色按变体区分：彩色实心使用淡化状态背景；t
 ## 加载与操作反馈
 
 ### 加载动画、布局与尺寸
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `loading` | 加载状态，禁止点击和链接跳转 | 加载动画、布局与尺寸、加载指示器样式 |
-| `loading-size` | 指示器尺寸；xs/sm/md/lg/xl 对应 12/14/16/18/20px，数字为 px；省略时跟随按钮尺寸，line 模式不适用 | 加载动画、布局与尺寸、加载指示器样式 |
-| `loading-type` | 加载动画；与 Loading 的 type 相同，line 模式不适用 | 加载动画、布局与尺寸 |
-| `loading-mode` | 行内、覆盖或底部进度线；line 只使用 loading-color | 加载动画、布局与尺寸 |
-| `loading-color` | 加载指示器颜色 | 加载指示器样式 |
-| `ripple` | 点击水波 | 水波与阴影反馈 |
-<!-- demo-config-notes:end -->
 
 选择加载布局和指示器尺寸，对比五种动画。点击选择框箭头展开菜单，选择选项后收起。加载时按钮保留文案并阻止重复操作。
 
@@ -193,10 +135,6 @@ Button 的禁用配色按变体区分：彩色实心使用淡化状态背景；t
 ```demo
 ../example/demos/controlled-loading.vue
 ```
-
-## 阅读方向
-
-继承最近的 `dir="ltr|rtl"`，支持运行时切换和局部覆盖。图标与内容按阅读顺序排列，stacked 仍由上到下排列，不整体镜像插槽图形。ButtonGroup 的横向排列、拼接边框与首尾圆角由组方向决定，子按钮可以单独设置文字方向；单个按钮保留完整圆角，纵向组保持上下顺序。使用原生 Tab、Enter、Space 操作，普通按钮组不额外接管左右键；禁用和加载规则保持不变。
 
 ## API
 
@@ -287,7 +225,16 @@ Button 的禁用配色按变体区分：彩色实心使用淡化状态背景；t
 
 ## Types
 
-ButtonProps、ButtonVariant、ButtonLoadingMode、ButtonInstance、ButtonGroupProps、ButtonGroupInstance。
+```ts
+import {
+  Button,
+  ButtonGroup,
+  type ButtonProps,
+  type ButtonInstance,
+  type ButtonGroupProps,
+  type ButtonGroupInstance,
+} from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

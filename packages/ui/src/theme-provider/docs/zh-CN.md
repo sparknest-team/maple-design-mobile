@@ -22,6 +22,12 @@ redirectTo: /zh-CN/themes/
 ../example/demos/local-theme.vue
 ```
 
+## Types
+
+```ts
+import { ThemeProvider, type ThemeProviderProps, type ThemeProviderInstance } from '@maple-design/ui-vue'
+```
+
 ## CSS Variables
 
 <!-- component-css-variables:start -->

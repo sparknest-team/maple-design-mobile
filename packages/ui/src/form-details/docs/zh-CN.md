@@ -8,10 +8,6 @@
 
 同时提供 `help` 和 `extra` 时，错误状态下的输入框关联到当前错误文字或帮助文字，额外说明单独显示。
 
-## 阅读方向
-
-继承来源 dir；错误信息按阅读起点对齐，附加信息按阅读终点对齐，间距随方向切换。
-
 ## 基础示例
 
 ### 基础用法
@@ -23,6 +19,8 @@
 ## 自定义与插槽
 
 ### 自定义辅助信息
+
+继承来源 dir；错误信息按阅读起点对齐，附加信息按阅读终点对齐，间距随方向切换。
 
 ```demo
 ../example/demos/extra-slot.vue
@@ -42,6 +40,12 @@
 | 插槽名 | 说明 | 参数 |
 | --- | --- | --- |
 | `extra-message` | 附加信息 | `-` |
+
+## Types
+
+```ts
+import { FormDetails, type FormDetailsProps, type FormDetailsInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

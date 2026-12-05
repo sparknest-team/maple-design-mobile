@@ -80,12 +80,6 @@
 ../example/demos/loading.vue
 ```
 
-## 使用说明
-
-### 配置说明
-
-表格颜色、间距和边框继承 Maple 主题。
-
 ## API
 
 移动端默认使用原生滚动。传入 virtual-list-props 启用虚拟行。可通过业务控件控制筛选值，首版不展示桌面筛选弹层。
@@ -278,6 +272,26 @@
 列 filterable.triggerProps 中的嵌套 open 等字段可以覆盖筛选浮层状态。需要由业务控制筛选浮层时，应同时管理其打开状态与筛选条件。
 
 ## Types
+
+```ts
+import {
+  Table,
+  Thead,
+  Tbody,
+  Tr,
+  Th,
+  Td,
+  TableColumn,
+  type TableProps,
+  type TableInstance,
+  type TheadInstance,
+  type TbodyInstance,
+  type TrInstance,
+  type ThInstance,
+  type TdInstance,
+  type TableColumnInstance,
+} from '@maple-design/ui-vue'
+```
 
 ### TableData
 

@@ -1,5 +1,7 @@
 <script setup>
+import { demoEnglish } from '@maple-design/cli-vue/demo-language'
 import BasicDemo from './basic.vue'
+import BasicDemoEnglish from './basic.en-US.vue'
 </script>
 
 <template>
@@ -8,5 +10,5 @@ import BasicDemo from './basic.vue'
     <span lang="en-US">Basic examples</span>
   </h2>
 
-  <section data-demo="basic"><BasicDemo /></section>
+  <section data-demo="basic"><component :is="demoEnglish ? BasicDemoEnglish : BasicDemo" /></section>
 </template>

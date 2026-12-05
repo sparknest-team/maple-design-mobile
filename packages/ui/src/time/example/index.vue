@@ -2,6 +2,7 @@
 import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import ControlSizes from '../../field-decorator/example/demos/control-sizes.vue'
+import ControlSizesEnglish from '../../field-decorator/example/demos/control-sizes.en-US.vue'
 import AmPmFormatsDemo from './demos/ampm-formats.vue'
 import BasicUsageDemo from './demos/basic-usage.vue'
 import BoundsDemo from './demos/bounds.vue'
@@ -32,6 +33,7 @@ import ContentFormatComparison from './demos/format-comparison.vue'
 import FormatModelDemo from './demos/format-model.vue'
 import MultipleFieldsDemo from './demos/multiple-fields.vue'
 import GroupedOpenTriggerTargetDemo from './demos/open-trigger-target.vue'
+import GroupedOpenTriggerTargetDemoEnglish from './demos/open-trigger-target.en-US.vue'
 import PanelBehaviorDemo from './demos/panel-behavior.vue'
 import PickerActionsDemo from './demos/picker-actions.vue'
 import PickerBasicDemo from './demos/picker-basic.vue'
@@ -69,7 +71,7 @@ onThemeChange()
 
   <section data-demo="control-sizes">
     <h3>Form controls / 表单控件尺寸对照</h3>
-    <ControlSizes />
+    <component :is="english ? ControlSizesEnglish : ControlSizes" />
   </section>
 
   <section data-demo="field-appearance">
@@ -170,7 +172,7 @@ onThemeChange()
     <h3 class="app-type mobile-demo-case-heading">
       <span lang="zh-CN">复制与编辑</span><span lang="en-US">Copying and editing</span>
     </h3>
-    <GroupedOpenTriggerTargetDemo />
+    <component :is="english ? GroupedOpenTriggerTargetDemoEnglish : GroupedOpenTriggerTargetDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="timepicker">

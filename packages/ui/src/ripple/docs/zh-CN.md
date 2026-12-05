@@ -1,7 +1,5 @@
 # 水波指令
 
-### 介绍
-
 元素点击时生成一个水波扩散的效果。
 
 ## 基础示例
@@ -32,6 +30,8 @@
 
 ### 长时长动效 Token
 
+重复释放不重复排队；禁用／卸载清理所属定时器与直接子波纹，不误删嵌套实例。文档监听绑定挂载时 ownerDocument，跨文档搬迁后重绑不在范围内。Enter／Space 在本宿主触发，仅对应 keyup 或 blur 结束；普通 div 必须自行提供交互语义、键盘能力和可访问名称，v-ripple 本身不提供这些。
+
 ```demo
 ../example/demos/motion-token.vue
 ```
@@ -39,12 +39,6 @@
 ### 样式引入
 
 配置 MapleResolver 的指令解析时会自动引入 `@maple-design/ui-vue/ripple/style`。未使用 resolver、直接注册 Ripple 时，请在应用入口显式引入该样式。指令运行时代码不导入 CSS，以支持服务端包导入。卸载和禁用会取消待执行动画；每个实例独立维护键盘状态。
-
-## 使用说明
-
-### 动效
-
-重复释放不重复排队；禁用／卸载清理所属定时器与直接子波纹，不误删嵌套实例。文档监听绑定挂载时 ownerDocument，跨文档搬迁后重绑不在范围内。Enter／Space 在本宿主触发，仅对应 keyup 或 blur 结束；普通 div 必须自行提供交互语义、键盘能力和可访问名称，v-ripple 本身不提供这些。
 
 ## API
 
@@ -54,6 +48,12 @@
 | --- | --- | --- | --- |
 | `color` | `currentColor` | _string_ | `currentColor` |
 | `disabled` | 是否禁用波纹装饰 | _boolean_ | `false` |
+
+## Types
+
+```ts
+import { Ripple, type RippleInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

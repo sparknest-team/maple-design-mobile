@@ -33,7 +33,7 @@ Use columns to define the headers and data to supply the records.
 ### Fixed columns and header
 
 ```demo
-../example/demos/fixed-column-and-header.vue
+../example/demos/fixed-column-and-header.en-US.vue
 ```
 
 ### Virtual scrolling
@@ -71,7 +71,7 @@ Use columns to define the headers and data to supply the records.
 ### Empty state
 
 ```demo
-../example/demos/empty-state.vue
+../example/demos/empty-state.en-US.vue
 ```
 
 ### Loading
@@ -79,12 +79,6 @@ Use columns to define the headers and data to supply the records.
 ```demo
 ../example/demos/loading.vue
 ```
-
-## Usage notes
-
-### Configuration
-
-Table colors, spacing and borders inherit the Maple theme.
 
 ## API
 
@@ -278,6 +272,26 @@ For `Tr`, `expand`, `empty`, and `checked` describe row state; `rowIndex` and `r
 Nested fields such as open in column filterable.triggerProps can override the filter popup state. Manage both popup visibility and filter conditions when controlling it from the application.
 
 ## Types
+
+```ts
+import {
+  Table,
+  Thead,
+  Tbody,
+  Tr,
+  Th,
+  Td,
+  TableColumn,
+  type TableProps,
+  type TableInstance,
+  type TheadInstance,
+  type TbodyInstance,
+  type TrInstance,
+  type ThInstance,
+  type TdInstance,
+  type TableColumnInstance,
+} from '@maple-design/ui-vue'
+```
 
 ### TableData
 

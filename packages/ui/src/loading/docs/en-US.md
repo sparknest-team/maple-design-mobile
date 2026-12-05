@@ -5,7 +5,7 @@
 ### Basic usage
 
 ```demo
-../example/demos/basic.vue
+../example/demos/basic.en-US.vue
 ```
 
 ### Intro
@@ -16,39 +16,25 @@ Loading component for performing animations when data is loaded.
 
 ### Loading shape, size and color
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `size` | Can be set to `xs` `sm` `md` `lg` `xl`, or a number | Loading shape, size and color |
-| `type` | Can be set to `circle` `wave` `cube` `rect` `disappear` | Loading shape, size and color |
-| `color` | Loading color | Loading shape, size and color |
-<!-- demo-config-notes:end -->
-
 
 Compare the shape, size and color of loading indicators. Container masks and directives remain separate.
 
+The loading-directive mask prevents default click behavior and propagation. Clicking it does not activate Card or ordinary parent click handlers. Normal clicking resumes after loading. It does not disable keyboard access to underlying controls; set those controls’ `disabled` props to block all interaction.
+
 ```demo
-../example/demos/appearance-comparison.vue
+../example/demos/appearance-comparison.en-US.vue
 ```
 
 ## Layout and arrangement
 
 ### Wrap
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
+Content-overlay class: `.mp-loading__content-overlay`.
 
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `tip` | Tip of the loading | Wrap |
-| `loading` | Specify whether loading is active | Wrap |
-<!-- demo-config-notes:end -->
-
+Each directive update replaces the complete configuration; omitted options and boolean `true` use defaults. Changing `fullscreen` while loading moves the overlay between the host and its owner document body. Host children stay in place. Multiple `fullscreen` instances share a counted scroll lock: closing a local instance does not unlock `fullscreen` instances, and the final `fullscreen` instance preserves an existing external lock class.
 
 ```demo
-../example/demos/wrap.vue
+../example/demos/wrap.en-US.vue
 ```
 
 ## Content and presentation
@@ -70,27 +56,16 @@ With `MapleResolver()`, `unplugin-vue-components` resolves `v-mp-loading` automa
 > Wrapper mode applies `opacity: 0.38` to its default-slot content. Because the directive preserves the host DOM, it inserts the built-in Loading VNode and uses an equivalent translucent background overlay instead.
 
 ```demo
-../example/demos/directive.vue
+../example/demos/directive.en-US.vue
 ```
 
-## Usage notes
-
-### Icons and status messages
+## Icons and status messages
 
 A numeric `size` sets the custom indicator container's font size in pixels. Named sizes control built-in animations. Custom icons inherit the `--mp-loading-indicator-size` font size (20px by default): `1em` children scale with it, while SVGs with fixed pixel dimensions keep their own size. Use the `icon` slot for graphics and `tip` or its slot for status text.
 
 Standalone Loading has `role="status"`, `aria-live="polite"` and `aria-atomic="true"`. Without a tip it includes localized visually hidden status text, even when the icon is hidden. Wrapper mode retains `aria-busy`. The directive sets `aria-busy="true"` on the original host and restores its previous value on cleanup, preserving a later external change.
 
 Assistive technology may defer announcements within a busy region. For business start, completion or failure messages, maintain a persistent status region outside the busy region and update its text. The overlay does not disable keyboard interaction. See [WAI-ARIA `aria-busy`](https://www.w3.org/TR/wai-aria-1.2/#aria-busy) and [ARIA22 status messages](https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA22).
-### Configuration
-
-The loading-directive mask prevents default click behavior and propagation. Clicking it does not activate Card or ordinary parent click handlers. Normal clicking resumes after loading. It does not disable keyboard access to underlying controls; set those controls’ `disabled` props to block all interaction.
-
-### Overlay styles
-
-Content-overlay class: `.mp-loading__content-overlay`.
-
-Each directive update replaces the complete configuration; omitted options and boolean `true` use defaults. Changing `fullscreen` while loading moves the overlay between the host and its owner document body. Host children stay in place. Multiple `fullscreen` instances share a counted scroll lock: closing a local instance does not unlock `fullscreen` instances, and the final `fullscreen` instance preserves an existing external lock class.
 
 ## API
 
@@ -115,6 +90,12 @@ Each directive update replaces the complete configuration; omitted options and b
 | `icon` | Custom loading indicator | `-` |
 
 The `icon` slot replaces every built-in `type` animation instead of rendering alongside it. `hide-icon=true` hides all indicators while allowing tip content to remain visible.
+
+## Types
+
+```ts
+import { Loading, type LoadingProps, type LoadingInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

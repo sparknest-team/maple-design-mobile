@@ -11,7 +11,7 @@ Alerts display brief messages for the user without interrupting their use.
 ### Basic usage
 
 ```demo
-../example/demos/basic.vue
+../example/demos/basic.en-US.vue
 ```
 
 ## Appearance and states
@@ -45,74 +45,43 @@ Use this example for the emphasis of informational messages. Adjust variant, sta
 
 ### Title, alignment and banners
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `message` | Content | Title, alignment and banners, Hide Icon, Action |
-| `title` | Title | Title, alignment and banners, Hide Icon, Action |
-| `center` | Whether to center content | Title, alignment and banners |
-| `banner` | Full-width mode without rounded corners | Title, alignment and banners |
-| `show-icon` | Whether to show the left icon | Hide Icon |
-<!-- demo-config-notes:end -->
-
 
 Compare title hierarchy, centered content and page-wide banners. Actions and dismiss behavior have separate examples.
 
 ```demo
-../example/demos/content-comparison.vue
+../example/demos/content-comparison.en-US.vue
 ```
 
 ### Hide Icon
 
 ```demo
-../example/demos/show-icon.vue
+../example/demos/show-icon.en-US.vue
 ```
 
 ### Action
 
 ```demo
-../example/demos/action.vue
+../example/demos/action.en-US.vue
 ```
 
 ### Message
 
 ```demo
-../example/demos/message.vue
+../example/demos/message.en-US.vue
 ```
 
 ## Customization and slots
 
 ### Custom Icon
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `title` | Title | Custom Icon |
-| `message` | Content | Custom Icon |
-<!-- demo-config-notes:end -->
-
 
 ```demo
-../example/demos/custom-icon.vue
+../example/demos/custom-icon.en-US.vue
 ```
 
 ## Interaction and control
 
 ### Dismiss controls and custom icons
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `title` | Title | Dismiss controls and custom icons |
-| `message` | Content | Dismiss controls and custom icons |
-| `closable` | Whether the alert is `closeable` | Dismiss controls and custom icons |
-<!-- demo-config-notes:end -->
 
 
 Operate the default and custom dismiss controls to compare the same dismissal behavior.
@@ -122,12 +91,18 @@ Operate the default and custom dismiss controls to compare the same dismissal be
 
 #### Allow To Close
 
+The close button supports keyboard activation. close fires once; closed fires after the leave transition finishes.
+
 Activate Close with a click, Space or Enter. The close event starts closing; closed follows the leave transition. Unmounting the component in close prevents observing its completed transition. This Demo retains the instance, counts both events, and reopens with a fresh key without changing other Alert instances.
 
 </details>
 
+The close control uses the shared `common.close` locale key and updates reactively with its language scope. The `close-icon` slot replaces only the graphic. Customize `locale.common.close` through Cedar ConfigProvider, or the `'common.close'` message through Maple LocaleProvider.
+
+`elevation` accepts only booleans or numbers. Use `:elevation="4"` for a numeric level; the string `elevation="4"` is outside the public type. Keyboard activation and clicks emit a MouseEvent; `closed` still fires after the leave transition.
+
 ```demo
-../example/demos/dismiss-comparison.vue
+../example/demos/dismiss-comparison.en-US.vue
 ```
 
 ## API
@@ -167,20 +142,12 @@ Activate Close with a click, Space or Enter. The close event starts closing; clo
 ## Types
 
 ```ts
-import type { AlertInstance, AlertProps, AlertStatus, AlertVariant } from 'ui'
+import { Alert, type AlertProps, type AlertInstance } from '@maple-design/ui-vue'
 ```
 
-## Usage notes
-
-
-
-The close button supports keyboard activation. close fires once; closed fires after the leave transition finishes.
-
-### Close labels and elevation types
-
-The close control uses the shared `common.close` locale key and updates reactively with its language scope. The `close-icon` slot replaces only the graphic. Customize `locale.common.close` through Cedar ConfigProvider, or the `'common.close'` message through Maple LocaleProvider.
-
-`elevation` accepts only booleans or numbers. Use `:elevation="4"` for a numeric level; the string `elevation="4"` is outside the public type. Keyboard activation and clicks emit a MouseEvent; `closed` still fires after the leave transition.
+```ts
+import type { AlertInstance, AlertProps, AlertStatus, AlertVariant } from 'ui'
+```
 
 ## CSS Variables
 

@@ -1,72 +1,53 @@
 # Picker
 
-### Intro
-
 Two calling methods, function and component, are provided. It also supports cascade mode and can handle multi-level linkage.
 
 ## Basic examples
 
-### single picker
+### Single column
+
+Columns follow reading order, and selection indicators sit at logical end. Up/Down, wheels, disabled options and data order retain their existing meaning.
 
 ```demo
-../example/demos/single-picker.vue
+../example/demos/en-US/single-picker.vue
 ```
 
 ## Selection modes and options
 
-### multiple picker
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `columns` | Column content | multiple picker、cascade picker、area picker |
-| `cascade` | Whether to enable cascade mode | cascade picker、area picker、columns count |
-<!-- demo-config-notes:end -->
+### Multiple columns
 
 
 ```demo
-../example/demos/multiple-picker.vue
+../example/demos/en-US/multiple-picker.vue
 ```
 
-### cascade picker
+### Cascading columns
 
 ```demo
-../example/demos/cascade-picker.vue
+../example/demos/en-US/cascade-picker.vue
 ```
 
-### area picker
+### Region selection
 
 ```demo
-../example/demos/area-picker.vue
+../example/demos/en-US/area-picker.vue
 ```
 
-### columns count
+### Visible columns
 
 ```demo
-../example/demos/columns-count.vue
+../example/demos/en-US/columns-count.vue
 ```
 
-### value mapping
+### Labels and saved values
 
 ```demo
-../example/demos/value-mapping.vue
+../example/demos/en-US/value-mapping.vue
 ```
 
 ## Interaction and invocation
 
 ### Disabled picker
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `columns` | Column content | Disabled picker, two way binding |
-| `disabled` | Disable option clicks, touch, keyboard selection and confirmation | Disabled picker |
-| `toolbar` | Whether to display the upper toolbar | Disabled picker |
-<!-- demo-config-notes:end -->
 
 
 While disabled, clicks, touch and keyboard input cannot change the selection. Enabling it resumes from the current model value.
@@ -75,445 +56,33 @@ While disabled, clicks, touch and keyboard input cannot change the selection. En
 ../example/demos/en-US/disabled.vue
 ```
 
-### two way binding
-
-```demo
-../example/demos/two-way-binding.vue
-```
-
-### function call
-
-```demo
-../example/demos/function-call.vue
-```
-
-## Function calls
-
-### Single-column selection
-
-The function returns selection information and the final action `state`: `confirm`/`cancel`/`close`.
-
-```html
-<script setup>
-  import { Message, Picker } from '@maple-design/ui-vue'
-
-  async function picker() {
-    const { state, values, indexes, options } = await Picker({
-      columns: [[{ text: 'A' }, { text: 'B' }, { text: 'C' }, { text: 'D' }, { text: 'E' }]],
-      onChange(values, indexes) {
-        Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
-      },
-    })
-  }
-</script>
-
-<template>
-  <mp-button status="primary" block @click="picker">Single column</mp-button>
-</template>
-```
-
-### Multiple-column selection
-
-```html
-<script setup>
-  import { Message, Picker } from '@maple-design/ui-vue'
-
-  async function picker() {
-    const { state, values, indexes, options } = await Picker({
-      columns: [
-        [{ text: 'A' }, { text: 'B' }, { text: 'C' }, { text: 'D' }, { text: 'E' }],
-        [{ text: 'A' }, { text: 'B' }, { text: 'C' }, { text: 'D' }, { text: 'E' }],
-        [{ text: 'A' }, { text: 'B' }, { text: 'C' }, { text: 'D' }, { text: 'E' }],
-      ],
-      onChange(values, indexes) {
-        Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
-      },
-    })
-  }
-</script>
-
-<template>
-  <mp-button status="primary" block @click="picker">Multiple columns</mp-button>
-</template>
-```
-
-### Cascading selection
-
-Enable `cascade` for cascading wheels.
-
-```html
-<script setup>
-  import { Message, Picker } from '@maple-design/ui-vue'
-
-  async function picker() {
-    const { state, values, indexes } = await Picker({
-      cascade: true,
-      columns: [
-        {
-          text: 'Sichuan',
-          children: [
-            {
-              text: 'Chengdu',
-              children: [
-                {
-                  text: 'Wenjiang',
-                },
-                {
-                  text: 'Qingyang',
-                },
-              ],
-            },
-          ],
-        },
-        {
-          text: 'Jiangsu',
-          children: [
-            {
-              text: 'Wuxi',
-              children: [
-                {
-                  text: 'Xinwu',
-                },
-                {
-                  text: 'Binhu',
-                },
-              ],
-            },
-          ],
-        },
-      ],
-      onChange(values, indexes) {
-        Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
-      },
-    })
-  }
-</script>
-
-<template>
-  <mp-button status="primary" block @click="picker">Cascading selection</mp-button>
-</template>
-```
-
-### Region selection
-
-The library provides cascading Chinese province/city/district data ready to use.
-
-```html
-<script setup>
-  import { Message, Picker } from '@maple-design/ui-vue'
-  import columns from '@maple-design/ui-vue/json/area.json'
-
-  async function picker() {
-    const { state, values, indexes } = await Picker({
-      cascade: true,
-      columns,
-      onChange(values, indexes) {
-        Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
-      },
-    })
-  }
-</script>
-
-<template>
-  <mp-button status="primary" block @click="picker">Region selection</mp-button>
-</template>
-```
-
-### Column count
-
-`columnsCount` sets the maximum displayed column count, particularly useful in cascading mode.
-
-```html
-<script setup>
-  import { Message, Picker } from '@maple-design/ui-vue'
-  import columns from '@maple-design/ui-vue/json/area.json'
-
-  async function picker() {
-    const { state, values, indexes } = await Picker({
-      cascade: true,
-      columns,
-      columnsCount: 2,
-      onChange(values, indexes) {
-        Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
-      },
-    })
-  }
-</script>
-
-<template>
-  <mp-button status="primary" block @click="picker">Configure columns</mp-button>
-</template>
-```
-
-### Value mapping
-
-```html
-<script setup>
-  import { Message, Picker } from '@maple-design/ui-vue'
-
-  async function picker() {
-    const { state, values, indexes, options } = await Picker({
-      columns: [
-        [
-          { text: 'A', value: 1 },
-          { text: 'B', value: 2 },
-          { text: 'C', value: 3 },
-          { text: 'D', value: 4 },
-        ],
-        [
-          { text: 'A', value: 1 },
-          { text: 'B', value: 2 },
-          { text: 'C', value: 3 },
-          { text: 'D', value: 4 },
-        ],
-        [
-          { text: 'A', value: 1 },
-          { text: 'B', value: 2 },
-          { text: 'C', value: 3 },
-          { text: 'D', value: 4 },
-        ],
-      ],
-      onChange(values, indexes) {
-        Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
-      },
-    })
-  }
-</script>
-
-<template>
-  <mp-button status="primary" block @click="picker">Value mapping</mp-button>
-</template>
-```
-
-## Component calls
-
-### Single-column selection
-
-```html
-<script setup>
-  import { ref } from 'vue'
-  import { Message } from '@maple-design/ui-vue'
-
-  const columns = ref([[{ text: 'A' }, { text: 'B' }, { text: 'C' }, { text: 'D' }, { text: 'E' }]])
-
-  function handleChange(values, indexes) {
-    Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
-  }
-</script>
-
-<template>
-  <mp-picker :columns="columns" @change="handleChange" />
-</template>
-```
-
-### Multiple-column selection
-
-```html
-<script setup>
-  import { ref } from 'vue'
-  import { Message } from '@maple-design/ui-vue'
-
-  const columns = ref([
-    [{ text: 'A' }, { text: 'B' }, { text: 'C' }, { text: 'D' }, { text: 'E' }],
-    [{ text: 'A' }, { text: 'B' }, { text: 'C' }, { text: 'D' }, { text: 'E' }],
-    [{ text: 'A' }, { text: 'B' }, { text: 'C' }, { text: 'D' }, { text: 'E' }],
-  ])
-
-  function handleChange(values, indexes) {
-    Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
-  }
-</script>
-
-<template>
-  <mp-picker :columns="columns" @change="handleChange" />
-</template>
-```
-
-### Cascading selection
-
-```html
-<script setup>
-  import { ref } from 'vue'
-  import { Message } from '@maple-design/ui-vue'
-
-  const columns = ref([
-    {
-      text: 'Sichuan',
-      children: [
-        {
-          text: 'Chengdu',
-          children: [
-            {
-              text: 'Wenjiang',
-            },
-            {
-              text: 'Qingyang',
-            },
-          ],
-        },
-      ],
-    },
-    {
-      text: 'Jiangsu',
-      children: [
-        {
-          text: 'Wuxi',
-          children: [
-            {
-              text: 'Xinwu',
-            },
-            {
-              text: 'Binhu',
-            },
-          ],
-        },
-      ],
-    },
-  ])
-
-  function handleChange(values, indexes) {
-    Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
-  }
-</script>
-
-<template>
-  <mp-picker cascade :columns="columns" @change="handleChange" />
-</template>
-```
-
-### Region selection
-
-```html
-<script setup>
-  import { ref } from 'vue'
-  import { Message } from '@maple-design/ui-vue'
-  import area from '@maple-design/ui-vue/json/area.json'
-
-  const columns = ref(area)
-
-  function handleChange(values, indexes) {
-    Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
-  }
-</script>
-
-<template>
-  <mp-picker cascade :columns="columns" @change="handleChange" />
-</template>
-```
-
-### Column count
-
-```html
-<script setup>
-  import { ref } from 'vue'
-  import { Message } from '@maple-design/ui-vue'
-  import area from '@maple-design/ui-vue/json/area.json'
-
-  const columns = ref(area)
-
-  function handleChange(values, indexes) {
-    Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
-  }
-</script>
-
-<template>
-  <mp-picker cascade :columns="columns" :columns-count="2" @change="handleChange" />
-</template>
-```
-
-### Mapping values
-
-```html
-<script setup>
-  import { ref } from 'vue'
-  import { Message } from '@maple-design/ui-vue'
-
-  const columns = ref([
-    [
-      { text: 'A', value: 1 },
-      { text: 'B', value: 2 },
-      { text: 'C', value: 3 },
-      { text: 'D', value: 4 },
-    ],
-    [
-      { text: 'A', value: 1 },
-      { text: 'B', value: 2 },
-      { text: 'C', value: 3 },
-      { text: 'D', value: 4 },
-    ],
-    [
-      { text: 'A', value: 1 },
-      { text: 'B', value: 2 },
-      { text: 'C', value: 3 },
-      { text: 'D', value: 4 },
-    ],
-  ])
-
-  function handleChange(values, indexes) {
-    Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
-  }
-</script>
-
-<template>
-  <mp-picker :columns="columns" @change="handleChange" />
-</template>
-```
-
 ### Two-way binding
 
-```html
-<script setup>
-  import { ref } from 'vue'
-  import { Message } from '@maple-design/ui-vue'
-
-  const values = ref(['A', 'B', 'C'])
-  const columns = ref([
-    [{ text: 'A' }, { text: 'B' }, { text: 'C' }, { text: 'D' }, { text: 'E' }],
-    [{ text: 'A' }, { text: 'B' }, { text: 'C' }, { text: 'D' }, { text: 'E' }],
-    [{ text: 'A' }, { text: 'B' }, { text: 'C' }, { text: 'D' }, { text: 'E' }],
-  ])
-
-  function resetValues() {
-    values.value = ['A', 'B', 'C']
-  }
-
-  function handleChange(values, indexes) {
-    Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
-  }
-</script>
-
-<template>
-  <mp-space direction="column" size="lg">
-    <mp-button status="primary" @click="resetValues">values: {{ values }} Reset</mp-button>
-    <mp-picker :columns="columns" v-model="values" @change="handleChange" />
-  </mp-space>
-</template>
+```demo
+../example/demos/en-US/two-way-binding.vue
 ```
 
-## Reading direction
+### Function call
 
-Columns follow reading order, and selection indicators sit at logical end. Up/Down, wheels, disabled options and data order retain their existing meaning.
+Programmatic notification callbacks do not control task completion. Service selection/closing results settle independently of callback errors, and closing completion always releases the owned host. Exceptions still propagate through the caller or Vue error channel; returned Promises do not control loading or closing.
 
-## Usage notes
+```demo
+../example/demos/en-US/function-call.vue
+```
 
-### Keyboard and reduced motion
+## Keyboard and reduced motion
+
 Each interactive column is a Tab-focusable listbox. Arrows move, Home/End reach first/last enabled items, skipping disabled options. aria-selected indicates the current wheel item; selected-values indicates separate checkmarks. Empty/all-disabled columns leave the Tab sequence.
 
 Within FormItem, each wheel column merges the caller’s `aria-describedby` with the current form error. A form error sets each column’s `aria-invalid` to `true`; clearing it restores the caller’s value and description.
 
 Reduced motion commits selection immediately without waiting for transitionend. Preference changes settle pending scrolling; unmount removes listeners.
 
-### Service callbacks
-
-Programmatic notification callbacks do not control task completion. Service selection/closing results settle independently of callback errors, and closing completion always releases the owned host. Exceptions still propagate through the caller or Vue error channel; returned Promises do not control loading or closing.
-
 ## API
 
-### Value and default value
+### Picker Props
 
 Use ordinary `v-model`. `modelValue` is the selected column-values array; `defaultValue` initializes uncontrolled state once without later resets. Explicit binding wins; initialization emits no `update:modelValue`.
-
-### Picker Props
 
 | Prop | Description | Type | Default |
 | ---------------------------- | ------------------------------------------------- | ------------------------------------------------ | -------- |
@@ -575,14 +144,14 @@ Use ordinary `v-model`. `modelValue` is the selected column-values array; `defau
 | `defaultValue` | Initial uncontrolled service values | `(string \| number)[]` | `[]` |
 | `popupContainer` | Service container following the shared popup-container protocol; false renders in place | `string \| HTMLElement \| false` | `body` |
 
-### PickerColumnOption Methods
+### Picker Methods
 
 | Method | Description | Arguments | Returns |
 | --------- | ------------------------------- | ---- | ------ |
 | `confirm` | Stop scrolling immediately and emit confirm | `-` | `-` |
 | `cancel` | Stop scrolling immediately and emit cancel | `-` | `-` |
 
-### PickerColumnOption Events
+### Picker Events
 
 | Event | Description | Arguments |
 | ------------ | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -598,7 +167,7 @@ Use ordinary `v-model`. `modelValue` is the selected column-values array; `defau
 | `closed` | Dynamic popup closing transition completes | `()` |
 | `click-overlay` | Dynamic popup overlay click | `(event: MouseEvent)` |
 
-### PickerColumnOption Slots
+### Picker Slots
 
 | Slot | Description | Prop |
 | --------- | ------------ | ---- |
@@ -626,6 +195,10 @@ import { Picker, type PickerOptions, type PickerColumnOption,
 ```
 
 ## Types
+
+```ts
+import { Picker, type PickerProps, type PickerInstance } from '@maple-design/ui-vue'
+```
 
 ### PickerColumnOption
 

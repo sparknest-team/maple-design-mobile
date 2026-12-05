@@ -2,7 +2,9 @@
 import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import ComponentCallDemo from './demos/component-call.vue'
+import ComponentCallDemoEn from './demos/en-US/component-call.vue'
 import FunctionCallDemo from './demos/function-call.vue'
+import FunctionCallDemoEn from './demos/en-US/function-call.vue'
 
 onThemeChange()
 </script>
@@ -15,7 +17,7 @@ onThemeChange()
 
   <section data-demo="function-call">
     <app-type>{{ english ? 'Function Call' : '函数调用' }}</app-type>
-    <FunctionCallDemo />
+    <component :is="english ? FunctionCallDemoEn : FunctionCallDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="declarative-usage-and-state">
@@ -25,6 +27,6 @@ onThemeChange()
 
   <section data-demo="component-call">
     <app-type>{{ english ? 'Component Call' : '组件调用' }}</app-type>
-    <ComponentCallDemo />
+    <component :is="english ? ComponentCallDemoEn : ComponentCallDemo" />
   </section>
 </template>

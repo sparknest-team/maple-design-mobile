@@ -179,6 +179,10 @@ ThemeProvider.setPropsDefaults({ theme: 'light', tag: 'section', styleVars: () =
 
 ## Types
 
+```ts
+import { Themes } from '@maple-design/ui-vue'
+```
+
 导出 ThemeProvider、themeProviderProps、ThemeProviderProps、ThemeProviderInstance、ThemeProviderDefaults、ThemeProviderTheme、ThemeProviderMode、StyleVarName、StyleVars。变量支持完整 --mp- 名称及库前缀驼峰名称；值为 CSS 字符串，尺寸需要单位。
 
 ## CSS Variables

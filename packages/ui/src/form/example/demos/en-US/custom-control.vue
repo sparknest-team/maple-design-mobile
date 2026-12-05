@@ -1,6 +1,66 @@
 <script setup>
-import { reactive, ref } from 'vue'
-import MpCustomFormComponent from '../../CustomFormComponent.vue'
+import { reactive, ref, computed, defineComponent, h } from 'vue'
+import { Button, Form, useFormErrorDescription } from '@maple-design/ui-vue'
+import { IconCheckboxMarkedCircleFill, IconCloseCircleFill } from '@maple-design/icons-vue'
+
+const MpCustomFormComponent = defineComponent({
+  props: {
+    modelValue: Boolean,
+    disabled: { type: Boolean, default: undefined },
+    readonly: { type: Boolean, default: undefined },
+  },
+  emits: ['update:modelValue'],
+  setup(props, { attrs, emit, slots }) {
+    const { describe } = useFormErrorDescription()
+    const { mergedDisabled, mergedReadonly, mergedError, eventHandlers } = Form.useFormItem({
+      disabled: computed(() => props.disabled),
+      readonly: computed(() => props.readonly),
+    })
+    function toggle(event) {
+      if (mergedDisabled.value || mergedReadonly.value) {
+        return
+      }
+      emit('update:modelValue', !props.modelValue)
+      eventHandlers.value.onChange?.(event)
+    }
+    return () =>
+      h(
+        'div',
+        {
+          class: [
+            'mp-custom-form-component',
+            {
+              'mp-custom-form-component--disabled': mergedDisabled.value || mergedReadonly.value,
+              'mp-custom-form-component--error': mergedError.value,
+            },
+          ],
+        },
+        [
+          h(
+            Button,
+            {
+              htmlType: 'button',
+              role: 'checkbox',
+              class: 'mp-custom-form-component__container',
+              'aria-checked': props.modelValue,
+              'aria-readonly': mergedReadonly.value,
+              'aria-describedby': describe(attrs['aria-describedby']),
+              disabled: mergedDisabled.value,
+              onClick: toggle,
+              onFocus: eventHandlers.value.onFocus,
+              onBlur: eventHandlers.value.onBlur,
+            },
+            () => [
+              h(props.modelValue ? IconCheckboxMarkedCircleFill : IconCloseCircleFill, {
+                class: 'mp-custom-form-component__icon',
+              }),
+              slots.default?.(),
+            ],
+          ),
+        ],
+      )
+  },
+})
 
 const formData = reactive({ confirmed: false })
 const form = ref(null)
@@ -30,3 +90,39 @@ const readonly = ref(false)
   </mp-space>
   <p role="status">Confirmed: {{ formData.confirmed }}</p>
 </template>
+
+<style scoped lang="less">
+.mp-custom-form-component {
+  cursor: pointer;
+
+  &__container {
+    display: flex;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: inherit;
+
+    &:focus-visible {
+      outline: 2px solid var(--mp-color-primary);
+      outline-offset: 3px;
+    }
+  }
+
+  &__icon {
+    margin-right: 6px;
+    font-size: 24px;
+  }
+
+  &--disabled {
+    color: var(--mp-color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  &--error {
+    color: var(--mp-color-danger);
+  }
+}
+</style>

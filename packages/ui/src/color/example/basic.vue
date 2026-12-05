@@ -1,4 +1,5 @@
 <script setup>
+import '@maple-design/ui-vue/utilities/style'
 const status = ['primary', 'success', 'warning', 'danger', 'info']
 const levels = [1, 2, 3, 4]
 </script>
@@ -51,7 +52,4 @@ const levels = [1, 2, 3, 4]
   </div>
 </template>
 
-<style lang="less">
-@import '../../style/theme/css-variables.less';
-@import '../../utilities/style/utilities.less';
-</style>
+<style lang="less"></style>

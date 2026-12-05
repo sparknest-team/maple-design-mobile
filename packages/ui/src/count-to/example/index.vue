@@ -4,10 +4,15 @@ import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import BasicUsageDemo from './demos/basic-usage.vue'
 import CustomStyleDemo from './demos/custom-style.vue'
 import DecimalFloorDemo from './demos/decimal-floor.vue'
+import DecimalFloorDemoEnglish from './demos/decimal-floor.en-US.vue'
 import EasingReplayDemo from './demos/easing-replay.vue'
+import EasingReplayDemoEnglish from './demos/easing-replay.en-US.vue'
 import ManualControlDemo from './demos/manual-control.vue'
+import ManualControlDemoEnglish from './demos/manual-control.en-US.vue'
 import ContentNumberFormatComparison from './demos/number-format-comparison.vue'
+import ContentNumberFormatComparisonEnglish from './demos/number-format-comparison.en-US.vue'
 import ZeroDurationDemo from './demos/zero-duration.vue'
+import ZeroDurationDemoEnglish from './demos/zero-duration.en-US.vue'
 
 onThemeChange()
 </script>
@@ -32,7 +37,7 @@ onThemeChange()
     <h3 class="mobile-demo-case-heading">
       <span lang="zh-CN">精度、时长与动画曲线</span><span lang="en-US">Precision, duration and easing</span>
     </h3>
-    <ContentNumberFormatComparison />
+    <component :is="english ? ContentNumberFormatComparisonEnglish : ContentNumberFormatComparison" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="customization-and-slots">
@@ -52,7 +57,7 @@ onThemeChange()
 
   <section data-demo="manual-control">
     <app-type>{{ english ? 'Manual Control' : '手动控制' }}</app-type>
-    <ManualControlDemo />
+    <component :is="english ? ManualControlDemoEnglish : ManualControlDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="numeric-and-animation-boundaries">
@@ -62,16 +67,16 @@ onThemeChange()
 
   <section data-demo="decimal-floor">
     <app-type>{{ english ? 'Scientific notation and decimal floor' : '科学计数与十进制取整' }}</app-type>
-    <DecimalFloorDemo />
+    <component :is="english ? DecimalFloorDemoEnglish : DecimalFloorDemo" />
   </section>
 
   <section data-demo="zero-duration">
     <app-type>{{ english ? 'Zero duration and replay' : '零时长与重新播放' }}</app-type>
-    <ZeroDurationDemo />
+    <component :is="english ? ZeroDurationDemoEnglish : ZeroDurationDemo" />
   </section>
 
   <section data-demo="easing-replay">
     <app-type>{{ english ? 'Change easing and replay' : '更换曲线与重播' }}</app-type>
-    <EasingReplayDemo />
+    <component :is="english ? EasingReplayDemoEnglish : EasingReplayDemo" />
   </section>
 </template>

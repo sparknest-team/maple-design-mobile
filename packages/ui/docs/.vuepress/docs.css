@@ -91,31 +91,36 @@ body {
   max-width: min(100%, var(--content-width));
 }
 
-#markdown-content > :is(p, ul, ol, table) code:not(pre code) {
+#markdown-content > :is(p, ul, ol, table) code:not(pre code),
+#markdown-content .token-reference-table > table code {
   color: var(--vp-c-accent);
   background: transparent;
   font-size: 0.85em;
 }
 
-#markdown-content > table {
+#markdown-content > table,
+#markdown-content .token-reference-table > table {
   display: table;
   width: 100%;
   margin: 0;
   border-collapse: collapse;
 }
 
-#markdown-content > table tr {
+#markdown-content > table tr,
+#markdown-content .token-reference-table > table tr {
   border: 0;
   background: transparent;
   transition: none;
 }
 
-#markdown-content > table :is(th, td) {
+#markdown-content > table :is(th, td),
+#markdown-content .token-reference-table > table :is(th, td) {
   padding: 0.6em 1em;
   border: 1px solid var(--mp-sys-color-border-strong);
 }
 
-#markdown-content > table code {
+#markdown-content > table code,
+#markdown-content .token-reference-table > table code {
   padding: 0.1rem 0.4rem;
   line-height: 28px;
 }

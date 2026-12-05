@@ -14,6 +14,8 @@
 
 ### 弹出位置
 
+通过 `safe-area-inset-left`、`safe-area-inset-right` 为左右两侧增加安全区留白，默认均为 `false`。宿主边距与嵌套容器的用法见 [SafeArea](/zh-CN/safe-area/)。
+
 ```demo
 ../example/demos/popup-position.vue
 ```
@@ -57,9 +59,7 @@
 ../example/demos/loading.vue
 ```
 
-## 使用说明
-
-### 焦点管理
+## 焦点管理
 
 内置 fade、center 缩放与四方向 pop 和内容／遮罩基础过渡消费 duration／timing-function 两项 Token，默认仍为 250ms／ease。要整层统一覆写，设置在 Teleport 后实际共同祖先或 popup-container 宿主；style 仅覆盖内容，overlay-style 仅覆盖遮罩。使用有效、非负 CSS 时间。prefers-reduced-motion: reduce 优先关闭内置过渡及起始位移／缩放；自定义动画由业务适配。
 
@@ -67,11 +67,7 @@ unmount-on-close=true 时关闭途中保留内容，完成回调后卸载；关�
 
 打开时焦点进入实际 dialog 面板，Tab/Shift+Tab 在可用控件间循环，跳过隐藏和禁用项。嵌套弹层由最上层接管；关闭后回到打开它的控件。应用必须保留触发器节点；内部焦点根标记不应由业务覆盖。
 
-### 横屏安全区
-
-通过 `safe-area-inset-left`、`safe-area-inset-right` 为左右两侧增加安全区留白，默认均为 `false`。宿主边距与嵌套容器的用法见 [SafeArea](/zh-CN/safe-area/)。
-
-### 从头部下拉关闭
+## 从头部下拉关闭
 
 底部弹层设置 `swipe-to-close`，在可拖动标题区域添加 `data-popup-swipe-handle`。默认关闭；其他 placement 不触发。`swipe-threshold` 默认 40，单位为布局 CSS px（父级缩放时也保持一致）。手势结束前最后的移动方向为向下，且位移达到阈值才请求 `update:open(false)` 并发出 `swipe-close(PointerEvent)`。位移不足、横向手势、pointercancel、按钮/输入框和正文滚动不会关闭；受控父级拒绝时弹层保留并回到原位。已有 Esc、遮罩、关闭按钮继续可用。
 
@@ -85,8 +81,7 @@ unmount-on-close=true 时关闭途中保留内容，完成回调后卸载；关�
 ```
 
 Maple 字段编辑弹层默认从标题空白处下拉取消草稿；异步确认 pending 时禁用手势。ActionSheet 可以显式设置 swipe-to-close / swipe-threshold，默认标题已标记；自定义 title 插槽需自行标记拖动区域。
-# 异步关闭拦截
-
+## 异步关闭拦截
 
 关闭原因包括 `overlay`、`escape`、`route`、`swipe`、`close`、`api`、`model`。默认插槽提供 `{ close, pending }`，关闭按钮应调用 `close('close', event)`；实例 `close()` 使用 `api`，`requestClose(reason, event)` 可指定原因并返回 `Promise<boolean>`。外部将 `open` 设为 `false` 使用 `model`，拒绝后会发送 `update:open(true)`，受控父组件应正常接收该事件。只有启用对应关闭能力的入口会发起请求。
 
@@ -157,6 +152,12 @@ Popup 的 close()/requestClose() 和外部 open=false 会经过守卫；两端 D
 | `pending` | `boolean` | 当前手动加载或守卫等待状态 |
 
 `placement` 描述弹层相对容器的位置；`dir` 控制阅读方向。`route-change` 不是生命周期事件，需关闭时显式开启 `close-on-route-change`。
+
+## Types
+
+```ts
+import { Popup, type PopupProps, type PopupInstance } from '@maple-design/ui-vue'
+```
 
 ## 关闭守卫
 

@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { demoEnglish } from '@maple-design/cli-vue/demo-language'
 import AffectedComponents from './demos/affected-components.vue'
 import AppForm from './demos/app-form.vue'
+import AppFormEnglish from './demos/app-form.en-US.vue'
 import Basic from './demos/basic.vue'
 </script>
 
@@ -19,7 +21,7 @@ import Basic from './demos/basic.vue'
     <span lang="en-US">Page and component composition</span>
   </h2>
 
-  <section data-demo="app-form"><AppForm /></section>
+  <section data-demo="app-form"><component :is="demoEnglish ? AppFormEnglish : AppForm" /></section>
 
   <section data-demo="affected-components"><AffectedComponents /></section>
 </template>

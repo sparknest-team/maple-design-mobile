@@ -1,0 +1,99 @@
+<script setup lang="ts">
+import { proxyRefs as demoProxyRefs, ref } from 'vue'
+import { Message } from '@maple-design/ui-vue'
+
+const scene1 = demoProxyRefs(
+  (() => {
+    const changeEvent = ref(0)
+
+    function handleChange(active: number | string) {
+      Message.info(`changed to ${active}`)
+    }
+    return { changeEvent, handleChange }
+  })(),
+)
+
+const scene2 = demoProxyRefs(
+  (() => {
+    const clickEvent = ref(0)
+
+    function handleClick(active: number | string) {
+      Message.success(`clicked ${active}`)
+    }
+    return { clickEvent, handleClick }
+  })(),
+)
+</script>
+
+<template>
+  <div class="demo-comparison">
+    <section class="demo-comparison-case demo-comparison-case--1" data-comparison-scene="change-event">
+      <h4>Change Event</h4>
+      <mp-tab-bar v-model="scene1.changeEvent" @change="scene1.handleChange">
+        <mp-tab-bar-item label="Home">
+          <template #icon
+            ><mp-icon :size="22"><m-icon-home-fill /></mp-icon
+          ></template>
+        </mp-tab-bar-item>
+        <mp-tab-bar-item label="Discover">
+          <template #icon
+            ><mp-icon :size="22"><m-icon-search /></mp-icon
+          ></template>
+        </mp-tab-bar-item>
+        <mp-tab-bar-item label="Favorite">
+          <template #icon
+            ><mp-icon :size="22"><m-icon-heart-fill /></mp-icon
+          ></template>
+        </mp-tab-bar-item>
+        <mp-tab-bar-item label="Profile">
+          <template #icon
+            ><mp-icon :size="22"><m-icon-user-circle-fill /></mp-icon
+          ></template>
+        </mp-tab-bar-item>
+      </mp-tab-bar>
+    </section>
+
+    <section class="demo-comparison-case demo-comparison-case--2" data-comparison-scene="click-event">
+      <h4>Click Event</h4>
+      <mp-tab-bar v-model="scene2.clickEvent">
+        <mp-tab-bar-item label="Home" @click="scene2.handleClick">
+          <template #icon
+            ><mp-icon :size="22"><m-icon-home-fill /></mp-icon
+          ></template>
+        </mp-tab-bar-item>
+        <mp-tab-bar-item label="Discover" @click="scene2.handleClick">
+          <template #icon
+            ><mp-icon :size="22"><m-icon-search /></mp-icon
+          ></template>
+        </mp-tab-bar-item>
+        <mp-tab-bar-item label="Favorite" @click="scene2.handleClick">
+          <template #icon
+            ><mp-icon :size="22"><m-icon-heart-fill /></mp-icon
+          ></template>
+        </mp-tab-bar-item>
+        <mp-tab-bar-item label="Profile" @click="scene2.handleClick">
+          <template #icon
+            ><mp-icon :size="22"><m-icon-user-circle-fill /></mp-icon
+          ></template>
+        </mp-tab-bar-item>
+      </mp-tab-bar>
+    </section>
+  </div>
+</template>
+
+<style scoped lang="less">
+.demo-comparison {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+  max-width: 100%;
+}
+.demo-comparison-case {
+  min-width: 0;
+  max-width: 100%;
+}
+.demo-comparison-case > h4 {
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+</style>

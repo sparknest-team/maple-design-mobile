@@ -24,15 +24,6 @@ Countdown 的 RAF 刷新业务剩余时间，不是视觉插值；CSS duration�
 
 ### 嵌入 Statistic
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `time` | 倒计时时长（ms） | 嵌入 Statistic、时间格式与自定义内容 |
-| `format` | 时间格式 | 嵌入 Statistic、时间格式与自定义内容 |
-<!-- demo-config-notes:end -->
-
 未传入 `value` 时，Statistic 可用默认插槽嵌入 Countdown。
 
 ```demo
@@ -68,17 +59,9 @@ Countdown 的 RAF 刷新业务剩余时间，不是视觉插值；CSS duration�
 
 ### 手动控制
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `time` | 倒计时时长（ms） | 手动控制 |
-| `auto-start` | 是否自动开始倒计时 | 手动控制 |
-| `format` | 时间格式 | 手动控制 |
-<!-- demo-config-notes:end -->
-
 设置 `auto-start` 为 `false`，通过 `start`、`pause`、`reset` 控制。倒计时结束时触发 `end`。
+
+暂停后仍可切换显示格式。再次倒计时可调用 reset，每轮结束只通知一次。
 
 ```demo
 ../example/demos/manual-control.vue
@@ -141,11 +124,11 @@ Countdown 的 RAF 刷新业务剩余时间，不是视觉插值；CSS duration�
 | `pause` | 暂停倒计时 | `-` | `-` |
 | `reset` | 重设倒计时，若 `auto-start` 为 `true`，重设后会自动开始倒计时 | `-` | `-` |
 
-## 使用说明
+## Types
 
-
-
-SSR 输出初始格式化时间。暂停时修改 format 会更新显示；结束事件每轮只触发一次，reset 后可开始新一轮；卸载清理动画帧。
+```ts
+import { Countdown, type CountdownProps, type CountdownInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

@@ -16,17 +16,9 @@
 
 ### 加载图形、尺寸与颜色
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `size` | loading 的大小，可选值为 `xs` `sm` `md` `lg` `xl`，也支持数字 | 加载图形、尺寸与颜色 |
-| `type` | loading 的类型，可选值为 `circle` `wave` `cube` `rect` `disappear` | 加载图形、尺寸与颜色 |
-| `color` | loading 的颜色 | 加载图形、尺寸与颜色 |
-<!-- demo-config-notes:end -->
-
 对比相同加载状态的图形、尺寸和颜色；容器遮罩与指令用法保持独立。
+
+加载指令的遮罩会阻止点击默认行为和冒泡，点击遮罩不会触发 Card 或父级的普通 `@click`；关闭加载后恢复正常点击。遮罩不会禁用底层控件的键盘操作，如需完全禁止操作，请同时设置控件的 `disabled`。
 
 ```demo
 ../example/demos/appearance-comparison.vue
@@ -36,14 +28,9 @@
 
 ### 包裹内容
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
+内容覆盖层类名：`.mp-loading__content-overlay`。
 
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `tip` | loading 的提示文字 | 包裹内容 |
-| `loading` | 存在内容时 loading 是否显示 | 包裹内容 |
-<!-- demo-config-notes:end -->
+指令每次更新都替换完整配置，省略的选项以及布尔值 `true` 使用默认值。加载中修改 `fullscreen` 会在宿主与所属文档的 body 之间迁移遮罩，宿主内容保持原位。多个全屏实例按数量持有滚动锁：关闭局部实例不会解除全屏锁，最后一个全屏实例结束时保留外部原有的锁类。
 
 ```demo
 ../example/demos/wrap.vue
@@ -71,24 +58,13 @@
 ../example/demos/directive.vue
 ```
 
-## 使用说明
-
-### 图标与状态提示
+## 图标与状态提示
 
 数字 `size` 为自定义指示器容器设置像素字号。枚举尺寸控制内置动画；自定义图标默认继承 `--mp-loading-indicator-size`（20px）字号，使用 `1em` 的子图标随字号缩放，固定像素尺寸的 SVG 仍由自身样式决定。`icon` 插槽负责图形，状态文案使用 `tip` 或 `tip` 插槽。
 
 独立 Loading 使用 `role="status"`、`aria-live="polite"` 和 `aria-atomic="true"`；未提供提示时，包含本地化的隐藏状态文字，隐藏图标不会移除文字。包裹模式保留 `aria-busy`，指令会给原宿主设置 `aria-busy="true"`，结束时恢复原值；若业务已修改该值，则保留业务的新值。
 
 `aria-busy` 可能推迟区域内的状态播报。需要报告业务开始、完成或失败时，应在等待区域外维护持续存在的状态区域并更新文案；加载遮罩本身不会禁用键盘操作。参见 [WAI-ARIA aria-busy](https://www.w3.org/TR/wai-aria-1.2/#aria-busy) 和 [ARIA22 状态消息](https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA22)。
-### 配置说明
-
-加载指令的遮罩会阻止点击默认行为和冒泡，点击遮罩不会触发 Card 或父级的普通 `@click`；关闭加载后恢复正常点击。遮罩不会禁用底层控件的键盘操作，如需完全禁止操作，请同时设置控件的 `disabled`。
-
-### 覆盖层样式
-
-内容覆盖层类名：`.mp-loading__content-overlay`。
-
-指令每次更新都替换完整配置，省略的选项以及布尔值 `true` 使用默认值。加载中修改 `fullscreen` 会在宿主与所属文档的 body 之间迁移遮罩，宿主内容保持原位。多个全屏实例按数量持有滚动锁：关闭局部实例不会解除全屏锁，最后一个全屏实例结束时保留外部原有的锁类。
 
 ## API
 
@@ -113,6 +89,12 @@
 | `icon`    | 自定义加载指示器     | `-`  |
 
 `icon` 插槽替换全部内置 `type` 动画，不会与内置动画同时显示。`hide-icon=true` 隐藏所有指示器，提示内容仍可显示。
+
+## Types
+
+```ts
+import { Loading, type LoadingProps, type LoadingInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

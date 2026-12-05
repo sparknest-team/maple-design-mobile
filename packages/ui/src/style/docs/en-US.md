@@ -1,7 +1,5 @@
 # Elevation
 
-### Intro
-
 Shadow elevation levels (`mp-elevation--0` … `mp-elevation--24`) for dimensional surfaces, included in the full Maple stylesheet.  
 Cedar counterpart: `c-elevation--0` … `--24` (ships with box-shadow tools).
 

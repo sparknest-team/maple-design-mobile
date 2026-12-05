@@ -1,7 +1,5 @@
 # 结果
 
-### 介绍
-
 用于向用户展示结果。
 
 ## 基础示例
@@ -17,16 +15,6 @@ Next status 循环六种本地结果状态并更新标题/图形，Reset status 
 ## 内容与展示
 
 ### 状态
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `status` | info / success / warning / danger / question / empty / 403 / 404 / 500 | 状态 |
-| `title` | 标题 | 状态 |
-| `subtitle` | 描述 | 状态 |
-<!-- demo-config-notes:end -->
 
 结果状态支持 `info`、`success`、`warning`、`danger`、`question`、`empty`、`403`、`404` 和 `500`。内置图形的入场动画受 `animation` 和系统减少动态效果设置控制。自定义 `icon` 插槽替代内置图形，插槽收到归一化的 `size`，其大小和动画由插槽内容控制。
 
@@ -55,6 +43,12 @@ Next status 循环六种本地结果状态并更新标题/图形，Reset status 
 | `subtitle`      | 自定义描述   | `-`  |
 | `extra`            | 自定义操作区 | `-` |
 | `default`          | 附加结果详情 | `-` |
+
+## Types
+
+```ts
+import { Result, type ResultProps, type ResultInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

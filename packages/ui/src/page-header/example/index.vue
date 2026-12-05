@@ -2,8 +2,11 @@
 import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import BasicUsageDemo from './demos/basic-usage.vue'
+import BasicUsageDemoEnglish from './demos/basic-usage.en-US.vue'
 import CompleteDemo from './demos/complete.vue'
+import CompleteDemoEnglish from './demos/complete.en-US.vue'
 import ContentSurfaceComparison from './demos/surface-comparison.vue'
+import ContentSurfaceComparisonEnglish from './demos/surface-comparison.en-US.vue'
 
 onThemeChange()
 </script>
@@ -16,7 +19,7 @@ onThemeChange()
 
   <section data-demo="basic-usage">
     <app-type>{{ english ? 'Basic usage' : '基础用法' }}</app-type>
-    <BasicUsageDemo />
+    <component :is="english ? BasicUsageDemoEnglish : BasicUsageDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="content-and-presentation">
@@ -28,11 +31,11 @@ onThemeChange()
     <h3 class="mobile-demo-case-heading">
       <span lang="zh-CN">面包屑与透明表面</span><span lang="en-US">Breadcrumbs and transparent surfaces</span>
     </h3>
-    <ContentSurfaceComparison />
+    <component :is="english ? ContentSurfaceComparisonEnglish : ContentSurfaceComparison" />
   </section>
 
   <section data-demo="complete">
     <app-type>{{ english ? 'Complete structure' : '完整结构' }}</app-type>
-    <CompleteDemo />
+    <component :is="english ? CompleteDemoEnglish : CompleteDemo" />
   </section>
 </template>

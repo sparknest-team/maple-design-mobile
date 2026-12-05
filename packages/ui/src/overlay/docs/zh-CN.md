@@ -1,7 +1,5 @@
 # 背景层
 
-### 介绍
-
 创建一个背景层，用于强调特定的页面元素。
 
 ## 基础示例
@@ -29,12 +27,6 @@
 ```demo
 ../example/demos/click-event.vue
 ```
-
-## 使用说明
-
-### 配置说明
-
-以下为实际 :root 默认值。业务定制优先使用组件变量；内部定位变量不属于公开 API。
 
 ## API
 
@@ -68,6 +60,12 @@
 | 插槽名    | 说明       | 参数 |
 | --------- | ---------- | ---- |
 | `default` | 背景层内容 | `-`  |
+
+## Types
+
+```ts
+import { Overlay, type OverlayProps, type OverlayInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

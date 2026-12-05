@@ -30,7 +30,7 @@ Choose portrait, landscape, asymmetric Duo simulations or zero insets. Inspect a
 The page consumes top/left/right; the footer consumes bottom once. Measurements show real padding, including normal popup content spacing. Additional form, upload and date controls appear under More form options. This complete fixture currently uses Chinese labels.
 
 ```demo
-../example/demos/app-form.vue
+../example/demos/app-form.en-US.vue
 ```
 
 ### Component integration
@@ -135,6 +135,10 @@ Default slot is content; no new events.
 `SafeArea.setInsets(insets, target?)`: insets is SafeAreaInsets or null; target defaults to document.documentElement. Replaces four-edge overrides while retaining other target CSS, without registering native listeners. Safely returns during SSR without document. Component insets can render in SSR without writing request data into global modules. Values must be finite/nonnegative or throw TypeError; DOM stays unchanged until every value validates.
 
 ## Types
+
+```ts
+import { SafeArea, type SafeAreaProps, type SafeAreaInstance } from '@maple-design/ui-vue'
+```
 
 ```ts
 import SafeArea from '@maple-design/ui-vue/safe-area'

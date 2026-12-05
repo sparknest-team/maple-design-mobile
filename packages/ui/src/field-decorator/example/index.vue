@@ -1,6 +1,9 @@
 <script setup>
+import { demoEnglish } from '@maple-design/cli-vue/demo-language'
 import ControlSizes from './demos/control-sizes.vue'
+import ControlSizesEnglish from './demos/control-sizes.en-US.vue'
 import SharedLoadingDemo from './demos/loading.vue'
+import SharedLoadingDemoEnglish from './demos/loading.en-US.vue'
 </script>
 <template>
   <h2 class="mobile-demo-group-heading" data-demo-group="basic-examples" data-demo-component="field-decorator">
@@ -10,7 +13,7 @@ import SharedLoadingDemo from './demos/loading.vue'
 
   <section data-demo="control-sizes">
     <h3>Form controls / 表单控件尺寸对照</h3>
-    <ControlSizes />
+    <component :is="demoEnglish ? ControlSizesEnglish : ControlSizes" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="loading-and-waiting">
@@ -20,6 +23,6 @@ import SharedLoadingDemo from './demos/loading.vue'
 
   <section data-demo="shared-loading">
     <h3>共享字段加载 / Shared field loading</h3>
-    <SharedLoadingDemo />
+    <component :is="demoEnglish ? SharedLoadingDemoEnglish : SharedLoadingDemo" />
   </section>
 </template>

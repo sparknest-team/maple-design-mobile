@@ -3,6 +3,7 @@ import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import PickerFieldsDemo from '../../time/example/demos/time-fields.vue'
 import BasicUsageDemo from './demos/basic-usage.vue'
+import BasicUsageDemoEnglish from './demos/basic-usage.en-US.vue'
 import BoundsDemo from './demos/bounds.vue'
 import DefaultStateDemo from './demos/default-state.vue'
 import EnBoundsDemo from './demos/en-US/bounds.vue'
@@ -22,15 +23,18 @@ import ContentFormatComparison from './demos/format-comparison.vue'
 import FormatModelDemo from './demos/format-model.vue'
 import NextDayDemo from './demos/next-day.vue'
 import GroupedOpenTriggerTargetDemo from './demos/open-trigger-target.vue'
+import GroupedOpenTriggerTargetDemoEnglish from './demos/open-trigger-target.en-US.vue'
 import PanelBehaviorDemo from './demos/panel-behavior.vue'
 import PickerSecondsDemo from './demos/picker-seconds.vue'
 import SelectionEventsDemo from './demos/selection-events.vue'
 import SeparatorDemo from './demos/separator.vue'
+import SeparatorDemoEnglish from './demos/separator.en-US.vue'
 import OrganizedStateLab from './demos/state-lab.vue'
 import StepDemo from './demos/step.vue'
 import TextEntryDemo from './demos/text-entry.vue'
 import WheelLimitsDemo from './demos/wheel-limits.vue'
 import WithFormItemDemo from './demos/with-form-item.vue'
+import WithFormItemDemoEnglish from './demos/with-form-item.en-US.vue'
 
 import GroupedRange from './demos/range-grouping.vue'
 import EnGroupedRange from './demos/en-US/range-grouping.vue'
@@ -46,7 +50,7 @@ onThemeChange()
 
   <section data-demo="basic-usage">
     <app-type>{{ english ? 'Basic Usage' : '基本使用' }}</app-type>
-    <BasicUsageDemo />
+    <component :is="english ? BasicUsageDemoEnglish : BasicUsageDemo" />
   </section>
 
   <section data-demo="range-grouping">
@@ -80,7 +84,7 @@ onThemeChange()
 
   <section data-demo="separator">
     <app-type>{{ english ? 'separator' : '自定义分隔符' }}</app-type>
-    <SeparatorDemo />
+    <component :is="english ? SeparatorDemoEnglish : SeparatorDemo" />
   </section>
 
   <section data-demo="next-day">
@@ -124,7 +128,7 @@ onThemeChange()
 
   <section data-demo="with-form-item">
     <app-type>{{ english ? 'With FormItem' : '搭配 FormItem' }}</app-type>
-    <WithFormItemDemo />
+    <component :is="english ? WithFormItemDemoEnglish : WithFormItemDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="input-and-state-control">
@@ -161,7 +165,7 @@ onThemeChange()
     <h3 class="app-type mobile-demo-case-heading">
       <span lang="zh-CN">复制与编辑</span><span lang="en-US">Copying and editing</span>
     </h3>
-    <GroupedOpenTriggerTargetDemo />
+    <component :is="english ? GroupedOpenTriggerTargetDemoEnglish : GroupedOpenTriggerTargetDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="timerangepicker">
