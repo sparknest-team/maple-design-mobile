@@ -1,6 +1,6 @@
 # MCP setup
 
-**Maple Vue MCP is live.** Connect to `https://maple.show/vue/mcp` using **Streamable HTTP**. You can also browse the [English documentation index](/llms.en-US.txt) and [mobile business scenarios](/en-US/practices/).
+**Maple Vue MCP is live.** Connect to `https://maple.show/mcp` using **Streamable HTTP**. You can also browse the [English documentation index](/llms.en-US.txt) and [mobile business scenarios](/en-US/practices/).
 
 ## Configure your client
 
@@ -9,7 +9,7 @@
 ```json
 {
   "mcpServers": {
-    "maple-vue": { "url": "https://maple.show/vue/mcp" }
+    "maple-vue": { "url": "https://maple.show/mcp" }
   }
 }
 ```
@@ -19,7 +19,7 @@
 ```json
 {
   "servers": {
-    "maple-vue": { "type": "http", "url": "https://maple.show/vue/mcp" }
+    "maple-vue": { "type": "http", "url": "https://maple.show/mcp" }
   }
 }
 ```
@@ -49,6 +49,6 @@ Practice tools use authored pages in the requested release and language. Pass `l
 
 ## Verify the connection and version
 
-- **No tools or an HTML response**: Check that the client uses remote HTTP and connects to `https://maple.show/vue/mcp`. A connected client lists the six tools above.
+- **No tools or an HTML response**: Check that the client uses remote HTTP and connects to `https://maple.show/mcp`. A connected client lists the six tools above.
 - **Unavailable version**: Call `list_versions`. A missing snapshot returns an error.
 - **A recently edited demo still shows old code**: Query the new release after publication and sync.

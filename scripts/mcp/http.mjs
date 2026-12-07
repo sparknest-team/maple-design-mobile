@@ -28,7 +28,7 @@ export function createHttpApp(directory) {
       throw error
     }
   }
-  app.post('/vue/mcp', async (req, res) => {
+  app.post('/mcp', async (req, res) => {
     if (req.headers.origin && !allowedOrigins.has(req.headers.origin)) {
       return res.sendStatus(403)
     }
@@ -67,6 +67,6 @@ export function createHttpApp(directory) {
     await server.connect(transport)
     await transport.handleRequest(req, res, req.body)
   })
-  app.all('/vue/mcp', (_req, res) => res.set('Allow', 'POST').sendStatus(405))
+  app.all('/mcp', (_req, res) => res.set('Allow', 'POST').sendStatus(405))
   return app
 }

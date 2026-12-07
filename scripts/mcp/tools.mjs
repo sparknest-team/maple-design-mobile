@@ -9,7 +9,7 @@ function result(text, version, route) {
   if (version) {
     content.push({
       type: 'text',
-      text: `@maple-design/ui-vue@${version}` + (route ? ` · Website: https://maple.show/vue${route}` : ''),
+      text: `@maple-design/ui-vue@${version}` + (route ? ` · Website: https://maple.show${route}` : ''),
     })
   }
   return { content }

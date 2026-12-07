@@ -66,7 +66,7 @@ test('one HTTP endpoint serves exact versions, both languages, and newly publish
   await publish('1.0.0')
   const fetch = createTestFetch(t, createHttpApp(root))
   const client = new Client({ name: 'http-test', version: '1.0.0' })
-  const url = new URL('http://127.0.0.1:4319/vue/mcp')
+  const url = new URL('http://127.0.0.1:4319/mcp')
   for (const path of ['/mcp', '/react/mcp']) {
     assert.equal((await fetch(new URL(path, url), { method: 'POST' })).status, 404)
   }
@@ -78,14 +78,14 @@ test('one HTTP endpoint serves exact versions, both languages, and newly publish
   assert.deepEqual((await call('list_versions', {})).content[0].text.split('\n'), ['1.1.0', '1.0.0'])
   for (const version of ['1.1.0', '1.0.0']) {
     const practice = await call('get_practice', { version, practice: 'form' })
-    assert.ok(practice.content[1].text.endsWith('https://maple.show/vue/zh-CN/practices/form/'))
+    assert.ok(practice.content[1].text.endsWith('https://maple.show/zh-CN/practices/form/'))
     assert.ok(practice.content.some((block) => block.text.endsWith('<template>' + version + '</template>')))
     assert.equal((await call('search_practices', { version, locale: 'en-US' })).isError, true)
     for (const locale of ['zh-CN', 'en-US']) {
       const args = { version, locale, component: 'select' }
       const component = await call('get_component', args)
       assert.ok(component.content[0].text.includes(locale + ' ' + version))
-      const website = `https://maple.show/vue/${locale}/components/select/`
+      const website = `https://maple.show/${locale}/components/select/`
       assert.ok(component.content[1].text.endsWith(website))
       const demo = await call('get_demo', { ...args, src })
       assert.equal(demo.content[0].text, version)
