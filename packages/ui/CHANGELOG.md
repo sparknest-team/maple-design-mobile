@@ -1,5 +1,20 @@
 # @maple-design/ui-vue
 
+## 1.8.3
+
+### Patch Changes
+
+- [#97](https://github.com/sparknest-team/maple-design-mobile/pull/97) [`fab1eb2`](https://github.com/sparknest-team/maple-design-mobile/commit/fab1eb2433695366ae697a27fe28ad5560c359f9) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Use the primary tonal button for switching between date and time selection.
+
+- [#95](https://github.com/sparknest-team/maple-design-mobile/pull/95) [`636bfb0`](https://github.com/sparknest-team/maple-design-mobile/commit/636bfb0b53c80b3ab69c05b41271c4e9c242911d) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Use a shared underlined start/end switch in DateRange and TimeRange endpoint mode. Each button displays the selected value on a smaller second line.
+
+  Show the localized Select time or Select date label beside the view switch icon.
+
+- Updated dependencies []:
+  - @maple-design/icons-vue@1.8.3
+  - @maple-design/shared-vue@1.8.3
+  - @maple-design/use-vue@1.8.3
+
 ## 1.8.2
 
 ### Patch Changes
