@@ -1,6 +1,6 @@
 # MCP setup
 
-**Setup preview.** The public Maple MCP endpoint is being prepared. The steps, tool names and parameters below describe the intended interface and will be checked against the deployed service. Once deployed, use the Maple Vue endpoint `https://maple.show/vue/mcp` and select **Streamable HTTP**. Until then, see the [English documentation index](/llms.en-US.txt) and [mobile business scenarios](/en-US/practices/).
+**Maple Vue MCP is live.** Connect to `https://maple.show/vue/mcp` using **Streamable HTTP**. You can also browse the [English documentation index](/llms.en-US.txt) and [mobile business scenarios](/en-US/practices/).
 
 ## Configure your client
 

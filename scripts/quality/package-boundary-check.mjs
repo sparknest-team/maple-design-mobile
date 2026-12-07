@@ -234,7 +234,8 @@ export function auditPackages(root) {
   const workspaceNames = new Set(manifests.filter(({ label }) => isWorkspace(label)).map(({ pkg }) => pkg.name))
   for (const { file, label, pkg } of manifests) {
     const workspace = isWorkspace(label)
-    if (!workspace && !(label in templates)) {
+    const privateMcpService = label === 'scripts/mcp/package.json' && pkg.name === '@maple-design/local-mcp-vue' && pkg.private === true
+    if (!workspace && !privateMcpService && !(label in templates)) {
       throw new Error(`Unclassified package.json: ${label}; internal source modules must not contain package manifests`)
     }
     if (/^packages\/(?:cedar|maple)-/.test(label)) {

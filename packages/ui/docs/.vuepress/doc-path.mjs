@@ -25,11 +25,17 @@ function slug(name) {
 export function docPath(lang, id) {
   let path = paths[id]
   if (!path) {
-    if (guides.has(id)) path = 'guide/' + slug(id)
-    else if (styleGuides.has(id)) path = 'guide/style/' + id
-    else if (id.startsWith('practice')) path = 'practices/' + slug(id.slice(8))
-    else if (id.startsWith('showcase')) path = 'showcase/' + slug(id.slice(8))
-    else path = 'components/' + slug(id)
+    if (guides.has(id)) {
+      path = 'guide/' + slug(id)
+    } else if (styleGuides.has(id)) {
+      path = 'guide/style/' + id
+    } else if (id.startsWith('practice')) {
+      path = 'practices/' + slug(id.slice(8))
+    } else if (id.startsWith('showcase')) {
+      path = 'showcase/' + slug(id.slice(8))
+    } else {
+      path = 'components/' + slug(id)
+    }
   }
   return '/' + lang + '/' + path + '/'
 }

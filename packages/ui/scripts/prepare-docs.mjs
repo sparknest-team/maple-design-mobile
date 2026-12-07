@@ -10,7 +10,9 @@ export function prepareMapleDocs(destination) {
   const files = readdirSync('public').filter(name => /^llms.*\.txt$/.test(name))
   for (const lang of ['zh-CN', 'en-US']) {
     for (const name of readdirSync(join('public/llms', lang))) {
-      if (name.endsWith('.md')) files.push(join('llms', lang, name))
+      if (name.endsWith('.md')) {
+        files.push(join('llms', lang, name))
+      }
     }
   }
   for (const file of files) {
@@ -20,8 +22,12 @@ export function prepareMapleDocs(destination) {
       /(^.*?\]\(\.\/llms\/[^)]+\.md\): |^\uFEFF?<!-- Source: [^\n]+; page: )\/(zh-CN|en-US)\/([\w-]+)(?= -->|$)/gm,
       (_, prefix, lang, id) => prefix + docPath(lang, id),
     )
-    if (content !== original) writeFileSync(path, content)
+    if (content !== original) {
+      writeFileSync(path, content)
+    }
   }
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) prepareMapleDocs()
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  prepareMapleDocs()
+}
