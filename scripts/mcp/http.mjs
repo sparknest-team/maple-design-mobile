@@ -14,25 +14,33 @@ export function createHttpApp(directory) {
   // Snapshots are immutable. Keep one parsed version in memory across requests.
   let cached
   async function load(version) {
-    if (cached?.version === version) return cached.catalog
+    if (cached?.version === version) {
+      return cached.catalog
+    }
     try {
       const catalog = await loadSnapshot(join(directory, version + suffix), version)
       cached = { version, catalog }
       return catalog
     } catch (error) {
-      if (error.code === 'ENOENT') throw new Error('Unavailable Maple version: ' + version + '. Use list_versions.')
+      if (error.code === 'ENOENT') {
+        throw new Error('Unavailable Maple version: ' + version + '. Use list_versions.')
+      }
       throw error
     }
   }
   app.post('/vue/mcp', async (req, res) => {
-    if (req.headers.origin && !allowedOrigins.has(req.headers.origin)) return res.sendStatus(403)
+    if (req.headers.origin && !allowedOrigins.has(req.headers.origin)) {
+      return res.sendStatus(403)
+    }
     const server = new McpServer({ name: 'maple-vue', version: '1.0.0' })
     server.registerTool(
       'list_versions',
       { description: 'List available Maple Vue documentation snapshots.' },
       async () => {
         const names = await readdir(directory).catch((error) => {
-          if (error.code === 'ENOENT') return []
+          if (error.code === 'ENOENT') {
+            return []
+          }
           throw error
         })
         const versions = names

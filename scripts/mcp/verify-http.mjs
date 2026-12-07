@@ -4,7 +4,9 @@ import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/
 import { demoReferences } from './catalog.mjs'
 
 const [url, requestedVersion] = process.argv.slice(2)
-if (!url) throw new Error('Usage: node verify-http.mjs <MCP URL> [exact Maple version]')
+if (!url) {
+  throw new Error('Usage: node verify-http.mjs <MCP URL> [exact Maple version]')
+}
 const client = new Client({ name: 'maple-smoke-test', version: '1.0.0' })
 try {
   await client.connect(new StreamableHTTPClientTransport(new URL(url)))

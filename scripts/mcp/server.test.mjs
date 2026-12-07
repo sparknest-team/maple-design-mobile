@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+// eslint-disable-next-line vitest/no-import-node-test -- This standalone package runs tests with node --test.
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
@@ -69,8 +70,9 @@ test('discover the official draft workflow and return the entry and every import
   const hits = await call('search_practices', { query: '保存草稿' })
   assert.match(hits.content[0].text, /^form — 分步表单页/)
   const all = await call('search_practices', {})
-  for (const id of ['dashboard', 'list', 'card', 'detail', 'form', 'result'])
+  for (const id of ['dashboard', 'list', 'card', 'detail', 'form', 'result']) {
     assert.ok(all.content[0].text.includes(id + ' —'))
+  }
   const page = await call('get_practice', { practice: 'form' })
   assert.match(page.content[0].text, /保存草稿/)
   for (const path of ['form/basic.vue', 'shared/usePracticeData.js', 'shared/usePracticeNavigation.js']) {

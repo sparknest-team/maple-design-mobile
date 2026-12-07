@@ -6,17 +6,20 @@ const locale = z.enum(['zh-CN', 'en-US']).default('zh-CN')
 const component = z.string().min(1).describe('Component id from search_components, e.g. select or date-picker')
 function result(text, version, route) {
   const content = [{ type: 'text', text }]
-  if (version)
+  if (version) {
     content.push({
       type: 'text',
       text: `@maple-design/ui-vue@${version}` + (route ? ` · Website: https://maple.show${route}` : ''),
     })
+  }
   return { content }
 }
 
 async function getPage(pages, id, language) {
   const page = (await pages(language)).find((entry) => entry.id === id.toLowerCase())
-  if (!page) throw new Error('Unknown component for ' + language + ': ' + id + '. Use search_components.')
+  if (!page) {
+    throw new Error('Unknown component for ' + language + ': ' + id + '. Use search_components.')
+  }
   return page
 }
 
@@ -24,11 +27,14 @@ export function registerTools(server, load, versionInput = {}) {
   const practiceData = async (version, locale) => {
     const catalog = await load(version)
     const data = await catalog.practices(locale)
-    if (!data) throw new Error('This release snapshot predates business practices.')
-    if (!data.pages.length)
+    if (!data) {
+      throw new Error('This release snapshot predates business practices.')
+    }
+    if (!data.pages.length) {
       throw new Error(
         'No authored business practices for ' + locale + ' in this version. Try another locale explicitly.',
       )
+    }
     return data
   }
   server.registerTool(
@@ -62,7 +68,9 @@ export function registerTools(server, load, versionInput = {}) {
     async ({ version, locale, practice }) => {
       const { pages, files } = await practiceData(version, locale)
       const page = pages.find((p) => p.id === practice)
-      if (!page) throw new Error('Unknown business scenario. Use search_practices.')
+      if (!page) {
+        throw new Error('Unknown business scenario. Use search_practices.')
+      }
       const response = result(page.markdown, version, page.route)
       const routes = pages.map((p) => p.route + ' → ' + p.entries.join(', ')).join('\n')
       response.content.push({
@@ -75,7 +83,9 @@ export function registerTools(server, load, versionInput = {}) {
           '\nUse the dependencies shown in the example and preserve relative paths. For cross-page flows retrieve the linked scenarios in the same version.\n' +
           routes,
       })
-      for (const path of page.files) response.content.push({ type: 'text', text: path + '\n\n' + files[path] })
+      for (const path of page.files) {
+        response.content.push({ type: 'text', text: path + '\n\n' + files[path] })
+      }
       return response
     },
   )
@@ -133,8 +143,9 @@ export function registerTools(server, load, versionInput = {}) {
     async ({ component, locale, src, version }) => {
       const catalog = await load(version)
       const page = await getPage(catalog.pages, component, locale)
-      if (!src.endsWith('.vue') || !demoReferences(page.markdown).includes(src))
+      if (!src.endsWith('.vue') || !demoReferences(page.markdown).includes(src)) {
         throw new Error('Demo is not referenced by this component page: ' + src)
+      }
       return result(await catalog.readDemo(page, src), version, page.route)
     },
   )

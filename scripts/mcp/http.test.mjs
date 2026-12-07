@@ -4,6 +4,7 @@ import { Agent, createServer, request } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { duplexPair } from 'node:stream'
+// eslint-disable-next-line vitest/no-import-node-test -- This standalone package runs tests with node --test.
 import { test } from 'node:test'
 import { gzipSync } from 'node:zlib'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'

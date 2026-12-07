@@ -20,7 +20,9 @@ export function demoReferences(markdown) {
       continue
     }
     const tag = /^ {0,3}<demo\b[^>]*?\ssrc\s*=\s*(["'])(.*?)\1/i.exec(line)
-    if (tag) references.push(tag[2])
+    if (tag) {
+      references.push(tag[2])
+    }
   }
   return references
 }
@@ -29,7 +31,9 @@ export function liveCatalog(source) {
   async function readSource(path) {
     const target = await realpath(path)
     const rel = relative(source, target)
-    if (rel === '..' || rel.startsWith('..' + sep) || isAbsolute(rel)) throw new Error('Outside Maple source tree')
+    if (rel === '..' || rel.startsWith('..' + sep) || isAbsolute(rel)) {
+      throw new Error('Outside Maple source tree')
+    }
     return readFile(target, 'utf8')
   }
 
