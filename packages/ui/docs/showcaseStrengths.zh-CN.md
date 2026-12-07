@@ -19,7 +19,7 @@ Maple 的特点既体现在单个组件，也体现在跨组件的约定和业�
 
 演示方法：使用同一巡检任务：Cedar 在字段附近操作；Maple 的选择与日期时间进入 Popup。先取消，再确认，对照已提交模型。
 
-[打开对应示例](/zh-CN/form/#zhuo1mian4yu3yi2dong4de0tong2chang3jing3zhan3shi4) · 相关组件：[Button 按钮](/zh-CN/button/)、[Input 输入框](/zh-CN/input/)、[Select 下拉框](/zh-CN/select/)、[Form 表单](/zh-CN/form/)
+[打开对应示例](/zh-CN/form/#桌面与移动的同场景展示) · 相关组件：[Button 按钮](/zh-CN/button/)、[Input 输入框](/zh-CN/input/)、[Select 下拉框](/zh-CN/select/)、[Form 表单](/zh-CN/form/)
 
 ### 主题从品牌延伸到组件与局部覆盖
 
@@ -35,7 +35,7 @@ Input、Select、日期时间字段通过共同外壳组织尺寸、变体、前
 
 演示方法：一次切换尺寸与变体，对照普通、有值、多选长标签和日期范围字段。
 
-[打开对应示例](/zh-CN/field-decorator/#biao3dan1kong4jian4chi3cun4dui4zhao4) · 相关组件：[FieldDecorator 字段外壳](/zh-CN/field-decorator/)、[Input 输入框](/zh-CN/input/)、[Textarea 文本域](/zh-CN/textarea/)、[Select 下拉框](/zh-CN/select/)、[Cascader 级联选择](/zh-CN/cascader/)、[Date 日期字段](/zh-CN/date/)、[Time 时间字段](/zh-CN/time/)、[Button 按钮](/zh-CN/button/)
+[打开对应示例](/zh-CN/field-decorator/#表单控件尺寸对照) · 相关组件：[FieldDecorator 字段外壳](/zh-CN/field-decorator/)、[Input 输入框](/zh-CN/input/)、[Textarea 文本域](/zh-CN/textarea/)、[Select 下拉框](/zh-CN/select/)、[Cascader 级联选择](/zh-CN/cascader/)、[Date 日期字段](/zh-CN/date/)、[Time 时间字段](/zh-CN/time/)、[Button 按钮](/zh-CN/button/)
 
 ### 同一字段承接阅读与编辑
 
@@ -43,7 +43,7 @@ Form、FormItem 与字段可继承阅读展示和编辑方式，字段可以覆�
 
 演示方法：切换阅读态、直接编辑和确认后提交，再查看单项覆盖。
 
-[打开对应示例](/zh-CN/form/) · 相关组件：[Form 表单](/zh-CN/form/)、[Input 输入框](/zh-CN/input/)、[Textarea 文本域](/zh-CN/textarea/)、[InputNumber 数字输入框](/zh-CN/input-number/)、[Select 下拉框](/zh-CN/select/)、[PeopleSelect 人员选择](/zh-CN/people-select/)、[Date 日期字段](/zh-CN/date/)、[Time 时间字段](/zh-CN/time/)、[Upload 上传](/zh-CN/upload/)
+[打开对应示例](/zh-CN/form/#字段展示与确认提交) · 相关组件：[Form 表单](/zh-CN/form/)、[Input 输入框](/zh-CN/input/)、[Textarea 文本域](/zh-CN/textarea/)、[InputNumber 数字输入框](/zh-CN/input-number/)、[Select 下拉框](/zh-CN/select/)、[PeopleSelect 人员选择](/zh-CN/people-select/)、[Date 日期字段](/zh-CN/date/)、[Time 时间字段](/zh-CN/time/)、[Upload 上传](/zh-CN/upload/)
 
 ### 日期时间字段和独立面板分别使用
 
@@ -51,17 +51,17 @@ Form、FormItem 与字段可继承阅读展示和编辑方式，字段可以覆�
 
 演示方法：对照带输入框的字段与内嵌面板，检查手输、取消和确认后的值。
 
-[打开对应示例](/zh-CN/date/#zi4duan4shi4kou3yu3kuai4jie2xiang4shi4jian4) · 相关组件：[Date 日期字段](/zh-CN/date/)、[DateRange 日期范围字段](/zh-CN/date-range/)、[Time 时间字段](/zh-CN/time/)、[TimeRange 时间范围字段](/zh-CN/time-range/)
+[打开对应示例](/zh-CN/date/#字段视口与快捷项事件) · 相关组件：[Date 日期字段](/zh-CN/date/)、[DateRange 日期范围字段](/zh-CN/date-range/)、[Time 时间字段](/zh-CN/time/)、[TimeRange 时间范围字段](/zh-CN/time-range/)
 
 ## 场景组合能力
 
-### 筛选、行操作和统计来自同一份业务数据
+### 订单表格的状态与金额汇总
 
-条件查询、状态变更、空结果与统计联动，桌面表格与移动表格使用同一任务场景。
+订单状态、金额和汇总行使用同一份行数据。
 
-演示方法：查询运营部 → 完成任务 → 按状态过滤 → 空结果 → 清空筛选并恢复任务。
+演示方法：对照两笔订单的金额与合计，在示例源码中查看状态列和汇总函数。
 
-[打开对应示例](/zh-CN/table/#ren4wu0shai1xuan3yu3shu4ju4lian2dong4) · 相关组件：[Table 表格](/zh-CN/table/)、[Input 输入框](/zh-CN/input/)、[Select 下拉框](/zh-CN/select/)
+[打开对应示例](/zh-CN/table/#订单状态与金额汇总) · 相关组件：[Table 表格](/zh-CN/table/)、[Input 输入框](/zh-CN/input/)、[Select 下拉框](/zh-CN/select/)
 
 业务流程示例使用本地数据与模拟保存，不代表组件内置业务后端。
 
@@ -71,7 +71,7 @@ Form、FormItem 与字段可继承阅读展示和编辑方式，字段可以覆�
 
 演示方法：空值校验 → 填入数据 → 返回修改 → 模拟失败 → 重试成功 → 查看提交记录。
 
-[打开对应示例](/zh-CN/form/#xun2jian3ren4wu0wan2zheng3liu2cheng2) · 相关组件：[Form 表单](/zh-CN/form/)、[Input 输入框](/zh-CN/input/)、[Select 下拉框](/zh-CN/select/)
+[打开对应示例](/zh-CN/form/#巡检任务完整流程) · 相关组件：[Form 表单](/zh-CN/form/)、[Input 输入框](/zh-CN/input/)、[Select 下拉框](/zh-CN/select/)
 
 业务流程示例使用本地数据与模拟保存，不代表组件内置业务后端。
 
@@ -83,7 +83,7 @@ Form、FormItem 与字段可继承阅读展示和编辑方式，字段可以覆�
 
 演示方法：修改后取消，再模拟拒绝确认并重试；观察最终模型和仍在编辑的内容。
 
-[打开对应示例](/zh-CN/form/#jin4yong4、zhi1du2yu3yi4bu4que4ren4) · 相关组件：[Form 表单](/zh-CN/form/)、[Input 输入框](/zh-CN/input/)、[Select 下拉框](/zh-CN/select/)、[Date 日期字段](/zh-CN/date/)、[Time 时间字段](/zh-CN/time/)
+[打开对应示例](/zh-CN/form/#禁用、只读与异步确认) · 相关组件：[Form 表单](/zh-CN/form/)、[Input 输入框](/zh-CN/input/)、[Select 下拉框](/zh-CN/select/)、[Date 日期字段](/zh-CN/date/)、[Time 时间字段](/zh-CN/time/)
 
 Cedar 的 click/dblclick 原位编辑还包含字段切换与面板键盘优先级；Maple 按自身弹层交互演示。
 
@@ -93,7 +93,7 @@ Cedar 的 click/dblclick 原位编辑还包含字段切换与面板键盘优先�
 
 演示方法：先打开、搜索和移动候选，再选择与确认，对照更新次数与真实事件。
 
-[打开对应示例](/zh-CN/select/#hou4xuan3gao1liang4yu3biao3dan1shu4ju4liu2) · 相关组件：[Select 下拉框](/zh-CN/select/)、[AutoComplete 自动补全](/zh-CN/auto-complete/)、[PeopleSelect 人员选择](/zh-CN/people-select/)、[Cascader 级联选择](/zh-CN/cascader/)、[Form 表单](/zh-CN/form/)
+[打开对应示例](/zh-CN/select/#候选高亮与表单数据流) · 相关组件：[Select 下拉框](/zh-CN/select/)、[AutoComplete 自动补全](/zh-CN/auto-complete/)、[PeopleSelect 人员选择](/zh-CN/people-select/)、[Cascader 级联选择](/zh-CN/cascader/)、[Form 表单](/zh-CN/form/)
 
 ### 远程搜索与已选 ID 回显分工
 
@@ -101,7 +101,7 @@ Cedar 的 click/dblclick 原位编辑还包含字段切换与面板键盘优先�
 
 演示方法：从仅有 ID 的模型开始，展示名称回显，再连续切换搜索词。
 
-[打开对应示例](/zh-CN/people-select/) · 相关组件：[Select 下拉框](/zh-CN/select/)、[PeopleSelect 人员选择](/zh-CN/people-select/)、[AutoComplete 自动补全](/zh-CN/auto-complete/)
+[打开对应示例](/zh-CN/people-select/#完整业务示例) · 相关组件：[Select 下拉框](/zh-CN/select/)、[PeopleSelect 人员选择](/zh-CN/people-select/)、[AutoComplete 自动补全](/zh-CN/auto-complete/)
 
 ### 数值显示格式与业务数字分离
 
@@ -109,7 +109,7 @@ formatter / parser 处理展示与解析，精度、步长及边界共同约束�
 
 演示方法：输入带格式的值，再尝试小数步长和边界，观察模型中保存的数字。
 
-[打开对应示例](/zh-CN/input-number/#xiao3bu4chang2yu3fan4wei2bian1jie4) · 相关组件：[InputNumber 数字输入框](/zh-CN/input-number/)、[Form 表单](/zh-CN/form/)
+[打开对应示例](/zh-CN/input-number/#小步长与范围边界) · 相关组件：[InputNumber 数字输入框](/zh-CN/input-number/)、[Form 表单](/zh-CN/form/)
 
 模型仍为 JavaScript number；不将十进制计算等同于任意精度的大数存储。
 
@@ -117,9 +117,9 @@ formatter / parser 处理展示与解析，精度、步长及边界共同约束�
 
 异步准备、取消、重试和迟到请求句柄之间隔离失效结果，文件替换后重新检查限制。
 
-演示方法：等待准备时取消并重新提交，再放行旧结果，核对有效请求与文件状态。
+演示方法：开始手动上传后取消，再模拟首次失败并重试，观察文件状态与进度。
 
-[打开对应示例](/zh-CN/upload/#shang4chuan2qian2zhun3bei4yu3qu3xiao1jing4zheng1) · 相关组件：[Upload 上传](/zh-CN/upload/)
+[打开对应示例](/zh-CN/upload/#手动上传、进度与重试) · 相关组件：[Upload 上传](/zh-CN/upload/)
 
 ### 浮层开合、异步关闭和焦点按职责处理
 
@@ -127,7 +127,7 @@ formatter / parser 处理展示与解析，精度、步长及边界共同约束�
 
 演示方法：在弹层内打开字段面板，尝试 Esc 和拒绝关闭，再核对焦点返回。
 
-[打开对应示例](/zh-CN/popup/#shi4jian4) · 相关组件：[Dialog 对话框](/zh-CN/dialog/)、[弹出层](/zh-CN/popup/)、[Popover 气泡卡片](/zh-CN/popover/)、[Trigger 浮层触发](/zh-CN/trigger/)
+[打开对应示例](/zh-CN/popup/#事件) · 相关组件：[Dialog 对话框](/zh-CN/dialog/)、[弹出层](/zh-CN/popup/)、[Popover 气泡卡片](/zh-CN/popover/)、[Trigger 浮层触发](/zh-CN/trigger/)
 
 ## 业务组件特点
 
@@ -137,15 +137,15 @@ formatter / parser 处理展示与解析，精度、步长及边界共同约束�
 
 演示方法：同一人员 ID 在编辑字段和阅读字段中联动，并触发示例业务操作。
 
-[打开对应示例](/zh-CN/people-select/) · 相关组件：[PeopleSelect 人员选择](/zh-CN/people-select/)、[Form 表单](/zh-CN/form/)
+[打开对应示例](/zh-CN/people-select/#完整业务示例) · 相关组件：[PeopleSelect 人员选择](/zh-CN/people-select/)、[Form 表单](/zh-CN/form/)
 
 ### 文件读取、准备、请求和展示可分别接入
 
 不配置上传接口时可以只读取文件；请求、进度和自定义展示按业务需要组合。
 
-演示方法：先选择本地文件，再展示手动提交、外部进度与独立 hook。
+演示方法：加入示例文件，手动开始上传，再查看进度与失败后的重试。
 
-[打开对应示例](/zh-CN/upload/#shou3dong4dui4lie4he2ke3qu3xiao1qing3qiu2) · 相关组件：[Upload 上传](/zh-CN/upload/)
+[打开对应示例](/zh-CN/upload/#手动上传、进度与重试) · 相关组件：[Upload 上传](/zh-CN/upload/)
 
 ## 移动端特点
 
@@ -155,7 +155,7 @@ SwipeCell 为左右操作区、关闭前确认和拖动取消提供专门的触�
 
 演示方法：左右滑动并尝试拒绝关闭，再通过可见按钮完成同一操作。
 
-[打开对应示例](/zh-CN/swipe-cell/#guan1bi4qian2que4ren4) · 相关组件：[滑动单元格](/zh-CN/swipe-cell/)
+[打开对应示例](/zh-CN/swipe-cell/#关闭前确认) · 相关组件：[滑动单元格](/zh-CN/swipe-cell/)
 
 ### 刷新、滚动与内容定位有专用组件
 
@@ -163,7 +163,7 @@ SwipeCell 为左右操作区、关闭前确认和拖动取消提供专门的触�
 
 演示方法：下拉刷新结束后再次操作；再对照无限加载和分组索引入口。
 
-[打开对应示例](/zh-CN/pull-refresh/#ji1ben3shi3yong4) · 相关组件：[下拉刷新 PullRefresh](/zh-CN/pull-refresh/)、[InfiniteScroll 无限滚动](/zh-CN/infinite-scroll/)、[索引栏](/zh-CN/index-bar/)
+[打开对应示例](/zh-CN/pull-refresh/#基本使用) · 相关组件：[下拉刷新 PullRefresh](/zh-CN/pull-refresh/)、[InfiniteScroll 无限滚动](/zh-CN/infinite-scroll/)、[索引栏](/zh-CN/index-bar/)
 
 ### 安全区与底部操作区可以组合
 
@@ -171,7 +171,7 @@ SwipeCell 为左右操作区、关闭前确认和拖动取消提供专门的触�
 
 演示方法：切换安全区模拟条件，观察底部按钮及嵌套区域的留白。
 
-[打开对应示例](/zh-CN/safe-area/#di3bu4liu2bai2yu3qian4tao4) · 相关组件：[SafeArea 安全区](/zh-CN/safe-area/)、[弹出层](/zh-CN/popup/)、[底部标签栏](/zh-CN/tab-bar/)、[浮动面板](/zh-CN/floating-panel/)
+[打开对应示例](/zh-CN/safe-area/#底部留白与嵌套) · 相关组件：[SafeArea 安全区](/zh-CN/safe-area/)、[弹出层](/zh-CN/popup/)、[底部标签栏](/zh-CN/tab-bar/)、[浮动面板](/zh-CN/floating-panel/)
 
 ## 工程保障
 
@@ -179,9 +179,9 @@ SwipeCell 为左右操作区、关闭前确认和拖动取消提供专门的触�
 
 useUploader 提供独立文件处理逻辑，可以接入自定义界面与请求服务。
 
-演示方法：展开 useUploader 示例，查看模型、文件校验与自定义请求如何连接。
+演示方法：打开剪贴板示例的源码，查看 useUploader 如何读取本地文件。
 
-[打开对应示例](/zh-CN/upload/#shang4chuan2qian2zhun3bei4yu3qu3xiao1jing4zheng1) · 相关组件：[Upload 上传](/zh-CN/upload/)
+[打开对应示例](/zh-CN/upload/#接入剪贴板图片) · 相关组件：[Upload 上传](/zh-CN/upload/)
 
 ### 复杂交互明确考虑停用、卸载与过期任务
 
@@ -189,7 +189,7 @@ useUploader 提供独立文件处理逻辑，可以接入自定义界面与请�
 
 演示方法：启动操作后改变状态或停用实例，再恢复并重新操作，观察旧任务是否干扰。
 
-[打开对应示例](/zh-CN/select/#jiao1hu4diao4du4sheng1ming4zhou1qi1) · 相关组件：[Select 下拉框](/zh-CN/select/)、[Search 搜索框](/zh-CN/search/)、[Upload 上传](/zh-CN/upload/)、[Countdown 倒计时](/zh-CN/countdown/)
+[打开对应示例](/zh-CN/select/#交互调度生命周期) · 相关组件：[Select 下拉框](/zh-CN/select/)、[Search 搜索框](/zh-CN/search/)、[Upload 上传](/zh-CN/upload/)、[Countdown 倒计时](/zh-CN/countdown/)
 
 ## 继续逐项比较
 

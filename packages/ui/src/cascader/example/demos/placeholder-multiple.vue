@@ -1,8 +1,8 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 
 const multipleValue = ref([])
-const options = computed(() => [
+const options = [
   {
     label: '浙江省',
     value: 'zhejiang',
@@ -29,11 +29,12 @@ const options = computed(() => [
       { label: '苏州市', value: 'suzhou' },
     ],
   },
-])
+]
 </script>
 
 <template>
   <mp-space direction="column" size="lg">
     <mp-cascader v-model="multipleValue" path-mode placeholder="级联多选" :options="options" multiple show-tags />
+    <p role="status">已提交：{{ JSON.stringify(multipleValue) }}</p>
   </mp-space>
 </template>

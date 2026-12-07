@@ -18,19 +18,6 @@ Both libraries use the same implementation and examples; package prefixes, theme
 
 ### Variants, statuses and sizes
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `variant` | Appearance; inherits from the button group when omitted, otherwise outline | Variants, statuses and sizes, Custom colors |
-| `size` | Size; inherits group, otherwise md | Variants, statuses and sizes, Five sizes |
-| `status` | Semantic color; inherits group, otherwise default | Variants, statuses and sizes |
-| `disabled` | Disabled; inherits group, explicit false overrides | Disabled buttons and links |
-| `component` | Root tag; link attributes fall through | Disabled buttons and links |
-| `loading` | Loading; blocks activation and navigation | Disabled buttons and links |
-<!-- demo-config-notes:end -->
-
 Choose a variant and size to compare eight semantic colors. Filled buttons suit primary actions; text and outline suit secondary actions. The few variant, size and background options are shown directly with button-style RadioGroups. Form/FormItem provide standard field layout; Card carries the background comparison.
 
 ```demo
@@ -61,23 +48,12 @@ Horizontal buttons and inputs of the same size share the default height and font
 
 ### Icons and label layouts
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `status` | Semantic color; inherits group, otherwise default | Icons and label layouts |
-| `variant` | Appearance; inherits from the button group when omitted, otherwise outline | Icons and label layouts |
-| `size` | Size; inherits group, otherwise md | Icons and label layouts |
-| `stacked` | Stack icon and text; inherits group when omitted | Icons and label layouts |
-| `round` | Round button | Icons and label layouts |
-| `block` | Full available width | Block buttons |
-<!-- demo-config-notes:end -->
+Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Icons and content follow reading order; stacked content remains top to bottom without mirroring custom graphics. ButtonGroup uses its direction for horizontal arrangement, joined borders and end radii; individual buttons may override text direction. Single buttons retain full radii, and vertical groups keep top-to-bottom order. Native Tab, Enter and Space remain available; ordinary groups do not intercept arrow keys. Disabled and loading behavior is unchanged.
 
 Use built-in icons to compare icon-only, inline and stacked labels across four variants and five sizes. Stacked buttons grow with content and keep at least 8px of top and bottom padding. Omit the default slot for icon-only buttons; round controls shape and stacked controls label layout.
 
 ```demo
-../example/demos/icons.vue
+../example/demos/icons.en-US.vue
 ```
 
 ### Block buttons
@@ -89,16 +65,6 @@ Use built-in icons to compare icon-only, inline and stacked labels across four v
 ## Button groups
 
 ### Group inheritance and overrides
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `status` | Semantic color; inherits group, otherwise default | Group inheritance and overrides |
-| `disabled` | Disabled; inherits group, explicit false overrides | Group inheritance and overrides |
-| `loading` | Loading; blocks activation and navigation | Group icons and loading |
-<!-- demo-config-notes:end -->
 
 
 Change the group size and disabled state. Children inherit group settings and can explicitly override color or disabled state.
@@ -127,21 +93,10 @@ Compare stacked labels and group direction, then load the first button while the
 
 ### Form control size comparison
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `size` | Size; inherits group, otherwise md | Form control size comparison |
-| `variant` | Appearance; inherits from the button group when omitted, otherwise outline | Form control size comparison |
-| `html-type` | Native button type | Native form, focus and touch events |
-| `focusable` | Allow sequential Tab focus; does not prevent programmatic focus | Native form, focus and touch events |
-<!-- demo-config-notes:end -->
-
 Compare Input, Button, Select, date/time fields and other single-line controls at the same size. Field variants share the height scale; Button uses outline here. DatePicker/TimePicker are panels; this example uses Date/Time fields. The example includes selected and clearable values, removable tags and long multiple selections. Select/Cascader keep the same size height with tag-nowrap. Long tag text uses ellipsis while removal icons remain available; tags scroll horizontally while clear and arrow controls stay outside the scrolling area. Hover, focus or tap truncated tag text to read its full content; dismiss with an outside click or Escape without changing the selected value. Restore values after clearing to repeat the comparison. Multiline text and wrapping multiple selections can grow with content.
 
 ```demo
-../../field-decorator/example/demos/control-sizes.vue
+../../field-decorator/example/demos/control-sizes.en-US.vue
 ```
 
 ### Native form, focus and touch events
@@ -154,24 +109,11 @@ Compare Input, Button, Select, date/time fields and other single-line controls a
 
 ### Loading animations, layouts and sizes
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `loading` | Loading; blocks activation and navigation | Loading animations, layouts and sizes, Loading indicator appearance |
-| `loading-size` | Indicator size; xs/sm/md/lg/xl map to 12/14/16/18/20px; numbers are px; follows button size when omitted; not used in line mode | Loading animations, layouts and sizes, Loading indicator appearance |
-| `loading-type` | Spinner animation; same as Loading.type; not used in line mode | Loading animations, layouts and sizes |
-| `loading-mode` | Inline, covering, or bottom progress line; line only uses loading-color | Loading animations, layouts and sizes |
-| `loading-color` | Loading indicator color | Loading indicator appearance |
-| `ripple` | Click ripple | Ripple and elevation feedback |
-<!-- demo-config-notes:end -->
-
 
 Choose a loading layout and indicator size to compare five animations. Click a select arrow to open its menu, then choose an option to close it. Loading buttons keep their label and prevent repeated actions.
 
 ```demo
-../example/demos/loading.vue
+../example/demos/loading.en-US.vue
 ```
 
 ### Loading indicator appearance
@@ -191,12 +133,8 @@ Click to observe ripple feedback and adjust elevation to compare depth. Disablin
 ### Controlled loading and failure recovery
 
 ```demo
-../example/demos/controlled-loading.vue
+../example/demos/controlled-loading.en-US.vue
 ```
-
-## Reading direction
-
-Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Icons and content follow reading order; stacked content remains top to bottom without mirroring custom graphics. ButtonGroup uses its direction for horizontal arrangement, joined borders and end radii; individual buttons may override text direction. Single buttons retain full radii, and vertical groups keep top-to-bottom order. Native Tab, Enter and Space remain available; ordinary groups do not intercept arrow keys. Disabled and loading behavior is unchanged.
 
 ## API
 
@@ -287,7 +225,16 @@ No additional group action methods.
 
 ## Types
 
-ButtonProps、ButtonVariant、ButtonLoadingMode、ButtonInstance、ButtonGroupProps、ButtonGroupInstance。
+```ts
+import {
+  Button,
+  ButtonGroup,
+  type ButtonProps,
+  type ButtonInstance,
+  type ButtonGroupProps,
+  type ButtonGroupInstance,
+} from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

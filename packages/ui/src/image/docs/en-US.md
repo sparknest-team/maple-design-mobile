@@ -18,19 +18,6 @@ Set `src` to render an image with preview enabled.
 
 ### Fit mode
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `width` | Image width | Fit mode, Captions and additional content, Error state |
-| `src` | Image URL | Fit mode, Captions and additional content, Error state |
-| `height` | Image height | Fit mode, Error state, Loading |
-| `preview-disabled` | Whether click preview is disabled | Fit mode, Loading, Lazy load and fallback |
-| `object-fit` | Fit: fill/contain/cover/none/scale-down | Fit mode, Lazy load and fallback |
-| `title` | Image `title` text, the same as with the native attributes of the `img` tag | Captions and additional content |
-<!-- demo-config-notes:end -->
-
 
 Use `object-fit` to control how the image fills its box.
 
@@ -56,7 +43,7 @@ Use the `extra` slot to add custom footer content.
 </details>
 
 ```demo
-../example/demos/content-comparison.vue
+../example/demos/content-comparison.en-US.vue
 ```
 
 ### Error state
@@ -66,7 +53,7 @@ The example uses corrupt inline image data to exercise decode errors without req
 Failed images show the default error state, or a custom `error` slot.
 
 ```demo
-../example/demos/error.vue
+../example/demos/error.en-US.vue
 ```
 
 ### Loading
@@ -74,7 +61,7 @@ Failed images show the default error state, or a custom `error` slot.
 Use `showLoader` for the default loading UI, or the `loader` slot for a custom / progressive placeholder.
 
 ```demo
-../example/demos/loader.vue
+../example/demos/loader.en-US.vue
 ```
 
 ### Lazy load and fallback
@@ -89,19 +76,6 @@ Use `showLoader` for the default loading UI, or the `loader` slot for a custom /
 
 ### Disable preview
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `width` | Image width | Disable preview, Preview entry, Preview group |
-| `src` | Image URL | Disable preview, Preview entry, Preview group |
-| `height` | Image height | Preview entry, Preview group |
-| `object-fit` | Fit: fill/contain/cover/none/scale-down | Preview entry, Preview group |
-| `preview-disabled` | Whether click preview is disabled | Disable preview |
-| `preview-src` | Preview image URL, defaults to `src` | Preview entry |
-<!-- demo-config-notes:end -->
-
 
 `preview-disabled` prevents opening preview on click.
 
@@ -114,7 +88,7 @@ Use `showLoader` for the default loading UI, or the `loader` slot for a custom /
 Configure embedded preview with `preview-src`, `v-model:open` and `preview-props`.
 
 ```demo
-../example/demos/preview-entry.vue
+../example/demos/preview-entry.en-US.vue
 ```
 
 ### Single preview
@@ -122,7 +96,7 @@ Configure embedded preview with `preview-src`, `v-model:open` and `preview-props
 `ImagePreview` takes a single `src` and handles zoom, rotate, drag and fullscreen.
 
 ```demo
-../example/demos/component-preview.vue
+../example/demos/component-preview.en-US.vue
 ```
 
 ### Imperative preview
@@ -130,7 +104,7 @@ Configure embedded preview with `preview-src`, `v-model:open` and `preview-props
 The imperative API returns the same handle for single and multiple images.
 
 ```demo
-../example/demos/imperative-preview.vue
+../example/demos/imperative-preview.en-US.vue
 ```
 
 ### Use local paths
@@ -193,6 +167,8 @@ Or import separately
 
 `ImagePreviewGroup` collects child Image nodes and owns the shared preview state.
 
+Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Previous/next preview navigation, horizontal keys and swipes follow reading direction without reversing the value array. Direction changes cancel unfinished gestures while preserving the current image, zoom and rotation. Images and zoomed drag coordinates are not mirrored automatically. Image indices retain LTR numeric display.
+
 ```demo
 ../example/demos/preview-group.vue
 ```
@@ -202,25 +178,12 @@ Or import separately
 You can also pass `images` and open the preview with a button.
 
 ```demo
-../example/demos/component-preview-group.vue
+../example/demos/component-preview-group.en-US.vue
 ```
 
 ## Preview customization and interaction
 
 ### Ripple and inline
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `width` | Image width | Ripple and inline, Close on overlay, Keep footer on error |
-| `src` | Image URL | Ripple and inline, Close on overlay, Keep footer on error |
-| `height` | Image height | Ripple and inline, Close on overlay, Size, radius and position |
-| `object-fit` | Fit: fill/contain/cover/none/scale-down | Ripple and inline, Close on overlay, Size, radius and position |
-| `preview-disabled` | Whether click preview is disabled | Ripple and inline, Keep footer on error, Size, radius and position |
-| `preview-props` | Props passed to `ImagePreview` | Close on overlay, Popup container |
-<!-- demo-config-notes:end -->
 
 
 `ripple` adds a click wave; set `block` to `false` to render inline.
@@ -242,7 +205,7 @@ Use `preview-props.overlayClosable` to close preview when clicking outside the i
 `hide-footer="never"` keeps the footer visible when loading fails.
 
 ```demo
-../example/demos/hide-footer-never.vue
+../example/demos/hide-footer-never.en-US.vue
 ```
 
 ### Custom preview
@@ -250,7 +213,7 @@ Use `preview-props.overlayClosable` to close preview when clicking outside the i
 The close icon, indicator and action area can all be customized.
 
 ```demo
-../example/demos/preview-features.vue
+../example/demos/preview-features.en-US.vue
 ```
 
 ### Size, radius and position
@@ -287,13 +250,7 @@ Display images with captions, loading fallback and preview. Example groups match
 ../example/demos/en-US/controller-lifecycle.vue
 ```
 
-## Reading direction
-
-Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Previous/next preview navigation, horizontal keys and swipes follow reading direction without reversing the value array. Direction changes cancel unfinished gestures while preserving the current image, zoom and rotation. Images and zoomed drag coordinates are not mirrored automatically. Image indices retain LTR numeric display.
-
-## Usage notes
-
-### Image-preview group numbering
+## Image-preview group numbering
 
 `modelValue/defaultValue` start at `1`. `open(imageNumber = 1)` and `to(imageNumber)` use the same numbering; invalid/noninteger values are ignored. `prev()/next()` retain this numbering at loop boundaries. Model events are `update:modelValue(imageNumber)`; navigation emits `change(imageNumber, previousImageNumber)`, while external assignments do not. Long press emits `long-press(imageNumber)`; the indicator slot receives `{ imageNumber, length }`. Internal array indices remain zero-based.
 
@@ -527,6 +484,24 @@ Scale parameters must be finite and positive; invalid min/max/default/step value
 | Slot | Description | Scope |
 | --- | --- | --- |
 | default | Action button content | - |
+
+## Types
+
+```ts
+import {
+  Image,
+  ImagePreview,
+  ImagePreviewGroup,
+  ImagePreviewAction,
+  type ImageProps,
+  type ImageInstance,
+  type ImagePreviewProps,
+  type ImagePreviewInstance,
+  type ImagePreviewGroupProps,
+  type ImagePreviewGroupInstance,
+  type ImagePreviewActionInstance,
+} from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

@@ -26,15 +26,6 @@ A behavioral infinite loader. It handles bottom detection and pagination status 
 
 ### Custom Status
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `target` | Scroll container or CSS selector | Custom Status |
-| `bottom-offset` | Bottom threshold | Custom Status |
-<!-- demo-config-notes:end -->
-
 
 ```demo
 ../example/demos/en-US/custom-status.vue
@@ -44,31 +35,57 @@ A behavioral infinite loader. It handles bottom detection and pagination status 
 
 ### Measurement Binding Lifecycle
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `target` | Scroll container or CSS selector | Measurement Binding Lifecycle |
-| `immediate` | Check after mounting | Measurement Binding Lifecycle |
-<!-- demo-config-notes:end -->
-
+Without `target`, the nearest scrolling ancestor is resolved automatically. CSS selectors/`HTMLElement` are accepted. Numeric `bottomOffset` uses px; strings use full CSS lengths including `rem`/`em`/`vh`/`vw`/`calc(...)`.
 
 ```demo
-../example/demos/scheduler-lifecycle.vue
+../example/demos/scheduler-lifecycle.en-US.vue
 ```
 
-## Usage notes
+## Error slot
+
+Use a button for custom retry, supporting Enter/Space. Simulated requests clean timers on unmount/deactivation to avoid later writes.
+
+Basic/custom-status/retry examples all clean simulated requests. KeepAlive reactivation can load again from idle without reusing canceled timers.
+
+The default error area retries on click. Custom error areas can use the same `retry` method:
+
+```html
+<template #error="{ retry }">
+  <mp-button html-type="button" @click="retry">Reload</mp-button>
+</template>
+```
+
+## Composing PullRefresh
+
+Use `disabled` to pause pagination while refreshing. Then replace data, reset `status`, re-enable and check:
+
+```ts
+async function refresh() {
+  infiniteDisabled.value = true
+  const firstPage = await fetchFirstPage()
+  items.value = firstPage.items
+  status.value = firstPage.hasMore ? 'idle' : 'finished'
+  infiniteDisabled.value = false
+  await nextTick()
+  infiniteScrollRef.value?.check()
+}
+```
+
+Hidden tabs do not load; reactivation checks automatically. Business activation callbacks may also call `check()`.
+
+When `target` is a selector, its element must exist when binding occurs. `check()` uses the current binding and does not resolve the selector again; pass the element or change `target` to rebind. Accept the emitted `loading` via `v-model:status`, then set `idle`, `error`, or `finished` when the request settles; assigning the original `idle` alone does not release the request lock. A negative numeric offset requires scrolling past the bottom. String offsets are resolved as CSS widths: negative lengths fall back to zero, and percentages use the measurement element’s CSS containing-block width.
+
+## Load the next page
 
 ```html
 <script setup lang="ts">
   import { ref } from 'vue'
   import type { InfiniteScrollStatus } from '@maple-design/ui-vue'
 
-  const status = ref<InfiniteScrollStatus>('idle')
+const status = ref<InfiniteScrollStatus>('idle')
   const items = ref([])
 
-  async function loadMore() {
+async function loadMore() {
     try {
       const next = await fetchNextPage()
       items.value.push(...next.items)
@@ -91,44 +108,6 @@ A behavioral infinite loader. It handles bottom detection and pagination status 
 ```
 
 At the bottom threshold, the component synchronously emits `update:status('loading')`, then `load` and locks immediately. After requests, parents must set `idle`/`error`/`finished`. `retry()` emits `retry` only, not `load`.
-
-## Error slot
-
-Use a button for custom retry, supporting Enter/Space. Simulated requests clean timers on unmount/deactivation to avoid later writes.
-
-Basic/custom-status/retry examples all clean simulated requests. KeepAlive reactivation can load again from idle without reusing canceled timers.
-
-The default error area retries on click. Custom error areas can use the same `retry` method:
-
-```html
-<template #error="{ retry }">
-  <mp-button html-type="button" @click="retry">Reload</mp-button>
-</template>
-```
-
-## Scroll containers and thresholds
-
-Without `target`, the nearest scrolling ancestor is resolved automatically. CSS selectors/`HTMLElement` are accepted. Numeric `bottomOffset` uses px; strings use full CSS lengths including `rem`/`em`/`vh`/`vw`/`calc(...)`.
-
-## Composing PullRefresh
-
-Use `disabled` to pause pagination while refreshing. Then replace data, reset `status`, re-enable and check:
-
-```ts
-async function refresh() {
-  infiniteDisabled.value = true
-  const firstPage = await fetchFirstPage()
-  items.value = firstPage.items
-  status.value = firstPage.hasMore ? 'idle' : 'finished'
-  infiniteDisabled.value = false
-  await nextTick()
-  infiniteScrollRef.value?.check()
-}
-```
-
-Hidden tabs do not load; reactivation checks automatically. Business activation callbacks may also call `check()`.
-
-When `target` is a selector, its element must exist when binding occurs. `check()` uses the current binding and does not resolve the selector again; pass the element or change `target` to rebind. Accept the emitted `loading` via `v-model:status`, then set `idle`, `error`, or `finished` when the request settles; assigning the original `idle` alone does not release the request lock. A negative numeric offset requires scrolling past the bottom. String offsets are resolved as CSS widths: negative lengths fall back to zero, and percentages use the measurement element’s CSS containing-block width.
 
 ## API
 
@@ -165,6 +144,12 @@ When `target` is a selector, its element must exist when binding occurs. `check(
 | --------- | -------------------- |
 | `check()` | Checks the current threshold |
 | `retry()` | Retries while in the error state |
+
+## Types
+
+```ts
+import { InfiniteScroll, type InfiniteScrollProps, type InfiniteScrollInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

@@ -3,11 +3,14 @@ import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import BasicUsageDemo from './demos/basic-usage.vue'
 import ClickEventDemo from './demos/click-event.vue'
+import ClickEventDemoEnglish from './demos/click-event.en-US.vue'
 import CustomIconDemo from './demos/custom-icon.vue'
 import DropdownDemo from './demos/dropdown.vue'
 import MaxCountDemo from './demos/max-count.vue'
+import MaxCountDemoEnglish from './demos/max-count.en-US.vue'
 import RoutesModeDemo from './demos/routes-mode.vue'
 import SeparatorDemo from './demos/separator.vue'
+import SeparatorDemoEnglish from './demos/separator.en-US.vue'
 
 onThemeChange()
 </script>
@@ -40,12 +43,12 @@ onThemeChange()
 
   <section data-demo="max-count">
     <app-type>{{ english ? 'Max Count' : '显示省略' }}</app-type>
-    <MaxCountDemo />
+    <component :is="english ? MaxCountDemoEnglish : MaxCountDemo" />
   </section>
 
   <section data-demo="click-event">
     <app-type>{{ english ? 'Link & Click' : '链接与点击' }}</app-type>
-    <ClickEventDemo />
+    <component :is="english ? ClickEventDemoEnglish : ClickEventDemo" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="customization-and-slots">
@@ -55,7 +58,7 @@ onThemeChange()
 
   <section data-demo="separator">
     <app-type>{{ english ? 'Custom Separator' : '自定义分隔符' }}</app-type>
-    <SeparatorDemo />
+    <component :is="english ? SeparatorDemoEnglish : SeparatorDemo" />
   </section>
 
   <section data-demo="custom-icon">

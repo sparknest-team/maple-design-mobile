@@ -11,7 +11,7 @@ See [Theme Customization](/en-US/themes/) for presets, local themes, popup inher
 ### Toggling local variables
 
 ```demo
-../example/demos/basic.vue
+../example/demos/basic.en-US.vue
 ```
 
 ## Local themes
@@ -19,7 +19,13 @@ See [Theme Customization](/en-US/themes/) for presets, local themes, popup inher
 ### Local theme
 
 ```demo
-../example/demos/local-theme.vue
+../example/demos/local-theme.en-US.vue
+```
+
+## Types
+
+```ts
+import { ThemeProvider, type ThemeProviderProps, type ThemeProviderInstance } from '@maple-design/ui-vue'
 ```
 
 ## CSS Variables

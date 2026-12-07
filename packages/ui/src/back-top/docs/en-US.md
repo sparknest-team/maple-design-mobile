@@ -16,19 +16,6 @@ A native button that scrolls the page or an explicit container to the top.
 
 ### Custom position
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `target-container` | Scroll target; omitted means page | Custom position |
-| `popup-container` | Render target; false renders locally | Custom position |
-| `visible-height` | Inclusive scroll threshold in px, numeric strings accepted | Custom position |
-| `right` | Right offset; number in px, string accepts CSS units | Custom position |
-| `bottom` | Bottom offset; number in px, string accepts CSS units | Custom position |
-| `aria-label` | Accessible name | Custom position |
-<!-- demo-config-notes:end -->
-
 
 ```demo
 ../example/demos/en-US/custom-position.vue
@@ -37,19 +24,6 @@ A native button that scrolls the page or an explicit container to the top.
 ## Interaction and control
 
 ### Switch scroll container
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `target-container` | Scroll target; omitted means page | Switch scroll container, Content and events |
-| `popup-container` | Render target; false renders locally | Switch scroll container, Content and events |
-| `visible-height` | Inclusive scroll threshold in px, numeric strings accepted | Switch scroll container, Content and events |
-| `right` | Right offset; number in px, string accepts CSS units | Switch scroll container, Content and events |
-| `bottom` | Bottom offset; number in px, string accepts CSS units | Switch scroll container, Content and events |
-| `aria-label` | Accessible name | Switch scroll container, Content and events |
-<!-- demo-config-notes:end -->
 
 
 ```demo
@@ -68,27 +42,11 @@ The examples use isolated local containers. Omit `target-container` to listen to
 
 ### Scheduling Lifecycle
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `target-container` | Scroll target; omitted means page | Scheduling Lifecycle |
-| `popup-container` | Render target; false renders locally | Scheduling Lifecycle |
-| `duration` | Animation duration in ms; 0 is immediate | Scheduling Lifecycle |
-| `easing` | Built-in curve or normalized progress function | Scheduling Lifecycle |
-<!-- demo-config-notes:end -->
-
+duration must be finite, nonnegative milliseconds; zero scrolls immediately. Invalid durations produce Vue prop validation warnings in development and retain the immediate-completion runtime fallback. The easing presets are linear, quartOut and easeInOutCubic; invalid names warn and fall back to quartOut. A custom function receives progress from 0 to 1: finite results are clamped to 0–1, while nonfinite or nonnumeric results use the current linear progress. Promises are not awaited. Thrown errors propagate unchanged to the calling environment; that frame schedules no further animation, and scrollToTop can retry. No click success or extra error event is fabricated.
 
 ```demo
 ../example/demos/en-US/scheduler-lifecycle.vue
 ```
-
-## Usage notes
-
-### Easing and errors
-
-duration must be finite, nonnegative milliseconds; zero scrolls immediately. Invalid durations produce Vue prop validation warnings in development and retain the immediate-completion runtime fallback. The easing presets are linear, quartOut and easeInOutCubic; invalid names warn and fall back to quartOut. A custom function receives progress from 0 to 1: finite results are clamped to 0–1, while nonfinite or nonnumeric results use the current linear progress. Promises are not awaited. Thrown errors propagate unchanged to the calling environment; that frame schedules no further animation, and scrollToTop can retry. No click success or extra error event is fabricated.
 
 ## API
 
@@ -118,7 +76,7 @@ When `popup-container=false`, the button is positioned absolutely; give its cont
 ## Types
 
 ```ts
-import type { BackTopProps, BackTopInstance, BackTopTarget, BackTopEasing } from '@maple-design/ui-vue'
+import { BackTop, type BackTopProps, type BackTopInstance } from '@maple-design/ui-vue'
 ```
 
 ### Imports and event types

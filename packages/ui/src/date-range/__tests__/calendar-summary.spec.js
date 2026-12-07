@@ -13,10 +13,7 @@ for (const [type, values, viewport] of [
     const summaries = wrapper.get('.mp-date-range-picker__summaries').element
     expect(summaries.parentElement.firstElementChild).toBe(summaries)
     expect(wrapper.get('.mp-date-range-picker').classes()).toContain('mp-date-range-picker--calendar')
-    expect(wrapper.findAll('.mp-date-range-picker__summary-label').map((label) => label.text())).toEqual([
-      '开始日期',
-      '结束日期',
-    ])
+    expect(wrapper.findAll('.mp-date-range-picker__summary').map((button) => button.text())).toEqual(values)
     const dates = wrapper.findAll('.mp-date-range-picker__summary-date')
     expect(dates.map((date) => date.text())).toEqual(values)
     expect(wrapper.find('.mp-date-range-picker__summary-time').exists()).toBe(false)

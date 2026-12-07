@@ -1,7 +1,5 @@
 # 底部标签栏
 
-### 介绍
-
 在页面底部显示导航和关键操作。
 
 ## 基础示例
@@ -15,16 +13,6 @@
 ## 外观与内容
 
 ### 胶囊指示器
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `variant` | 外观样式 | 胶囊指示器、徽标提示 |
-| `active-color` | 选中标签的颜色 | 自定义颜色 |
-| `fab-props` | 悬浮按钮属性 | 悬浮按钮 |
-<!-- demo-config-notes:end -->
 
 设置 `variant="pill"`，为选中图标显示胶囊背景；默认 `standard` 仅改变选中颜色。
 
@@ -59,6 +47,8 @@ TabBar 徽标默认使用 xs 尺寸并向图标右上方外侧展开；通过 ba
 ### 自定义选中标签
 
 通过 default 插槽的 `active` 参数加粗选中标签。
+
+继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。导航项随阅读方向排列，选中值与项目顺序保持不变。自动留出的浮动按钮空间位于阅读终点；中心按钮仍居中。Badge 显式命名的位置保持物理角落。
 
 ```demo
 ../example/demos/custom-label.vue
@@ -119,10 +109,6 @@ TabBar 徽标默认使用 xs 尺寸并向图标右上方外侧展开；通过 ba
 ../example/demos/loading.vue
 ```
 
-## 阅读方向
-
-继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。导航项随阅读方向排列，选中值与项目顺序保持不变。自动留出的浮动按钮空间位于阅读终点；中心按钮仍居中。Badge 显式命名的位置保持物理角落。
-
 ## API
 
 `default` 和 `icon` 插槽的 active 表示当前项 name 是否对应 modelValue；焦点、悬停不会改变 active。activeColor/inactiveColor 分别控制当前项和非当前项的颜色。
@@ -135,11 +121,9 @@ before-* 等待期间显示加载反馈并标记 aria-busy；拒绝或失败后�
 
 TabBar 使用按钮组表达状态选择，选中项通过 aria-pressed 标记；可为根组件传入 aria-label 命名。若用于页面导航，业务负责路由跳转；普通事件只通知，不等待返回值。
 
-### 主值与默认值
+### TabBar Props
 
 使用普通 `v-model`。`modelValue` 表示选中子项的 name；未提供 name 的位置模式使用从 0 开始的索引；`defaultValue` 仅在创建时初始化非受控值，后续修改不会重置当前状态。显式绑定值优先，初始化不发出 `update:modelValue`。
-
-### TabBar Props
 
 | 参数               | 说明              | 类型 | 默认值 |
 |------------------|-----------------| ---- | ---- |
@@ -196,6 +180,19 @@ TabBar 使用按钮组表达状态选择，选中项通过 aria-pressed 标记�
 | ---- |-----------------------| ----|
 | `default` | 底部导航栏内容               |`-` |
 | `fab` | 支持在组件中插入一个自定义的 fab 按钮 | `-` |
+
+## Types
+
+```ts
+import {
+  TabBar,
+  TabBarItem,
+  type TabBarProps,
+  type TabBarInstance,
+  type TabBarItemProps,
+  type TabBarItemInstance,
+} from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

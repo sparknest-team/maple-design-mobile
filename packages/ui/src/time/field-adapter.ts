@@ -1,5 +1,6 @@
-import { h, type Component } from 'vue'
+import { h, watch, type Component } from 'vue'
 import type { FieldPresentationAdapter } from '../_components/field-presentation/with-field-presentation'
+import { provideRangeField } from '../_components/picker-field/range-field-context'
 import type TimeRangePicker from '../time-range/TimeRangePicker.vue'
 import { getTimeCommitValue } from './time-commit'
 import { formatTimeValue, parseTimeValue } from './time-value'
@@ -11,6 +12,16 @@ export function timeFieldAdapter(
 ): FieldPresentationAdapter {
   return {
     methods: ['focus', 'blur'],
+    setup({ editorActive }) {
+      if (range) {
+        const activeIndex = provideRangeField()
+        watch(editorActive, (active) => {
+          if (!active) {
+            activeIndex.value = 0
+          }
+        })
+      }
+    },
     defaultPresentation: 'popup',
     text: (value, props) =>
       (Array.isArray(value) ? value : [value])

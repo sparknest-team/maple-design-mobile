@@ -279,23 +279,6 @@
       font-size: var(--mp-day-picker-content-item-button-font-size);
     }
 
-    // A dot locates today; filled buttons represent actual selection.
-    &__button[aria-current='date']:not([aria-pressed='true']) {
-      position: relative;
-      &::after {
-        content: '';
-        position: absolute;
-        pointer-events: none;
-        width: var(--mp-sys-space-1);
-        height: var(--mp-sys-space-1);
-        inset-inline-start: 50%;
-        inset-block-end: var(--mp-sys-space-1);
-        transform: translateX(-50%);
-        border-radius: 50%;
-        background: var(--mp-date-calendar-today-color);
-      }
-    }
-
     &__button:not(.mp-day-picker__button--usable) {
       cursor: unset;
     }

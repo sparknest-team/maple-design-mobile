@@ -9,11 +9,11 @@ const duration = ref(250)
 </script>
 <template>
   <div>
-    <mp-button @click="floating = !floating">Float / 浮起与回落</mp-button>
-    <mp-button @click="active = !active">Activate / 停用与激活</mp-button>
-    <mp-button @click="mounted = !mounted">Mount / 卸载与挂载</mp-button>
-    <mp-button @click="ripple = !ripple">Ripple wait / 涟漪等待</mp-button>
-    <mp-button @click="duration = duration ? 0 : 250">Duration / 零与默认时长</mp-button>
+    <mp-button @click="floating = !floating">Float / Float</mp-button>
+    <mp-button @click="active = !active">Activate / Deactivate and reactivate</mp-button>
+    <mp-button @click="mounted = !mounted">Mount / Mount</mp-button>
+    <mp-button @click="ripple = !ripple">Ripple wait / Ripple wait</mp-button>
+    <mp-button @click="duration = duration ? 0 : 250">Duration / Duration</mp-button>
     <p>
       Toggle floating rapidly, suspend during500ms ripple wait or layout settlement, then activate. Old tasks must not
       reset a newer phase. Underlying doubleRaf frames are not physically canceled.
@@ -24,13 +24,13 @@ const duration = ref(250)
         v-model:floating="floating"
         :ripple="ripple"
         :floating-duration="duration"
-        title="Floating lifecycle / 浮起生命周期"
+        title="Floating lifecycle / Floating lifecycle"
       >
-        Card content / 卡片内容
+        Card content / Card content
         <template #floating-content>
-          <mp-button @click.stop="floating = false">Collapse / 回落</mp-button>
-          <mp-button @click.stop="active = false">Deactivate / 停用</mp-button>
-          <mp-button @click.stop="mounted = false">Unmount / 卸载</mp-button>
+          <mp-button @click.stop="floating = false">Collapse / Collapse</mp-button>
+          <mp-button @click.stop="active = false">Deactivate / Deactivate</mp-button>
+          <mp-button @click.stop="mounted = false">Unmount / Unmount</mp-button>
         </template>
       </mp-card>
     </KeepAlive>

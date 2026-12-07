@@ -16,11 +16,9 @@ Provide a keyboard-accessible button that invokes the same refresh operation, wi
 
 ## API
 
-### Value and default value
+### PullRefresh Props
 
 Use ordinary `v-model`. `modelValue` is refresh-loading state; the parent still sets false after async completion. `defaultValue` initializes uncontrolled state once without later resets. Explicit binding wins, without initialization `update:modelValue`.
-
-### PullRefresh Props
 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
@@ -47,6 +45,12 @@ Use ordinary `v-model`. `modelValue` is refresh-loading state; the parent still 
 | Name | Description |
 | --- | --- |
 | `default` | List content |
+
+## Types
+
+```ts
+import { PullRefresh, type PullRefreshProps, type PullRefreshInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

@@ -4,6 +4,7 @@ import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import OrganizedResponsivePanels from './../../date/example/demos/responsive-panels.vue'
 import EnglishResponsivePanels from './../../date/example/demos/en-US/responsive-panels.vue'
 import OrganizedAppearanceLab from './demos/appearance-lab.vue'
+import OrganizedAppearanceLabEnglish from './demos/appearance-lab.en-US.vue'
 import BasicUsageDemo from './demos/basic-usage.vue'
 import ContractDemo from './demos/boundaries.vue'
 import CalendarModeDemo from './demos/calendar-mode.vue'
@@ -30,13 +31,16 @@ import EndpointLockDemo from './demos/endpoint-lock.vue'
 import EntryBoundaryDemo from './demos/entry-boundary.vue'
 import FieldPanelToolsDemo from './demos/field-panel-tools.vue'
 import GroupedOpenTriggerTargetDemo from './demos/open-trigger-target.vue'
+import GroupedOpenTriggerTargetDemoEnglish from './demos/open-trigger-target.en-US.vue'
 import PassthroughOptionsDemo from './demos/passthrough-options.vue'
+import PassthroughOptionsDemoEnglish from './demos/passthrough-options.en-US.vue'
 import PickerBasicDemo from './demos/picker-basic.vue'
 import PickerCalendarDemo from './demos/picker-calendar.vue'
 import PickerDateTimeDemo from './demos/picker-date-time.vue'
 import PickerReadonlyDemo from './demos/picker-readonly.vue'
 import PickerTypeDemo from './demos/picker-type.vue'
 import ReferenceClearDemo from './demos/reference-clear.vue'
+import ReferenceClearDemoEnglish from './demos/reference-clear.en-US.vue'
 import RejectedCloseDemo from './demos/rejected-close.vue'
 import SeparatorDemo from './demos/separator.vue'
 import OrganizedStateLab from './demos/state-lab.vue'
@@ -51,6 +55,9 @@ import EnQuarterRange from './demos/en-US/quarter-range.vue'
 import GroupedRange from './demos/range-grouping.vue'
 import EnGroupedRange from './demos/en-US/range-grouping.vue'
 
+import DateTimeGrouping from './demos/datetime-grouping.vue'
+import EnDateTimeGrouping from './demos/en-US/datetime-grouping.vue'
+
 onThemeChange()
 </script>
 
@@ -59,6 +66,18 @@ onThemeChange()
     <span lang="zh-CN">基础示例</span>
     <span lang="en-US">Basic examples</span>
   </h2>
+
+  <section data-demo="basic-usage">
+    <app-type>{{ english ? 'Basic Usage' : '基本使用' }}</app-type>
+    <EnBasicUsageDemo v-if="english" />
+    <BasicUsageDemo v-else />
+  </section>
+
+  <section data-demo="datetime-grouping">
+    <app-type>{{ english ? 'Date-time range grouping' : '日期时间范围分组' }}</app-type>
+    <EnDateTimeGrouping v-if="english" />
+    <DateTimeGrouping v-else />
+  </section>
 
   <section data-demo="quarter-range">
     <app-type>{{ english ? 'Quarter range' : '季度范围' }}</app-type>
@@ -72,12 +91,6 @@ onThemeChange()
     <GroupedRange v-else />
   </section>
 
-  <section data-demo="basic-usage">
-    <app-type>{{ english ? 'Basic Usage' : '基本使用' }}</app-type>
-    <EnBasicUsageDemo v-if="english" />
-    <BasicUsageDemo v-else />
-  </section>
-
   <h2 class="mobile-demo-group-heading" data-demo-group="appearance-and-date-presentation">
     <span lang="zh-CN">外观与日期展示</span>
     <span lang="en-US">Appearance and date presentation</span>
@@ -85,7 +98,7 @@ onThemeChange()
 
   <section data-demo="appearance-lab">
     <app-type>{{ english ? 'Appearance combinations' : '外观组合' }}</app-type>
-    <OrganizedAppearanceLab />
+    <component :is="english ? OrganizedAppearanceLabEnglish : OrganizedAppearanceLab" />
   </section>
 
   <section data-demo="separator">
@@ -150,57 +163,6 @@ onThemeChange()
     <WithFormItemDemo v-else />
   </section>
 
-  <section data-demo="endpoint-lock">
-    <app-type>{{ english ? 'Endpoint locks' : '端点锁定' }}</app-type>
-    <EnEndpointLockDemo v-if="english" /><EndpointLockDemo v-else />
-  </section>
-
-  <h2 class="mobile-demo-group-heading" data-demo-group="layout-and-arrangement">
-    <span lang="zh-CN">布局与排列</span>
-    <span lang="en-US">Layout and arrangement</span>
-  </h2>
-
-  <section data-demo="responsive-panels">
-    <app-type>{{ english ? 'responsive-panels' : '独立面板窄屏与组合布局' }}</app-type>
-    <EnglishResponsivePanels v-if="english" />
-    <OrganizedResponsivePanels v-else />
-  </section>
-
-  <h2 class="mobile-demo-group-heading" data-demo-group="standalone-date-panels">
-    <span lang="zh-CN">独立日期面板</span>
-    <span lang="en-US">Standalone date panels</span>
-  </h2>
-
-  <section data-demo="picker-basic">
-    <app-type>{{ english ? 'Basic Usage' : '基本使用' }}</app-type>
-    <EnPickerBasicDemo v-if="english" />
-    <PickerBasicDemo v-else />
-  </section>
-
-  <section data-demo="picker-readonly">
-    <app-type>{{ english ? 'Readonly' : '只读' }}</app-type>
-    <EnPickerReadonlyDemo v-if="english" />
-    <PickerReadonlyDemo v-else />
-  </section>
-
-  <section data-demo="picker-calendar">
-    <app-type>{{ english ? 'Calendar Mode' : '日历模式' }}</app-type>
-    <EnPickerCalendarDemo v-if="english" />
-    <PickerCalendarDemo v-else />
-  </section>
-
-  <section data-demo="picker-date-time">
-    <app-type>{{ english ? 'Date Time Range' : '日期时间范围' }}</app-type>
-    <EnPickerDateTimeDemo v-if="english" />
-    <PickerDateTimeDemo v-else />
-  </section>
-
-  <section data-demo="picker-type">
-    <app-type>{{ english ? 'Year / Month Range' : '年 / 月范围' }}</app-type>
-    <EnPickerTypeDemo v-if="english" />
-    <PickerTypeDemo v-else />
-  </section>
-
   <h2 class="mobile-demo-group-heading" data-demo-group="interaction-and-field-configuration">
     <span lang="zh-CN">交互与字段配置</span>
     <span lang="en-US">Interaction and field configuration</span>
@@ -228,17 +190,66 @@ onThemeChange()
     <EnEntryBoundaryDemo v-if="english" /><EntryBoundaryDemo v-else />
   </section>
 
-  <section data-demo="passthrough-options"><app-type>透传配置边界</app-type><PassthroughOptionsDemo /></section>
+  <section data-demo="passthrough-options">
+    <app-type>透传配置边界</app-type
+    ><component :is="english ? PassthroughOptionsDemoEnglish : PassthroughOptionsDemo" />
+  </section>
 
   <section data-demo="open-trigger-target">
     <h3 class="app-type mobile-demo-case-heading">
       <span lang="zh-CN">复制与编辑</span><span lang="en-US">Copying and editing</span>
     </h3>
-    <GroupedOpenTriggerTargetDemo />
+    <component :is="english ? GroupedOpenTriggerTargetDemoEnglish : GroupedOpenTriggerTargetDemo" />
   </section>
 
   <section data-demo="reference-clear">
     <app-type>{{ english ? 'Clear, review and confirm' : '清空、检查草稿与确认' }}</app-type>
-    <ReferenceClearDemo />
+    <component :is="english ? ReferenceClearDemoEnglish : ReferenceClearDemo" />
+  </section>
+
+  <h2 class="mobile-demo-group-heading" data-demo-group="daterangepicker">
+    <span lang="zh-CN">DateRangePicker</span>
+    <span lang="en-US">DateRangePicker</span>
+  </h2>
+
+  <section data-demo="picker-basic">
+    <app-type>{{ english ? 'Basic Usage' : '基本使用' }}</app-type>
+    <EnPickerBasicDemo v-if="english" />
+    <PickerBasicDemo v-else />
+  </section>
+
+  <section data-demo="endpoint-lock">
+    <app-type>{{ english ? 'Endpoint locks' : '端点锁定' }}</app-type>
+    <EnEndpointLockDemo v-if="english" /><EndpointLockDemo v-else />
+  </section>
+
+  <section data-demo="responsive-panels">
+    <app-type>{{ english ? 'responsive-panels' : '独立面板窄屏与组合布局' }}</app-type>
+    <EnglishResponsivePanels v-if="english" />
+    <OrganizedResponsivePanels v-else />
+  </section>
+
+  <section data-demo="picker-readonly">
+    <app-type>{{ english ? 'Readonly' : '只读' }}</app-type>
+    <EnPickerReadonlyDemo v-if="english" />
+    <PickerReadonlyDemo v-else />
+  </section>
+
+  <section data-demo="picker-calendar">
+    <app-type>{{ english ? 'Calendar Mode' : '日历模式' }}</app-type>
+    <EnPickerCalendarDemo v-if="english" />
+    <PickerCalendarDemo v-else />
+  </section>
+
+  <section data-demo="picker-date-time">
+    <app-type>{{ english ? 'Date Time Range' : '日期时间范围' }}</app-type>
+    <EnPickerDateTimeDemo v-if="english" />
+    <PickerDateTimeDemo v-else />
+  </section>
+
+  <section data-demo="picker-type">
+    <app-type>{{ english ? 'Year / Month Range' : '年 / 月范围' }}</app-type>
+    <EnPickerTypeDemo v-if="english" />
+    <PickerTypeDemo v-else />
   </section>
 </template>

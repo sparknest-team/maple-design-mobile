@@ -1,8 +1,8 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 
 const menuValue2 = ref('')
-const options = computed(() => [
+const options = [
   {
     label: '浙江省',
     value: 'zhejiang',
@@ -29,11 +29,12 @@ const options = computed(() => [
       { label: '苏州市', value: 'suzhou' },
     ],
   },
-])
+]
 </script>
 
 <template>
   <mp-space direction="column" size="lg">
     <mp-cascader v-model="menuValue2" placeholder="非路径模式" :options="options" :path-mode="false" />
+    <p role="status">已提交：{{ JSON.stringify(menuValue2) }}</p>
   </mp-space>
 </template>

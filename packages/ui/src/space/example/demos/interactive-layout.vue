@@ -10,13 +10,13 @@ const count = ref(3)
 <template>
   <div>
     <mp-space wrap :size="8">
-      <mp-button @click="direction = direction === 'row' ? 'column' : 'row'">Toggle direction</mp-button>
-      <mp-button @click="gap = gap === 8 ? 24 : 8">Toggle gap</mp-button>
-      <mp-button @click="wrap = !wrap">Toggle wrap</mp-button>
-      <mp-button :disabled="count >= 6" @click="count++">Add item</mp-button>
-      <mp-button :disabled="count <= 1" @click="count--">Remove item</mp-button>
+      <mp-button @click="direction = direction === 'row' ? 'column' : 'row'">切换方向</mp-button>
+      <mp-button @click="gap = gap === 8 ? 24 : 8">切换间距</mp-button>
+      <mp-button @click="wrap = !wrap">切换换行</mp-button>
+      <mp-button :disabled="count >= 6" @click="count++">添加一项</mp-button>
+      <mp-button :disabled="count <= 1" @click="count--">删除一项</mp-button>
     </mp-space>
-    <p aria-live="polite">{{ direction }} / gap {{ gap }} / wrap {{ wrap }} / items {{ count }}</p>
+    <p aria-live="polite">{{ direction }} / 列距 {{ gap }} / 换行 {{ wrap }} / 项数 {{ count }}</p>
     <div style="max-width: 100%; overflow: auto">
       <mp-space
         data-demo-layout

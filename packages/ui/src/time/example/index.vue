@@ -2,6 +2,7 @@
 import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import ControlSizes from '../../field-decorator/example/demos/control-sizes.vue'
+import ControlSizesEnglish from '../../field-decorator/example/demos/control-sizes.en-US.vue'
 import AmPmFormatsDemo from './demos/ampm-formats.vue'
 import BasicUsageDemo from './demos/basic-usage.vue'
 import BoundsDemo from './demos/bounds.vue'
@@ -32,6 +33,7 @@ import ContentFormatComparison from './demos/format-comparison.vue'
 import FormatModelDemo from './demos/format-model.vue'
 import MultipleFieldsDemo from './demos/multiple-fields.vue'
 import GroupedOpenTriggerTargetDemo from './demos/open-trigger-target.vue'
+import GroupedOpenTriggerTargetDemoEnglish from './demos/open-trigger-target.en-US.vue'
 import PanelBehaviorDemo from './demos/panel-behavior.vue'
 import PickerActionsDemo from './demos/picker-actions.vue'
 import PickerBasicDemo from './demos/picker-basic.vue'
@@ -69,7 +71,7 @@ onThemeChange()
 
   <section data-demo="control-sizes">
     <h3>Form controls / 表单控件尺寸对照</h3>
-    <ControlSizes />
+    <component :is="english ? ControlSizesEnglish : ControlSizes" />
   </section>
 
   <section data-demo="field-appearance">
@@ -124,53 +126,6 @@ onThemeChange()
     <WheelLimitsDemo v-else />
   </section>
 
-  <h2 class="mobile-demo-group-heading" data-demo-group="standalone-time-panels">
-    <span lang="zh-CN">独立时间面板</span>
-    <span lang="en-US">Standalone time panels</span>
-  </h2>
-
-  <section data-demo="picker-basic">
-    <app-type>{{ english ? 'Basic Usage' : '基本使用' }}</app-type>
-    <EnPickerBasicDemo v-if="english" />
-    <PickerBasicDemo v-else />
-  </section>
-
-  <section data-demo="panel-behavior">
-    <app-type>{{ english ? 'Panel confirmation and disabled options' : '纯面板确认与禁用选项' }}</app-type>
-    <EnPanelBehaviorDemo v-if="english" />
-    <PanelBehaviorDemo v-else />
-  </section>
-
-  <section data-demo="picker-readonly">
-    <app-type>{{ english ? 'Readonly' : '只读' }}</app-type>
-    <EnPickerReadonlyDemo v-if="english" />
-    <PickerReadonlyDemo v-else />
-  </section>
-
-  <section data-demo="picker-hour24">
-    <app-type>{{ english ? '24hr Format' : '24小时格式' }}</app-type>
-    <EnPickerHour24Demo v-if="english" />
-    <PickerHour24Demo v-else />
-  </section>
-
-  <section data-demo="picker-seconds">
-    <app-type>{{ english ? 'Show Seconds' : '显示秒' }}</app-type>
-    <EnPickerSecondsDemo v-if="english" />
-    <PickerSecondsDemo v-else />
-  </section>
-
-  <section data-demo="picker-limit">
-    <app-type>{{ english ? 'Time Limit' : '时间限制' }}</app-type>
-    <EnPickerLimitDemo v-if="english" />
-    <PickerLimitDemo v-else />
-  </section>
-
-  <section data-demo="picker-actions">
-    <app-type>{{ english ? 'Actions Slots' : '操作栏' }}</app-type>
-    <EnPickerActionsDemo v-if="english" />
-    <PickerActionsDemo v-else />
-  </section>
-
   <h2 class="mobile-demo-group-heading" data-demo-group="input-and-state-control">
     <span lang="zh-CN">输入与状态控制</span>
     <span lang="en-US">Input and state control</span>
@@ -217,6 +172,53 @@ onThemeChange()
     <h3 class="app-type mobile-demo-case-heading">
       <span lang="zh-CN">复制与编辑</span><span lang="en-US">Copying and editing</span>
     </h3>
-    <GroupedOpenTriggerTargetDemo />
+    <component :is="english ? GroupedOpenTriggerTargetDemoEnglish : GroupedOpenTriggerTargetDemo" />
+  </section>
+
+  <h2 class="mobile-demo-group-heading" data-demo-group="timepicker">
+    <span lang="zh-CN">TimePicker</span>
+    <span lang="en-US">TimePicker</span>
+  </h2>
+
+  <section data-demo="picker-basic">
+    <app-type>{{ english ? 'Basic Usage' : '基本使用' }}</app-type>
+    <EnPickerBasicDemo v-if="english" />
+    <PickerBasicDemo v-else />
+  </section>
+
+  <section data-demo="panel-behavior">
+    <app-type>{{ english ? 'Panel confirmation and disabled options' : '纯面板确认与禁用选项' }}</app-type>
+    <EnPanelBehaviorDemo v-if="english" />
+    <PanelBehaviorDemo v-else />
+  </section>
+
+  <section data-demo="picker-readonly">
+    <app-type>{{ english ? 'Readonly' : '只读' }}</app-type>
+    <EnPickerReadonlyDemo v-if="english" />
+    <PickerReadonlyDemo v-else />
+  </section>
+
+  <section data-demo="picker-hour24">
+    <app-type>{{ english ? '24hr Format' : '24小时格式' }}</app-type>
+    <EnPickerHour24Demo v-if="english" />
+    <PickerHour24Demo v-else />
+  </section>
+
+  <section data-demo="picker-seconds">
+    <app-type>{{ english ? 'Show Seconds' : '显示秒' }}</app-type>
+    <EnPickerSecondsDemo v-if="english" />
+    <PickerSecondsDemo v-else />
+  </section>
+
+  <section data-demo="picker-limit">
+    <app-type>{{ english ? 'Time Limit' : '时间限制' }}</app-type>
+    <EnPickerLimitDemo v-if="english" />
+    <PickerLimitDemo v-else />
+  </section>
+
+  <section data-demo="picker-actions">
+    <app-type>{{ english ? 'Actions Slots' : '操作栏' }}</app-type>
+    <EnPickerActionsDemo v-if="english" />
+    <PickerActionsDemo v-else />
   </section>
 </template>

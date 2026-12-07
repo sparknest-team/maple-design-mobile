@@ -1,7 +1,5 @@
 # 步骤条
 
-### 介绍
-
 引导用户按照流程完成任务的导航条。进度由 `modelValue` 控制，**从 1 起计**（与 Pagination / PC 端一致）。
 
 ## 基础示例
@@ -15,18 +13,6 @@
 ## 外观与状态
 
 ### 外观组合
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `model-value` | 当前步骤（受控，从 1 起计） | 外观组合 |
-| `content-placement` | 正文相对步骤节点的方位，可选 right 或 bottom，默认 right；dot 类型按横纵轴推导，navigation 固定 right | 外观组合 |
-| `type` | 步骤条类型 | 类型与状态对比 |
-| `status` | 当前步骤状态 | 类型与状态对比 |
-| `changeable` | 是否可点击切换步骤 | 类型与状态对比 |
-<!-- demo-config-notes:end -->
 
 适用于多步骤流程的当前状态。调整状态、尺寸，用相同数据观察变化。内容保持一致，便于比较不同设置的实际效果。
 
@@ -49,6 +35,8 @@
 
 </details>
 
+content-placement 统一的是方位词汇和拼写，不要求所有组件开放相同集合。Steps 仅实现 right/bottom；dot 和 navigation 类型有各自推导规则，不为统一添加尚未实现的方位。
+
 ```demo
 ../example/demos/types.vue
 ```
@@ -56,16 +44,6 @@
 ## 布局与排列
 
 ### 垂直模式
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `orientation` | 步骤流程的横纵轴向，默认 horizontal；arrow 和 navigation 类型固定横向 | 垂直模式 |
-| `model-value` | 当前步骤（受控，从 1 起计） | 垂直模式 |
-| `status` | 当前步骤状态 | 垂直模式 |
-<!-- demo-config-notes:end -->
 
 ```demo
 ../example/demos/vertical.vue
@@ -75,25 +53,11 @@
 
 ### 可切换
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `status` | 当前步骤状态 | 可切换 |
-| `content-placement` | 正文相对步骤节点的方位，可选 right 或 bottom，默认 right；dot 类型按横纵轴推导，navigation 固定 right | 可切换 |
-| `changeable` | 是否可点击切换步骤 | 可切换 |
-<!-- demo-config-notes:end -->
+当前步骤由从 1 开始的序号决定。即使状态为 error，该步骤仍是当前项。
 
 ```demo
 ../example/demos/changeable.vue
 ```
-
-## 触发与定位
-
-### 弹层定位
-
-content-placement 统一的是方位词汇和拼写，不要求所有组件开放相同集合。Steps 仅实现 right/bottom；dot 和 navigation 类型有各自推导规则，不为统一添加尚未实现的方位。
 
 ## API
 
@@ -113,6 +77,8 @@ content-placement 统一的是方位词汇和拼写，不要求所有组件开�
 | `show-line`         | 是否显示连接线              | _boolean_                                       | `true`       |
 | `changeable`        | 是否可点击切换步骤          | _boolean_                                       | `false`      |
 
+步骤值采用非负安全整数：0 时自动状态均为等待，大于步骤数时自动状态均为完成，单项 status 仍可覆盖；无效数值在开发环境提示并按 1 展示。arrow 类型不渲染 node 插槽，dot 类型不渲染 icon 插槽；默认槽中的文本和原生装饰节点不占步骤编号。
+
 ### Step Props
 
 | 参数          | 说明                     | 类型                                         | 默认值  |
@@ -124,7 +90,7 @@ content-placement 统一的是方位词汇和拼写，不要求所有组件开�
 
 ### Step Events
 
-步骤值采用非负安全整数：0 时自动状态均为等待，大于步骤数时自动状态均为完成，单项 status 仍可覆盖；无效数值在开发环境提示并按 1 展示。arrow 类型不渲染 node 插槽，dot 类型不渲染 icon 插槽；默认槽中的文本和原生装饰节点不占步骤编号。
+Step 没有自定义事件。选择步骤时，请在 Steps 上监听 change。
 
 ### Steps Events
 
@@ -151,13 +117,11 @@ content-placement 统一的是方位词汇和拼写，不要求所有组件开�
 | `icon`        | 自定义节点图标             | `index`、`status`、`active`、`disabled` |
 | `description` | 步骤描述                   | `index`、`status`、`active`、`disabled` |
 
-## 使用说明
+## Types
 
-
-
-
-
-`active` 只表示当前步骤序号（从 1 开始）是否对应 modelValue；与 status（wait/process/finish/error）分开。当前步骤即使为 error，active 仍为 true；焦点、悬停不会改变 active。
+```ts
+import { Steps, Step, type StepsProps, type StepsInstance, type StepProps, type StepInstance } from '@maple-design/ui-vue'
+```
 
 ## 阅读方向与键盘交互
 

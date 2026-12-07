@@ -11,7 +11,7 @@ Use `placement` to choose the popup direction, defaulting to `bottom`; `cover` c
 Pass the trigger element through the default slot and describe commands with `options`. `type: 'divider'` renders a separator.
 
 ```demo
-../example/demos/overflow-actions.vue
+../example/demos/overflow-actions.en-US.vue
 ```
 
 ## Appearance and states
@@ -21,22 +21,12 @@ Pass the trigger element through the default slot and describe commands with `op
 `disabled` on the menu disables the whole popup; on an option it disables that option and its descendants.
 
 ```demo
-../example/demos/disabled-state.vue
+../example/demos/disabled-state.en-US.vue
 ```
 
 ## Options and hierarchy
 
 ### Groups, submenus and option content
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `options` | Command tree | Groups, submenus and option content, Selection and visual emphasis |
-| `hide-on-select` | Close the popup after activating a command | Selection and visual emphasis |
-| `submenu-trigger` | How every submenu level expands | Selection and visual emphasis |
-<!-- demo-config-notes:end -->
 
 
 Compare flat groups, nested menus and option content. Expand or select options to inspect their hierarchy.
@@ -60,8 +50,10 @@ Prefer passing `icon`, `extra` or a VNode directly on the option; all three also
 
 </details>
 
+Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Submenus expand in reading order; enter/return horizontal keys follow the current direction, while Up/Down and boundary navigation preserve order and skip disabled options. Menus mounted externally inherit the source direction. Direction changes do not change selection.
+
 ```demo
-../example/demos/structure-comparison.vue
+../example/demos/structure-comparison.en-US.vue
 ```
 
 ### Selection and visual emphasis
@@ -69,7 +61,7 @@ Prefer passing `icon`, `extra` or a VNode directly on the option; all three also
 `active` is false on a parent whose child is active. The three examples compare render functions, scoped slots and manual MenuOption content; `highlight` only emphasizes a row.
 
 ```demo
-../example/demos/active-rendering.vue
+../example/demos/active-rendering.en-US.vue
 ```
 
 ### Option values
@@ -80,24 +72,11 @@ Give each command a stable, unique `value` when adding, removing or reordering o
 
 ### Context Menu
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `trigger` | Root menu trigger | Context Menu, Trigger |
-| `options` | Command tree | Context Menu, Positioning strategy |
-| `align-point` | Align to the pointer position at activation; stays in place until the next context menu activation | Context Menu |
-| `placement` | Preferred popup side relative to the trigger, default bottom. With the default auto-fit-position enabled, Trigger may flip and constrain it to the viewport when space is limited; this is not a fixed final position | Placement |
-| `strategy` | Positioning strategy inherited by every submenu | Positioning strategy |
-| `submenu-trigger` | How every submenu level expands | Positioning strategy |
-<!-- demo-config-notes:end -->
-
 
 Right click inside the target area. Set both `trigger="contextMenu"` and `align-point`. The menu stays at the activation point as the pointer moves; another right click updates its position.
 
 ```demo
-../example/demos/context-menu.vue
+../example/demos/context-menu.en-US.vue
 ```
 
 ### With SplitButton
@@ -107,7 +86,7 @@ Right click inside the target area. Set both `trigger="contextMenu"` and `align-
 ### Trigger
 
 ```demo
-../example/demos/trigger.vue
+../example/demos/trigger.en-US.vue
 ```
 
 ### Placement
@@ -128,7 +107,7 @@ Both root and nested menus use the same reactive `strategy` (`absolute` by defau
 ### Popup Max Height
 
 ```demo
-../example/demos/popup-max-height.vue
+../example/demos/popup-max-height.en-US.vue
 ```
 
 ### Switching triggers
@@ -142,24 +121,20 @@ Clicking another hover-open sibling trigger closes the previous menu. Clicking i
 Use `v-model` to keep the active value. Activating a command emits `update:model-value` first and then `select(value, option, event)`; `select` means a menu item was activated, not that a form value changed.
 
 ```demo
-../example/demos/selection.vue
+../example/demos/selection.en-US.vue
 ```
 
 ### Controlled Open State
 
 ```demo
-../example/demos/controlled.vue
+../example/demos/controlled.en-US.vue
 ```
 
 ### Footer
 
 ```demo
-../example/demos/footer.vue
+../example/demos/footer.en-US.vue
 ```
-
-## Reading direction
-
-Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Submenus expand in reading order; enter/return horizontal keys follow the current direction, while Up/Down and boundary navigation preserve order and skip disabled options. Menus mounted externally inherit the source direction. Direction changes do not change selection.
 
 ## Keyboard interaction
 
@@ -167,11 +142,9 @@ Enter, Space or an arrow key opens the menu from its trigger. Up/Down and Home/E
 
 ## API
 
-### Value and default value
+### Menu Props
 
 Use ordinary `v-model`. `modelValue` is the selected option value; `defaultValue` initializes uncontrolled state once, and later changes do not reset it. Explicit binding takes precedence. Initialization emits no `update:modelValue`.
-
-### Menu Props
 
 | Parameter | Description | Type | Default |
 | --- | --- | --- | --- |
@@ -251,6 +224,17 @@ Kept for SplitButton and hand-written `content`. Groups and submenus are describ
 `click` fires when the option is not disabled. The `default`, `icon` and `suffix` slots and the `label` render function receive the same `{ option, active, level }` context.
 
 ## Types
+
+```ts
+import {
+  Menu,
+  MenuOption,
+  type MenuProps,
+  type MenuInstance,
+  type MenuOptionProps,
+  type MenuOptionInstance,
+} from '@maple-design/ui-vue'
+```
 
 ### MenuOptionData
 

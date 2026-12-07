@@ -18,17 +18,6 @@
 
 ### function call
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `title` | 标题 | confirm box、type icon、form dialog |
-| `type` | 类型图标 | confirm box、type icon |
-| `message` | 内容（也可用 default 插槽） | confirm box、type icon |
-| `before-close` | 返回 boolean/Promise 或调用 done；首次完成生效 | form dialog |
-<!-- demo-config-notes:end -->
-
 ```demo
 ../example/demos/function-call.vue
 ```
@@ -202,6 +191,8 @@ Dialog.error({ title: '错误提示', message: '操作失败' })
 
 ### 函数调用的挂载目标
 
+函数调用保留显式配置或 `setDefaultOptions` 中的 `popupContainer`，复用组件的选择器/HTMLElement 解析；缺失或非法选择器按组件规则回退 body。默认挂载 body，`false` 则在服务自己创建的 body 宿主内原地渲染。`handle.update({ popupContainer })` 迁移同一个对话框，保留内容状态和应用上下文；关闭后清理目标中的内容及服务宿主，不等待普通通知回调。自定义容器控制 DOM 挂载位置，视觉布局仍遵守 Dialog 定位和容纳块规则。
+
 ```demo
 ../example/demos/service-container.vue
 ```
@@ -209,19 +200,6 @@ Dialog.error({ title: '错误提示', message: '操作失败' })
 ## 尺寸与布局
 
 ### 长内容
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `width` | 宽度 | 长内容 |
-| `title` | 标题 | 长内容 |
-| `message` | 内容（也可用 default 插槽） | 长内容 |
-| `simple` | 简洁布局 | 长内容 |
-| `draggable` | 允许拖动，`fullscreen` 时无效 | 长内容 |
-| `fullscreen` | 全屏显示 | 长内容 |
-<!-- demo-config-notes:end -->
 
 ```html
 <mp-dialog v-model:open="open" :body-style="{ maxHeight: '50vh', overflowY: 'auto' }">
@@ -239,24 +217,15 @@ Dialog.error({ title: '错误提示', message: '操作失败' })
 
 ### 拖动会话
 
+标题拖动只由发起手势的主指针控制。停用 `draggable`、关闭、进入全屏、丢失指针捕获或所属窗口失焦、停用以及卸载都会结束当前手势并释放监听和捕获。重新启用后需发起新手势，不会接续旧指针；停用保留当前偏移，全屏和原有关闭结束后的重置恢复默认位置。监听归属标题元素所在文档。
+
+继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。内容、标题与动作间距使用逻辑起止位置；外部弹层继承来源方向。关闭、确认、取消和未提交状态不因方向切换改变。
+
 ```demo
 ../example/demos/draggable.vue
 ```
 
 ### custom footer
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `title` | 标题 | custom button text、高级用法 |
-| `message` | 内容（也可用 default 插槽） | custom button text、高级用法 |
-| `type` | 类型图标 | 高级用法 |
-| `footer` | 是否展示底部操作区 | 高级用法 |
-| `hide-title` | 隐藏标题区 | 高级用法 |
-| `aria-label` | 无可见标题时的无障碍名称 | 高级用法 |
-<!-- demo-config-notes:end -->
 
 ```demo
 ../example/demos/custom-footer.vue
@@ -286,16 +255,6 @@ Dialog.error({ title: '错误提示', message: '操作失败' })
 
 ### async close
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `before-close` | 返回 boolean/Promise 或调用 done；首次完成生效 | async close、before 钩子与 done 兼容 |
-| `title` | 标题 | async close |
-| `message` | 内容（也可用 default 插槽） | async close |
-<!-- demo-config-notes:end -->
-
 ```demo
 ../example/demos/async-close.vue
 ```
@@ -307,6 +266,9 @@ Dialog.error({ title: '错误提示', message: '操作失败' })
 
 只记录日志的同步钩子应显式 return true；同步 undefined 表示仍在等待回调。注意：以前返回 `Promise<void>` 却不调用 done 的异步钩子，现在会在 Promise 完成后放行。
 
+before-* 等待期间显示加载反馈并标记 aria-busy；拒绝或失败后恢复，重复提交不再启动同一操作。普通事件返回的 Promise 不参与加载。
+
+函数调用的通知回调不控制任务完成。服务的选择或关闭结果独立于回调异常结算，关闭完成时仍会清理所属宿主。异常继续通过调用方或 Vue 错误通道传递；回调返回 Promise 不控制 loading 或关闭。
 
 ```demo
 ../example/demos/guard-protocol.vue
@@ -317,23 +279,6 @@ Promise 与 done 共用一次完成状态：`false` / `done(false)` 阻止，`tr
 
 
 守卫统一使用 `(payload, done, context)`：关闭 payload 为 `{ action }`，切换和提交为 `{ value, previousValue }`，Popup 为 `{ reason }`。context 提供 `signal` 和可选原始 `event`。返回 boolean/Promise，或调用 done()/done(false)；同步 void 等待 done，Promise&lt;void&gt; 放行。首次完成生效。等待期间自动管理 loading/disabled，取消后旧结果失效，不暴露内部按钮 refs。
-
-## 阅读方向
-
-继承最近的 `dir="ltr|rtl"`，支持运行时切换与局部覆盖。内容、标题与动作间距使用逻辑起止位置；外部弹层继承来源方向。关闭、确认、取消和未提交状态不因方向切换改变。
-
-## 使用说明
-
-### 异步操作反馈
-before-* 等待期间显示加载反馈并标记 aria-busy；拒绝或失败后恢复，重复提交不再启动同一操作。普通事件返回的 Promise 不参与加载。
-
-函数调用的通知回调不控制任务完成。服务的选择或关闭结果独立于回调异常结算，关闭完成时仍会清理所属宿主。异常继续通过调用方或 Vue 错误通道传递；回调返回 Promise 不控制 loading 或关闭。
-
-### 拖动与取消
-标题拖动只由发起手势的主指针控制。停用 `draggable`、关闭、进入全屏、丢失指针捕获或所属窗口失焦、停用以及卸载都会结束当前手势并释放监听和捕获。重新启用后需发起新手势，不会接续旧指针；停用保留当前偏移，全屏和原有关闭结束后的重置恢复默认位置。监听归属标题元素所在文档。
-
-### 函数调用的挂载目标
-函数调用保留显式配置或 `setDefaultOptions` 中的 `popupContainer`，复用组件的选择器/HTMLElement 解析；缺失或非法选择器按组件规则回退 body。默认挂载 body，`false` 则在服务自己创建的 body 宿主内原地渲染。`handle.update({ popupContainer })` 迁移同一个对话框，保留内容状态和应用上下文；关闭后清理目标中的内容及服务宿主，不等待普通通知回调。自定义容器控制 DOM 挂载位置，视觉布局仍遵守 Dialog 定位和容纳块规则。
 
 ## API
 
@@ -408,7 +353,7 @@ before-* 等待期间显示加载反馈并标记 aria-busy；拒绝或失败后�
 
 内置按钮、遮罩、Esc、footer 插槽方法及实例 confirm()/cancel() 发起 beforeClose 守卫请求。实例 close()、函数返回句柄 close()、Dialog.close() 和父级 open=false 为直接关闭命令，不经过守卫；受控实例仍由父级决定是否接受 update:open(false)。直接关闭会退役等待中的守卫，旧结果不能关闭重开的实例。close 不代表离场结束，使用 closed/onClosed 观察完成。Maple Popup 的 close()/requestClose() 则是返回 `Promise<boolean>` 的守卫请求，不能混作直接关闭命令。
 
-### Dialog Slots / Methods
+### Dialog Slots
 
 | 插槽名    | 说明       | 参数                         |
 | --------- | ---------- | ---------------------------- |
@@ -416,9 +361,9 @@ before-* 等待期间显示加载反馈并标记 aria-busy；拒绝或失败后�
 | `title`   | 标题       | `-`                          |
 | `footer`  | 底部操作区 | `confirm`, `cancel`, `close` |
 
-组件实例暴露 `confirm()`、`cancel()`、`close()`。
-
 ### Dialog Methods
+
+组件实例暴露 `confirm()`、`cancel()`、`close()`。
 
 所有打开方法都接受 `DialogConfig | string`，返回 `Promise<DialogAction | void> & DialogReturn`。
 所有函数式 Dialog 默认使用简洁布局（`simple: true`）并隐藏右上角关闭按钮（`closable: false`），仍可通过传入参数或全局默认配置显式覆盖。
@@ -440,6 +385,12 @@ before-* 等待期间显示加载反馈并标记 aria-busy；拒绝或失败后�
 ```ts
 type DialogAction = 'confirm' | 'cancel' | 'close'
 type DialogType = 'info' | 'success' | 'warning' | 'error'
+```
+
+## Types
+
+```ts
+import { Dialog, type DialogProps, type DialogInstance } from '@maple-design/ui-vue'
 ```
 
 ## CSS Variables

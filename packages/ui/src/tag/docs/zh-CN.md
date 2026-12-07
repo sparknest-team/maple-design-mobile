@@ -1,7 +1,5 @@
 # 标签
 
-### 介绍
-
 标签用于标记、分类与筛选。API 与 Cedar Design Web (PC) 的 Tag 对齐，并吸收移动端常见能力（圆角、自定义文字色）。
 
 ## 基础示例
@@ -18,19 +16,6 @@
 
 ### 圆角标签
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `variant` | 变体，可选 `default`（实心） / `outline`（描边） | 圆角标签、自定义颜色 |
-| `round` | 是否为圆角胶囊形 | 圆角标签 |
-| `status` | 主题色，可选值 `default` `primary` `secondary` `tertiary` `info` `success` `warning` `danger` | 圆角标签 |
-| `closable` | 是否可关闭 | 圆角标签 |
-| `color` | 自定义背景色（outline 时为边框色） | 自定义颜色 |
-| `text-color` | 自定义文字色 | 自定义颜色 |
-<!-- demo-config-notes:end -->
-
 通过 `round` 开启胶囊圆角。
 
 ```demo
@@ -40,6 +25,8 @@
 ### 自定义颜色
 
 通过 `color` 与 `text-color` 设置自定义颜色（覆盖 status）。`variant="outline"` 时 `color` 作为边框色。
+
+预设色 outline 保持透明；loading 不触发预设填充 hover。暗色背景消费 bg/bg-hover 变量，实例覆盖同样生效。预设 icon-color 与 text-color 分开。未选中预设保持中性，但自定义 color 属性仍生效。预设／自定义色不保证任意背景上的对比度。
 
 ```demo
 ../example/demos/custom-color-tag.vue
@@ -74,18 +61,6 @@
 
 ### 可选中标签
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `status` | 主题色，可选值 `default` `primary` `secondary` `tertiary` `info` `success` `warning` `danger` | 可选中标签、带图标 |
-| `checkable` | 是否可点击选中 | 可选中标签 |
-| `default-value` | 默认选中状态（checkable 时有效） | 可选中标签 |
-| `variant` | 变体，可选 `default`（实心） / `outline`（描边） | 可选中标签 |
-| `loading` | 是否为加载中状态 | 可选中标签 |
-<!-- demo-config-notes:end -->
-
 通过 `checkable` 使标签可点击切换选中，配合 `v-model`。
 
 ```demo
@@ -104,21 +79,11 @@
 
 ### 可关闭标签
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `status` | 主题色，可选值 `default` `primary` `secondary` `tertiary` `info` `success` `warning` `danger` | 可关闭标签、加载中标签 |
-| `show` | 是否可见（v-model） | 可关闭标签 |
-| `closable` | 是否可关闭 | 可关闭标签 |
-| `round` | 是否为圆角胶囊形 | 可关闭标签 |
-| `loading` | 是否为加载中状态 | 加载中标签 |
-<!-- demo-config-notes:end -->
-
 关闭按钮支持 Space / Enter，关闭不会同时触发选中。可选中标签支持 Space / Enter；受控 checked 由父级决定是否接受，未传时由组件保存状态。loading 阻止选中动作。
 
 通过 `closable` 显示关闭按钮，配合 `v-model:show` 或自行维护列表。
+
+show / checked 为受控值时由调用方更新。隐藏时保留淡出效果，class / style 作用于实际标签；移动端触控尺寸可通过 CSS 变量定制。
 
 ```demo
 ../example/demos/closable-tag.vue
@@ -139,11 +104,9 @@
 
 关闭按钮名称默认使用当前语言的关闭文案，可通过 `close-button-aria-label` 覆盖。标签根始终保持单行；`nowrap` 主要启用内容截断内层，并不控制多行换行。
 
-### 主值与默认值
+### Tag Props
 
 使用普通 `v-model`。`modelValue` 表示可选标签是否选中，布尔值；`defaultValue` 仅在创建时初始化非受控值，后续修改不会重置当前状态。显式绑定值优先，初始化不发出 `update:modelValue`。
-
-### Tag Props
 
 | 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
@@ -183,20 +146,14 @@
 ## Types
 
 ```ts
+import { Tag, type TagProps, type TagInstance } from '@maple-design/ui-vue'
+```
+
+```ts
 type TagStatus = 'default' | 'primary' | 'secondary' | 'tertiary' | 'info' | 'success' | 'warning' | 'danger'
 type TagSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 type TagVariant = 'default' | 'outline'
 ```
-
-## 使用说明
-
-
-
-show / checked 为受控值时由调用方更新。隐藏时保留淡出效果，class / style 作用于实际标签；移动端触控尺寸可通过 CSS 变量定制。
-
-### 颜色覆盖边界
-
-预设色 outline 保持透明；loading 不触发预设填充 hover。暗色背景消费 bg/bg-hover 变量，实例覆盖同样生效。预设 icon-color 与 text-color 分开。未选中预设保持中性，但自定义 color 属性仍生效。预设／自定义色不保证任意背景上的对比度。
 
 ## CSS Variables
 

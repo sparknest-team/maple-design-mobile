@@ -11,7 +11,7 @@ Put navigation and panels inside the same `Tabs`. Use `tab-click(name, event)` f
 For the simplest usage, place `TabPane` components with `title` directly inside `Tabs`; navigation and content are generated automatically.
 
 ```demo
-../example/demos/basic.vue
+../example/demos/basic.en-US.vue
 ```
 
 ## Appearance and states
@@ -21,29 +21,16 @@ For the simplest usage, place `TabPane` components with `title` directly inside 
 Use this example for switching between peer content panels. Adjust variant, size and compare the component with the same data. Keep the content unchanged while comparing the available settings.
 
 ```demo
-../example/demos/appearance-lab.vue
+../example/demos/appearance-lab.en-US.vue
 ```
 
 ## Appearance and direction
 
 ### Visual variants
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `default-value` | `string / number` | Visual variants, Orientation and indicator position, Icons and navigation slots |
-| `variant` | `line / card / outline / plain / capsule / enclosed` | Visual variants |
-| `size` | `xs / sm / md / lg / xl` | Visual variants |
-| `orientation` | Horizontal/vertical axis of tab navigation, default horizontal; affects navigation layout and arrow-key behavior | Orientation and indicator position |
-| `indicator-position` | Indicator on the navigation side facing the content (normal) or the opposite side (reverse), default normal; does not use four-side values | Orientation and indicator position |
-| `item-class` | `string / object / array` | Custom internal styles |
-<!-- demo-config-notes:end -->
-
 
 ```demo
-../example/demos/variants.vue
+../example/demos/variants.en-US.vue
 ```
 
 ### Orientation and indicator position
@@ -51,101 +38,77 @@ Use this example for switching between peer content panels. Adjust variant, size
 Switch the orientation and indicator position, or reverse the declaration order of `TabsNavs` and `TabsItems` to place the navigation on the other side of the content.
 
 ```demo
-../example/demos/position.vue
+../example/demos/position.en-US.vue
 ```
 
 ### Icons and navigation slots
 
 ```demo
-../example/demos/icons-and-slots.vue
+../example/demos/icons-and-slots.en-US.vue
 ```
 
 ### Custom internal styles
 
 ```demo
-../example/demos/custom-style.vue
+../example/demos/custom-style.en-US.vue
 ```
 
 ## Navigation and content composition
 
 ### Navigation only
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `default-value` | `string / number` | Navigation only |
-| `editable` | `boolean` | Navigation only |
-| `show-add-button` | `boolean` | Navigation only |
-| `auto-switch` | `boolean` | Navigation only |
-<!-- demo-config-notes:end -->
-
 
 When only tab navigation is needed, declare `TabNav` entries inside `TabsNavs` without content components.
 
 ```demo
-../example/demos/nav-content.vue
+../example/demos/nav-content.en-US.vue
 ```
 
 Navigation props and state combinations:
 
 ```demo
-../example/demos/navs-review.vue
+../example/demos/navs-review.en-US.vue
 ```
 
 ## Content and presentation
 
 ### Scrollable navigation and swiping
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `default-value` | `string / number` | Scrollable navigation and swiping |
-| `swipeable` | `boolean` | Scrollable navigation and swiping |
-| `scroll-position` | Target position or numeric offset of the selected tab within the navigation scroll viewport, default auto; not popup placement | Scrollable navigation and swiping |
-<!-- demo-config-notes:end -->
-
 
 ```demo
-../example/demos/scrollable.vue
+../example/demos/scrollable.en-US.vue
 ```
 
 ## Interaction and dynamic tabs
 
 ### Lazy mounting
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `default-value` | `string / number` | Lazy mounting |
-| `lazy-load` | `boolean` | Lazy mounting |
-| `variant` | `line / card / outline / plain / capsule / enclosed` | Editable tabs |
-| `editable` | `boolean` | Editable tabs |
-| `show-add-button` | `boolean` | Editable tabs |
-| `auto-switch` | `boolean` | Editable tabs |
-<!-- demo-config-notes:end -->
-
 
 ```demo
-../example/demos/lazy-load.vue
+../example/demos/lazy-load.en-US.vue
 ```
 
 ### Editable tabs
 
 ```demo
-../example/demos/editable.vue
+../example/demos/editable.en-US.vue
 ```
 
 ### Controlled switching
 
 ```demo
-../example/demos/controlled.vue
+../example/demos/controlled.en-US.vue
 ```
+
+## Size and direction
+
+Supports xs / sm / md / lg / xl sizes. Cedar inherits ConfigProvider size / rtl. Maple defaults to md and supports setPropsDefaults, explicit size and DOM dir. Inactive panels are hidden, and InfiniteScroll follows panel visibility.
+
+Public types include TabsEmits, TabsSlots, TabPaneSlots, TabsNavsSlots, TabNavSlots, TabsItemsSlots, TabItemSlots and TabsNavsExpose. Only TabsNavs has its own method, resize(). Other members have no own imperative methods/notification events; selection/editing events belong to Tabs.
+
+## Size and direction
+
+Matching token suffixes have matching meanings on both platforms, with platform-specific defaults. The variables and their defaults are listed below.
 
 ## API
 
@@ -254,16 +217,30 @@ In TabPane mode, use tab-list-aria-label to name the tab list. In advanced mode,
 
 ## Types
 
+```ts
+import {
+  Tabs,
+  TabNav,
+  TabsNavs,
+  TabItem,
+  TabPane,
+  TabsItems,
+  type TabsProps,
+  type TabsInstance,
+  type TabNavProps,
+  type TabNavInstance,
+  type TabsNavsProps,
+  type TabsNavsInstance,
+  type TabItemProps,
+  type TabItemInstance,
+  type TabPaneProps,
+  type TabPaneInstance,
+  type TabsItemsProps,
+  type TabsItemsInstance,
+} from '@maple-design/ui-vue'
+```
+
 Exports TabsName, TabsVariant, TabsTrigger, TabsIndicatorPosition, TabsScrollPosition, TabsActivationMode and Props/Instance/runtime props/`_XxxComponent` for all six components. Both platforms use the same prop definitions.
-
-## Usage notes
-
-Supports xs / sm / md / lg / xl sizes. Cedar inherits ConfigProvider size / rtl. Maple defaults to md and supports setPropsDefaults, explicit size and DOM dir. Inactive panels are hidden, and InfiniteScroll follows panel visibility.
-
-Public types include TabsEmits, TabsSlots, TabPaneSlots, TabsNavsSlots, TabNavSlots, TabsItemsSlots, TabItemSlots and TabsNavsExpose. Only TabsNavs has its own method, resize(). Other members have no own imperative methods/notification events; selection/editing events belong to Tabs.
-### Configuration
-
-Matching token suffixes have matching meanings on both platforms, with platform-specific defaults. The variables and their defaults are listed below.
 
 ## CSS Variables
 

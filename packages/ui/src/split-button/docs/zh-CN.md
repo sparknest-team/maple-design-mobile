@@ -26,18 +26,6 @@
 
 ### 视觉变体
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `variant` | 按钮组变体 | 视觉变体 |
-| `disabled` | 是否禁用整个分裂按钮 | 禁用状态 |
-| `button-props` | 主按钮属性 | 禁用状态 |
-| `trigger-button-props` | 菜单触发按钮属性 | 禁用状态 |
-| `placement` | 浮层相对触发元素的首选方位，默认 bottom；启用默认的 auto-fit-position 时，空间不足会自动翻转并约束到可视区域，不保证最终停在该侧 | 外观配置对比 |
-<!-- demo-config-notes:end -->
-
 统一展示 default、outline、tonal、text 四种变体。
 
 ```demo
@@ -77,18 +65,13 @@
 
 ### 浮层与连续选择
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `placement` | 浮层相对触发元素的首选方位，默认 bottom；启用默认的 auto-fit-position 时，空间不足会自动翻转并约束到可视区域，不保证最终停在该侧 | 浮层与连续选择 |
-| `offset-y` | 菜单纵向偏移 | 浮层与连续选择 |
-| `popup-max-height` | 菜单最大高度 | 浮层与连续选择 |
-| `hide-on-select` | 选择菜单项后是否关闭菜单 | 浮层与连续选择 |
-<!-- demo-config-notes:end -->
-
 演示 bottom-start、8px 纵向偏移和 160px 最大高度。hide-on-select=false 支持连续选择，页面显示最近选中的 value。
+
+通过 `placement` 设置附加菜单的弹出方向，可选值见 `MenuPlacement`。
+
+菜单触发按钮默认使用本地化的“更多操作”名称；可通过 `trigger-button-props` 提供 `aria-label` 或 `aria-labelledby` 覆盖。
+
+主按钮位于阅读起点，菜单按钮位于阅读终点；LTR/RTL 切换不交换业务动作或额外触发选择。Enter/Space 保留原生按钮行为，菜单按钮支持上下键打开菜单并跳过禁用项，Home/End 定位首尾，Enter 选择，Escape 关闭并归还焦点。弹层继承触发按钮来源方向，start/end 对齐随方向变化，显式 left/right 保持物理侧。自定义向下图形不额外镜像。
 
 ```demo
 ../example/popup.vue
@@ -125,20 +108,6 @@
 ```demo
 ../example/async-action.vue
 ```
-
-## 阅读方向
-
-主按钮位于阅读起点，菜单按钮位于阅读终点；LTR/RTL 切换不交换业务动作或额外触发选择。Enter/Space 保留原生按钮行为，菜单按钮支持上下键打开菜单并跳过禁用项，Home/End 定位首尾，Enter 选择，Escape 关闭并归还焦点。弹层继承触发按钮来源方向，start/end 对齐随方向变化，显式 left/right 保持物理侧。自定义向下图形不额外镜像。
-
-## 菜单按钮名称
-
-菜单触发按钮默认使用本地化的“更多操作”名称；可通过 `trigger-button-props` 提供 `aria-label` 或 `aria-labelledby` 覆盖。
-
-## 触发与定位
-
-### 弹层定位
-
-通过 `placement` 设置附加菜单的弹出方向，可选值见 `MenuPlacement`。
 
 ## API
 
@@ -218,6 +187,12 @@ const publish = async () => {
 | resize() | 重新计算菜单位置           |
 
 受控 open 只请求更新，需由调用方更新绑定值。offset-x / offset-y 表示屏幕 X/Y 轴，数字单位为 px，长度字符串按现有长度工具转换。
+
+## Types
+
+```ts
+import { SplitButton, type SplitButtonProps, type SplitButtonInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

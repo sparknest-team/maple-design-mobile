@@ -1,7 +1,5 @@
 # Palette
 
-### Intro
-
 Maple theme scales are exposed as CSS variables with the `--mp-*` prefix.  
 This page only documents raw scales. Text, fill, border, and background semantics live on [Color](/en-US/color/), so the two pages do not duplicate each other.
 
@@ -55,5 +53,5 @@ const steps = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 ### Basic usage
 
 ```demo
-../example/basic.vue
+../example/basic.en-US.vue
 ```

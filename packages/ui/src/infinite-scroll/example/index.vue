@@ -8,6 +8,7 @@ import CustomStatusDemoEn from './demos/en-US/custom-status.vue'
 import ErrorDemoEn from './demos/en-US/error.vue'
 import ErrorDemo from './demos/error.vue'
 import OrganizedSchedulerLifecycle from './demos/scheduler-lifecycle.vue'
+import OrganizedSchedulerLifecycleEnglish from './demos/scheduler-lifecycle.en-US.vue'
 
 onThemeChange()
 </script>
@@ -50,6 +51,6 @@ onThemeChange()
 
   <section data-demo="scheduler-lifecycle">
     <app-type>{{ english ? 'Measurement Binding Lifecycle' : '测量绑定生命周期' }}</app-type>
-    <OrganizedSchedulerLifecycle />
+    <component :is="english ? OrganizedSchedulerLifecycleEnglish : OrganizedSchedulerLifecycle" />
   </section>
 </template>

@@ -1,6 +1,6 @@
 # 快速开始
 
-本页以已有的 Vue 3 + Vite 项目为起点，先通过显式导入运行一个按钮。自动按需引入等完整配置统一放在[按需引入](#/importOnDemand?language=zh-CN)。
+本页以已有的 Vue 3 + Vite 项目为起点，先通过显式导入运行一个按钮。自动按需引入等完整配置统一放在[按需引入](/zh-CN/importOnDemand/)。
 
 ## 1. 安装
 
@@ -31,8 +31,8 @@ import '@maple-design/ui-vue/button/style'
 
 ## 下一步
 
-- [按需引入](#/importOnDemand?language=zh-CN)：配置推荐的自动导入，或选择手动、完整引入。
-- [默认值与全局配置](#/defaultsCustomization?language=zh-CN)：统一组件默认值、浮层起始层级和波纹开关。
+- [按需引入](/zh-CN/importOnDemand/)：配置推荐的自动导入，或选择手动、完整引入。
+- [默认值与全局配置](/zh-CN/defaultsCustomization/)：统一组件默认值、浮层起始层级和波纹开关。
 
 ### 可选的全局重置
 

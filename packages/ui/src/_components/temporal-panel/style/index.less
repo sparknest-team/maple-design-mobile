@@ -60,34 +60,54 @@
   }
 }
 
-.mp-temporal-current--inline-time {
-  container: mp-current / inline-size;
-  gap: var(--mp-sys-space-2);
-  .mp-temporal-current__date {
-    display: block;
-  }
-  .mp-temporal-current__short-label {
-    display: none;
-  }
-  :is(.mp-temporal-current__label, .mp-temporal-current__short-label) {
-    color: var(--mp-color-text-3);
-    font-size: var(--mp-sys-font-size-sm);
-    &::after {
-      content: ': ';
-    }
-    &:lang(zh)::after {
-      content: '：';
-    }
-  }
-  .mp-temporal-current__time {
-    flex-shrink: 0;
-  }
+.mp-temporal-current--toggle-only {
+  justify-content: flex-end;
 }
-@container mp-current (max-width: 270px) {
-  .mp-temporal-current__date:has(.mp-temporal-current__short-label) .mp-temporal-current__label {
-    display: none;
-  }
-  .mp-temporal-current--inline-time .mp-temporal-current__short-label {
-    display: inline;
+
+.mp-range-endpoint-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-inline: var(--mp-internal-temporal-panel-inset);
+  border-block-end: 1px solid var(--mp-color-border-2);
+
+  button {
+    position: relative;
+    display: grid;
+    align-content: center;
+    gap: var(--mp-sys-space-1);
+    min-height: var(--mp-internal-temporal-panel-touch-height);
+    padding: var(--mp-sys-space-5) var(--mp-sys-space-2) var(--mp-sys-space-4);
+    border: 0;
+    background: transparent;
+    color: var(--mp-color-text-2);
+    font: inherit;
+    line-height: 1.35;
+    text-align: center;
+    cursor: pointer;
+    small {
+      font-size: 0.85em;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+    &[aria-pressed='true'] {
+      color: var(--mp-sys-color-action-primary);
+      &::after {
+        content: '';
+        position: absolute;
+        inset-inline: var(--mp-sys-space-2);
+        inset-block-end: -1px;
+        height: 2px;
+        background: currentColor;
+        border-radius: 1px;
+      }
+    }
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: -2px;
+    }
+    &:disabled {
+      color: var(--mp-color-text-3);
+      cursor: default;
+    }
   }
 }

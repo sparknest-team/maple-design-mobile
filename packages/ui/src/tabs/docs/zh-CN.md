@@ -26,19 +26,6 @@
 
 ### 样式变体
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `default-value` | `string / number` | 样式变体、方向与指示器位置、图标与导航插槽 |
-| `variant` | `line / card / outline / plain / capsule / enclosed` | 样式变体 |
-| `size` | `xs / sm / md / lg / xl` | 样式变体 |
-| `orientation` | 标签导航的横纵轴向，默认 horizontal；影响导航布局和方向键操作 | 方向与指示器位置 |
-| `indicator-position` | 指示器位于导航靠内容的一侧 normal 或相反侧 reverse，默认 normal；不使用四边值 | 方向与指示器位置 |
-| `item-class` | `string / object / array` | 自定义内部样式 |
-<!-- demo-config-notes:end -->
-
 `variant` 控制导航外观；卡片和胶囊样式也使用相同的标签与内容结构。
 
 ```demo
@@ -46,6 +33,12 @@
 ```
 
 ### 方向与指示器位置
+
+相同 token 后缀在两端意义一致，只有默认值不同。[完整跨端对比与设计依据](https://github.com/sparknest-team/maple-design-mobile/blob/main/packages/ui/src/tabs/docs/comparison.md)。
+
+支持 xs / sm / md / lg / xl 五档尺寸。Cedar 继承 ConfigProvider 的 size / rtl；Maple 默认 md，支持 setPropsDefaults、显式 size 与 DOM dir。未激活面板被隐藏，InfiniteScroll 会随面板可见性工作。
+
+公开类型包括 TabsEmits、TabsSlots、TabPaneSlots、TabsNavsSlots、TabNavSlots、TabsItemsSlots、TabItemSlots、TabsNavsExpose。自有实例方法仅 TabsNavs.resize()；其余成员没有自有命令式方法或通知事件，选择及编辑事件归属 Tabs。
 
 通过选项切换横向、纵向布局和指示器所在方向；还可以交换 `TabsNavs` 与 `TabsItems` 的声明顺序，将导航放在内容的另一侧。
 
@@ -75,17 +68,6 @@ TabNav 支持图标与纵向排列；TabsNavs 支持前后附加内容。
 
 ### 仅导航
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `default-value` | `string / number` | 仅导航 |
-| `editable` | `boolean` | 仅导航 |
-| `show-add-button` | `boolean` | 仅导航 |
-| `auto-switch` | `boolean` | 仅导航 |
-<!-- demo-config-notes:end -->
-
 只需要标签导航时，无需编写内容组件；直接在 `TabsNavs` 中声明 `TabNav` 即可。
 
 ```demo
@@ -102,16 +84,6 @@ TabNav 支持图标与纵向排列；TabsNavs 支持前后附加内容。
 
 ### 横向滚动与手势切换
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `default-value` | `string / number` | 横向滚动与手势切换 |
-| `swipeable` | `boolean` | 横向滚动与手势切换 |
-| `scroll-position` | 选中标签在导航滚动视口中的目标位置或数值偏移，默认 auto；不是弹层方位 | 横向滚动与手势切换 |
-<!-- demo-config-notes:end -->
-
 标签较多时导航可横向滚动：移动端直接拖动导航，PC 使用鼠标滚轮或触控板。开启 `swipeable` 后，还能在内容区域左右滑动切换；滑动会跳过禁用项。
 
 ```demo
@@ -121,19 +93,6 @@ TabNav 支持图标与纵向排列；TabsNavs 支持前后附加内容。
 ## 交互与动态标签
 
 ### 按需挂载内容
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `default-value` | `string / number` | 按需挂载内容 |
-| `lazy-load` | `boolean` | 按需挂载内容 |
-| `variant` | `line / card / outline / plain / capsule / enclosed` | 动态增删标签 |
-| `editable` | `boolean` | 动态增删标签 |
-| `show-add-button` | `boolean` | 动态增删标签 |
-| `auto-switch` | `boolean` | 动态增删标签 |
-<!-- demo-config-notes:end -->
 
 `lazy-load` 在首次打开面板时才挂载内容；`destroy-on-hide` 在离开面板时卸载内容，适合无需保留内部状态的页面。
 
@@ -264,16 +223,30 @@ TabNav 与 TabItem 使用相同的 `name` 建立对应关系；`name` 在同组�
 
 ## Types
 
+```ts
+import {
+  Tabs,
+  TabNav,
+  TabsNavs,
+  TabItem,
+  TabPane,
+  TabsItems,
+  type TabsProps,
+  type TabsInstance,
+  type TabNavProps,
+  type TabNavInstance,
+  type TabsNavsProps,
+  type TabsNavsInstance,
+  type TabItemProps,
+  type TabItemInstance,
+  type TabPaneProps,
+  type TabPaneInstance,
+  type TabsItemsProps,
+  type TabsItemsInstance,
+} from '@maple-design/ui-vue'
+```
+
 导出 TabsName、TabsVariant、TabsTrigger、TabsIndicatorPosition、TabsScrollPosition、TabsActivationMode，以及六组件对应的 Props / Instance / 运行时 props / `_XxxComponent`。同一 props 定义用于两端。
-
-## 使用说明
-
-支持 xs / sm / md / lg / xl 五档尺寸。Cedar 继承 ConfigProvider 的 size / rtl；Maple 默认 md，支持 setPropsDefaults、显式 size 与 DOM dir。未激活面板被隐藏，InfiniteScroll 会随面板可见性工作。
-
-公开类型包括 TabsEmits、TabsSlots、TabPaneSlots、TabsNavsSlots、TabNavSlots、TabsItemsSlots、TabItemSlots、TabsNavsExpose。自有实例方法仅 TabsNavs.resize()；其余成员没有自有命令式方法或通知事件，选择及编辑事件归属 Tabs。
-### 配置说明
-
-相同 token 后缀在两端意义一致，只有默认值不同。[完整跨端对比与设计依据](./comparison.md)。
 
 ## CSS Variables
 

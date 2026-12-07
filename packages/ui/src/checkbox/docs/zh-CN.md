@@ -8,10 +8,6 @@
 
 在一组备选项中进行多选。
 
-## 阅读方向
-
-复选框标签及分组按来源 dir 排列，业务数组顺序不变。Space 保持切换语义，禁用/只读状态不因方向变化失效；切换 LTR/RTL 不自动勾选或清空选项。
-
 ## 基础示例
 
 ### 基本使用
@@ -55,6 +51,8 @@ Group 的 `disabled`、`readonly`、`error` 未设置时继承表单，显式 `f
 
 ### 垂直布局
 
+复选框标签及分组按来源 dir 排列，业务数组顺序不变。Space 保持切换语义，禁用/只读状态不因方向变化失效；切换 LTR/RTL 不自动勾选或清空选项。
+
 ```demo
 ../example/demos/vertical.vue
 ```
@@ -62,19 +60,6 @@ Group 的 `disabled`、`readonly`、`error` 未设置时继承表单，显式 `f
 ## 选项与值模型
 
 ### 独立值模型与方法
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置            | 作用                   | 相关示例                     |
-| --------------- | ---------------------- | ---------------------------- |
-| `value`         | 选项标识               | 独立值模型与方法、设置状态值 |
-| `default-value` | 非受控初始值           | 独立值模型与方法             |
-| `readonly`      | 只读，未设置时继承表单 | 独立值模型与方法             |
-| `disabled`      | 禁用，未设置时继承表单 | 独立值模型与方法             |
-
-<!-- demo-config-notes:end -->
 
 Checkbox 的布尔模型始终返回 boolean；数组模型按 value 增删选项，不修改传入数组。indeterminate 只用于展示，由业务方计算，不会自动回写。
 两端统一使用 `default-value` 初始化非受控值；受控提议被拒绝时保持原值。用户选择按 `update:modelValue → change(value, event?)` 通知，命令式调用的 event 为 undefined。
@@ -112,20 +97,6 @@ CheckboxGroup 使用 `(string | number | boolean)[]`，`max` 只接受 number，
 ## 选择与批量操作
 
 ### 最大选中数量
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置            | 作用                               | 相关示例     |
-| --------------- | ---------------------------------- | ------------ |
-| `value`         | 选项标识                           | 最大选中数量 |
-| `indeterminate` | 是否为不确定状态（样式优先级最高） | 不确定状态   |
-| `disabled`      | 禁用，未设置时继承表单             | 交互状态对比 |
-| `readonly`      | 只读，未设置时继承表单             | 交互状态对比 |
-| `error`         | 错误态，未设置时继承表单           | 交互状态对比 |
-
-<!-- demo-config-notes:end -->
 
 在复选框组中，可以通过设置 `max` 属性来限制最大选中数量。
 
@@ -165,6 +136,18 @@ CheckboxGroup 使用 `(string | number | boolean)[]`，`max` 只接受 number，
 
 </details>
 
+编辑方式依次取字段、FormItem、Form 的 `edit-mode`，默认 `direct`。弹出编辑时，确认保存草稿，取消保留原值。
+
+需要校验保存操作时使用 `before-commit`。校验失败会保留编辑状态。
+
+`empty-value` 可显式设为 `null`（或 `() => null`），清空时原样提交 null；省略时保留组件原默认值。界面把 null 显示为空，不会把普通输入的空字符串自动转成 null。支持弹出编辑的字段中，清空先修改草稿，确认后提交，取消则保留原值。
+
+候选属性 `options` 支持数组或 `(query, { signal }) => 数组/Promise`。加载、取消、过期结果隔离由组件内部处理，失败触发 load-error。单选/多选分组初始化以空字符串查询，搜索型字段在查询变化时调用；树形字段根数据与原有 load-more 子节点懒加载独立。
+
+公共 focus/blur 从首次挂载即可调用。focus 会打开可编辑的延迟编辑器，等待其就绪后定位；禁用、只读或纯阅读时不因此打开。blur 只失焦当前目标，不重新打开。保存的方法不会绑定旧编辑器，关闭、切换模式、停用或卸载会取消排队调用。
+
+CheckboxGroup 的 checkAll/inverseAll 仅由活动编辑器执行变更；延迟编辑器关闭、停用或卸载后调用，返回当前业务值的独立数组副本，不打开编辑器或发布模型变化。
+
 ```demo
 ../example/demos/state-lab.vue
 ```
@@ -172,21 +155,6 @@ CheckboxGroup 使用 `(string | number | boolean)[]`，`max` 只接受 number，
 ## 控件与插槽定制
 
 ### 原生控件与外观
-
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置              | 作用                               | 相关示例                       |
-| ----------------- | ---------------------------------- | ------------------------------ |
-| `unchecked-color` | 未选中状态的颜色                   | 修改图标和颜色、自定义控件插槽 |
-| `checked-color`   | 选中状态的颜色                     | 修改图标和颜色、自定义控件插槽 |
-| `name`            | 组内原生输入字段名                 | 原生控件与外观                 |
-| `indeterminate`   | 是否为不确定状态（样式优先级最高） | 原生控件与外观                 |
-| `aria-label`      | 分组无障碍名称                     | 原生控件与外观                 |
-| `default-value`   | 非受控初始值                       | 原生控件与外观                 |
-
-<!-- demo-config-notes:end -->
 
 Tab 聚焦，空格/Enter 切换；只读可聚焦，禁用不可聚焦。客户端半选通过原生 input 的 `indeterminate` 属性表达；组件管理原生选中状态，不采用传入的 `aria-checked`。SSR 首屏在 hydration 前无法保证向辅助技术传达半选状态。点击标签只激活一次。没有可见标签时设置 aria-label；name 传到原生输入，子项未设置时继承 Group。
 
@@ -232,50 +200,7 @@ icon-size 接受像素数字或 CSS 长度字符串，不是 ComponentSize 档�
 
 Checkbox 的 null 模型仍表示空状态；default / checkbox 插槽中的 checked 始终为 boolean，null 对应 false，不会仅为渲染而提交新模型。
 
-## 使用说明
-
-### 编辑与确认
-
-通过 `edit-mode` 配置编辑方式；未指定时依次继承 FormItem、Form，默认 `direct`。支持值：`direct / popup`。非 direct 编辑模式通过字段值入口打开编辑面板，并维护单份草稿；确认后才更新 v-model，取消、重置或启用 readPretty 时丢弃草稿。
-
-Maple 使用 edit-mode="popup" 点击值区域打开编辑面板；direct 直接编辑。 readPretty 为纯阅读属性，与 readonly、disabled 独立。
-
-`before-commit(payload, done, context)` 可拦截弹层保存；FormItem 先校验候选值，失败保持编辑。`open / default-open / update:open` 控制编辑层。`#read="{ value, text }"` 可自定义阅读内容。集中示例见 Form 的“各类字段统一展示”。
-
-`read-pretty` 为独立布尔属性，与 `readonly`、`disabled` 同级；字段 > FormItem > Form 继承，显式 `false` 覆盖父级。默认 `false`。纯阅读不显示编辑器。
-
-`empty-value` 可显式设为 `null`（或 `() => null`），清空时原样提交 null；省略时保留组件原默认值。界面把 null 显示为空，不会把普通输入的空字符串自动转成 null。支持弹出编辑的字段中，清空先修改草稿，确认后提交，取消则保留原值。
-
-候选属性 `options` 支持数组或 `(query, { signal }) => 数组/Promise`。加载、取消、过期结果隔离由组件内部处理，失败触发 load-error。单选/多选分组初始化以空字符串查询，搜索型字段在查询变化时调用；树形字段根数据与原有 load-more 子节点懒加载独立。
-
-公共 focus/blur 从首次挂载即可调用。focus 会打开可编辑的延迟编辑器，等待其就绪后定位；禁用、只读或纯阅读时不因此打开。blur 只失焦当前目标，不重新打开。保存的方法不会绑定旧编辑器，关闭、切换模式、停用或卸载会取消排队调用。
-
-CheckboxGroup 的 checkAll/inverseAll 仅由活动编辑器执行变更；延迟编辑器关闭、停用或卸载后调用，返回当前业务值的独立数组副本，不打开编辑器或发布模型变化。
-
 ## API
-
-### 参数、展示清空与挂载边界
-
-orientation 仅接受 horizontal / vertical，非法值诊断后按 horizontal 展示。max 仅用于 CheckboxGroup：合法值为有限非负整数，0 表示不能新增选择，省略为不限；不裁剪已有外部模型。非法 JS 值诊断后保留既有归一化：负数按 0、小数向下取整、NaN 按不限，Infinity 仍按不限处理。
-
-icon-size 接受正长度，数值和纯数字字符串按 px，允许 0.5 这样的正小数；无效、非正或非有限数值诊断并回退主题，不套用 Divider 的最小 1。CSS 表达式的最终解析值由业务样式负责。
-
-uninject-group-context 在挂载时决定是否接入分组；运行中修改不会重新注入，需改变 key 或重新挂载，脱离分组后仍参与 Form。clearable / empty-value 只控制延迟展示层的显式清空；原生取消勾选仍输出 false 或从数组移除该值，不会使用 empty-value。普通事件返回 Promise 不参与等待；before-commit 仅在延迟保存时按 payload / done / context 协议执行。
-
-显式 options 加载期间，两端分组通过 aria-busy 通知等待，失败发一次 load-error；不增加 loading 属性或额外图形，也不因加载或失败提议新模型。
-
-### 空值识别与阅读空文案
-
-`empty-values` 用于空值识别，`empty-value` 保留原清空输出；`empty-text` 仅在 `read-pretty` 空内容下展示，默认 `'-'`，字段 > FormItem > Form，自定义 read 插槽优先。显式配置 empty-values 后，内置 required 接入该策略，自定义校验仍收到原值。详见[统一说明](/zh-CN/emptyValues/)。
-
-| 参数         | 类型               | 缺省与范围                                            |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | 字段 > FormItem > Form > 组件族默认；完整覆盖，不合并 |
-| empty-text   | string             | 字段 > FormItem > Form > '-'；显式 '' 有效            |
-
-以上是字段展示层 API；纯面板不因此新增阅读模式。Form 与 FormItem 提供继承配置。empty-value 的现有类型与默认输出仍按该组件原 API 执行。
-
-`string | number | boolean = string | number | boolean`；`boolean | (string | number | boolean)[] | null = boolean | (string | number | boolean)[] | null`；`string | number | boolean | null = string | number | boolean | null`。
 
 ### Checkbox Props
 
@@ -290,16 +215,16 @@ uninject-group-context 在挂载时决定是否接入分组；运行中修改不
 | indeterminate          | 是否为半选状态                     | boolean                  | false     |
 | checked-color          | 实例选中颜色；错误/禁用优先        | string                   | undefined |
 | unchecked-color        | 实例未选中颜色；错误/禁用优先      | string                   | undefined |
-| icon-size | 正长度；非法值诊断并回退主题 | number \| string | undefined |
+| icon-size | 正长度；非法值诊断并回退主题 数值按 px，可用正小数。 | number \| string | undefined |
 | ripple                 | 是否启用波纹                       | boolean                  | true      |
-| uninject-group-context | 脱离外层 CheckboxGroup，仍参与表单 | boolean                  | false     |
+| uninject-group-context | 脱离外层 CheckboxGroup，仍参与表单 此设置在挂载时生效；运行中切换需重新挂载。 | boolean                  | false     |
 | name                   | 原生字段名，未设置时继承 Group     | string                   | undefined |
 | aria-label             | 无可见标签时的无障碍名称           | string                   | undefined |
 | edit-mode | 编辑模式，继承 FormItem 和 Form | `'direct' \| 'popup'` | `'direct'` |
 | read-pretty | 独立阅读状态，显式 false 覆盖父级 | `boolean` | `false` |
 | clearable | 延迟编辑层清空操作，不改变原生取消选择 | `boolean` | `false` |
 | empty-value | 展示层显式清空输出，不控制原生取消勾选 | `boolean \| (string \| number \| boolean)[] \| null \| (() => boolean \| (string \| number \| boolean)[] \| null)` | `false` |
-| empty-values | 空值识别策略，字段优先于 FormItem 和 Form | `readonly unknown[]` | `-` |
+| empty-values | 空值识别策略，字段优先于 FormItem 和 Form。[空值规则](/zh-CN/emptyValues/) | `readonly unknown[]` | `-` |
 | empty-text | 阅读空文案，显式空字符串有效 | `string` | `'-'` |
 | before-commit | 延迟编辑保存前守卫；返回布尔值、Promise 或通过 done 完成 | `(payload: { value: unknown; previousValue: unknown }, done: (allow?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => void \| boolean \| Promise<void \| boolean>` | `-` |
 | open | 受控编辑层开关，不是内部原生输入焦点 | `boolean` | `-` |
@@ -308,11 +233,13 @@ uninject-group-context 在挂载时决定是否接入分组；运行中修改不
 
 ### CheckboxGroup Props
 
+显式 options 加载期间，两端分组通过 aria-busy 通知等待，失败发一次 load-error；不增加 loading 属性或额外图形，也不因加载或失败提议新模型。
+
 | 属性                  | 说明                                                        | 类型                                                                                                       | 默认值       |
 | --------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------ |
 | model-value (v-model) | 受控值 | (string \| number \| boolean)[] \| null | undefined |
 | default-value         | 非受控初始值                                                | (string \| number \| boolean)[]                                                                                              | []           |
-| max                   | 最多可选数量                                                | number                                                                                                     | undefined    |
+| max                   | 最多可选数量 设为 0 时不可新增选择，已有选择会保留。 | number                                                                                                     | undefined    |
 | options               | 选项；传入时替代默认插槽                                    | Array<string \| number \| boolean \| CheckboxOption \| Record<string, unknown>> / `(query, { signal }) => Array / Promise` | `undefined`  |
 | orientation           | 复选组内选项的横纵排列，默认 horizontal；不表示文字阅读方向 | Orientation<br>`'horizontal' \| 'vertical'` | 'horizontal' |
 | disabled              | 是否禁用；未设置时继承表单/分组                             | boolean                                                                                                    | undefined    |
@@ -390,6 +317,17 @@ uninject-group-context 在挂载时决定是否接入分组；运行中修改不
 | default | 未提供 options 时的原生子选项 | - |
 
 ## Types
+
+```ts
+import {
+  Checkbox,
+  CheckboxGroup,
+  type CheckboxProps,
+  type CheckboxInstance,
+  type CheckboxGroupProps,
+  type CheckboxGroupInstance,
+} from '@maple-design/ui-vue'
+```
 
 ### CheckboxOption
 

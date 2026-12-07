@@ -1,15 +1,11 @@
 <template>
-  <div :class="[n('current'), c(), inlineTime && showTime && c('--inline-time')]" aria-live="polite">
-    <div :class="[n('current-date'), c('date')]">
-      <span v-if="label" :class="[n('current-label'), c('label')]">{{ label }}</span>
-      <span v-if="inlineTime && showTime && shortLabel" :class="c('short-label')">{{ shortLabel }}</span>
-      <span :class="[n('current-value'), c('value')]"
-        >{{ date
-        }}<span v-if="inlineTime && showTime && time" :class="n('current-time-value')">{{ ' ' + time }}</span></span
-      >
+  <div :class="[n('current'), c(), toggleOnly && c('--toggle-only')]" :aria-live="toggleOnly ? undefined : 'polite'">
+    <slot />
+    <div v-if="!toggleOnly" :class="[n('current-date'), c('date')]">
+      <span :class="[n('current-value'), c('value')]">{{ date }}</span>
     </div>
     <div v-if="showTime" :class="[n('current-time'), c('time')]">
-      <span v-if="!inlineTime" :class="[n('current-time-value'), c('time-value')]">{{ time }}</span>
+      <span v-if="!toggleOnly" :class="[n('current-time-value'), c('time-value')]">{{ time }}</span>
       <MpButton
         variant="text"
         :class="[n('view-toggle'), c('toggle')]"
@@ -35,12 +31,10 @@ import { createNamespace } from '../../utils/components'
 defineOptions({ name: createNamespace('temporal-current').name })
 const props = defineProps({
   prefix: { type: String, default: 'date-picker' },
-  label: String,
-  shortLabel: String,
   date: String,
   time: String,
   showTime: Boolean,
-  inlineTime: Boolean,
+  toggleOnly: Boolean,
   view: { type: String as PropType<'date' | 'time'>, default: 'date' },
 })
 const emit = defineEmits<{ 'update:view': [view: 'date' | 'time'] }>()

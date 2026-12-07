@@ -26,18 +26,6 @@ The main button publishes; the arrow opens related actions. Options have stable 
 
 ### Variants
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `variant` | Button group variant | Variants |
-| `disabled` | Whether the entire split button is disabled | Disabled states |
-| `button-props` | Props for the primary button | Disabled states |
-| `trigger-button-props` | Props for the menu trigger button | Disabled states |
-| `placement` | Preferred popup side relative to the trigger, default bottom. With the default auto-fit-position enabled, Trigger may flip and constrain it to the viewport when space is limited; this is not a fixed final position | Appearance configuration comparison |
-<!-- demo-config-notes:end -->
-
 
 Compare default, outline, tonal and text variants.
 
@@ -78,19 +66,14 @@ Use this example for a primary action and secondary menu. Adjust status, size an
 
 ### Popup and repeated selection
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `placement` | Preferred popup side relative to the trigger, default bottom. With the default auto-fit-position enabled, Trigger may flip and constrain it to the viewport when space is limited; this is not a fixed final position | Popup and repeated selection |
-| `offset-y` | Vertical menu offset | Popup and repeated selection |
-| `popup-max-height` | Maximum menu height | Popup and repeated selection |
-| `hide-on-select` | Close the menu after selection | Popup and repeated selection |
-<!-- demo-config-notes:end -->
-
 
 Use bottom-start, an 8px vertical offset and a 160px maximum height. With hide-on-select=false, repeated selections keep the menu open and display the latest value.
+
+Use `placement` to position the extra-actions menu. See `MenuPlacement` for the available values.
+
+The menu trigger defaults to a localized “More actions” name. Override it with `aria-label` or `aria-labelledby` through `trigger-button-props`.
+
+The main button sits at inline start and the menu button at inline end. LTR/RTL changes do not swap business actions or emit extra selections. Enter/Space retain native button behavior. The menu button opens via Up/Down and skips disabled options; Home/End reaches boundaries, Enter selects, and Escape closes and restores focus. Popovers inherit trigger direction; start/end alignment follows direction while explicit left/right stays physical. Custom downward icons are not mirrored automatically.
 
 ```demo
 ../example/en-US/popup.vue
@@ -127,20 +110,6 @@ Use an async @click handler and control button-props.loading with business state
 ```demo
 ../example/en-US/async-action.vue
 ```
-
-## Reading direction
-
-The main button sits at inline start and the menu button at inline end. LTR/RTL changes do not swap business actions or emit extra selections. Enter/Space retain native button behavior. The menu button opens via Up/Down and skips disabled options; Home/End reaches boundaries, Enter selects, and Escape closes and restores focus. Popovers inherit trigger direction; start/end alignment follows direction while explicit left/right stays physical. Custom downward icons are not mirrored automatically.
-
-## Menu button name
-
-The menu trigger defaults to a localized “More actions” name. Override it with `aria-label` or `aria-labelledby` through `trigger-button-props`.
-
-## Triggers and positioning
-
-### Popup placement
-
-Use `placement` to position the extra-actions menu. See `MenuPlacement` for the available values.
 
 ## API
 
@@ -220,6 +189,12 @@ const publish = async () => {
 | resize() | Recalculate menu position |
 
 Controlled open requests updates only; callers update the binding. offset-x/offset-y use screen X/Y axes; numbers are px and length strings use existing conversion tools.
+
+## Types
+
+```ts
+import { SplitButton, type SplitButtonProps, type SplitButtonInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

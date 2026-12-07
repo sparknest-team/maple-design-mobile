@@ -1,7 +1,5 @@
 # Hover
 
-### Intro
-
 Style binding is performed when the pointer hovers the binding element, and the current hovering state can also be obtained through a function, which supports selective enablement on desktop or mobile.
 
 ## Basic examples
@@ -9,6 +7,10 @@ Style binding is performed when the pointer hovers the binding element, and the 
 ### Style Binding
 
 The style binding is performed when the pointer hovers over the bound element, and the style binding is canceled when the pointer leaves the element.
+
+Object styles override only the supplied properties. Leaving or disabling restores their original inline values and `!important` priorities; changing the desktop/mobile argument removes old listeners.
+
+HoverOverlay opacity transitions respect `prefers-reduced-motion: reduce` and are disabled when reduced motion is requested.
 
 ```demo
 ../example/demos/style-binding.vue
@@ -51,11 +53,17 @@ Considering the differences in `hover` effects on different platforms, the hover
 
 `useHoverOverlay()` returns `hovering` and `handleHovering(boolean)` for use with directive callbacks. The overlay has no declared events, slots or business instance methods and does not capture interaction; its host needs a positioning context.
 
-## Usage notes
+## Types
 
-### Motion
-
-Object styles override only the supplied properties. Leaving or disabling restores their original inline values and `!important` priorities; changing the desktop/mobile argument removes old listeners.
+```ts
+import {
+  Hover,
+  HoverOverlay,
+  type HoverInstance,
+  type HoverOverlayProps,
+  type HoverOverlayInstance,
+} from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 
@@ -84,7 +92,3 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 Explicit inline styles and props that write the same CSS property take precedence over stylesheet defaults. After Teleport, ordinary CSS variables inherit from the actual mount location. When using ThemeProvider, follow its local-theme and popup configuration rules. Override the component variable directly for local styling; root-level aliases are not recalculated merely because a descendant system variable changes. Internal variables are not public APIs.
 
 <!-- component-css-variables:end -->
-
-### Motion
-
-HoverOverlay opacity transitions respect `prefers-reduced-motion: reduce` and are disabled when reduced motion is requested.

@@ -27,6 +27,13 @@
   line-height: 1.5;
 }
 
+.mp-temporal-current--toggle-only > .mp-date-panel__order-error {
+  min-width: 0;
+  margin-inline-end: auto;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+
 .mp-date-panel-actions {
   display: flex;
   justify-content: flex-end;
@@ -168,18 +175,35 @@
     height: var(--mp-sys-font-size-xl);
   }
 }
+.mp-temporal-current--toggle-only > .mp-date-panel-actions__quick {
+  flex: none;
+  width: var(--mp-internal-temporal-panel-touch-height);
+  height: var(--mp-internal-temporal-panel-touch-height);
+  padding: 0;
+  border-radius: var(--mp-internal-temporal-panel-radius);
+
+  &[aria-pressed='true'] {
+    background: var(--mp-color-primary-light-1);
+  }
+}
+.mp-temporal-current--toggle-only > .mp-temporal-current__time {
+  margin-inline-start: auto;
+}
 .mp-date-range-quick-panel {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  align-content: flex-start;
   gap: var(--mp-sys-space-2);
   padding: var(--mp-internal-temporal-panel-inset);
-  min-height: 280px;
-  align-content: center;
-  &__item {
-    min-width: 0;
-    min-height: var(--mp-sys-control-touch-target);
-    justify-content: flex-start;
-    padding-inline: var(--mp-sys-space-3);
+
+  .mp-date-range-quick-panel__item {
+    height: auto;
+    min-height: 24px;
+    max-width: 100%;
+    padding: var(--mp-sys-space-1) var(--mp-sys-space-4);
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }
 
@@ -227,24 +251,6 @@
   button:disabled {
     opacity: var(--mp-date-calendar-disabled-opacity);
     cursor: default;
-  }
-  button[aria-current='date'] {
-    color: var(--mp-date-calendar-today-color);
-  }
-  button[aria-current='date']:not([aria-pressed='true']) {
-    position: relative;
-    &::after {
-      content: '';
-      position: absolute;
-      pointer-events: none;
-      width: var(--mp-sys-space-1);
-      height: var(--mp-sys-space-1);
-      inset-inline-start: 50%;
-      inset-block-end: var(--mp-sys-space-1);
-      transform: translateX(-50%);
-      border-radius: 50%;
-      background: var(--mp-date-calendar-today-color);
-    }
   }
   button[data-in-range] {
     background: var(--mp-date-picker-range-background);
@@ -320,10 +326,30 @@
       color: var(--mp-date-calendar-selected-color);
       background: var(--mp-date-calendar-selected-background);
     }
-    button[aria-current='date']:not([aria-pressed='true']) .mp-calendar-viewport__day-value {
-      color: var(--mp-date-calendar-today-color);
-    }
   }
+}
+
+// Anchor the marker to the day cell so the endpoint button and range band can paint independently.
+.mp-day-picker__body > li:has(> [aria-current='date']),
+.mp-calendar-viewport__grid > button[aria-current='date'] {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    left: 50%;
+    top: ~'calc(50% + var(--mp-day-picker-content-item-button-height) / 2)';
+    transform: translate(-50%, -50%);
+    width: var(--mp-sys-space-2);
+    height: var(--mp-sys-space-2);
+    border-radius: 50%;
+    background: var(--mp-date-calendar-today-color);
+  }
+}
+
+.mp-calendar-viewport[data-mode='scroll'] button[aria-current='date'][aria-pressed='true']::after {
+  box-shadow: 0 0 0 1px var(--mp-date-picker-panel-background);
 }
 
 .mp-date-picker__body--viewport {
@@ -338,7 +364,6 @@
 
 .mp-date-period-picker {
   padding: var(--mp-sys-space-2);
-  &__endpoints,
   &__nav,
   &__choices {
     display: flex;
@@ -349,7 +374,7 @@
   &__nav {
     justify-content: space-between;
   }
-  button {
+  :is(&__choices, &__nav) button {
     min-height: var(--mp-internal-temporal-panel-touch-height);
     padding-inline: var(--mp-sys-space-2);
     font: inherit;
@@ -357,11 +382,11 @@
     border: 0;
     background: transparent;
   }
-  button[aria-pressed='true'] {
+  :is(&__choices, &__nav) button[aria-pressed='true'] {
     background: var(--mp-sys-color-state-selected);
     border-radius: var(--mp-sys-radius-md);
   }
-  button:disabled {
+  :is(&__choices, &__nav) button:disabled {
     color: var(--mp-color-text-3);
   }
 }
@@ -369,15 +394,6 @@
 .mp-date-period-picker--quarter {
   font-variant-numeric: tabular-nums;
 
-  .mp-date-period-picker__endpoints {
-    .temporal-paired-summaries();
-    button {
-      .temporal-range-summary();
-      &[aria-pressed='true'] {
-        background: var(--mp-date-range-picker-summary-active-background, var(--mp-date-picker-range-background));
-      }
-    }
-  }
   .mp-date-period-picker__nav {
     flex-wrap: nowrap;
     margin-inline: var(--mp-internal-temporal-panel-inset);

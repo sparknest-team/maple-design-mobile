@@ -9,7 +9,7 @@ Set locale and messages for a subtree without changing the rest of the page.
 ### Basic usage
 
 ```demo
-../example/demos/basic.vue
+../example/demos/basic.en-US.vue
 ```
 
 ## API
@@ -29,6 +29,11 @@ Set locale and messages for a subtree without changing the rest of the page.
 | --- | --- | --- |
 | `default` | Component content | `-` |
 
+## Types
+
+```ts
+import { LocaleProvider, type LocaleProviderProps, type LocaleProviderInstance } from '@maple-design/ui-vue'
+```
 
 ## Reading direction
 

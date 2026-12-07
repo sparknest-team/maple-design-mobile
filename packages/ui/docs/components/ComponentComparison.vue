@@ -4,6 +4,11 @@ import { RouterLink, useRoute } from 'vue-router'
 import catalog from './component-catalog.json'
 
 const route = useRoute()
+const english = computed(() => route.path.startsWith('/en-US/'))
+type Example = { source: string; title: string; anchor: string; enTitle?: string; enAnchor?: string }
+const visibleDemos = (examples: Example[]) => english.value
+  ? examples.flatMap(example => example.enTitle && example.enAnchor ? [{ ...example, title: example.enTitle, anchor: example.enAnchor }] : [])
+  : examples
 const query = ref('')
 const group = ref('all')
 const library = ref('all')
@@ -133,7 +138,7 @@ function reset() {
             >
           </h2>
         </div>
-        <span class="comparison-demo-count">{{ component.demos.length }} 个现有示例</span>
+        <span class="comparison-demo-count">{{ visibleDemos(component.demos).length }} 个现有示例</span>
       </header>
       <p v-if="component.members.length" class="comparison-note">
         同组子组件 / 接口：{{ component.members.join('、') }}
@@ -142,7 +147,7 @@ function reset() {
         <RouterLink
           v-for="strength in component.coreStrengths"
           :key="strength.id"
-          :to="`/${route.path.startsWith('/en-US/') ? 'en-US' : 'zh-CN'}/showcaseStrengths`"
+          :to="`/${route.path.startsWith('/en-US/') ? 'en-US' : 'zh-CN'}/showcaseStrengths/#${strength.anchor}`"
           >{{ strength.title }}</RouterLink
         >
       </div>
@@ -150,13 +155,13 @@ function reset() {
       <p v-if="component.topics.length" class="comparison-note">本库示例主题：{{ component.topics.join('、') }}</p>
       <div class="comparison-demo-links" aria-label="Cedar 示例">
         <RouterLink
-          v-for="(demo, index) in component.demos.slice(0, 5)"
+          v-for="(demo, index) in visibleDemos(component.demos).slice(0, 5)"
           :key="`${demo.source}-${index}`"
           :to="localeLink(component.route) + '#' + demo.anchor"
           >{{ demo.title }}</RouterLink
         >
-        <RouterLink v-if="component.demos.length > 5" :to="localeLink(component.route)"
-          >查看全部 {{ component.demos.length }} 个示例 →</RouterLink
+        <RouterLink v-if="visibleDemos(component.demos).length > 5" :to="localeLink(component.route)"
+          >查看全部 {{ visibleDemos(component.demos).length }} 个示例 →</RouterLink
         >
       </div>
       <details v-if="rowsFor(component).length" class="comparison-feature-points">
@@ -174,7 +179,7 @@ function reset() {
           </div>
           <div class="comparison-demo-links">
             <RouterLink
-              v-for="demo in point.demos"
+              v-for="demo in visibleDemos(point.demos)"
               :key="demo.source"
               :to="localeLink(component.route) + (demo.anchor ? '#' + demo.anchor : '')"
               >{{ demo.title }}</RouterLink

@@ -8,49 +8,32 @@ The wrapper reuses static namespace and predicate helpers from maple-shared. CSS
 
 ### Basic Usage
 
+Icons inherit the surrounding text size and color. Set `size="20"` for a fixed 20px icon.
+
 ```demo
-../example/demos/basic.vue
+../example/demos/basic.en-US.vue
 ```
 
 ## Appearance and states
 
 ### Icon size and color
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `size` | `inherit` | Icon size and color |
-| `color` | Icon color | Icon size and color |
-<!-- demo-config-notes:end -->
-
 
 Compare size and color independently of rotation, animation and click handling.
 
 ```demo
-../example/demos/appearance-comparison.vue
+../example/demos/appearance-comparison.en-US.vue
 ```
 
 ## Content and presentation
 
 ### Rotate and Spin
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `size` | `inherit` | Rotate and Spin |
-| `rotate` | Rotation angle | Rotate and Spin |
-| `spin` | Whether to rotate continuously | Rotate and Spin |
-<!-- demo-config-notes:end -->
-
 
 Use `rotate` for a static angle and `spin` for continuous rotation; they can be combined.
 
 ```demo
-../example/demos/rotate-and-spin.vue
+../example/demos/rotate-and-spin.en-US.vue
 ```
 
 ### All Icons
@@ -58,47 +41,27 @@ Use `rotate` for a static angle and `spin` for continuous rotation; they can be 
 Both libraries use the same canonical names. Search ignores surrounding whitespace and case; clearing restores all icons. Larger cards wrap the complete name. Click or press Enter / Space to copy a tag. Copying uses the Clipboard API and requires a secure context and clipboard permission; failures display an error.
 
 ```demo
-../example/demos/icon-list.vue
+../example/demos/icon-list.en-US.vue
 ```
 
 ## Customization and slots
 
 ### Custom Icon
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `size` | `inherit` | Custom Icon |
-| `color` | Icon color | Custom Icon |
-<!-- demo-config-notes:end -->
-
 
 Place a custom SVG in the default slot. The Icon wrapper controls its size and color.
 
 ```demo
-../example/demos/custom.vue
+../example/demos/custom.en-US.vue
 ```
 
 ## Interaction and control
 
 ### Click Event
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `size` | `inherit` | Click Event, Dynamic Name |
-| `color` | Icon color | Click Event |
-| `name` | icon name | Dynamic Name |
-| `transition` | Transition animation time(ms) | Dynamic Name |
-<!-- demo-config-notes:end -->
-
 
 ```demo
-../example/demos/click-event.vue
+../example/demos/click-event.en-US.vue
 ```
 
 ### Dynamic Name
@@ -106,22 +69,12 @@ Place a custom SVG in the default slot. The Icon wrapper controls its size and c
 `name` is a kebab-case name such as `arrow-left`. It only resolves icons registered in the current Vue app and does not load the entire library. Click the button to switch the name and icon together. When a default slot is provided, its content takes priority over `name`.
 
 ```demo
-../example/demos/icon-animation.vue
+../example/demos/icon-animation.en-US.vue
 ```
 
 ## Lifecycle and edge cases
 
 ### Name Changes and Lifecycle
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `name` | icon name | Name Changes and Lifecycle |
-| `transition` | Transition animation time(ms) | Name Changes and Lifecycle |
-| `size` | `inherit` | Name Changes and Lifecycle |
-<!-- demo-config-notes:end -->
 
 
 ```demo
@@ -185,16 +138,8 @@ import '@maple-design/icons-vue/style.css'
 ## Types
 
 ```ts
-import type { IconProps, IconInstance } from '@maple-design/ui-vue'
+import { Icon, type IconProps, type IconInstance } from '@maple-design/ui-vue'
 ```
-
-## Usage notes
-
-
-
-Only resolves icons registered in the current application. Repeated name changes display the latest requested icon, and unmounting stops pending switches.
-
-Icons inherit the host font size on both platforms. For a fixed 20px icon, set size="20" or icon-size explicitly. The size prop overrides the variable; color inherits from the host by default.
 
 ## CSS Variables
 

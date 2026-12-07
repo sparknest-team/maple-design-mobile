@@ -20,16 +20,7 @@ CSS Grid columns, spans, gaps, collapse and suffix items. Use Row / Col for 24-c
 
 ### Responsive columns, gaps and spans
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `cols` | Columns per row, minimum 1 | Responsive columns, gaps and spans |
-| `col-gap` | Column gap in px | Responsive columns, gaps and spans |
-| `row-gap` | Row gap in px | Responsive columns, gaps and spans |
-<!-- demo-config-notes:end -->
-
+Breakpoints use the browser viewport: xs is the base; sm ≥576, md ≥768, lg ≥992, xl ≥1200 and xxl ≥1600px. Configured values resolve downward from the largest matching breakpoint. SSR starts with xs and responds to the viewport after mounting. Grid collapsing and dynamic ordering are calculated after mounting. These layout containers add no keyboard shortcuts; callers supply content semantics and focusable elements. There are no public methods or dedicated theme tokens.
 
 ```demo
 ../example/demos/responsive.vue
@@ -38,18 +29,6 @@ CSS Grid columns, spans, gaps, collapse and suffix items. Use Row / Col for 24-c
 ## Customization and slots
 
 ### Collapsed rows and suffix slot
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `cols` | Columns per row, minimum 1 | Collapsed rows and suffix slot |
-| `col-gap` | Column gap in px | Collapsed rows and suffix slot |
-| `row-gap` | Row gap in px | Collapsed rows and suffix slot |
-| `collapsed` | Collapse overflowing rows | Collapsed rows and suffix slot |
-| `collapsed-rows` | Visible rows while collapsed, minimum 1 | Collapsed rows and suffix slot |
-<!-- demo-config-notes:end -->
 
 
 The parent owns collapsed state and row count; More/Less and the switch update the same state. With four columns, one collapsed row shows three items plus the suffix; two rows show seven plus the suffix. Expanding shows all nine items plus the suffix. The suffix occupies a grid position rather than floating over content.
@@ -61,17 +40,6 @@ The parent owns collapsed state and row count; More/Less and the switch update t
 ## Interaction and control
 
 ### Insert, remove and reorder
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `cols` | Columns per row, minimum 1 | Insert, remove and reorder |
-| `col-gap` | Column gap in px | Insert, remove and reorder |
-| `row-gap` | Row gap in px | Insert, remove and reorder |
-| `collapsed` | Collapse overflowing rows | Insert, remove and reorder |
-<!-- demo-config-notes:end -->
 
 
 Buttons only update this demo's array. Removing all items disables Remove first and changes the suffix to End. Inserting again restores the layout and removal control; Grid does not emit business-level insert/remove events.
@@ -97,8 +65,7 @@ Buttons only update this demo's array. Removing all items disables Remove first 
 
 ### Grid Events
 
-| Event | Description |
-| --- | --- |
+Grid has no custom events.
 
 ### Grid Slots
 
@@ -122,13 +89,20 @@ Buttons only update this demo's array. Removing all items disables Remove first 
 
 The default slot receives `{ overflow: boolean }`, indicating whether the parent Grid hides ordinary items due to collapse. Every GridItem, including suffix items, reads this shared state; it does not describe that item’s own overflow. It is false when expanded. SSR and the initial pre-mount render show every item; collapse is computed after mounting, which can change the initial layout. Offset reserves space from the logical inline start and mirrors in RTL. Span counts content tracks, while offset is included separately in the track budget. There are no custom events or public methods.
 
-## Responsiveness and accessibility
+## Types
 
-Breakpoints use the browser viewport: xs is the base; sm ≥576, md ≥768, lg ≥992, xl ≥1200 and xxl ≥1600px. Configured values resolve downward from the largest matching breakpoint. SSR starts with xs and responds to the viewport after mounting. Grid collapsing and dynamic ordering are calculated after mounting. These layout containers add no keyboard shortcuts; callers supply content semantics and focusable elements. There are no public methods or dedicated theme tokens.
+Import Row and Col from the library root or their own entry points. Use Grid.Item for children of Grid.
 
-## Imports
-
-Grid contains only Grid.Item. Import the independent Row and Col components from the library root or their row/col subpaths; installing Grid does not register them.
+```ts
+import {
+  Grid,
+  GridItem,
+  type GridProps,
+  type GridInstance,
+  type GridItemProps,
+  type GridItemInstance,
+} from '@maple-design/ui-vue'
+```
 
 ## Numeric values and collapse budgeting
 

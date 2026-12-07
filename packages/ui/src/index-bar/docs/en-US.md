@@ -1,7 +1,5 @@
 # IndexBar
 
-### Intro
-
 Hyperlinks to scroll on one page.
 
 ## Basic examples
@@ -79,6 +77,17 @@ Access IndexBar through ref to call instance methods
 | `scrollTo` | Scroll to target element | `index: number \| string, options?: IndexBarScrollToOptions` | `-` |
 
 ## Types
+
+```ts
+import {
+  IndexBar,
+  IndexAnchor,
+  type IndexBarProps,
+  type IndexBarInstance,
+  type IndexAnchorProps,
+  type IndexAnchorInstance,
+} from '@maple-design/ui-vue'
+```
 
 ### IndexBarScrollToOptions
 

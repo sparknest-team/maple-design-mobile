@@ -3,7 +3,9 @@ import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
 import PickerFieldsDemo from '../../date-range/example/demos/string-values.vue'
 import ControlSizes from '../../field-decorator/example/demos/control-sizes.vue'
+import ControlSizesEnglish from '../../field-decorator/example/demos/control-sizes.en-US.vue'
 import OrganizedAppearanceLab from './demos/appearance-lab.vue'
+import OrganizedAppearanceLabEnglish from './demos/appearance-lab.en-US.vue'
 import BasicUsageDemo from './demos/basic-usage.vue'
 import CalendarModeDemo from './demos/calendar-mode.vue'
 import CurrentRangeDemo from './demos/current-range.vue'
@@ -40,8 +42,10 @@ import LocaleIsolationDemo from './demos/locale-isolation.vue'
 import MonthLabelsDemo from './demos/month-labels.vue'
 import MultipleDemo from './demos/multiple.vue'
 import GroupedOpenTriggerTargetDemo from './demos/open-trigger-target.vue'
+import GroupedOpenTriggerTargetDemoEnglish from './demos/open-trigger-target.en-US.vue'
 import PanelToolsDemo from './demos/panel-tools.vue'
 import PassthroughOptionsDemo from './demos/passthrough-options.vue'
+import PassthroughOptionsDemoEnglish from './demos/passthrough-options.en-US.vue'
 import PickerBasicDemo from './demos/picker-basic.vue'
 import PickerCalendarDemo from './demos/picker-calendar.vue'
 import PickerDateTimeDemo from './demos/picker-date-time.vue'
@@ -83,24 +87,18 @@ onThemeChange()
 
   <section data-demo="appearance-lab">
     <app-type>{{ english ? 'Appearance combinations' : '外观组合' }}</app-type>
-    <OrganizedAppearanceLab />
+    <component :is="english ? OrganizedAppearanceLabEnglish : OrganizedAppearanceLab" />
   </section>
 
   <section data-demo="control-sizes">
     <h3>Form controls / 表单控件尺寸对照</h3>
-    <ControlSizes />
+    <component :is="english ? ControlSizesEnglish : ControlSizes" />
   </section>
 
   <section data-demo="type">
     <app-type>{{ english ? 'Type' : '选择类型' }}</app-type>
     <EnTypeDemo v-if="english" />
     <TypeDemo v-else />
-  </section>
-
-  <section data-demo="month-labels">
-    <app-type>{{ english ? 'Current highlighting and selection' : '当前日期与范围策略' }}</app-type>
-    <EnMonthLabelsDemo v-if="english" />
-    <MonthLabelsDemo v-else />
   </section>
 
   <section data-demo="locale-isolation">
@@ -113,12 +111,6 @@ onThemeChange()
     <span lang="zh-CN">时间与选择规则</span>
     <span lang="en-US">Time and selection rules</span>
   </h2>
-
-  <section data-demo="time-presentation">
-    <app-type>{{ english ? 'Nested time and wheel views' : '内嵌时间与滚轮展示' }}</app-type>
-    <EnTimePresentationDemo v-if="english" />
-    <TimePresentationDemo v-else />
-  </section>
 
   <section data-demo="time-zone-views">
     <app-type>{{ english ? 'Time zones, DST and calendar views' : '时区、夏令时与三种日历视图' }}</app-type>
@@ -159,17 +151,6 @@ onThemeChange()
     <EnTextEntryDemo v-if="english" /><TextEntryDemo v-else />
   </section>
 
-  <h2 class="mobile-demo-group-heading" data-demo-group="layout-and-arrangement">
-    <span lang="zh-CN">布局与排列</span>
-    <span lang="en-US">Layout and arrangement</span>
-  </h2>
-
-  <section data-demo="responsive-panels">
-    <app-type>{{ english ? 'responsive-panels' : '独立面板窄屏与组合布局' }}</app-type>
-    <EnglishResponsivePanels v-if="english" />
-    <OrganizedResponsivePanels v-else />
-  </section>
-
   <h2 class="mobile-demo-group-heading" data-demo-group="content-and-presentation">
     <span lang="zh-CN">内容与展示</span>
     <span lang="en-US">Content and presentation</span>
@@ -187,6 +168,80 @@ onThemeChange()
     <WithFormItemDemo v-else />
   </section>
 
+  <h2 class="mobile-demo-group-heading" data-demo-group="interaction-and-field-configuration">
+    <span lang="zh-CN">交互与字段配置</span>
+    <span lang="en-US">Interaction and field configuration</span>
+  </h2>
+
+  <section data-demo="state-lab">
+    <h3 class="mobile-demo-case-heading">
+      <span lang="zh-CN">交互状态对比</span><span lang="en-US">Interaction state comparison</span>
+    </h3>
+    <OrganizedStateLab />
+  </section>
+
+  <section data-demo="rejected-close">
+    <app-type>{{ english ? 'Rejected controlled close' : '受控关闭被拒绝' }}</app-type>
+    <EnRejectedCloseDemo v-if="english" /><RejectedCloseDemo v-else />
+  </section>
+
+  <section data-demo="field-panel-tools">
+    <app-type>{{ english ? 'Field viewport and shortcut events' : '字段视口与快捷项事件' }}</app-type>
+    <EnFieldPanelToolsDemo v-if="english" /><FieldPanelToolsDemo v-else />
+  </section>
+
+  <section data-demo="field-protocol">
+    <app-type>{{ english ? 'Shared field and commit protocol' : '统一字段与提交' }}</app-type>
+    <EnFieldProtocolDemo v-if="english" />
+    <FieldProtocolDemo v-else />
+  </section>
+
+  <section data-demo="entry-boundary">
+    <app-type>{{ english ? 'Field and embedded panel' : '字段与嵌入式面板' }}</app-type>
+    <EnEntryBoundaryDemo v-if="english" /><EntryBoundaryDemo v-else />
+  </section>
+
+  <section data-demo="passthrough-options">
+    <app-type>透传配置边界</app-type
+    ><component :is="english ? PassthroughOptionsDemoEnglish : PassthroughOptionsDemo" />
+  </section>
+
+  <section data-demo="open-trigger-target">
+    <h3 class="app-type mobile-demo-case-heading">
+      <span lang="zh-CN">复制与编辑</span><span lang="en-US">Copying and editing</span>
+    </h3>
+    <component :is="english ? GroupedOpenTriggerTargetDemoEnglish : GroupedOpenTriggerTargetDemo" />
+  </section>
+
+  <h2 class="mobile-demo-group-heading" data-demo-group="datepicker">
+    <span lang="zh-CN">DatePicker</span>
+    <span lang="en-US">DatePicker</span>
+  </h2>
+
+  <section data-demo="picker-basic">
+    <app-type>{{ english ? 'Basic Usage' : '基本使用' }}</app-type>
+    <EnPickerBasicDemo v-if="english" />
+    <PickerBasicDemo v-else />
+  </section>
+
+  <section data-demo="month-labels">
+    <app-type>{{ english ? 'Current highlighting and selection' : '当前日期与范围策略' }}</app-type>
+    <EnMonthLabelsDemo v-if="english" />
+    <MonthLabelsDemo v-else />
+  </section>
+
+  <section data-demo="time-presentation">
+    <app-type>{{ english ? 'Nested time and wheel views' : '内嵌时间与滚轮展示' }}</app-type>
+    <EnTimePresentationDemo v-if="english" />
+    <TimePresentationDemo v-else />
+  </section>
+
+  <section data-demo="responsive-panels">
+    <app-type>{{ english ? 'responsive-panels' : '独立面板窄屏与组合布局' }}</app-type>
+    <EnglishResponsivePanels v-if="english" />
+    <OrganizedResponsivePanels v-else />
+  </section>
+
   <section data-demo="panel-tools">
     <app-type>{{ english ? 'Shortcuts and calendar viewport' : '快捷选项与日历视口' }}</app-type>
     <EnPanelToolsDemo v-if="english" /><PanelToolsDemo v-else />
@@ -195,17 +250,6 @@ onThemeChange()
   <section data-demo="current-range">
     <app-type>{{ english ? 'Current highlighting and selection' : '当前日期与范围策略' }}</app-type>
     <EnCurrentRangeDemo v-if="english" /><CurrentRangeDemo v-else />
-  </section>
-
-  <h2 class="mobile-demo-group-heading" data-demo-group="standalone-date-panels">
-    <span lang="zh-CN">独立日期面板</span>
-    <span lang="en-US">Standalone date panels</span>
-  </h2>
-
-  <section data-demo="picker-basic">
-    <app-type>{{ english ? 'Basic Usage' : '基本使用' }}</app-type>
-    <EnPickerBasicDemo v-if="english" />
-    <PickerBasicDemo v-else />
   </section>
 
   <section data-demo="picker-calendar">
@@ -242,47 +286,5 @@ onThemeChange()
     <app-type>{{ english ? 'Date Time' : '日期时间' }}</app-type>
     <EnPickerDateTimeDemo v-if="english" />
     <PickerDateTimeDemo v-else />
-  </section>
-
-  <h2 class="mobile-demo-group-heading" data-demo-group="interaction-and-field-configuration">
-    <span lang="zh-CN">交互与字段配置</span>
-    <span lang="en-US">Interaction and field configuration</span>
-  </h2>
-
-  <section data-demo="state-lab">
-    <h3 class="mobile-demo-case-heading">
-      <span lang="zh-CN">交互状态对比</span><span lang="en-US">Interaction state comparison</span>
-    </h3>
-    <OrganizedStateLab />
-  </section>
-
-  <section data-demo="rejected-close">
-    <app-type>{{ english ? 'Rejected controlled close' : '受控关闭被拒绝' }}</app-type>
-    <EnRejectedCloseDemo v-if="english" /><RejectedCloseDemo v-else />
-  </section>
-
-  <section data-demo="field-panel-tools">
-    <app-type>{{ english ? 'Field viewport and shortcut events' : '字段视口与快捷项事件' }}</app-type>
-    <EnFieldPanelToolsDemo v-if="english" /><FieldPanelToolsDemo v-else />
-  </section>
-
-  <section data-demo="field-protocol">
-    <app-type>{{ english ? 'Shared field and commit protocol' : '统一字段与提交' }}</app-type>
-    <EnFieldProtocolDemo v-if="english" />
-    <FieldProtocolDemo v-else />
-  </section>
-
-  <section data-demo="entry-boundary">
-    <app-type>{{ english ? 'Field and embedded panel' : '字段与嵌入式面板' }}</app-type>
-    <EnEntryBoundaryDemo v-if="english" /><EntryBoundaryDemo v-else />
-  </section>
-
-  <section data-demo="passthrough-options"><app-type>透传配置边界</app-type><PassthroughOptionsDemo /></section>
-
-  <section data-demo="open-trigger-target">
-    <h3 class="app-type mobile-demo-case-heading">
-      <span lang="zh-CN">复制与编辑</span><span lang="en-US">Copying and editing</span>
-    </h3>
-    <GroupedOpenTriggerTargetDemo />
   </section>
 </template>

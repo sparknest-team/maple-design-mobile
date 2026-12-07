@@ -51,11 +51,7 @@ export function useDatePanelTools(config: PanelToolsOptions) {
   const actualPickerValue = computed(() =>
     cloneFieldValue(options().pickerValue !== undefined ? options().pickerValue : localPickerValue.value),
   )
-  const pickerValue = computed(() => {
-    const preview = previewValue.value
-    if (preview === undefined || config.blocked() || !config.valid(preview)) {
-      return actualPickerValue.value
-    }
+  function selectionViewport(preview: DatePanelOptions['modelValue']) {
     if (config.range() && Array.isArray(preview)) {
       const start = parseDateValue(preview[0], options())
       const end = parseDateValue(preview[1], options())
@@ -65,6 +61,12 @@ export function useDatePanelTools(config: PanelToolsOptions) {
       }
     }
     return cloneFieldValue(config.range() ? preview : Array.isArray(preview) ? preview[0] : preview)
+  }
+  const pickerValue = computed(() => {
+    const preview = previewValue.value
+    return preview === undefined || config.blocked() || !config.valid(preview)
+      ? actualPickerValue.value
+      : selectionViewport(preview)
   })
   let suppressNavigation = false
   let previewRevision = 0
@@ -127,7 +129,10 @@ export function useDatePanelTools(config: PanelToolsOptions) {
     return true
   }
   function navigate(value: Date | string | number | (Date | string | number | null | undefined)[] | null | undefined) {
-    if (suppressNavigation || config.blocked() || sameDateSelection(value, actualPickerValue.value, options())) {
+    return !suppressNavigation && updateViewport(value)
+  }
+  function updateViewport(value: DatePanelOptions['modelValue']) {
+    if (config.blocked() || sameDateSelection(value, actualPickerValue.value, options())) {
       return false
     }
     const values = Array.isArray(value) ? value : [value]
@@ -148,5 +153,8 @@ export function useDatePanelTools(config: PanelToolsOptions) {
       ? previewValue.value
       : config.value(),
   )
-  return { pickerValue, displayValue, preview, choose, navigate, endPreview }
+  function revealSelection(value: DatePanelOptions['modelValue']) {
+    updateViewport(selectionViewport(value))
+  }
+  return { pickerValue, displayValue, preview, choose, navigate, endPreview, revealSelection }
 }

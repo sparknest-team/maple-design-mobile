@@ -1,7 +1,7 @@
 <script setup></script>
 
 <template>
-  <mp-space wrap :size="[20, 20]">
+  <mp-space wrap :size="[8, 24]">
     <mp-button>Button1</mp-button>
     <mp-button>Button2</mp-button>
     <mp-button>Button3</mp-button>

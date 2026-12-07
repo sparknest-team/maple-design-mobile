@@ -26,20 +26,11 @@ For real-time display of countdown values, with millisecond precision.
 
 ### Embed in Statistic
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `time` | Total time(ms) | Embed in Statistic, Time format and custom content |
-| `format` | Time format | Embed in Statistic, Time format and custom content |
-<!-- demo-config-notes:end -->
-
 
 When `value` is omitted, Statistic can embed Countdown in the default slot.
 
 ```demo
-../example/demos/embed-statistic.vue
+../example/demos/embed-statistic.en-US.vue
 ```
 
 ### Time format and custom content
@@ -64,28 +55,20 @@ Use `S` / `SS` / `SSS` to show milliseconds.
 </details>
 
 ```demo
-../example/demos/format-comparison.vue
+../example/demos/format-comparison.en-US.vue
 ```
 
 ## Interaction and control
 
 ### Manual Control
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `time` | Total time(ms) | Manual Control |
-| `auto-start` | Whether to auto start count down | Manual Control |
-| `format` | Time format | Manual Control |
-<!-- demo-config-notes:end -->
-
 
 Set `auto-start` to `false`, then control with `start`, `pause`, and `reset`. The `end` event fires when the countdown finishes.
 
+You can change the format while paused. Call reset to start another countdown. Each countdown fires the end event once.
+
 ```demo
-../example/demos/manual-control.vue
+../example/demos/manual-control.en-US.vue
 ```
 
 ## API
@@ -145,11 +128,11 @@ Access Countdown through ref to call instance methods.
 | `pause` | Pause countdown | `-` | `-` |
 | `reset` | Reset the countdown; `auto-start`=`true` restarts it automatically | `-` | `-` |
 
-## Usage notes
+## Types
 
-
-
-SSR renders the initial formatted time. Changing format while paused updates the display. The finish event fires once per round; reset starts another round. Unmounting cleans up animation frames.
+```ts
+import { Countdown, type CountdownProps, type CountdownInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

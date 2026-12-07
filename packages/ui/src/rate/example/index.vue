@@ -13,6 +13,7 @@ import SymbolsEnDemo from './demos/sizes-and-symbols.en-US.vue'
 import SymbolsDemo from './demos/sizes-and-symbols.vue'
 import OrganizedStateLab from './demos/state-lab.vue'
 import ContentValueRulesComparison from './demos/value-rules-comparison.vue'
+import ContentValueRulesComparisonEnglish from './demos/value-rules-comparison.en-US.vue'
 
 onThemeChange()
 </script>
@@ -62,7 +63,7 @@ onThemeChange()
     <h3 class="mobile-demo-case-heading">
       <span lang="zh-CN">评分总数与清除</span><span lang="en-US">Rating count and clearing</span>
     </h3>
-    <ContentValueRulesComparison />
+    <component :is="english ? ContentValueRulesComparisonEnglish : ContentValueRulesComparison" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="customization-and-slots">

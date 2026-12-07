@@ -8,17 +8,7 @@
         nowDisabled,
       }"
     >
-      <Button
-        v-if="showQuick"
-        variant="text"
-        status="primary"
-        :class="n('quick')"
-        :aria-label="quickOpen ? '返回日期时间选择' : '快捷选择'"
-        :aria-pressed="Boolean(quickOpen)"
-        :disabled="quickDisabled"
-        @click="emit('toggle-quick')"
-        ><IconThunderbolt :size="20" aria-hidden="true"
-      /></Button>
+      <DateQuickButton v-if="showQuick" :open="quickOpen" :disabled="quickDisabled" @click="emit('toggle-quick')" />
       <Button v-if="showNow" variant="text" :disabled="nowDisabled" @click="emit('select-now')">{{ nowText }}</Button>
       <Button v-if="showConfirm" status="primary" :disabled="!canConfirm" @click="emit('confirm')">{{
         confirmText
@@ -27,7 +17,7 @@
   </div>
 </template>
 <script setup lang="ts">
-import { IconThunderbolt } from '@maple-design/icons-vue'
+import DateQuickButton from './DateQuickButton.vue'
 import Button from '../button/base'
 import { createNamespace } from '../utils/components'
 import { usePanelActionsLocale } from './presentation/use-panel-actions-locale'

@@ -49,18 +49,6 @@ standard、tonal 和 outline 的标题和正文分别使用主、次文本色。
 
 ### 标题、对齐与通栏
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `message` | 内容 | 标题、对齐与通栏、隐藏图标、操作区 |
-| `title` | 标题 | 标题、对齐与通栏、隐藏图标、操作区 |
-| `center` | 内容是否居中 | 标题、对齐与通栏 |
-| `banner` | 通栏模式（去除圆角） | 标题、对齐与通栏 |
-| `show-icon` | 是否显示左侧图标 | 隐藏图标 |
-<!-- demo-config-notes:end -->
-
 比较标题层级、内容居中与通栏布局。通栏用于页面级提示；操作和关闭能力另见后续示例。
 
 ```demo
@@ -89,15 +77,6 @@ standard、tonal 和 outline 的标题和正文分别使用主、次文本色。
 
 ### 自定义图标
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `title` | 标题 | 自定义图标 |
-| `message` | 内容 | 自定义图标 |
-<!-- demo-config-notes:end -->
-
 ```demo
 ../example/demos/custom-icon.vue
 ```
@@ -106,16 +85,6 @@ standard、tonal 和 outline 的标题和正文分别使用主、次文本色。
 
 ### 关闭入口与自定义图标
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `title` | 标题 | 关闭入口与自定义图标 |
-| `message` | 内容 | 关闭入口与自定义图标 |
-| `closable` | 是否显示关闭按钮（注意：不再使用 `closeable`） | 关闭入口与自定义图标 |
-<!-- demo-config-notes:end -->
-
 分别操作默认与自定义关闭入口，比较相同关闭能力的呈现方式。
 
 <details>
@@ -123,9 +92,15 @@ standard、tonal 和 outline 的标题和正文分别使用主、次文本色。
 
 #### 允许关闭
 
+关闭按钮支持键盘操作；close 只触发一次，closed 在离场动画完成后触发。
+
 关闭按钮可点击、Space 或 Enter 激活。close 是关闭请求，closed 在退出动画结束后触发；若在 close 中直接卸载组件，就不能观察该组件的动画结束。示例保留实例到关闭结束，显示两种事件次数；重新打开使用新 key，只重建该示例的 Alert，不影响其他实例。
 
 </details>
+
+关闭入口的可访问名称使用通用语言词条 `common.close`，随当前语言作用域响应式更新；`close-icon` 仅替换图形。Cedar 通过 ConfigProvider 的 `locale.common.close` 定制，Maple 通过 LocaleProvider 语言包的 `'common.close'` 词条定制。
+
+`elevation` 只接受布尔值或数字；数字层级请使用 `:elevation="4"`，字符串 `elevation="4"` 不属于公开类型。键盘关闭与点击统一发出 MouseEvent，`closed` 仍在退出动画结束后通知。
 
 ```demo
 ../example/demos/dismiss-comparison.vue
@@ -168,26 +143,12 @@ standard、tonal 和 outline 的标题和正文分别使用主、次文本色。
 ## Types
 
 ```ts
-import type { AlertInstance, AlertProps, AlertStatus, AlertVariant } from 'ui'
+import { Alert, type AlertProps, type AlertInstance } from '@maple-design/ui-vue'
 ```
 
-## 升级提示（Breaking）
-
-- `closeable` → `closable`
-- 新增 `default` 类型与 `show-icon` / `banner` / `center` / `closed` API
-- 移除 `content` 插槽（结构调整为 `body`）
-
-## 使用说明
-
-
-
-关闭按钮支持键盘操作；close 只触发一次，closed 在离场动画完成后触发。
-
-### 关闭名称与投影类型
-
-关闭入口的可访问名称使用通用语言词条 `common.close`，随当前语言作用域响应式更新；`close-icon` 仅替换图形。Cedar 通过 ConfigProvider 的 `locale.common.close` 定制，Maple 通过 LocaleProvider 语言包的 `'common.close'` 词条定制。
-
-`elevation` 只接受布尔值或数字；数字层级请使用 `:elevation="4"`，字符串 `elevation="4"` 不属于公开类型。键盘关闭与点击统一发出 MouseEvent，`closed` 仍在退出动画结束后通知。
+```ts
+import type { AlertInstance, AlertProps, AlertStatus, AlertVariant } from 'ui'
+```
 
 ## CSS Variables
 

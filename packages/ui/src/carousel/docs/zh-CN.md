@@ -14,19 +14,6 @@
 
 ### 垂直轮播
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `slides-per-view` | 同时显示页数；auto使用子项宽高 | 多图同屏、居中当前滑块、auto-sized |
-| `space-between` | 项间距；数字/数字字符串为px | 多图同屏、居中当前滑块、auto-sized |
-| `draggable` | 鼠标拖动，可与触摸并存 | 多图同屏、auto-sized |
-| `centered-slides` | 当前页居中 | 居中当前滑块、auto-sized |
-| `orientation` | 轮播内容滑动的横纵轴向，默认 horizontal；不决定指示器所在位置 | 垂直轮播 |
-| `model-value` | 受控页序号，从 1 开始 | 多图同屏 |
-<!-- demo-config-notes:end -->
-
 ```demo
 ../example/demos/vertical.vue
 ```
@@ -68,17 +55,6 @@
 ## 切换控件与效果
 
 ### 切换箭头
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `show-arrow` | 箭头显示策略 | 切换箭头 |
-| `indicator-type` | 指示器样式 | 指示器样式与位置 |
-| `indicator-position` | 指示器在轮播容器中的边缘或 outer 外部区域，默认 bottom；不是浮层相对触发器的方位 | 指示器样式与位置 |
-| `effect` | 视觉效果，两端全部支持 | 切换效果对比 |
-<!-- demo-config-notes:end -->
 
 通过 `show-arrow` 控制切换箭头的显示时机，支持 `always`、`hover`、`never`。两端默认 `always`。
 
@@ -133,19 +109,6 @@
 ## 播放与交互
 
 ### 禁止循环轮播
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `height` | 容器高度，数字为px | 开启自动播放、controlled、interactive-content |
-| `keyboard` | 组件内方向键/Home/End | 键盘控制、controlled、interactive-content |
-| `auto-play` | 自动播放及间隔 | 开启自动播放、自动播放悬停暂停 |
-| `draggable` | 鼠标拖动，可与触摸并存 | controlled、interactive-content |
-| `loop` | 循环，跨边界不复制实例 | 禁止循环轮播 |
-| `trigger` | 指示器触发方式 | 悬停触发 |
-<!-- demo-config-notes:end -->
 
 ```demo
 ../example/demos/forbid-loop.vue
@@ -211,18 +174,6 @@
 
 ### Scheduler lifecycle / 调度生命周期
 
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `auto-play` | 自动播放及间隔 | Scheduler lifecycle / 调度生命周期 |
-| `move-speed` | 显式切换时长（毫秒） | Scheduler lifecycle / 调度生命周期 |
-| `height` | 容器高度，数字为px | Scheduler lifecycle / 调度生命周期 |
-| `keyboard` | 组件内方向键/Home/End | Scheduler lifecycle / 调度生命周期 |
-| `mousewheel` | 滚轮切换 | Scheduler lifecycle / 调度生命周期 |
-<!-- demo-config-notes:end -->
-
 ```demo
 ../example/demos/scheduler-lifecycle.vue
 ```
@@ -231,9 +182,7 @@
 
 显示可以在屏幕上滚动和滑动的项目集合。示例与 Cedar Design Web 保持一致；两端均支持 `effect`、`centered-slides`。
 
-## 使用说明
-
-### 循环与自动播放
+## 循环与自动播放
 
 每个轮播项始终只有一个组件实例。普通上一页/下一页在出场项离开后回收位置；跨多页或居中跳转若需要同一项同时占据两个位置，则直接无动画定位，不复制交互内容，也不排队执行无限过渡。项目数量小于可视页数时不会复制项目填满。可访问名称跟随全局 Locale，显式标签属性优先。
 
@@ -249,11 +198,9 @@
 
 ## API
 
-### 主值与默认值
+### Carousel Props
 
 使用普通 `v-model`。`modelValue` 表示当前页序号，从 1 开始；`defaultValue` 仅在创建时初始化非受控值，后续修改不会重置当前状态。显式绑定值优先，初始化不发出 `update:modelValue`。
-
-### Carousel Props
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
@@ -314,7 +261,17 @@ auto-play=true 使用 3000ms 且悬停暂停，数字指定毫秒且不启用悬
 CarouselItem 无自有 Props、事件或方法；默认插槽为页面内容。
 
 ## Types
-CarouselProps, CarouselItemProps, CarouselInstance, CarouselItemInstance, CarouselEmits, CarouselSlots, CarouselItemSlots, CarouselExpose, CarouselSlotScope, CarouselToOptions, CarouselChangeData, CarouselOrientation, CarouselEffect, CarouselAutoPlayConfig, CarouselArrowType, CarouselIndicatorType, CarouselIndicatorPosition, CarouselTriggerEvent.
+
+```ts
+import {
+  Carousel,
+  CarouselItem,
+  type CarouselProps,
+  type CarouselInstance,
+  type CarouselItemProps,
+  type CarouselItemInstance,
+} from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

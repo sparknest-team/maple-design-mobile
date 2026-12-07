@@ -1,7 +1,5 @@
 # NoticeBar
 
-### Intro
-
 Display temporary system notices or campaign messages.
 
 ## Basic examples
@@ -9,7 +7,7 @@ Display temporary system notices or campaign messages.
 ### Basic Usage
 
 ```demo
-../example/demos/basic.vue
+../example/demos/basic.en-US.vue
 ```
 
 ### Pause scrolling
@@ -61,6 +59,12 @@ String `speed` and `delay` values are parsed by their numeric prefix. Nonfinite 
 | `default` | Content |
 | `icon` | Left icon |
 | `action` | Right action |
+
+## Types
+
+```ts
+import { NoticeBar, type NoticeBarProps, type NoticeBarInstance } from '@maple-design/ui-vue'
+```
 
 ## CSS Variables
 

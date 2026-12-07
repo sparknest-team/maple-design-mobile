@@ -9,25 +9,12 @@ Add text or image watermarks to a page or local region. The component responds t
 The local Demo exposes dark surface, visibility, and synthetic text controls. It explicitly sets font.color to white at 0.4 alpha on the dark surface and black at 0.25 on white. Text/color changes regenerate the PNG; pointer-events:none lets the content button receive clicks and Enter. Hiding disposes the instance; restoring creates one layer and preserves Demo counters. This checks explicit local colors and cleanup, not default theme Tokens, whole-site dark mode, tamper resistance, or body-text contrast compliance.
 
 ```demo
-../example/demos/text-watermark.vue
+../example/demos/text-watermark.en-US.vue
 ```
 
 ## Content and presentation
 
 ### Multiline Text
-
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `content` | One or more text lines; also used when an image fails | Multiline Text, Image Watermark, Fullscreen |
-| `image` | Image URL, preferred over text | Image Watermark |
-| `width` | Mark width; measured from content by default | Image Watermark |
-| `height` | Mark height; measured from content by default | Image Watermark |
-| `font` | Text style | Image Watermark |
-| `fullscreen` | Cover the viewport | Fullscreen |
-<!-- demo-config-notes:end -->
 
 
 ```demo
@@ -39,7 +26,7 @@ The local Demo exposes dark surface, visibility, and synthetic text controls. It
 Local image failure uses an invalid data URL, emits a source=image error and falls back to FALLBACK 201 text. Activate Restore image with Enter to restore the image. Error history remains, with one watermark layer.
 
 ```demo
-../example/demos/image-watermark.vue
+../example/demos/image-watermark.en-US.vue
 ```
 
 ### Fullscreen
@@ -47,34 +34,21 @@ Local image failure uses an invalid data URL, emits a source=image error and fal
 The full-screen watermark covers the viewport without intercepting pointer input. Exiting returns it to the local container without moving default-slot content. Repeated toggling does not accumulate layers; unmounting removes that instance.
 
 ```demo
-../example/demos/fullscreen.vue
+../example/demos/fullscreen.en-US.vue
 ```
 
 ## Customization and slots
 
 ### Watermark spacing, offset and rotation
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `content` | One or more text lines; also used when an image fails | Watermark spacing, offset and rotation |
-| `gap` | Watermark gap `[x, y]` | Watermark spacing, offset and rotation |
-| `offset` | First mark offset; defaults to half the gap | Watermark spacing, offset and rotation |
-| `rotate` | Rotation angle | Watermark spacing, offset and rotation |
-<!-- demo-config-notes:end -->
-
 
 Compare repetition gaps, origin offsets and rotation independently of image loading and fullscreen positioning.
 
 ```demo
-../example/demos/geometry-comparison.vue
+../example/demos/geometry-comparison.en-US.vue
 ```
 
-## Usage notes
-
-### Sizing and redraw
+## Sizing and redraw
 
 - Supply two finite numbers for `gap` and `offset`; non-negative gaps are recommended. A negative gap is currently clamped to zero only for tile dimensions, while drawing and background offsets use the original value, so do not rely on negative gaps for overlap. Use finite positive values for `width`, `height`, `font.fontSize`, and `font.lineHeight`; rendered width and height are at least 1. `rotate` and `zIndex` should be finite. Invalid inputs are not guaranteed to be corrected; valid `alpha` values are finite and between 0 and 1.
 - The default `lineHeight` is `Math.round(fontSize * 1.4)`. Canvas parses the text color: `font.color` takes precedence over the computed color token. Supply a color supported by Canvas; CSS variable expressions are not guaranteed to resolve directly. Asynchronously loaded fonts do not trigger redraw automatically; call `redraw()` after they are ready.
@@ -121,6 +95,10 @@ Compare repetition gaps, origin offsets and rotation independently of image load
 | `default` | Page content covered by the watermark |
 
 ## Types
+
+```ts
+import { Watermark, type WatermarkProps, type WatermarkInstance } from '@maple-design/ui-vue'
+```
 
 ### WatermarkFont
 

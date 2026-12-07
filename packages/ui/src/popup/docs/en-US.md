@@ -7,21 +7,23 @@ Mobile modal surface entering from the top, bottom, left, right, or center. Popu
 ### Basic usage
 
 ```demo
-../example/demos/basic.vue
+../example/demos/basic.en-US.vue
 ```
 
 ## Positioning and overlay
 
 ### Placement
 
+Use `safe-area-inset-left` and `safe-area-inset-right` to add safe-area padding on the sides. Both default to `false`. See [SafeArea](/en-US/safe-area/) for host insets and nested containers.
+
 ```demo
-../example/demos/popup-position.vue
+../example/demos/popup-position.en-US.vue
 ```
 
 ### Overlay style
 
 ```demo
-../example/demos/overlay-style.vue
+../example/demos/overlay-style.en-US.vue
 ```
 
 ## Events and motion
@@ -30,7 +32,7 @@ Mobile modal surface entering from the top, bottom, left, right, or center. Popu
 
 
 ```demo
-../example/demos/event.vue
+../example/demos/event.en-US.vue
 ```
 
 ### Motion duration
@@ -53,12 +55,10 @@ External loading blocks close/switch requests; internal before-hook waiting is m
 Set loading explicitly to display feedback. Ordinary event return values do not drive loading. Before hooks retain their documented pending behavior.
 
 ```demo
-../example/demos/loading.vue
+../example/demos/loading.en-US.vue
 ```
 
-## Usage notes
-
-### Focus management
+## Focus management
 
 Built-in fade, center scaling, four-direction pop and base content/scrim transitions consume duration/timing-function tokens, retaining 250ms/ease defaults. Whole-layer overrides belong on the actual post-Teleport common ancestor or popup-container host. style affects content only; overlay-style affects scrim only. Use valid nonnegative CSS times. prefers-reduced-motion: reduce overrides built-in transitions/initial displacement/scaling. Business code adapts custom animations.
 
@@ -66,11 +66,7 @@ With unmount-on-close=true, content remains during closing and unmounts after co
 
 Opening focuses the actual dialog panel. Tab/Shift+Tab cycle through available controls, skipping hidden/disabled elements. The topmost nested popup owns focus handling; closing restores its opener. Applications must retain trigger nodes and must not override internal focus-root markers.
 
-### Landscape safe areas
-
-Use `safe-area-inset-left` and `safe-area-inset-right` to add safe-area padding on the sides. Both default to `false`. See [SafeArea](/en-US/safe-area/) for host insets and nested containers.
-
-### Closing by pulling the header
+## Closing by pulling the header
 
 Enable `swipe-to-close` for bottom popups and mark draggable header areas with `data-popup-swipe-handle`. It is off by default and inactive at other placements. `swipe-threshold` defaults to 40 layout CSS px, including under parent scaling. Closing requests `update:open(false)` and emits `swipe-close(PointerEvent)` only if final movement is downward and reaches the threshold. Small/horizontal/canceled gestures, buttons/inputs and body scrolling do not close. Rejected controlled requests retain the popup and restore its position. Existing Esc/scrim/close controls remain.
 
@@ -84,8 +80,7 @@ The vertical threshold accounts for vertical scaling independently of horizontal
 ```
 
 Maple field editors allow dragging blank header areas to cancel drafts by default; pending asynchronous confirmation disables gestures. ActionSheet can explicitly set swipe-to-close/swipe-threshold; default titles are marked, while custom title slots must mark their own drag area.
-# Asynchronous close interception
-
+## Asynchronous close interception
 
 Reasons: `overlay`, `escape`, `route`, `swipe`, `close`, `api`, `model`. The default slot provides `{ close, pending }`; `close` buttons should call `close('close', event)`. Instance `close()` uses `api`; `requestClose(reason, event)` specifies a reason and returns `Promise<boolean>`. External `open`=`false` uses `model`; rejection emits `update:open(true)`, which controlled parents should accept. Only enabled `close` entries request closing.
 
@@ -156,6 +151,12 @@ Popup close()/requestClose() and external open=false are guarded. Dialog on both
 | `pending` | `boolean` | Current manual loading or guard pending state |
 
 `placement` describes the popup position relative to its container; `dir` controls reading direction. `route-change` is not a lifecycle event; explicitly enable `close-on-route-change` to close on navigation.
+
+## Types
+
+```ts
+import { Popup, type PopupProps, type PopupInstance } from '@maple-design/ui-vue'
+```
 
 ## Close guards
 

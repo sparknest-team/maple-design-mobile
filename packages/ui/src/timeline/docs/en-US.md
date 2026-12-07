@@ -1,7 +1,7 @@
 
 # Timeline
 
-Start with the basic example, then compare related settings before moving to controlled, asynchronous or combined use cases.
+Present events in chronological order.
 
 ## Basic examples
 
@@ -23,21 +23,10 @@ Preview configuration: `label="2017-03-10"`, `lineType="dashed"`, `type="seconda
 
 ### Timeline direction and labels
 
-<!-- demo-config-notes:start -->
-#### Configuration reference for this comparison
-
-| Configuration | Purpose | Related examples |
-| --- | --- | --- |
-| `mode` | The display mode of Timeline | Timeline direction and labels |
-| `label-position` | Position of label text | Timeline direction and labels |
-| `orientation` | Horizontal/vertical axis of the timeline line, default vertical; constrains valid item sides | Timeline direction and labels |
-| `pending` | Append a pending item; true has no text, and a string is displayed as its content. | Timeline direction and labels |
-<!-- demo-config-notes:end -->
-
 
 Compare orientation, sequence and label placement independently of pending states and custom nodes.
 
-<demo src="../example/demos/layout-comparison.vue"></demo>
+<demo src="../example/demos/layout-comparison.en-US.vue"></demo>
 
 ## Content and presentation
 
@@ -115,10 +104,15 @@ Use `content-placement` for the physical side of the content: top/bottom in hori
 
 ## Types
 
-The component exports the following types
-
 ```ts
-import type { TimelineProps, TimelineItemProps, TimelineSlots, TimelineItemSlots, TimelineMode, TimelineLabelPosition, TimelineDotType, TimelineLineType, TimelineItemContentPlacement, TimelineInstance, TimelineItemInstance } from '@maple-design/ui-vue'
+import {
+  Timeline,
+  TimelineItem,
+  type TimelineProps,
+  type TimelineInstance,
+  type TimelineItemProps,
+  type TimelineItemInstance,
+} from '@maple-design/ui-vue'
 ```
 
 ## Reading direction and keyboard interaction

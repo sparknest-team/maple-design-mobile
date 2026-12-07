@@ -1,9 +1,5 @@
 # Switch
 
-## 阅读方向
-
-开关继承来源 dir：未选中手柄位于阅读起点，选中后向阅读终点移动。Space/Enter 仍表示切换；方向变化本身不改变业务值，禁用、只读和 loading 时不提交切换。
-
 ## 基础示例
 
 ### 双向绑定与默认值
@@ -35,26 +31,13 @@
 
 ### 自定义颜色
 
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置              | 作用           | 相关示例               |
-| ----------------- | -------------- | ---------------------- |
-| `variant`         | 造型           | 自定义文字、自定义图标 |
-| `checked-color`   | 选中轨道颜色   | 自定义颜色             |
-| `unchecked-color` | 未选中轨道颜色 | 自定义颜色             |
-| `checked-text`    | 选中文案       | 自定义文字             |
-| `unchecked-text`  | 未选中文案     | 自定义文字             |
-| `ripple`          | 点击波纹       | 水波与滑块阴影         |
-
-<!-- demo-config-notes:end -->
-
 ```demo
 ../example/demos/custom-color.vue
 ```
 
 ### 自定义文字
+
+开关继承来源 dir：未选中手柄位于阅读起点，选中后向阅读终点移动。Space/Enter 仍表示切换；方向变化本身不改变业务值，禁用、只读和 loading 时不提交切换。
 
 ```demo
 ../example/demos/custom-text.vue
@@ -76,20 +59,7 @@
 
 ### 交互状态对比
 
-<!-- demo-config-notes:start -->
-
-#### 本组配置对照
-
-| 配置            | 作用                                                      | 相关示例       |
-| --------------- | --------------------------------------------------------- | -------------- |
-| `disabled`      | 禁用；表单禁用也阻止交互                                  | 交互状态对比   |
-| `readonly`      | 只读；仍可聚焦与通知 click，不切换                        | 交互状态对比   |
-| `variant`       | 造型                                                      | 加载中         |
-| `loading`       | 加载中；禁止 click 和切换                                 | 加载中         |
-| `default-value` | 非受控初始实际值，仅创建时读取；省略时使用 uncheckedValue | 加载中         |
-| `size`          | 尺寸档位；省略时见跨端说明                                | 焦点与事件顺序 |
-
-<!-- demo-config-notes:end -->
+表单内的开关默认继承 FormItem 或 Form 的禁用状态。给单个开关设置 `:disabled="false"` 可以让它保持可用。
 
 在同一实例上切换禁用、只读和错误状态后再操作控件，比较可编辑性和交互反馈。恢复开关位于目标控件外；错误外观本身不会执行校验。
 
@@ -128,36 +98,19 @@
 
 ### 异步允许、阻止与异常
 
+用 `before-change` 返回布尔值或 Promise 来决定是否切换。等待期间开关显示加载状态并设置 `aria-busy`，重复点击不会发起第二次请求。
+
 ```demo
 ../example/demos/switch-interception.vue
 ```
 
-## 使用说明
-
-### 配置说明
-
-使用下方 CSS Variables 表中的变量定制尺寸与颜色。
-
 ## API
-
-### 空值识别与阅读空文案
-
-`empty-values` 用于空值识别，`empty-value` 保留原清空输出；`empty-text` 仅在 `read-pretty` 空内容下展示，默认 `'-'`，字段 > FormItem > Form，自定义 read 插槽优先。显式配置 empty-values 后，内置 required 接入该策略，自定义校验仍收到原值。详见[统一说明](/zh-CN/emptyValues/)。
-
-| 参数         | 类型               | 缺省与范围                                            |
-| ------------ | ------------------ | ----------------------------------------------------- |
-| empty-values | readonly unknown[] | 字段 > FormItem > Form > 组件族默认；完整覆盖，不合并 |
-| empty-text   | string             | 字段 > FormItem > Form > '-'；显式 '' 有效            |
-
-以上是字段展示层 API；纯面板不因此新增阅读模式。Form 与 FormItem 提供继承配置。empty-value 的现有类型与默认输出仍按该组件原 API 执行。
-
-### 主值与默认值
-
-使用普通 `v-model`。`modelValue` 表示开关的实际值，类型与 checkedValue/uncheckedValue 一致；`defaultValue` 仅在创建时初始化非受控值，后续修改不会重置当前状态。显式绑定值优先，初始化不发出 `update:modelValue`。
 
 <!-- same-source-api:start -->
 
 ### Switch Props
+
+使用普通 `v-model`。`modelValue` 表示开关的实际值，类型与 checkedValue/uncheckedValue 一致；`defaultValue` 仅在创建时初始化非受控值，后续修改不会重置当前状态。显式绑定值优先，初始化不发出 `update:modelValue`。
 
 | Prop             | 含义                                                         | 类型                                                                 | 默认值    |
 | ---------------- | ------------------------------------------------------------ | -------------------------------------------------------------------- | --------- |
@@ -165,7 +118,7 @@
 | default-value    | 非受控初始实际值，仅创建时读取；省略时使用 uncheckedValue    | string / number / boolean                                            | undefined |
 | clearable        | 弹出编辑时显示清空操作                                       | boolean                                                              | false     |
 | empty-value      | 清空后提交的值，可传值或工厂函数                             | SwitchValue \| null \| (() => SwitchValue \| null)                   | undefined |
-| empty-values | 空值识别列表；完整覆盖继承配置 | readonly unknown[] | 继承字段空值策略 |
+| empty-values | 空值识别列表；完整覆盖继承配置。[空值规则](/zh-CN/emptyValues/) | readonly unknown[] | 继承字段空值策略 |
 | empty-text | 阅读空文案；字段 > FormItem > Form | string | - |
 | edit-mode        | 编辑模式；未设置时继承 FormItem/Form，平台值域见编辑模式说明 | FieldEditMode<br>`'direct' \| 'popup'` | undefined |
 | read-pretty      | 纯阅读展示，独立于 readonly                                  | boolean                                                              | undefined |
@@ -176,9 +129,9 @@
 | checked-value    | 选中值                                                       | string / number / boolean                                            | true      |
 | unchecked-value  | 未选中值                                                     | string / number / boolean                                            | false     |
 | variant          | 造型                                                         | circle / round / line / tonal                                        | circle    |
-| size             | 尺寸档位；省略时见跨端说明                                   | sm / md / lg                                                         | undefined |
-| disabled         | 禁用；表单禁用也阻止交互                                     | boolean                                                              | undefined |
-| readonly         | 只读；仍可聚焦与通知 click，不切换                           | boolean                                                              | undefined |
+| size             | 开关尺寸。Cedar 继承表单或全局尺寸（xs/sm 使用 sm，lg/xl 使用 lg），Maple 使用 md。 | sm / md / lg                                                         | undefined |
+| disabled         | 禁用；表单禁用也阻止交互 优先取本字段，其次 FormItem、Form；显式 false 可覆盖继承值。 | boolean                                                              | undefined |
+| readonly         | 只读；仍可聚焦与通知 click，不切换 优先取本字段，其次 FormItem、Form；显式 false 可覆盖继承值。 | boolean                                                              | undefined |
 | loading          | 加载中；禁止 click 和切换                                    | boolean                                                              | false     |
 | before-change    | 切换拦截器，不是事件                                         | (payload, done, context) => boolean / void / Promise<boolean / void> | —         |
 | checked-text     | 选中文案                                                     | string                                                               | —         |
@@ -219,38 +172,13 @@ before-change 使用 (payload, done, context)。返回 true、调用 done() 或 
 
 无公开方法。
 
-### 使用说明
-
-组件属性、事件参数和插槽一致。Cedar 省略 size 时继承表单／全局尺寸（xs/sm 映射 sm，lg/xl 映射 lg）；Maple 回退 md。两端的 disabled / readonly 均按字段 > FormItem > Form 继承，显式 false 覆盖父级；表单集成由各端适配。
 <!-- same-source-api:end -->
 
 ## Types
 
-SwitchProps、SwitchVariant、SwitchSize、SwitchValue、SwitchBeforeChange、SwitchInstance 均由根入口及组件入口导出。
-
-## 表单 disabled 的继承
-
-disabled 默认 undefined 表示继承，有效状态按 local ?? FormItem ?? Form ?? false 解析。显式 false 不会被吞掉，可以让一个字段保持可用，其他未指定字段仍跟随 Form。Form disabled 仍是整张表单的默认策略，不是禁止所有子项覆盖的强制锁。
-
-`empty-value` 可显式设为 `null`（或 `() => null`），清空时原样提交 null；省略时保留组件原默认值。界面把 null 显示为空，不会把普通输入的空字符串自动转成 null。支持弹出编辑的字段中，清空先修改草稿，确认后提交，取消则保留原值。
-
-```vue
-<mp-switch v-model="flag" :before-change="beforeChange" />
-```
-
 ```ts
-const beforeChange = (next, done) => {
-  canChange(next).then((allowed) => done(allowed))
-}
+import { Switch, type SwitchProps, type SwitchInstance } from '@maple-design/ui-vue'
 ```
-
-守卫统一使用 `(payload, done, context)`：关闭 payload 为 `{ action }`，切换和提交为 `{ value, previousValue }`，Popup 为 `{ reason }`。context 提供 `signal` 和可选原始 `event`。返回 boolean/Promise，或调用 done()/done(false)；同步 void 等待 done，Promise&lt;void&gt; 放行。首次完成生效。等待期间自动管理 loading/disabled，取消后旧结果失效，不暴露内部按钮 refs。
-
-### 异步操作反馈
-
-before-* 等待期间显示加载反馈并标记 aria-busy；拒绝或失败后恢复，重复提交不再启动同一操作。普通事件返回的 Promise 不参与加载。
-
-延迟编辑的 `change` 在有来源时保留真实确认事件，例如保存按钮事件；程序触发的编辑器接力没有 DOM 事件，第二个参数可缺省。事件 target 可能是确认控件，不保证是输入元素。`change` 只通知，不等待监听器返回的 Promise；异步审批请使用 `before-commit`。
 
 ## CSS Variables
 

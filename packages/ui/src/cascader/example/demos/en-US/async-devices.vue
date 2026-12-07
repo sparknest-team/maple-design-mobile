@@ -32,8 +32,8 @@ async function load() {
         aria-label="Presentation"
         :style="{ width: '200px' }"
         :options="[
-          { label: 'inline', value: 'inline' },
-          { label: 'popup', value: 'popup' },
+          { label: 'Direct', value: 'direct' },
+          { label: 'Popup', value: 'popup' },
         ]"
         variant="button"
         size="sm"

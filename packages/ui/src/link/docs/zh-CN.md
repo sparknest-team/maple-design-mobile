@@ -1,7 +1,5 @@
 # 链接
 
-### 介绍
-
 链接组件，用于页面跳转。
 
 ## 基础示例
@@ -15,19 +13,6 @@
 ## 外观与状态
 
 ### 链接尺寸与语义颜色
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `status` | 语义状态，可选值为 `default` `primary` `secondary` `tertiary` `info` `success` `warning` `danger` | 链接尺寸与语义颜色、链接模式、下划线 |
-| `href` | 原生 `href` 属性 | 链接模式、悬浮态底色 |
-| `icon` | 是否显示默认链接图标 | 链接尺寸与语义颜色 |
-| `loading` | 加载状态，加载时禁止导航和点击 | 链接尺寸与语义颜色 |
-| `target` | 原生 `target` 属性 | 链接模式 |
-| `rel` | 原生 `rel` 属性 | 链接模式 |
-<!-- demo-config-notes:end -->
 
 比较尺寸和语义颜色；导航目标、禁用拦截和加载反馈保留独立行为示例。
 
@@ -76,15 +61,6 @@
 ## 内容与展示
 
 ### 图标
-
-<!-- demo-config-notes:start -->
-#### 本组配置对照
-
-| 配置 | 作用 | 相关示例 |
-| --- | --- | --- |
-| `icon` | 是否显示默认链接图标 | 图标 |
-| `status` | 语义状态，可选值为 `default` `primary` `secondary` `tertiary` `info` `success` `warning` `danger` | 萤火虫配色 |
-<!-- demo-config-notes:end -->
 
 ```demo
 ../example/demos/icon.vue
@@ -147,7 +123,7 @@ primary、secondary、tertiary 链接使用与同状态 Button 的 text/outline 
 ## Types
 
 ```ts
-import type { LinkProps, LinkSize, LinkUnderline, LinkInstance } from '@maple-design/ui-vue'
+import { Link, type LinkProps, type LinkInstance } from '@maple-design/ui-vue'
 ```
 
 ## CSS Variables
