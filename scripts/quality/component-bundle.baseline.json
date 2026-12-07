@@ -101,8 +101,8 @@
   },
   {
     "name": "date",
-    "bytes": 302015,
-    "gzip": 96532
+    "bytes": 302063,
+    "gzip": 96528
   },
   {
     "name": "date-range",

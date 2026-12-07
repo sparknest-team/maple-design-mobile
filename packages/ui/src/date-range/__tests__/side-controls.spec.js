@@ -22,7 +22,7 @@ for (const presentation of ['picker', 'calendarPicker', 'calendar']) {
       expect(button.attributes('aria-pressed')).toBe('true')
       await summary.findAll('.mp-date-range-picker__summary')[0].trigger('click')
       expect(button.attributes('aria-pressed')).toBe('true')
-      expect(wrapper.get('.mp-date-range-picker__current').text()).toBe('')
+      expect(wrapper.get('.mp-date-range-picker__current').text()).toBe('选择日期')
       await button.trigger('click')
       expect(button.attributes('aria-pressed')).toBe('false')
       expect(wrapper.emitted('update:modelValue')).toBeUndefined()
