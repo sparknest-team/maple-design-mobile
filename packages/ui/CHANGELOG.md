@@ -1,5 +1,15 @@
 # @maple-design/ui-vue
 
+## 1.8.4
+
+### Patch Changes
+
+- [#98](https://github.com/sparknest-team/maple-design-mobile/pull/98) [`1ae67d0`](https://github.com/sparknest-team/maple-design-mobile/commit/1ae67d04c71181fb3b21c4aa557b9a0af26eb0e1) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Show both selected times on the date range footer button in part mode. In endpoint mode, show the active time on the footer button and only the dates in the endpoint headings. When viewing time wheels, the return button shows the corresponding dates.
+- Updated dependencies []:
+  - @maple-design/icons-vue@1.8.4
+  - @maple-design/shared-vue@1.8.4
+  - @maple-design/use-vue@1.8.4
+
 ## 1.8.3
 
 ### Patch Changes
