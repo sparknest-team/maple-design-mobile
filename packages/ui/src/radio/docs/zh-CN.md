@@ -206,7 +206,7 @@ Tab 进入已选项（没有已选项时进入第一个可用项）；方向键�
 | read-pretty | 独立阅读状态，显式 false 覆盖父级 | `boolean` | `false` |
 | clearable | 延迟编辑层清空操作，不改变原生取消选择 | `boolean` | `false` |
 | empty-value | 展示层显式清空输出，不控制原生取消勾选 | `string \| number \| boolean \| null \| (() => string \| number \| boolean \| null)` | `null` |
-| empty-values | 空值识别策略，字段优先于 FormItem 和 Form。[空值规则](/zh-CN/emptyValues/) | `readonly unknown[]` | `-` |
+| empty-values | 空值识别策略，字段优先于 FormItem 和 Form。[空值规则](/zh-CN/guide/empty-values/) | `readonly unknown[]` | `-` |
 | empty-text | 阅读空文案，显式空字符串有效 | `string` | `'-'` |
 | before-commit | 延迟编辑保存前守卫；返回布尔值、Promise 或通过 done 完成 | `(payload: { value: unknown; previousValue: unknown }, done: (allow?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => void \| boolean \| Promise<void \| boolean>` | `-` |
 | open | 受控编辑层开关，不是内部原生输入焦点 | `boolean` | `-` |

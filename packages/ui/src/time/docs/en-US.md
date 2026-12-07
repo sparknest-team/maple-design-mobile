@@ -152,7 +152,7 @@ Inherits the nearest `dir="ltr|rtl"`; direction changes do not modify time or co
 
 Form time **field** that opens `TimePicker` in a bottom popup. Interaction matches Select picker mode: Cancel discards the draft; Confirm writes `v-model`.
 
-For time ranges, use [`TimeRange`](/en-US/time-range). For panel-only, use [`TimePicker`](#timepicker). For time range panel, use [`TimeRangePicker`](/en-US/time-range/#timerangepicker).
+For time ranges, use [`TimeRange`](/en-US/components/time-range/). For panel-only, use [`TimePicker`](#timepicker). For time range panel, use [`TimeRangePicker`](/en-US/components/time-range/#timerangepicker).
 
 ### Default and controlled values
 
@@ -206,7 +206,7 @@ Use open-trigger-target to control pointer opening independently. In icon mode, 
 
 ### Intro
 
-Form field: [`Time`](/en-US/time). Time range field: [`TimeRange`](/en-US/time-range). Time range panel: [`TimeRangePicker`](/en-US/time-range/#timerangepicker).
+Form field: [`Time`](/en-US/components/time/). Time range field: [`TimeRange`](/en-US/components/time-range/). Time range panel: [`TimeRangePicker`](/en-US/components/time-range/#timerangepicker).
 
 ## TimePicker
 
@@ -332,7 +332,7 @@ Panels edit a draft and commit on confirmation. Cancellation or closing does not
 | `edit-mode` | Field editing mode, inherited from FormItem/Form when unset | `FieldEditMode`<br>`'direct' \| 'popup'` | Inherited, finally popup |
 | `empty-text` | Empty text in read-pretty mode | `string` | Inherited, finally '-' |
 | `empty-value` | Clear output or factory, independent of empty-value recognition | `TimeValue \| null \| (() => TimeValue \| null \| undefined)` | `undefined` |
-| `empty-values` | Empty-value recognition list, replaced rather than merged. [Empty value rules](/en-US/emptyValues/) | `readonly unknown[]` | Inherited/family default |
+| `empty-values` | Empty-value recognition list, replaced rather than merged. [Empty value rules](/en-US/guide/empty-values/) | `readonly unknown[]` | Inherited/family default |
 | `error` | Field error presentation, inherited when unset | `boolean` | Inherited, finally false |
 | `focus-color` | Color while focused | `string` | Theme default |
 | `format` | String parsing, display and output format; 12-hour defaults include a | `string` | From use12Hours |
@@ -463,7 +463,7 @@ export type TimeValue = string | number | Date
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](/en-US/theme-provider/).
+The following CSS variables support customization with [ThemeProvider](/en-US/components/theme-provider/).
 
 <!-- component-css-variables:start -->
 

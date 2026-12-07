@@ -118,7 +118,7 @@
 | default-value    | 非受控初始实际值，仅创建时读取；省略时使用 uncheckedValue    | string / number / boolean                                            | undefined |
 | clearable        | 弹出编辑时显示清空操作                                       | boolean                                                              | false     |
 | empty-value      | 清空后提交的值，可传值或工厂函数                             | SwitchValue \| null \| (() => SwitchValue \| null)                   | undefined |
-| empty-values | 空值识别列表；完整覆盖继承配置。[空值规则](/zh-CN/emptyValues/) | readonly unknown[] | 继承字段空值策略 |
+| empty-values | 空值识别列表；完整覆盖继承配置。[空值规则](/zh-CN/guide/empty-values/) | readonly unknown[] | 继承字段空值策略 |
 | empty-text | 阅读空文案；字段 > FormItem > Form | string | - |
 | edit-mode        | 编辑模式；未设置时继承 FormItem/Form，平台值域见编辑模式说明 | FieldEditMode<br>`'direct' \| 'popup'` | undefined |
 | read-pretty      | 纯阅读展示，独立于 readonly                                  | boolean                                                              | undefined |

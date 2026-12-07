@@ -175,7 +175,7 @@ Public focus/blur methods are callable from initial mount. Focus opens an editab
 | readonly | Whether readonly | `boolean` | `false` |
 | edit-mode | Editor mode; inherits FormItem/Form | `direct / popup` | `undefined` |
 | read-pretty | Reading presentation; inherits FormItem/Form | `boolean` | `undefined` |
-| empty-values | Empty-value recognition set; an explicit set replaces inherited values. [Empty value rules](/en-US/emptyValues/) | `readonly unknown[]` | Inherited component-family policy |
+| empty-values | Empty-value recognition set; an explicit set replaces inherited values. [Empty value rules](/en-US/guide/empty-values/) | `readonly unknown[]` | Inherited component-family policy |
 | empty-text | Empty reading text, inherited from FormItem/Form | `string` | `'-'` |
 | before-commit | Direct commit and deferred save approval: (payload, done, context) | `BeforeFieldCommit` | `undefined` |
 | open | Controlled editor visibility in deferred modes | `boolean` | `undefined` |

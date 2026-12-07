@@ -121,4 +121,4 @@ import '@maple-design/touch-emulator-vue'
 
 ## App / WebView 安全区
 
-参见 [SafeArea 安全区与 App 适配](/zh-CN/safe-area/)：四边覆盖、显式 0、嵌套消费、Teleport 宿主、键盘边界与真机验收。
+参见 [SafeArea 安全区与 App 适配](/zh-CN/components/safe-area/)：四边覆盖、显式 0、嵌套消费、Teleport 宿主、键盘边界与真机验收。

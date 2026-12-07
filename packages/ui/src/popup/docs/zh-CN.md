@@ -14,7 +14,7 @@
 
 ### 弹出位置
 
-通过 `safe-area-inset-left`、`safe-area-inset-right` 为左右两侧增加安全区留白，默认均为 `false`。宿主边距与嵌套容器的用法见 [SafeArea](/zh-CN/safe-area/)。
+通过 `safe-area-inset-left`、`safe-area-inset-right` 为左右两侧增加安全区留白，默认均为 `false`。宿主边距与嵌套容器的用法见 [SafeArea](/zh-CN/components/safe-area/)。
 
 ```demo
 ../example/demos/popup-position.vue

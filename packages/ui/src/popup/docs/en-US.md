@@ -14,7 +14,7 @@ Mobile modal surface entering from the top, bottom, left, right, or center. Popu
 
 ### Placement
 
-Use `safe-area-inset-left` and `safe-area-inset-right` to add safe-area padding on the sides. Both default to `false`. See [SafeArea](/en-US/safe-area/) for host insets and nested containers.
+Use `safe-area-inset-left` and `safe-area-inset-right` to add safe-area padding on the sides. Both default to `false`. See [SafeArea](/en-US/components/safe-area/) for host insets and nested containers.
 
 ```demo
 ../example/demos/popup-position.en-US.vue

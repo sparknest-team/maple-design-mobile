@@ -68,7 +68,7 @@ import { FloatingPanel, type FloatingPanelProps, type FloatingPanelInstance } fr
 
 ## CSS Variables
 
-以下为组件使用的 css 变量，可以使用 [ThemeProvider 组件](/zh-CN/theme-provider/) 进行样式定制。
+以下为组件使用的 css 变量，可以使用 [ThemeProvider 组件](/zh-CN/components/theme-provider/) 进行样式定制。
 
 <!-- component-css-variables:start -->
 

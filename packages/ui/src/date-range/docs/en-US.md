@@ -92,7 +92,7 @@ In `endpoint` mode, the top summary displays start and end values in separate ba
 - Detailed time uses 2 columns without seconds or 3 with seconds, with matching unit labels. Endpoint switching preserves the view and the other endpoint. Viewing or switching does not round or commit a time.
 - Date-only ranges hide the quick time Picker and view button.
 
-Form field: [`DateRange`](/en-US/date-range). Single date panel: [`DatePicker`](/en-US/date/#datepicker).
+Form field: [`DateRange`](/en-US/components/date-range/). Single date panel: [`DatePicker`](/en-US/components/date/#datepicker).
 
 ## Value model and text input
 
@@ -252,7 +252,7 @@ Use open-trigger-target to control pointer opening independently. In icon mode, 
 
 ### Shortcuts and calendar viewport
 
-DateRangePicker also supports shortcuts, preview-shortcut and picker-value/default-picker-value. Range viewports have two dates; shortcuts cannot change locked endpoints and previews do not commit. Events: update:picker-value, picker-value-change(value, dates, texts), select-shortcut(shortcut). See [Date](/en-US/date/#shortcuts-and-calendar-viewport) shortcuts. DateRange accepts these props and emits these events directly.
+DateRangePicker also supports shortcuts, preview-shortcut and picker-value/default-picker-value. Range viewports have two dates; shortcuts cannot change locked endpoints and previews do not commit. Events: update:picker-value, picker-value-change(value, dates, texts), select-shortcut(shortcut). See [Date](/en-US/components/date/#shortcuts-and-calendar-viewport) shortcuts. DateRange accepts these props and emits these events directly.
 
 ### Current endpoint selection
 
@@ -425,7 +425,7 @@ When FormItem's `for` explicitly targets one input, unnamed range endpoints use 
 | `edit-mode` | Field editing mode, inherited from FormItem/Form when unset | `FieldEditMode`<br>`'direct' \| 'popup'` | Inherited, finally popup |
 | `empty-text` | Empty text in read-pretty mode | `string` | Inherited, finally '-' |
 | `empty-value` | Value written on clear, or a function returning it. Defaults to `[]` when omitted | `(DateValue \| undefined)[] \| null \| (() => (DateValue \| undefined)[] \| null \| undefined)` | `undefined` |
-| `empty-values` | Empty-value recognition list, replaced rather than merged. [Empty value rules](/en-US/emptyValues/) | `readonly unknown[]` | Inherited/family default |
+| `empty-values` | Empty-value recognition list, replaced rather than merged. [Empty value rules](/en-US/guide/empty-values/) | `readonly unknown[]` | Inherited/family default |
 | `error` | Field error presentation, inherited when unset | `boolean` | Inherited, finally false |
 | `focus-color` | Color while focused | `string` | Theme default |
 | `format` | Display/text-input format; a function only formats without reverse text parsing | `string \| ((date: Date) => string)` | From precision/time settings |
@@ -515,7 +515,7 @@ import {
 
 ## CSS Variables
 
-This page lists the variables specific to the range field and panel. For shared calendar styles, see [Date CSS variables](/en-US/date/#css-variables).
+This page lists the variables specific to the range field and panel. For shared calendar styles, see [Date CSS variables](/en-US/components/date/#css-variables).
 
 <!-- component-css-variables:start -->
 

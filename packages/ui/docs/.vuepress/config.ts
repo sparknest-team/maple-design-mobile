@@ -1,9 +1,10 @@
+import { docPath } from './doc-path.mjs'
 import uiPackage from '../../package.json'
 import sharedPackage from '../../../shared/package.json'
 import usePackage from '../../../use/package.json'
 import iconPackage from '../../../icons/package.json'
 import { version as vueVersion } from 'vue'
-import { prepareDocsBuild } from '@sparknest/vuepress-plugins-vue/docs-build'
+import { prepareMapleDocs } from '../../scripts/prepare-docs.mjs'
 import { existsSync, readFileSync, realpathSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {
@@ -19,7 +20,7 @@ import { hopeTheme } from 'vuepress-theme-hope'
 import { createPage } from 'vuepress/core'
 import { defineDemoSite } from '@sparknest/vuepress-plugins-vue'
 
-if (process.argv.includes('build')) {prepareDocsBuild('maple', process.cwd(), 'public', 'site')}
+if (process.argv.includes('build')) {prepareMapleDocs('site')}
 
 const maple = await getMapleConfig(true)
 const docsVite = getDocumentationViteOptions(maple)
@@ -50,10 +51,9 @@ const sfcFs = {
   },
 }
 const locales = ['zh-CN', 'en-US'] as const
-const sectionDocs = maple.pc.sections.flatMap((section) => section.docs ?? [])
 const themeLocales = Object.fromEntries(
   locales.map((lang) => {
-    const link = (id: string) => '/' + lang + '/' + id + '/'
+    const link = (id: string) => docPath(lang, id)
     const sidebar: Record<string, { text: string; children: { text: string; link: string }[] }[]> = {}
     const navbar = maple.pc.sections.map((section) => {
       const groups: (typeof sidebar)[string] = []
@@ -64,16 +64,15 @@ const themeLocales = Object.fromEntries(
           groups.at(-1)?.children.push({ text: item.text[lang], link: link(item.doc) })
         }
       }
-      // Maple has flat page URLs. The components section is the sidebar fallback.
-      for (const prefix of section.docs ? section.docs.map(link) : ['/' + lang + '/']) {
-        sidebar[prefix] = groups
-      }
-      const paths = (section.docs ?? sectionDocs).map((id) => id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')
-      const match = section.docs ? '(?:' + paths + ')(?:/|$)' : '(?!(?:' + paths + ')(?:/|$))[^/]+'
+      const prefixes = section.docs ? section.docs.map(link) : ['/' + lang + '/components/']
+      for (const prefix of prefixes) sidebar[prefix] = groups
+      const match = section.docs
+        ? '^(?:' + prefixes.join('|') + ')$'
+        : '^/' + lang + '/components/'
       return {
         text: section.text[lang],
         link: link(section.entry),
-        activeMatch: '^/' + lang + '/' + match,
+        activeMatch: match,
       }
     })
     return [
@@ -103,7 +102,12 @@ export default defineDemoSite({
       logo,
       navbarLayout: { start: ['Brand'], center: ['Links'], end: ['MapleThemeMenu'] },
       locales: { '/': { navbar: themeLocales['/zh-CN/'].navbar, home: '/zh-CN/' }, ...themeLocales },
-      plugins: { activeHeaderLinks: false, git: false, icon: false, redirect: { switchLocale: false } },
+      plugins: {
+        activeHeaderLinks: false,
+        git: false,
+        icon: false,
+        redirect: { switchLocale: false },
+      },
       markdown: { include: true, highlighter: { type: 'prismjs', themes: { light: 'one-light', dark: 'one-dark' } } },
     },
     { custom: true },
@@ -116,7 +120,7 @@ export default defineDemoSite({
           app.pages.push(
             await createPage(app, {
               path: '/' + lang + '/',
-              frontmatter: { title: 'Maple Design Mobile', layout: 'Landing', sidebar: false, toc: false, lang },
+              frontmatter: { title: 'Home', layout: 'Landing', sidebar: false, toc: false, lang },
             }),
           )
         }
@@ -131,12 +135,12 @@ export default defineDemoSite({
         if (!match) {
           const supplement = /\/src\/([^/]+)\/docs\/([^/]+)\.md$/.exec(options.filePath)
           if (supplement) {
-            options.path = '/zh-CN/' + supplement[1] + '/' + supplement[2] + '/'
+            options.path = docPath('zh-CN', supplement[1]) + supplement[2] + '/'
           }
           return
         }
         const [, id, lang] = match
-        options.path = '/' + lang + '/' + id + '/'
+        options.path = docPath(lang, id)
         options.frontmatter = { ...options.frontmatter, lang }
       },
       extendsPage(page) {
@@ -151,9 +155,9 @@ export default defineDemoSite({
       extendsMarkdown(md) {
         // These subcomponents share their parent component's documentation page.
         const subcomponentPages = new Map([
-          ['/zh-CN/form-item/', '/zh-CN/form/#formitem-props'],
-          ['/en-US/form-item/', '/en-US/form/#formitem-props'],
-          ['/en-US/time-range-picker/', '/en-US/time-range/#timerangepicker-range-panel'],
+          ['/zh-CN/form-item/', '/zh-CN/components/form/#formitem-props'],
+          ['/en-US/form-item/', '/en-US/components/form/#formitem-props'],
+          ['/en-US/time-range-picker/', '/en-US/components/time-range/#timerangepicker-range-panel'],
         ])
         const normalize = md.normalizeLink.bind(md)
         md.normalizeLink = (href) => normalize(subcomponentPages.get(href) ?? href)

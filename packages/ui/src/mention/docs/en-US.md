@@ -111,7 +111,7 @@ Set loading explicitly to display feedback. Ordinary event return values do not 
 | edit-mode | Editing mode, inherited from FormItem and Form. In deferred editing, Enter or F2 opens the editor. Confirm commits the draft. Escape or Cancel discards it. | `'direct' \| 'popup'` | `'direct'` |
 | read-pretty | Independent read presentation; explicit false overrides the parent | `boolean` | `false` |
 | empty-value | Clear output; explicit null is submitted unchanged | `string \| null \| (() => string \| null)` | `''` |
-| empty-values | Empty-value recognition; field takes precedence over FormItem and Form. [Empty value rules](/en-US/emptyValues/) | `readonly unknown[]` | `-` |
+| empty-values | Empty-value recognition; field takes precedence over FormItem and Form. [Empty value rules](/en-US/guide/empty-values/) | `readonly unknown[]` | `-` |
 | empty-text | Read empty text; an explicit empty string is valid | `string` | `'-'` |
 | before-commit | Guard before saving a deferred edit; return a boolean or Promise, or complete via done | `(payload: { value: unknown; previousValue: unknown }, done: (allow?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => void \| boolean \| Promise<void \| boolean>` | `-` |
 | open | Controlled editor visibility, separate from native input focus | `boolean` | `-` |

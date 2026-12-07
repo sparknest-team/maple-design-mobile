@@ -201,9 +201,9 @@ test('documentation text uses readable foregrounds across all eight themes', { t
       await context.addInitScript((theme) => localStorage.setItem('MAPLE_V3_THEME', theme), theme)
       const page = await context.newPage()
       for (const [route, selector] of [
-        ['showcaseComponents', '.comparison-summary strong, .comparison-summary span, .comparison-more'],
+        ['showcase/components', '.comparison-summary strong, .comparison-summary span, .comparison-more'],
         ['showcase', '.showcase-hub__card h3, .showcase-hub__card p, .showcase-hub__card a'],
-        ['quickstart', '.maple-site-doc p code'],
+        ['guide/quickstart', '.maple-site-doc p code'],
       ]) {
         await page.goto(origin + '/zh-CN/' + route + '/')
         await page.locator(selector).first().waitFor()

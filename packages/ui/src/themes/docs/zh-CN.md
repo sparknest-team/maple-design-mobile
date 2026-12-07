@@ -1,6 +1,6 @@
 # 主题定制
 
-使用内置主题统一页面外观，再按需要覆盖少量 CSS 变量。主题控制配色、圆角和字体；设备边缘留白请使用 [SafeArea](/zh-CN/safe-area/)。
+使用内置主题统一页面外观，再按需要覆盖少量 CSS 变量。主题控制配色、圆角和字体；设备边缘留白请使用 [SafeArea](/zh-CN/components/safe-area/)。
 
 统一管理主题与 CSS 变量。包裹整个应用时是应用全局主题，包裹子树时是局部主题；两者使用相同的继承规则，不修改 html，也不会影响其他应用根节点。
 
@@ -153,7 +153,7 @@ const mode = ref('dark')
 
 RGB 通道通过 `rgb(var(--mp-primary-6))` 使用；颜色成品值和尺寸按组件变量表填写。字体入口为 `--mp-sys-font-family`，字体文件由应用自行提供。
 
-更多变量见 [Design Token 分层](/zh-CN/designTokens/) 和各组件文档底部的样式变量表；表单交互见 [Form](/zh-CN/form/)。
+更多变量见 [Design Token 分层](/zh-CN/guide/design-tokens/) 和各组件文档底部的样式变量表；表单交互见 [Form](/zh-CN/components/form/)。
 
 ## 安装与默认值
 

@@ -2,7 +2,7 @@
 
 Highlight a number or a group of numbers with an optional description.
 
-Use the standalone [Countdown](/en-US/countdown/) component for timers. You can also embed [CountTo](/en-US/count-to/) as the value.
+Use the standalone [Countdown](/en-US/components/countdown/) component for timers. You can also embed [CountTo](/en-US/components/count-to/) as the value.
 
 ## Basic examples
 
@@ -49,7 +49,7 @@ Duration is finite nonnegative milliseconds. Zero reaches the target on the next
 
 ### Countdown
 
-When `value` is omitted, the default slot can embed [Countdown](/en-US/countdown/).
+When `value` is omitted, the default slot can embed [Countdown](/en-US/components/countdown/).
 
 ```demo
 ../example/demos/countdown.en-US.vue
@@ -121,7 +121,7 @@ import { Statistic, type StatisticProps, type StatisticInstance } from '@maple-d
 
 ## CSS Variables
 
-Customize these CSS variables through [ThemeProvider](/en-US/theme-provider/).
+Customize these CSS variables through [ThemeProvider](/en-US/components/theme-provider/).
 
 <!-- component-css-variables:start -->
 

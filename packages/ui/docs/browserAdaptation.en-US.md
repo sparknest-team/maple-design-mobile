@@ -122,4 +122,4 @@ import '@maple-design/touch-emulator-vue'
 
 ## App / WebView safe area
 
-See [SafeArea and App Integration](/en-US/safe-area/) for native overrides, explicit zero, consumption boundaries, portals and keyboard limitations.
+See [SafeArea and App Integration](/en-US/components/safe-area/) for native overrides, explicit zero, consumption boundaries, portals and keyboard limitations.

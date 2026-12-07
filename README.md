@@ -1,6 +1,6 @@
 # Maple Design Mobile
 
-Maple Design Mobile is a mobile component library built with Vue 3, TypeScript and Less, maintained by 孟帅 and 吴甲明. It is the mobile counterpart to [Cedar Design Web](https://cedar.show), sharing component API conventions, interaction semantics and design tokens.
+Maple Design Mobile is a mobile component library built with Vue 3, TypeScript and Less, maintained by 孟帅 and 吴甲明. It is the mobile counterpart to [Cedar Design Web](https://cedar.show/vue/en-US/), sharing component API conventions, interaction semantics and design tokens.
 
 ## Features
 
@@ -14,7 +14,7 @@ Maple Design Mobile is a mobile component library built with Vue 3, TypeScript a
 
 ## Cedar × Maple
 
-Use [Cedar Design Web](https://cedar.show) for desktop applications and [Maple Design Mobile](https://maple.show) for mobile applications. Shared API conventions and semantic tokens carry familiar patterns across platforms, while each library adapts its layout and interactions to its platform.
+Use [Cedar Design Web](https://cedar.show/vue/en-US/) for desktop applications and [Maple Design Mobile](https://maple.show/vue/en-US/) for mobile applications. Shared API conventions and semantic tokens carry familiar patterns across platforms, while each library adapts its layout and interactions to its platform.
 
 ## Installation
 

@@ -41,7 +41,7 @@
 
 </details>
 
-Input 自身提供以下变量；容器外观相关变量请参考 [FieldDecorator](/zh-CN/field-decorator/)。
+Input 自身提供以下变量；容器外观相关变量请参考 [FieldDecorator](/zh-CN/components/field-decorator/)。
 
 公开类型 / Public types: `InputEmits`, `InputSlots`, `InputExpose`, `InputGroupSlots`, `InputPasswordEmits`, `InputPasswordSlots`, `InputPasswordExpose`.
 
@@ -250,10 +250,10 @@ InputPassword 透传 Input 的全部属性、事件和插槽。`open` 仅控制�
 | `popup-container` | 延迟编辑层挂载目标；false 原地渲染 | `PopupContainer` | `undefined` |
 | `loading` | 手动加载展示；保持可编辑 | `boolean` | `false` |
 | `loading-mode` | 加载指示器样式。default 显示指示器，line 在底部显示进度线。 需要禁止编辑时单独设置。 | `default / line` | `default` |
-| `empty-values` | 判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/zh-CN/emptyValues/) | `readonly unknown[]` | 继承 |
+| `empty-values` | 判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/zh-CN/guide/empty-values/) | `readonly unknown[]` | 继承 |
 | `empty-text` | 纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。 | `string` | `'-'` |
 
-校验规则配置在 `mp-form-item` 上，详见 [Form 组件](/zh-CN/form/)。
+校验规则配置在 `mp-form-item` 上，详见 [Form 组件](/zh-CN/components/form/)。
 
 `size / disabled / readonly` 按子项 → InputGroup → FormItem/Form → 库默认值继承，五种尺寸均完整支持。`hint` 默认关闭，可显式开启；有外置标签时关闭。`name / id / aria-* / data-*` 直接透传原生 input；`class / style` 留在外壳。原生属性 不能覆盖受控值、类型、禁用、只读和长度策略。
 

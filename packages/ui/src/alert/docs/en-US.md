@@ -151,7 +151,7 @@ import type { AlertInstance, AlertProps, AlertStatus, AlertVariant } from 'ui'
 
 ## CSS Variables
 
-See `--mp-alert-*` variables under `:root` in `style/token.less`. All use the `--mp-alert-` prefix and support customization through [ThemeProvider](/en-US/theme-provider/).
+See `--mp-alert-*` variables under `:root` in `style/token.less`. All use the `--mp-alert-` prefix and support customization through [ThemeProvider](/en-US/components/theme-provider/).
 
 <!-- component-css-variables:start -->
 
