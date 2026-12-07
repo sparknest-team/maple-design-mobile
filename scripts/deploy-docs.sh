@@ -22,12 +22,15 @@ if [[ "$DOCS_KEY" != /* ]]; then
   exit 1
 fi
 
+if [[ "$DOCS_KEY" == *' '* ]]; then
+  printf '错误：DOCS_KEY 私钥路径不能含空格。\n' >&2
+  exit 1
+fi
+
 pnpm build:doc
 
 docs_source=${DOCS_SOURCE:-packages/ui/site}
-# rsync 将 -e 的值拆成参数，成对的单引号表示路径中的字面单引号。
-ssh_key=${DOCS_KEY//\'/\'\'}
-rsync_options=(-az --delete -s -e "ssh -i '$ssh_key' -o StrictHostKeyChecking=accept-new")
+rsync_options=(-az --delete -e "ssh -i $DOCS_KEY -o StrictHostKeyChecking=accept-new")
 if [[ "${DRY_RUN:-0}" == 1 ]]; then
   rsync_options+=(-n)
 fi
