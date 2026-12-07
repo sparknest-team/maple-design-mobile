@@ -62,11 +62,15 @@ function initialProjects() {
 }
 
 function projectError(project) {
-  if (!project.name?.trim() || !project.owner?.trim()) return 'Enter a project name and an owner.'
-  if (!Number.isFinite(Number(project.budget)) || Number(project.budget) < 0)
+  if (!project.name?.trim() || !project.owner?.trim()) {
+    return 'Enter a project name and an owner.'
+  }
+  if (!Number.isFinite(Number(project.budget)) || Number(project.budget) < 0) {
     return 'Budget must be a non-negative amount.'
-  if (project.startDate && project.dueDate && project.startDate > project.dueDate)
+  }
+  if (project.startDate && project.dueDate && project.startDate > project.dueDate) {
     return 'The due date cannot precede the start date.'
+  }
   return ''
 }
 
@@ -121,7 +125,9 @@ function record(project, text) {
 }
 
 function saveProject(payload, id) {
-  if (projectError(payload)) return null
+  if (projectError(payload)) {
+    return null
+  }
   const fields = {
     name: payload.name.trim(),
     owner: payload.owner.trim(),
@@ -133,7 +139,9 @@ function saveProject(payload, id) {
     dueDate: payload.dueDate || '',
   }
   let row = rows.value.find((item) => item.key === id)
-  if (id && !row) return null
+  if (id && !row) {
+    return null
+  }
   if (row) {
     Object.assign(row, fields)
     record(row.key, `Updated project: ${row.name}`)
@@ -272,7 +280,9 @@ function create({ errors } = {}) {
     return null
   }
   const row = saveProject(draft.value, editingKey.value)
-  if (!row) return null
+  if (!row) {
+    return null
+  }
   const editing = Boolean(editingKey.value)
   createOpen.value = false
   clear()
