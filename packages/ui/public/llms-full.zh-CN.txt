@@ -36381,7 +36381,7 @@ Document: llms/zh-CN/mcp.md
 
 # MCP 接入
 
-**接入预览。** Maple MCP 的公开地址正在准备中。下文按预期接口说明接入步骤、工具名和参数，上线时会按实际服务核对。部署后，使用 Maple Vue 专用地址 `https://maple.show/vue/mcp`，传输方式选择 **Streamable HTTP**。现在可查阅[中文文档索引](llms.zh-CN.txt)和[移动端最佳实践](zh-CN/practices)。
+**Maple Vue MCP 已上线。** 使用 `https://maple.show/vue/mcp` 接入，传输方式选择 **Streamable HTTP**。也可查阅[中文文档索引](llms.zh-CN.txt)和[移动端最佳实践](zh-CN/practices)。
 
 ## 配置客户端
 
