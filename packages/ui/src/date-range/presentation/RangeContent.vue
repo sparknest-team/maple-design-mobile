@@ -24,7 +24,7 @@
         <span :class="n('summary-date')">{{ summaryDisplays[index].date }}</span>
       </template>
       <template v-if="showTime" #detail="{ index }">
-        <span :class="n('summary-time')">{{ summaryDisplays[index].time || '—' }}</span>
+        <span v-if="summaryDisplays[index].time" :class="n('summary-time')">{{ summaryDisplays[index].time }}</span>
       </template>
     </RangeEndpointSwitch>
 
