@@ -1,6 +1,6 @@
 # MCP 接入
 
-**接入预览。** Maple MCP 的公开地址正在准备中。下文按预期接口说明接入步骤、工具名和参数，上线时会按实际服务核对。地址公布后，将 `<MAPLE_MCP_URL>` 替换为完整地址，传输方式选择 **Streamable HTTP**。现在可查阅[中文文档索引](/llms.zh-CN.txt)和[移动端最佳实践](/zh-CN/showcasePractices/)。
+**接入预览。** Maple MCP 的公开地址正在准备中。下文按预期接口说明接入步骤、工具名和参数，上线时会按实际服务核对。部署后，使用 Maple Vue 专用地址 `https://maple.show/vue/mcp`，传输方式选择 **Streamable HTTP**。现在可查阅[中文文档索引](/llms.zh-CN.txt)和[移动端最佳实践](/zh-CN/showcasePractices/)。
 
 ## 配置客户端
 
@@ -9,7 +9,7 @@
 ```json
 {
   "mcpServers": {
-    "maple-vue": { "url": "<MAPLE_MCP_URL>" }
+    "maple-vue": { "url": "https://maple.show/vue/mcp" }
   }
 }
 ```
@@ -19,7 +19,7 @@
 ```json
 {
   "servers": {
-    "maple-vue": { "type": "http", "url": "<MAPLE_MCP_URL>" }
+    "maple-vue": { "type": "http", "url": "https://maple.show/vue/mcp" }
   }
 }
 ```
@@ -49,6 +49,6 @@
 
 ## 验证连接与版本
 
-- **工具列表为空，或客户端收到 HTML**：检查客户端使用的是远程 HTTP 类型，并已将占位符替换为公布的 MCP 地址。正确接入后可以看到上述六个工具。
+- **工具列表为空，或客户端收到 HTML**：检查客户端使用的是远程 HTTP 类型，且地址为 `https://maple.show/vue/mcp`。正确接入后可以看到上述六个工具。
 - **版本不可用**：调用 `list_versions`。只有已生成并同步的发布快照可供查询；缺失版本会返回错误。
 - **刚修改的示例仍显示旧代码**：官网按发布版本读取。新版发布并同步后，使用新版本号再次查询。

@@ -36720,7 +36720,7 @@ Document: llms/en-US/mcp.md
 
 # MCP setup
 
-**Setup preview.** The public Maple MCP endpoint is being prepared. The steps, tool names and parameters below describe the intended interface and will be checked against the deployed service. Once the URL is published, replace `<MAPLE_MCP_URL>` with it and select **Streamable HTTP**. Until then, see the [English documentation index](llms.en-US.txt) and [mobile business scenarios](llms/en-US/showcasePractices.md).
+**Setup preview.** The public Maple MCP endpoint is being prepared. The steps, tool names and parameters below describe the intended interface and will be checked against the deployed service. Once deployed, use the Maple Vue endpoint `https://maple.show/vue/mcp` and select **Streamable HTTP**. Until then, see the [English documentation index](llms.en-US.txt) and [mobile business scenarios](llms/en-US/showcasePractices.md).
 
 ## Configure your client
 
@@ -36729,7 +36729,7 @@ Document: llms/en-US/mcp.md
 ```json
 {
   "mcpServers": {
-    "maple-vue": { "url": "<MAPLE_MCP_URL>" }
+    "maple-vue": { "url": "https://maple.show/vue/mcp" }
   }
 }
 ```
@@ -36739,7 +36739,7 @@ Document: llms/en-US/mcp.md
 ```json
 {
   "servers": {
-    "maple-vue": { "type": "http", "url": "<MAPLE_MCP_URL>" }
+    "maple-vue": { "type": "http", "url": "https://maple.show/vue/mcp" }
   }
 }
 ```
@@ -36769,7 +36769,7 @@ Practice tools use authored pages in the requested release and language. Pass `l
 
 ## Verify the connection and version
 
-- **No tools or an HTML response**: Check that the client uses remote HTTP and replace the placeholder with the published endpoint. A connected client lists the six tools above.
+- **No tools or an HTML response**: Check that the client uses remote HTTP and connects to `https://maple.show/vue/mcp`. A connected client lists the six tools above.
 - **Unavailable version**: Call `list_versions`. A missing snapshot returns an error.
 - **A recently edited demo still shows old code**: Query the new release after publication and sync.
 
