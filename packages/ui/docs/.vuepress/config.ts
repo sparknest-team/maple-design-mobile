@@ -65,7 +65,9 @@ const themeLocales = Object.fromEntries(
         }
       }
       const prefixes = section.docs ? section.docs.map(link) : ['/' + lang + '/components/']
-      for (const prefix of prefixes) sidebar[prefix] = groups
+      for (const prefix of prefixes) {
+        sidebar[prefix] = groups
+      }
       const match = section.docs
         ? '^(?:' + prefixes.join('|') + ')$'
         : '^/' + lang + '/components/'

@@ -1,0 +1,12 @@
+{
+  "name": "@maple-design/local-mcp-vue",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test server.test.mjs http.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "zod": "^3.25.76"
+  }
+}

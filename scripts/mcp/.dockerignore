@@ -1,0 +1,10 @@
+**
+!package.json
+!package-lock.json
+!serve.mjs
+!http.mjs
+!practices.mjs
+!catalog.mjs
+!tools.mjs
+!snapshots.mjs
+!verify-http.mjs
