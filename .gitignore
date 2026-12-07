@@ -33,3 +33,4 @@ packages/ui/public/llms-full.txt
 
 packages/ui/docs/.vuepress/.temp*/
 packages/ui/docs/.vuepress/.cache*/
+deploy-docs.env
