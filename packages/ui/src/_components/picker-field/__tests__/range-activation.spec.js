@@ -25,9 +25,9 @@ describe('Maple range field activation', () => {
       expect(wrapper.get('[role="dialog"]').isVisible()).toBe(true)
       if (name === 'date-range') {
         expect(wrapper.find('.mp-date-range-picker__summaries').exists()).toBe(true)
-        expect(wrapper.get('.mp-temporal-current__value').text()).toContain(value[0])
+        expect(wrapper.get('.mp-date-range-picker__summary[aria-pressed="true"]').text()).toContain(value[0])
         await wrapper.findAll('.mp-date-range-picker__summary')[1].trigger('click')
-        expect(wrapper.get('.mp-temporal-current__value').text()).toContain(value[1])
+        expect(wrapper.get('.mp-date-range-picker__summary[aria-pressed="true"]').text()).toContain(value[1])
       } else {
         expect(wrapper.findAll('[role="listbox"]')).toHaveLength(4)
         await wrapper.findAll('[role="listbox"]')[2].get('[aria-selected="true"]').trigger('pointerdown')

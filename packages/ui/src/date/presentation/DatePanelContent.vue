@@ -91,10 +91,10 @@ const period = computed(() =>
   props.options.type === 'week' || props.options.type === 'quarter' ? props.options.type : undefined,
 )
 const rendersRangeContent = computed(() => !period.value && props.range && !props.options.range && rangeRenderer)
+const feedbackHosted = useEditorFeedback(() => props.orderError)
 const inlineOrderError = computed(() =>
-  rendersRangeContent.value && props.options.showTime ? props.orderError : undefined,
+  !feedbackHosted && rendersRangeContent.value && props.options.showTime ? props.orderError : undefined,
 )
-const feedbackHosted = useEditorFeedback(() => (inlineOrderError.value ? undefined : props.orderError))
 const { n } = createNamespace('date-picker')
 const slots = useSlots()
 const forwardedSlots = computed(() => Object.keys(slots).filter((name) => name !== 'actions'))
