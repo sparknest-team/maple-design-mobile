@@ -234,7 +234,7 @@ before-* 等待期间显示加载反馈并标记 aria-busy；拒绝或失败后�
 | show-download-button | `boolean` | `false` | 显示下载按钮；禁用时不可操作 |
 | elevation | `boolean \| number` | `false` | 上传入口的阴影层级 |
 | ripple | `boolean` | `true` | 启用上传入口的涟漪效果 |
-| `empty-values` | `readonly unknown[]` | 继承 | 判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/zh-CN/emptyValues/) |
+| `empty-values` | `readonly unknown[]` | 继承 | 判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/zh-CN/guide/empty-values/) |
 | `empty-text` | `string` | `'-'` | 纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。 |
 
 UploadFileItem 的 uid、status、percent 必填，name/size/type/file/url/thumbnailUrl/fit/response/error 可选。status为ready/reading/uploading/success/error/canceled/removed。

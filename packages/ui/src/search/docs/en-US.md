@@ -142,7 +142,7 @@ Popup input immediately updates v-model. cancel ends the history interface; busi
 | `blur-color` | Unfocused hint color | `string` | `undefined` |
 | `error` | Error state; inherits FormItem | `boolean` | `undefined` |
 | `empty-value` | Clear output; omission uses an empty string, null or a factory is supported | `string \| null \| (() => string \| null)` | `undefined` |
-| `empty-values` | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](/en-US/emptyValues/) | `readonly unknown[]` | Inherited |
+| `empty-values` | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](/en-US/guide/empty-values/) | `readonly unknown[]` | Inherited |
 | `empty-text` | Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid. | `string` | `'-'` |
 
 ### Search Events

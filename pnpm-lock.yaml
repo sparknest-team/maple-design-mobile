@@ -79,9 +79,6 @@ patchedDependencies:
   '@sparknest/ui-build-vue@1.8.2':
     hash: 443b132720bd7125243032d6b06062ae5a05b29c71ac596a381ac856cb408da3
     path: patches/ui-build-js-target.patch
-  '@sparknest/vuepress-plugins-vue@1.8.2':
-    hash: 7fb4cfb726f9567fe5c9a1d4b50c59837d4c65581ef1eb34d1105719d9ebb994
-    path: patches/ui-docs-authored-check.patch
   '@vuepress/bundler-vite@2.0.0-rc.32':
     hash: 4fea65f3611ce57376a2064118cc8139b771a5d9ad7a45c43de9bec99ea9ea5d
     path: patches/vuepress-bundler-vite-main-entry.patch
@@ -115,8 +112,8 @@ importers:
         specifier: 1.8.3
         version: 1.8.3(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.22.4)(typescript@7.1.0-beta)(vue@3.5.46(typescript@7.1.0-beta))(yaml@2.9.1)
       '@sparknest/vuepress-plugins-vue':
-        specifier: 1.8.2
-        version: 1.8.2(patch_hash=7fb4cfb726f9567fe5c9a1d4b50c59837d4c65581ef1eb34d1105719d9ebb994)(635a4abfc4a680942b7a9b0f43c451eb)
+        specifier: 1.9.0
+        version: 1.9.0(635a4abfc4a680942b7a9b0f43c451eb)
       '@vue/compiler-sfc':
         specifier: 'catalog:'
         version: 3.5.46
@@ -454,8 +451,8 @@ importers:
         specifier: ^1.8.2
         version: 1.8.2(vue@3.5.46(typescript@7.1.0-beta))
       '@sparknest/vuepress-plugins-vue':
-        specifier: ^1.8.2
-        version: 1.8.2(patch_hash=7fb4cfb726f9567fe5c9a1d4b50c59837d4c65581ef1eb34d1105719d9ebb994)(635a4abfc4a680942b7a9b0f43c451eb)
+        specifier: ^1.9.0
+        version: 1.9.0(635a4abfc4a680942b7a9b0f43c451eb)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
@@ -2646,8 +2643,8 @@ packages:
     resolution: {integrity: sha512-6K8Vnp9XApzMEE+OZBB4zKbQtbA5CssuCqzKaC+4QWJHkkADNloMU5N65gWvHNMOPbTD7etdmexfiQEKAPNGaw==}
     engines: {node: '>=20'}
 
-  '@sparknest/vuepress-plugins-vue@1.8.2':
-    resolution: {integrity: sha512-cWGqXyLBL/7c13RX9qEVlc4uX+z81quTytdxenGJmeQbHSJjPjJ/jkPclISFtGVX4oNurPOxjnOu/wefDk6B6w==}
+  '@sparknest/vuepress-plugins-vue@1.9.0':
+    resolution: {integrity: sha512-CaAtvMl+KnHEXDl8usfachnfRXpEG1gRC8uEtexcBzf/0E9QMVygKh4uzyvDvgyY9CBkVUPCgj/VTVTGDTQaTg==}
     hasBin: true
     peerDependencies:
       vue: ^3.5.46
@@ -8742,7 +8739,7 @@ snapshots:
     dependencies:
       svgo: 4.1.0
 
-  '@sparknest/vuepress-plugins-vue@1.8.2(patch_hash=7fb4cfb726f9567fe5c9a1d4b50c59837d4c65581ef1eb34d1105719d9ebb994)(635a4abfc4a680942b7a9b0f43c451eb)':
+  '@sparknest/vuepress-plugins-vue@1.9.0(635a4abfc4a680942b7a9b0f43c451eb)':
     dependencies:
       '@mdit-vue/shared': 4.0.0
       '@vuepress/core': 2.0.0-rc.32(@types/markdown-it@14.2.0)(@vue/compiler-sfc@3.5.46)(esbuild@0.28.2)(rolldown@1.3.3)(rollup@4.68.4)(typescript@7.1.0-beta)(vite@8.3.8(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.22.4)(yaml@2.9.1))
@@ -9590,12 +9587,6 @@ snapshots:
       '@vue/compiler-ssr': 3.2.47
       '@vue/shared': 3.2.47
       vue: 3.2.47
-
-  '@vue/server-renderer@3.2.47(vue@3.5.46(typescript@7.1.0-beta))':
-    dependencies:
-      '@vue/compiler-ssr': 3.2.47
-      '@vue/shared': 3.2.47
-      vue: 3.5.46(typescript@7.1.0-beta)
 
   '@vue/server-renderer@3.3.13(vue@3.3.13(typescript@7.1.0-beta))':
     dependencies:

@@ -1,6 +1,6 @@
 # Import on demand
 
-This page covers automatic, manual and full imports, plus icons, directives, function APIs, types and styles. Start with [Quick start](/en-US/quickstart/) if you have not installed the library.
+This page covers automatic, manual and full imports, plus icons, directives, function APIs, types and styles. Start with [Quick start](/en-US/guide/quickstart/) if you have not installed the library.
 
 ## Automatic On-Demand Imports (Recommended)
 

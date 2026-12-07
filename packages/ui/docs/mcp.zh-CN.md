@@ -1,6 +1,6 @@
 # MCP 接入
 
-**接入预览。** Maple MCP 的公开地址正在准备中。下文按预期接口说明接入步骤、工具名和参数，上线时会按实际服务核对。部署后，使用 Maple Vue 专用地址 `https://maple.show/vue/mcp`，传输方式选择 **Streamable HTTP**。现在可查阅[中文文档索引](/llms.zh-CN.txt)和[移动端最佳实践](/zh-CN/showcasePractices/)。
+**接入预览。** Maple MCP 的公开地址正在准备中。下文按预期接口说明接入步骤、工具名和参数，上线时会按实际服务核对。部署后，使用 Maple Vue 专用地址 `https://maple.show/vue/mcp`，传输方式选择 **Streamable HTTP**。现在可查阅[中文文档索引](/llms.zh-CN.txt)和[移动端最佳实践](/zh-CN/practices/)。
 
 ## 配置客户端
 
@@ -45,7 +45,7 @@
 
 除版本列表外，其余工具使用相同的 `version` 和 `locale`。语言默认为 `zh-CN`，英文指定 `en-US`。版本随查询结果返回；附带的官网页面链接用于浏览当前站点。
 
-场景工具只返回该发布版本实际收录的实践；包含英文实践的版本可传 `locale: "en-US"` 查询六个业务场景，并复制完整的英文 Vue 示例。项目指引示例见 [AI 快速开始](/zh-CN/ai/)。
+场景工具只返回该发布版本实际收录的实践；包含英文实践的版本可传 `locale: "en-US"` 查询六个业务场景，并复制完整的英文 Vue 示例。项目指引示例见 [AI 快速开始](/zh-CN/guide/ai/)。
 
 ## 验证连接与版本
 

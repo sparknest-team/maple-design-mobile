@@ -22,7 +22,7 @@ for (const mode of ['Light', 'Dark']) {
     }, `firefly${mode}Theme`)
     const page = await context.newPage()
     try {
-      await page.goto(origin + '/zh-CN/tooltip/')
+      await page.goto(origin + '/zh-CN/components/tooltip/')
       await page.getByRole('combobox', { name: 'placementValue', exact: true }).click()
       const dropdown = page.locator('.mp-select-dropdown').filter({ visible: true })
       await dropdown.waitFor()
@@ -49,7 +49,7 @@ for (const mode of ['Light', 'Dark']) {
 test('Input menu recovers a stale route chunk after a preview rebuild', async () => {
   const page = await browser.newPage({ viewport: { width: 430, height: 900 } })
   try {
-    await page.goto(origin + '/zh-CN/tooltip/')
+    await page.goto(origin + '/zh-CN/components/tooltip/')
     await page.getByRole('combobox', { name: 'placementValue', exact: true }).waitFor()
     const toggle = page.getByRole('button', { name: '文档目录', exact: true })
     if (await toggle.isVisible()) {
@@ -67,7 +67,7 @@ test('Input menu recovers a stale route chunk after a preview rebuild', async ()
       }
     })
     await page.getByRole('link', { name: /^Input 输入框/ }).click()
-    await page.waitForURL('**/zh-CN/input/')
+    await page.waitForURL('**/zh-CN/components/input/')
     await page.getByRole('heading', { name: '输入框', exact: true }).waitFor()
     assert.ok(failed)
     assert.ok(requests.filter((url) => url === failed).length >= 2)

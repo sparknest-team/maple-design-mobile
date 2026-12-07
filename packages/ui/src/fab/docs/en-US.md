@@ -148,7 +148,7 @@ import { Fab, type FabProps, type FabInstance } from '@maple-design/ui-vue'
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](/en-US/theme-provider/).
+The following CSS variables support customization with [ThemeProvider](/en-US/components/theme-provider/).
 
 <!-- component-css-variables:start -->
 

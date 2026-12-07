@@ -82,7 +82,7 @@
 - 详细时间不含秒时 2 列，含秒时 3 列，列名保持统一。切换端点保留当前视图和另一端的值，切换视图不会自动取整时间或提交值。
 - 纯日期范围不显示快捷时间和视图切换按钮。
 
-表单字段：[`DateRange`](/zh-CN/date-range)。单日期面板：[`DatePicker`](/zh-CN/date/#datepicker)。
+表单字段：[`DateRange`](/zh-CN/components/date-range/)。单日期面板：[`DatePicker`](/zh-CN/components/date/#datepicker)。
 
 ## 值模型与输入
 
@@ -225,7 +225,7 @@ Picker 滚轮打开时会为缺失的端点建立候选草稿，摘要同步显�
 
 ### 快捷选项与日历视口
 
-DateRangePicker 同样支持 shortcuts、preview-shortcut、picker-value/default-picker-value。范围视口包含两个日期，锁定端点不能被快捷项改变；预览不提交。事件为 update:picker-value、picker-value-change(value, dates, texts)、select-shortcut(shortcut)。详见 [Date 日期](/zh-CN/date/#快捷选项与日历视口) 的快捷选项示例；DateRange 字段直接接收这些属性并发出相应事件。
+DateRangePicker 同样支持 shortcuts、preview-shortcut、picker-value/default-picker-value。范围视口包含两个日期，锁定端点不能被快捷项改变；预览不提交。事件为 update:picker-value、picker-value-change(value, dates, texts)、select-shortcut(shortcut)。详见 [Date 日期](/zh-CN/components/date/#快捷选项与日历视口) 的快捷选项示例；DateRange 字段直接接收这些属性并发出相应事件。
 
 ### 当前端点选择
 
@@ -428,7 +428,7 @@ direct 日期字段默认使用日历面板，也可通过 `panel-type="picker"`
 | `edit-mode` | 字段编辑模式；未设时继承 FormItem/Form | `FieldEditMode`<br>`'direct' \| 'popup'` | 继承，最终 popup |
 | `empty-text` | 纯阅读模式的空内容文字 | `string` | 继承，最终 '-' |
 | `empty-value` | 清空后写入的值，可用函数返回。省略时写入 `[]` | `(DateValue \| undefined)[] \| null \| (() => (DateValue \| undefined)[] \| null \| undefined)` | `undefined` |
-| `empty-values` | 空值识别列表，覆盖而不合并。[空值规则](/zh-CN/emptyValues/) | `readonly unknown[]` | 继承/组件族默认 |
+| `empty-values` | 空值识别列表，覆盖而不合并。[空值规则](/zh-CN/guide/empty-values/) | `readonly unknown[]` | 继承/组件族默认 |
 | `error` | 字段错误展示；未设时继承 | `boolean` | 继承，最终 false |
 | `focus-color` | 聚焦时的颜色 | `string` | 主题缺省 |
 | `format` | 显示与手输格式；函数只展示，无反向手输解析 | `string \| ((date: Date) => string)` | 按精度/时间配置 |
@@ -518,7 +518,7 @@ import {
 
 ## CSS Variables
 
-本页列出范围字段和范围面板的专用变量。日历行高、选中颜色和今天标记等共用样式见 [Date 的 CSS 变量](/zh-CN/date/#css-variables)。
+本页列出范围字段和范围面板的专用变量。日历行高、选中颜色和今天标记等共用样式见 [Date 的 CSS 变量](/zh-CN/components/date/#css-variables)。
 
 <!-- component-css-variables:start -->
 

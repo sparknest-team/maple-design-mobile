@@ -34,12 +34,11 @@ export default defineConfig({
         text: { 'zh-CN': '开始使用', 'en-US': 'Getting started' },
         entry: 'quickstart',
         docs: [
-          'updates',
+          'changelog',
           'home',
           'quickstart',
           'platform',
           'importOnDemand',
-          'componentReuse',
           'defaultsCustomization',
           'controlledUncontrolled',
           'emptyValues',
@@ -116,14 +115,6 @@ export default defineConfig({
           'en-US': 'Import On Demand',
         },
         doc: 'importOnDemand',
-        type: 3,
-      },
-      {
-        text: {
-          'zh-CN': '跨端复用标记说明',
-          'en-US': 'Cross-platform reuse guide',
-        },
-        doc: 'componentReuse',
         type: 3,
       },
       {
@@ -311,7 +302,7 @@ export default defineConfig({
           'zh-CN': '变更记录',
           'en-US': 'Changelog',
         },
-        doc: 'updates',
+        doc: 'changelog',
         type: 3,
       },
       {

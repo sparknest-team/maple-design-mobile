@@ -263,7 +263,7 @@ A standalone embeddable time-range panel. In paired mode, the captions show both
 
 - Defaults to column wheels: hour/minute/second
 
-Form field: [`TimeRange`](/en-US/time-range). Single time panel: [`TimePicker`](/en-US/time/#timepicker).
+Form field: [`TimeRange`](/en-US/components/time-range/). Single time panel: [`TimePicker`](/en-US/components/time/#timepicker).
 
 ### Basic usage
 
@@ -389,7 +389,7 @@ When FormItem's `for` explicitly targets one input, unnamed range endpoints use 
 | `edit-mode` | Field editing mode, inherited from FormItem/Form when unset | `FieldEditMode`<br>`'direct' \| 'popup'` | Inherited, finally popup |
 | `empty-text` | Empty text in read-pretty mode | `string` | Inherited, finally '-' |
 | `empty-value` | Clear output or factory, independent of empty-value recognition | `TimeValue[] \| null \| (() => TimeValue[] \| null \| undefined)` | `undefined` |
-| `empty-values` | Empty-value recognition list, replaced rather than merged. [Empty value rules](/en-US/emptyValues/) | `readonly unknown[]` | Inherited/family default |
+| `empty-values` | Empty-value recognition list, replaced rather than merged. [Empty value rules](/en-US/guide/empty-values/) | `readonly unknown[]` | Inherited/family default |
 | `error` | Field error presentation, inherited when unset | `boolean` | Inherited, finally false |
 | `focus-color` | Color while focused | `string` | Theme default |
 | `format` | String parsing, display and output format; 12-hour defaults include a | `string` | From use12Hours |
@@ -541,7 +541,7 @@ export type TimeValue = string | number | Date
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](/en-US/theme-provider/).
+The following CSS variables support customization with [ThemeProvider](/en-US/components/theme-provider/).
 
 <!-- component-css-variables:start -->
 

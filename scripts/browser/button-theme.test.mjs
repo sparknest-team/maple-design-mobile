@@ -177,7 +177,7 @@ for (const mode of ['light', 'dark']) {
         const page = await context.newPage()
         const errors = []
         page.on('pageerror', (error) => errors.push(error.message))
-        await page.goto(origin + '/zh-CN/button/')
+        await page.goto(origin + '/zh-CN/components/button/')
         const selector = page.getByRole('radiogroup', { name: 'Button variant', exact: true })
         await selector.waitFor()
         await page.addStyleTag(disableTransitions)
@@ -215,7 +215,7 @@ for (const mode of ['light', 'dark']) {
             })
           }
         }
-        await page.goto(origin + '/zh-CN/showcaseForms/')
+        await page.goto(origin + '/zh-CN/showcase/forms/')
         const step = page.locator('.workflow-demo__steps [aria-current]').first()
         await step.waitFor()
         results.push({ status: 'workflow-step', checkContrast: true, ...(await step.evaluate(sample)) })
@@ -325,7 +325,7 @@ test('the local Firefly role example does not change any other page theme', { ti
             ),
           )
         })
-      await page.goto(origin + '/zh-CN/button/')
+      await page.goto(origin + '/zh-CN/components/button/')
       await page.getByRole('radiogroup', { name: 'Button variant', exact: true }).waitFor()
       const before = await rootRoles()
       await page.goto(origin + '/zh-CN/themes/')

@@ -93,7 +93,7 @@ In deferred mode input / paste describe editing, while finish describes the fina
 | `blur-color` | Custom per-instance unfocused color; prefer tokens for static themes | `string` | `undefined` |
 | `empty-value` | Presentation clear output; defaults to an empty string and accepts explicit null | `string \| null \| (() => string \| null)` | `''` |
 | `clearable` | Deferred editor clearing; does not change individual input cells | `boolean` | `false` |
-| `empty-values` | Empty-value recognition; field takes precedence over FormItem and Form. [Empty value rules](/en-US/emptyValues/) | `readonly unknown[]` | `-` |
+| `empty-values` | Empty-value recognition; field takes precedence over FormItem and Form. [Empty value rules](/en-US/guide/empty-values/) | `readonly unknown[]` | `-` |
 | `empty-text` | Read empty text; an explicit empty string is valid | `string` | `'-'` |
 | `edit-mode` | Editing mode, inherited from FormItem and Form | `'direct' \| 'popup'` | `'direct'` |
 | `read-pretty` | Independent read presentation; explicit false overrides the parent | `boolean` | `false` |

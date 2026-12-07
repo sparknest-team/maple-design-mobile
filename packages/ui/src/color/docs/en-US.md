@@ -1,7 +1,7 @@
 # Color
 
 Semantic color utilities with prefix `mp-` (Cedar uses `c-*`), variables `--mp-*`.  
-Full scales: [Palette](/en-US/palette/).
+Full scales: [Palette](/en-US/guide/style/palette/).
 
 ```js
 // playground-ignore

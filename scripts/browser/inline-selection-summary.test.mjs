@@ -25,7 +25,7 @@ test('inline menus do not repeat selection management; popup drafts retain it in
         localStorage.setItem('MAPLE_V3_THEME_DEMO', theme)
       }, theme)
       const page = await context.newPage()
-      await page.goto('http://127.0.0.1:5500/zh-CN/form/')
+      await page.goto('http://127.0.0.1:5500/zh-CN/components/form/')
       await page.waitForFunction(
         (expected) =>
           getComputedStyle(document.documentElement).getPropertyValue('--mp-color-scheme').trim() === expected,

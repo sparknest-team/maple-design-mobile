@@ -152,7 +152,7 @@ import type { AlertInstance, AlertProps, AlertStatus, AlertVariant } from 'ui'
 
 ## CSS Variables
 
-参见 `style/token.less` 中 `:root` 下的 `--mp-alert-*` 变量。所有变量统一以 `--mp-alert-` 前缀，可通过 [ThemeProvider 组件](/zh-CN/theme-provider/) 进行样式定制。
+参见 `style/token.less` 中 `:root` 下的 `--mp-alert-*` 变量。所有变量统一以 `--mp-alert-` 前缀，可通过 [ThemeProvider 组件](/zh-CN/components/theme-provider/) 进行样式定制。
 
 <!-- component-css-variables:start -->
 

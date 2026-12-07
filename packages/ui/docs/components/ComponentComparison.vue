@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
+import { docPath } from '../.vuepress/doc-path.mjs'
 import catalog from './component-catalog.json'
 
 const route = useRoute()
@@ -30,7 +31,7 @@ const increments = computed(() =>
 const localeLink = (url: string) => {
   const component = url.replace(/^\/components\//, '').replace(/\/$/, '')
   const phone = typeof window !== 'undefined' && window.location.pathname.endsWith('mobile.html')
-  return phone ? `/${component}` : `/${route.path.startsWith('/en-US/') ? 'en-US' : 'zh-CN'}/${component}`
+  return phone ? `/${component}` : docPath(english.value ? 'en-US' : 'zh-CN', component)
 }
 const filtered = computed(() => {
   const term = query.value.trim().toLocaleLowerCase()
@@ -147,7 +148,7 @@ function reset() {
         <RouterLink
           v-for="strength in component.coreStrengths"
           :key="strength.id"
-          :to="`/${route.path.startsWith('/en-US/') ? 'en-US' : 'zh-CN'}/showcaseStrengths/#${strength.anchor}`"
+          :to="`/${route.path.startsWith('/en-US/') ? 'en-US' : 'zh-CN'}/showcase/strengths/#${strength.anchor}`"
           >{{ strength.title }}</RouterLink
         >
       </div>

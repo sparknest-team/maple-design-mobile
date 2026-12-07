@@ -4,7 +4,7 @@ import { browserProfile, contextOptions } from '@sparknest/vuepress-plugins-vue/
 import { touchDrag } from '@sparknest/vuepress-plugins-vue/quality/browser/touch.mjs'
 import { chromium, devices, firefox, webkit } from 'playwright'
 
-const url = new URL('/zh-CN/table/', process.env.MAPLE_DOCS_URL ?? 'http://localhost:8080').href
+const url = new URL('/zh-CN/components/table/', process.env.MAPLE_DOCS_URL ?? 'http://localhost:8080').href
 
 async function settle(page) {
   await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))

@@ -9,7 +9,7 @@ Maple 提供两套能力：
 
 Preset **不是组件**，是构建期配置。左侧预览用同等 CSS 变量演示视觉效果；真实类由 Uno / Tailwind 生成。
 两套引擎使用相同类名，例如 `mp-flex`、`mp-p-16`、`mp-text-md`、`mp-bg-primary`，项目中二选一启用。
-日常分类速查见 [常用写法](/zh-CN/atomic-usage/)。
+日常分类速查见 [常用写法](/zh-CN/guide/style/atomic-usage/)。
 Tailwind 的 `prefix` 是全局配置，同一个 Tailwind 实例不能同时加载 Cedar 与 Maple 两个 preset；请按应用选择其中一个。
 
 Cedar 对应：`@cedar-design/preset-unocss-vue` / `@cedar-design/preset-tailwindcss-vue`（前缀 `c-`）。
@@ -126,7 +126,7 @@ v4 的写法是 `mp:p-4`、`mp:bg-primary` 和 `mp:sm:p-4`。前缀由预设设�
 
 ### 用法一览（与主题绑定的类）
 
-完整分类（Flex / 间距 / 尺寸 / 溢出 / 圆角等）见 [常用写法](/zh-CN/atomic-usage/)。下面只列 preset 挂到 Maple token 上的那几项。
+完整分类（Flex / 间距 / 尺寸 / 溢出 / 圆角等）见 [常用写法](/zh-CN/guide/style/atomic-usage/)。下面只列 preset 挂到 Maple token 上的那几项。
 
 #### 颜色
 

@@ -160,7 +160,7 @@
 | popup-container | PopupContainer | undefined | 延迟编辑层挂载目标：选择器、HTMLElement 或 false。 |
 | clearable | boolean | false | 延迟编辑层提供清空操作；不为内联滑块增加清除按钮。 |
 | empty-value | SliderProps['emptyValue'] | undefined | 清空提交覆盖值，可显式返回 null。 |
-| empty-values | readonly unknown[]。[空值规则](/zh-CN/emptyValues/) | undefined | 空值识别策略，按字段、FormItem、Form 继承。 |
+| empty-values | readonly unknown[]。[空值规则](/zh-CN/guide/empty-values/) | undefined | 空值识别策略，按字段、FormItem、Form 继承。 |
 | empty-text | string | undefined | 默认纯阅读空文案，继承后缺省为短横线。 |
 
 范围模式可通过 `aria-labelledby` 指向范围组名称；`aria-label` 的数组仍分别命名两个滑块。显式设置的 `role` 优先。

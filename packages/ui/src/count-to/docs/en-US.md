@@ -130,7 +130,7 @@ import { CountTo, type CountToProps, type CountToInstance } from '@maple-design/
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](/en-US/theme-provider/).
+The following CSS variables support customization with [ThemeProvider](/en-US/components/theme-provider/).
 
 <!-- component-css-variables:start -->
 

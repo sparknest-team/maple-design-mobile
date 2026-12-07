@@ -231,7 +231,7 @@ Maple 在滚轮之间切换时保留起止草稿和当前编辑端，不隐式�
 
 - 默认使用列滚轮面板（时 / 分 / 秒）
 
-表单字段请使用 [`TimeRange`](/zh-CN/time-range)；单时间面板请使用 [`TimePicker`](/zh-CN/time/#timepicker)。
+表单字段请使用 [`TimeRange`](/zh-CN/components/time-range/)；单时间面板请使用 [`TimePicker`](/zh-CN/components/time/#timepicker)。
 
 ### 基本使用
 
@@ -357,7 +357,7 @@ open/defaultOpen、disabled、trigger、closeOnClickReference、preventFocus 和
 | `edit-mode` | 字段编辑模式；未设时继承 FormItem/Form | `FieldEditMode`<br>`'direct' \| 'popup'` | 继承，最终 popup |
 | `empty-text` | 纯阅读模式的空内容文字 | `string` | 继承，最终 '-' |
 | `empty-value` | 清空输出或工厂，不改变空值识别策略 | `TimeValue[] \| null \| (() => TimeValue[] \| null \| undefined)` | `undefined` |
-| `empty-values` | 空值识别列表，覆盖而不合并。[空值规则](/zh-CN/emptyValues/) | `readonly unknown[]` | 继承/组件族默认 |
+| `empty-values` | 空值识别列表，覆盖而不合并。[空值规则](/zh-CN/guide/empty-values/) | `readonly unknown[]` | 继承/组件族默认 |
 | `error` | 字段错误展示；未设时继承 | `boolean` | 继承，最终 false |
 | `focus-color` | 聚焦时的颜色 | `string` | 主题缺省 |
 | `format` | 字符串解析、显示及输出格式；十二小时缺省带 a | `string` | 按 use12Hours |
@@ -509,7 +509,7 @@ export type TimeValue = string | number | Date
 
 ## CSS Variables
 
-以下为组件使用的 css 变量，可以使用 [ThemeProvider 组件](/zh-CN/theme-provider/) 进行样式定制。
+以下为组件使用的 css 变量，可以使用 [ThemeProvider 组件](/zh-CN/components/theme-provider/) 进行样式定制。
 
 <!-- component-css-variables:start -->
 

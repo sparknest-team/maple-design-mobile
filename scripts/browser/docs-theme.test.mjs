@@ -102,7 +102,7 @@ describe('phone-width documentation theme regression', { timeout: 600_000 }, () 
 
   before(
     async () => {
-      await readFile(resolve(root, 'packages/ui/site/zh-CN/code/index.html')).catch(() => {
+      await readFile(resolve(root, 'packages/ui/site/zh-CN/components/code/index.html')).catch(() => {
         throw new Error('Build the production docs first: pnpm build:doc')
       })
       directory = await mkdtemp(resolve(tmpdir(), 'maple-docs-theme-'))
@@ -198,10 +198,10 @@ describe('phone-width documentation theme regression', { timeout: 600_000 }, () 
               }, width)
               const handle = await phone.elementHandle()
               const frame = await handle.contentFrame()
-              await frame.waitForURL((url) => url.origin === origin && url.pathname === '/zh-CN/code/')
+              await frame.waitForURL((url) => url.origin === origin && url.pathname === '/zh-CN/components/code/')
               return frame
             }
-            await navigateWithDiagnostics(page, origin + '/zh-CN/code/')
+            await navigateWithDiagnostics(page, origin + '/zh-CN/components/code/')
             await pageThemeState(await target(), false, width)
             const menu = page.locator('details.docs-select').filter({ has: page.locator('summary[aria-label="主题"]') })
             const openMenu = async () => {

@@ -86,7 +86,7 @@ import { Cell, type CellProps, type CellInstance } from '@maple-design/ui-vue'
 
 ## CSS Variables
 
-Customize these CSS variables through [ThemeProvider](/en-US/theme-provider/).
+Customize these CSS variables through [ThemeProvider](/en-US/components/theme-provider/).
 
 <!-- component-css-variables:start -->
 

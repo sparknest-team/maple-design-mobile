@@ -164,7 +164,7 @@ Native methods: `focus(options?: FocusOptions)`, `blur()`, `select()`; `textarea
 | auto-size | Automatic height; row budgets must be positive and finite, with minRows no greater than maxRows. Invalid configurations diagnose and disable measurement | `boolean \| { minRows?: number; maxRows?: number }` | `false` |
 | edit-mode | Editor mode; inherits FormItem/Form | `direct / popup` | `undefined` |
 | read-pretty | Reading presentation; inherits FormItem/Form | `boolean` | `undefined` |
-| empty-values | Empty-value recognition set; an explicit value replaces the inherited set. [Empty value rules](/en-US/emptyValues/) | `readonly unknown[]` | Inherited component-family policy |
+| empty-values | Empty-value recognition set; an explicit value replaces the inherited set. [Empty value rules](/en-US/guide/empty-values/) | `readonly unknown[]` | Inherited component-family policy |
 | empty-text | Empty reading text; inherits FormItem/Form | `string` | `'-'` |
 | before-commit | Deferred save approval: (payload, done, context) | `BeforeFieldCommit` | `undefined` |
 | open | Controlled editor visibility in deferred modes | `boolean` | `undefined` |

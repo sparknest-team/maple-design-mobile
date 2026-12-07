@@ -439,7 +439,7 @@ Use edit-mode for editing presentation and read-pretty for reading state. The in
 | `disabled` | Whether disabled | _boolean_ | `-` |
 | `scroll-to-error` | After failed validation, scroll to the first (`start`) or last (`end`) invalid field in document order; these values do not specify viewport alignment | _'start' \| 'end'_ | `-` |
 | `scroll-to-error-offset-y` | Scroll to the position offset of the form item that fails validation | _number \| string_ | `0` |
-| `empty-values` | Empty values for descendant field presentation and required validation. FormItem and field settings override this list. [Empty-value rules](/en-US/emptyValues/) | `readonly unknown[]` | Inherited |
+| `empty-values` | Empty values for descendant field presentation and required validation. FormItem and field settings override this list. [Empty-value rules](/en-US/guide/empty-values/) | `readonly unknown[]` | Inherited |
 | `empty-text` | Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid. | `string` | `'-'` |
 
 FormRules maps field names to a FormRule or rule array. FormRule supports functions and Zod schemas rather than Cedar FieldRule objects; unsupported structures produce development prop diagnostics. Use FormItem.required for required validation and markers rather than a decorative-only rules.required object. Functions receive `(value, context)` with model and field; candidate saves validate a candidate model. Only true passes; other normal returns become error text through String. Promises are supported. Zod uses safeParseAsync and the first issue message.
@@ -485,7 +485,7 @@ import type {
 } from '@maple-design/ui-vue'
 ```
 
-The section API is documented in [Section](/en-US/section/).
+The section API is documented in [Section](/en-US/components/section/).
 
 ### Form Events
 
