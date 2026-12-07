@@ -25,7 +25,7 @@ it('uses the calendar by default and switches the endpoint without selecting a v
     expect(wrapper.find('.mp-date-range-picker__view-toggle').exists()).toBe(false)
     await summary(wrapper, 1).trigger('click')
     expect(summary(wrapper, 1).attributes('aria-pressed')).toBe('true')
-    expect(wrapper.get('.mp-date-range-picker__current').text()).toContain('结束日期')
+    expect(wrapper.find('.mp-date-range-picker__current').exists()).toBe(false)
     expect(wrapper.emitted('update:modelValue')).toBeUndefined()
     await chooseDay(wrapper, 26)
     expect(wrapper.emitted('update:modelValue').at(-1)[0]).toEqual(['2026-10-20', '2026-10-26'])
@@ -46,7 +46,7 @@ it('shows 48 half-hour quick options without rounding the model on opening', asy
         .map((option) => option.value),
     ).toEqual(['00:00', '00:30', '01:00'])
     expect(quick.props('columns')[0].at(-1).value).toBe('23:30')
-    expect(wrapper.get('.mp-date-range-picker__current-time-value').text()).toBe('09:45:17')
+    expect(summary(wrapper, 0).get('.mp-date-range-picker__summary-time').text()).toBe('09:45:17')
     expect(wrapper.emitted('update:modelValue')).toBeUndefined()
     await summary(wrapper, 1).trigger('click')
     picker(wrapper, '.mp-date-range-picker__quick-time').vm.$emit('change', ['10:30'])
@@ -71,13 +71,14 @@ for (const useSeconds of [false, true]) {
       },
     })
     try {
-      await toggle(wrapper).trigger('click')
-      expect(toggle(wrapper).attributes('aria-label')).toBe('选择日期')
+      expect(toggle(wrapper).text()).toBe('选择时间')
+      await toggle(wrapper).get('svg').trigger('click')
+      expect(toggle(wrapper).text()).toBe('选择日期')
       expect(wrapper.find('.mp-date-range-picker__quick-time').exists()).toBe(false)
       const detail = picker(wrapper, '.mp-date-range-picker__datetime-picker')
       expect(detail.props('columns')).toHaveLength(useSeconds ? 3 : 2)
       await summary(wrapper, 1).trigger('click')
-      expect(wrapper.get('.mp-date-range-picker__current-label').text()).toBe('结束时间')
+      expect(summary(wrapper, 1).attributes('aria-pressed')).toBe('true')
       expect(wrapper.emitted('update:modelValue')).toBeUndefined()
       picker(wrapper, '.mp-date-range-picker__datetime-picker').vm.$emit(
         'change',
@@ -88,8 +89,8 @@ for (const useSeconds of [false, true]) {
         value[0],
         `2026-10-25 19:15${useSeconds ? ':12' : ''}`,
       ])
-      await toggle(wrapper).trigger('click')
-      expect(toggle(wrapper).attributes('aria-label')).toBe('选择时间')
+      await toggle(wrapper).get('.mp-button__content').trigger('click')
+      expect(toggle(wrapper).text()).toBe('选择时间')
       expect(wrapper.get('.mp-date-picker__body').isVisible()).toBe(true)
     } finally {
       wrapper.unmount()

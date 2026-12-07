@@ -15,6 +15,7 @@
       <DatePanelContent
         v-bind="$attrs"
         :options="options"
+        :order-error="orderError"
         :range="isRange"
         :value="tools.displayValue.value"
         :picker-value="tools.pickerValue.value"
@@ -29,14 +30,13 @@
         <slot name="extra" />
       </div>
       <slot v-else name="extra" />
-      <p v-if="orderError && !feedbackHosted" :class="n('order-error')" role="alert">{{ orderError }}</p>
       <DatePanelActions
         v-if="!hostActions"
         :show-now="showNow"
         :show-confirm="options.disableConfirm === false || quick.open.value || quick.pending.value"
         :now-disabled="nowDisabled"
         :can-confirm="selection.canConfirm.value"
-        :show-quick="quick.enabled.value"
+        :show-quick="footerQuick"
         :quick-open="quick.open.value"
         :quick-disabled="blocked"
         @toggle-quick="quick.toggle"
@@ -50,7 +50,7 @@
 </template>
 <script setup lang="ts">
 import { computed, h, inject, nextTick, onBeforeUnmount, onMounted, provide, useSlots, watch, type PropType } from 'vue'
-import { editorAuxiliaryActions, useEditorFeedback } from '../_components/field-presentation/editor-actions'
+import { editorAuxiliaryActions } from '../_components/field-presentation/editor-actions'
 import { provideRangePanel } from '../_components/picker-field/range-field-context'
 import { useFieldValue } from '../_components/picker-field/use-field-value'
 import { createNamespace } from '../utils/components'
@@ -66,6 +66,7 @@ import { simultaneousDateLayout } from './presentation/calendar-layout'
 import DatePanelContent from './presentation/DatePanelContent.vue'
 import { useDateLocale } from './presentation/use-date-locale'
 import { usePanelActionsLocale } from './presentation/use-panel-actions-locale'
+import { useRangeRenderer } from './range-renderer'
 import { useRangeQuickSelection } from './range-quick-selection'
 import { useDatePanelTools } from './use-date-panel-tools'
 import { useDateSelection } from './use-date-selection'
@@ -246,8 +247,18 @@ const quick = useRangeQuickSelection(
   tools.endPreview,
   tools.preview,
   (candidate) => isDateSelectionValid(candidate, options.value, isRange.value, Boolean(options.value.multiple)),
-  (shortcut) => emit('select-shortcut', shortcut),
+  (shortcut, candidate) => {
+    tools.revealSelection(candidate)
+    emit('select-shortcut', shortcut)
+  },
 )
+const rangeRenderer = useRangeRenderer()
+const footerQuick = computed(() => {
+  const opts = options.value
+  const hasSummary =
+    rangeRenderer && props.range && !opts.range && opts.showTime && opts.type !== 'week' && opts.type !== 'quarter'
+  return quick.enabled.value && !hasSummary
+})
 const showNow = computed(() => !options.value.multiple && options.value.showNowButton !== false)
 function nowCandidate(): Date | string | number | (Date | string | number | null | undefined)[] | null | undefined {
   const now = currentDateValue({ ...options.value, format: undefined })
@@ -317,7 +328,6 @@ function reversed(value: Date | string | number | (Date | string | number | null
 const orderError = computed(() =>
   reversed(selection.draft.value) ? orderErrorText(Boolean(options.value.showTime)) : '',
 )
-const feedbackHosted = useEditorFeedback(() => orderError.value)
 // Render the same action component in the host footer instead of a second panel footer.
 const auxiliary = () =>
   h(
@@ -325,7 +335,7 @@ const auxiliary = () =>
     {
       showNow: showNow.value,
       showConfirm: false,
-      showQuick: quick.enabled.value,
+      showQuick: footerQuick.value,
       quickOpen: quick.open.value,
       quickDisabled: blocked.value,
       onToggleQuick: quick.toggle,

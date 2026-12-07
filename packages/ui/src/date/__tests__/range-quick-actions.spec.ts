@@ -40,7 +40,13 @@ describe('mobile range quick actions', () => {
   it('keeps summaries, toggles content, and keeps a fresh preset as a draft until confirmation', async () => {
     freeze()
     const wrapper = panel()
-    await wrapper.get('[aria-label="快捷选择"]').trigger('click')
+    const row = wrapper.get('.mp-date-range-picker__current')
+    const shortcut = row.get('[aria-label="快捷选择"]')
+    expect(wrapper.findAll('.mp-date-panel-actions__quick')).toHaveLength(1)
+    await shortcut.trigger('click')
+    expect(wrapper.get('.mp-date-range-picker__current').element).toBe(row.element)
+    expect(row.get('[aria-label="返回日期时间选择"]').element).toBe(shortcut.element)
+    expect(row.get('.mp-date-range-picker__view-toggle').isVisible()).toBe(true)
     expect(wrapper.findAll('.mp-date-range-picker__summary')).toHaveLength(2)
     expect(wrapper.find('.mp-date-range-picker__date-content').exists()).toBe(false)
     expect(wrapper.findAll('.mp-date-range-quick-panel__item')).toHaveLength(10)
@@ -134,9 +140,11 @@ describe('mobile range quick actions', () => {
   })
   it('keeps confirmation available after leaving quick view on an immediate standalone panel', async () => {
     const wrapper = panel({ disableConfirm: true })
+    await wrapper.get('.mp-date-range-picker__view-toggle').trigger('click')
     await wrapper.get('[aria-label="快捷选择"]').trigger('click')
     await wrapper.get('.mp-date-range-quick-panel__item').trigger('click')
-    await wrapper.get('[aria-label="返回日期时间选择"]').trigger('click')
+    expect(wrapper.find('.mp-date-range-quick-panel').exists()).toBe(false)
+    expect(wrapper.get('.mp-date-range-picker__date-content').exists()).toBe(true)
     expect(wrapper.emitted('change')).toBeUndefined()
     await wrapper
       .findAll('button')

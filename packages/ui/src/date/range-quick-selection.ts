@@ -32,12 +32,13 @@ export const rangeQuickConfirmRequired: InjectionKey<Ref<boolean>> = Symbol('ran
 
 export interface RangeQuickSelection {
   pending: Ref<boolean>
+  blocked: ComputedRef<boolean>
   enabled: ComputedRef<boolean>
   open: Ref<boolean>
   items: ComputedRef<DateShortcut[]>
   preview: (item?: DateShortcut) => void
   disabled: (item: DateShortcut) => boolean
-  choose: (index: number) => void
+  choose: (index: number) => boolean
   toggle: () => void
 }
 const quickSelectionKey: InjectionKey<RangeQuickSelection> = Symbol('date-range-quick-selection')
@@ -51,7 +52,7 @@ export function useRangeQuickSelection(
   endPreview: () => void,
   preview: (item?: DateShortcut) => void,
   validShortcut: (value: DatePanelOptions['modelValue']) => boolean,
-  onShortcut: (item: DateShortcut) => void,
+  onShortcut: (item: DateShortcut, candidate: DatePanelOptions['modelValue']) => void,
 ) {
   const enabled = computed(() =>
     Boolean(options.value.shortcuts?.length || (builtInRange.value && !options.value.range && options.value.showTime)),
@@ -88,21 +89,26 @@ export function useRangeQuickSelection(
       ? options.value.shortcuts[index]
       : currentRangeShortcuts(options.value)[index]
     if (!item || blocked.value || item.disabled) {
-      return
+      return false
     }
     const candidate = value(item)
     if (!valid(candidate)) {
-      return
+      return false
     }
     endPreview()
+    const previousPending = pending.value
     pending.value = true
     if (!selection.select(candidate, false)) {
-      return
+      pending.value = previousPending
+      return false
     }
-    onShortcut(item)
+    open.value = false
+    onShortcut(item, candidate)
+    return true
   }
   const context = {
     pending,
+    blocked,
     enabled,
     open,
     items,

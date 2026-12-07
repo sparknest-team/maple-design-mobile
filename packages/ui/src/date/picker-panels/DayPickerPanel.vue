@@ -252,44 +252,7 @@ export default defineComponent({
         return !isSame.value || toNumber(chooseDay) !== day
       }
 
-      const computeOutline = (): boolean => {
-        // Not satisfied with the basic conditions, the basic conditions are the current year, the current month, the current day, and the showCurrent as true
-        if (!(isCurrent.value && toNumber(currentDay) === day && props.componentProps.showCurrent)) {
-          return false
-        }
-
-        if ((range || multiple || isSame.value) && disabled) {
-          return true
-        }
-
-        // Outside the selection range
-        if (range || multiple) {
-          return !shouldChoose(val)
-        }
-
-        // In the same year but not selected
-        if (isSame.value) {
-          return chooseDay !== currentDay
-        }
-
-        return true
-      }
-
-      const textColorOrCover = (): string => {
-        if (disabled) {
-          return ''
-        }
-        if (computeOutline()) {
-          return color ?? 'var(--mp-date-calendar-today-color)'
-        }
-        if (dayExist()) {
-          return ''
-        }
-
-        return `${nDate()}-color-cover`
-      }
-
-      const isCover = textColorOrCover().startsWith(nDate())
+      const isCover = !disabled && !dayExist()
       const variant: ButtonVariant = computeText() ? 'text' : 'default'
       const status: SemanticStatus = !computeText() ? 'primary' : 'default'
 
@@ -302,7 +265,7 @@ export default defineComponent({
             : undefined,
         'aria-pressed': range || multiple ? shouldChoose(val) : isSame.value && toNumber(chooseDay) === day,
         color: !computeText() ? (color ?? 'var(--mp-date-calendar-selected-background)') : '',
-        textColor: !computeText() ? 'var(--mp-date-calendar-selected-color)' : isCover ? '' : textColorOrCover(),
+        textColor: !computeText() ? 'var(--mp-date-calendar-selected-color)' : '',
         [`${nDate()}-color-cover`]: isCover,
         class: classes(n('button'), n('button--usable'), [disabled, n('button--disabled')]),
         disabled,
