@@ -7,7 +7,8 @@
     <div v-if="showTime" :class="[n('current-time'), c('time')]">
       <span v-if="!toggleOnly" :class="[n('current-time-value'), c('time-value')]">{{ time }}</span>
       <MpButton
-        variant="text"
+        variant="tonal"
+        status="primary"
         :class="[n('view-toggle'), c('toggle')]"
         :aria-label="toggleLabel"
         :title="toggleLabel"
