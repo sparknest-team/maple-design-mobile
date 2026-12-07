@@ -6,7 +6,7 @@
   "scripts": {
     "bootstrap": "pnpm install && node scripts/bootstrap.mjs",
     "build": "pnpm build:lib && pnpm build:doc",
-    "build:doc": "pnpm --filter @maple-design/vite-plugins-vue build && pnpm --filter @maple-design/cli-vue build:node && pnpm --dir ./packages/ui build:doc",
+    "build:doc": "export FX_BASE=/vue/ && pnpm --filter @maple-design/vite-plugins-vue build && pnpm --filter @maple-design/cli-vue build:node && pnpm --dir ./packages/ui build:doc",
     "build:lib": "node scripts/build-lib.mjs",
     "build:play": "pnpm --dir ./packages/ui-playground build",
     "changelog": "maple-cli changelog",
