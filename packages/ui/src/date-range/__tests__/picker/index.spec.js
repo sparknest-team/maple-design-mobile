@@ -111,14 +111,15 @@ test('date-range-picker show-time picker', async () => {
 
   expect(wrapper.find('.mp-date-range-picker--with-time').exists()).toBeTruthy()
   expect(wrapper.find('.mp-date-range-picker__summary-date').exists()).toBeTruthy()
-  expect(wrapper.find('.mp-date-range-picker__summary-time').exists()).toBeTruthy()
+  expect(wrapper.get('.mp-date-range-picker__view-toggle').text()).toBe('10:29')
   expect(wrapper.find('.mp-picker').exists()).toBeTruthy()
   expect(wrapper.findAll('.mp-date-range-picker__column-label').length).toBe(3)
   await wrapper.get('.mp-date-range-picker__view-toggle').trigger('click')
   expect(wrapper.findAll('.mp-date-range-picker__column-label').length).toBe(2)
   expect(wrapper.find('.mp-date-range-picker__summary-times').exists()).toBeFalsy()
   expect(wrapper.text()).toContain('2025-01-15')
-  expect(wrapper.text()).toContain('10:29')
+  await wrapper.get('.mp-date-range-picker__view-toggle').trigger('click')
+  expect(wrapper.get('.mp-date-range-picker__view-toggle').text()).toBe('10:29')
 
   wrapper.unmount()
 })

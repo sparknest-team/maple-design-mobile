@@ -23,9 +23,6 @@
       <template #default="{ index }">
         <span :class="n('summary-date')">{{ summaryDisplays[index].date }}</span>
       </template>
-      <template v-if="showTime" #detail="{ index }">
-        <span v-if="summaryDisplays[index].time" :class="n('summary-time')">{{ summaryDisplays[index].time }}</span>
-      </template>
     </RangeEndpointSwitch>
 
     <DateRangeQuickPanel v-if="quick?.open.value" @choose="focusKind = 'date'" />
@@ -138,6 +135,7 @@
     <TemporalCurrent
       v-if="showTime"
       prefix="date-range-picker"
+      :switch-value="rangeSwitchValue"
       toggle-only
       show-time
       :view="focusKind"
@@ -258,6 +256,15 @@ export default defineComponent({
             : { date: value, time: '' },
       ),
     )
+    const rangeSwitchValue = computed(() => {
+      const values = summaryDisplays.value.map(({ date, time }, index) =>
+        focusKind.value === 'date' ? time : endpointValues.value[index] && date,
+      )
+      if (singleEndpoint.value) {
+        return values[activeIndex.value]
+      }
+      return values.some(Boolean) ? values.map((value) => value || '—').join(' – ') : undefined
+    })
     const summaryLabels = computed(() =>
       props.showTime
         ? [translate('timeRangeStart'), translate('timeRangeEnd')]
@@ -489,6 +496,7 @@ export default defineComponent({
       focusKind,
       calendar,
       summaryDisplays,
+      rangeSwitchValue,
       summaryLabels,
       resolvedPresentation,
       calendarValues,
