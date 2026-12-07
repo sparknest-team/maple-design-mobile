@@ -88,7 +88,7 @@ for (const editMode of ['direct', 'popup'] as const) {
             const summary = owner.get('.mp-date-range-picker__summary[aria-pressed="true"]')
             const displayed = [summary.get('.mp-date-range-picker__summary-date').text()]
             if (showTime) {
-              displayed.push(summary.get('.mp-date-range-picker__summary-time').text())
+              displayed.push(owner.get('.mp-date-range-picker__view-toggle').text())
             }
             expect(displayed.join(' ')).toBe(values[endpoint])
             if (interactiveMode === 'page') {
