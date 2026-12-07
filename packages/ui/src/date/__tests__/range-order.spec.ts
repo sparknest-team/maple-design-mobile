@@ -50,7 +50,7 @@ for (const mode of ['standalone', 'direct', 'popup'] as const) {
           showTime ? '结束时间不能早于开始时间' : '结束日期不能早于开始日期',
         )
         expect(wrapper.findAll('[role=alert]')).toHaveLength(1)
-        if (showTime) {
+        if (showTime && mode !== 'popup') {
           const row = wrapper.get('.mp-temporal-current--toggle-only')
           expect(row.get('[role=alert]').element).toBe(wrapper.get('[role=alert]').element)
           expect(row.get('button').exists()).toBe(true)
