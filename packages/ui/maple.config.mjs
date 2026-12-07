@@ -83,7 +83,7 @@ export default defineConfig({
         id: 'ai',
         text: { 'zh-CN': 'AI 与工具', 'en-US': 'AI and tools' },
         entry: 'ai',
-        docs: ['ai', 'mcp', 'solutions', 'skills', 'tools', 'llms', 'extension', 'cli', 'designResources'],
+        docs: ['ai', 'mcp', 'skills', 'tools', 'llms', 'extension', 'cli', 'designResources'],
       },
     ],
     menu: [
@@ -1111,18 +1111,10 @@ export default defineConfig({
       },
       {
         text: {
-          'zh-CN': 'MCP 接入与故障排查',
-          'en-US': 'MCP setup and troubleshooting',
+          'zh-CN': 'MCP 接入',
+          'en-US': 'MCP setup',
         },
         doc: 'mcp',
-        type: 3,
-      },
-      {
-        text: {
-          'zh-CN': 'CLI 与方案获取',
-          'en-US': 'CLI and solution access',
-        },
-        doc: 'solutions',
         type: 3,
       },
       {

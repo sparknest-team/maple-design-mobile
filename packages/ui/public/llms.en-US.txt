@@ -72,7 +72,7 @@ Documentation language: en-US.
 - [Loading](./llms/en-US/loading.md): /en-US/loading
 - [LocaleProvider](./llms/en-US/locale-provider.md): /en-US/locale-provider
 - [Locale](./llms/en-US/locale.md): /en-US/locale
-- [MCP setup and troubleshooting](./llms/en-US/mcp.md): /en-US/mcp
+- [MCP setup](./llms/en-US/mcp.md): /en-US/mcp
 - [Mention](./llms/en-US/mention.md): /en-US/mention
 - [Menu](./llms/en-US/menu.md): /en-US/menu
 - [Message](./llms/en-US/message.md): /en-US/message
@@ -89,12 +89,12 @@ Documentation language: en-US.
 - [Platforms and compatibility](./llms/en-US/platform.md): /en-US/platform
 - [Popover](./llms/en-US/popover.md): /en-US/popover
 - [Popup](./llms/en-US/popup.md): /en-US/popup
-- [项目卡片页](./llms/en-US/practiceCard.md): /en-US/practiceCard
-- [团队工作台](./llms/en-US/practiceDashboard.md): /en-US/practiceDashboard
-- [业务详情页](./llms/en-US/practiceDetail.md): /en-US/practiceDetail
-- [分步表单页](./llms/en-US/practiceForm.md): /en-US/practiceForm
-- [查询列表页](./llms/en-US/practiceList.md): /en-US/practiceList
-- [结果与异常页](./llms/en-US/practiceResult.md): /en-US/practiceResult
+- [Project cards](./llms/en-US/practiceCard.md): /en-US/practiceCard
+- [Team dashboard](./llms/en-US/practiceDashboard.md): /en-US/practiceDashboard
+- [Project details](./llms/en-US/practiceDetail.md): /en-US/practiceDetail
+- [Multi-step project form](./llms/en-US/practiceForm.md): /en-US/practiceForm
+- [Project list](./llms/en-US/practiceList.md): /en-US/practiceList
+- [Results and recovery](./llms/en-US/practiceResult.md): /en-US/practiceResult
 - [ProgressGroup](./llms/en-US/progress-group.md): /en-US/progress-group
 - [Progress](./llms/en-US/progress.md): /en-US/progress
 - [PullRefresh](./llms/en-US/pull-refresh.md): /en-US/pull-refresh
@@ -116,7 +116,7 @@ Documentation language: en-US.
 - [Data and files](./llms/en-US/showcaseData.md): /en-US/showcaseData
 - [Consistent forms](./llms/en-US/showcaseForms.md): /en-US/showcaseForms
 - [Loading and waiting](./llms/en-US/showcaseLoading.md): /en-US/showcaseLoading
-- [最佳实践](./llms/en-US/showcasePractices.md): /en-US/showcasePractices
+- [Mobile business scenarios](./llms/en-US/showcasePractices.md): /en-US/showcasePractices
 - [Core features](./llms/en-US/showcaseStrengths.md): /en-US/showcaseStrengths
 - [Themes and branding](./llms/en-US/showcaseThemes.md): /en-US/showcaseThemes
 - [Mobile touch interactions](./llms/en-US/showcaseTouch.md): /en-US/showcaseTouch

@@ -1,3 +1,8 @@
+import uiPackage from '../../package.json'
+import sharedPackage from '../../../shared/package.json'
+import usePackage from '../../../use/package.json'
+import iconPackage from '../../../icons/package.json'
+import { version as vueVersion } from 'vue'
 import { prepareDocsBuild } from '@sparknest/vuepress-plugins-vue/docs-build'
 import { existsSync, readFileSync, realpathSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -165,6 +170,23 @@ export default defineDemoSite({
   bundler: viteBundler({
     vuePluginOptions: { script: { fs: sfcFs } },
     viteOptions: {
+      define: {
+        __DEMO_PLAYGROUND__: JSON.stringify({
+          name: uiPackage.name,
+          version: uiPackage.version,
+          iconsVersion: iconPackage.version,
+          vueVersion,
+          demoDependencies: {
+            ...uiPackage.dependencies,
+            [sharedPackage.name]: sharedPackage.version,
+            [usePackage.name]: usePackage.version,
+            [iconPackage.name]: iconPackage.version,
+            '@sparknest/ui-doc-preview-vue': uiPackage.devDependencies['@sparknest/ui-doc-preview-vue'],
+            'vue-router': uiPackage.devDependencies['vue-router'],
+            shiki: uiPackage.devDependencies.shiki,
+          },
+        }),
+      },
       root: resolve(temp, 'vite-root'),
       publicDir: resolve('public'),
       resolve: { ...docsVite.resolve, dedupe: ['vue', 'vue-router', '@vuepress/client'] },

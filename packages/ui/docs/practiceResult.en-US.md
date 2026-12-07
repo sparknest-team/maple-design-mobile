@@ -1,19 +1,17 @@
-# 结果与异常页
+# Results and recovery
 
-结合最新项目记录提供成功反馈、异常恢复与下一步。
+Give the user a next action after submission, an empty search, a service failure or an access error.
 
-## 完整业务体验
+## Try the workflow
 
-体验服务失败重试、空状态创建申请和项目详情返回；办理成功时可以打开最近创建的真实本地项目。结果类型只用于本地演示，不调用真实业务后端。
+Select a service failure and retry. Switch to the empty state and start a request. After creating a project in the form, return to the success state and open the latest project.
 
 ```demo
-./practices-examples/result/basic.vue
+./practices-examples/result/basic.en-US.vue
 ```
 
-## 移动端业务适配
+## Use the example in your app
 
-全部使用 Maple 自有组件。手机列表使用可选择的项目卡片，资料使用 Cell 展示，选择与日期使用 Popup。任务、跟进、收藏、归档和草稿在这些页面间共享，刷新保留当前浏览器会话数据。
+Copy the Vue single-file component into a project with Maple installed. It includes the component imports, styles, English text, sample records and interaction logic. The examples share data through this tab’s session storage. To connect the pages in your app, adapt the navigation paths to your routes.
 
-业务数据在 `practices-examples/shared/usePracticeData.js` 中；示例使用合成数据，不访问真实业务接口。归档可恢复，重置会还原整个工作区。
-
-参考信息组织：[Ant Design 表单页面](https://ant.design/docs/spec/research-form/) · [Arco Design Pro](https://github.com/arco-design/arco-design-pro) · [TDesign Starter](https://tdesign.tencent.com/starter)。全部界面使用本库组件组合。
+[All mobile business scenarios](/en-US/showcasePractices/) · [Install Maple](/en-US/quickstart/)
