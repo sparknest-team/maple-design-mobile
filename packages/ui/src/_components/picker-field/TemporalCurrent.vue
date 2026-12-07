@@ -14,8 +14,11 @@
         :aria-pressed="view === 'time'"
         @click="emit('update:view', view === 'date' ? 'time' : 'date')"
       >
-        <IconClockCircle v-if="view === 'date'" aria-hidden="true" />
-        <IconCalendar v-else aria-hidden="true" />
+        <template #icon>
+          <IconClockCircle v-if="view === 'date'" aria-hidden="true" />
+          <IconCalendar v-else aria-hidden="true" />
+        </template>
+        {{ toggleLabel }}
       </MpButton>
     </div>
   </div>

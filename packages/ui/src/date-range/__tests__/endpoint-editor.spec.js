@@ -71,8 +71,9 @@ for (const useSeconds of [false, true]) {
       },
     })
     try {
-      await toggle(wrapper).trigger('click')
-      expect(toggle(wrapper).attributes('aria-label')).toBe('选择日期')
+      expect(toggle(wrapper).text()).toBe('选择时间')
+      await toggle(wrapper).get('svg').trigger('click')
+      expect(toggle(wrapper).text()).toBe('选择日期')
       expect(wrapper.find('.mp-date-range-picker__quick-time').exists()).toBe(false)
       const detail = picker(wrapper, '.mp-date-range-picker__datetime-picker')
       expect(detail.props('columns')).toHaveLength(useSeconds ? 3 : 2)
@@ -88,8 +89,8 @@ for (const useSeconds of [false, true]) {
         value[0],
         `2026-10-25 19:15${useSeconds ? ':12' : ''}`,
       ])
-      await toggle(wrapper).trigger('click')
-      expect(toggle(wrapper).attributes('aria-label')).toBe('选择时间')
+      await toggle(wrapper).get('.mp-button__content').trigger('click')
+      expect(toggle(wrapper).text()).toBe('选择时间')
       expect(wrapper.get('.mp-date-picker__body').isVisible()).toBe(true)
     } finally {
       wrapper.unmount()
