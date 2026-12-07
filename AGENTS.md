@@ -87,6 +87,7 @@ packages/
 | 测试收集边界回归                                                                             | `pnpm check:test-collection`                                                                                                                                            |
 | 同源检查格式归一化回归                                                                       | `pnpm check:source-normalization`                                                                                                                                       |
 | 更新快照                                                                                     | 上述命令加 `-u`                                                                                                                                                         |
+| 构建生产文档站（部署用，base=/vue/） | `pnpm build:doc:site` |
 
 ## 与 PC 版（Cedar Design Web）的关系
 

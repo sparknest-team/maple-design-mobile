@@ -24,6 +24,7 @@ if (process.argv.includes('build')) {prepareMapleDocs('site')}
 
 const maple = await getMapleConfig(true)
 const docsVite = getDocumentationViteOptions(maple)
+// FX_BASE 设置文档站的部署路径；生产站通过 `pnpm build:doc:site` 固定为 /vue/。
 const base = process.env.FX_BASE || '/'
 const logo = /^https?:\/\//.test(maple.logo) ? maple.logo : '/' + maple.logo.replace(/^\/+/, '')
 const favicon = logo.startsWith('/') ? base + logo.slice(1) : logo
