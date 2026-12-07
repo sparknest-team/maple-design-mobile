@@ -101,7 +101,7 @@ Type “Test” in the bottom popup to load 20 sample people. With the keyboard 
 | search-delay | number | 500 | Debounce delay in milliseconds for search notifications and requests. |
 | clearable | boolean | false | Allow clearing an editable field; confirmation mode clears the draft and publishes after confirmation; immediate mode clears and commits directly. |
 | empty-value | string / string[] / null / function | '' / [] | Value emitted when clearing; defaults to '' in single mode and [] in multiple mode. Explicit null is preserved. |
-| empty-values | readonly unknown[]. [Empty value rules](/en-US/emptyValues/) | undefined | Empty-value recognition, inherited through field, FormItem and Form. |
+| empty-values | readonly unknown[]. [Empty value rules](/en-US/guide/empty-values/) | undefined | Empty-value recognition, inherited through field, FormItem and Form. |
 | empty-text | string | undefined | Empty reading text; defaults to a dash after inheritance. |
 | loading | boolean | false | Manual waiting feedback for the editor field; pauses selection and clearing without covering person reading content. |
 | loading-mode | 'default' / 'line' | 'default' | Editor loading indicator; does not rewrite disabled or readonly. |

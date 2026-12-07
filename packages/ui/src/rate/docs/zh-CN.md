@@ -141,7 +141,7 @@
 | half-icon      | 半选图标                                          | string \| Component              | 半星       |
 | empty-icon     | 未选中图标                                        | string \| Component              | 空星       |
 | ripple         | 点击水波纹                                        | boolean                          | true       |
-| `empty-values` | 判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/zh-CN/emptyValues/) | `readonly unknown[]` | 继承 |
+| `empty-values` | 判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/zh-CN/guide/empty-values/) | `readonly unknown[]` | 继承 |
 | `empty-text` | 纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。 | `string` | `'-'` |
 
 size/gap 不接受 xs/sm/md/lg/xl 档位；省略或非法值保留样式默认值。size 要求正数，gap 允许 0；负间距回退样式默认值。CSS var/calc/min/max/clamp 长度可用。评分按 1 或 0.5 步长归一至 0～count；非有限评分显示 0，不反向改写外部值。

@@ -1,6 +1,6 @@
 # Menu 菜单
 
-用于收纳针对当前对象的临时命令，例如更多操作、右键菜单和按钮的附加操作。选择表单数据请使用 [Select](/zh-CN/select/)；选择层级数据请使用 [Cascader](/zh-CN/cascader/)。
+用于收纳针对当前对象的临时命令，例如更多操作、右键菜单和按钮的附加操作。选择表单数据请使用 [Select](/zh-CN/components/select/)；选择层级数据请使用 [Cascader](/zh-CN/components/cascader/)。
 
 使用 `placement` 设置弹出方向，默认 `bottom`；`cover` 控制是否覆盖触发元素。通过 `auto-fit-popup-width` 使菜单与触发元素同宽，`popup-max-height` 限制菜单高度。
 
@@ -77,7 +77,7 @@
 
 ### 与 SplitButton 组合
 
-[SplitButton](/zh-CN/split-button/) 已封装按钮与下拉命令菜单的组合，并通过 `MenuOption` 定义附加操作。
+[SplitButton](/zh-CN/components/split-button/) 已封装按钮与下拉命令菜单的组合，并通过 `MenuOption` 定义附加操作。
 
 ### 触发方式
 

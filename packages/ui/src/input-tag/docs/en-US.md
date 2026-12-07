@@ -144,7 +144,7 @@ Public Props exclude the internal composition controls `baseCls`, `focused`, `di
 | loading | Business-controlled loading state; does not block input | `boolean` | `false` |
 | loading-mode | Shared field feedback appearance, independent of Loading animation types | `'default' \| 'line'` | `'default'` |
 | empty-value | Value emitted when cleared; defaults to [] in multiple mode and null in single mode | `InputTagValue \| (() => InputTagValue)` | `[]` |
-| empty-values | Empty-value recognition; field takes precedence over FormItem and Form. [Empty value rules](/en-US/emptyValues/) | `readonly unknown[]` | `-` |
+| empty-values | Empty-value recognition; field takes precedence over FormItem and Form. [Empty value rules](/en-US/guide/empty-values/) | `readonly unknown[]` | `-` |
 | empty-text | Read empty text; an explicit empty string is valid | `string` | `'-'` |
 | edit-mode | Editing mode; field takes precedence over FormItem and Form | `'direct' \| 'popup'` | `'direct'` |
 | read-pretty | Independent read presentation; explicit false overrides the parent | `boolean` | `false` |

@@ -33,7 +33,7 @@ for (const theme of [
       }, theme)
       const page = await context.newPage()
       page.on('pageerror', (e) => errors.push(e.message))
-      await page.goto(origin + '/zh-CN/date/')
+      await page.goto(origin + '/zh-CN/components/date/')
       const date = page.locator('[data-demo="time-zone-views"]')
       const [mode, label] = [
         ['page', '翻页'],
@@ -76,7 +76,7 @@ for (const theme of [
       await date.locator('[data-result="instant"]').filter({ hasText: '2026-03-09T06:00:00.000Z' }).waitFor()
       await date.getByRole('button', { name: '纽约秋季第二次 01:30', exact: true }).click()
       await date.locator('[data-result="instant"]').filter({ hasText: '2026-11-01T06:30:00.000Z' }).waitFor()
-      await page.goto(origin + '/zh-CN/date-range/')
+      await page.goto(origin + '/zh-CN/components/date-range/')
       const range = page.locator('[data-demo="zoned-range"]')
       await range.getByRole('button', { name: '跨月范围', exact: true }).waitFor()
       await range.getByRole('button', { name: '六行月份', exact: true }).click()

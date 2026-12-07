@@ -92,7 +92,7 @@ initial 表示未指定公开覆盖，实际 CSS 在组件元素处读取尺寸 
 | `blur-color` | 逐实例自定义未聚焦颜色；静态主题优先使用 token | `string` | `undefined` |
 | `empty-value` | 展示层清空输出，默认空字符串，可显式配置 null | `string \| null \| (() => string \| null)` | `''` |
 | `clearable` | 延迟编辑层清空操作，不改变每格输入 | `boolean` | `false` |
-| `empty-values` | 空值识别策略，字段优先于 FormItem 和 Form。[空值规则](/zh-CN/emptyValues/) | `readonly unknown[]` | `-` |
+| `empty-values` | 空值识别策略，字段优先于 FormItem 和 Form。[空值规则](/zh-CN/guide/empty-values/) | `readonly unknown[]` | `-` |
 | `empty-text` | 阅读空文案，显式空字符串有效 | `string` | `'-'` |
 | `edit-mode` | 编辑模式，继承 FormItem 和 Form | `'direct' \| 'popup'` | `'direct'` |
 | `read-pretty` | 独立阅读状态，显式 false 覆盖父级 | `boolean` | `false` |

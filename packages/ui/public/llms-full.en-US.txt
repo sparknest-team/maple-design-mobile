@@ -10,7 +10,7 @@ Documentation language: en-US.
 
 Document: llms/en-US/action-sheet.md
 
-<!-- Source: src/action-sheet/docs/en-US.md; locale: en-US; page: /en-US/action-sheet -->
+<!-- Source: src/action-sheet/docs/en-US.md; locale: en-US; page: /en-US/components/action-sheet/ -->
 
 # ActionSheet
 
@@ -383,7 +383,7 @@ Programmatic notification callbacks do not control task completion. Service sele
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
+The following CSS variables support customization with [ThemeProvider](en-US/components/theme-provider).
 
 <!-- component-css-variables:start -->
 
@@ -424,7 +424,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/affix.md
 
-<!-- Source: src/affix/docs/en-US.md; locale: en-US; page: /en-US/affix -->
+<!-- Source: src/affix/docs/en-US.md; locale: en-US; page: /en-US/components/affix/ -->
 
 # Affix
 
@@ -771,13 +771,13 @@ Internal custom properties and measurement values are implementation details and
 
 Document: llms/en-US/ai.md
 
-<!-- Source: docs/ai.en-US.md; locale: en-US; page: /en-US/ai -->
+<!-- Source: docs/ai.en-US.md; locale: en-US; page: /en-US/guide/ai/ -->
 
 # AI quick start
 
 Give your assistant the official llms.txt index, target platform, installed version and task. Ask it to read relevant component and scenario documentation, check real APIs and verify success, empty, error and recovery states.
 
-[LLM documentation](llms/en-US/llms.md) · [Cedar](https://cedar.show/en/) · [Maple](en-US)
+[LLM documentation](en-US/guide/llms) · [Cedar](https://cedar.show/vue/en-US/) · [Maple](en-US)
 
 ## Add Maple guidance to your project’s AGENTS.md
 
@@ -786,13 +786,13 @@ For mobile pages built with @maple-design/ui-vue, find the relevant business sce
 For drafts, filtered lists, archiving or error recovery, follow the official workflow and test success, failure and recovery.
 ```
 
-[Browse the six mobile business scenarios](llms/en-US/showcasePractices.md)
+[Browse the six mobile business scenarios](en-US/practices)
 
 ---
 
 Document: llms/en-US/alert.md
 
-<!-- Source: src/alert/docs/en-US.md; locale: en-US; page: /en-US/alert -->
+<!-- Source: src/alert/docs/en-US.md; locale: en-US; page: /en-US/components/alert/ -->
 
 # Alert
 
@@ -1179,7 +1179,7 @@ import type { AlertInstance, AlertProps, AlertStatus, AlertVariant } from 'ui'
 
 ## CSS Variables
 
-See `--mp-alert-*` variables under `:root` in `style/token.less`. All use the `--mp-alert-` prefix and support customization through [ThemeProvider](llms/en-US/theme-provider.md).
+See `--mp-alert-*` variables under `:root` in `style/token.less`. All use the `--mp-alert-` prefix and support customization through [ThemeProvider](en-US/components/theme-provider).
 
 <!-- component-css-variables:start -->
 
@@ -1294,7 +1294,7 @@ Built-in motion follows `prefers-reduced-motion: reduce`. Reduced motion does no
 
 Document: llms/en-US/atomic-css.md
 
-<!-- Source: src/atomic-css/docs/en-US.md; locale: en-US; page: /en-US/atomic-css -->
+<!-- Source: src/atomic-css/docs/en-US.md; locale: en-US; page: /en-US/guide/style/atomic-css/ -->
 
 # Atomic CSS
 
@@ -1309,7 +1309,7 @@ Tailwind's `prefix` is global, so one Tailwind instance cannot load the Cedar an
 
 Cedar: `@cedar-design/preset-unocss-vue` / `@cedar-design/preset-tailwindcss-vue` with `c-` prefix.
 
-Daily class cheat sheet: [Common Utilities](llms/en-US/atomic-usage.md).
+Daily class cheat sheet: [Common Utilities](en-US/guide/style/atomic-usage).
 
 ```js
 // playground-ignore
@@ -1681,11 +1681,11 @@ const fonts = [
 
 Document: llms/en-US/atomic-usage.md
 
-<!-- Source: src/atomic-usage/docs/en-US.md; locale: en-US; page: /en-US/atomic-usage -->
+<!-- Source: src/atomic-usage/docs/en-US.md; locale: en-US; page: /en-US/guide/style/atomic-usage/ -->
 
 # Common Utilities
 
-Daily class cheat sheet. Setup and theme tokens: [Atomic CSS](llms/en-US/atomic-css.md).
+Daily class cheat sheet. Setup and theme tokens: [Atomic CSS](en-US/guide/style/atomic-css).
 
 - Always use the `mp-` prefix; no unprefixed aliases
 - Numeric spacing / size: `1 = 1px`, e.g. `mp-p-8` is 8px, `mp-h-40` is 40px
@@ -1776,7 +1776,7 @@ Theme color classes set only the matching property. Pair border color with a wid
 | Text | `mp-text-primary` `mp-text-success` `mp-text-white` |
 | Border color | `mp-border-primary` `mp-border-danger` |
 
-Semantic levels (`mp-text-1`, `mp-fill-2`, `mp-color-border-2`, `mp-bg-1`) live on [Color](llms/en-US/color.md). Palette scales: [Palette](llms/en-US/palette.md).
+Semantic levels (`mp-text-1`, `mp-fill-2`, `mp-color-border-2`, `mp-bg-1`) live on [Color](en-US/guide/style/color). Palette scales: [Palette](en-US/guide/style/palette).
 
 ```html
 <!-- playground-ignore -->
@@ -1813,10 +1813,10 @@ Do not interpolate class names such as `mp-bg-${status}`; Uno / TW only scans co
 
 | Topic | Where |
 | --- | --- |
-| Elevation / shadow | [Elevation](llms/en-US/style.md); `mp-shadow-*` is blocked |
-| Semantic color levels | [Color](llms/en-US/color.md) |
-| Palette scales | [Palette](llms/en-US/palette.md) |
-| Install / config | [Atomic CSS](llms/en-US/atomic-css.md) |
+| Elevation / shadow | [Elevation](en-US/guide/style); `mp-shadow-*` is blocked |
+| Semantic color levels | [Color](en-US/guide/style/color) |
+| Palette scales | [Palette](en-US/guide/style/palette) |
+| Install / config | [Atomic CSS](en-US/guide/style/atomic-css) |
 
 ## Basic examples
 
@@ -1867,7 +1867,7 @@ import '@maple-design/ui-vue/utilities/style'
 
 Document: llms/en-US/auto-complete.md
 
-<!-- Source: src/auto-complete/docs/en-US.md; locale: en-US; page: /en-US/auto-complete -->
+<!-- Source: src/auto-complete/docs/en-US.md; locale: en-US; page: /en-US/components/auto-complete/ -->
 
 # AutoComplete
 
@@ -2436,7 +2436,7 @@ const options = [
 | edit-mode | Editing mode, inherited from FormItem and Form | `'direct' \| 'popup'` | `'direct'` |
 | read-pretty | Independent read presentation; explicit false overrides the parent | `boolean` | `false` |
 | empty-value | Clear output; explicit null is submitted unchanged | `string \| null \| (() => string \| null)` | `''` |
-| empty-values | Empty-value recognition; field takes precedence over FormItem and Form. [Empty value rules](llms/en-US/emptyValues.md) | `readonly unknown[]` | `-` |
+| empty-values | Empty-value recognition; field takes precedence over FormItem and Form. [Empty value rules](en-US/guide/empty-values) | `readonly unknown[]` | `-` |
 | empty-text | Read empty text; an explicit empty string is valid | `string` | `'-'` |
 | before-commit | Guard before saving a deferred edit; return a boolean or Promise, or complete via done | `(payload: { value: unknown; previousValue: unknown }, done: (allow?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => void \| boolean \| Promise<void \| boolean>` | `-` |
 | open | Controlled editor visibility, separate from native input focus | `boolean` | `-` |
@@ -2565,7 +2565,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/avatar.md
 
-<!-- Source: src/avatar/docs/en-US.md; locale: en-US; page: /en-US/avatar -->
+<!-- Source: src/avatar/docs/en-US.md; locale: en-US; page: /en-US/components/avatar/ -->
 
 # Avatar
 
@@ -3247,7 +3247,7 @@ Built-in CSS transitions follow `prefers-reduced-motion: reduce`. Removing trans
 
 Document: llms/en-US/back-top.md
 
-<!-- Source: src/back-top/docs/en-US.md; locale: en-US; page: /en-US/back-top -->
+<!-- Source: src/back-top/docs/en-US.md; locale: en-US; page: /en-US/components/back-top/ -->
 
 # BackTop
 
@@ -3673,7 +3673,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/badge.md
 
-<!-- Source: src/badge/docs/en-US.md; locale: en-US; page: /en-US/badge -->
+<!-- Source: src/badge/docs/en-US.md; locale: en-US; page: /en-US/components/badge/ -->
 
 # Badge
 
@@ -4206,7 +4206,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/breadcrumb.md
 
-<!-- Source: src/breadcrumb/docs/en-US.md; locale: en-US; page: /en-US/breadcrumb -->
+<!-- Source: src/breadcrumb/docs/en-US.md; locale: en-US; page: /en-US/components/breadcrumb/ -->
 
 # Breadcrumb
 
@@ -4622,7 +4622,7 @@ interface BreadcrumbRoute {
 
 ## CSS Variables
 
-Customize these CSS variables through [ThemeProvider](llms/en-US/theme-provider.md).
+Customize these CSS variables through [ThemeProvider](en-US/components/theme-provider).
 
 <!-- component-css-variables:start -->
 
@@ -4675,7 +4675,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/browserAdaptation.md
 
-<!-- Source: docs/browserAdaptation.en-US.md; locale: en-US; page: /en-US/browserAdaptation -->
+<!-- Source: docs/browserAdaptation.en-US.md; locale: en-US; page: /en-US/guide/browser-adaptation/ -->
 
 # Browser Adaptation
 
@@ -4801,13 +4801,13 @@ import '@maple-design/touch-emulator-vue'
 
 ## App / WebView safe area
 
-See [SafeArea and App Integration](llms/en-US/safe-area.md) for native overrides, explicit zero, consumption boundaries, portals and keyboard limitations.
+See [SafeArea and App Integration](en-US/components/safe-area) for native overrides, explicit zero, consumption boundaries, portals and keyboard limitations.
 
 ---
 
 Document: llms/en-US/button.md
 
-<!-- Source: src/button/docs/en-US.md; locale: en-US; page: /en-US/button -->
+<!-- Source: src/button/docs/en-US.md; locale: en-US; page: /en-US/components/button/ -->
 
 # Button
 
@@ -5899,7 +5899,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/card.md
 
-<!-- Source: src/card/docs/en-US.md; locale: en-US; page: /en-US/card -->
+<!-- Source: src/card/docs/en-US.md; locale: en-US; page: /en-US/components/card/ -->
 
 # Card
 
@@ -6625,7 +6625,7 @@ Use `--mp-card-content-row-margin` for horizontal content spacing. `--mp-card-an
 
 Document: llms/en-US/carousel.md
 
-<!-- Source: src/carousel/docs/en-US.md; locale: en-US; page: /en-US/carousel -->
+<!-- Source: src/carousel/docs/en-US.md; locale: en-US; page: /en-US/components/carousel/ -->
 
 # Carousel
 
@@ -8408,7 +8408,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/cascader.md
 
-<!-- Source: src/cascader/docs/en-US.md; locale: en-US; page: /en-US/cascader -->
+<!-- Source: src/cascader/docs/en-US.md; locale: en-US; page: /en-US/components/cascader/ -->
 
 # Cascader
 
@@ -9110,7 +9110,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/cell.md
 
-<!-- Source: src/cell/docs/en-US.md; locale: en-US; page: /en-US/cell -->
+<!-- Source: src/cell/docs/en-US.md; locale: en-US; page: /en-US/components/cell/ -->
 
 # Cell
 
@@ -9318,7 +9318,7 @@ import { Cell, type CellProps, type CellInstance } from '@maple-design/ui-vue'
 
 ## CSS Variables
 
-Customize these CSS variables through [ThemeProvider](llms/en-US/theme-provider.md).
+Customize these CSS variables through [ThemeProvider](en-US/components/theme-provider).
 
 <!-- component-css-variables:start -->
 
@@ -9357,9 +9357,19 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 ---
 
+Document: llms/en-US/changelog.md
+
+<!-- Source: docs/changelog.en-US.md; locale: en-US; page: /en-US/changelog/ -->
+
+# Changelog
+
+<!-- @include: ../CHANGELOG.md{3-} -->
+
+---
+
 Document: llms/en-US/checkbox.md
 
-<!-- Source: src/checkbox/docs/en-US.md; locale: en-US; page: /en-US/checkbox -->
+<!-- Source: src/checkbox/docs/en-US.md; locale: en-US; page: /en-US/components/checkbox/ -->
 
 # Checkbox
 
@@ -10430,7 +10440,7 @@ The nullable Checkbox model is preserved. checked in default / checkbox slots is
 | read-pretty | Independent read presentation; explicit false overrides the parent | `boolean` | `false` |
 | clearable | Deferred editor clearing; does not change native deselection | `boolean` | `false` |
 | empty-value | Explicit presentation clear output; does not control native unchecking | `boolean \| (string \| number \| boolean)[] \| null \| (() => boolean \| (string \| number \| boolean)[] \| null)` | `false` |
-| empty-values | Empty-value recognition; field takes precedence over FormItem and Form. [Empty value rules](llms/en-US/emptyValues.md) | `readonly unknown[]` | `-` |
+| empty-values | Empty-value recognition; field takes precedence over FormItem and Form. [Empty value rules](en-US/guide/empty-values) | `readonly unknown[]` | `-` |
 | empty-text | Read empty text; an explicit empty string is valid | `string` | `'-'` |
 | before-commit | Guard before saving a deferred edit; return a boolean or Promise, or complete via done | `(payload: { value: unknown; previousValue: unknown }, done: (allow?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => void \| boolean \| Promise<void \| boolean>` | `-` |
 | open | Controlled editor visibility, separate from native input focus | `boolean` | `-` |
@@ -10600,7 +10610,7 @@ Built-in CSS transitions follow `prefers-reduced-motion: reduce`. Removing trans
 
 Document: llms/en-US/cli.md
 
-<!-- Source: docs/cli.en-US.md; locale: en-US; page: /en-US/cli -->
+<!-- Source: docs/cli.en-US.md; locale: en-US; page: /en-US/guide/cli/ -->
 
 # Components Library Tools
 
@@ -10858,7 +10868,7 @@ pnpm config set sharp_libvips_binary_host "https://npmmirror.com/mirrors/sharp-l
 
 Document: llms/en-US/code.md
 
-<!-- Source: src/code/docs/en-US.md; locale: en-US; page: /en-US/code -->
+<!-- Source: src/code/docs/en-US.md; locale: en-US; page: /en-US/components/code/ -->
 
 # Code
 
@@ -11011,7 +11021,7 @@ import { Code, type CodeProps, type CodeInstance } from '@maple-design/ui-vue'
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
+The following CSS variables support customization with [ThemeProvider](en-US/components/theme-provider).
 
 <!-- component-css-variables:start -->
 
@@ -11042,7 +11052,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/col.md
 
-<!-- Source: src/col/docs/en-US.md; locale: en-US; page: /en-US/col -->
+<!-- Source: src/col/docs/en-US.md; locale: en-US; page: /en-US/components/col/ -->
 
 # Col
 
@@ -11308,7 +11318,7 @@ Internal custom properties and measurement values are implementation details and
 
 Document: llms/en-US/collapse.md
 
-<!-- Source: src/collapse/docs/en-US.md; locale: en-US; page: /en-US/collapse -->
+<!-- Source: src/collapse/docs/en-US.md; locale: en-US; page: /en-US/components/collapse/ -->
 
 # Collapse
 
@@ -11941,12 +11951,12 @@ Built-in CSS transitions follow `prefers-reduced-motion: reduce`. Removing trans
 
 Document: llms/en-US/color.md
 
-<!-- Source: src/color/docs/en-US.md; locale: en-US; page: /en-US/color -->
+<!-- Source: src/color/docs/en-US.md; locale: en-US; page: /en-US/guide/style/color/ -->
 
 # Color
 
 Semantic color utilities with prefix `mp-` (Cedar uses `c-*`), variables `--mp-*`.  
-Full scales: [Palette](llms/en-US/palette.md).
+Full scales: [Palette](en-US/guide/style/palette).
 
 ```js
 // playground-ignore
@@ -12033,255 +12043,9 @@ const levels = [1, 2, 3, 4]
 
 ---
 
-Document: llms/en-US/componentReuse.md
-
-<!-- Source: docs/componentReuse.en-US.md; locale: en-US; page: /en-US/componentReuse -->
-
-# Cross-platform component reuse
-
-The labels mean: Same source (verified copies), Logic copies (verified), Same source (planned copies), Adapt (planned copies after adaptation), Logic copies (planned; keep platform UI), Separate (different abstraction). Each library owns its source; there is no shared runtime core or generated component source. Planned labels do not mean completed alignment. Unmarked entries are unassessed or have no confirmed counterpart. The detailed audit below is maintained in Chinese.
-
-# Cedar / Maple 跨端代码复用调研
-
-审计日期：2026-10-09。基于当前工作区源码（包含正在进行的 API 对齐改动），不是发布版本保证。标记规则更新：2026-09-21；已完成的完整同源与逻辑同源均有独立源码门禁。
-
-已同源 56 组；待同源 0 组；待适配 0 组；逻辑待同源 0 组；逻辑已同源 15 组；独立 1 组。按组件族计数，包含子组件及异名 Drawer / Popup；不等于菜单条目数量。
-
-## 菜单标记
-
-| 标记 | 含义 | 建议顺序 |
-| --- | --- | --- |
-| [已同源] | 已完成对应范围的源码对齐并纳入一致性检查；两端各自维护源码 | P0：保持检查，作为后续样板 |
-| [逻辑已同源] | 稳定逻辑已独立复制并纳入一致性检查；端侧展示/交互按职责保留 | P0：保持检查 |
-| [待同源] | 主体适合同源复制；尚待实现对齐与双端验证，不是已完成 | P1 |
-| [待适配] | 先对齐 API 或适配依赖，再同源复制主体；尚未完成 | P2 |
-| [逻辑待同源] | 计划将内部逻辑同源复制为两份，保留端侧展示/交互；尚未完成 | P3 |
-| [独立] | 同名但语义层级不同，不要求主体同源 | 暂缓 |
-
-未标记表示本次没有确认跨端对应关系，或是主题/指南/指令等页面；不表示无法复用。所有候选均采用独立复制、双端同步维护；不引用同一份核心，不建立跨库运行时依赖，不通过外部模板生成组件源码。各库内部工具复用不受影响。
-
-## 调研依据和限制
-
-重新运行 api-contract-inventory.mjs，从 TypeScript 根入口追踪得到 Cedar 129 / Maple 119 个运行时 Props 导出，97 个同名导出可比较（包含子组件）。Props 名称相同不能证明默认值、类型、事件、插槽、方法和行为完全一致。额外检查了主体模板/TSX、事件触发、插槽、计时与弹层依赖；详细 Props 键差异见下方附录。单独登记尚未收口的能力与主体差异，不把历史根导出不对称当作当前结论。
-
-copied-components-check.mjs 覆盖完整同源主体；copied-foundations-check.mjs 覆盖逻辑同源控制器。安装入口、主题 token、图标及端侧视图仍由两库独立维护。新增检查不会自动升级分类，须完成双端验证后更新。
-
-初轮完成调研、菜单和文档标记；后续已完成的复制重构按同源标记维护。后续严格遵循包内复制 + 一致性检查方式：先修改并验证一端，再复制自然一致的部分至另一端，仅调整前缀、本地导入与必要端侧实现，后续两边同步修改。不抽取两端共同引用的核心实现，不共享实例或状态。
-
-## 逐组件建议
-
-| Cedar | Maple | 标记 | 依据 / 同源对齐前置条件 |
-| --- | --- | --- | --- |
-| affix | affix | 已同源 | 现有 copied-components-check 已验证主体、Props、样式及契约测试的规范化一致性；保留各库 platform、命名空间及安装入口。 |
-| badge | badge | 已同源 | 现有 copied-components-check 已验证主体、Props、样式及契约测试的规范化一致性；保留各库 platform、命名空间及安装入口。 |
-| card | card | 已同源 | 现有 copied-components-check 已验证主体、Props、样式及契约测试的规范化一致性；保留各库 platform、命名空间及安装入口。 |
-| switch | switch | 已同源 | 现有 copied-components-check 已验证主体、Props、样式及契约测试的规范化一致性；保留各库 platform、命名空间及安装入口。 |
-| space | space | 已同源 | 独立同源复制已复核：主体、Props、子节点展开、主样式、五档尺寸 token 与配对测试一致。两端默认 wrap=false、size=md、block=true；Maple 内置主题同步 Cedar 间距。不共享核心或实例，仅保留本地安装和命名空间适配。 |
-| divider | divider | 已同源 | 2026-09-08 完成独立源码复制；主体、Props、关键样式和配对测试纳入一致性检查，双端组件测试及 SSR 通过。动态增删默认插槽会同步更新带文字样式；opacity=0 生效；hairline 优先于 thickness，并输出 aria-orientation。 |
-| alert | alert | 已同源 | 2026-09-08 完成独立源码复制；主体、Props、关键样式和配对测试纳入一致性检查，双端组件测试及 SSR 通过。关闭按钮支持键盘操作，close 只触发一次，closed 在离场动画完成后触发。Maple 内部关闭类由 __close-icon 调整为 __close-btn；默认图标资源由各库本地适配。 |
-| tag | tag | 已同源 | 2026-09-08 完成独立源码复制；主体、Props、关键样式和配对测试纳入一致性检查，双端组件测试及 SSR 通过。两端保留独立的 show/checked 状态，受控值由调用方更新；保留淡出效果，class/style 显式透传给实际标签。尺寸配置、RTL 上下文及图标资源由各库本地适配，移动端触控尺寸保留在 token 中。 |
-| count-to | count-to | 已同源 | 2026-09-08 完成独立源码复制；主体、Props、关键样式和配对测试纳入一致性检查，双端组件测试及 SSR 通过。动画在卸载及 KeepAlive 停用时暂停，重新激活后恢复；各实例的数值和动画状态独立。 |
-| countdown | countdown | 已同源 | 2026-09-08 完成独立源码复制；主体、Props、关键样式和配对测试纳入一致性检查，双端组件测试及 SSR 通过。SSR 输出初始格式化时间。暂停时修改 format 会更新显示；结束事件每轮只触发一次，reset 后可开始新一轮；卸载清理动画帧。 |
-| statistic | statistic | 已同源 | 2026-09-08 完成独立源码复制；主体、Props、关键样式和配对测试纳入一致性检查，双端组件测试及 SSR 通过。默认插槽动态出现/消失时同步切换占位文字；动画在卸载及 KeepAlive 停用时暂停。 |
-| skeleton | skeleton | 已同源 | 2026-09-08 完成独立源码复制；主体、Props、关键样式和配对测试纳入一致性检查，双端组件测试及 SSR 通过。Skeleton、SkeletonLine、SkeletonShape 均采用独立复制的源码；各库骨架主题和尺寸 token 独立维护。 |
-| steps | steps | 已同源 | 2026-09-08 完成独立源码复制；主体、Props、关键样式和配对测试纳入一致性检查，双端组件测试及 SSR 通过。Steps 和 Step 的主体、Props、上下文协议与样式同源复制；注入 Symbol 分别定义在各库，不跨库共享。保留四种 type 和原有状态/事件契约。 |
-| page-header | page-header | 已同源 | 2026-09-08 完成独立源码复制；主体、Props、关键样式和配对测试纳入一致性检查，双端组件测试及 SSR 通过。返回按钮统一使用原生 button，支持键盘触发并派发 back(MouseEvent)。Cedar 内部类名由 c-page-header-xxx 调整为 c-page-header__xxx；图标资源仍由本库提供。 |
-| icon | icon | 已同源 | 2026-09-08 完成独立源码复制；主体、Props、关键样式和配对测试纳入一致性检查，双端组件测试及 SSR 通过。只解析本应用已注册的图标；连续切换 name 会取消过期定时器，卸载后不再执行切换。各库注册前缀和历史 spin 类由本地适配保留，图标资源不跨库引用。 |
-| avatar | avatar | 已同源 | 2026-09-11 完成独立源码复制；Avatar/AvatarGroup 主体、Props、图片 load/error、文字缩放与分组折叠纳入一致性检查。size 支持 CSS 长度；ObjectFit 更名为 AvatarObjectFit。图标、Popover、安装入口与 token 前缀由各库适配。 |
-| button | button | 已同源 | 共同契约补齐后选择 Maple：Button/ButtonGroup、Props、交互逻辑、样式和 12 组 demo 已复制对齐并纳入检查；注册入口和命名空间各自保留。竞赛证据见 button-race.json。 |
-| breadcrumb | breadcrumb | 已同源 | 2026-09-08 完成 Breadcrumb / BreadcrumbItem 独立源码复制；主体、Props、上下文、类型、关键样式及配对测试纳入一致性检查。双端组件测试与 SSR 通过；图标、安装入口、Menu 和主题 token 本地适配。统一非空 routes 优先、分隔符优先级与 select(route, event)，修复空 routes 和省略项菜单行为。 |
-| collapse | collapse | 已同源 | 2026-09-15 完成独立源码复制；Collapse/CollapseItem 主体 SFC、9 项公共 Props、change/toggleAll、键盘与 destroyOnHide 纳入一致性检查。去掉 Maple elevation；默认图标与尺寸 token 由各库 platform 适配。 |
-| pagination | pagination | 已同源 | 统一主体 SFC、23 项 Props、4 个事件、6 个插槽、分页状态与按钮和布局；12 组 demo 对齐。Locale、Input、Select 使用显式平台适配，480px 容器自动简洁模式；同源检查覆盖 13 个实现文件。 |
-| empty | empty | 已同源 | 2026-09-15 完成独立源码复制；主体 SFC、6 项 Props、click、image/default/extra 插槽与尺寸档位纳入一致性检查。去掉 icon/inConfigProvider；ConfigProvider 空状态、默认图标、locale 与尺寸 token 由各库 platform 适配。 |
-| result | result | 已同源 | 2026-09-20 完成独立源码复制：Result 主体渲染、公共 Props、状态图形、animation/imageSize、插槽与关键 token 已统一，并由 lightweight-feedback-same-source 门禁验证。两端仅保留图标资源和本地入口适配。 第二十五批：主体格式、图形及规范 Token 门禁复验，所有状态、imageSize/动画/插槽与 SSR 验证通过。 |
-| link | link | 已同源 | 以 Cedar 原生链接与 hoverable 为基础，补齐键盘焦点、加载动画、动态图标插槽及禁用属性透传；主体、Props、主样式和配对测试独立复制并验证，保留本地图标和主题 token。 |
-| loading | loading | 已同源 | 2026-09-20 完成独立源码复制：Loading 主体渲染、公共 Props、五类动画、数值尺寸、hideIcon、内容遮罩、插槽与关键 token 已统一，并由 lightweight-feedback-same-source 门禁验证。 第二十五批：统一格式并改为从规范 style/token.less 验证 Token，动画、数值尺寸、SSR 回归复验。 |
-| grid | grid | 已同源 | Grid/GridItem/Row/Col 主体、Props、响应式逻辑、样式和契约测试已按包内复制统一；Row/Col 有独立源码、安装和样式入口，两端 demo 配对。 入口职责已分离：Grid 仅包含 Grid.Item；Row/Col 独立入口、注册、文档与 Demo，不再通过 Grid 转导出。 |
-| input-number | input-number | 已同源 | 主体、19 项 Props、数值编辑/提交控制器、独立 Decimal 运算、触控长按、样式及 Token 已独立复制；14 对核心/视图/样式/测试文件和 7 对 Demo 纳入一致性门禁。两端分别接入本库表单与全局多语言，77 项测试及双端类型检查和包构建通过；Checkbox / Radio 另批处理。 |
-| ellipsis | ellipsis | 已同源 | 主体、Props、样式/Token 与配对测试独立复制；统一受控 expand/defaultExpand、键盘展开、Tooltip 配置与内容回退，移除多余外壳。与 BackTop 共 12 对文件门禁，仅前缀/本地导入不同。 第二十五批：主体、样式和配对测试复验；模板与副作用导入仍严格比较，受控展开/键盘与 Tooltip 接入不漂移。 |
-| progress | progress | 已同源 | 2026-10-09 主体/Props/样式/Token 独立复制，家族双端136项测试及14源/样式/测试对和5Demo门禁通过。Progress 保留 number|string size、0–100 percent，补齐 steps/buffer/track/rotate/渐变/未知进度与圆形状态图标；Group 统一 showText/#text、超额裁剪、键盘 Tooltip 和 SSR。本地安装/ConfigProvider 尺寸接线独立，真实浏览器视觉仍单列待验收。 |
-| progress-group | progress-group | 已同源 | 2026-10-09 主体/Props/样式/Token 独立复制，家族双端136项测试及14源/样式/测试对和5Demo门禁通过。Progress 保留 number|string size、0–100 percent，补齐 steps/buffer/track/rotate/渐变/未知进度与圆形状态图标；Group 统一 showText/#text、超额裁剪、键盘 Tooltip 和 SSR。本地安装/ConfigProvider 尺寸接线独立，真实浏览器视觉仍单列待验收。 |
-| back-top | back-top | 已同源 | 主体、Props、滚动控制器、样式/Token 和配对测试独立复制；默认监听页面，200ms/quartOut，支持动态目标、原生键盘、KeepAlive/卸载取消及 SSR。与 Ellipsis 共 12 对文件门禁，不共享运行时。 第二十五批：复制样式与规范格式，保留严格滚动/取消/SSR 契约；绑定导入排序与本地别名规范化不忽略主体。 |
-| watermark | watermark | 已同源 | 2026-09-20 已完成独立同源：统一 Canvas renderer、Props/types、文字与图片、多行/自动测量、repeat/staggered、grayscale、antiTamper、fullscreen、error/redraw、SSR 和生命周期；Maple 已删除 foreignObject content 插槽及 resize 旧方法。两端主体仅保留前缀、本地 import 和主题标识差异，并纳入源码门禁。 |
-| checkbox | checkbox | 已同源 | 2026-10-09 主体已独立复制：原生 input/label、Group、Props、Context、BEM 样式及图标/实例外观/原生属性补齐；15 对主体/公开类型/测试/样式门禁及既有组核心门禁通过。本库 Form/安装接线、契约登记的 PC/触控密度默认值独立保留；无共享运行时。逐组件行为/SSR/主题通过，真实浏览器视觉仍单列待验收。 |
-| radio | radio | 已同源 | 2026-10-09 主体已独立复制：原生 input/label、Group、Props、Context、BEM 样式及图标/实例外观/原生属性补齐；15 对主体/公开类型/测试/样式门禁及既有组核心门禁通过。本库 Form/安装接线、契约登记的 PC/触控密度默认值独立保留；无共享运行时。逐组件行为/SSR/主题通过，真实浏览器视觉仍单列待验收。 |
-| rate | rate | 已同源 | 2026-10-09 已完成主体、Props/公开类型、交互、样式规则及15公共Token后缀独立复制同源；错误/禁用/焦点使用系统角色，私有映射在组件根支持局部覆盖。金色/主色与几何默认差异纳入主题契约，仅Form/安装/图标接线本地维护；源码/类型/实际Less门禁与两端交互测试通过。 第二十五批：修复门禁失效起始标记，必须比较真实 rate-core 主体；Props/主体/交互测试重新验证，图标与 Form 本地接线保留。 |
-| slider | slider | 已同源 | 2026-10-09 完成主体、Props/公开类型、值归一化、Pointer/键盘、范围/小数步长、marks/ticks/InputNumber、标签/颜色与样式Token独立复制同源；showTooltip统一false/true/always并移除labelVisible。Form/provider/安装接线留本库；成对交互测试、3组Demo与实际Less编译门禁覆盖。 |
-| input | input | 已同源 | 2026-10-09 完成主体复核：Input/InputGroup/Password、Props/公开类型、值模型、原生属性和样式规则独立复制同源；输入及清空管线、受控拒绝、IME、表单/键盘回归已补齐，24对Input/Textarea门禁防漂移。保留本库Form/安装接线与FieldDecorator已登记的PC hover/移动常驻清空表现。 |
-| textarea | textarea | 已同源 | 2026-10-09 以完善后的Cedar SFC独立复制至Maple；hint/line/实例颜色、原生attrs、清空/计数、IME/长度、自动高度及KeepAlive清理一致，公开Emits/Slots/Expose与Demo补齐。resize默认Cedar开启/Maple关闭及尺寸密度登记为平台差异；没有共享运行时。 |
-| verification-code | verification-code | 已同源 | 2026-10-09：验证码主体、Props/Emits/Slots/Expose、四项Token、样式与四组Demo独立复制同源，11对保留类型声明的门禁通过。Cedar22/Maple27专项测试通过，覆盖受控拒绝、IME/Unicode、短信填入、粘贴、单格替换、Form单通知及KeepAlive取消；仅各库Form/安装接线保留独立。未宣称浏览器视觉全验。 |
-| search | search | 逻辑已同源 | 2026-10-09：Search控制器、Props/Emits/Slots/Expose、历史内容及配对Demo独立复制，9对源码和25项公共Token门禁通过；Cedar30/Maple36测试通过。不可变model、受控拒绝、Form单通知、弹窗内外取消/焦点、全局语言、inputAttrs/error及实际variant效果已补齐；仅保留PC InputGroup/移动条、Drawer/Popup、本地接线和登记的默认密度/historyPopup/shape差异。 |
-| infinite-scroll | infinite-scroll | 已同源 | 2026-09-21 完成独立源码复制：主体 SFC、Props 与关键样式纳入同源门禁，统一分页状态机、CSS length 阈值、滚动容器、可见性恢复、KeepAlive 与清理行为。两端 locale.ts 仅桥接各自的全局语言系统，不持有独立语言状态，也不共享运行时。 |
-| list | list | 已同源 | 2026-10-09 完成List/ListItem SFC、Props/类型、样式规则及34公共Token后缀独立复制同源；Maple补maxHeight/scrollbar/virtualListProps/scrollIntoView。两端VirtualList修复align/数据缩小/threshold。render-adapter仅接本库Scrollbar与ConfigProvider空态，默认密度登记为平台差异；9对主体/API/样式/测试/Demo门禁覆盖。 |
-| image | image | 已同源 | 2026-09-15 完成独立源码复制；Image/Preview/PreviewGroup 主体 SFC、加载回退、预览控制器与命令式 API 纳入一致性检查。去掉 platform.config；懒加载用原生 loading、图标/默认加载器/默认值由各库 platform 与 setPropsDefaults 适配。 |
-| overlay | overlay | 已同源 | 2026-09-21 完成独立同源：主体 SFC、Props 和结构样式已复制并纳入门禁；统一 popup-layer/z-index、容器滚动锁、真实 Teleport Document、背景 pointer 序列、最上层 ESC、受控状态、KeepAlive 和过渡生命周期。 |
-| dialog | dialog | 逻辑已同源 | 2026-09-21 完成逻辑同源。两端 Dialog 直接消费同源 modal-surface，不再嵌套 Popup 或维护端侧弹层状态机；use-dialog、use-dialog-drag、service 三份核心均为独立复制并纳入门禁，统一 beforeClose 竞态、拖拽、Promise/update/close、默认配置、宿主销毁及 app context。PC 与移动端保留各自 DOM、图标和样式。 |
-| theme-provider | theme-provider | 已同源 | 主体、Props、函数注入、安装、默认值设置及配对测试已独立同源；仅前缀与本地导入不同，不共享运行时代码或状态。 |
-| select | select | 已同源 | 主体、控制器、选项与搜索/虚拟列表算法、Menu 及语义样式已独立复制并纳入 check:selection-presentations；Cedar 仅 menu，Maple 通过静态扩展文件提供 list/picker 和移动触摸样式。公共 API 以 Cedar 为准；本地 Form/空状态接入独立，无跨库运行时、共享实例或 platform 配置。 第二十五批：公共源码保留严格主体比较，仅规范本地绑定导入的排序；Select/Checkbox BEM 同步原生同源控件，移动 presentation 扩展独立。 |
-| cascader | cascader | 已同源 | 主体、控制器、树/路径/搜索/懒加载算法、CascaderPanel、Menu 与语义样式已独立复制；草稿会话由控制器统一持有。Cedar 仅 menu，Maple 的 list/picker 位于独立静态扩展文件；公共源码纳入 check:selection-presentations，保留本地系统接入与移动触摸样式差异，不共享运行时代码。 第二十五批：公共源码、路径算法与样式完成复制收口，移除旧 Checkbox/Radio hover 类名，使用 --状态与 __control；list/picker 仍为本地扩展。 |
-| auto-complete | auto-complete | 已同源 | 2026-09-23 主体、Props、类型出口、Menu 样式和配对交互/SSR 测试完成独立同源复制；两端直接消费本地 Input、Trigger、Select 选项算法。统一 shouldOpen/过滤、分组、异步候选、虚拟列表、长度规则、Form 继承及焦点事件，补齐 hint/颜色/键盘提示；无跨库运行时或 platform 配置，AutoComplete 不提供滚轮 presentation。 第二十五批：主体、Props、配对44项交互测试及样式复制收口；绑定导入按本地路径排序，不忽略主体、模板或副作用导入顺序。 |
-| date | date | 逻辑已同源 | 2026-09-30：日期族模型/严格解析、Date 禁用回调、包含边界、时分秒分级约束、范围提交、字段与纯面板主体和事件已独立复制；42 对源码/测试门禁覆盖；第十一批对齐 showCurrent、showNowButton 与 exchangeTime，当前动作复用统一校验/确认，删除旧按钮名和 Cedar 全局时间交换覆盖；第十批统一快捷项、视口控制/通知、预览与确认校验，保留独立复制源码。第九批拆清字段/纯面板 API，复制公共面板 Props/事件协议并补齐入口与展示 Options 类型；Cedar 纯面板移除字段/浮层 Prop 泄漏，Maple dayStartOfWeek 改为整数 0–6 并修复范围日历转发，旧 firstDayOfWeek 不保留。两端默认秒精度，format/valueFormat、defaultValue/defaultOpen、type、select/change/confirm/open-change/clear 对齐。桌面日历/Trigger 与移动滚轮/时钟/Popup 保留本地 presentation，Form 与全局多语言各自接入；Maple 多选和 Cedar 周/季度为明确展示能力差异，无共享运行时或 platform 配置。第十二批两端独立复制月份标签函数，补齐 abbreviation（仅日历月份网格），保留标题/星期/滚轮不变；第十三批删除 Cedar 日期级 locale 覆盖，Maple 范围内嵌日历仅接外观白名单，字段空默认不覆盖嵌套外观；修复范围日历误用滚轮默认展示。第十四批时间展示类型/白名单独立复制，Maple 单值/范围日期时间滚轮只接尺寸与外观，calendarClock 明确时钟；Cedar 内嵌时间精度服从日期根。第十五批删除 Cedar 字段无效 pickerProps/范围 datePickerProps，Maple 保留真实插件；旧 Demo 初始时间迁移到日期顶层。第十六批语言/周起始改为本库命名空间内的实例元数据，不覆盖宿主 Dayjs 默认或基础语言；模型字符串固定英文协议，展示/手输走全局界面语言，多实例更新/卸载和跨年周比较已回归。第十七批默认周文本按实例语言/周起始严格反解析并复用禁用/范围提交；季度由当前 Dayjs 原生支持，追加回归。第十八批两端公共所有者统一可编辑条件，单值/范围真实手输测试独立复制；Maple 原生输入与日历按钮/Popup 分离，Enter/blur、IME、拒绝回写、禁用和范围顺序已验证，multiple/函数格式保留面板选择。移动按钮 Token 登记为明确本地扩展；浏览器软键盘/触控验收未做。第十九批补齐 Maple 日期字段视口/快捷项事件转发，单值/范围完整所有者链路及真实日历导航回归；拒绝嵌套受控视口不改选择值，默认快捷项仍走确认。第二十批 Maple 字段嵌套 Options 删除无效 presentation，根字段/纯面板模式保留；两端复制过滤器阻止嵌套选择器，根模式动态切换不改模型，发布类型根正例/嵌套反例验证。 第二十一批补齐 Maple 周起始日动态更新的真实日期列回归（单值/范围及字段），本地格子改为响应式派生，与 Cedar 原有响应式行为一致；切换不提交模型。 第二十二批修复 Maple 日/月/年导航移除 min/max 后遗留禁用状态；十二个实际单值/范围及字段回归验证按端恢复，不改模型。导航禁用属于本地展示，日期候选约束仍使用两库独立同源规则。 |
-| date-range | date-range | 逻辑已同源 | 2026-09-30：日期族模型/严格解析、Date 禁用回调、包含边界、时分秒分级约束、范围提交、字段与纯面板主体和事件已独立复制；42 对源码/测试门禁覆盖；第十一批对齐 showCurrent、showNowButton 与 exchangeTime，当前动作复用统一校验/确认，删除旧按钮名和 Cedar 全局时间交换覆盖；第十批统一快捷项、视口控制/通知、预览与确认校验，保留独立复制源码。第九批拆清字段/纯面板 API，复制公共面板 Props/事件协议并补齐入口与展示 Options 类型；Cedar 纯面板移除字段/浮层 Prop 泄漏，Maple dayStartOfWeek 改为整数 0–6 并修复范围日历转发，旧 firstDayOfWeek 不保留。两端默认秒精度，format/valueFormat、defaultValue/defaultOpen、type、select/change/confirm/open-change/clear 对齐。桌面日历/Trigger 与移动滚轮/时钟/Popup 保留本地 presentation，Form 与全局多语言各自接入；Maple 多选和 Cedar 周/季度为明确展示能力差异，无共享运行时或 platform 配置。第十二批两端独立复制月份标签函数，补齐 abbreviation（仅日历月份网格），保留标题/星期/滚轮不变；第十三批删除 Cedar 日期级 locale 覆盖，Maple 范围内嵌日历仅接外观白名单，字段空默认不覆盖嵌套外观；修复范围日历误用滚轮默认展示。第十四批时间展示类型/白名单独立复制，Maple 单值/范围日期时间滚轮只接尺寸与外观，calendarClock 明确时钟；Cedar 内嵌时间精度服从日期根。第十五批删除 Cedar 字段无效 pickerProps/范围 datePickerProps，Maple 保留真实插件；旧 Demo 初始时间迁移到日期顶层。第十六批语言/周起始改为本库命名空间内的实例元数据，不覆盖宿主 Dayjs 默认或基础语言；模型字符串固定英文协议，展示/手输走全局界面语言，多实例更新/卸载和跨年周比较已回归。第十七批默认周文本按实例语言/周起始严格反解析并复用禁用/范围提交；季度由当前 Dayjs 原生支持，追加回归。第十八批两端公共所有者统一可编辑条件，单值/范围真实手输测试独立复制；Maple 原生输入与日历按钮/Popup 分离，Enter/blur、IME、拒绝回写、禁用和范围顺序已验证，multiple/函数格式保留面板选择。移动按钮 Token 登记为明确本地扩展；浏览器软键盘/触控验收未做。第十九批补齐 Maple 日期字段视口/快捷项事件转发，单值/范围完整所有者链路及真实日历导航回归；拒绝嵌套受控视口不改选择值，默认快捷项仍走确认。第二十批 Maple 字段嵌套 Options 删除无效 presentation，根字段/纯面板模式保留；两端复制过滤器阻止嵌套选择器，根模式动态切换不改模型，发布类型根正例/嵌套反例验证。 第二十一批补齐 Maple 周起始日动态更新的真实日期列回归（单值/范围及字段），本地格子改为响应式派生，与 Cedar 原有响应式行为一致；切换不提交模型。 第二十二批修复 Maple 日/月/年导航移除 min/max 后遗留禁用状态；十二个实际单值/范围及字段回归验证按端恢复，不改模型。导航禁用属于本地展示，日期候选约束仍使用两库独立同源规则。 |
-| time | time | 逻辑已同源 | 2026-09-23：Time/TimeRange 入口、TimeField 主体及字段状态协议已从 Cedar 独立复制到 Maple，值、草稿、确认/取消、清除、焦点和通知控制器同源。两库各自维护源码及实例，无共享运行时或 platform 配置；桌面 Trigger/列表与移动 Popup/滚轮/时钟，以及本地 Form、全局多语言接入和候选初始化保留在独立 presentation 文件。34 对时间源码/测试门禁覆盖；外观和纯时间面板仍单独验收。 2026-10-12：两端 inputEditable 已消费同源 PickerField/时间解析与提交链；Cedar 默认 true、Maple 默认 false。移动端可手输，时钟按钮/ArrowDown 打开原有面板，未增加共享运行时。 |
-| time-range | time-range | 逻辑已同源 | 2026-09-23：Time/TimeRange 入口、TimeField 主体及字段状态协议已从 Cedar 独立复制到 Maple，值、草稿、确认/取消、清除、焦点和通知控制器同源。两库各自维护源码及实例，无共享运行时或 platform 配置；桌面 Trigger/列表与移动 Popup/滚轮/时钟，以及本地 Form、全局多语言接入和候选初始化保留在独立 presentation 文件。34 对时间源码/测试门禁覆盖；外观和纯时间面板仍单独验收。 2026-10-12：两端 inputEditable 已消费同源 PickerField/时间解析与提交链；Cedar 默认 true、Maple 默认 false。移动端可手输，时钟按钮/ArrowDown 打开原有面板，未增加共享运行时。 |
-| date-picker | date-picker | 逻辑已同源 | 2026-09-30：日期族模型/严格解析、Date 禁用回调、包含边界、时分秒分级约束、范围提交、字段与纯面板主体和事件已独立复制；42 对源码/测试门禁覆盖；第十一批对齐 showCurrent、showNowButton 与 exchangeTime，当前动作复用统一校验/确认，删除旧按钮名和 Cedar 全局时间交换覆盖；第十批统一快捷项、视口控制/通知、预览与确认校验，保留独立复制源码。第九批拆清字段/纯面板 API，复制公共面板 Props/事件协议并补齐入口与展示 Options 类型；Cedar 纯面板移除字段/浮层 Prop 泄漏，Maple dayStartOfWeek 改为整数 0–6 并修复范围日历转发，旧 firstDayOfWeek 不保留。两端默认秒精度，format/valueFormat、defaultValue/defaultOpen、type、select/change/confirm/open-change/clear 对齐。桌面日历/Trigger 与移动滚轮/时钟/Popup 保留本地 presentation，Form 与全局多语言各自接入；Maple 多选和 Cedar 周/季度为明确展示能力差异，无共享运行时或 platform 配置。第十二批两端独立复制月份标签函数，补齐 abbreviation（仅日历月份网格），保留标题/星期/滚轮不变；第十三批删除 Cedar 日期级 locale 覆盖，Maple 范围内嵌日历仅接外观白名单，字段空默认不覆盖嵌套外观；修复范围日历误用滚轮默认展示。第十四批时间展示类型/白名单独立复制，Maple 单值/范围日期时间滚轮只接尺寸与外观，calendarClock 明确时钟；Cedar 内嵌时间精度服从日期根。第十五批删除 Cedar 字段无效 pickerProps/范围 datePickerProps，Maple 保留真实插件；旧 Demo 初始时间迁移到日期顶层。第十六批语言/周起始改为本库命名空间内的实例元数据，不覆盖宿主 Dayjs 默认或基础语言；模型字符串固定英文协议，展示/手输走全局界面语言，多实例更新/卸载和跨年周比较已回归。第十七批默认周文本按实例语言/周起始严格反解析并复用禁用/范围提交；季度由当前 Dayjs 原生支持，追加回归。第十八批两端公共所有者统一可编辑条件，单值/范围真实手输测试独立复制；Maple 原生输入与日历按钮/Popup 分离，Enter/blur、IME、拒绝回写、禁用和范围顺序已验证，multiple/函数格式保留面板选择。移动按钮 Token 登记为明确本地扩展；浏览器软键盘/触控验收未做。第十九批补齐 Maple 日期字段视口/快捷项事件转发，单值/范围完整所有者链路及真实日历导航回归；拒绝嵌套受控视口不改选择值，默认快捷项仍走确认。纯面板保留面板 API，不新增字段手输或浮层状态；外观仍按各端 presentation 单独验收。第二十批 Maple 字段嵌套 Options 删除无效 presentation，根字段/纯面板模式保留；两端复制过滤器阻止嵌套选择器，根模式动态切换不改模型，发布类型根正例/嵌套反例验证。 第二十一批补齐 Maple 周起始日动态更新的真实日期列回归（单值/范围及字段），本地格子改为响应式派生，与 Cedar 原有响应式行为一致；切换不提交模型。 第二十二批修复 Maple 日/月/年导航移除 min/max 后遗留禁用状态；十二个实际单值/范围及字段回归验证按端恢复，不改模型。导航禁用属于本地展示，日期候选约束仍使用两库独立同源规则。 |
-| date-range-picker | date-range-picker | 逻辑已同源 | 2026-09-30：日期族模型/严格解析、Date 禁用回调、包含边界、时分秒分级约束、范围提交、字段与纯面板主体和事件已独立复制；42 对源码/测试门禁覆盖；第十一批对齐 showCurrent、showNowButton 与 exchangeTime，当前动作复用统一校验/确认，删除旧按钮名和 Cedar 全局时间交换覆盖；第十批统一快捷项、视口控制/通知、预览与确认校验，保留独立复制源码。第九批拆清字段/纯面板 API，复制公共面板 Props/事件协议并补齐入口与展示 Options 类型；Cedar 纯面板移除字段/浮层 Prop 泄漏，Maple dayStartOfWeek 改为整数 0–6 并修复范围日历转发，旧 firstDayOfWeek 不保留。两端默认秒精度，format/valueFormat、defaultValue/defaultOpen、type、select/change/confirm/open-change/clear 对齐。桌面日历/Trigger 与移动滚轮/时钟/Popup 保留本地 presentation，Form 与全局多语言各自接入；Maple 多选和 Cedar 周/季度为明确展示能力差异，无共享运行时或 platform 配置。第十二批两端独立复制月份标签函数，补齐 abbreviation（仅日历月份网格），保留标题/星期/滚轮不变；第十三批删除 Cedar 日期级 locale 覆盖，Maple 范围内嵌日历仅接外观白名单，字段空默认不覆盖嵌套外观；修复范围日历误用滚轮默认展示。第十四批时间展示类型/白名单独立复制，Maple 单值/范围日期时间滚轮只接尺寸与外观，calendarClock 明确时钟；Cedar 内嵌时间精度服从日期根。第十五批删除 Cedar 字段无效 pickerProps/范围 datePickerProps，Maple 保留真实插件；旧 Demo 初始时间迁移到日期顶层。第十六批语言/周起始改为本库命名空间内的实例元数据，不覆盖宿主 Dayjs 默认或基础语言；模型字符串固定英文协议，展示/手输走全局界面语言，多实例更新/卸载和跨年周比较已回归。第十七批默认周文本按实例语言/周起始严格反解析并复用禁用/范围提交；季度由当前 Dayjs 原生支持，追加回归。第十八批两端公共所有者统一可编辑条件，单值/范围真实手输测试独立复制；Maple 原生输入与日历按钮/Popup 分离，Enter/blur、IME、拒绝回写、禁用和范围顺序已验证，multiple/函数格式保留面板选择。移动按钮 Token 登记为明确本地扩展；浏览器软键盘/触控验收未做。第十九批补齐 Maple 日期字段视口/快捷项事件转发，单值/范围完整所有者链路及真实日历导航回归；拒绝嵌套受控视口不改选择值，默认快捷项仍走确认。纯面板保留面板 API，不新增字段手输或浮层状态；外观仍按各端 presentation 单独验收。第二十批 Maple 字段嵌套 Options 删除无效 presentation，根字段/纯面板模式保留；两端复制过滤器阻止嵌套选择器，根模式动态切换不改模型，发布类型根正例/嵌套反例验证。 第二十一批补齐 Maple 周起始日动态更新的真实日期列回归（单值/范围及字段），本地格子改为响应式派生，与 Cedar 原有响应式行为一致；切换不提交模型。 第二十二批修复 Maple 日/月/年导航移除 min/max 后遗留禁用状态；十二个实际单值/范围及字段回归验证按端恢复，不改模型。导航禁用属于本地展示，日期候选约束仍使用两库独立同源规则。 |
-| time-picker | time-picker | 逻辑已同源 | 2026-09-30：纯时间面板的值、草稿、校验和选择/确认事务已独立复制；两端范围入口均直接持有范围状态，Cedar 不再经单值面板转调。类型化事件声明和范围事件编排同源，脚本入口收口为 script setup。列表与滚轮/时钟内容及手势留在独立 presentation 文件，两库各有源码及实例，无共享运行时。33 对源码/测试与 4 个面板展示边界门禁覆盖；端侧外观保持差异，浏览器视觉验收另行进行。 |
-| time-range-picker | time-range-picker | 逻辑已同源 | 2026-09-30：纯时间面板的值、草稿、校验和选择/确认事务已独立复制；两端范围入口均直接持有范围状态，Cedar 不再经单值面板转调。类型化事件声明和范围事件编排同源，脚本入口收口为 script setup。列表与滚轮/时钟内容及手势留在独立 presentation 文件，两库各有源码及实例，无共享运行时。33 对源码/测试与 4 个面板展示边界门禁覆盖；端侧外观保持差异，浏览器视觉验收另行进行。 |
-| menu | menu | 逻辑已同源 | 2026-10-09 复核：Props、selection/level/keyboard/options 与公共定位选项独立复制；strategy 响应式传递到所有子菜单，公开定位/子菜单类型补齐。两端保留 Scrollbar/原生列表、hover/click、动画、触控涟漪等视图差异，因此纠正旧“已同源”为“逻辑已同源”，不宣称整个主体一致。移除 platform 聚合层，差异留在 appearance.ts；无共享运行时或旧 API 别名。Menu 与 SplitButton 配对交互回归通过。 |
-| popover | popover | 已同源 | 2026-09-20 完成独立同源复制：主体、Props、platform 外观映射、title/body DOM、结构样式及语义契约纳入门禁。双端统一 click、bottom、箭头、10px 间距和关闭缓存默认值，删除 defaultStyle、popoverClass、elevation；通过 Trigger referenceAttrs 关联 aria-controls/expanded。仅前缀、本地导入和主题 token 值不同。 |
-| tooltip | tooltip | 已同源 | 2026-09-20 完成独立同源复制：主体、Props、platform 外观映射、结构样式与语义契约纳入门禁。双端统一 hover+focus、top、箭头、10px 间距、关闭卸载、xs/md、status、color/textColor，删除 backgroundColor 和布尔 xs；通过 Trigger referenceAttrs 关联 role=tooltip 与 aria-describedby。仅前缀、本地导入和主题 token 值不同。 |
-| trigger | trigger | 已同源 | 2026-09-20 完成独立同源复制：Trigger 主体、最终 Props/types、无依赖定位器、结构样式、token 职责和定位契约测试已纳入 copied-components-check。两端统一十二方位、absolute/fixed、popupOffset、popupTranslate、cover、翻转避让、滚动与尺寸更新；Maple 删除 @popperjs/core、offsetX/offsetY 与 cascadeOptimization。仅 platform.ts 保留各库容器、层级、全局配置及 ResizeObserver 接线，不共享运行时核心或实例。 |
-| split-button | split-button | 已同源 | 2026-09-08 完成独立同源复制：主体、21 项 Props、样式依赖入口和契约测试纳入一致性检查；统一异步点击、受控状态、禁用优先级、向下箭头及 open/close/resize。Cedar Menu 补齐浮层类名和屏幕轴偏移适配；两端 Menu 保留独立平台实现，无跨库运行时或实例共享。 |
-| form | form | 逻辑已同源 | 2026-10-12：表单字段登记、校验调度、reset/clear 与异步竞态，以及标签/内容栅格 Props、布局继承、自然标签宽度登记/测量和生命周期逻辑均独立复制；12 对源码/行为测试门禁覆盖。Form/Item 支持响应式 Col、固定标签 flex、动态自动宽度和局部覆盖。Cedar 默认横向、Maple 默认纵向；本地规则引擎、表单注入、错误滚动与 FormDetails/标签外观保留独立展示，没有共享运行时、实例或 platform 配置。 补齐显式 Form.id 字段容器前缀与 Cedar formItemProps/严格 FormItemProps 入口导出。 Cedar 已移除无效 mergeProps 并补齐 Item.size；第八批补齐 Maple 六项普通装饰 API，FormItem Props 31/31 差集为零。装饰 Props、标签渲染、状态优先规则与配对测试独立复制；显式状态只覆盖展示，真实校验结果不变，自动状态 validating → success/error，清空恢复未校验。规则类型、默认布局与本地消息视图保留差异，不将 Props 名称相同算作全部主体一致。 |
-| tabs | tabs | 已同源 | 2026-10-09：Tabs/TabPane/TabsNavs/TabNav/TabsItems/TabItem六件套主体、Props、事件、插槽及TabsNavs.resize已同源；13对源码和40项Token消费门禁、Cedar57/Maple56含InfiniteScroll专项通过。删除platform与无消费者绑定，仅本库配置/安装和四项已登记外观默认值独立，未扩建Maple全局Provider。 |
-| carousel | carousel | 已同源 | 2026-10-09：Carousel / CarouselItem 主体、Props、布局、Pointer、受控状态、生命周期、样式与配对测试独立复制；12 对源码及 26 项 token 门禁，Cedar 25 / Maple 26 项测试通过。仅前缀、本地安装、图标及全局 Locale 接入不同。不复制子组件实例；无法连续覆盖的跨页跳转直接定位。 |
-| message | message | 逻辑已同源 | 2026-09-21 完成逻辑同源：两端独立复制相同的可调用服务、按容器与位置隔离的队列、剩余时间计时、id 更新、幂等关闭和宿主销毁逻辑，并纳入轻量反馈一致性门禁。API 已统一为 default/info/success/warning/danger/loading、top/center/bottom、action、pauseOnHover、resetOnUpdate 与完整生命周期；删除 normal、模态阻断及端侧外观 Props。PC 紧凑提示与移动卡片样式各自维护。 第二十五批：默认 variant 两端统一 neutral，组件/函数/默认重置一致；补齐独立复制的计时器暂停/恢复/更新/卸载和默认变体回归，不保留旧默认兼容。 |
-| upload | upload | 逻辑已同源 | 2026-10-09：Upload 主体、Props、读取/队列/请求/取消/URL 所有权/useUploader 与样式独立复制，20 对源码门禁、Cedar 41 / Maple 68 项测试通过；Form 与全局 Locale 本地接入，视频预览保留 Cedar Drawer / Maple Popup。中英 Demo 各 21 项，能力补齐；无共享运行时或兼容旧 API。 |
-| table | table | 独立 | Cedar 42 个 Props（列、选择、树、分页、虚拟滚动等），Maple 仅 3 个容器 Props；语义层级不同，不建议对齐整个 Table。 |
-| drawer | popup | 逻辑已同源 | 2026-09-21 完成逻辑同源改造。两端各自保存字节级一致的 modal-surface 控制器，并由同源门禁约束；已统一 open/defaultOpen、unmountOnClose、遮罩 pointer 序列、层级、焦点、容器锁滚动、ESC、显式路由关闭和生命周期。Cedar Drawer 保留标题/页脚/宽高及 beforeClose，Maple Popup 保留 center、安全区和移动转场。 |
-| row | row | 已同源 | Grid/GridItem/Row/Col 主体、Props、响应式逻辑、样式和契约测试已按包内复制统一；Row/Col 有独立源码、安装和样式入口，两端 demo 配对。 入口职责已分离：Grid 仅包含 Grid.Item；Row/Col 独立入口、注册、文档与 Demo，不再通过 Grid 转导出。 |
-| col | col | 已同源 | Grid/GridItem/Row/Col 主体、Props、响应式逻辑、样式和契约测试已按包内复制统一；Row/Col 有独立源码、安装和样式入口，两端 demo 配对。 入口职责已分离：Grid 仅包含 Grid.Item；Row/Col 独立入口、注册、文档与 Demo，不再通过 Grid 转导出。 |
-| paper | paper | 已同源 | Cedar 新增 Paper；两端底层表面主体、Props、样式、token 和契约测试独立复制并验证。bordered 与 elevation 独立，无 variant、无默认 padding；保留尺寸、圆角与可选水波，不共享核心或实例。 |
-| ripple | ripple | 已同源 | 第二十五批补录指令：主体、动画、键盘、禁用/卸载清理规则独立复制；两端真实样式入口编译与生命周期测试验证，Token 默认值和包/命名空间接线本地维护，无共享运行时。 |
-
-## 后续维护与实施
-
-1. 以已完成组件的包内独立复制和源码一致性检查为模板；差异按职责拆分到本库文件，不引入共享运行时或 platform 配置层。
-2. 原待同源 11 组和 Link / Paper 已完成；后续按待适配、逻辑待同源分类逐项推进，不因本批完成而自动升级其他候选。
-3. 每个组件先固定 Props 类型/默认值、事件载荷和顺序、Slots 参数、Expose，以及受控/非受控语义；子组件必须一并验收。
-4. 配对测试各自保存在两库并分别运行，覆盖键盘与触控、禁用/只读、SSR、挂载清理和主题。弹层额外覆盖嵌套、焦点恢复及滚动锁。通过后再升级为已同源标记。
-
-## 未配对范围
-
-Cedar 的 Tree / Transfer / Descriptions / Timeline / FilterForm 等，以及 Maple 的 PullRefresh / SwipeCell / IndexBar / NumberKeyboard / Signature 等，本次没有确认可直接同源对齐的对应组件，保留原菜单。Drawer / Popup 是异名候选；Message 不直接等同 NoticeBar 或 Notification。Cedar 日期/时间 picker 在内部子目录，Maple 菜单通过字段文档组织，标记数量因此不同。
-
-## 维护
-
-唯一分类数据：design-ui/audits/component-reuse.json。修改后从工作区运行 node design-ui/bin/component-reuse-sync.mjs，同步两库的文档元数据；--check 检查漂移。复制的是文档元数据，不是组件源码。后续源码变化后应重新运行 Props 审计并复核分级，不能只更新日期。
-
-## Props 差异快照
-
-
-由 api-contract-inventory.mjs 从两库根入口追踪 TypeScript 符号生成（含子组件）。
-仅比较实际公开运行时 Props 的键，不把工具目录当组件，也不据此声称事件、插槽、方法或行为完全相同。
-已批准且实施的语义迁移见 api-alignment-plan.md；剩余集合差异是后续能力规划清单，不自动求并集。
-
-Cedar：129 个 Props 导出；Maple：119 个；同名可比较：97 个。
-
-| Props | Cedar / Maple 键数量 | 仅 Cedar | 仅 Maple |
-| --- | --- | --- | --- |
-| affixProps | 7 / 7 | — | — |
-| alertProps | 10 / 10 | — | — |
-| autoCompleteProps | 29 / 29 | — | — |
-| avatarGroupProps | 9 / 9 | — | — |
-| avatarProps | 15 / 15 | — | — |
-| backTopProps | 9 / 9 | — | — |
-| badgeProps | 16 / 16 | — | — |
-| breadcrumbItemProps | 5 / 5 | — | — |
-| breadcrumbProps | 3 / 3 | — | — |
-| buttonGroupProps | 9 / 9 | — | — |
-| buttonProps | 25 / 25 | — | — |
-| cardProps | 19 / 19 | — | — |
-| carouselItemProps | 0 / 0 | — | — |
-| carouselProps | 27 / 27 | — | — |
-| cascaderPanelProps | 0 / 0 | — | — |
-| cascaderProps | 43 / 45 | — | `pickerProps`, `popupProps` |
-| checkboxGroupProps | 11 / 11 | — | — |
-| checkboxProps | 14 / 14 | — | — |
-| colProps | 10 / 10 | — | — |
-| collapseItemProps | 5 / 5 | — | — |
-| collapseProps | 9 / 9 | — | — |
-| countToProps | 6 / 6 | — | — |
-| countdownProps | 3 / 3 | — | — |
-| datePickerProps | 24 / 34 | — | `buttonElevation`, `color`, `elevation`, `hint`, `multiple`, `pickerProps`, `presentation`, `range`, `titleColor`, `touchable` |
-| dateProps | 32 / 35 | — | `multiple`, `pickerProps`, `presentation` |
-| dateRangePickerProps | 24 / 28 | — | `datePickerProps`, `elevation`, `pickerProps`, `presentation` |
-| dateRangeProps | 32 / 35 | — | `datePickerProps`, `pickerProps`, `presentation` |
-| dialogProps | 45 / 45 | — | — |
-| dividerProps | 10 / 10 | — | — |
-| menuProps | 26 / 26 | — | — |
-| ellipsisProps | 5 / 5 | — | — |
-| emptyProps | 6 / 6 | — | — |
-| fieldDecoratorProps | 20 / 20 | — | — |
-| formItemProps | 31 / 31 | — | — |
-| formProps | 16 / 16 | — | — |
-| gridItemProps | 3 / 3 | — | — |
-| gridProps | 5 / 5 | — | — |
-| hoverOverlayProps | 2 / 2 | — | — |
-| iconProps | 7 / 7 | — | — |
-| imagePreviewGroupProps | 24 / 24 | — | — |
-| imagePreviewProps | 22 / 22 | — | — |
-| imageProps | 26 / 26 | — | — |
-| infiniteScrollProps | 5 / 5 | — | — |
-| inputGroupProps | 5 / 5 | — | — |
-| inputNumberProps | 19 / 19 | — | — |
-| inputPasswordProps | 27 / 27 | — | — |
-| inputProps | 24 / 24 | — | — |
-| linkProps | 9 / 9 | — | — |
-| listProps | 8 / 8 | — | — |
-| loadingProps | 7 / 7 | — | — |
-| menuOptionProps | 9 / 9 | — | — |
-| messageProps | 14 / 14 | — | — |
-| optgroupProps | 0 / 0 | — | — |
-| optionProps | 0 / 0 | — | — |
-| overlayProps | 8 / 8 | — | — |
-| pageHeaderProps | 4 / 4 | — | — |
-| paginationProps | 23 / 23 | — | — |
-| paperProps | 8 / 8 | — | — |
-| popoverProps | 45 / 45 | — | — |
-| progressGroupProps | 11 / 11 | — | — |
-| progressProps | 15 / 15 | — | — |
-| radioGroupProps | 12 / 12 | — | — |
-| radioProps | 15 / 15 | — | — |
-| rateProps | 18 / 18 | — | — |
-| resultProps | 5 / 5 | — | — |
-| rowProps | 5 / 5 | — | — |
-| searchProps | 39 / 39 | — | — |
-| selectProps | 45 / 47 | — | `pickerProps`, `popupProps` |
-| skeletonLineProps | 4 / 4 | — | — |
-| skeletonProps | 12 / 12 | — | — |
-| skeletonShapeProps | 2 / 2 | — | — |
-| sliderProps | 23 / 23 | — | — |
-| spaceProps | 6 / 6 | — | — |
-| splitButtonProps | 21 / 21 | — | — |
-| statisticProps | 16 / 16 | — | — |
-| stepProps | 6 / 6 | — | — |
-| stepsProps | 9 / 9 | — | — |
-| themeProviderProps | 2 / 2 | — | — |
-| switchProps | 17 / 17 | — | — |
-| tabItemProps | 2 / 2 | — | — |
-| tabNavProps | 4 / 4 | — | — |
-| tabPaneProps | 6 / 6 | — | — |
-| tableProps | 42 / 3 | `bordered`, `columnResizable`, `columns`, `components`, `data`, `defaultExpandAllRows`, `defaultExpandedKeys`, `defaultSelectedKeys`, `draggable`, `expandable`, `expandedKeys`, `extraColumn`, `filterIconAlignLeft`, `fit`, `height`, `hideExpandButtonOnEmpty`, `hoverable`, `indentSize`, `loadMore`, `loading`, `maxHeight`, `pagePosition`, `pagination`, `rowClass`, `rowKey`, `rowNumber`, `rowSelection`, `scrollbar`, `selectedKeys`, `showEmptyTree`, `showHeader`, `size`, `spanAll`, `spanMethod`, `stickyHeader`, `stickyPagination`, `stripe`, `summary`, `summarySpanMethod`, `summaryText`, `tableLayout`, `virtualListProps` | `elevation`, `fullWidth`, `scrollerHeight` |
-| tabsItemsProps | 0 / 0 | — | — |
-| tabsNavsProps | 0 / 0 | — | — |
-| tabsProps | 25 / 25 | — | — |
-| tagProps | 14 / 14 | — | — |
-| textareaProps | 26 / 26 | — | — |
-| timePickerProps | 16 / 20 | `showNextDay`, `type` | `color`, `elevation`, `hint`, `pickerProps`, `presentation`, `titleColor` |
-| timeProps | 30 / 32 | — | `pickerProps`, `presentation` |
-| timeRangePickerProps | 15 / 19 | — | `elevation`, `pickerProps`, `presentation`, `timePickerProps` |
-| timeRangeProps | 32 / 35 | — | `pickerProps`, `presentation`, `timePickerProps` |
-| tooltipProps | 48 / 48 | — | — |
-| triggerProps | 43 / 43 | — | — |
-| uploadProps | 40 / 40 | — | — |
-| verificationCodeProps | 22 / 22 | — | — |
-| watermarkProps | 15 / 15 | — | — |
-
-## 仅 Cedar 根入口存在的 Props 导出
-
-`anchorProps`, `calendarProps`, `colorPickerProps`, `colorProps`, `configProviderProps`, `descriptionsItemProps`, `descriptionsProps`, `drawerProps`, `filterFormProps`, `inputTagProps`, `layoutProps`, `mapProps`, `mentionProps`, `navMenuItemProps`, `navMenuProps`, `notificationProps`, `overflowListProps`, `peopleSelectProps`, `popconfirmProps`, `resizeBoxProps`, `schedulerProps`, `scrollbarProps`, `segmentedProps`, `splitProps`, `timelineProps`, `transferProps`, `treeProps`, `treeSelectProps`, `typographyParagraphProps`, `typographyProps`, `typographyTextProps`, `typographyTitleProps`
-
-## 仅 Maple 根入口存在的 Props 导出
-
-`actionSheetProps`, `cellProps`, `codeProps`, `dragProps`, `fabProps`, `floatingPanelProps`, `formDetailsProps`, `highlighterProviderProps`, `indexAnchorProps`, `indexBarProps`, `loadingBarProps`, `localeProviderProps`, `noticeBarProps`, `numberKeyboardProps`, `pickerProps`, `popupProps`, `pullRefreshProps`, `signatureProps`, `swipeCellProps`, `tabBarItemProps`, `tabBarProps`
-
----
-
 Document: llms/en-US/controlledUncontrolled.md
 
-<!-- Source: docs/controlledUncontrolled.en-US.md; locale: en-US; page: /en-US/controlledUncontrolled -->
+<!-- Source: docs/controlledUncontrolled.en-US.md; locale: en-US; page: /en-US/guide/controlled-uncontrolled/ -->
 
 # Controlled state, defaults and clear values: learn by interaction
 
@@ -12789,7 +12553,7 @@ Source references: both libraries' packages/_-ui/src/input/use-input-value.ts, i
 
 Document: llms/en-US/count-to.md
 
-<!-- Source: src/count-to/docs/en-US.md; locale: en-US; page: /en-US/count-to -->
+<!-- Source: src/count-to/docs/en-US.md; locale: en-US; page: /en-US/components/count-to/ -->
 
 # CountTo
 
@@ -13064,7 +12828,7 @@ import { CountTo, type CountToProps, type CountToInstance } from '@maple-design/
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
+The following CSS variables support customization with [ThemeProvider](en-US/components/theme-provider).
 
 <!-- component-css-variables:start -->
 
@@ -13095,7 +12859,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/countdown.md
 
-<!-- Source: src/countdown/docs/en-US.md; locale: en-US; page: /en-US/countdown -->
+<!-- Source: src/countdown/docs/en-US.md; locale: en-US; page: /en-US/components/countdown/ -->
 
 # Countdown
 
@@ -13437,7 +13201,7 @@ import { Countdown, type CountdownProps, type CountdownInstance } from '@maple-d
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
+The following CSS variables support customization with [ThemeProvider](en-US/components/theme-provider).
 
 <!-- component-css-variables:start -->
 
@@ -13468,7 +13232,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/date-range.md
 
-<!-- Source: src/date-range/docs/en-US.md; locale: en-US; page: /en-US/date-range -->
+<!-- Source: src/date-range/docs/en-US.md; locale: en-US; page: /en-US/components/date-range/ -->
 
 # DateRange
 
@@ -13506,7 +13270,7 @@ const range = ref([])
 
 ### Date-time grouping
 
-In `endpoint` mode, each endpoint shows its date above its time. Use the clock button at the bottom right to edit the active time. The calendar button returns to date selection. Tap either endpoint at the top to edit it in the current view. Your selection is preserved.
+In `part` mode, the footer button shows the start and end times. In `endpoint` mode, select a date at the top to see its time on the button. Select the time to open the time wheels, then select the date range or active date on the same button to return to the calendar.
 
 Example source: src/date-range/example/demos/en-US/datetime-grouping.vue
 
@@ -13812,7 +13576,7 @@ In `endpoint` mode, the top summary displays start and end values in separate ba
 - Detailed time uses 2 columns without seconds or 3 with seconds, with matching unit labels. Endpoint switching preserves the view and the other endpoint. Viewing or switching does not round or commit a time.
 - Date-only ranges hide the quick time Picker and view button.
 
-Form field: [`DateRange`](llms/en-US/date-range.md). Single date panel: [`DatePicker`](llms/en-US/date.md#datepicker).
+Form field: [`DateRange`](en-US/components/date-range). Single date panel: [`DatePicker`](en-US/components/date#datepicker).
 
 ## Value model and text input
 
@@ -14492,7 +14256,7 @@ p {
 
 ### Shortcuts and calendar viewport
 
-DateRangePicker also supports shortcuts, preview-shortcut and picker-value/default-picker-value. Range viewports have two dates; shortcuts cannot change locked endpoints and previews do not commit. Events: update:picker-value, picker-value-change(value, dates, texts), select-shortcut(shortcut). See [Date](llms/en-US/date.md#shortcuts-and-calendar-viewport) shortcuts. DateRange accepts these props and emits these events directly.
+DateRangePicker also supports shortcuts, preview-shortcut and picker-value/default-picker-value. Range viewports have two dates; shortcuts cannot change locked endpoints and previews do not commit. Events: update:picker-value, picker-value-change(value, dates, texts), select-shortcut(shortcut). See [Date](en-US/components/date#shortcuts-and-calendar-viewport) shortcuts. DateRange accepts these props and emits these events directly.
 
 ### Current endpoint selection
 
@@ -14931,7 +14695,7 @@ When FormItem's `for` explicitly targets one input, unnamed range endpoints use 
 | `edit-mode` | Field editing mode, inherited from FormItem/Form when unset | `FieldEditMode`<br>`'direct' \| 'popup'` | Inherited, finally popup |
 | `empty-text` | Empty text in read-pretty mode | `string` | Inherited, finally '-' |
 | `empty-value` | Value written on clear, or a function returning it. Defaults to `[]` when omitted | `(DateValue \| undefined)[] \| null \| (() => (DateValue \| undefined)[] \| null \| undefined)` | `undefined` |
-| `empty-values` | Empty-value recognition list, replaced rather than merged. [Empty value rules](llms/en-US/emptyValues.md) | `readonly unknown[]` | Inherited/family default |
+| `empty-values` | Empty-value recognition list, replaced rather than merged. [Empty value rules](en-US/guide/empty-values) | `readonly unknown[]` | Inherited/family default |
 | `error` | Field error presentation, inherited when unset | `boolean` | Inherited, finally false |
 | `focus-color` | Color while focused | `string` | Theme default |
 | `format` | Display/text-input format; a function only formats without reverse text parsing | `string \| ((date: Date) => string)` | From precision/time settings |
@@ -15021,7 +14785,7 @@ import {
 
 ## CSS Variables
 
-This page lists the variables specific to the range field and panel. For shared calendar styles, see [Date CSS variables](llms/en-US/date.md#css-variables).
+This page lists the variables specific to the range field and panel. For shared calendar styles, see [Date CSS variables](en-US/components/date#css-variables).
 
 <!-- component-css-variables:start -->
 
@@ -15066,7 +14830,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/date.md
 
-<!-- Source: src/date/docs/en-US.md; locale: en-US; page: /en-US/date -->
+<!-- Source: src/date/docs/en-US.md; locale: en-US; page: /en-US/components/date/ -->
 
 # Date
 
@@ -16246,7 +16010,7 @@ const value = ref('2026-10-27')
 
 Place the standalone panel on the page and use its actions slot to replace the bottom controls.
 
-Date selection **panel**. DatePicker demos are included on this page; there is no separate date-picker documentation route. See the range documentation for [`DateRangePicker`](llms/en-US/date-range.md#daterangepicker). Form fields: [`Date`](llms/en-US/date.md) / [`DateRange`](llms/en-US/date-range.md).
+Date selection **panel**. DatePicker demos are included on this page; there is no separate date-picker documentation route. See the range documentation for [`DateRangePicker`](en-US/components/date-range#daterangepicker). Form fields: [`Date`](en-US/components/date) / [`DateRange`](en-US/components/date-range).
 
 The embedded panel example explicitly sets `disable-confirm=false`: selecting a date edits the draft; the committed value updates only after confirmation. Changing week start or removing bounds does not commit a value. Restoring bounds does not clear the existing model; an out-of-bounds draft cannot be confirmed until a valid date is selected.
 
@@ -16682,7 +16446,7 @@ const picker = ref('2025-01-15 10:29')
 | `edit-mode` | Field editing mode, inherited from FormItem/Form when unset | `FieldEditMode`<br>`'direct' \| 'popup'` | Inherited, finally popup |
 | `empty-text` | Empty text in read-pretty mode | `string` | Inherited, finally '-' |
 | `empty-value` | Clear output or synchronous factory, independent of emptyValues recognition | `DateValue \| null \| (() => DateValue \| null \| undefined)` | `undefined` |
-| `empty-values` | Empty-value recognition list, replaced rather than merged. [Empty value rules](llms/en-US/emptyValues.md) | `readonly unknown[]` | Inherited/family default |
+| `empty-values` | Empty-value recognition list, replaced rather than merged. [Empty value rules](en-US/guide/empty-values) | `readonly unknown[]` | Inherited/family default |
 | `error` | Field error presentation, inherited when unset | `boolean` | Inherited, finally false |
 | `focus-color` | Color while focused | `string` | Theme default |
 | `format` | Display/text-input format; a function only formats without reverse text parsing | `string \| ((date: Date) => string)` | From precision/time settings |
@@ -16842,7 +16606,7 @@ import {
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
+The following CSS variables support customization with [ThemeProvider](en-US/components/theme-provider).
 
 <!-- component-css-variables:start -->
 
@@ -16944,7 +16708,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/defaultsCustomization.md
 
-<!-- Source: docs/defaultsCustomization.en-US.md; locale: en-US; page: /en-US/defaultsCustomization -->
+<!-- Source: docs/defaultsCustomization.en-US.md; locale: en-US; page: /en-US/guide/configuration/ -->
 
 # Defaults and global configuration
 
@@ -16979,7 +16743,7 @@ This is a module singleton shared by applications and server requests using the 
 
 Document: llms/en-US/designResources.md
 
-<!-- Source: docs/designResources.en-US.md; locale: en-US; page: /en-US/designResources -->
+<!-- Source: docs/designResources.en-US.md; locale: en-US; page: /en-US/guide/design-resources/ -->
 
 # Design Resources
 
@@ -17011,7 +16775,7 @@ import IconResourcesDownload from './components/IconResourcesDownload.vue'
 
 Document: llms/en-US/designTokenReference.md
 
-<!-- Source: docs/designTokenReference.en-US.md; locale: en-US; page: /en-US/designTokenReference -->
+<!-- Source: docs/designTokenReference.en-US.md; locale: en-US; page: /en-US/guide/design-token-reference/ -->
 
 # Maple Component CSS Variable Reference
 
@@ -20234,7 +19998,7 @@ Source: `src/watermark/style/token.less`
 
 Document: llms/en-US/designTokens.md
 
-<!-- Source: docs/designTokens.en-US.md; locale: en-US; page: /en-US/designTokens -->
+<!-- Source: docs/designTokens.en-US.md; locale: en-US; page: /en-US/guide/design-tokens/ -->
 
 # Design Tokens and CSS Variable Layers
 
@@ -20965,7 +20729,7 @@ The closure ledger is `design-ui/audits/token-closure-progress.md`. Real Chrome 
 
 Field outline-border-color-error controls the outline error borders; standard-line-color-error controls error underlines. Standard-line-color-disabled uses system border-subtle and wins over error/focus/hover. These previously declared-but-unused overrides now work on both platforms. Field error text remains controlled separately by field-error-color.
 
-See the [Component CSS Variable Reference](llms/en-US/designTokenReference.md) for generated names, declarations, selector conditions and consumer properties.
+See the [Component CSS Variable Reference](en-US/guide/design-token-reference) for generated names, declarations, selector conditions and consumer properties.
 
 ## Rules for the consolidated token model
 
@@ -21402,7 +21166,7 @@ Explicit ThemeProvider `theme="light/dark"` boundaries re-declare palette, syste
 
 Document: llms/en-US/dialog.md
 
-<!-- Source: src/dialog/docs/en-US.md; locale: en-US; page: /en-US/dialog -->
+<!-- Source: src/dialog/docs/en-US.md; locale: en-US; page: /en-US/components/dialog/ -->
 
 # Dialog
 
@@ -22675,7 +22439,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/divider.md
 
-<!-- Source: src/divider/docs/en-US.md; locale: en-US; page: /en-US/divider -->
+<!-- Source: src/divider/docs/en-US.md; locale: en-US; page: /en-US/components/divider/ -->
 
 # Divider
 
@@ -23088,7 +22852,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/drag.md
 
-<!-- Source: src/drag/docs/en-US.md; locale: en-US; page: /en-US/drag -->
+<!-- Source: src/drag/docs/en-US.md; locale: en-US; page: /en-US/components/drag/ -->
 
 # Drag
 
@@ -23372,7 +23136,7 @@ Internal custom properties and measurement values are implementation details and
 
 Document: llms/en-US/ellipsis.md
 
-<!-- Source: src/ellipsis/docs/en-US.md; locale: en-US; page: /en-US/ellipsis -->
+<!-- Source: src/ellipsis/docs/en-US.md; locale: en-US; page: /en-US/components/ellipsis/ -->
 
 # Ellipsis
 
@@ -23613,7 +23377,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/empty.md
 
-<!-- Source: src/empty/docs/en-US.md; locale: en-US; page: /en-US/empty -->
+<!-- Source: src/empty/docs/en-US.md; locale: en-US; page: /en-US/components/empty/ -->
 
 # Empty
 
@@ -23849,7 +23613,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/emptyValues.md
 
-<!-- Source: docs/emptyValues.en-US.md; locale: en-US; page: /en-US/emptyValues -->
+<!-- Source: docs/emptyValues.en-US.md; locale: en-US; page: /en-US/guide/empty-values/ -->
 
 # Empty recognition, clear output and reading placeholders
 
@@ -23894,7 +23658,7 @@ const model = reactive({ text: 'Hello' as string | null })
 </template>
 ```
 
-Manual deletion is an input event and does not invoke emptyValue. Form reset restores recorded initial values. See [Input value model and interaction](llms/en-US/input.md).
+Manual deletion is an input event and does not invoke emptyValue. Form reset restores recorded initial values. See [Input value model and interaction](en-US/components/input).
 
 ### Valid empty-string option
 
@@ -23954,7 +23718,7 @@ const options = [
 </template>
 ```
 
-Select preserves empty-string options by default. Explicit settings align field and required semantics. Deleting the search query does not delete selection. See [Select value model and linked fields](llms/en-US/select.md).
+Select preserves empty-string options by default. Explicit settings align field and required semantics. Deleting the search query does not delete selection. See [Select value model and linked fields](en-US/components/select).
 
 ### Empty markers and valid zero
 
@@ -24001,7 +23765,7 @@ const restored = ref<number | null | undefined>(12)
 </template>
 ```
 
-0 and false are valid by default; do not classify both with `!value`. InputNumber manual empty commits retain numeric parsing rules and may emit undefined. See [InputNumber numeric input and formatting](llms/en-US/input-number.md).
+0 and false are valid by default; do not classify both with `!value`. InputNumber manual empty commits retain numeric parsing rules and may emit undefined. See [InputNumber numeric input and formatting](en-US/components/input-number).
 
 ### Empty markers and required validation
 
@@ -24042,7 +23806,7 @@ async function validate() {
 </template>
 ```
 
-emptyValue=-1 alone does not identify -1 as empty; emptyValues alone does not change clear output. Required runs on validation calls or configured triggers, not merely because an input looks blank. See [Form validation and submission](llms/en-US/form.md).
+emptyValue=-1 alone does not identify -1 as empty; emptyValues alone does not change clear output. Required runs on validation calls or configured triggers, not merely because an input looks blank. See [Form validation and submission](en-US/components/form).
 
 ### Reading placeholders and inheritance
 
@@ -24090,7 +23854,7 @@ const model = reactive({
 </template>
 ```
 
-Precedence is **Field > FormItem > Form > '-'**. Explicit emptyText=`''` renders blank; custom read slots win. This text is separate from an input placeholder and never becomes validation or submitted data. See [Form field presentation and interaction](llms/en-US/form.md).
+Precedence is **Field > FormItem > Form > '-'**. Explicit emptyText=`''` renders blank; custom read slots win. This text is separate from an input placeholder and never becomes validation or submitted data. See [Form field presentation and interaction](en-US/components/form).
 
 ## Rules and boundaries
 
@@ -24132,7 +23896,7 @@ We use Form/FormItem inheritance and action-time factories, preserving component
 
 Document: llms/en-US/extension.md
 
-<!-- Source: docs/extension.en-US.md; locale: en-US; page: /en-US/extension -->
+<!-- Source: docs/extension.en-US.md; locale: en-US; page: /en-US/guide/extension/ -->
 
 # VSCode Extension
 
@@ -24183,7 +23947,7 @@ Support switching between Chinese and English, more friendly to Chinese people.
 
 Document: llms/en-US/fab.md
 
-<!-- Source: src/fab/docs/en-US.md; locale: en-US; page: /en-US/fab -->
+<!-- Source: src/fab/docs/en-US.md; locale: en-US; page: /en-US/components/fab/ -->
 
 # Fab
 
@@ -24751,7 +24515,7 @@ import { Fab, type FabProps, type FabInstance } from '@maple-design/ui-vue'
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
+The following CSS variables support customization with [ThemeProvider](en-US/components/theme-provider).
 
 <!-- component-css-variables:start -->
 
@@ -24793,11 +24557,11 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/field-decorator.md
 
-<!-- Source: src/field-decorator/docs/en-US.md; locale: en-US; page: /en-US/field-decorator -->
+<!-- Source: src/field-decorator/docs/en-US.md; locale: en-US; page: /en-US/components/field-decorator/ -->
 
 # FieldDecorator
 
-See the [Chinese documentation](llms/en-US/field-decorator.md) for the full API.
+See the [Chinese documentation](en-US/components/field-decorator) for the full API.
 
 ## Basic examples
 
@@ -25339,7 +25103,7 @@ Prefix these suffixes with `--c-field-` / `--mp-field-`: `variant-outline-border
 
 Document: llms/en-US/floating-panel.md
 
-<!-- Source: src/floating-panel/docs/en-US.md; locale: en-US; page: /en-US/floating-panel -->
+<!-- Source: src/floating-panel/docs/en-US.md; locale: en-US; page: /en-US/components/floating-panel/ -->
 
 # FloatingPanel
 
@@ -25496,7 +25260,7 @@ import { FloatingPanel, type FloatingPanelProps, type FloatingPanelInstance } fr
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
+The following CSS variables support customization with [ThemeProvider](en-US/components/theme-provider).
 
 <!-- component-css-variables:start -->
 
@@ -25535,7 +25299,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/form-details.md
 
-<!-- Source: src/form-details/docs/en-US.md; locale: en-US; page: /en-US/form-details -->
+<!-- Source: src/form-details/docs/en-US.md; locale: en-US; page: /en-US/components/form-details/ -->
 
 # FormDetails
 
@@ -25631,7 +25395,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/form.md
 
-<!-- Source: src/form/docs/en-US.md; locale: en-US; page: /en-US/form -->
+<!-- Source: src/form/docs/en-US.md; locale: en-US; page: /en-US/components/form/ -->
 
 # Form
 
@@ -28874,7 +28638,7 @@ Use edit-mode for editing presentation and read-pretty for reading state. The in
 | `disabled` | Whether disabled | _boolean_ | `-` |
 | `scroll-to-error` | After failed validation, scroll to the first (`start`) or last (`end`) invalid field in document order; these values do not specify viewport alignment | _'start' \| 'end'_ | `-` |
 | `scroll-to-error-offset-y` | Scroll to the position offset of the form item that fails validation | _number \| string_ | `0` |
-| `empty-values` | Empty values for descendant field presentation and required validation. FormItem and field settings override this list. [Empty-value rules](llms/en-US/emptyValues.md) | `readonly unknown[]` | Inherited |
+| `empty-values` | Empty values for descendant field presentation and required validation. FormItem and field settings override this list. [Empty-value rules](en-US/guide/empty-values) | `readonly unknown[]` | Inherited |
 | `empty-text` | Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid. | `string` | `'-'` |
 
 FormRules maps field names to a FormRule or rule array. FormRule supports functions and Zod schemas rather than Cedar FieldRule objects; unsupported structures produce development prop diagnostics. Use FormItem.required for required validation and markers rather than a decorative-only rules.required object. Functions receive `(value, context)` with model and field; candidate saves validate a candidate model. Only true passes; other normal returns become error text through String. Promises are supported. Zod uses safeParseAsync and the first issue message.
@@ -28920,7 +28684,7 @@ import type {
 } from '@maple-design/ui-vue'
 ```
 
-The section API is documented in [Section](llms/en-US/section.md).
+The section API is documented in [Section](en-US/components/section).
 
 ### Form Events
 
@@ -29065,7 +28829,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/grid.md
 
-<!-- Source: src/grid/docs/en-US.md; locale: en-US; page: /en-US/grid -->
+<!-- Source: src/grid/docs/en-US.md; locale: en-US; page: /en-US/components/grid/ -->
 
 # Grid
 
@@ -29348,7 +29112,7 @@ Internal custom properties and measurement values are implementation details and
 
 Document: llms/en-US/highlighter-provider.md
 
-<!-- Source: src/highlighter-provider/docs/en-US.md; locale: en-US; page: /en-US/highlighter-provider -->
+<!-- Source: src/highlighter-provider/docs/en-US.md; locale: en-US; page: /en-US/components/highlighter-provider/ -->
 
 # HighlighterProvider
 
@@ -29421,11 +29185,11 @@ Internal custom properties and measurement values are implementation details and
 
 Document: llms/en-US/home.md
 
-<!-- Source: docs/home.en-US.md; locale: en-US; page: /en-US/home -->
+<!-- Source: docs/home.en-US.md; locale: en-US; page: /en-US/guide/ -->
 
-# Maple Design Mobile
+# Getting started
 
-Maple Design Mobile is a mobile component library built with Vue 3, TypeScript and Less, maintained by 孟帅 and 吴甲明. It is the mobile counterpart to [Cedar Design Web](https://cedar.show/en/), sharing component API conventions, interaction semantics and design tokens.
+Maple Design Mobile is a mobile component library built with Vue 3, TypeScript and Less, maintained by 孟帅 and 吴甲明. It is the mobile counterpart to [Cedar Design Web](https://cedar.show/vue/en-US/), sharing component API conventions, interaction semantics and design tokens.
 
 ## Features
 
@@ -29439,7 +29203,7 @@ Maple Design Mobile is a mobile component library built with Vue 3, TypeScript a
 
 ## Cedar × Maple
 
-Use [Cedar Design Web](https://cedar.show/en/) for desktop applications and [Maple Design Mobile](en-US) for mobile applications. Shared API conventions and semantic tokens carry familiar patterns across platforms, while each library adapts its layout and interactions to its platform.
+Use [Cedar Design Web](https://cedar.show/vue/en-US/) for desktop applications and [Maple Design Mobile](en-US) for mobile applications. Shared API conventions and semantic tokens carry familiar patterns across platforms, while each library adapts its layout and interactions to its platform.
 
 ## Installation
 
@@ -29470,7 +29234,7 @@ MIT.
 
 Document: llms/en-US/hover.md
 
-<!-- Source: src/hover/docs/en-US.md; locale: en-US; page: /en-US/hover -->
+<!-- Source: src/hover/docs/en-US.md; locale: en-US; page: /en-US/components/hover/ -->
 
 # Hover
 
@@ -29664,7 +29428,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/icon.md
 
-<!-- Source: src/icon/docs/en-US.md; locale: en-US; page: /en-US/icon -->
+<!-- Source: src/icon/docs/en-US.md; locale: en-US; page: /en-US/components/icon/ -->
 
 # Icon
 
@@ -30184,7 +29948,7 @@ import { Icon, type IconProps, type IconInstance } from '@maple-design/ui-vue'
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
+The following CSS variables support customization with [ThemeProvider](en-US/components/theme-provider).
 
 <!-- component-css-variables:start -->
 
@@ -30219,7 +29983,7 @@ Built-in motion follows prefers-reduced-motion: reduce: content and state feedba
 
 Document: llms/en-US/image.md
 
-<!-- Source: src/image/docs/en-US.md; locale: en-US; page: /en-US/image -->
+<!-- Source: src/image/docs/en-US.md; locale: en-US; page: /en-US/components/image/ -->
 
 # Image
 
@@ -31216,7 +30980,7 @@ import {
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
+The following CSS variables support customization with [ThemeProvider](en-US/components/theme-provider).
 
 <!-- component-css-variables:start -->
 
@@ -31253,11 +31017,11 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/importOnDemand.md
 
-<!-- Source: docs/importOnDemand.en-US.md; locale: en-US; page: /en-US/importOnDemand -->
+<!-- Source: docs/importOnDemand.en-US.md; locale: en-US; page: /en-US/guide/import-on-demand/ -->
 
 # Import on demand
 
-This page covers automatic, manual and full imports, plus icons, directives, function APIs, types and styles. Start with [Quick start](llms/en-US/quickstart.md) if you have not installed the library.
+This page covers automatic, manual and full imports, plus icons, directives, function APIs, types and styles. Start with [Quick start](en-US/guide/quickstart) if you have not installed the library.
 
 ## Automatic On-Demand Imports (Recommended)
 
@@ -31430,7 +31194,7 @@ MapleResolver({ importStyle: false })
 
 Document: llms/en-US/index-bar.md
 
-<!-- Source: src/index-bar/docs/en-US.md; locale: en-US; page: /en-US/index-bar -->
+<!-- Source: src/index-bar/docs/en-US.md; locale: en-US; page: /en-US/components/index-bar/ -->
 
 # IndexBar
 
@@ -31659,7 +31423,7 @@ import {
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
+The following CSS variables support customization with [ThemeProvider](en-US/components/theme-provider).
 
 <!-- component-css-variables:start -->
 
@@ -31698,7 +31462,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/infinite-scroll.md
 
-<!-- Source: src/infinite-scroll/docs/en-US.md; locale: en-US; page: /en-US/infinite-scroll -->
+<!-- Source: src/infinite-scroll/docs/en-US.md; locale: en-US; page: /en-US/components/infinite-scroll/ -->
 
 # InfiniteScroll
 
@@ -32071,7 +31835,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/input-number.md
 
-<!-- Source: src/input-number/docs/en-US.md; locale: en-US; page: /en-US/input-number -->
+<!-- Source: src/input-number/docs/en-US.md; locale: en-US; page: /en-US/components/input-number/ -->
 
 # InputNumber
 
@@ -33077,7 +32841,7 @@ Public focus/blur methods are callable from initial mount. Focus opens an editab
 | readonly | Whether readonly | `boolean` | `false` |
 | edit-mode | Editor mode; inherits FormItem/Form | `direct / popup` | `undefined` |
 | read-pretty | Reading presentation; inherits FormItem/Form | `boolean` | `undefined` |
-| empty-values | Empty-value recognition set; an explicit set replaces inherited values. [Empty value rules](llms/en-US/emptyValues.md) | `readonly unknown[]` | Inherited component-family policy |
+| empty-values | Empty-value recognition set; an explicit set replaces inherited values. [Empty value rules](en-US/guide/empty-values) | `readonly unknown[]` | Inherited component-family policy |
 | empty-text | Empty reading text, inherited from FormItem/Form | `string` | `'-'` |
 | before-commit | Direct commit and deferred save approval: (payload, done, context) | `BeforeFieldCommit` | `undefined` |
 | open | Controlled editor visibility in deferred modes | `boolean` | `undefined` |
@@ -33187,7 +32951,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/input-tag.md
 
-<!-- Source: src/input-tag/docs/en-US.md; locale: en-US; page: /en-US/input-tag -->
+<!-- Source: src/input-tag/docs/en-US.md; locale: en-US; page: /en-US/components/input-tag/ -->
 
 # InputTag
 
@@ -33650,7 +33414,7 @@ Public Props exclude the internal composition controls `baseCls`, `focused`, `di
 | loading | Business-controlled loading state; does not block input | `boolean` | `false` |
 | loading-mode | Shared field feedback appearance, independent of Loading animation types | `'default' \| 'line'` | `'default'` |
 | empty-value | Value emitted when cleared; defaults to [] in multiple mode and null in single mode | `InputTagValue \| (() => InputTagValue)` | `[]` |
-| empty-values | Empty-value recognition; field takes precedence over FormItem and Form. [Empty value rules](llms/en-US/emptyValues.md) | `readonly unknown[]` | `-` |
+| empty-values | Empty-value recognition; field takes precedence over FormItem and Form. [Empty value rules](en-US/guide/empty-values) | `readonly unknown[]` | `-` |
 | empty-text | Read empty text; an explicit empty string is valid | `string` | `'-'` |
 | edit-mode | Editing mode; field takes precedence over FormItem and Form | `'direct' \| 'popup'` | `'direct'` |
 | read-pretty | Independent read presentation; explicit false overrides the parent | `boolean` | `false` |
@@ -33798,7 +33562,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/input.md
 
-<!-- Source: src/input/docs/en-US.md; locale: en-US; page: /en-US/input -->
+<!-- Source: src/input/docs/en-US.md; locale: en-US; page: /en-US/components/input/ -->
 
 # Input
 
@@ -34225,7 +33989,7 @@ Use this example for single-line form inputs. Adjust variant, size and compare t
 
 </details>
 
-Input exposes these variables; see [FieldDecorator](llms/en-US/field-decorator.md) for container appearance.
+Input exposes these variables; see [FieldDecorator](en-US/components/field-decorator) for container appearance.
 
 Public types: `InputEmits`, `InputSlots`, `InputExpose`, `InputGroupSlots`, `InputPasswordEmits`, `InputPasswordSlots`, `InputPasswordExpose`.
 
@@ -35018,10 +34782,10 @@ InputPassword forwards all Input props, events and slots. `open` controls only t
 | `popup-container` | Deferred editor portal target; false renders in place | `PopupContainer` | `undefined` |
 | `loading` | Manual loading presentation; remains editable | `boolean` | `false` |
 | `loading-mode` | Loading indicator style. Use default for the spinner or line for a progress line beneath the field. Loading does not implicitly disable editing or change readonly. Set those states separately. | `default / line` | `default` |
-| `empty-values` | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](llms/en-US/emptyValues.md) | `readonly unknown[]` | Inherited |
+| `empty-values` | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](en-US/guide/empty-values) | `readonly unknown[]` | Inherited |
 | `empty-text` | Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid. | `string` | `'-'` |
 
-Configure validation rules on `mp-form-item`; see [Form](llms/en-US/form.md).
+Configure validation rules on `mp-form-item`; see [Form](en-US/components/form).
 
 `size / disabled / readonly` inherit in this order: child → InputGroup → FormItem/Form → library defaults. All five sizes are fully supported. `hint` is disabled by default and can be enabled explicitly; it is disabled when an external label is present. `name / id / aria-* / data-*` are forwarded directly to the native input, while `class / style` remain on the wrapper. Native attributes cannot override the controlled value, type, disabled or readonly state, or length policy.
 
@@ -35131,7 +34895,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/lazy.md
 
-<!-- Source: src/lazy/docs/en-US.md; locale: en-US; page: /en-US/lazy -->
+<!-- Source: src/lazy/docs/en-US.md; locale: en-US; page: /en-US/components/lazy/ -->
 
 # Lazy
 
@@ -35283,7 +35047,7 @@ Internal custom properties and measurement values are implementation details and
 
 Document: llms/en-US/link.md
 
-<!-- Source: src/link/docs/en-US.md; locale: en-US; page: /en-US/link -->
+<!-- Source: src/link/docs/en-US.md; locale: en-US; page: /en-US/components/link/ -->
 
 # Link
 
@@ -35576,7 +35340,7 @@ import { Link, type LinkProps, type LinkInstance } from '@maple-design/ui-vue'
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
+The following CSS variables support customization with [ThemeProvider](en-US/components/theme-provider).
 
 <!-- component-css-variables:start -->
 
@@ -35668,7 +35432,7 @@ Size variables: `--mp-link-size-xs-font-size`, `--mp-link-size-sm-font-size`, `-
 
 Document: llms/en-US/list.md
 
-<!-- Source: src/list/docs/en-US.md; locale: en-US; page: /en-US/list -->
+<!-- Source: src/list/docs/en-US.md; locale: en-US; page: /en-US/components/list/ -->
 
 # List
 
@@ -35967,7 +35731,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/llms.md
 
-<!-- Source: docs/llms.en-US.md; locale: en-US; page: /en-US/llms -->
+<!-- Source: docs/llms.en-US.md; locale: en-US; page: /en-US/guide/llms/ -->
 
 # LLM documentation
 
@@ -36025,7 +35789,7 @@ Files are regenerated during each documentation site build and deployed with the
 
 Document: llms/en-US/loading-bar.md
 
-<!-- Source: src/loading-bar/docs/en-US.md; locale: en-US; page: /en-US/loading-bar -->
+<!-- Source: src/loading-bar/docs/en-US.md; locale: en-US; page: /en-US/components/loading-bar/ -->
 
 # LoadingBar
 
@@ -36159,7 +35923,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/loading.md
 
-<!-- Source: src/loading/docs/en-US.md; locale: en-US; page: /en-US/loading -->
+<!-- Source: src/loading/docs/en-US.md; locale: en-US; page: /en-US/components/loading/ -->
 
 # Loading
 
@@ -36430,7 +36194,7 @@ import { Loading, type LoadingProps, type LoadingInstance } from '@maple-design/
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
+The following CSS variables support customization with [ThemeProvider](en-US/components/theme-provider).
 
 <!-- component-css-variables:start -->
 
@@ -36472,7 +36236,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/locale-provider.md
 
-<!-- Source: src/locale-provider/docs/en-US.md; locale: en-US; page: /en-US/locale-provider -->
+<!-- Source: src/locale-provider/docs/en-US.md; locale: en-US; page: /en-US/components/locale-provider/ -->
 
 # LocaleProvider
 
@@ -36562,7 +36326,7 @@ Internal custom properties and measurement values are implementation details and
 
 Document: llms/en-US/locale.md
 
-<!-- Source: src/locale/docs/en-US.md; locale: en-US; page: /en-US/locale -->
+<!-- Source: src/locale/docs/en-US.md; locale: en-US; page: /en-US/guide/i18n/ -->
 
 # Locale
 
@@ -36716,11 +36480,11 @@ Internal custom properties and measurement values are implementation details and
 
 Document: llms/en-US/mcp.md
 
-<!-- Source: docs/mcp.en-US.md; locale: en-US; page: /en-US/mcp -->
+<!-- Source: docs/mcp.en-US.md; locale: en-US; page: /en-US/guide/mcp/ -->
 
 # MCP setup
 
-**Setup preview.** The public Maple MCP endpoint is being prepared. The steps, tool names and parameters below describe the intended interface and will be checked against the deployed service. Once deployed, use the Maple Vue endpoint `https://maple.show/vue/mcp` and select **Streamable HTTP**. Until then, see the [English documentation index](llms.en-US.txt) and [mobile business scenarios](llms/en-US/showcasePractices.md).
+**Setup preview.** The public Maple MCP endpoint is being prepared. The steps, tool names and parameters below describe the intended interface and will be checked against the deployed service. Once deployed, use the Maple Vue endpoint `https://maple.show/vue/mcp` and select **Streamable HTTP**. Until then, see the [English documentation index](llms.en-US.txt) and [mobile business scenarios](en-US/practices).
 
 ## Configure your client
 
@@ -36765,7 +36529,7 @@ Ask your assistant to read the exact installed version of `@maple-design/ui-vue`
 
 Pass the same `version` and `locale` to all lookup tools. The default locale is `zh-CN`; pass `en-US` for English. Results identify the snapshot version. Website links open the current documentation site.
 
-Practice tools use authored pages in the requested release and language. Pass `locale: "en-US"` for the six English business scenarios in releases that include them. See [AI quick start](llms/en-US/ai.md) for project instructions.
+Practice tools use authored pages in the requested release and language. Pass `locale: "en-US"` for the six English business scenarios in releases that include them. See [AI quick start](en-US/guide/ai) for project instructions.
 
 ## Verify the connection and version
 
@@ -36777,7 +36541,7 @@ Practice tools use authored pages in the requested release and language. Pass `l
 
 Document: llms/en-US/mention.md
 
-<!-- Source: src/mention/docs/en-US.md; locale: en-US; page: /en-US/mention -->
+<!-- Source: src/mention/docs/en-US.md; locale: en-US; page: /en-US/components/mention/ -->
 
 # Mention
 
@@ -37242,7 +37006,7 @@ onBeforeUnmount(() => settle())
 | edit-mode | Editing mode, inherited from FormItem and Form. In deferred editing, Enter or F2 opens the editor. Confirm commits the draft. Escape or Cancel discards it. | `'direct' \| 'popup'` | `'direct'` |
 | read-pretty | Independent read presentation; explicit false overrides the parent | `boolean` | `false` |
 | empty-value | Clear output; explicit null is submitted unchanged | `string \| null \| (() => string \| null)` | `''` |
-| empty-values | Empty-value recognition; field takes precedence over FormItem and Form. [Empty value rules](llms/en-US/emptyValues.md) | `readonly unknown[]` | `-` |
+| empty-values | Empty-value recognition; field takes precedence over FormItem and Form. [Empty value rules](en-US/guide/empty-values) | `readonly unknown[]` | `-` |
 | empty-text | Read empty text; an explicit empty string is valid | `string` | `'-'` |
 | before-commit | Guard before saving a deferred edit; return a boolean or Promise, or complete via done | `(payload: { value: unknown; previousValue: unknown }, done: (allow?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => void \| boolean \| Promise<void \| boolean>` | `-` |
 | open | Controlled editor visibility, separate from native input focus | `boolean` | `-` |
@@ -37323,11 +37087,11 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/menu.md
 
-<!-- Source: src/menu/docs/en-US.md; locale: en-US; page: /en-US/menu -->
+<!-- Source: src/menu/docs/en-US.md; locale: en-US; page: /en-US/components/menu/ -->
 
 # Menu
 
-Collects transient commands for the current object, such as overflow actions, context menus and the extra actions of a button. Use [Select](llms/en-US/select.md) to pick form data and [Cascader](llms/en-US/cascader.md) to pick hierarchical data.
+Collects transient commands for the current object, such as overflow actions, context menus and the extra actions of a button. Use [Select](en-US/components/select) to pick form data and [Cascader](en-US/components/cascader) to pick hierarchical data.
 
 Use `placement` to choose the popup direction, defaulting to `bottom`; `cover` controls overlap with the trigger. Use `auto-fit-popup-width` to match trigger width and `popup-max-height` to limit menu height.
 
@@ -37706,7 +37470,7 @@ const options = [
 
 ### With SplitButton
 
-[SplitButton](llms/en-US/split-button.md) already wraps a button together with a dropdown command menu and describes extra actions through `MenuOption`.
+[SplitButton](en-US/components/split-button) already wraps a button together with a dropdown command menu and describes extra actions through `MenuOption`.
 
 ### Trigger
 
@@ -38218,7 +37982,7 @@ Use `--mp-menu-group-title-height` for group-title line height and the component
 
 Document: llms/en-US/message.md
 
-<!-- Source: src/message/docs/en-US.md; locale: en-US; page: /en-US/message -->
+<!-- Source: src/message/docs/en-US.md; locale: en-US; page: /en-US/components/message/ -->
 
 # Message
 
@@ -38777,7 +38541,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/nav-menu.md
 
-<!-- Source: src/nav-menu/docs/en-US.md; locale: en-US; page: /en-US/nav-menu -->
+<!-- Source: src/nav-menu/docs/en-US.md; locale: en-US; page: /en-US/components/nav-menu/ -->
 
 # NavMenu
 
@@ -39149,7 +38913,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/notice-bar.md
 
-<!-- Source: src/notice-bar/docs/en-US.md; locale: en-US; page: /en-US/notice-bar -->
+<!-- Source: src/notice-bar/docs/en-US.md; locale: en-US; page: /en-US/components/notice-bar/ -->
 
 # NoticeBar
 
@@ -39293,7 +39057,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/number-keyboard.md
 
-<!-- Source: src/number-keyboard/docs/en-US.md; locale: en-US; page: /en-US/number-keyboard -->
+<!-- Source: src/number-keyboard/docs/en-US.md; locale: en-US; page: /en-US/components/number-keyboard/ -->
 
 # NumberKeyboard
 
@@ -39446,7 +39210,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/overlay.md
 
-<!-- Source: src/overlay/docs/en-US.md; locale: en-US; page: /en-US/overlay -->
+<!-- Source: src/overlay/docs/en-US.md; locale: en-US; page: /en-US/components/overlay/ -->
 
 # Overlay
 
@@ -39596,7 +39360,7 @@ Built-in CSS transitions follow `prefers-reduced-motion: reduce`. Removing trans
 
 Document: llms/en-US/page-header.md
 
-<!-- Source: src/page-header/docs/en-US.md; locale: en-US; page: /en-US/page-header -->
+<!-- Source: src/page-header/docs/en-US.md; locale: en-US; page: /en-US/components/page-header/ -->
 
 # PageHeader
 
@@ -39873,7 +39637,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/pagination.md
 
-<!-- Source: src/pagination/docs/en-US.md; locale: en-US; page: /en-US/pagination -->
+<!-- Source: src/pagination/docs/en-US.md; locale: en-US; page: /en-US/components/pagination/ -->
 
 # Pagination
 
@@ -40488,12 +40252,12 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/palette.md
 
-<!-- Source: src/palette/docs/en-US.md; locale: en-US; page: /en-US/palette -->
+<!-- Source: src/palette/docs/en-US.md; locale: en-US; page: /en-US/guide/style/palette/ -->
 
 # Palette
 
 Maple theme scales are exposed as CSS variables with the `--mp-*` prefix.  
-This page only documents raw scales. Text, fill, border, and background semantics live on [Color](llms/en-US/color.md), so the two pages do not duplicate each other.
+This page only documents raw scales. Text, fill, border, and background semantics live on [Color](en-US/guide/style/color), so the two pages do not duplicate each other.
 
 ### Color scales (1–10)
 
@@ -40632,7 +40396,7 @@ const steps = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
 Document: llms/en-US/paper.md
 
-<!-- Source: src/paper/docs/en-US.md; locale: en-US; page: /en-US/paper -->
+<!-- Source: src/paper/docs/en-US.md; locale: en-US; page: /en-US/components/paper/ -->
 
 # Paper
 
@@ -40888,7 +40652,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/people-select.md
 
-<!-- Source: src/people-select/docs/en-US.md; locale: en-US; page: /en-US/people-select -->
+<!-- Source: src/people-select/docs/en-US.md; locale: en-US; page: /en-US/components/people-select/ -->
 
 # PeopleSelect
 
@@ -41190,7 +40954,7 @@ async function chat(person: { value: string }) {
 | search-delay | number | 500 | Debounce delay in milliseconds for search notifications and requests. |
 | clearable | boolean | false | Allow clearing an editable field; confirmation mode clears the draft and publishes after confirmation; immediate mode clears and commits directly. |
 | empty-value | string / string[] / null / function | '' / [] | Value emitted when clearing; defaults to '' in single mode and [] in multiple mode. Explicit null is preserved. |
-| empty-values | readonly unknown[]. [Empty value rules](llms/en-US/emptyValues.md) | undefined | Empty-value recognition, inherited through field, FormItem and Form. |
+| empty-values | readonly unknown[]. [Empty value rules](en-US/guide/empty-values) | undefined | Empty-value recognition, inherited through field, FormItem and Form. |
 | empty-text | string | undefined | Empty reading text; defaults to a dash after inheritance. |
 | loading | boolean | false | Manual waiting feedback for the editor field; pauses selection and clearing without covering person reading content. |
 | loading-mode | 'default' / 'line' | 'default' | Editor loading indicator; does not rewrite disabled or readonly. |
@@ -41347,7 +41111,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/picker.md
 
-<!-- Source: src/picker/docs/en-US.md; locale: en-US; page: /en-US/picker -->
+<!-- Source: src/picker/docs/en-US.md; locale: en-US; page: /en-US/components/picker/ -->
 
 # Picker
 
@@ -41890,7 +41654,7 @@ import { Picker, type PickerProps, type PickerInstance } from '@maple-design/ui-
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
+The following CSS variables support customization with [ThemeProvider](en-US/components/theme-provider).
 
 <!-- component-css-variables:start -->
 
@@ -41937,7 +41701,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/platform.md
 
-<!-- Source: docs/platform.en-US.md; locale: en-US; page: /en-US/platform -->
+<!-- Source: docs/platform.en-US.md; locale: en-US; page: /en-US/guide/platform/ -->
 
 # Platforms and compatibility
 
@@ -42073,13 +41837,13 @@ The page should display a `Webpack 4 works` button with an icon. Clicking it set
 - When integrating, retain your application's entry, output, extensions and other loaders/plugins. Prefix aliases do not replace all `exports` mappings. Other exports, such as `package.json` or Maple's `json/*` and `highlight/*`, need mappings based on the installed version.
 - This configuration validates only the minimal application shown here. It does not guarantee ongoing Webpack 4 compatibility, provide runtime API polyfills or CSS fallbacks for older browsers, or verify every component's behavior.
 
-[LLM documentation](llms/en-US/llms.md) · [Cedar](https://cedar.show/en/) · [Maple](en-US)
+[LLM documentation](en-US/guide/llms) · [Cedar](https://cedar.show/vue/en-US/) · [Maple](en-US)
 
 ---
 
 Document: llms/en-US/popover.md
 
-<!-- Source: src/popover/docs/en-US.md; locale: en-US; page: /en-US/popover -->
+<!-- Source: src/popover/docs/en-US.md; locale: en-US; page: /en-US/components/popover/ -->
 
 # Popover
 
@@ -42537,7 +42301,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/popup.md
 
-<!-- Source: src/popup/docs/en-US.md; locale: en-US; page: /en-US/popup -->
+<!-- Source: src/popup/docs/en-US.md; locale: en-US; page: /en-US/components/popup/ -->
 
 # Popup
 
@@ -42571,7 +42335,7 @@ const open = ref(false)
 
 ### Placement
 
-Use `safe-area-inset-left` and `safe-area-inset-right` to add safe-area padding on the sides. Both default to `false`. See [SafeArea](llms/en-US/safe-area.md) for host insets and nested containers.
+Use `safe-area-inset-left` and `safe-area-inset-right` to add safe-area padding on the sides. Both default to `false`. See [SafeArea](en-US/components/safe-area) for host insets and nested containers.
 
 Example source: src/popup/example/demos/popup-position.en-US.vue
 
@@ -42993,7 +42757,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/practiceCard.md
 
-<!-- Source: docs/practiceCard.en-US.md; locale: en-US; page: /en-US/practiceCard -->
+<!-- Source: docs/practiceCard.en-US.md; locale: en-US; page: /en-US/practices/card/ -->
 
 # Project cards
 
@@ -43070,15 +42834,11 @@ function initialProjects() {
 }
 
 function projectError(project) {
-  if (!project.name?.trim() || !project.owner?.trim()) {
-    return 'Enter a project name and an owner.'
-  }
-  if (!Number.isFinite(Number(project.budget)) || Number(project.budget) < 0) {
+  if (!project.name?.trim() || !project.owner?.trim()) return 'Enter a project name and an owner.'
+  if (!Number.isFinite(Number(project.budget)) || Number(project.budget) < 0)
     return 'Budget must be a non-negative amount.'
-  }
-  if (project.startDate && project.dueDate && project.startDate > project.dueDate) {
+  if (project.startDate && project.dueDate && project.startDate > project.dueDate)
     return 'The due date cannot precede the start date.'
-  }
   return ''
 }
 
@@ -43133,9 +42893,7 @@ function record(project, text) {
 }
 
 function saveProject(payload, id) {
-  if (projectError(payload)) {
-    return null
-  }
+  if (projectError(payload)) return null
   const fields = {
     name: payload.name.trim(),
     owner: payload.owner.trim(),
@@ -43147,9 +42905,7 @@ function saveProject(payload, id) {
     dueDate: payload.dueDate || '',
   }
   let row = rows.value.find((item) => item.key === id)
-  if (id && !row) {
-    return null
-  }
+  if (id && !row) return null
   if (row) {
     Object.assign(row, fields)
     record(row.key, `Updated project: ${row.name}`)
@@ -43288,9 +43044,7 @@ function create({ errors } = {}) {
     return null
   }
   const row = saveProject(draft.value, editingKey.value)
-  if (!row) {
-    return null
-  }
+  if (!row) return null
   const editing = Boolean(editingKey.value)
   createOpen.value = false
   clear()
@@ -43310,7 +43064,7 @@ function favorite(row) {
 
 function href(page, query = {}) {
   const prefix = typeof window === 'undefined' ? '' : (window.location.pathname.match(/^(.*?)\/en-US\//)?.[1] ?? '')
-  const path = prefix + '/en-US/practice' + page[0].toUpperCase() + page.slice(1) + '/'
+  const path = prefix + '/en-US/practices/' + page + '/'
   const search = new URLSearchParams(query).toString()
   return path + (search ? '?' + search : '')
 }
@@ -43480,13 +43234,13 @@ const money = (value) => Number(value).toLocaleString('en-US', { maximumFraction
 
 Copy the Vue single-file component into a project with Maple installed. It includes the component imports, styles, English text, sample records and interaction logic. The examples share data through this tab’s session storage. To connect the pages in your app, adapt the navigation paths to your routes.
 
-[All mobile business scenarios](llms/en-US/showcasePractices.md) · [Install Maple](llms/en-US/quickstart.md)
+[All mobile business scenarios](en-US/practices) · [Install Maple](en-US/guide/quickstart)
 
 ---
 
 Document: llms/en-US/practiceDashboard.md
 
-<!-- Source: docs/practiceDashboard.en-US.md; locale: en-US; page: /en-US/practiceDashboard -->
+<!-- Source: docs/practiceDashboard.en-US.md; locale: en-US; page: /en-US/practices/dashboard/ -->
 
 # Team dashboard
 
@@ -43705,7 +43459,7 @@ function reset() {
 
 function href(page, query = {}) {
   const prefix = typeof window === 'undefined' ? '' : (window.location.pathname.match(/^(.*?)\/en-US\//)?.[1] ?? '')
-  const path = prefix + '/en-US/practice' + page[0].toUpperCase() + page.slice(1) + '/'
+  const path = prefix + '/en-US/practices/' + page + '/'
   const search = new URLSearchParams(query).toString()
   return path + (search ? '?' + search : '')
 }
@@ -43835,13 +43589,13 @@ const timeLabel = (value) => new Date(value).toLocaleString('en-US')
 
 Copy the Vue single-file component into a project with Maple installed. It includes the component imports, styles, English text, sample records and interaction logic. The examples share data through this tab’s session storage. To connect the pages in your app, adapt the navigation paths to your routes.
 
-[All mobile business scenarios](llms/en-US/showcasePractices.md) · [Install Maple](llms/en-US/quickstart.md)
+[All mobile business scenarios](en-US/practices) · [Install Maple](en-US/guide/quickstart)
 
 ---
 
 Document: llms/en-US/practiceDetail.md
 
-<!-- Source: docs/practiceDetail.en-US.md; locale: en-US; page: /en-US/practiceDetail -->
+<!-- Source: docs/practiceDetail.en-US.md; locale: en-US; page: /en-US/practices/detail/ -->
 
 # Project details
 
@@ -43923,15 +43677,11 @@ function initialProjects() {
 }
 
 function projectError(project) {
-  if (!project.name?.trim() || !project.owner?.trim()) {
-    return 'Enter a project name and an owner.'
-  }
-  if (!Number.isFinite(Number(project.budget)) || Number(project.budget) < 0) {
+  if (!project.name?.trim() || !project.owner?.trim()) return 'Enter a project name and an owner.'
+  if (!Number.isFinite(Number(project.budget)) || Number(project.budget) < 0)
     return 'Budget must be a non-negative amount.'
-  }
-  if (project.startDate && project.dueDate && project.startDate > project.dueDate) {
+  if (project.startDate && project.dueDate && project.startDate > project.dueDate)
     return 'The due date cannot precede the start date.'
-  }
   return ''
 }
 
@@ -43986,9 +43736,7 @@ function record(project, text) {
 }
 
 function saveProject(payload, id) {
-  if (projectError(payload)) {
-    return null
-  }
+  if (projectError(payload)) return null
   const fields = {
     name: payload.name.trim(),
     owner: payload.owner.trim(),
@@ -44000,9 +43748,7 @@ function saveProject(payload, id) {
     dueDate: payload.dueDate || '',
   }
   let row = rows.value.find((item) => item.key === id)
-  if (id && !row) {
-    return null
-  }
+  if (id && !row) return null
   if (row) {
     Object.assign(row, fields)
     record(row.key, `Updated project: ${row.name}`)
@@ -44046,9 +43792,7 @@ function setArchived(ids, archived = true) {
 
 function toggleTask(row, key, done) {
   const task = row.tasks.find((item) => item.key === key)
-  if (!task) {
-    return
-  }
+  if (!task) return
   task.done = done
   row.progress = Math.round((row.tasks.filter((item) => item.done).length / row.tasks.length) * 100)
   row.status = row.progress === 100 ? 'Completed' : row.progress ? 'In progress' : 'Not started'
@@ -44057,9 +43801,7 @@ function toggleTask(row, key, done) {
 
 function recordNote(row, text) {
   const value = text.trim()
-  if (!value) {
-    return false
-  }
+  if (!value) return false
   record(row.key, `Update: ${value}`)
   return true
 }
@@ -44162,9 +43904,7 @@ function create({ errors } = {}) {
     return null
   }
   const row = saveProject(draft.value, editingKey.value)
-  if (!row) {
-    return null
-  }
+  if (!row) return null
   const editing = Boolean(editingKey.value)
   createOpen.value = false
   clear()
@@ -44197,7 +43937,7 @@ onMounted(() => {
 
 function href(page, query = {}) {
   const prefix = typeof window === 'undefined' ? '' : (window.location.pathname.match(/^(.*?)\/en-US\//)?.[1] ?? '')
-  const path = prefix + '/en-US/practice' + page[0].toUpperCase() + page.slice(1) + '/'
+  const path = prefix + '/en-US/practices/' + page + '/'
   const search = new URLSearchParams(query).toString()
   return path + (search ? '?' + search : '')
 }
@@ -44418,13 +44158,13 @@ const timeLabel = (value) => new Date(value).toLocaleString('en-US')
 
 Copy the Vue single-file component into a project with Maple installed. It includes the component imports, styles, English text, sample records and interaction logic. The examples share data through this tab’s session storage. To connect the pages in your app, adapt the navigation paths to your routes.
 
-[All mobile business scenarios](llms/en-US/showcasePractices.md) · [Install Maple](llms/en-US/quickstart.md)
+[All mobile business scenarios](en-US/practices) · [Install Maple](en-US/guide/quickstart)
 
 ---
 
 Document: llms/en-US/practiceForm.md
 
-<!-- Source: docs/practiceForm.en-US.md; locale: en-US; page: /en-US/practiceForm -->
+<!-- Source: docs/practiceForm.en-US.md; locale: en-US; page: /en-US/practices/form/ -->
 
 # Multi-step project form
 
@@ -44498,15 +44238,11 @@ function initialProjects() {
 }
 
 function projectError(project) {
-  if (!project.name?.trim() || !project.owner?.trim()) {
-    return 'Enter a project name and an owner.'
-  }
-  if (!Number.isFinite(Number(project.budget)) || Number(project.budget) < 0) {
+  if (!project.name?.trim() || !project.owner?.trim()) return 'Enter a project name and an owner.'
+  if (!Number.isFinite(Number(project.budget)) || Number(project.budget) < 0)
     return 'Budget must be a non-negative amount.'
-  }
-  if (project.startDate && project.dueDate && project.startDate > project.dueDate) {
+  if (project.startDate && project.dueDate && project.startDate > project.dueDate)
     return 'The due date cannot precede the start date.'
-  }
   return ''
 }
 
@@ -44561,9 +44297,7 @@ function record(project, text) {
 }
 
 function saveProject(payload, id) {
-  if (projectError(payload)) {
-    return null
-  }
+  if (projectError(payload)) return null
   const fields = {
     name: payload.name.trim(),
     owner: payload.owner.trim(),
@@ -44575,9 +44309,7 @@ function saveProject(payload, id) {
     dueDate: payload.dueDate || '',
   }
   let row = rows.value.find((item) => item.key === id)
-  if (id && !row) {
-    return null
-  }
+  if (id && !row) return null
   if (row) {
     Object.assign(row, fields)
     record(row.key, `Updated project: ${row.name}`)
@@ -44626,7 +44358,7 @@ const draft = ref(fresh())
 
 function href(page, query = {}) {
   const prefix = typeof window === 'undefined' ? '' : (window.location.pathname.match(/^(.*?)\/en-US\//)?.[1] ?? '')
-  const path = prefix + '/en-US/practice' + page[0].toUpperCase() + page.slice(1) + '/'
+  const path = prefix + '/en-US/practices/' + page + '/'
   const search = new URLSearchParams(query).toString()
   return path + (search ? '?' + search : '')
 }
@@ -44652,9 +44384,7 @@ const formMessage = ref(
 )
 
 onMounted(() => {
-  if (savedDraft.value) {
-    formMessage.value = 'A saved draft is available. Restore it to continue.'
-  }
+  if (savedDraft.value) formMessage.value = 'A saved draft is available. Restore it to continue.'
 })
 function next({ errors } = {}) {
   if (errors) {
@@ -44841,13 +44571,13 @@ function resetForm() {
 
 Copy the Vue single-file component into a project with Maple installed. It includes the component imports, styles, English text, sample records and interaction logic. The examples share data through this tab’s session storage. To connect the pages in your app, adapt the navigation paths to your routes.
 
-[All mobile business scenarios](llms/en-US/showcasePractices.md) · [Install Maple](llms/en-US/quickstart.md)
+[All mobile business scenarios](en-US/practices) · [Install Maple](en-US/guide/quickstart)
 
 ---
 
 Document: llms/en-US/practiceList.md
 
-<!-- Source: docs/practiceList.en-US.md; locale: en-US; page: /en-US/practiceList -->
+<!-- Source: docs/practiceList.en-US.md; locale: en-US; page: /en-US/practices/list/ -->
 
 # Project list
 
@@ -44926,15 +44656,11 @@ function initialProjects() {
 }
 
 function projectError(project) {
-  if (!project.name?.trim() || !project.owner?.trim()) {
-    return 'Enter a project name and an owner.'
-  }
-  if (!Number.isFinite(Number(project.budget)) || Number(project.budget) < 0) {
+  if (!project.name?.trim() || !project.owner?.trim()) return 'Enter a project name and an owner.'
+  if (!Number.isFinite(Number(project.budget)) || Number(project.budget) < 0)
     return 'Budget must be a non-negative amount.'
-  }
-  if (project.startDate && project.dueDate && project.startDate > project.dueDate) {
+  if (project.startDate && project.dueDate && project.startDate > project.dueDate)
     return 'The due date cannot precede the start date.'
-  }
   return ''
 }
 
@@ -44991,9 +44717,7 @@ function record(project, text) {
 }
 
 function saveProject(payload, id) {
-  if (projectError(payload)) {
-    return null
-  }
+  if (projectError(payload)) return null
   const fields = {
     name: payload.name.trim(),
     owner: payload.owner.trim(),
@@ -45005,9 +44729,7 @@ function saveProject(payload, id) {
     dueDate: payload.dueDate || '',
   }
   let row = rows.value.find((item) => item.key === id)
-  if (id && !row) {
-    return null
-  }
+  if (id && !row) return null
   if (row) {
     Object.assign(row, fields)
     record(row.key, `Updated project: ${row.name}`)
@@ -45199,9 +44921,7 @@ function create({ errors } = {}) {
     return null
   }
   const row = saveProject(draft.value, editingKey.value)
-  if (!row) {
-    return null
-  }
+  if (!row) return null
   const editing = Boolean(editingKey.value)
   createOpen.value = false
   clear()
@@ -45262,7 +44982,7 @@ function exportCsv() {
 
 function href(page, query = {}) {
   const prefix = typeof window === 'undefined' ? '' : (window.location.pathname.match(/^(.*?)\/en-US\//)?.[1] ?? '')
-  const path = prefix + '/en-US/practice' + page[0].toUpperCase() + page.slice(1) + '/'
+  const path = prefix + '/en-US/practices/' + page + '/'
   const search = new URLSearchParams(query).toString()
   return path + (search ? '?' + search : '')
 }
@@ -45477,13 +45197,13 @@ const money = (value) => Number(value).toLocaleString('en-US', { maximumFraction
 
 Copy the Vue single-file component into a project with Maple installed. It includes the component imports, styles, English text, sample records and interaction logic. The examples share data through this tab’s session storage. To connect the pages in your app, adapt the navigation paths to your routes.
 
-[All mobile business scenarios](llms/en-US/showcasePractices.md) · [Install Maple](llms/en-US/quickstart.md)
+[All mobile business scenarios](en-US/practices) · [Install Maple](en-US/guide/quickstart)
 
 ---
 
 Document: llms/en-US/practiceResult.md
 
-<!-- Source: docs/practiceResult.en-US.md; locale: en-US; page: /en-US/practiceResult -->
+<!-- Source: docs/practiceResult.en-US.md; locale: en-US; page: /en-US/practices/result/ -->
 
 # Results and recovery
 
@@ -45593,7 +45313,7 @@ onMounted(() => {
 
 function href(page, query = {}) {
   const prefix = typeof window === 'undefined' ? '' : (window.location.pathname.match(/^(.*?)\/en-US\//)?.[1] ?? '')
-  const path = prefix + '/en-US/practice' + page[0].toUpperCase() + page.slice(1) + '/'
+  const path = prefix + '/en-US/practices/' + page + '/'
   const search = new URLSearchParams(query).toString()
   return path + (search ? '?' + search : '')
 }
@@ -45705,13 +45425,13 @@ function recover() {
 
 Copy the Vue single-file component into a project with Maple installed. It includes the component imports, styles, English text, sample records and interaction logic. The examples share data through this tab’s session storage. To connect the pages in your app, adapt the navigation paths to your routes.
 
-[All mobile business scenarios](llms/en-US/showcasePractices.md) · [Install Maple](llms/en-US/quickstart.md)
+[All mobile business scenarios](en-US/practices) · [Install Maple](en-US/guide/quickstart)
 
 ---
 
 Document: llms/en-US/progress-group.md
 
-<!-- Source: src/progress-group/docs/en-US.md; locale: en-US; page: /en-US/progress-group -->
+<!-- Source: src/progress-group/docs/en-US.md; locale: en-US; page: /en-US/components/progress-group/ -->
 
 # ProgressGroup
 
@@ -46269,7 +45989,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/progress.md
 
-<!-- Source: src/progress/docs/en-US.md; locale: en-US; page: /en-US/progress -->
+<!-- Source: src/progress/docs/en-US.md; locale: en-US; page: /en-US/components/progress/ -->
 
 # Progress
 
@@ -46633,7 +46353,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/pull-refresh.md
 
-<!-- Source: src/pull-refresh/docs/en-US.md; locale: en-US; page: /en-US/pull-refresh -->
+<!-- Source: src/pull-refresh/docs/en-US.md; locale: en-US; page: /en-US/components/pull-refresh/ -->
 
 # PullRefresh
 
@@ -46766,11 +46486,11 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/quickstart.md
 
-<!-- Source: docs/quickstart.en-US.md; locale: en-US; page: /en-US/quickstart -->
+<!-- Source: docs/quickstart.en-US.md; locale: en-US; page: /en-US/guide/quickstart/ -->
 
 # Quick start
 
-Start with an existing Vue 3 + Vite project and render a button with explicit imports. See [Import on demand](llms/en-US/importOnDemand.md) for automatic imports and other integration options.
+Start with an existing Vue 3 + Vite project and render a button with explicit imports. See [Import on demand](en-US/guide/import-on-demand) for automatic imports and other integration options.
 
 ## 1. Install
 
@@ -46829,8 +46549,8 @@ UNPKG mirror · [JS](https://unpkg.com/@maple-design/ui-vue@1.8.2/umd/maple.js) 
 
 ## Next steps
 
-- [Import on demand](llms/en-US/importOnDemand.md): configure automatic imports, manual imports or full registration.
-- [Defaults and global configuration](llms/en-US/defaultsCustomization.md): configure component defaults, overlay z-index and ripple behavior.
+- [Import on demand](en-US/guide/import-on-demand): configure automatic imports, manual imports or full registration.
+- [Defaults and global configuration](en-US/guide/configuration): configure component defaults, overlay z-index and ripple behavior.
 
 ### Optional global reset
 
@@ -46846,7 +46566,7 @@ Configure fonts, page backgrounds, and global box sizing in your application.
 
 Document: llms/en-US/radio.md
 
-<!-- Source: src/radio/docs/en-US.md; locale: en-US; page: /en-US/radio -->
+<!-- Source: src/radio/docs/en-US.md; locale: en-US; page: /en-US/components/radio/ -->
 
 # Radio
 
@@ -47777,7 +47497,7 @@ Once / Capture / Passive native listener modifiers stay on the input rather than
 | read-pretty | Independent read presentation; explicit false overrides the parent | `boolean` | `false` |
 | clearable | Deferred editor clearing; does not change native deselection | `boolean` | `false` |
 | empty-value | Explicit presentation clear output; does not control native unchecking | `string \| number \| boolean \| null \| (() => string \| number \| boolean \| null)` | `null` |
-| empty-values | Empty-value recognition; field takes precedence over FormItem and Form. [Empty value rules](llms/en-US/emptyValues.md) | `readonly unknown[]` | `-` |
+| empty-values | Empty-value recognition; field takes precedence over FormItem and Form. [Empty value rules](en-US/guide/empty-values) | `readonly unknown[]` | `-` |
 | empty-text | Read empty text; an explicit empty string is valid | `string` | `'-'` |
 | before-commit | Guard before saving a deferred edit; return a boolean or Promise, or complete via done | `(payload: { value: unknown; previousValue: unknown }, done: (allow?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => void \| boolean \| Promise<void \| boolean>` | `-` |
 | open | Controlled editor visibility, separate from native input focus | `boolean` | `-` |
@@ -47938,7 +47658,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/rate.md
 
-<!-- Source: src/rate/docs/en-US.md; locale: en-US; page: /en-US/rate -->
+<!-- Source: src/rate/docs/en-US.md; locale: en-US; page: /en-US/components/rate/ -->
 
 # Rate
 
@@ -48351,7 +48071,7 @@ Inside FormItem, when `for` matches Rate's `id`, the rating control uses the for
 | half-icon | Half icon | string \| Component | Half star |
 | empty-icon | Unchecked icon | string \| Component | Empty star |
 | ripple | Click ripple | boolean | true |
-| `empty-values` | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](llms/en-US/emptyValues.md) | `readonly unknown[]` | Inherited |
+| `empty-values` | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](en-US/guide/empty-values) | `readonly unknown[]` | Inherited |
 | `empty-text` | Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid. | `string` | `'-'` |
 
 size/gap do not accept xs/sm/md/lg/xl presets. Omitted or invalid values retain style defaults. Size must be positive; gap accepts zero and negative gaps fall back to the style default. CSS var/calc/min/max/clamp lengths are supported. Scores normalize to 0–count in steps of 1 or 0.5. Non-finite scores display zero without changing the external value.
@@ -48439,7 +48159,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/result.md
 
-<!-- Source: src/result/docs/en-US.md; locale: en-US; page: /en-US/result -->
+<!-- Source: src/result/docs/en-US.md; locale: en-US; page: /en-US/components/result/ -->
 
 # Result
 
@@ -48666,7 +48386,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/ripple.md
 
-<!-- Source: src/ripple/docs/en-US.md; locale: en-US; page: /en-US/ripple -->
+<!-- Source: src/ripple/docs/en-US.md; locale: en-US; page: /en-US/components/ripple/ -->
 
 # Ripple Directive
 
@@ -48811,7 +48531,7 @@ import { Ripple, type RippleInstance } from '@maple-design/ui-vue'
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
+The following CSS variables support customization with [ThemeProvider](en-US/components/theme-provider).
 
 <!-- component-css-variables:start -->
 
@@ -48852,7 +48572,7 @@ The binding type `RippleDirectiveValue` is exported from the package root and Ri
 
 Document: llms/en-US/row.md
 
-<!-- Source: src/row/docs/en-US.md; locale: en-US; page: /en-US/row -->
+<!-- Source: src/row/docs/en-US.md; locale: en-US; page: /en-US/components/row/ -->
 
 # Row
 
@@ -49264,7 +48984,7 @@ Internal custom properties and measurement values are implementation details and
 
 Document: llms/en-US/safe-area.md
 
-<!-- Source: src/safe-area/docs/en-US.md; locale: en-US; page: /en-US/safe-area -->
+<!-- Source: src/safe-area/docs/en-US.md; locale: en-US; page: /en-US/components/safe-area/ -->
 
 # SafeArea
 
@@ -50645,7 +50365,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/search.md
 
-<!-- Source: src/search/docs/en-US.md; locale: en-US; page: /en-US/search -->
+<!-- Source: src/search/docs/en-US.md; locale: en-US; page: /en-US/components/search/ -->
 
 # Search
 
@@ -51093,7 +50813,7 @@ function submit() {
 | `blur-color` | Unfocused hint color | `string` | `undefined` |
 | `error` | Error state; inherits FormItem | `boolean` | `undefined` |
 | `empty-value` | Clear output; omission uses an empty string, null or a factory is supported | `string \| null \| (() => string \| null)` | `undefined` |
-| `empty-values` | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](llms/en-US/emptyValues.md) | `readonly unknown[]` | Inherited |
+| `empty-values` | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](en-US/guide/empty-values) | `readonly unknown[]` | Inherited |
 | `empty-text` | Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid. | `string` | `'-'` |
 
 ### Search Events
@@ -51230,7 +50950,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/section.md
 
-<!-- Source: src/section/docs/en-US.md; locale: en-US; page: /en-US/section -->
+<!-- Source: src/section/docs/en-US.md; locale: en-US; page: /en-US/components/section/ -->
 
 # Section
 
@@ -51549,7 +51269,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/select.md
 
-<!-- Source: src/select/docs/en-US.md; locale: en-US; page: /en-US/select -->
+<!-- Source: src/select/docs/en-US.md; locale: en-US; page: /en-US/components/select/ -->
 
 # Select
 
@@ -53485,7 +53205,7 @@ Use `v-model`, `v-model:open` and `v-model:input-value` for controlled state. Cl
 | `show-footer-on-empty` | Show the footer in the empty state | `boolean` | `false` |
 | `edit-mode` | Field presentation; inherits FormItem/Form when omitted | `direct / popup` | `popup` |
 | `before-commit` | Before confirmation, calls ({ value, previousValue }, done, { signal }); complete with a boolean, Promise or done; synchronous undefined waits for done. | `BeforeFieldCommit` | — |
-| `empty-values` | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](llms/en-US/emptyValues.md) | `readonly unknown[]` | Inherited |
+| `empty-values` | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](en-US/guide/empty-values) | `readonly unknown[]` | Inherited |
 | `empty-text` | Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid. | `string` | `'-'` |
 
 ### Select Events / Methods
@@ -53695,7 +53415,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/serverSideRendering.md
 
-<!-- Source: docs/serverSideRendering.en-US.md; locale: en-US; page: /en-US/serverSideRendering -->
+<!-- Source: docs/serverSideRendering.en-US.md; locale: en-US; page: /en-US/guide/server-side-rendering/ -->
 
 # Server Side Rendering
 
@@ -53723,7 +53443,7 @@ npx nuxi@latest module add maple
 
 Document: llms/en-US/showcase.md
 
-<!-- Source: docs/showcase.en-US.md; locale: en-US; page: /en-US/showcase -->
+<!-- Source: docs/showcase.en-US.md; locale: en-US; page: /en-US/showcase/ -->
 
 # Features and scenarios
 
@@ -53737,7 +53457,7 @@ import ShowcaseOverview from './components/ShowcaseOverview.vue'
 
 Document: llms/en-US/showcaseAsync.md
 
-<!-- Source: docs/showcaseAsync.en-US.md; locale: en-US; page: /en-US/showcaseAsync -->
+<!-- Source: docs/showcaseAsync.en-US.md; locale: en-US; page: /en-US/showcase/async-selection/ -->
 
 # Async selection
 
@@ -53986,7 +53706,7 @@ onDeactivated(cleanup)
 
 Document: llms/en-US/showcaseComponents.md
 
-<!-- Source: docs/showcaseComponents.en-US.md; locale: en-US; page: /en-US/showcaseComponents -->
+<!-- Source: docs/showcaseComponents.en-US.md; locale: en-US; page: /en-US/showcase/components/ -->
 
 # Component comparisons
 
@@ -54002,7 +53722,7 @@ import ComponentComparison from './components/ComponentComparison.vue'
 
 Document: llms/en-US/showcaseCrossPlatform.md
 
-<!-- Source: docs/showcaseCrossPlatform.en-US.md; locale: en-US; page: /en-US/showcaseCrossPlatform -->
+<!-- Source: docs/showcaseCrossPlatform.en-US.md; locale: en-US; page: /en-US/showcase/cross-platform/ -->
 
 # Desktop and mobile
 
@@ -54441,7 +54161,7 @@ function resetSelections() {
 
 Document: llms/en-US/showcaseData.md
 
-<!-- Source: docs/showcaseData.en-US.md; locale: en-US; page: /en-US/showcaseData -->
+<!-- Source: docs/showcaseData.en-US.md; locale: en-US; page: /en-US/showcase/data-workbench/ -->
 
 # Data and files
 
@@ -54622,7 +54342,7 @@ function reset() {
 
 Document: llms/en-US/showcaseForms.md
 
-<!-- Source: docs/showcaseForms.en-US.md; locale: en-US; page: /en-US/showcaseForms -->
+<!-- Source: docs/showcaseForms.en-US.md; locale: en-US; page: /en-US/showcase/forms/ -->
 
 # Consistent forms
 
@@ -54891,7 +54611,7 @@ const presentationHint = computed(() =>
 
 Document: llms/en-US/showcaseLoading.md
 
-<!-- Source: docs/showcaseLoading.en-US.md; locale: en-US; page: /en-US/showcaseLoading -->
+<!-- Source: docs/showcaseLoading.en-US.md; locale: en-US; page: /en-US/showcase/loading/ -->
 
 # Loading and waiting
 
@@ -55504,7 +55224,7 @@ const beforeRead = (file) => file.size <= 1024 * 1024
 
 Document: llms/en-US/showcasePractices.md
 
-<!-- Source: docs/showcasePractices.en-US.md; locale: en-US; page: /en-US/showcasePractices -->
+<!-- Source: docs/showcasePractices.en-US.md; locale: en-US; page: /en-US/practices/ -->
 
 # Mobile business scenarios
 
@@ -55610,7 +55330,7 @@ const overdue = computed(
 
 function href(page, query = {}) {
   const prefix = typeof window === 'undefined' ? '' : (window.location.pathname.match(/^(.*?)\/en-US\//)?.[1] ?? '')
-  const path = prefix + '/en-US/practice' + page[0].toUpperCase() + page.slice(1) + '/'
+  const path = prefix + '/en-US/practices/' + page + '/'
   const search = new URLSearchParams(query).toString()
   return path + (search ? '?' + search : '')
 }
@@ -55693,18 +55413,18 @@ const pages = [
 
 ## Choose a workflow
 
-- [Team dashboard](llms/en-US/practiceDashboard.md) — Review project counts, budgets and pending deliveries for one team or category.
-- [Project list](llms/en-US/practiceList.md) — Find projects by keyword, category or status and act on a selection from a phone.
-- [Project cards](llms/en-US/practiceCard.md) — Browse projects as cards when the project name, owner and delivery status matter more than a dense table.
-- [Project details](llms/en-US/practiceDetail.md) — Keep project information, delivery tasks and follow-up notes together while someone works on one record.
-- [Multi-step project form](llms/en-US/practiceForm.md) — Split a request into project information, schedule and budget, and final review. Preserve the draft when the user leaves before submission.
-- [Results and recovery](llms/en-US/practiceResult.md) — Give the user a next action after submission, an empty search, a service failure or an access error.
+- [Team dashboard](en-US/practices/dashboard) — Review project counts, budgets and pending deliveries for one team or category.
+- [Project list](en-US/practices/list) — Find projects by keyword, category or status and act on a selection from a phone.
+- [Project cards](en-US/practices/card) — Browse projects as cards when the project name, owner and delivery status matter more than a dense table.
+- [Project details](en-US/practices/detail) — Keep project information, delivery tasks and follow-up notes together while someone works on one record.
+- [Multi-step project form](en-US/practices/form) — Split a request into project information, schedule and budget, and final review. Preserve the draft when the user leaves before submission.
+- [Results and recovery](en-US/practices/result) — Give the user a next action after submission, an empty search, a service failure or an access error.
 
 ---
 
 Document: llms/en-US/showcaseStrengths.md
 
-<!-- Source: docs/showcaseStrengths.en-US.md; locale: en-US; page: /en-US/showcaseStrengths -->
+<!-- Source: docs/showcaseStrengths.en-US.md; locale: en-US; page: /en-US/showcase/strengths/ -->
 
 # Core features
 
@@ -55729,7 +55449,7 @@ Maple 的特点既体现在单个组件，也体现在跨组件的约定和业�
 
 演示方法：使用同一巡检任务：Cedar 在字段附近操作；Maple 的选择与日期时间进入 Popup。先取消，再确认，对照已提交模型。
 
-[Open example](llms/en-US/form.md#matching-desktop-mobile-scenarios) · 相关组件：[Button 按钮](llms/en-US/button.md)、[Input 输入框](llms/en-US/input.md)、[Select 下拉框](llms/en-US/select.md)、[Form 表单](llms/en-US/form.md)
+[Open example](en-US/components/form#matching-desktop-mobile-scenarios) · 相关组件：[Button 按钮](en-US/components/button)、[Input 输入框](en-US/components/input)、[Select 下拉框](en-US/components/select)、[Form 表单](en-US/components/form)
 
 ### 主题从品牌延伸到组件与局部覆盖
 
@@ -55737,7 +55457,7 @@ Maple 的特点既体现在单个组件，也体现在跨组件的约定和业�
 
 演示方法：切换品牌和亮暗，再比较默认按钮与局部覆盖按钮，随后打开字段弹层。
 
-[Open example](llms/en-US/themes.md) · 相关组件：[ThemeProvider](llms/en-US/theme-provider.md)、[Button 按钮](llms/en-US/button.md)、[FieldDecorator 字段外壳](llms/en-US/field-decorator.md)
+[Open example](llms/en-US/themes.md) · 相关组件：[ThemeProvider](en-US/components/theme-provider)、[Button 按钮](en-US/components/button)、[FieldDecorator 字段外壳](en-US/components/field-decorator)
 
 ### 跨控件保持字段外观与几何一致
 
@@ -55745,7 +55465,7 @@ Input、Select、日期时间字段通过共同外壳组织尺寸、变体、前
 
 演示方法：一次切换尺寸与变体，对照普通、有值、多选长标签和日期范围字段。
 
-[Open example](llms/en-US/field-decorator.md#basic-usage) · 相关组件：[FieldDecorator 字段外壳](llms/en-US/field-decorator.md)、[Input 输入框](llms/en-US/input.md)、[Textarea 文本域](llms/en-US/textarea.md)、[Select 下拉框](llms/en-US/select.md)、[Cascader 级联选择](llms/en-US/cascader.md)、[Date 日期字段](llms/en-US/date.md)、[Time 时间字段](llms/en-US/time.md)、[Button 按钮](llms/en-US/button.md)
+[Open example](en-US/components/field-decorator#basic-usage) · 相关组件：[FieldDecorator 字段外壳](en-US/components/field-decorator)、[Input 输入框](en-US/components/input)、[Textarea 文本域](en-US/components/textarea)、[Select 下拉框](en-US/components/select)、[Cascader 级联选择](en-US/components/cascader)、[Date 日期字段](en-US/components/date)、[Time 时间字段](en-US/components/time)、[Button 按钮](en-US/components/button)
 
 ### 同一字段承接阅读与编辑
 
@@ -55753,7 +55473,7 @@ Form、FormItem 与字段可继承阅读展示和编辑方式，字段可以覆�
 
 演示方法：切换阅读态、直接编辑和确认后提交，再查看单项覆盖。
 
-[Open example](llms/en-US/form.md#field-presentation-and-confirmed-commits) · 相关组件：[Form 表单](llms/en-US/form.md)、[Input 输入框](llms/en-US/input.md)、[Textarea 文本域](llms/en-US/textarea.md)、[InputNumber 数字输入框](llms/en-US/input-number.md)、[Select 下拉框](llms/en-US/select.md)、[PeopleSelect 人员选择](llms/en-US/people-select.md)、[Date 日期字段](llms/en-US/date.md)、[Time 时间字段](llms/en-US/time.md)、[Upload 上传](llms/en-US/upload.md)
+[Open example](en-US/components/form#field-presentation-and-confirmed-commits) · 相关组件：[Form 表单](en-US/components/form)、[Input 输入框](en-US/components/input)、[Textarea 文本域](en-US/components/textarea)、[InputNumber 数字输入框](en-US/components/input-number)、[Select 下拉框](en-US/components/select)、[PeopleSelect 人员选择](en-US/components/people-select)、[Date 日期字段](en-US/components/date)、[Time 时间字段](en-US/components/time)、[Upload 上传](en-US/components/upload)
 
 ### 日期时间字段和独立面板分别使用
 
@@ -55761,7 +55481,7 @@ Form、FormItem 与字段可继承阅读展示和编辑方式，字段可以覆�
 
 演示方法：对照带输入框的字段与内嵌面板，检查手输、取消和确认后的值。
 
-[Open example](llms/en-US/date.md#field-viewport-and-shortcut-events) · 相关组件：[Date 日期字段](llms/en-US/date.md)、[DateRange 日期范围字段](llms/en-US/date-range.md)、[Time 时间字段](llms/en-US/time.md)、[TimeRange 时间范围字段](llms/en-US/time-range.md)
+[Open example](en-US/components/date#field-viewport-and-shortcut-events) · 相关组件：[Date 日期字段](en-US/components/date)、[DateRange 日期范围字段](en-US/components/date-range)、[Time 时间字段](en-US/components/time)、[TimeRange 时间范围字段](en-US/components/time-range)
 
 ## 场景组合能力
 
@@ -55771,7 +55491,7 @@ Form、FormItem 与字段可继承阅读展示和编辑方式，字段可以覆�
 
 演示方法：对照两笔订单的金额与合计，在示例源码中查看状态列和汇总函数。
 
-[Open example](llms/en-US/table.md#order-status-and-totals) · 相关组件：[Table 表格](llms/en-US/table.md)、[Input 输入框](llms/en-US/input.md)、[Select 下拉框](llms/en-US/select.md)
+[Open example](en-US/components/table#order-status-and-totals) · 相关组件：[Table 表格](en-US/components/table)、[Input 输入框](en-US/components/input)、[Select 下拉框](en-US/components/select)
 
 业务流程示例使用本地数据与模拟保存，不代表组件内置业务后端。
 
@@ -55781,7 +55501,7 @@ Form、FormItem 与字段可继承阅读展示和编辑方式，字段可以覆�
 
 演示方法：空值校验 → 填入数据 → 返回修改 → 模拟失败 → 重试成功 → 查看提交记录。
 
-[Open example](llms/en-US/form.md#complete-inspection-task-workflow) · 相关组件：[Form 表单](llms/en-US/form.md)、[Input 输入框](llms/en-US/input.md)、[Select 下拉框](llms/en-US/select.md)
+[Open example](en-US/components/form#complete-inspection-task-workflow) · 相关组件：[Form 表单](en-US/components/form)、[Input 输入框](en-US/components/input)、[Select 下拉框](en-US/components/select)
 
 业务流程示例使用本地数据与模拟保存，不代表组件内置业务后端。
 
@@ -55793,7 +55513,7 @@ Form、FormItem 与字段可继承阅读展示和编辑方式，字段可以覆�
 
 演示方法：修改后取消，再模拟拒绝确认并重试；观察最终模型和仍在编辑的内容。
 
-[Open example](llms/en-US/form.md#disabled-readonly-and-asynchronous-confirmation) · 相关组件：[Form 表单](llms/en-US/form.md)、[Input 输入框](llms/en-US/input.md)、[Select 下拉框](llms/en-US/select.md)、[Date 日期字段](llms/en-US/date.md)、[Time 时间字段](llms/en-US/time.md)
+[Open example](en-US/components/form#disabled-readonly-and-asynchronous-confirmation) · 相关组件：[Form 表单](en-US/components/form)、[Input 输入框](en-US/components/input)、[Select 下拉框](en-US/components/select)、[Date 日期字段](en-US/components/date)、[Time 时间字段](en-US/components/time)
 
 Cedar 的 click/dblclick 原位编辑还包含字段切换与面板键盘优先级；Maple 按自身弹层交互演示。
 
@@ -55803,7 +55523,7 @@ Cedar 的 click/dblclick 原位编辑还包含字段切换与面板键盘优先�
 
 演示方法：先打开、搜索和移动候选，再选择与确认，对照更新次数与真实事件。
 
-[Open example](llms/en-US/select.md#candidate-highlighting-and-form-data-flow) · 相关组件：[Select 下拉框](llms/en-US/select.md)、[AutoComplete 自动补全](llms/en-US/auto-complete.md)、[PeopleSelect 人员选择](llms/en-US/people-select.md)、[Cascader 级联选择](llms/en-US/cascader.md)、[Form 表单](llms/en-US/form.md)
+[Open example](en-US/components/select#candidate-highlighting-and-form-data-flow) · 相关组件：[Select 下拉框](en-US/components/select)、[AutoComplete 自动补全](en-US/components/auto-complete)、[PeopleSelect 人员选择](en-US/components/people-select)、[Cascader 级联选择](en-US/components/cascader)、[Form 表单](en-US/components/form)
 
 ### 远程搜索与已选 ID 回显分工
 
@@ -55811,7 +55531,7 @@ Cedar 的 click/dblclick 原位编辑还包含字段切换与面板键盘优先�
 
 演示方法：从仅有 ID 的模型开始，展示名称回显，再连续切换搜索词。
 
-[Open example](llms/en-US/people-select.md#complete-example) · 相关组件：[Select 下拉框](llms/en-US/select.md)、[PeopleSelect 人员选择](llms/en-US/people-select.md)、[AutoComplete 自动补全](llms/en-US/auto-complete.md)
+[Open example](en-US/components/people-select#complete-example) · 相关组件：[Select 下拉框](en-US/components/select)、[PeopleSelect 人员选择](en-US/components/people-select)、[AutoComplete 自动补全](en-US/components/auto-complete)
 
 ### 数值显示格式与业务数字分离
 
@@ -55819,7 +55539,7 @@ formatter / parser 处理展示与解析，精度、步长及边界共同约束�
 
 演示方法：输入带格式的值，再尝试小数步长和边界，观察模型中保存的数字。
 
-[Open example](llms/en-US/input-number.md#small-steps-and-boundaries) · 相关组件：[InputNumber 数字输入框](llms/en-US/input-number.md)、[Form 表单](llms/en-US/form.md)
+[Open example](en-US/components/input-number#small-steps-and-boundaries) · 相关组件：[InputNumber 数字输入框](en-US/components/input-number)、[Form 表单](en-US/components/form)
 
 模型仍为 JavaScript number；不将十进制计算等同于任意精度的大数存储。
 
@@ -55829,7 +55549,7 @@ formatter / parser 处理展示与解析，精度、步长及边界共同约束�
 
 演示方法：开始手动上传后取消，再模拟首次失败并重试，观察文件状态与进度。
 
-[Open example](llms/en-US/upload.md#manual-upload-progress-and-retry) · 相关组件：[Upload 上传](llms/en-US/upload.md)
+[Open example](en-US/components/upload#manual-upload-progress-and-retry) · 相关组件：[Upload 上传](en-US/components/upload)
 
 ### 浮层开合、异步关闭和焦点按职责处理
 
@@ -55837,7 +55557,7 @@ formatter / parser 处理展示与解析，精度、步长及边界共同约束�
 
 演示方法：在弹层内打开字段面板，尝试 Esc 和拒绝关闭，再核对焦点返回。
 
-[Open example](llms/en-US/popup.md#events) · 相关组件：[Dialog 对话框](llms/en-US/dialog.md)、[弹出层](llms/en-US/popup.md)、[Popover 气泡卡片](llms/en-US/popover.md)、[Trigger 浮层触发](llms/en-US/trigger.md)
+[Open example](en-US/components/popup#events) · 相关组件：[Dialog 对话框](en-US/components/dialog)、[弹出层](en-US/components/popup)、[Popover 气泡卡片](en-US/components/popover)、[Trigger 浮层触发](en-US/components/trigger)
 
 ## 业务组件特点
 
@@ -55847,7 +55567,7 @@ formatter / parser 处理展示与解析，精度、步长及边界共同约束�
 
 演示方法：同一人员 ID 在编辑字段和阅读字段中联动，并触发示例业务操作。
 
-[Open example](llms/en-US/people-select.md#complete-example) · 相关组件：[PeopleSelect 人员选择](llms/en-US/people-select.md)、[Form 表单](llms/en-US/form.md)
+[Open example](en-US/components/people-select#complete-example) · 相关组件：[PeopleSelect 人员选择](en-US/components/people-select)、[Form 表单](en-US/components/form)
 
 ### 文件读取、准备、请求和展示可分别接入
 
@@ -55855,7 +55575,7 @@ formatter / parser 处理展示与解析，精度、步长及边界共同约束�
 
 演示方法：加入示例文件，手动开始上传，再查看进度与失败后的重试。
 
-[Open example](llms/en-US/upload.md#manual-upload-progress-and-retry) · 相关组件：[Upload 上传](llms/en-US/upload.md)
+[Open example](en-US/components/upload#manual-upload-progress-and-retry) · 相关组件：[Upload 上传](en-US/components/upload)
 
 ## 移动端特点
 
@@ -55865,7 +55585,7 @@ SwipeCell 为左右操作区、关闭前确认和拖动取消提供专门的触�
 
 演示方法：左右滑动并尝试拒绝关闭，再通过可见按钮完成同一操作。
 
-[Open example](llms/en-US/swipe-cell.md#before-close) · 相关组件：[滑动单元格](llms/en-US/swipe-cell.md)
+[Open example](en-US/components/swipe-cell#before-close) · 相关组件：[滑动单元格](en-US/components/swipe-cell)
 
 ### 刷新、滚动与内容定位有专用组件
 
@@ -55873,7 +55593,7 @@ SwipeCell 为左右操作区、关闭前确认和拖动取消提供专门的触�
 
 演示方法：下拉刷新结束后再次操作；再对照无限加载和分组索引入口。
 
-[Open example](llms/en-US/pull-refresh.md#basic-usage) · 相关组件：[下拉刷新 PullRefresh](llms/en-US/pull-refresh.md)、[InfiniteScroll 无限滚动](llms/en-US/infinite-scroll.md)、[索引栏](llms/en-US/index-bar.md)
+[Open example](en-US/components/pull-refresh#basic-usage) · 相关组件：[下拉刷新 PullRefresh](en-US/components/pull-refresh)、[InfiniteScroll 无限滚动](en-US/components/infinite-scroll)、[索引栏](en-US/components/index-bar)
 
 ### 安全区与底部操作区可以组合
 
@@ -55881,7 +55601,7 @@ SwipeCell 为左右操作区、关闭前确认和拖动取消提供专门的触�
 
 演示方法：切换安全区模拟条件，观察底部按钮及嵌套区域的留白。
 
-[Open example](llms/en-US/safe-area.md#bottom-padding-and-nesting) · 相关组件：[SafeArea 安全区](llms/en-US/safe-area.md)、[弹出层](llms/en-US/popup.md)、[底部标签栏](llms/en-US/tab-bar.md)、[浮动面板](llms/en-US/floating-panel.md)
+[Open example](en-US/components/safe-area#bottom-padding-and-nesting) · 相关组件：[SafeArea 安全区](en-US/components/safe-area)、[弹出层](en-US/components/popup)、[底部标签栏](en-US/components/tab-bar)、[浮动面板](en-US/components/floating-panel)
 
 ## 工程保障
 
@@ -55891,7 +55611,7 @@ useUploader 提供独立文件处理逻辑，可以接入自定义界面与请�
 
 演示方法：打开剪贴板示例的源码，查看 useUploader 如何读取本地文件。
 
-[Open example](llms/en-US/upload.md#paste-clipboard-images) · 相关组件：[Upload 上传](llms/en-US/upload.md)
+[Open example](en-US/components/upload#paste-clipboard-images) · 相关组件：[Upload 上传](en-US/components/upload)
 
 ### 复杂交互明确考虑停用、卸载与过期任务
 
@@ -55899,17 +55619,17 @@ useUploader 提供独立文件处理逻辑，可以接入自定义界面与请�
 
 演示方法：启动操作后改变状态或停用实例，再恢复并重新操作，观察旧任务是否干扰。
 
-[Open example](llms/en-US/select.md#interaction-scheduling-lifecycle) · 相关组件：[Select 下拉框](llms/en-US/select.md)、[Search 搜索框](llms/en-US/search.md)、[Upload 上传](llms/en-US/upload.md)、[Countdown 倒计时](llms/en-US/countdown.md)
+[Open example](en-US/components/select#interaction-scheduling-lifecycle) · 相关组件：[Select 下拉框](en-US/components/select)、[Search 搜索框](en-US/components/search)、[Upload 上传](en-US/components/upload)、[Countdown 倒计时](en-US/components/countdown)
 
 ## 继续逐项比较
 
-在[逐组件对照](llms/en-US/showcaseComponents.md)中查看其他组件库的相似示例、文档依据与待核验增量；每个特点的运行示例仍保存在对应组件目录中。
+在[逐组件对照](en-US/showcase/components)中查看其他组件库的相似示例、文档依据与待核验增量；每个特点的运行示例仍保存在对应组件目录中。
 
 ---
 
 Document: llms/en-US/showcaseThemes.md
 
-<!-- Source: docs/showcaseThemes.en-US.md; locale: en-US; page: /en-US/showcaseThemes -->
+<!-- Source: docs/showcaseThemes.en-US.md; locale: en-US; page: /en-US/showcase/themes/ -->
 
 # Themes and branding
 
@@ -56017,7 +55737,7 @@ const styleVars = computed(() => ({
 
 Document: llms/en-US/showcaseTouch.md
 
-<!-- Source: docs/showcaseTouch.en-US.md; locale: en-US; page: /en-US/showcaseTouch -->
+<!-- Source: docs/showcaseTouch.en-US.md; locale: en-US; page: /en-US/showcase/touch/ -->
 
 # Mobile touch interactions
 
@@ -56109,7 +55829,7 @@ function recordEvent(type, { name, position }) {
 
 Document: llms/en-US/signature.md
 
-<!-- Source: src/signature/docs/en-US.md; locale: en-US; page: /en-US/signature -->
+<!-- Source: src/signature/docs/en-US.md; locale: en-US; page: /en-US/components/signature/ -->
 
 # Signature
 
@@ -56337,7 +56057,7 @@ import { Signature, type SignatureProps, type SignatureInstance } from '@maple-d
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
+The following CSS variables support customization with [ThemeProvider](en-US/components/theme-provider).
 
 <!-- component-css-variables:start -->
 
@@ -56370,7 +56090,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/skeleton.md
 
-<!-- Source: src/skeleton/docs/en-US.md; locale: en-US; page: /en-US/skeleton -->
+<!-- Source: src/skeleton/docs/en-US.md; locale: en-US; page: /en-US/components/skeleton/ -->
 
 # Skeleton
 
@@ -56580,7 +56300,7 @@ import {
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
+The following CSS variables support customization with [ThemeProvider](en-US/components/theme-provider).
 
 <!-- component-css-variables:start -->
 
@@ -56631,19 +56351,19 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/skills.md
 
-<!-- Source: docs/skills.en-US.md; locale: en-US; page: /en-US/skills -->
+<!-- Source: docs/skills.en-US.md; locale: en-US; page: /en-US/guide/skills/ -->
 
 # Skills and team rules
 
 Agree on version checks, official examples, semantic tokens and type and interaction verification. An installable official Skill is not available yet. Record team rules in AGENTS.md and link to official documentation instead of copying API tables.
 
-[LLM documentation](llms/en-US/llms.md) · [Cedar](https://cedar.show/en/) · [Maple](en-US)
+[LLM documentation](en-US/guide/llms) · [Cedar](https://cedar.show/vue/en-US/) · [Maple](en-US)
 
 ---
 
 Document: llms/en-US/slider.md
 
-<!-- Source: src/slider/docs/en-US.md; locale: en-US; page: /en-US/slider -->
+<!-- Source: src/slider/docs/en-US.md; locale: en-US; page: /en-US/components/slider/ -->
 
 # Slider
 
@@ -57365,7 +57085,7 @@ Steps align to a decimal grid anchored at min, retaining exact endpoints and ran
 | popup-container | PopupContainer | undefined | Deferred editor mount target: selector, HTMLElement or false. |
 | clearable | boolean | false | Provide clearing in the deferred editor; does not add a clear button to the inline slider. |
 | empty-value | SliderProps['emptyValue'] | undefined | Published clear override, including explicit null. |
-| empty-values | readonly unknown[]. [Empty value rules](llms/en-US/emptyValues.md) | undefined | Empty-value recognition inherited through field, FormItem and Form. |
+| empty-values | readonly unknown[]. [Empty value rules](en-US/guide/empty-values) | undefined | Empty-value recognition inherited through field, FormItem and Form. |
 | empty-text | string | undefined | Default empty reading text; defaults to a dash after inheritance. |
 
 In range mode, `aria-labelledby` names the range group; an `aria-label` array still names the two thumbs. An explicit `role` takes precedence.
@@ -57450,19 +57170,19 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/solutions.md
 
-<!-- Source: docs/solutions.en-US.md; locale: en-US; page: /en-US/solutions -->
+<!-- Source: docs/solutions.en-US.md; locale: en-US; page: /en-US/guide/solutions/ -->
 
 # CLI and solution access
 
 Open Features and scenarios to explore complete workflows and inspect example source. One-command scenario installation and Registry distribution are not available yet. Component development tooling is distinct from scenario installation.
 
-[LLM documentation](llms/en-US/llms.md) · [Cedar](https://cedar.show/en/) · [Maple](en-US)
+[LLM documentation](en-US/guide/llms) · [Cedar](https://cedar.show/vue/en-US/) · [Maple](en-US)
 
 ---
 
 Document: llms/en-US/space.md
 
-<!-- Source: src/space/docs/en-US.md; locale: en-US; page: /en-US/space -->
+<!-- Source: src/space/docs/en-US.md; locale: en-US; page: /en-US/components/space/ -->
 
 # Space
 
@@ -57865,7 +57585,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/split-button.md
 
-<!-- Source: src/split-button/docs/en-US.md; locale: en-US; page: /en-US/split-button -->
+<!-- Source: src/split-button/docs/en-US.md; locale: en-US; page: /en-US/components/split-button/ -->
 
 # SplitButton
 
@@ -58424,13 +58144,13 @@ Internal custom properties and measurement values are implementation details and
 
 Document: llms/en-US/statistic.md
 
-<!-- Source: src/statistic/docs/en-US.md; locale: en-US; page: /en-US/statistic -->
+<!-- Source: src/statistic/docs/en-US.md; locale: en-US; page: /en-US/components/statistic/ -->
 
 # Statistic
 
 Highlight a number or a group of numbers with an optional description.
 
-Use the standalone [Countdown](llms/en-US/countdown.md) component for timers. You can also embed [CountTo](llms/en-US/count-to.md) as the value.
+Use the standalone [Countdown](en-US/components/countdown) component for timers. You can also embed [CountTo](en-US/components/count-to) as the value.
 
 ## Basic examples
 
@@ -58618,7 +58338,7 @@ const duration = ref(800)
 
 ### Countdown
 
-When `value` is omitted, the default slot can embed [Countdown](llms/en-US/countdown.md).
+When `value` is omitted, the default slot can embed [Countdown](en-US/components/countdown).
 
 Example source: src/statistic/example/demos/countdown.en-US.vue
 
@@ -58769,7 +58489,7 @@ import { Statistic, type StatisticProps, type StatisticInstance } from '@maple-d
 
 ## CSS Variables
 
-Customize these CSS variables through [ThemeProvider](llms/en-US/theme-provider.md).
+Customize these CSS variables through [ThemeProvider](en-US/components/theme-provider).
 
 <!-- component-css-variables:start -->
 
@@ -58814,7 +58534,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/steps.md
 
-<!-- Source: src/steps/docs/en-US.md; locale: en-US; page: /en-US/steps -->
+<!-- Source: src/steps/docs/en-US.md; locale: en-US; page: /en-US/components/steps/ -->
 
 # Steps
 
@@ -59322,7 +59042,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/style.md
 
-<!-- Source: src/style/docs/en-US.md; locale: en-US; page: /en-US/style -->
+<!-- Source: src/style/docs/en-US.md; locale: en-US; page: /en-US/guide/style/ -->
 
 # Elevation
 
@@ -59416,7 +59136,7 @@ const elevations = Array.from({ length: 25 }).map((_, index) => index)
 
 Document: llms/en-US/swipe-cell.md
 
-<!-- Source: src/swipe-cell/docs/en-US.md; locale: en-US; page: /en-US/swipe-cell -->
+<!-- Source: src/swipe-cell/docs/en-US.md; locale: en-US; page: /en-US/components/swipe-cell/ -->
 
 # SwipeCell
 
@@ -59663,7 +59383,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/switch.md
 
-<!-- Source: src/switch/docs/en-US.md; locale: en-US; page: /en-US/switch -->
+<!-- Source: src/switch/docs/en-US.md; locale: en-US; page: /en-US/components/switch/ -->
 
 # Switch
 
@@ -60030,7 +59750,7 @@ Use ordinary `v-model`. `modelValue` is the actual switch value and matches chec
 | default-value | Initial uncontrolled value; falls back to uncheckedValue | string / number / boolean | undefined |
 | clearable | Show clearing in popup editing | boolean | false |
 | empty-value | Value committed after clearing; accepts a value or factory | SwitchValue \| null \| (() => SwitchValue \| null) | undefined |
-| empty-values | Empty-value recognition list; fully replaces inherited configuration. [Empty value rules](llms/en-US/emptyValues.md) | readonly unknown[] | Inherits the field empty-value policy |
+| empty-values | Empty-value recognition list; fully replaces inherited configuration. [Empty value rules](en-US/guide/empty-values) | readonly unknown[] | Inherits the field empty-value policy |
 | empty-text | Reading placeholder; field > FormItem > Form | string | - |
 | edit-mode | Editing mode; inherits FormItem/Form when unset. See editing-mode guidance for platform-specific values | FieldEditMode<br>`'direct' \| 'popup'` | undefined |
 | read-pretty | Plain reading display, independent of readonly | boolean | undefined |
@@ -60177,7 +59897,7 @@ Defaults use the corresponding system roles, such as var(--mp-sys-color-content-
 
 Document: llms/en-US/tab-bar.md
 
-<!-- Source: src/tab-bar/docs/en-US.md; locale: en-US; page: /en-US/tab-bar -->
+<!-- Source: src/tab-bar/docs/en-US.md; locale: en-US; page: /en-US/components/tab-bar/ -->
 
 # TabBar
 
@@ -60765,7 +60485,7 @@ When model-value is omitted the component manages selection; when provided it on
 | Prop | Description | Type | Default |
 | ---- | ---- | ---- | ---- |
 | `name` | Identifier | _number \| string_ | `-` |
-| `icon` | Icon name, matching Icon [name](llms/en-US/icon.md) | _string_ | `-` |
+| `icon` | Icon name, matching Icon [name](en-US/components/icon) | _string_ | `-` |
 | `label` | Label text content | _string_ | - |
 | `badge` | Logo in the upper right corner of the icon | _boolean \| BadgeProps_ | `false` |
 
@@ -60813,7 +60533,7 @@ import {
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
+The following CSS variables support customization with [ThemeProvider](en-US/components/theme-provider).
 
 When `z-index` is omitted, the component consumes `--mp-tab-bar-z-index`. An explicit number or CSS string takes precedence. The default visual stacking level is `1`.
 
@@ -60866,7 +60586,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/table.md
 
-<!-- Source: src/table/docs/en-US.md; locale: en-US; page: /en-US/table -->
+<!-- Source: src/table/docs/en-US.md; locale: en-US; page: /en-US/components/table/ -->
 
 # Table
 
@@ -61914,7 +61634,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/tabs.md
 
-<!-- Source: src/tabs/docs/en-US.md; locale: en-US; page: /en-US/tabs -->
+<!-- Source: src/tabs/docs/en-US.md; locale: en-US; page: /en-US/components/tabs/ -->
 
 # Tabs
 
@@ -62659,7 +62379,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/tag.md
 
-<!-- Source: src/tag/docs/en-US.md; locale: en-US; page: /en-US/tag -->
+<!-- Source: src/tag/docs/en-US.md; locale: en-US; page: /en-US/components/tag/ -->
 
 # Tag
 
@@ -63014,7 +62734,7 @@ type TagVariant = 'default' | 'outline'
 
 ## CSS Variables
 
-The complete public contract is the `--mp-tag-*` set in `style/token.less`. Customize it with [ThemeProvider](llms/en-US/theme-provider.md). Cedar uses the same logical names with a different brand prefix.
+The complete public contract is the `--mp-tag-*` set in `style/token.less`. Customize it with [ThemeProvider](en-US/components/theme-provider). Cedar uses the same logical names with a different brand prefix.
 
 Status text and outline borders use the corresponding theme semantic colors with light colored fills. Unselected tags remain neutral; selected status colors take precedence over hover. The neutral background switches between fill-2 and fill-3. color takes precedence over status. Keep text readable on custom backgrounds and set text-color when needed.
 
@@ -63179,7 +62899,7 @@ Built-in motion follows `prefers-reduced-motion: reduce`. Reduced motion does no
 
 Document: llms/en-US/textarea.md
 
-<!-- Source: src/textarea/docs/en-US.md; locale: en-US; page: /en-US/textarea -->
+<!-- Source: src/textarea/docs/en-US.md; locale: en-US; page: /en-US/components/textarea/ -->
 
 # Textarea
 
@@ -63715,7 +63435,7 @@ Native methods: `focus(options?: FocusOptions)`, `blur()`, `select()`; `textarea
 | auto-size | Automatic height; row budgets must be positive and finite, with minRows no greater than maxRows. Invalid configurations diagnose and disable measurement | `boolean \| { minRows?: number; maxRows?: number }` | `false` |
 | edit-mode | Editor mode; inherits FormItem/Form | `direct / popup` | `undefined` |
 | read-pretty | Reading presentation; inherits FormItem/Form | `boolean` | `undefined` |
-| empty-values | Empty-value recognition set; an explicit value replaces the inherited set. [Empty value rules](llms/en-US/emptyValues.md) | `readonly unknown[]` | Inherited component-family policy |
+| empty-values | Empty-value recognition set; an explicit value replaces the inherited set. [Empty value rules](en-US/guide/empty-values) | `readonly unknown[]` | Inherited component-family policy |
 | empty-text | Empty reading text; inherits FormItem/Form | `string` | `'-'` |
 | before-commit | Deferred save approval: (payload, done, context) | `BeforeFieldCommit` | `undefined` |
 | open | Controlled editor visibility in deferred modes | `boolean` | `undefined` |
@@ -63810,7 +63530,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/theme-provider.md
 
-<!-- Source: src/theme-provider/docs/en-US.md; locale: en-US; page: /en-US/theme-provider -->
+<!-- Source: src/theme-provider/docs/en-US.md; locale: en-US; page: /en-US/components/theme-provider/ -->
 
 # ThemeProvider
 
@@ -63903,11 +63623,11 @@ Internal custom properties and measurement values are implementation details and
 
 Document: llms/en-US/themes.md
 
-<!-- Source: src/themes/docs/en-US.md; locale: en-US; page: /en-US/themes -->
+<!-- Source: src/themes/docs/en-US.md; locale: en-US; page: /en-US/themes/ -->
 
 # Theme Customization
 
-Start with a built-in theme, then override the CSS variables you need. Themes control colors, corners and fonts. Use [SafeArea](llms/en-US/safe-area.md) for device-edge spacing.
+Start with a built-in theme, then override the CSS variables you need. Themes control colors, corners and fonts. Use [SafeArea](en-US/components/safe-area) for device-edge spacing.
 
 One theme boundary for the entire application or a subtree. A provider around the application is its global theme; nesting creates local overrides with the same rules. Providers never mutate html or other application roots.
 
@@ -64914,7 +64634,7 @@ const mode = ref('dark')
 
 Use RGB channels through `rgb(var(--mp-primary-6))`. Use complete color/dimension values as documented. `--mp-sys-font-family` is the font entry; applications supply font files.
 
-See [Design Token layers](llms/en-US/designTokens.md) and component style-variable tables. For form interaction, see [Form](llms/en-US/form.md).
+See [Design Token layers](en-US/guide/design-tokens) and component style-variable tables. For form interaction, see [Form](en-US/components/form).
 
 ## Installation and defaults
 
@@ -64960,7 +64680,7 @@ Internal custom properties and measurement values are implementation details and
 
 Document: llms/en-US/time-range.md
 
-<!-- Source: src/time-range/docs/en-US.md; locale: en-US; page: /en-US/time-range -->
+<!-- Source: src/time-range/docs/en-US.md; locale: en-US; page: /en-US/components/time-range/ -->
 
 # TimeRange
 
@@ -65761,7 +65481,7 @@ A standalone embeddable time-range panel. In paired mode, the captions show both
 
 - Defaults to column wheels: hour/minute/second
 
-Form field: [`TimeRange`](llms/en-US/time-range.md). Single time panel: [`TimePicker`](llms/en-US/time.md#timepicker).
+Form field: [`TimeRange`](en-US/components/time-range). Single time panel: [`TimePicker`](en-US/components/time#timepicker).
 
 ### Basic usage
 
@@ -65887,7 +65607,7 @@ When FormItem's `for` explicitly targets one input, unnamed range endpoints use 
 | `edit-mode` | Field editing mode, inherited from FormItem/Form when unset | `FieldEditMode`<br>`'direct' \| 'popup'` | Inherited, finally popup |
 | `empty-text` | Empty text in read-pretty mode | `string` | Inherited, finally '-' |
 | `empty-value` | Clear output or factory, independent of empty-value recognition | `TimeValue[] \| null \| (() => TimeValue[] \| null \| undefined)` | `undefined` |
-| `empty-values` | Empty-value recognition list, replaced rather than merged. [Empty value rules](llms/en-US/emptyValues.md) | `readonly unknown[]` | Inherited/family default |
+| `empty-values` | Empty-value recognition list, replaced rather than merged. [Empty value rules](en-US/guide/empty-values) | `readonly unknown[]` | Inherited/family default |
 | `error` | Field error presentation, inherited when unset | `boolean` | Inherited, finally false |
 | `focus-color` | Color while focused | `string` | Theme default |
 | `format` | String parsing, display and output format; 12-hour defaults include a | `string` | From use12Hours |
@@ -66039,7 +65759,7 @@ export type TimeValue = string | number | Date
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
+The following CSS variables support customization with [ThemeProvider](en-US/components/theme-provider).
 
 <!-- component-css-variables:start -->
 
@@ -66076,7 +65796,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/time.md
 
-<!-- Source: src/time/docs/en-US.md; locale: en-US; page: /en-US/time -->
+<!-- Source: src/time/docs/en-US.md; locale: en-US; page: /en-US/components/time/ -->
 
 # Time
 
@@ -66896,7 +66616,7 @@ const editable = ref(true)
 
 Form time **field** that opens `TimePicker` in a bottom popup. Interaction matches Select picker mode: Cancel discards the draft; Confirm writes `v-model`.
 
-For time ranges, use [`TimeRange`](llms/en-US/time-range.md). For panel-only, use [`TimePicker`](#timepicker). For time range panel, use [`TimeRangePicker`](llms/en-US/time-range.md#timerangepicker).
+For time ranges, use [`TimeRange`](en-US/components/time-range). For panel-only, use [`TimePicker`](#timepicker). For time range panel, use [`TimeRangePicker`](en-US/components/time-range#timerangepicker).
 
 ### Default and controlled values
 
@@ -67103,7 +66823,7 @@ const value = ref('09:30:00')
 
 ### Intro
 
-Form field: [`Time`](llms/en-US/time.md). Time range field: [`TimeRange`](llms/en-US/time-range.md). Time range panel: [`TimeRangePicker`](llms/en-US/time-range.md#timerangepicker).
+Form field: [`Time`](en-US/components/time). Time range field: [`TimeRange`](en-US/components/time-range). Time range panel: [`TimeRangePicker`](en-US/components/time-range#timerangepicker).
 
 ## TimePicker
 
@@ -67345,7 +67065,7 @@ Panels edit a draft and commit on confirmation. Cancellation or closing does not
 | `edit-mode` | Field editing mode, inherited from FormItem/Form when unset | `FieldEditMode`<br>`'direct' \| 'popup'` | Inherited, finally popup |
 | `empty-text` | Empty text in read-pretty mode | `string` | Inherited, finally '-' |
 | `empty-value` | Clear output or factory, independent of empty-value recognition | `TimeValue \| null \| (() => TimeValue \| null \| undefined)` | `undefined` |
-| `empty-values` | Empty-value recognition list, replaced rather than merged. [Empty value rules](llms/en-US/emptyValues.md) | `readonly unknown[]` | Inherited/family default |
+| `empty-values` | Empty-value recognition list, replaced rather than merged. [Empty value rules](en-US/guide/empty-values) | `readonly unknown[]` | Inherited/family default |
 | `error` | Field error presentation, inherited when unset | `boolean` | Inherited, finally false |
 | `focus-color` | Color while focused | `string` | Theme default |
 | `format` | String parsing, display and output format; 12-hour defaults include a | `string` | From use12Hours |
@@ -67476,7 +67196,7 @@ export type TimeValue = string | number | Date
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](llms/en-US/theme-provider.md).
+The following CSS variables support customization with [ThemeProvider](en-US/components/theme-provider).
 
 <!-- component-css-variables:start -->
 
@@ -67522,7 +67242,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/timeline.md
 
-<!-- Source: src/timeline/docs/en-US.md; locale: en-US; page: /en-US/timeline -->
+<!-- Source: src/timeline/docs/en-US.md; locale: en-US; page: /en-US/components/timeline/ -->
 
 # Timeline
 
@@ -68252,19 +67972,19 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/tools.md
 
-<!-- Source: docs/tools.en-US.md; locale: en-US; page: /en-US/tools -->
+<!-- Source: docs/tools.en-US.md; locale: en-US; page: /en-US/guide/tools/ -->
 
 # Tools and content reference
 
 Use component manuals for APIs and minimal examples, scenarios for complete implementations, and the LLM index for AI-readable references. Verify results against your installed version and runtime behavior.
 
-[LLM documentation](llms/en-US/llms.md) · [Cedar](https://cedar.show/en/) · [Maple](en-US)
+[LLM documentation](en-US/guide/llms) · [Cedar](https://cedar.show/vue/en-US/) · [Maple](en-US)
 
 ---
 
 Document: llms/en-US/tooltip.md
 
-<!-- Source: src/tooltip/docs/en-US.md; locale: en-US; page: /en-US/tooltip -->
+<!-- Source: src/tooltip/docs/en-US.md; locale: en-US; page: /en-US/components/tooltip/ -->
 
 # Tooltip
 
@@ -68755,7 +68475,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/trigger.md
 
-<!-- Source: src/trigger/docs/en-US.md; locale: en-US; page: /en-US/trigger -->
+<!-- Source: src/trigger/docs/en-US.md; locale: en-US; page: /en-US/components/trigger/ -->
 
 # Trigger
 
@@ -69066,20 +68786,20 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/typography.md
 
-<!-- Source: src/typography/docs/en-US.md; locale: en-US; page: /en-US/typography -->
+<!-- Source: src/typography/docs/en-US.md; locale: en-US; page: /en-US/guide/style/typography/ -->
 
 # Typography
 
 Cedar (PC) ships a full typography utility set (alignment, type scale recipes, size, family, weight, line-height; prefix `c-`).  
-Maple (Mobile) **does not** duplicate that pack: mobile type is covered by components and `--mp-font-size-*` tokens; use [Atomic CSS](llms/en-US/atomic-css.md) Uno / TW presets when you need atomic classes.
+Maple (Mobile) **does not** duplicate that pack: mobile type is covered by components and `--mp-font-size-*` tokens; use [Atomic CSS](en-US/guide/style/atomic-css) Uno / TW presets when you need atomic classes.
 
 Shared semantic text-color utilities remain in Utilities: `mp-text-1` … `mp-text-4` (`--mp-color-text-*`).
 
 ### Related
 
-- [Utilities Overview](llms/en-US/utilities.md)
-- [Atomic CSS](llms/en-US/atomic-css.md)
-- [Utility Spec](llms/en-US/utilitySpec.md)
+- [Utilities Overview](en-US/guide/style/utilities)
+- [Atomic CSS](en-US/guide/style/atomic-css)
+- [Utility Spec](en-US/practices/utility-spec)
 
 ## Basic examples
 
@@ -69108,33 +68828,9 @@ import '@maple-design/ui-vue/utilities/style'
 
 ---
 
-Document: llms/en-US/updates.md
-
-<!-- Source: docs/updates.en-US.md; locale: en-US; page: /en-US/updates -->
-
-# Changelog
-
-Check package versions and release notes before upgrading. Review affected props, events, types and theme variables, keep the dependency lockfile and verify critical workflows. Do not assume API compatibility without migration guidance.
-
-## Release notes
-
-[Read the full Changelog](https://github.com/sparknest-team/maple-design-mobile/blob/main/packages/ui/CHANGELOG.md) for features, fixes and breaking changes. Unreleased entries are not necessarily included in the current npm package.
-
-## Upgrade checks
-
-1. Identify your installed and target versions and read the changes between them.
-2. Update affected props, events, types and theme variables.
-3. Update the lockfile and verify builds and critical interactions before releasing your application.
-
-[LLM documentation](llms/en-US/llms.md) · [Cedar](https://cedar.show/en/) · [Maple](en-US)
-
-<!-- @include: ../CHANGELOG.md{3-} -->
-
----
-
 Document: llms/en-US/upload.md
 
-<!-- Source: src/upload/docs/en-US.md; locale: en-US; page: /en-US/upload -->
+<!-- Source: src/upload/docs/en-US.md; locale: en-US; page: /en-US/components/upload/ -->
 
 # Upload
 
@@ -70054,7 +69750,7 @@ Public variable suffixes match across platforms; all defaults appear below with 
 | show-download-button | `boolean` | `false` | Show the download button; disabled prevents interaction |
 | elevation | `boolean \| number` | `false` | Elevation of the upload trigger |
 | ripple | `boolean` | `true` | Enable the upload trigger ripple |
-| `empty-values` | `readonly unknown[]` | Inherited | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](llms/en-US/emptyValues.md) |
+| `empty-values` | `readonly unknown[]` | Inherited | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](en-US/guide/empty-values) |
 | `empty-text` | `string` | `'-'` | Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid. |
 
 UploadFileItem requires uid, status and percent. name/size/type/file/url/thumbnailUrl/fit/response/error are optional. status is ready/reading/uploading/success/error/canceled/removed.
@@ -70171,7 +69867,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/utilities.md
 
-<!-- Source: src/utilities/docs/en-US.md; locale: en-US; page: /en-US/utilities -->
+<!-- Source: src/utilities/docs/en-US.md; locale: en-US; page: /en-US/guide/style/utilities/ -->
 
 # Utilities Overview
 
@@ -70197,14 +69893,14 @@ Theme CSS variables must be loaded.
 
 | Page | Content |
 | --- | --- |
-| [Color](llms/en-US/color.md) | Status colors, text / fill / border / bg |
-| [Common Utilities](llms/en-US/atomic-usage.md) | Flex / spacing / size / overflow / radius |
-| [Elevation](llms/en-US/style.md) | `mp-elevation--0` … `--24` |
-| [Typography](llms/en-US/typography.md) | Full pack on Cedar; Maple uses tokens / atomic CSS |
-| [Atomic CSS](llms/en-US/atomic-css.md) | Uno / TW install and config |
-| [Utility Spec](llms/en-US/utilitySpec.md) | Shared conventions |
+| [Color](en-US/guide/style/color) | Status colors, text / fill / border / bg |
+| [Common Utilities](en-US/guide/style/atomic-usage) | Flex / spacing / size / overflow / radius |
+| [Elevation](en-US/guide/style) | `mp-elevation--0` … `--24` |
+| [Typography](en-US/guide/style/typography) | Full pack on Cedar; Maple uses tokens / atomic CSS |
+| [Atomic CSS](en-US/guide/style/atomic-css) | Uno / TW install and config |
+| [Utility Spec](en-US/practices/utility-spec) | Shared conventions |
 
-Palette scales: [Palette](llms/en-US/palette.md). Phone preview shows a quick overview.
+Palette scales: [Palette](en-US/guide/style/palette). Phone preview shows a quick overview.
 
 ## Basic examples
 
@@ -70290,7 +69986,7 @@ const spaceSamples = [
 
 Document: llms/en-US/utilitySpec.md
 
-<!-- Source: docs/utilitySpec.en-US.md; locale: en-US; page: /en-US/utilitySpec -->
+<!-- Source: docs/utilitySpec.en-US.md; locale: en-US; page: /en-US/practices/utility-spec/ -->
 
 # Utility Spec
 
@@ -70309,7 +70005,7 @@ Cedar and Maple share the same utility semantics and structure. Class names and 
 ### Shared standard set
 
 - **Color**: status colors, text / fill / border / background levels
-- **Spacing / Size**: numeric classes generated only by the Uno / Tailwind preset, such as `mp-mt-16`, `mp-h-10`, `mp-w-full`. Daily catalog: [Common Utilities](llms/en-US/atomic-usage.md).
+- **Spacing / Size**: numeric classes generated only by the Uno / Tailwind preset, such as `mp-mt-16`, `mp-h-10`, `mp-w-full`. Daily catalog: [Common Utilities](en-US/guide/style/atomic-usage).
 - **Rounded / Shadow / Flex / Display / Position / Overflow**: overflow and ellipsis come from the atomic preset, such as `mp-overflow-hidden`, `mp-truncate`, `mp-line-clamp-2`
 - **Elevation**: `{p}-elevation--0` … `--24` (Maple: separate CSS; Cedar: with box-shadow tools)
 
@@ -70332,7 +70028,7 @@ See also Cedar docs: Practices → Utility Spec.
 
 Document: llms/en-US/verification-code.md
 
-<!-- Source: src/verification-code/docs/en-US.md; locale: en-US; page: /en-US/verification-code -->
+<!-- Source: src/verification-code/docs/en-US.md; locale: en-US; page: /en-US/components/verification-code/ -->
 
 # VerificationCode
 
@@ -70631,7 +70327,7 @@ In deferred mode input / paste describe editing, while finish describes the fina
 | `blur-color` | Custom per-instance unfocused color; prefer tokens for static themes | `string` | `undefined` |
 | `empty-value` | Presentation clear output; defaults to an empty string and accepts explicit null | `string \| null \| (() => string \| null)` | `''` |
 | `clearable` | Deferred editor clearing; does not change individual input cells | `boolean` | `false` |
-| `empty-values` | Empty-value recognition; field takes precedence over FormItem and Form. [Empty value rules](llms/en-US/emptyValues.md) | `readonly unknown[]` | `-` |
+| `empty-values` | Empty-value recognition; field takes precedence over FormItem and Form. [Empty value rules](en-US/guide/empty-values) | `readonly unknown[]` | `-` |
 | `empty-text` | Read empty text; an explicit empty string is valid | `string` | `'-'` |
 | `edit-mode` | Editing mode, inherited from FormItem and Form | `'direct' \| 'popup'` | `'direct'` |
 | `read-pretty` | Independent read presentation; explicit false overrides the parent | `boolean` | `false` |
@@ -70720,7 +70416,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/watermark.md
 
-<!-- Source: src/watermark/docs/en-US.md; locale: en-US; page: /en-US/watermark -->
+<!-- Source: src/watermark/docs/en-US.md; locale: en-US; page: /en-US/components/watermark/ -->
 
 # Watermark
 
@@ -71036,7 +70732,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 Document: llms/en-US/zodValidation.md
 
-<!-- Source: docs/zodValidation.en-US.md; locale: en-US; page: /en-US/zodValidation -->
+<!-- Source: docs/zodValidation.en-US.md; locale: en-US; page: /en-US/guide/zod-validation/ -->
 
 # Zod Validation
 

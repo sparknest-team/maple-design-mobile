@@ -137,7 +137,7 @@ popup 中输入即时更新 v-model；cancel 结束历史界面，业务负责�
 | `blur-color` | 未聚焦提示颜色 | `string` | `undefined` |
 | `error` | 错误状态；继承 FormItem | `boolean` | `undefined` |
 | `empty-value` | 清空输出；省略为空字符串，支持 null 或工厂 | `string \| null \| (() => string \| null)` | `undefined` |
-| `empty-values` | 判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/zh-CN/emptyValues/) | `readonly unknown[]` | 继承 |
+| `empty-values` | 判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/zh-CN/guide/empty-values/) | `readonly unknown[]` | 继承 |
 | `empty-text` | 纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。 | `string` | `'-'` |
 
 ### Search Events

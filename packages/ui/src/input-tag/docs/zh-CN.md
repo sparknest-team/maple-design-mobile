@@ -154,7 +154,7 @@
 | loading | 业务控制的加载状态，不禁止输入 | `boolean` | `false` |
 | loading-mode | 共享字段反馈形态，不是 Loading 动画类型 | `'default' \| 'line'` | `'default'` |
 | empty-value | 清空输出；多值默认 []，单值默认 null | `InputTagValue \| (() => InputTagValue)` | `[]` |
-| empty-values | 空值识别策略，字段优先于 FormItem 和 Form。[空值规则](/zh-CN/emptyValues/) | `readonly unknown[]` | `-` |
+| empty-values | 空值识别策略，字段优先于 FormItem 和 Form。[空值规则](/zh-CN/guide/empty-values/) | `readonly unknown[]` | `-` |
 | empty-text | 阅读空文案，显式空字符串有效 | `string` | `'-'` |
 | edit-mode | 编辑模式；字段优先于 FormItem 和 Form | `'direct' \| 'popup'` | `'direct'` |
 | read-pretty | 独立阅读状态，显式 false 覆盖父级 | `boolean` | `false` |

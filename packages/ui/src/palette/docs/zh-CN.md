@@ -1,7 +1,7 @@
 # 色板 Palette
 
 Maple 主题色阶以 CSS 变量形式提供，前缀一律 `--mp-*`。  
-本页只展示原始色阶；文字、填充、边框和背景等语义用法统一放在 [颜色 Color](/zh-CN/color/)，避免两个页面重复。
+本页只展示原始色阶；文字、填充、边框和背景等语义用法统一放在 [颜色 Color](/zh-CN/guide/style/color/)，避免两个页面重复。
 
 完整色阶定义见 `style/color/css-variables.less`，暗色由 `:root[maple-theme=dark]` 覆盖。
 

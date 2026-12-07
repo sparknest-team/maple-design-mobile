@@ -236,7 +236,7 @@ Public variable suffixes match across platforms; all defaults appear below with 
 | show-download-button | `boolean` | `false` | Show the download button; disabled prevents interaction |
 | elevation | `boolean \| number` | `false` | Elevation of the upload trigger |
 | ripple | `boolean` | `true` | Enable the upload trigger ripple |
-| `empty-values` | `readonly unknown[]` | Inherited | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](/en-US/emptyValues/) |
+| `empty-values` | `readonly unknown[]` | Inherited | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](/en-US/guide/empty-values/) |
 | `empty-text` | `string` | `'-'` | Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid. |
 
 UploadFileItem requires uid, status and percent. name/size/type/file/url/thumbnailUrl/fit/response/error are optional. status is ready/reading/uploading/success/error/canceled/removed.

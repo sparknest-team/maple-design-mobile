@@ -1,6 +1,6 @@
 # Quick start
 
-Start with an existing Vue 3 + Vite project and render a button with explicit imports. See [Import on demand](/en-US/importOnDemand/) for automatic imports and other integration options.
+Start with an existing Vue 3 + Vite project and render a button with explicit imports. See [Import on demand](/en-US/guide/import-on-demand/) for automatic imports and other integration options.
 
 ## 1. Install
 
@@ -59,8 +59,8 @@ UNPKG mirror · [JS](https://unpkg.com/@maple-design/ui-vue@1.8.2/umd/maple.js) 
 
 ## Next steps
 
-- [Import on demand](/en-US/importOnDemand/): configure automatic imports, manual imports or full registration.
-- [Defaults and global configuration](/en-US/defaultsCustomization/): configure component defaults, overlay z-index and ripple behavior.
+- [Import on demand](/en-US/guide/import-on-demand/): configure automatic imports, manual imports or full registration.
+- [Defaults and global configuration](/en-US/guide/configuration/): configure component defaults, overlay z-index and ripple behavior.
 
 ### Optional global reset
 

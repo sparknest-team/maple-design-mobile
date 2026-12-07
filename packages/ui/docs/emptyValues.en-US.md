@@ -21,7 +21,7 @@ Clear with the icon to produce null. Restore the initial value and delete all te
 ../src/input/example/demos/en-US/empty-value.vue
 ```
 
-Manual deletion is an input event and does not invoke emptyValue. Form reset restores recorded initial values. See [Input value model and interaction](/en-US/input/).
+Manual deletion is an input event and does not invoke emptyValue. Form reset restores recorded initial values. See [Input value model and interaction](/en-US/components/input/).
 
 ### Valid empty-string option
 
@@ -31,7 +31,7 @@ All has value `''` and remains selected. emptyValues excludes it with `[null, un
 ../src/select/example/demos/en-US/empty-value.vue
 ```
 
-Select preserves empty-string options by default. Explicit settings align field and required semantics. Deleting the search query does not delete selection. See [Select value model and linked fields](/en-US/select/).
+Select preserves empty-string options by default. Explicit settings align field and required semantics. Deleting the search query does not delete selection. See [Select value model and linked fields](/en-US/components/select/).
 
 ### Empty markers and valid zero
 
@@ -41,7 +41,7 @@ Include -1 in emptyValues when an API uses it for missing data; also set emptyVa
 ../src/input-number/example/demos/en-US/empty-value.vue
 ```
 
-0 and false are valid by default; do not classify both with `!value`. InputNumber manual empty commits retain numeric parsing rules and may emit undefined. See [InputNumber numeric input and formatting](/en-US/input-number/).
+0 and false are valid by default; do not classify both with `!value`. InputNumber manual empty commits retain numeric parsing rules and may emit undefined. See [InputNumber numeric input and formatting](/en-US/components/input-number/).
 
 ### Empty markers and required validation
 
@@ -51,7 +51,7 @@ Form provides `[null, undefined, -1]` to its fields, while Select defines clear 
 ../src/form/example/demos/en-US/empty-values-validation.vue
 ```
 
-emptyValue=-1 alone does not identify -1 as empty; emptyValues alone does not change clear output. Required runs on validation calls or configured triggers, not merely because an input looks blank. See [Form validation and submission](/en-US/form/).
+emptyValue=-1 alone does not identify -1 as empty; emptyValues alone does not change clear output. Required runs on validation calls or configured triggers, not merely because an input looks blank. See [Form validation and submission](/en-US/components/form/).
 
 ### Reading placeholders and inheritance
 
@@ -61,7 +61,7 @@ Initially, Name inherits Form's default `'-'`, Code uses the FormItem override, 
 ../src/form/example/demos/en-US/empty-text.vue
 ```
 
-Precedence is **Field > FormItem > Form > '-'**. Explicit emptyText=`''` renders blank; custom read slots win. This text is separate from an input placeholder and never becomes validation or submitted data. See [Form field presentation and interaction](/en-US/form/).
+Precedence is **Field > FormItem > Form > '-'**. Explicit emptyText=`''` renders blank; custom read slots win. This text is separate from an input placeholder and never becomes validation or submitted data. See [Form field presentation and interaction](/en-US/components/form/).
 
 ## Rules and boundaries
 

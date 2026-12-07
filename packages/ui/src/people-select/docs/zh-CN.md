@@ -103,7 +103,7 @@ setPropsDefaults 在挂载前配置一次，修改组件定义的默认属性；
 | search-delay | number | 500 | 搜索通知与请求的防抖毫秒数。 |
 | clearable | boolean | false | 允许可编辑字段清空；确认模式先清草稿再提交；无需确认时清空直接提交。 |
 | empty-value | string / string[] / null / function | '' / [] | 清空提交值；单选默认 ''，多选默认 []，显式 null 原样保留。 |
-| empty-values | readonly unknown[]。[空值规则](/zh-CN/emptyValues/) | undefined | 空值识别策略；字段、FormItem、Form 逐级继承。 |
+| empty-values | readonly unknown[]。[空值规则](/zh-CN/guide/empty-values/) | undefined | 空值识别策略；字段、FormItem、Form 逐级继承。 |
 | empty-text | string | undefined | 纯阅读空文案，继承后缺省为短横线。 |
 | loading | boolean | false | 编辑字段的手动等待展示，暂停选择与清空；不覆盖人员阅读内容。 |
 | loading-mode | 'default' / 'line' | 'default' | 编辑字段加载指示形式；不改写 disabled 或 readonly。 |

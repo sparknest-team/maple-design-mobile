@@ -159,7 +159,7 @@ size 支持 xs/sm/md/lg/xl 的 FieldDecorator 外壳密度；文本域高度/文
 | auto-size | 自动高度；行高预算须为正有限数，且 minRows 不大于 maxRows；非法配置提示并关闭测量 | `boolean \| { minRows?: number; maxRows?: number }` | `false` |
 | edit-mode | 编辑模式；继承 FormItem/Form | `direct / popup` | `undefined` |
 | read-pretty | 纯阅读展示；继承 FormItem/Form | `boolean` | `undefined` |
-| empty-values | 空值识别集合；显式配置完整覆盖继承值。[空值规则](/zh-CN/emptyValues/) | `readonly unknown[]` | 继承组件族策略 |
+| empty-values | 空值识别集合；显式配置完整覆盖继承值。[空值规则](/zh-CN/guide/empty-values/) | `readonly unknown[]` | 继承组件族策略 |
 | empty-text | 纯阅读空值文案；继承 FormItem/Form | `string` | `'-'` |
 | before-commit | 延迟保存审批：(payload, done, context) | `BeforeFieldCommit` | `undefined` |
 | open | 延迟编辑层的受控打开状态 | `boolean` | `undefined` |

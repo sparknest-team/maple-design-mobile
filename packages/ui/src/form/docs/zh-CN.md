@@ -436,7 +436,7 @@ Form 支持 `direct / popup`，未设置时保留字段各自的默认值；Form
 | `disabled`                 | 是否禁用                                                                                                | _boolean_                                | `-`                       |
 | `scroll-to-error`          | 校验失败后滚动到页面顺序的第一个（`start`）或最后一个（`end`）错误字段；不是视口对齐方式                | _'start' \| 'end'_                       | `-`                       |
 | `scroll-to-error-offset-y` | 滚动到校验不通过的表单项的位置偏移量                                                                    | _number \| string_                       | `0`                       |
-| `empty-values` | 后代字段用于展示和必填校验的空值列表，可由 FormItem 或字段覆盖。 [空值规则](/zh-CN/emptyValues/) | `readonly unknown[]` | 继承 |
+| `empty-values` | 后代字段用于展示和必填校验的空值列表，可由 FormItem 或字段覆盖。 [空值规则](/zh-CN/guide/empty-values/) | `readonly unknown[]` | 继承 |
 | `empty-text` | 纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。 | `string` | `'-'` |
 
 FormRules 是按字段名组织的 FormRule 或其数组。FormRule 支持函数或 Zod schema，不接受 Cedar FieldRule 规则对象；开发环境对不支持的规则结构给出属性诊断。必填校验和星号使用 FormItem.required，不使用只有装饰、没有实际校验的 rules.required 对象。函数接收 `(value, context)`，context 含当前 model 和 field；候选保存校验使用候选模型。正常返回 true 才表示通过，其他返回值按 String 转为错误文字；可返回 Promise。Zod 通过 safeParseAsync 运行，取首条 issue 的 message。
@@ -482,7 +482,7 @@ import type {
 } from '@maple-design/ui-vue'
 ```
 
-分区的属性和插槽见 [Section 内容分区](/zh-CN/section/)。
+分区的属性和插槽见 [Section 内容分区](/zh-CN/components/section/)。
 
 ### Form Events
 

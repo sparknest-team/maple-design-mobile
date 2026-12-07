@@ -42,7 +42,7 @@ Use this example for single-line form inputs. Adjust variant, size and compare t
 
 </details>
 
-Input exposes these variables; see [FieldDecorator](/en-US/field-decorator/) for container appearance.
+Input exposes these variables; see [FieldDecorator](/en-US/components/field-decorator/) for container appearance.
 
 Public types: `InputEmits`, `InputSlots`, `InputExpose`, `InputGroupSlots`, `InputPasswordEmits`, `InputPasswordSlots`, `InputPasswordExpose`.
 
@@ -252,10 +252,10 @@ InputPassword forwards all Input props, events and slots. `open` controls only t
 | `popup-container` | Deferred editor portal target; false renders in place | `PopupContainer` | `undefined` |
 | `loading` | Manual loading presentation; remains editable | `boolean` | `false` |
 | `loading-mode` | Loading indicator style. Use default for the spinner or line for a progress line beneath the field. Loading does not implicitly disable editing or change readonly. Set those states separately. | `default / line` | `default` |
-| `empty-values` | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](/en-US/emptyValues/) | `readonly unknown[]` | Inherited |
+| `empty-values` | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](/en-US/guide/empty-values/) | `readonly unknown[]` | Inherited |
 | `empty-text` | Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid. | `string` | `'-'` |
 
-Configure validation rules on `mp-form-item`; see [Form](/en-US/form/).
+Configure validation rules on `mp-form-item`; see [Form](/en-US/components/form/).
 
 `size / disabled / readonly` inherit in this order: child → InputGroup → FormItem/Form → library defaults. All five sizes are fully supported. `hint` is disabled by default and can be enabled explicitly; it is disabled when an external label is present. `name / id / aria-* / data-*` are forwarded directly to the native input, while `class / style` remain on the wrapper. Native attributes cannot override the controlled value, type, disabled or readonly state, or length policy.
 

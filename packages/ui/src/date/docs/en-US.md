@@ -225,7 +225,7 @@ While expanded, the native combobox uses `aria-controls` to identify its own nam
 
 Place the standalone panel on the page and use its actions slot to replace the bottom controls.
 
-Date selection **panel**. DatePicker demos are included on this page; there is no separate date-picker documentation route. See the range documentation for [`DateRangePicker`](/en-US/date-range/#daterangepicker). Form fields: [`Date`](/en-US/date/) / [`DateRange`](/en-US/date-range/).
+Date selection **panel**. DatePicker demos are included on this page; there is no separate date-picker documentation route. See the range documentation for [`DateRangePicker`](/en-US/components/date-range/#daterangepicker). Form fields: [`Date`](/en-US/components/date/) / [`DateRange`](/en-US/components/date-range/).
 
 The embedded panel example explicitly sets `disable-confirm=false`: selecting a date edits the draft; the committed value updates only after confirmation. Changing week start or removing bounds does not commit a value. Restoring bounds does not clear the existing model; an out-of-bounds draft cannot be confirmed until a valid date is selected.
 
@@ -369,7 +369,7 @@ The active button is highlighted. Date-only and time-only panels do not show the
 | `edit-mode` | Field editing mode, inherited from FormItem/Form when unset | `FieldEditMode`<br>`'direct' \| 'popup'` | Inherited, finally popup |
 | `empty-text` | Empty text in read-pretty mode | `string` | Inherited, finally '-' |
 | `empty-value` | Clear output or synchronous factory, independent of emptyValues recognition | `DateValue \| null \| (() => DateValue \| null \| undefined)` | `undefined` |
-| `empty-values` | Empty-value recognition list, replaced rather than merged. [Empty value rules](/en-US/emptyValues/) | `readonly unknown[]` | Inherited/family default |
+| `empty-values` | Empty-value recognition list, replaced rather than merged. [Empty value rules](/en-US/guide/empty-values/) | `readonly unknown[]` | Inherited/family default |
 | `error` | Field error presentation, inherited when unset | `boolean` | Inherited, finally false |
 | `focus-color` | Color while focused | `string` | Theme default |
 | `format` | Display/text-input format; a function only formats without reverse text parsing | `string \| ((date: Date) => string)` | From precision/time settings |
@@ -529,7 +529,7 @@ import {
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](/en-US/theme-provider/).
+The following CSS variables support customization with [ThemeProvider](/en-US/components/theme-provider/).
 
 <!-- component-css-variables:start -->
 

@@ -1,6 +1,6 @@
 # FieldDecorator
 
-See the [Chinese documentation](/en-US/field-decorator/) for the full API.
+See the [Chinese documentation](/en-US/components/field-decorator/) for the full API.
 
 ## Basic examples
 

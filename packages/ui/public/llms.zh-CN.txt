@@ -7,149 +7,148 @@ Read the quick start and the relevant component page before generating code. Fol
 Documentation language: zh-CN.
 
 - [Full documentation](./llms-full.zh-CN.txt)
-- [动作面板](./llms/zh-CN/action-sheet.md): /zh-CN/action-sheet
-- [Affix](./llms/zh-CN/affix.md): /zh-CN/affix
-- [AI 快速开始](./llms/zh-CN/ai.md): /zh-CN/ai
-- [警告信息](./llms/zh-CN/alert.md): /zh-CN/alert
-- [原子化 CSS](./llms/zh-CN/atomic-css.md): /zh-CN/atomic-css
-- [常用写法](./llms/zh-CN/atomic-usage.md): /zh-CN/atomic-usage
-- [AutoComplete 自动补全](./llms/zh-CN/auto-complete.md): /zh-CN/auto-complete
-- [Avatar 头像](./llms/zh-CN/avatar.md): /zh-CN/avatar
-- [BackTop 回到顶部](./llms/zh-CN/back-top.md): /zh-CN/back-top
-- [Badge](./llms/zh-CN/badge.md): /zh-CN/badge
-- [面包屑](./llms/zh-CN/breadcrumb.md): /zh-CN/breadcrumb
-- [浏览器适配](./llms/zh-CN/browserAdaptation.md): /zh-CN/browserAdaptation
-- [Button](./llms/zh-CN/button.md): /zh-CN/button
-- [Card](./llms/zh-CN/card.md): /zh-CN/card
-- [轮播](./llms/zh-CN/carousel.md): /zh-CN/carousel
-- [级联选择器](./llms/zh-CN/cascader.md): /zh-CN/cascader
-- [单元格](./llms/zh-CN/cell.md): /zh-CN/cell
-- [复选框](./llms/zh-CN/checkbox.md): /zh-CN/checkbox
-- [组件库快速成型工具](./llms/zh-CN/cli.md): /zh-CN/cli
-- [代码块](./llms/zh-CN/code.md): /zh-CN/code
-- [Col](./llms/zh-CN/col.md): /zh-CN/col
-- [Collapse](./llms/zh-CN/collapse.md): /zh-CN/collapse
-- [颜色 Color](./llms/zh-CN/color.md): /zh-CN/color
-- [Cedar / Maple 跨端代码复用调研](./llms/zh-CN/componentReuse.md): /zh-CN/componentReuse
-- [受控、非受控与清空值：从操作结果理解](./llms/zh-CN/controlledUncontrolled.md): /zh-CN/controlledUncontrolled
-- [数字动画](./llms/zh-CN/count-to.md): /zh-CN/count-to
-- [倒计时](./llms/zh-CN/countdown.md): /zh-CN/countdown
-- [DateRange 日期范围](./llms/zh-CN/date-range.md): /zh-CN/date-range
-- [Date 日期](./llms/zh-CN/date.md): /zh-CN/date
-- [默认值与全局配置](./llms/zh-CN/defaultsCustomization.md): /zh-CN/defaultsCustomization
-- [设计资源](./llms/zh-CN/designResources.md): /zh-CN/designResources
-- [Maple 组件 CSS 变量参考](./llms/zh-CN/designTokenReference.md): /zh-CN/designTokenReference
-- [Design Token 与 CSS 变量分层](./llms/zh-CN/designTokens.md): /zh-CN/designTokens
-- [对话框](./llms/zh-CN/dialog.md): /zh-CN/dialog
-- [Divider 分割线](./llms/zh-CN/divider.md): /zh-CN/divider
-- [拖拽](./llms/zh-CN/drag.md): /zh-CN/drag
-- [Ellipsis 文本省略](./llms/zh-CN/ellipsis.md): /zh-CN/ellipsis
-- [空状态 Empty](./llms/zh-CN/empty.md): /zh-CN/empty
-- [空值识别、清空输出与阅读空文案](./llms/zh-CN/emptyValues.md): /zh-CN/emptyValues
-- [VSCode 插件](./llms/zh-CN/extension.md): /zh-CN/extension
-- [悬浮动作按钮](./llms/zh-CN/fab.md): /zh-CN/fab
-- [FieldDecorator 字段装饰器](./llms/zh-CN/field-decorator.md): /zh-CN/field-decorator
-- [浮动面板](./llms/zh-CN/floating-panel.md): /zh-CN/floating-panel
-- [FormDetails](./llms/zh-CN/form-details.md): /zh-CN/form-details
-- [表单](./llms/zh-CN/form.md): /zh-CN/form
-- [Grid](./llms/zh-CN/grid.md): /zh-CN/grid
-- [HighlighterProvider](./llms/zh-CN/highlighter-provider.md): /zh-CN/highlighter-provider
-- [Maple Design Mobile](./llms/zh-CN/home.md): /zh-CN/home
-- [悬停指令](./llms/zh-CN/hover.md): /zh-CN/hover
-- [图标](./llms/zh-CN/icon.md): /zh-CN/icon
-- [图片](./llms/zh-CN/image.md): /zh-CN/image
-- [按需引入](./llms/zh-CN/importOnDemand.md): /zh-CN/importOnDemand
-- [索引栏](./llms/zh-CN/index-bar.md): /zh-CN/index-bar
-- [无限滚动 InfiniteScroll](./llms/zh-CN/infinite-scroll.md): /zh-CN/infinite-scroll
-- [InputNumber](./llms/zh-CN/input-number.md): /zh-CN/input-number
-- [InputTag](./llms/zh-CN/input-tag.md): /zh-CN/input-tag
-- [输入框](./llms/zh-CN/input.md): /zh-CN/input
-- [图片懒加载](./llms/zh-CN/lazy.md): /zh-CN/lazy
-- [链接](./llms/zh-CN/link.md): /zh-CN/link
-- [列表 List](./llms/zh-CN/list.md): /zh-CN/list
-- [LLM 文档](./llms/zh-CN/llms.md): /zh-CN/llms
-- [加载条](./llms/zh-CN/loading-bar.md): /zh-CN/loading-bar
-- [加载](./llms/zh-CN/loading.md): /zh-CN/loading
-- [LocaleProvider](./llms/zh-CN/locale-provider.md): /zh-CN/locale-provider
-- [国际化](./llms/zh-CN/locale.md): /zh-CN/locale
-- [MCP 接入](./llms/zh-CN/mcp.md): /zh-CN/mcp
-- [Mention](./llms/zh-CN/mention.md): /zh-CN/mention
-- [Menu 菜单](./llms/zh-CN/menu.md): /zh-CN/menu
-- [全局提示](./llms/zh-CN/message.md): /zh-CN/message
-- [NavMenu 导航菜单](./llms/zh-CN/nav-menu.md): /zh-CN/nav-menu
-- [通知栏](./llms/zh-CN/notice-bar.md): /zh-CN/notice-bar
-- [数字键盘](./llms/zh-CN/number-keyboard.md): /zh-CN/number-keyboard
-- [背景层](./llms/zh-CN/overlay.md): /zh-CN/overlay
-- [PageHeader 页头](./llms/zh-CN/page-header.md): /zh-CN/page-header
-- [Pagination](./llms/zh-CN/pagination.md): /zh-CN/pagination
-- [色板 Palette](./llms/zh-CN/palette.md): /zh-CN/palette
-- [Paper 基础表面](./llms/zh-CN/paper.md): /zh-CN/paper
-- [PeopleSelect 人员选择](./llms/zh-CN/people-select.md): /zh-CN/people-select
-- [多列选择器](./llms/zh-CN/picker.md): /zh-CN/picker
-- [平台选择与兼容性](./llms/zh-CN/platform.md): /zh-CN/platform
-- [Popover 气泡卡片](./llms/zh-CN/popover.md): /zh-CN/popover
-- [弹出层](./llms/zh-CN/popup.md): /zh-CN/popup
-- [项目卡片页](./llms/zh-CN/practiceCard.md): /zh-CN/practiceCard
-- [团队工作台](./llms/zh-CN/practiceDashboard.md): /zh-CN/practiceDashboard
-- [业务详情页](./llms/zh-CN/practiceDetail.md): /zh-CN/practiceDetail
-- [分步表单页](./llms/zh-CN/practiceForm.md): /zh-CN/practiceForm
-- [查询列表页](./llms/zh-CN/practiceList.md): /zh-CN/practiceList
-- [结果与异常页](./llms/zh-CN/practiceResult.md): /zh-CN/practiceResult
-- [ProgressGroup 分段进度条](./llms/zh-CN/progress-group.md): /zh-CN/progress-group
-- [Progress 进度条](./llms/zh-CN/progress.md): /zh-CN/progress
-- [下拉刷新 PullRefresh](./llms/zh-CN/pull-refresh.md): /zh-CN/pull-refresh
-- [快速开始](./llms/zh-CN/quickstart.md): /zh-CN/quickstart
-- [单选框](./llms/zh-CN/radio.md): /zh-CN/radio
-- [评分](./llms/zh-CN/rate.md): /zh-CN/rate
-- [结果](./llms/zh-CN/result.md): /zh-CN/result
-- [水波指令](./llms/zh-CN/ripple.md): /zh-CN/ripple
-- [Row](./llms/zh-CN/row.md): /zh-CN/row
-- [SafeArea 安全区](./llms/zh-CN/safe-area.md): /zh-CN/safe-area
-- [搜索](./llms/zh-CN/search.md): /zh-CN/search
-- [Section 内容分区](./llms/zh-CN/section.md): /zh-CN/section
-- [选择框](./llms/zh-CN/select.md): /zh-CN/select
-- [服务端渲染](./llms/zh-CN/serverSideRendering.md): /zh-CN/serverSideRendering
-- [特色与场景](./llms/zh-CN/showcase.md): /zh-CN/showcase
-- [异步数据选择](./llms/zh-CN/showcaseAsync.md): /zh-CN/showcaseAsync
-- [逐组件对照](./llms/zh-CN/showcaseComponents.md): /zh-CN/showcaseComponents
-- [桌面与移动](./llms/zh-CN/showcaseCrossPlatform.md): /zh-CN/showcaseCrossPlatform
-- [数据与文件](./llms/zh-CN/showcaseData.md): /zh-CN/showcaseData
-- [一致的表单体验](./llms/zh-CN/showcaseForms.md): /zh-CN/showcaseForms
-- [加载与等待](./llms/zh-CN/showcaseLoading.md): /zh-CN/showcaseLoading
-- [最佳实践](./llms/zh-CN/showcasePractices.md): /zh-CN/showcasePractices
-- [核心特点](./llms/zh-CN/showcaseStrengths.md): /zh-CN/showcaseStrengths
-- [主题与品牌](./llms/zh-CN/showcaseThemes.md): /zh-CN/showcaseThemes
-- [移动触控体验](./llms/zh-CN/showcaseTouch.md): /zh-CN/showcaseTouch
-- [签名](./llms/zh-CN/signature.md): /zh-CN/signature
-- [骨架屏](./llms/zh-CN/skeleton.md): /zh-CN/skeleton
-- [Skill 与团队规则](./llms/zh-CN/skills.md): /zh-CN/skills
-- [Slider 滑块](./llms/zh-CN/slider.md): /zh-CN/slider
-- [CLI 与方案获取](./llms/zh-CN/solutions.md): /zh-CN/solutions
-- [Space 间隔](./llms/zh-CN/space.md): /zh-CN/space
-- [SplitButton 分裂按钮](./llms/zh-CN/split-button.md): /zh-CN/split-button
-- [统计数值](./llms/zh-CN/statistic.md): /zh-CN/statistic
-- [步骤条](./llms/zh-CN/steps.md): /zh-CN/steps
-- [海拔 Elevation](./llms/zh-CN/style.md): /zh-CN/style
-- [滑动单元格](./llms/zh-CN/swipe-cell.md): /zh-CN/swipe-cell
-- [Switch](./llms/zh-CN/switch.md): /zh-CN/switch
-- [底部标签栏](./llms/zh-CN/tab-bar.md): /zh-CN/tab-bar
-- [表格](./llms/zh-CN/table.md): /zh-CN/table
-- [Tabs 标签页](./llms/zh-CN/tabs.md): /zh-CN/tabs
-- [标签](./llms/zh-CN/tag.md): /zh-CN/tag
-- [文本域](./llms/zh-CN/textarea.md): /zh-CN/textarea
-- [ThemeProvider](./llms/zh-CN/theme-provider.md): /zh-CN/theme-provider
-- [主题定制](./llms/zh-CN/themes.md): /zh-CN/themes
-- [TimeRange 时间范围](./llms/zh-CN/time-range.md): /zh-CN/time-range
-- [Time 时间](./llms/zh-CN/time.md): /zh-CN/time
-- [Timeline](./llms/zh-CN/timeline.md): /zh-CN/timeline
-- [工具和内容参考](./llms/zh-CN/tools.md): /zh-CN/tools
-- [Tooltip 文字气泡](./llms/zh-CN/tooltip.md): /zh-CN/tooltip
-- [Trigger](./llms/zh-CN/trigger.md): /zh-CN/trigger
-- [字体排版 Typography](./llms/zh-CN/typography.md): /zh-CN/typography
-- [变更记录](./llms/zh-CN/updates.md): /zh-CN/updates
-- [Upload 上传](./llms/zh-CN/upload.md): /zh-CN/upload
-- [总览 Utilities](./llms/zh-CN/utilities.md): /zh-CN/utilities
-- [Utility 工具类规范](./llms/zh-CN/utilitySpec.md): /zh-CN/utilitySpec
-- [VerificationCode 验证码](./llms/zh-CN/verification-code.md): /zh-CN/verification-code
-- [水印](./llms/zh-CN/watermark.md): /zh-CN/watermark
-- [Zod 验证](./llms/zh-CN/zodValidation.md): /zh-CN/zodValidation
+- [动作面板](./llms/zh-CN/action-sheet.md): /zh-CN/components/action-sheet/
+- [Affix](./llms/zh-CN/affix.md): /zh-CN/components/affix/
+- [AI 快速开始](./llms/zh-CN/ai.md): /zh-CN/guide/ai/
+- [警告信息](./llms/zh-CN/alert.md): /zh-CN/components/alert/
+- [原子化 CSS](./llms/zh-CN/atomic-css.md): /zh-CN/guide/style/atomic-css/
+- [常用写法](./llms/zh-CN/atomic-usage.md): /zh-CN/guide/style/atomic-usage/
+- [AutoComplete 自动补全](./llms/zh-CN/auto-complete.md): /zh-CN/components/auto-complete/
+- [Avatar 头像](./llms/zh-CN/avatar.md): /zh-CN/components/avatar/
+- [BackTop 回到顶部](./llms/zh-CN/back-top.md): /zh-CN/components/back-top/
+- [Badge](./llms/zh-CN/badge.md): /zh-CN/components/badge/
+- [面包屑](./llms/zh-CN/breadcrumb.md): /zh-CN/components/breadcrumb/
+- [浏览器适配](./llms/zh-CN/browserAdaptation.md): /zh-CN/guide/browser-adaptation/
+- [Button](./llms/zh-CN/button.md): /zh-CN/components/button/
+- [Card](./llms/zh-CN/card.md): /zh-CN/components/card/
+- [轮播](./llms/zh-CN/carousel.md): /zh-CN/components/carousel/
+- [级联选择器](./llms/zh-CN/cascader.md): /zh-CN/components/cascader/
+- [单元格](./llms/zh-CN/cell.md): /zh-CN/components/cell/
+- [变更记录](./llms/zh-CN/changelog.md): /zh-CN/changelog/
+- [复选框](./llms/zh-CN/checkbox.md): /zh-CN/components/checkbox/
+- [组件库快速成型工具](./llms/zh-CN/cli.md): /zh-CN/guide/cli/
+- [代码块](./llms/zh-CN/code.md): /zh-CN/components/code/
+- [Col](./llms/zh-CN/col.md): /zh-CN/components/col/
+- [Collapse](./llms/zh-CN/collapse.md): /zh-CN/components/collapse/
+- [颜色 Color](./llms/zh-CN/color.md): /zh-CN/guide/style/color/
+- [受控、非受控与清空值：从操作结果理解](./llms/zh-CN/controlledUncontrolled.md): /zh-CN/guide/controlled-uncontrolled/
+- [数字动画](./llms/zh-CN/count-to.md): /zh-CN/components/count-to/
+- [倒计时](./llms/zh-CN/countdown.md): /zh-CN/components/countdown/
+- [DateRange 日期范围](./llms/zh-CN/date-range.md): /zh-CN/components/date-range/
+- [Date 日期](./llms/zh-CN/date.md): /zh-CN/components/date/
+- [默认值与全局配置](./llms/zh-CN/defaultsCustomization.md): /zh-CN/guide/configuration/
+- [设计资源](./llms/zh-CN/designResources.md): /zh-CN/guide/design-resources/
+- [Maple 组件 CSS 变量参考](./llms/zh-CN/designTokenReference.md): /zh-CN/guide/design-token-reference/
+- [Design Token 与 CSS 变量分层](./llms/zh-CN/designTokens.md): /zh-CN/guide/design-tokens/
+- [对话框](./llms/zh-CN/dialog.md): /zh-CN/components/dialog/
+- [Divider 分割线](./llms/zh-CN/divider.md): /zh-CN/components/divider/
+- [拖拽](./llms/zh-CN/drag.md): /zh-CN/components/drag/
+- [Ellipsis 文本省略](./llms/zh-CN/ellipsis.md): /zh-CN/components/ellipsis/
+- [空状态 Empty](./llms/zh-CN/empty.md): /zh-CN/components/empty/
+- [空值识别、清空输出与阅读空文案](./llms/zh-CN/emptyValues.md): /zh-CN/guide/empty-values/
+- [VSCode 插件](./llms/zh-CN/extension.md): /zh-CN/guide/extension/
+- [悬浮动作按钮](./llms/zh-CN/fab.md): /zh-CN/components/fab/
+- [FieldDecorator 字段装饰器](./llms/zh-CN/field-decorator.md): /zh-CN/components/field-decorator/
+- [浮动面板](./llms/zh-CN/floating-panel.md): /zh-CN/components/floating-panel/
+- [FormDetails](./llms/zh-CN/form-details.md): /zh-CN/components/form-details/
+- [表单](./llms/zh-CN/form.md): /zh-CN/components/form/
+- [Grid](./llms/zh-CN/grid.md): /zh-CN/components/grid/
+- [HighlighterProvider](./llms/zh-CN/highlighter-provider.md): /zh-CN/components/highlighter-provider/
+- [开始使用](./llms/zh-CN/home.md): /zh-CN/guide/
+- [悬停指令](./llms/zh-CN/hover.md): /zh-CN/components/hover/
+- [图标](./llms/zh-CN/icon.md): /zh-CN/components/icon/
+- [图片](./llms/zh-CN/image.md): /zh-CN/components/image/
+- [按需引入](./llms/zh-CN/importOnDemand.md): /zh-CN/guide/import-on-demand/
+- [索引栏](./llms/zh-CN/index-bar.md): /zh-CN/components/index-bar/
+- [无限滚动 InfiniteScroll](./llms/zh-CN/infinite-scroll.md): /zh-CN/components/infinite-scroll/
+- [InputNumber](./llms/zh-CN/input-number.md): /zh-CN/components/input-number/
+- [InputTag](./llms/zh-CN/input-tag.md): /zh-CN/components/input-tag/
+- [输入框](./llms/zh-CN/input.md): /zh-CN/components/input/
+- [图片懒加载](./llms/zh-CN/lazy.md): /zh-CN/components/lazy/
+- [链接](./llms/zh-CN/link.md): /zh-CN/components/link/
+- [列表 List](./llms/zh-CN/list.md): /zh-CN/components/list/
+- [LLM 文档](./llms/zh-CN/llms.md): /zh-CN/guide/llms/
+- [加载条](./llms/zh-CN/loading-bar.md): /zh-CN/components/loading-bar/
+- [加载](./llms/zh-CN/loading.md): /zh-CN/components/loading/
+- [LocaleProvider](./llms/zh-CN/locale-provider.md): /zh-CN/components/locale-provider/
+- [国际化](./llms/zh-CN/locale.md): /zh-CN/guide/i18n/
+- [MCP 接入](./llms/zh-CN/mcp.md): /zh-CN/guide/mcp/
+- [Mention](./llms/zh-CN/mention.md): /zh-CN/components/mention/
+- [Menu 菜单](./llms/zh-CN/menu.md): /zh-CN/components/menu/
+- [全局提示](./llms/zh-CN/message.md): /zh-CN/components/message/
+- [NavMenu 导航菜单](./llms/zh-CN/nav-menu.md): /zh-CN/components/nav-menu/
+- [通知栏](./llms/zh-CN/notice-bar.md): /zh-CN/components/notice-bar/
+- [数字键盘](./llms/zh-CN/number-keyboard.md): /zh-CN/components/number-keyboard/
+- [背景层](./llms/zh-CN/overlay.md): /zh-CN/components/overlay/
+- [PageHeader 页头](./llms/zh-CN/page-header.md): /zh-CN/components/page-header/
+- [Pagination](./llms/zh-CN/pagination.md): /zh-CN/components/pagination/
+- [色板 Palette](./llms/zh-CN/palette.md): /zh-CN/guide/style/palette/
+- [Paper 基础表面](./llms/zh-CN/paper.md): /zh-CN/components/paper/
+- [PeopleSelect 人员选择](./llms/zh-CN/people-select.md): /zh-CN/components/people-select/
+- [多列选择器](./llms/zh-CN/picker.md): /zh-CN/components/picker/
+- [平台选择与兼容性](./llms/zh-CN/platform.md): /zh-CN/guide/platform/
+- [Popover 气泡卡片](./llms/zh-CN/popover.md): /zh-CN/components/popover/
+- [弹出层](./llms/zh-CN/popup.md): /zh-CN/components/popup/
+- [项目卡片页](./llms/zh-CN/practiceCard.md): /zh-CN/practices/card/
+- [团队工作台](./llms/zh-CN/practiceDashboard.md): /zh-CN/practices/dashboard/
+- [业务详情页](./llms/zh-CN/practiceDetail.md): /zh-CN/practices/detail/
+- [分步表单页](./llms/zh-CN/practiceForm.md): /zh-CN/practices/form/
+- [查询列表页](./llms/zh-CN/practiceList.md): /zh-CN/practices/list/
+- [结果与异常页](./llms/zh-CN/practiceResult.md): /zh-CN/practices/result/
+- [ProgressGroup 分段进度条](./llms/zh-CN/progress-group.md): /zh-CN/components/progress-group/
+- [Progress 进度条](./llms/zh-CN/progress.md): /zh-CN/components/progress/
+- [下拉刷新 PullRefresh](./llms/zh-CN/pull-refresh.md): /zh-CN/components/pull-refresh/
+- [快速开始](./llms/zh-CN/quickstart.md): /zh-CN/guide/quickstart/
+- [单选框](./llms/zh-CN/radio.md): /zh-CN/components/radio/
+- [评分](./llms/zh-CN/rate.md): /zh-CN/components/rate/
+- [结果](./llms/zh-CN/result.md): /zh-CN/components/result/
+- [水波指令](./llms/zh-CN/ripple.md): /zh-CN/components/ripple/
+- [Row](./llms/zh-CN/row.md): /zh-CN/components/row/
+- [SafeArea 安全区](./llms/zh-CN/safe-area.md): /zh-CN/components/safe-area/
+- [搜索](./llms/zh-CN/search.md): /zh-CN/components/search/
+- [Section 内容分区](./llms/zh-CN/section.md): /zh-CN/components/section/
+- [选择框](./llms/zh-CN/select.md): /zh-CN/components/select/
+- [服务端渲染](./llms/zh-CN/serverSideRendering.md): /zh-CN/guide/server-side-rendering/
+- [特色与场景](./llms/zh-CN/showcase.md): /zh-CN/showcase/
+- [异步数据选择](./llms/zh-CN/showcaseAsync.md): /zh-CN/showcase/async-selection/
+- [逐组件对照](./llms/zh-CN/showcaseComponents.md): /zh-CN/showcase/components/
+- [桌面与移动](./llms/zh-CN/showcaseCrossPlatform.md): /zh-CN/showcase/cross-platform/
+- [数据与文件](./llms/zh-CN/showcaseData.md): /zh-CN/showcase/data-workbench/
+- [一致的表单体验](./llms/zh-CN/showcaseForms.md): /zh-CN/showcase/forms/
+- [加载与等待](./llms/zh-CN/showcaseLoading.md): /zh-CN/showcase/loading/
+- [最佳实践](./llms/zh-CN/showcasePractices.md): /zh-CN/practices/
+- [核心特点](./llms/zh-CN/showcaseStrengths.md): /zh-CN/showcase/strengths/
+- [主题与品牌](./llms/zh-CN/showcaseThemes.md): /zh-CN/showcase/themes/
+- [移动触控体验](./llms/zh-CN/showcaseTouch.md): /zh-CN/showcase/touch/
+- [签名](./llms/zh-CN/signature.md): /zh-CN/components/signature/
+- [骨架屏](./llms/zh-CN/skeleton.md): /zh-CN/components/skeleton/
+- [Skill 与团队规则](./llms/zh-CN/skills.md): /zh-CN/guide/skills/
+- [Slider 滑块](./llms/zh-CN/slider.md): /zh-CN/components/slider/
+- [CLI 与方案获取](./llms/zh-CN/solutions.md): /zh-CN/guide/solutions/
+- [Space 间隔](./llms/zh-CN/space.md): /zh-CN/components/space/
+- [SplitButton 分裂按钮](./llms/zh-CN/split-button.md): /zh-CN/components/split-button/
+- [统计数值](./llms/zh-CN/statistic.md): /zh-CN/components/statistic/
+- [步骤条](./llms/zh-CN/steps.md): /zh-CN/components/steps/
+- [海拔 Elevation](./llms/zh-CN/style.md): /zh-CN/guide/style/
+- [滑动单元格](./llms/zh-CN/swipe-cell.md): /zh-CN/components/swipe-cell/
+- [Switch](./llms/zh-CN/switch.md): /zh-CN/components/switch/
+- [底部标签栏](./llms/zh-CN/tab-bar.md): /zh-CN/components/tab-bar/
+- [表格](./llms/zh-CN/table.md): /zh-CN/components/table/
+- [Tabs 标签页](./llms/zh-CN/tabs.md): /zh-CN/components/tabs/
+- [标签](./llms/zh-CN/tag.md): /zh-CN/components/tag/
+- [文本域](./llms/zh-CN/textarea.md): /zh-CN/components/textarea/
+- [ThemeProvider](./llms/zh-CN/theme-provider.md): /zh-CN/components/theme-provider/
+- [主题定制](./llms/zh-CN/themes.md): /zh-CN/themes/
+- [TimeRange 时间范围](./llms/zh-CN/time-range.md): /zh-CN/components/time-range/
+- [Time 时间](./llms/zh-CN/time.md): /zh-CN/components/time/
+- [Timeline](./llms/zh-CN/timeline.md): /zh-CN/components/timeline/
+- [工具和内容参考](./llms/zh-CN/tools.md): /zh-CN/guide/tools/
+- [Tooltip 文字气泡](./llms/zh-CN/tooltip.md): /zh-CN/components/tooltip/
+- [Trigger](./llms/zh-CN/trigger.md): /zh-CN/components/trigger/
+- [字体排版 Typography](./llms/zh-CN/typography.md): /zh-CN/guide/style/typography/
+- [Upload 上传](./llms/zh-CN/upload.md): /zh-CN/components/upload/
+- [总览 Utilities](./llms/zh-CN/utilities.md): /zh-CN/guide/style/utilities/
+- [Utility 工具类规范](./llms/zh-CN/utilitySpec.md): /zh-CN/practices/utility-spec/
+- [VerificationCode 验证码](./llms/zh-CN/verification-code.md): /zh-CN/components/verification-code/
+- [水印](./llms/zh-CN/watermark.md): /zh-CN/components/watermark/
+- [Zod 验证](./llms/zh-CN/zodValidation.md): /zh-CN/guide/zod-validation/

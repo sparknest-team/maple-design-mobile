@@ -169,7 +169,7 @@ InputNumber 用于编辑和提交业务数字。
 | readonly | 是否只读 | `boolean` | `false` |
 | edit-mode | 编辑模式；继承 FormItem/Form | `direct / popup` | `undefined` |
 | read-pretty | 纯阅读展示；继承 FormItem/Form | `boolean` | `undefined` |
-| empty-values | 空值识别集合，显式配置完整替换继承值。[空值规则](/zh-CN/emptyValues/) | `readonly unknown[]` | 继承组件族策略 |
+| empty-values | 空值识别集合，显式配置完整替换继承值。[空值规则](/zh-CN/guide/empty-values/) | `readonly unknown[]` | 继承组件族策略 |
 | empty-text | 纯阅读空值文案，继承 FormItem/Form | `string` | `'-'` |
 | before-commit | 直接提交与延迟保存审批：(payload, done, context) | `BeforeFieldCommit` | `undefined` |
 | open | 延迟编辑层的受控打开状态 | `boolean` | `undefined` |

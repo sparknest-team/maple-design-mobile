@@ -22,14 +22,14 @@ Theme CSS variables must be loaded.
 
 | Page | Content |
 | --- | --- |
-| [Color](/en-US/color/) | Status colors, text / fill / border / bg |
-| [Common Utilities](/en-US/atomic-usage/) | Flex / spacing / size / overflow / radius |
-| [Elevation](/en-US/style/) | `mp-elevation--0` … `--24` |
-| [Typography](/en-US/typography/) | Full pack on Cedar; Maple uses tokens / atomic CSS |
-| [Atomic CSS](/en-US/atomic-css/) | Uno / TW install and config |
-| [Utility Spec](/en-US/utilitySpec/) | Shared conventions |
+| [Color](/en-US/guide/style/color/) | Status colors, text / fill / border / bg |
+| [Common Utilities](/en-US/guide/style/atomic-usage/) | Flex / spacing / size / overflow / radius |
+| [Elevation](/en-US/guide/style/) | `mp-elevation--0` … `--24` |
+| [Typography](/en-US/guide/style/typography/) | Full pack on Cedar; Maple uses tokens / atomic CSS |
+| [Atomic CSS](/en-US/guide/style/atomic-css/) | Uno / TW install and config |
+| [Utility Spec](/en-US/practices/utility-spec/) | Shared conventions |
 
-Palette scales: [Palette](/en-US/palette/). Phone preview shows a quick overview.
+Palette scales: [Palette](/en-US/guide/style/palette/). Phone preview shows a quick overview.
 
 ## Basic examples
 

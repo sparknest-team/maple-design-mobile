@@ -165,7 +165,7 @@ Steps align to a decimal grid anchored at min, retaining exact endpoints and ran
 | popup-container | PopupContainer | undefined | Deferred editor mount target: selector, HTMLElement or false. |
 | clearable | boolean | false | Provide clearing in the deferred editor; does not add a clear button to the inline slider. |
 | empty-value | SliderProps['emptyValue'] | undefined | Published clear override, including explicit null. |
-| empty-values | readonly unknown[]. [Empty value rules](/en-US/emptyValues/) | undefined | Empty-value recognition inherited through field, FormItem and Form. |
+| empty-values | readonly unknown[]. [Empty value rules](/en-US/guide/empty-values/) | undefined | Empty-value recognition inherited through field, FormItem and Form. |
 | empty-text | string | undefined | Default empty reading text; defaults to a dash after inheritance. |
 
 In range mode, `aria-labelledby` names the range group; an `aria-label` array still names the two thumbs. An explicit `role` takes precedence.

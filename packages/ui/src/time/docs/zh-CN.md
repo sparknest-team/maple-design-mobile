@@ -156,7 +156,7 @@ Time/TimeRange 的 format 沿用时间字符串解析、显示、输出协议；
 
 表单时间**字段**，点击后底部弹出 `TimePicker`。交互对齐 Select 的 picker 模式：取消丢弃草稿，确认后才写回 `v-model`。
 
-时间范围请使用 [`TimeRange`](/zh-CN/time-range)；纯面板请使用 [`TimePicker`](#timepicker)；时间范围面板请使用 [`TimeRangePicker`](/zh-CN/time-range/#timerangepicker)。
+时间范围请使用 [`TimeRange`](/zh-CN/components/time-range/)；纯面板请使用 [`TimePicker`](#timepicker)；时间范围面板请使用 [`TimeRangePicker`](/zh-CN/components/time-range/#timerangepicker)。
 
 ### 默认值与受控值
 
@@ -210,7 +210,7 @@ Time/TimeRange 的 format 沿用时间字符串解析、显示、输出协议；
 
 ### 介绍
 
-表单字段请使用 [`Time`](/zh-CN/time)；时间范围字段请使用 [`TimeRange`](/zh-CN/time-range)；时间范围面板请使用 [`TimeRangePicker`](/zh-CN/time-range/#timerangepicker)。
+表单字段请使用 [`Time`](/zh-CN/components/time/)；时间范围字段请使用 [`TimeRange`](/zh-CN/components/time-range/)；时间范围面板请使用 [`TimeRangePicker`](/zh-CN/components/time-range/#timerangepicker)。
 
 ## TimePicker
 
@@ -340,7 +340,7 @@ beforeCommit(payload, done, context) 仅属于字段保存。payload 含 value�
 | `edit-mode` | 字段编辑模式；未设时继承 FormItem/Form | `FieldEditMode`<br>`'direct' \| 'popup'` | 继承，最终 popup |
 | `empty-text` | 纯阅读模式的空内容文字 | `string` | 继承，最终 '-' |
 | `empty-value` | 清空输出或工厂，不改变空值识别策略 | `TimeValue \| null \| (() => TimeValue \| null \| undefined)` | `undefined` |
-| `empty-values` | 空值识别列表，覆盖而不合并。[空值规则](/zh-CN/emptyValues/) | `readonly unknown[]` | 继承/组件族默认 |
+| `empty-values` | 空值识别列表，覆盖而不合并。[空值规则](/zh-CN/guide/empty-values/) | `readonly unknown[]` | 继承/组件族默认 |
 | `error` | 字段错误展示；未设时继承 | `boolean` | 继承，最终 false |
 | `focus-color` | 聚焦时的颜色 | `string` | 主题缺省 |
 | `format` | 字符串解析、显示及输出格式；十二小时缺省带 a | `string` | 按 use12Hours |
@@ -471,7 +471,7 @@ export type TimeValue = string | number | Date
 
 ## CSS Variables
 
-以下为组件使用的 css 变量，可以使用 [ThemeProvider 组件](/zh-CN/theme-provider/) 进行样式定制。
+以下为组件使用的 css 变量，可以使用 [ThemeProvider 组件](/zh-CN/components/theme-provider/) 进行样式定制。
 
 <!-- component-css-variables:start -->
 

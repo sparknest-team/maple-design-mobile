@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
+import { docPath } from '../.vuepress/doc-path.mjs'
 import catalog from './component-catalog.json'
 
 const route = useRoute()
@@ -8,7 +9,7 @@ const mobile = true
 const english = computed(() => route.path.startsWith('/en/') || route.path.startsWith('/en-US/'))
 const language = computed(() => (english.value ? 'en-US' : 'zh-CN'))
 const link = (id) =>
-  mobile ? `/${language.value}/${id}` : `${english.value ? '/en' : ''}/showcase/${id === 'overview' ? '' : id + '/'}`
+  mobile ? docPath(language.value, id) : `${english.value ? '/en' : ''}/showcase/${id === 'overview' ? '' : id + '/'}`
 const topics = [
   {
     id: 'loading',

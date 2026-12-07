@@ -1,6 +1,6 @@
 # Maple Design Mobile
 
-Maple Design Mobile 是基于 Vue 3、TypeScript 和 Less 的移动端组件库，由孟帅、吴甲明维护。与 [Cedar Design Web](https://cedar.show) 同构，对齐组件 API、交互语义与设计 Token。
+Maple Design Mobile 是基于 Vue 3、TypeScript 和 Less 的移动端组件库，由孟帅、吴甲明维护。与 [Cedar Design Web](https://cedar.show/vue/zh-CN/) 同构，对齐组件 API、交互语义与设计 Token。
 
 ## 特性
 
@@ -14,7 +14,7 @@ Maple Design Mobile 是基于 Vue 3、TypeScript 和 Less 的移动端组件库�
 
 ## Cedar × Maple，同构的两端
 
-桌面端使用 [Cedar Design Web](https://cedar.show)，移动端使用 [Maple Design Mobile](https://maple.show)。统一的 API 约定与语义 Token，让组件使用经验和主题语言在两端延续；布局、键盘与触控交互按各端场景适配。
+桌面端使用 [Cedar Design Web](https://cedar.show/vue/zh-CN/)，移动端使用 [Maple Design Mobile](https://maple.show/vue/zh-CN/)。统一的 API 约定与语义 Token，让组件使用经验和主题语言在两端延续；布局、键盘与触控交互按各端场景适配。
 
 ## 安装
 

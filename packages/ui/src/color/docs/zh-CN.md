@@ -1,7 +1,7 @@
 # 颜色 Color
 
 语义色工具类，前缀 `mp-`（Cedar 为 `c-*`），变量 `--mp-*`。  
-完整色阶见 [色板 Palette](/zh-CN/palette/)。
+完整色阶见 [色板 Palette](/zh-CN/guide/style/palette/)。
 
 引入：
 

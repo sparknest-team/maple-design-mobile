@@ -362,7 +362,7 @@ Use `v-model`, `v-model:open` and `v-model:input-value` for controlled state. Cl
 | `show-footer-on-empty` | Show the footer in the empty state | `boolean` | `false` |
 | `edit-mode` | Field presentation; inherits FormItem/Form when omitted | `direct / popup` | `popup` |
 | `before-commit` | Before confirmation, calls ({ value, previousValue }, done, { signal }); complete with a boolean, Promise or done; synchronous undefined waits for done. | `BeforeFieldCommit` | — |
-| `empty-values` | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](/en-US/emptyValues/) | `readonly unknown[]` | Inherited |
+| `empty-values` | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](/en-US/guide/empty-values/) | `readonly unknown[]` | Inherited |
 | `empty-text` | Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid. | `string` | `'-'` |
 
 ### Select Events / Methods

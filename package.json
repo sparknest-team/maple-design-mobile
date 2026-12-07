@@ -87,7 +87,7 @@
     "@maple-design/icons-vue": "workspace:*",
     "@sparknest/theme-contract-vue": "^1.8.2",
     "@sparknest/ui-build-vue": "1.8.3",
-    "@sparknest/vuepress-plugins-vue": "1.8.2",
+    "@sparknest/vuepress-plugins-vue": "1.9.0",
     "@vue/compiler-sfc": "catalog:",
     "@vue/server-renderer": "catalog:",
     "axe-core": "^4.14.1",

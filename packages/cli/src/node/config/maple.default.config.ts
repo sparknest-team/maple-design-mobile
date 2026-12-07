@@ -31,7 +31,7 @@ export default defineConfig({
       companion: {
         name: 'Cedar Design Web',
         label: { 'zh-CN': '探索桌面端 Cedar ↗', 'en-US': 'Explore Cedar for desktop ↗' },
-        href: 'https://cedar.show',
+        href: 'https://cedar.show/vue/',
         title: { 'zh-CN': 'Cedar × Maple，同构的两端。', 'en-US': 'Cedar × Maple. Two platforms, one architecture.' },
         description: {
           'zh-CN': '桌面端用 Cedar，移动端用 Maple。共享 API 约定与主题语言，保留各自的交互体验。',

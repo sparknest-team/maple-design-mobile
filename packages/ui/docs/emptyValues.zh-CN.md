@@ -21,7 +21,7 @@
 ../src/input/example/demos/empty-value.vue
 ```
 
-手动输入是普通输入事件，不会自动调用 emptyValue。Form reset 则恢复记录的初始值，也不是用户清空。详见 [Input 的值模型与交互](/zh-CN/input/)。
+手动输入是普通输入事件，不会自动调用 emptyValue。Form reset 则恢复记录的初始值，也不是用户清空。详见 [Input 的值模型与交互](/zh-CN/components/input/)。
 
 ### 合法空字符串选项
 
@@ -31,7 +31,7 @@
 ../src/select/example/demos/empty-value.vue
 ```
 
-Select 默认保留合法空字符串选项。显式配置便于让字段和表单必填使用同一规则；删除选择器的搜索词只改变查询，不删除已选值。详见 [Select 的值模型与联动](/zh-CN/select/)。
+Select 默认保留合法空字符串选项。显式配置便于让字段和表单必填使用同一规则；删除选择器的搜索词只改变查询，不删除已选值。详见 [Select 的值模型与联动](/zh-CN/components/select/)。
 
 ### 空值标记与有效的 0
 
@@ -41,7 +41,7 @@ Select 默认保留合法空字符串选项。显式配置便于让字段和表�
 ../src/input-number/example/demos/empty-value.vue
 ```
 
-0 和 false 默认都不是空值。不要用 `!value` 一次性判断它们。InputNumber 手动删光后的提交仍遵循数值解析规则，可能输出 undefined，不自动套用按钮的清空输出。详见 [InputNumber 的数值输入与格式](/zh-CN/input-number/)。
+0 和 false 默认都不是空值。不要用 `!value` 一次性判断它们。InputNumber 手动删光后的提交仍遵循数值解析规则，可能输出 undefined，不自动套用按钮的清空输出。详见 [InputNumber 的数值输入与格式](/zh-CN/components/input-number/)。
 
 ### 接口空标记与必填校验
 
@@ -51,7 +51,7 @@ Select 默认保留合法空字符串选项。显式配置便于让字段和表�
 ../src/form/example/demos/empty-values-validation.vue
 ```
 
-只有 emptyValue=-1，不能声明 -1 为空；只有 emptyValues 包含 -1，也不会改变原有清空输出。required 在主动校验或既有触发时机运行，不会因为页面显示空白就自动运行。详见 [Form 的校验与提交](/zh-CN/form/)。
+只有 emptyValue=-1，不能声明 -1 为空；只有 emptyValues 包含 -1，也不会改变原有清空输出。required 在主动校验或既有触发时机运行，不会因为页面显示空白就自动运行。详见 [Form 的校验与提交](/zh-CN/components/form/)。
 
 ### 阅读空文案与配置继承
 
@@ -61,7 +61,7 @@ Select 默认保留合法空字符串选项。显式配置便于让字段和表�
 ../src/form/example/demos/empty-text.vue
 ```
 
-优先级为 **字段 > FormItem > Form > '-'**。显式 emptyText=`''` 表示空白；自定义 read 插槽始终优先。emptyText 不等于输入框 placeholder，也不会作为校验值或提交数据。详见 [Form 的字段呈现与交互](/zh-CN/form/)。
+优先级为 **字段 > FormItem > Form > '-'**。显式 emptyText=`''` 表示空白；自定义 read 插槽始终优先。emptyText 不等于输入框 placeholder，也不会作为校验值或提交数据。详见 [Form 的字段呈现与交互](/zh-CN/components/form/)。
 
 ## 配置规则与边界
 

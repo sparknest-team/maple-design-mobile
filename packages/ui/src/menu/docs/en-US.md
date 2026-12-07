@@ -1,6 +1,6 @@
 # Menu
 
-Collects transient commands for the current object, such as overflow actions, context menus and the extra actions of a button. Use [Select](/en-US/select/) to pick form data and [Cascader](/en-US/cascader/) to pick hierarchical data.
+Collects transient commands for the current object, such as overflow actions, context menus and the extra actions of a button. Use [Select](/en-US/components/select/) to pick form data and [Cascader](/en-US/components/cascader/) to pick hierarchical data.
 
 Use `placement` to choose the popup direction, defaulting to `bottom`; `cover` controls overlap with the trigger. Use `auto-fit-popup-width` to match trigger width and `popup-max-height` to limit menu height.
 
@@ -81,7 +81,7 @@ Right click inside the target area. Set both `trigger="contextMenu"` and `align-
 
 ### With SplitButton
 
-[SplitButton](/en-US/split-button/) already wraps a button together with a dropdown command menu and describes extra actions through `MenuOption`.
+[SplitButton](/en-US/components/split-button/) already wraps a button together with a dropdown command menu and describes extra actions through `MenuOption`.
 
 ### Trigger
 

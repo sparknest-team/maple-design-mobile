@@ -122,7 +122,7 @@ Use ordinary `v-model`. `modelValue` is the actual switch value and matches chec
 | default-value | Initial uncontrolled value; falls back to uncheckedValue | string / number / boolean | undefined |
 | clearable | Show clearing in popup editing | boolean | false |
 | empty-value | Value committed after clearing; accepts a value or factory | SwitchValue \| null \| (() => SwitchValue \| null) | undefined |
-| empty-values | Empty-value recognition list; fully replaces inherited configuration. [Empty value rules](/en-US/emptyValues/) | readonly unknown[] | Inherits the field empty-value policy |
+| empty-values | Empty-value recognition list; fully replaces inherited configuration. [Empty value rules](/en-US/guide/empty-values/) | readonly unknown[] | Inherits the field empty-value policy |
 | empty-text | Reading placeholder; field > FormItem > Form | string | - |
 | edit-mode | Editing mode; inherits FormItem/Form when unset. See editing-mode guidance for platform-specific values | FieldEditMode<br>`'direct' \| 'popup'` | undefined |
 | read-pretty | Plain reading display, independent of readonly | boolean | undefined |

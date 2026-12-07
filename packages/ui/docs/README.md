@@ -8,4 +8,4 @@ lang: zh-CN
 
 # Maple Design Mobile
 
-[中文文档](./zh-CN/home/) · [English documentation](./en-US/home/)
+[中文文档](./zh-CN/) · [English documentation](./en-US/)

@@ -1,6 +1,6 @@
 # Theme Customization
 
-Start with a built-in theme, then override the CSS variables you need. Themes control colors, corners and fonts. Use [SafeArea](/en-US/safe-area/) for device-edge spacing.
+Start with a built-in theme, then override the CSS variables you need. Themes control colors, corners and fonts. Use [SafeArea](/en-US/components/safe-area/) for device-edge spacing.
 
 One theme boundary for the entire application or a subtree. A provider around the application is its global theme; nesting creates local overrides with the same rules. Providers never mutate html or other application roots.
 
@@ -149,7 +149,7 @@ const mode = ref('dark')
 
 Use RGB channels through `rgb(var(--mp-primary-6))`. Use complete color/dimension values as documented. `--mp-sys-font-family` is the font entry; applications supply font files.
 
-See [Design Token layers](/en-US/designTokens/) and component style-variable tables. For form interaction, see [Form](/en-US/form/).
+See [Design Token layers](/en-US/guide/design-tokens/) and component style-variable tables. For form interaction, see [Form](/en-US/components/form/).
 
 ## Installation and defaults
 

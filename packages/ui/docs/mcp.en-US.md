@@ -1,6 +1,6 @@
 # MCP setup
 
-**Setup preview.** The public Maple MCP endpoint is being prepared. The steps, tool names and parameters below describe the intended interface and will be checked against the deployed service. Once deployed, use the Maple Vue endpoint `https://maple.show/vue/mcp` and select **Streamable HTTP**. Until then, see the [English documentation index](/llms.en-US.txt) and [mobile business scenarios](/en-US/showcasePractices/).
+**Setup preview.** The public Maple MCP endpoint is being prepared. The steps, tool names and parameters below describe the intended interface and will be checked against the deployed service. Once deployed, use the Maple Vue endpoint `https://maple.show/vue/mcp` and select **Streamable HTTP**. Until then, see the [English documentation index](/llms.en-US.txt) and [mobile business scenarios](/en-US/practices/).
 
 ## Configure your client
 
@@ -45,7 +45,7 @@ Ask your assistant to read the exact installed version of `@maple-design/ui-vue`
 
 Pass the same `version` and `locale` to all lookup tools. The default locale is `zh-CN`; pass `en-US` for English. Results identify the snapshot version. Website links open the current documentation site.
 
-Practice tools use authored pages in the requested release and language. Pass `locale: "en-US"` for the six English business scenarios in releases that include them. See [AI quick start](/en-US/ai/) for project instructions.
+Practice tools use authored pages in the requested release and language. Pass `locale: "en-US"` for the six English business scenarios in releases that include them. See [AI quick start](/en-US/guide/ai/) for project instructions.
 
 ## Verify the connection and version
 

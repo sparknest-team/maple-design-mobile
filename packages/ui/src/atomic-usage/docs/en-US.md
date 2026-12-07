@@ -1,6 +1,6 @@
 # Common Utilities
 
-Daily class cheat sheet. Setup and theme tokens: [Atomic CSS](/en-US/atomic-css/).
+Daily class cheat sheet. Setup and theme tokens: [Atomic CSS](/en-US/guide/style/atomic-css/).
 
 - Always use the `mp-` prefix; no unprefixed aliases
 - Numeric spacing / size: `1 = 1px`, e.g. `mp-p-8` is 8px, `mp-h-40` is 40px
@@ -91,7 +91,7 @@ Theme color classes set only the matching property. Pair border color with a wid
 | Text | `mp-text-primary` `mp-text-success` `mp-text-white` |
 | Border color | `mp-border-primary` `mp-border-danger` |
 
-Semantic levels (`mp-text-1`, `mp-fill-2`, `mp-color-border-2`, `mp-bg-1`) live on [Color](/en-US/color/). Palette scales: [Palette](/en-US/palette/).
+Semantic levels (`mp-text-1`, `mp-fill-2`, `mp-color-border-2`, `mp-bg-1`) live on [Color](/en-US/guide/style/color/). Palette scales: [Palette](/en-US/guide/style/palette/).
 
 ```html
 <!-- playground-ignore -->
@@ -128,10 +128,10 @@ Do not interpolate class names such as `mp-bg-${status}`; Uno / TW only scans co
 
 | Topic | Where |
 | --- | --- |
-| Elevation / shadow | [Elevation](/en-US/style/); `mp-shadow-*` is blocked |
-| Semantic color levels | [Color](/en-US/color/) |
-| Palette scales | [Palette](/en-US/palette/) |
-| Install / config | [Atomic CSS](/en-US/atomic-css/) |
+| Elevation / shadow | [Elevation](/en-US/guide/style/); `mp-shadow-*` is blocked |
+| Semantic color levels | [Color](/en-US/guide/style/color/) |
+| Palette scales | [Palette](/en-US/guide/style/palette/) |
+| Install / config | [Atomic CSS](/en-US/guide/style/atomic-css/) |
 
 ## Basic examples
 

@@ -68,7 +68,7 @@ import { FloatingPanel, type FloatingPanelProps, type FloatingPanelInstance } fr
 
 ## CSS Variables
 
-The following CSS variables support customization with [ThemeProvider](/en-US/theme-provider/).
+The following CSS variables support customization with [ThemeProvider](/en-US/components/theme-provider/).
 
 <!-- component-css-variables:start -->
 

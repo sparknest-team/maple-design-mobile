@@ -204,7 +204,7 @@ function reset() {
 
 function href(page, query = {}) {
   const prefix = typeof window === 'undefined' ? '' : (window.location.pathname.match(/^(.*?)\/en-US\//)?.[1] ?? '')
-  const path = prefix + '/en-US/practice' + page[0].toUpperCase() + page.slice(1) + '/'
+  const path = prefix + '/en-US/practices/' + page + '/'
   const search = new URLSearchParams(query).toString()
   return path + (search ? '?' + search : '')
 }

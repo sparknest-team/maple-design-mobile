@@ -11,7 +11,7 @@ const router = useRouter()
   <Layout>
     <template #default>
       <main id="main-content" class="maple-landing" tabindex="-1">
-        <MapleLanding :language="lang" :companion-href="lang === 'en-US' ? 'https://cedar.show/en/' : undefined" @start="router.push('/' + lang + '/quickstart/')" />
+        <MapleLanding :language="lang" :companion-href="'https://cedar.show/vue/' + lang + '/'" @start="router.push('/' + lang + '/guide/quickstart/')" />
       </main>
     </template>
   </Layout>
