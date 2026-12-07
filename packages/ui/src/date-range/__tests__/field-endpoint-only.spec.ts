@@ -85,7 +85,12 @@ for (const editMode of ['direct', 'popup'] as const) {
               await owner.findAll('.mp-date-range-picker__summary')[1].trigger('click')
               await flushPromises()
             }
-            expect(owner.get('.mp-temporal-current__value').text()).toBe(values[endpoint])
+            const summary = owner.get('.mp-date-range-picker__summary[aria-pressed="true"]')
+            const displayed = [summary.get('.mp-date-range-picker__summary-date').text()]
+            if (showTime) {
+              displayed.push(summary.get('.mp-date-range-picker__summary-time').text())
+            }
+            expect(displayed.join(' ')).toBe(values[endpoint])
             if (interactiveMode === 'page') {
               const calendar = owner.findComponent(CalendarContent)
               expect(calendar.props('rangeEndpoint')).toBe(endpoint)

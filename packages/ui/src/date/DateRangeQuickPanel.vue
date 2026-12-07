@@ -3,15 +3,15 @@
     <Button
       v-for="(item, index) in quick.items.value"
       :key="index"
-      variant="text"
-      status="primary"
+      variant="tonal"
+      size="xs"
       :class="n('item')"
       :disabled="quick.disabled(item)"
       @mouseenter="quick.preview(item)"
       @mouseleave="quick.preview()"
       @focus="quick.preview(item)"
       @blur="quick.preview()"
-      @click="quick.choose(index)"
+      @click="quick.choose(index) && emit('choose')"
       ><template v-if="typeof item.label === 'function'"><component :is="item.label" /></template
       ><template v-else>{{ item.label }}</template></Button
     >
@@ -30,5 +30,6 @@ const Button = ButtonComponent as WithNativeListeners<
 
 defineOptions({ name: createNamespace('date-range-quick-panel').name })
 const { n } = createNamespace('date-range-quick-panel')
+const emit = defineEmits<{ choose: [] }>()
 const quick = useRangeQuickPanel()
 </script>

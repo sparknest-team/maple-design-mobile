@@ -80,6 +80,15 @@ describe('date field panel event chain', () => {
       expect(wrapper.emitted('select')).toHaveLength(1)
       expect(wrapper.emitted('update:modelValue')).toBeUndefined()
       expect(wrapper.emitted('change')).toBeUndefined()
+      expect(wrapper.find('.mp-date-range-quick-panel').exists()).toBe(false)
+      expect(wrapper.emitted('update:pickerValue')?.at(-1)).toEqual([range ? ['2025-02-15', '2025-03-15'] : value])
+      await wrapper
+        .findAll('button')
+        .find((button) => button.text() === '确认')!
+        .trigger('click')
+      await nextTick()
+      expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([value])
+      expect(wrapper.emitted('update:open')?.at(-1)).toEqual([false])
     })
   }
 })

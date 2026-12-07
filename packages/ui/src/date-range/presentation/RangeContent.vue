@@ -15,21 +15,20 @@
       v-if="singleEndpoint"
       :class="n('summaries')"
       :button-class="n('summary')"
-      :label-class="n('summary-label')"
-      :labels="[translate('timeRangeStart'), translate('timeRangeEnd')]"
+      :labels="summaryLabels"
       :active-index="activeIndex"
       :locked="disabledParts()"
       @activate="selectEndpoint"
     >
       <template #default="{ index }">
         <span :class="n('summary-date')">{{ summaryDisplays[index].date }}</span>
-        <span v-if="showTime && summaryDisplays[index].time" :class="n('summary-time')">{{
-          ' ' + summaryDisplays[index].time
-        }}</span>
+      </template>
+      <template v-if="showTime" #detail="{ index }">
+        <span v-if="summaryDisplays[index].time" :class="n('summary-time')">{{ summaryDisplays[index].time }}</span>
       </template>
     </RangeEndpointSwitch>
 
-    <DateRangeQuickPanel v-if="quick?.open.value" />
+    <DateRangeQuickPanel v-if="quick?.open.value" @choose="focusKind = 'date'" />
     <div
       v-if="!quick?.open.value && focusKind === 'date'"
       :class="classes(n('date-content'), [showTime && !byPart, n('date-content--with-time')])"
@@ -137,17 +136,21 @@
     </div>
 
     <TemporalCurrent
-      v-if="!quick?.open.value"
+      v-if="showTime"
       prefix="date-range-picker"
-      inline-time
-      :label="summaryLabels[activeIndex]"
-      :short-label="shortLabels[activeIndex]"
-      :date="summaryDisplays[activeIndex].date"
-      :time="summaryDisplays[activeIndex].time"
-      :show-time="showTime"
+      toggle-only
+      show-time
       :view="focusKind"
       @update:view="selectView"
-    />
+    >
+      <DateQuickButton
+        v-if="quick?.enabled.value"
+        :open="quick.open.value"
+        :disabled="quick.blocked.value"
+        @click="quick.toggle"
+      />
+      <p v-if="orderError" class="mp-date-panel__order-error" role="alert">{{ orderError }}</p>
+    </TemporalCurrent>
     <div v-if="$slots.actions" :class="n('actions')"><slot name="actions" /></div>
   </div>
 </template>
@@ -162,6 +165,7 @@ import PairedTimeWheel from '../../_components/temporal-panel/PairedTimeWheel.vu
 import TemporalCurrent from '../../_components/picker-field/TemporalCurrent.vue'
 import { navigateTemporalColumns } from '../../_utils/temporal-keyboard'
 import { dateWheelFieldIndexes, mergeDateWheelFields } from '../../date/date-wheel-fields'
+import DateQuickButton from '../../date/DateQuickButton.vue'
 import DateRangeQuickPanel from '../../date/DateRangeQuickPanel.vue'
 import {
   buildDateOrDateTimeColumns,
@@ -181,7 +185,6 @@ import { useQuickTime } from '../../date/quick-time'
 import { useRangeQuickPanel } from '../../date/range-quick-selection'
 import type { DisabledTime } from '../../date/time-constraints'
 import { dateWheelOptions } from '../../date/wheel-options'
-import { usePickerRangeLabels } from '../../_components/picker-field/range-labels'
 import { injectLocaleProvider } from '../../locale-provider/provide'
 import { dateText as t } from '../../locale/date-text'
 import MpPicker from '../../picker/base'
@@ -200,11 +203,13 @@ export default defineComponent({
     CalendarContent,
     CalendarViewport,
     TemporalCurrent,
+    DateQuickButton,
     DateRangeQuickPanel,
   },
   props: {
     ...props,
     calendarLocale: String,
+    orderError: String,
     currentDate: String,
     rangeDisabledTime: Array as PropType<DisabledTime[]>,
     rangeDisabledDate: Array as PropType<((value: string) => boolean)[]>,
@@ -485,7 +490,6 @@ export default defineComponent({
       calendar,
       summaryDisplays,
       summaryLabels,
-      shortLabels: usePickerRangeLabels(() => 'time'),
       resolvedPresentation,
       calendarValues,
       currentDisabledDate,

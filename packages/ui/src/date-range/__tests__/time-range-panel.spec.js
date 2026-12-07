@@ -17,9 +17,9 @@ for (const useSeconds of [false, true]) {
         modelValue: [`2026-10-20 09:30${suffix}`, `2026-10-25 18:00${suffix}`],
       },
     })
-    expect(wrapper.findAll('.mp-date-range-picker__summary-label').map((label) => label.text())).toEqual([
-      '开始时间',
-      '结束时间',
+    expect(wrapper.findAll('.mp-date-range-picker__summary small').map((line) => line.text())).toEqual([
+      `09:30${suffix}`,
+      `18:00${suffix}`,
     ])
     const quick = wrapper.get('.mp-date-range-picker__quick-time').getComponent(Picker)
     expect(quick.props('columns')).toHaveLength(1)
@@ -205,7 +205,7 @@ it('moves an earlier end time to the start on the same day and follows the edite
     await wrapper.vm.$nextTick()
     const ordered = ['2026-10-20 08:45:00', '2026-10-20 09:30:00']
     expect(wrapper.emitted('select').at(-1)[0]).toEqual(ordered)
-    expect(wrapper.get('.mp-date-range-picker__current-label').text()).toBe('开始时间')
+    expect(wrapper.get('.mp-date-range-picker__current').text()).toBe('选择日期')
     expect(wrapper.find('[role=alert]').exists()).toBe(false)
     await wrapper.get('.mp-date-panel-actions .mp-button:last-child').trigger('click')
     expect(wrapper.emitted('update:modelValue').at(-1)[0]).toEqual(ordered)

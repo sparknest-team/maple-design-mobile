@@ -11,6 +11,9 @@ it('switches between editing one endpoint and both time lists without committing
   })
   try {
     const columns = () => panel.findAll('[role=listbox]')
+    const headers = panel.findAll('.mp-time-range-picker__endpoint')
+    expect(headers.map((button) => button.text())).toEqual(['09:10:20', '18:30:40'])
+    expect(headers.map((button) => button.attributes('aria-description'))).toEqual(['开始时间', '结束时间'])
     expect(columns()).toHaveLength(3)
     await panel.findAll('.mp-time-range-picker__endpoint')[1].trigger('click')
     expect(panel.findAll('.mp-time-range-picker__endpoint')[1].attributes('aria-pressed')).toBe('true')

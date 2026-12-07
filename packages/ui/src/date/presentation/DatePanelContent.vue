@@ -38,6 +38,7 @@
     :is="rangeRenderer"
     v-else-if="rendersRangeContent"
     v-bind="{ ...$attrs, ...bindings }"
+    :order-error="inlineOrderError"
     :model-value="rangeValue"
     @update:model-value="select"
     @update:picker-value="navigate"
@@ -53,9 +54,13 @@
   >
     <template v-for="(_, name) in $slots" #[name]="scope"><slot :name="name" v-bind="scope || {}" /></template>
   </CalendarContent>
+  <p v-if="orderError && !inlineOrderError && !feedbackHosted" class="mp-date-panel__order-error" role="alert">
+    {{ orderError }}
+  </p>
 </template>
 <script setup lang="ts">
 import { computed, shallowRef, useSlots, watch } from 'vue'
+import { useEditorFeedback } from '../../_components/field-presentation/editor-actions'
 import type { DatePickerField, TimePickerField } from '../../_components/picker-field/fields'
 import {
   provideRangeDisabledParts,
@@ -79,13 +84,17 @@ import CalendarContent from './CalendarContent.vue'
 import CalendarViewport from './CalendarViewport.vue'
 
 defineOptions({ name: createNamespace('date-panel-content').name, inheritAttrs: false })
-const props = defineProps<DatePanelContentProps>()
+const props = defineProps<DatePanelContentProps & { orderError?: string }>()
 const quick = useRangeQuickPanel()
 const rangeRenderer = useRangeRenderer()
 const period = computed(() =>
   props.options.type === 'week' || props.options.type === 'quarter' ? props.options.type : undefined,
 )
 const rendersRangeContent = computed(() => !period.value && props.range && !props.options.range && rangeRenderer)
+const feedbackHosted = useEditorFeedback(() => props.orderError)
+const inlineOrderError = computed(() =>
+  !feedbackHosted && rendersRangeContent.value && props.options.showTime ? props.orderError : undefined,
+)
 const { n } = createNamespace('date-picker')
 const slots = useSlots()
 const forwardedSlots = computed(() => Object.keys(slots).filter((name) => name !== 'actions'))

@@ -49,7 +49,15 @@ for (const [Field, Panel, props, selector, count] of cases.slice(0, 4)) {
     cases.push([
       Field,
       Panel,
-      { ...props, timeFields: ['hour', 'minute'], format: 'YYYY-MM-DD HH:mm', valueFormat: 'YYYY-MM-DD HH:mm' },
+      {
+        ...props,
+        modelValue: Array.isArray(props.modelValue)
+          ? props.modelValue.map((value) => value.slice(0, 16))
+          : props.modelValue.slice(0, 16),
+        timeFields: ['hour', 'minute'],
+        format: 'YYYY-MM-DD HH:mm',
+        valueFormat: 'YYYY-MM-DD HH:mm',
+      },
       selector,
       count,
     ])
@@ -83,9 +91,9 @@ for (const [Field, Panel, props, selector] of cases) {
           await summary.trigger('click')
           expect(wrapper.findAllComponents(Picker)).toHaveLength(initialPickers)
           expect(wrapper.emitted('update:modelValue')).toBeUndefined()
-          const labels = summary.findAll('[class$="__summary-label"]')
+          const labels = summary.findAll('[class$="__summary-date"]')
           expect(labels).toHaveLength(2)
-          expect(labels.map((label) => label.text())).toEqual(['开始时间', '结束时间'])
+          expect(labels.map((label) => label.text())).toEqual(props.modelValue.map((value) => value.split(' ')[0]))
           expect(labels.every((label) => label.isVisible())).toBe(true)
         }
         expect(wrapper.find('[class$="__group-labels"], [class$="__time-labels"]').exists()).toBe(false)

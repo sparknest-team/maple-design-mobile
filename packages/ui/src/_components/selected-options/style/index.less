@@ -213,6 +213,11 @@
   &--mobile {
     width: 100%;
     font-size: var(--mp-selection-editor-touch-font-size);
+    .mp-selected-options__options > .mp-input,
+    > .mp-input {
+      width: calc(100% - 2 * var(--mp-field-presentation-padding));
+      margin-inline: var(--mp-field-presentation-padding);
+    }
     .mp-selected-options__summary {
       background: inherit;
       padding-inline: 0;

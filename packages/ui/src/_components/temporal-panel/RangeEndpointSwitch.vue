@@ -6,11 +6,12 @@
       type="button"
       :class="buttonClass"
       :disabled="disabled || locked?.[index]"
+      :aria-description="label"
       :aria-pressed="activeIndex === index"
       @click="$emit('activate', index)"
     >
-      <span :class="labelClass">{{ label }}</span>
-      <small><slot :index="index" /></small>
+      <span><slot :index="index" /></span>
+      <small v-if="$slots.detail"><slot name="detail" :index="index" /></small>
     </button>
   </div>
 </template>
@@ -21,7 +22,6 @@ defineProps<{
   disabled?: boolean
   locked?: readonly boolean[]
   buttonClass?: string
-  labelClass?: string
 }>()
 defineEmits<{ activate: [index: number] }>()
 </script>
