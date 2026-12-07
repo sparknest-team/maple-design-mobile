@@ -779,6 +779,15 @@ Give your assistant the official llms.txt index, target platform, installed vers
 
 [LLM documentation](llms/en-US/llms.md) · [Cedar](https://cedar.show/en/) · [Maple](en-US)
 
+## Add Maple guidance to your project’s AGENTS.md
+
+```md
+For mobile pages built with @maple-design/ui-vue, find the relevant business scenario in https://maple.show/llms.en-US.txt and check component APIs against the installed version.
+For drafts, filtered lists, archiving or error recovery, follow the official workflow and test success, failure and recovery.
+```
+
+[Browse the six mobile business scenarios](llms/en-US/showcasePractices.md)
+
 ---
 
 Document: llms/en-US/alert.md
@@ -8885,7 +8894,10 @@ const axis = ref('variant')
 const selected = ref()
 const styles = ['filled', 'outline', 'standard']
 const sizes = ['xs', 'sm', 'md', 'lg', 'xl']
-const axes = [{ label: 'Style', value: 'variant' }, { label: 'Size', value: 'size' }]
+const axes = [
+  { label: 'Style', value: 'variant' },
+  { label: 'Size', value: 'size' },
+]
 const regions = [{ label: 'East China', value: 'east', children: [{ label: 'Shanghai', value: 'shanghai' }] }]
 </script>
 
@@ -8894,7 +8906,9 @@ const regions = [{ label: 'East China', value: 'east', children: [{ label: 'Shan
     <mp-radio-group v-model="axis" :options="axes" aria-label="Compare field settings" />
     <div class="demo-config-comparison">
       <section v-for="sample in axis === 'variant' ? styles : sizes" :key="sample">
-        <p><code>{{ axis }}={{ sample }}</code></p>
+        <p>
+          <code>{{ axis }}={{ sample }}</code>
+        </p>
         <mp-cascader v-model="selected" :options="regions" v-bind="{ [axis]: sample }" placeholder="Select a region" />
       </section>
     </div>
@@ -36704,11 +36718,60 @@ Document: llms/en-US/mcp.md
 
 <!-- Source: docs/mcp.en-US.md; locale: en-US; page: /en-US/mcp -->
 
-# MCP setup and troubleshooting
+# MCP setup
 
-An official public MCP service is not available yet. Use the LLM documentation index today. Published service addresses, client configuration, version matching and troubleshooting will be documented here when available.
+**Setup preview.** The public Maple MCP endpoint is being prepared. The steps, tool names and parameters below describe the intended interface and will be checked against the deployed service. Once the URL is published, replace `<MAPLE_MCP_URL>` with it and select **Streamable HTTP**. Until then, see the [English documentation index](llms.en-US.txt) and [mobile business scenarios](llms/en-US/showcasePractices.md).
 
-[LLM documentation](llms/en-US/llms.md) · [Cedar](https://cedar.show/en/) · [Maple](en-US)
+## Configure your client
+
+**Cursor** uses the project's `.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "maple-vue": { "url": "<MAPLE_MCP_URL>" }
+  }
+}
+```
+
+**VS Code** uses the project's `.vscode/mcp.json`:
+
+```json
+{
+  "servers": {
+    "maple-vue": { "type": "http", "url": "<MAPLE_MCP_URL>" }
+  }
+}
+```
+
+Other remote MCP clients can use the same URL. Enable the server and call `list_versions` to see which releases are available.
+
+## Query your project's version
+
+Ask your assistant to read the exact installed version of `@maple-design/ui-vue` from the consuming project or its lockfile. The remote server receives that value in the `version` argument. For example:
+
+> Use Maple Vue MCP to read the English Select documentation for my installed version. Fetch the multiple-selection demo referenced on that page and return the Vue source and version.
+
+## Find components and business examples
+
+| Tool | Purpose |
+| --- | --- |
+| `list_versions` | List releases synced to the website |
+| `search_practices` | Find official business practices by scenario or keyword; omit the query to list them |
+| `get_practice` | Read the workflow, routes, Vue entry and its local dependency sources |
+| `search_components` | Find component ids by name or documentation keyword |
+| `get_component` | Read the component Markdown, API tables and demo references |
+| `get_demo` | Read the complete Vue source using the page's exact `src` |
+
+Pass the same `version` and `locale` to all lookup tools. The default locale is `zh-CN`; pass `en-US` for English. Results identify the snapshot version. Website links open the current documentation site.
+
+Practice tools use authored pages in the requested release and language. Pass `locale: "en-US"` for the six English business scenarios in releases that include them. See [AI quick start](llms/en-US/ai.md) for project instructions.
+
+## Verify the connection and version
+
+- **No tools or an HTML response**: Check that the client uses remote HTTP and replace the placeholder with the published endpoint. A connected client lists the six tools above.
+- **Unavailable version**: Call `list_versions`. A missing snapshot returns an error.
+- **A recently edited demo still shows old code**: Query the new release after publication and sync.
 
 ---
 
@@ -42932,194 +42995,459 @@ Document: llms/en-US/practiceCard.md
 
 <!-- Source: docs/practiceCard.en-US.md; locale: en-US; page: /en-US/practiceCard -->
 
-# 项目卡片页
+# Project cards
 
-收藏、组合筛选、项目计划和快速编辑。
+Browse projects as cards when the project name, owner and delivery status matter more than a dense table.
 
-## 完整业务体验
+## Try the workflow
 
-收藏项目，勾选“仅看收藏”并查询；进入完整详情后修改负责人或执行计划，再返回卡片或列表核对结果。
+Favorite a project, select Favorites only and run the search. Open the project details, change its owner or complete a task, then return to the cards to check the change.
 
-Example source: docs/practices-examples/card/basic.vue
+Example source: docs/practices-examples/card/basic.en-US.vue
 
 ```vue
 <script setup>
-import { computed, ref } from 'vue'
-import { projectError, usePracticeData } from '../shared/usePracticeData.js'
-import { usePracticeNavigation } from '../shared/usePracticeNavigation.js'
+import { ref, computed, reactive, toRef, watch, onMounted } from 'vue'
+import {
+  Button as MpButton,
+  Card as MpCard,
+  Cell as MpCell,
+  Checkbox as MpCheckbox,
+  Date as MpDate,
+  Dialog as MpDialog,
+  Empty as MpEmpty,
+  Form as MpForm,
+  FormItem as MpFormItem,
+  Grid as MpGrid,
+  GridItem as MpGridItem,
+  Input as MpInput,
+  InputNumber as MpInputNumber,
+  LocaleProvider as MpLocaleProvider,
+  PageHeader as MpPageHeader,
+  Progress as MpProgress,
+  Select as MpSelect,
+  Space as MpSpace,
+  Tag as MpTag,
+  Textarea as MpTextarea,
+} from '@maple-design/ui-vue'
+import '@maple-design/ui-vue/style'
 
-const data = usePracticeData()
-const {
-  workspace,
-  rows,
-  projects,
-  favorites,
-  activity,
-  savedDraft,
-  latest,
-  query,
-  applied,
-  current,
-  selected,
-  notice,
-  statusOptions,
-  categories,
-  categoryOptions,
-  priorities,
-  filtered,
-  pageRows,
-  done,
-  budget,
-  overdue,
-  active,
-  detailOpen,
-  createOpen,
-  archiveOpen,
-  editingKey,
-  draft,
-  fresh,
-  search,
-  clear,
-  show,
-  finish,
-  finishSelected,
-  startCreate,
-  startEdit,
-  create,
-  requestArchive,
-  confirmArchive,
-  restore,
-  favorite,
-  reset,
-  exportCsv,
-} = data
-const { route, go, href } = usePracticeNavigation()
-const required = [(value) => !!value?.trim() || '此项不能为空']
-const money = (value) => Number(value).toLocaleString('zh-CN', { maximumFractionDigits: 2 })
+const day = (offset) => {
+  const date = new Date()
+  date.setDate(date.getDate() + offset)
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+}
+
+const clone = (value) => JSON.parse(JSON.stringify(value))
+
+function initialProjects() {
+  return [
+    ['Service portal upgrade', 'Product team', 'Engineering', 48000, 3, 5, 'High'],
+    ['Brand refresh', 'Design team', 'Design', 26000, 0, 12, 'Normal'],
+    ['Equipment inspection', 'Operations team', 'Operations', 18000, 2, -1, 'High'],
+    ['Mobile usability review', 'Engineering team', 'Engineering', 12000, 4, -2, 'Normal'],
+    ['Design asset inventory', 'Design team', 'Design', 8000, 3, 8, 'Normal'],
+    ['Quarterly service review', 'Operations team', 'Operations', 6000, 0, 15, 'Normal'],
+  ].map(([name, owner, category, budget, completed, due, priority], index) => ({
+    key: `P-${1001 + index}`,
+    name,
+    owner,
+    category,
+    budget,
+    priority,
+    description: `${name} covers requirements, delivery and acceptance. Follow the checklist and record progress in the activity log.`,
+    startDate: day(-8),
+    dueDate: day(due),
+    archived: false,
+    tasks: ['Requirements', 'Planning', 'Delivery', 'Acceptance'].map((title, i) => ({
+      key: `task-${i}`,
+      title,
+      done: i < completed,
+    })),
+    progress: completed * 25,
+    status: completed === 4 ? 'Completed' : completed ? 'In progress' : 'Not started',
+  }))
+}
+
+function projectError(project) {
+  if (!project.name?.trim() || !project.owner?.trim()) return 'Enter a project name and an owner.'
+  if (!Number.isFinite(Number(project.budget)) || Number(project.budget) < 0)
+    return 'Budget must be a non-negative amount.'
+  if (project.startDate && project.dueDate && project.startDate > project.dueDate)
+    return 'The due date cannot precede the start date.'
+  return ''
+}
+
+const storageKey = 'maple-english-practices-v1'
+
+const sample = reactive({
+  rows: initialProjects(),
+  favorites: [],
+  activity: [],
+  savedDraft: null,
+  latest: null,
+})
+
+onMounted(() => {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(storageKey))
+    if (Array.isArray(saved?.rows) && Array.isArray(saved.activity) && Array.isArray(saved.favorites)) {
+      Object.assign(sample, saved)
+    }
+  } catch {
+    /* The demo also works with in-memory data. */
+  }
+  watch(
+    sample,
+    () => {
+      try {
+        sessionStorage.setItem(storageKey, JSON.stringify(sample))
+      } catch {
+        /* Continue in memory if storage is unavailable. */
+      }
+    },
+    { flush: 'sync' },
+  )
+})
+
+const rows = toRef(sample, 'rows')
+
+const favorites = toRef(sample, 'favorites')
+
+const activity = toRef(sample, 'activity')
+
+const latest = toRef(sample, 'latest')
+
+function record(project, text) {
+  activity.value.unshift({
+    key: `event-${Date.now()}-${activity.value.length}`,
+    project,
+    text,
+    at: new Date().toISOString(),
+  })
+  activity.value = activity.value.slice(0, 100)
+}
+
+function saveProject(payload, id) {
+  if (projectError(payload)) return null
+  const fields = {
+    name: payload.name.trim(),
+    owner: payload.owner.trim(),
+    category: payload.category,
+    budget: Number(payload.budget),
+    description: payload.description || '',
+    priority: payload.priority || 'Normal',
+    startDate: payload.startDate || '',
+    dueDate: payload.dueDate || '',
+  }
+  let row = rows.value.find((item) => item.key === id)
+  if (id && !row) return null
+  if (row) {
+    Object.assign(row, fields)
+    record(row.key, `Updated project: ${row.name}`)
+  } else {
+    row = {
+      ...fields,
+      key: `P-${Math.max(1006, ...rows.value.map((item) => Number(item.key.slice(2)))) + 1}`,
+      status: 'Not started',
+      progress: 0,
+      archived: false,
+      tasks: ['Requirements', 'Planning', 'Delivery', 'Acceptance'].map((title, i) => ({
+        key: `task-${i}`,
+        title,
+        done: false,
+      })),
+    }
+    rows.value.unshift(row)
+    latest.value = row.key
+    record(row.key, `Created project: ${row.name}`)
+  }
+  return row
+}
+
+function setArchived(ids, archived = true) {
+  rows.value
+    .filter((row) => ids.includes(row.key))
+    .forEach((row) => {
+      row.archived = archived
+      record(row.key, `${archived ? 'Archived' : 'Restored'} project: ${row.name}`)
+    })
+}
+
+function toggleFavorite(row) {
+  favorites.value = favorites.value.includes(row.key)
+    ? favorites.value.filter((id) => id !== row.key)
+    : [...favorites.value, row.key]
+}
+
+const query = ref({
+  keyword: '',
+  status: 'All',
+  category: 'All',
+  archived: false,
+  favorites: false,
+})
+
+const applied = ref({ ...query.value })
+
+const current = ref(1)
+
+const selected = ref([])
+
+const notice = ref("Pages share this tab's data, including after a refresh.")
+
+const statusOptions = ['All', 'Not started', 'In progress', 'Completed'].map((value) => ({
+  value,
+  label: value,
+}))
+
+const categories = ['Engineering', 'Design', 'Operations'].map((value) => ({
+  value,
+  label: value,
+}))
+
+const categoryOptions = [{ value: 'All', label: 'All categories' }, ...categories]
+
+const priorities = ['Normal', 'High', 'Urgent'].map((value) => ({
+  value,
+  label: value,
+}))
+
+const filtered = computed(() =>
+  rows.value.filter(
+    (row) =>
+      Boolean(row.archived) === applied.value.archived &&
+      (!applied.value.keyword ||
+        `${row.key} ${row.name} ${row.owner} ${row.category}`
+          .toLowerCase()
+          .includes(applied.value.keyword.toLowerCase())) &&
+      (applied.value.status === 'All' || row.status === applied.value.status) &&
+      (applied.value.category === 'All' || row.category === applied.value.category) &&
+      (!applied.value.favorites || favorites.value.includes(row.key)),
+  ),
+)
+
+const createOpen = ref(false)
+
+const editingKey = ref(null)
+
+const fresh = () => ({
+  name: '',
+  owner: '',
+  category: 'Engineering',
+  priority: 'Normal',
+  budget: 0,
+  startDate: day(0),
+  dueDate: day(7),
+  description: '',
+})
+
+const draft = ref(fresh())
+
+function search() {
+  applied.value = { ...query.value, keyword: query.value.keyword.trim() }
+  current.value = 1
+  selected.value = []
+  notice.value = `Matching projects: ${filtered.value.length}.`
+}
+
+function clear() {
+  query.value = {
+    keyword: '',
+    status: 'All',
+    category: 'All',
+    archived: false,
+    favorites: false,
+  }
+  search()
+}
+
+function startCreate() {
+  editingKey.value = null
+  draft.value = fresh()
+  createOpen.value = true
+}
+
+function startEdit(row) {
+  editingKey.value = row.key
+  draft.value = clone(row)
+  createOpen.value = true
+}
+
+function create({ errors } = {}) {
+  if (errors || projectError(draft.value)) {
+    notice.value = errors ? 'Check the required fields.' : projectError(draft.value)
+    return null
+  }
+  const row = saveProject(draft.value, editingKey.value)
+  if (!row) return null
+  const editing = Boolean(editingKey.value)
+  createOpen.value = false
+  clear()
+  notice.value = `${editing ? 'Saved' : 'Created'} ${row.name}.`
+  return row
+}
+
+function restore(row) {
+  setArchived([row.key], false)
+  notice.value = `Restored ${row.name}.`
+}
+
+function favorite(row) {
+  toggleFavorite(row)
+  notice.value = `Favorites ${favorites.value.length} projects.`
+}
+
+function href(page, query = {}) {
+  const prefix = typeof window === 'undefined' ? '' : (window.location.pathname.match(/^(.*?)\/en-US\//)?.[1] ?? '')
+  const path = prefix + '/en-US/practice' + page[0].toUpperCase() + page.slice(1) + '/'
+  const search = new URLSearchParams(query).toString()
+  return path + (search ? '?' + search : '')
+}
+
+function go(page, query) {
+  window.location.assign(href(page, query))
+}
+
+const required = [(value) => !!value?.trim() || 'This field is required.']
+
+const money = (value) => Number(value).toLocaleString('en-US', { maximumFractionDigits: 2 })
 </script>
 <template>
-  <mp-space class="practice-page" direction="column" block size="lg"
-    ><mp-page-header title="项目协作空间" subtitle="按业务类型发现项目，收藏与编辑在列表同步" :show-back="false"
-      ><template #extra
-        ><mp-space wrap><mp-button status="primary" @click="startCreate">快速新建</mp-button></mp-space></template
-      ></mp-page-header
-    ><mp-space wrap size="sm"
-      ><mp-button @click="go('dashboard')">工作台</mp-button><mp-button @click="go('list')">项目列表</mp-button
-      ><mp-button @click="go('card')">卡片视图</mp-button
-      ><mp-button status="primary" @click="go('form')">创建申请</mp-button></mp-space
-    ><mp-cell>本地演示工作区 · 各页面共享数据，刷新保留本次会话。归档可恢复，重置会还原整个工作区。</mp-cell
-    ><mp-card title="项目筛选"
-      ><mp-form :model="query" layout="vertical" @submit="search"
-        ><mp-grid :cols="{ xs: 1, md: 3 }" :col-gap="16" :row-gap="8"
-          ><mp-grid-item
-            ><mp-form-item label="关键词"
-              ><mp-input
-                v-model="query.keyword"
-                placeholder="项目、编号、负责人或类型"
-                edit-mode="direct"
-                clearable /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="项目状态"
-              ><mp-select
-                v-model="query.status"
-                :options="statusOptions"
-                edit-mode="popup" /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="业务类型"
-              ><mp-select
-                v-model="query.category"
-                :options="categoryOptions"
-                edit-mode="popup" /></mp-form-item></mp-grid-item></mp-grid
-        ><mp-space wrap
-          ><mp-checkbox v-model="query.archived" edit-mode="direct">查看已归档项目</mp-checkbox
-          ><mp-checkbox v-model="query.favorites" edit-mode="direct">仅看收藏</mp-checkbox
-          ><mp-button html-type="submit" status="primary">查询项目</mp-button
-          ><mp-button @click="clear">清空筛选</mp-button></mp-space
-        ></mp-form
-      ></mp-card
-    ><mp-cell>共 {{ filtered.length }} 个项目 · 已收藏 {{ favorites.length }} 个</mp-cell
-    ><mp-grid :cols="{ xs: 1, md: 2, xl: 3 }" :col-gap="16" :row-gap="16"
-      ><mp-grid-item v-for="row in filtered" :key="row.key"
-        ><mp-card :title="row.name" :subtitle="row.key" :description="row.owner + ' · ' + row.category"
-          ><template #title-action
-            ><mp-tag :status="row.status === '已完成' ? 'success' : 'primary'">{{ row.status }}</mp-tag></template
-          ><mp-space direction="column" block
-            ><mp-cell>{{ row.description }}</mp-cell
-            ><mp-progress :percent="row.progress" /><mp-tag
-              >截止 {{ row.dueDate || '待安排' }} · 预算 {{ money(row.budget) }} 元</mp-tag
-            ></mp-space
-          ><template #footer
-            ><mp-space wrap
-              ><mp-button status="primary" @click="go('detail', { project: row.key })">进入项目</mp-button
-              ><mp-button :aria-pressed="favorites.includes(row.key)" @click="favorite(row)">{{
-                favorites.includes(row.key) ? '取消收藏' : '收藏项目'
-              }}</mp-button
-              ><mp-button v-if="!row.archived" @click="startEdit(row)">编辑资料</mp-button
-              ><mp-button v-else @click="restore(row)">恢复项目</mp-button></mp-space
-            ></template
-          ></mp-card
-        ></mp-grid-item
-      ></mp-grid
-    ><mp-empty v-if="!filtered.length" description="暂无匹配项目，调整条件或新建项目" /><mp-cell
-      role="status"
-      aria-live="polite"
-      >{{ notice }}</mp-cell
-    ><mp-dialog
-      v-model:open="createOpen"
-      :title="editingKey ? '编辑项目资料' : '快速创建项目'"
-      :footer="false"
-      :unmount-on-close="true"
-      ><mp-form :model="draft" layout="vertical" @submit="create"
-        ><mp-grid :cols="{ xs: 1, md: 2 }" :col-gap="16" :row-gap="8"
-          ><mp-grid-item
-            ><mp-form-item label="项目名称" field="name" :rules="required" feedback
-              ><mp-input v-model="draft.name" edit-mode="direct" placeholder="项目名称" /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="负责人" field="owner" :rules="required" feedback
-              ><mp-input v-model="draft.owner" edit-mode="direct" placeholder="负责人" /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="业务类型" field="category"
-              ><mp-select
-                v-model="draft.category"
-                :options="categories"
-                edit-mode="popup" /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="优先级" field="priority"
-              ><mp-select
-                v-model="draft.priority"
-                :options="priorities"
-                edit-mode="popup" /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="开始日期" field="startDate"
-              ><mp-date
-                v-model="draft.startDate"
-                value-format="YYYY-MM-DD"
-                edit-mode="popup" /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="截止日期" field="dueDate"
-              ><mp-date
-                v-model="draft.dueDate"
-                value-format="YYYY-MM-DD"
-                edit-mode="popup" /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="项目预算（元）" field="budget"
-              ><mp-input-number
-                v-model="draft.budget"
-                :min="0"
-                :precision="2"
-                edit-mode="direct" /></mp-form-item></mp-grid-item></mp-grid
-        ><mp-form-item label="项目说明" field="description"
-          ><mp-textarea
-            v-model="draft.description"
-            edit-mode="direct"
-            placeholder="项目目标、交付物和验收要求" /></mp-form-item
-        ><mp-space wrap
-          ><mp-button html-type="submit" status="primary">{{ editingKey ? '保存项目' : '创建项目' }}</mp-button
-          ><mp-button @click="createOpen = false">取消</mp-button></mp-space
-        ><mp-cell role="status" aria-live="polite">{{ notice }}</mp-cell></mp-form
-      ></mp-dialog
-    ></mp-space
-  >
+  <mp-locale-provider locale="en-US">
+    <mp-space class="practice-page" direction="column" block size="lg"
+      ><mp-page-header
+        title="Project cards"
+        subtitle="Browse by category and manage the favorites and details shown in the project list"
+        :show-back="false"
+        ><template #extra
+          ><mp-space wrap><mp-button status="primary" @click="startCreate">Quick create</mp-button></mp-space></template
+        ></mp-page-header
+      ><mp-space wrap size="sm"
+        ><mp-button @click="go('dashboard')">Dashboard</mp-button><mp-button @click="go('list')">Project list</mp-button
+        ><mp-button @click="go('card')">Card view</mp-button
+        ><mp-button status="primary" @click="go('form')">New request</mp-button></mp-space
+      ><mp-cell
+        >Local sample workspace · Changes are shared across these pages for this tab. You can restore archived projects.
+        Reset restores the sample data.</mp-cell
+      ><mp-card title="Filter projects"
+        ><mp-form :model="query" layout="vertical" @submit="search"
+          ><mp-grid :cols="{ xs: 1, md: 3 }" :col-gap="16" :row-gap="8"
+            ><mp-grid-item
+              ><mp-form-item label="Keyword"
+                ><mp-input
+                  v-model="query.keyword"
+                  placeholder="Project name, ID, owner or category"
+                  edit-mode="direct"
+                  clearable /></mp-form-item></mp-grid-item
+            ><mp-grid-item
+              ><mp-form-item label="Project status"
+                ><mp-select
+                  v-model="query.status"
+                  :options="statusOptions"
+                  edit-mode="popup" /></mp-form-item></mp-grid-item
+            ><mp-grid-item
+              ><mp-form-item label="Category"
+                ><mp-select
+                  v-model="query.category"
+                  :options="categoryOptions"
+                  edit-mode="popup" /></mp-form-item></mp-grid-item></mp-grid
+          ><mp-space wrap
+            ><mp-checkbox v-model="query.archived" edit-mode="direct">Show archived projects</mp-checkbox
+            ><mp-checkbox v-model="query.favorites" edit-mode="direct">Favorites only</mp-checkbox
+            ><mp-button html-type="submit" status="primary">Search projects</mp-button
+            ><mp-button @click="clear">Clear filters</mp-button></mp-space
+          ></mp-form
+        ></mp-card
+      ><mp-cell>Total {{ filtered.length }} projects · Favorites {{ favorites.length }} items</mp-cell
+      ><mp-grid :cols="{ xs: 1, md: 2, xl: 3 }" :col-gap="16" :row-gap="16"
+        ><mp-grid-item v-for="row in filtered" :key="row.key"
+          ><mp-card :title="row.name" :subtitle="row.key" :description="row.owner + ' · ' + row.category"
+            ><template #title-action
+              ><mp-tag :status="row.status === 'Completed' ? 'success' : 'primary'">{{ row.status }}</mp-tag></template
+            ><mp-space direction="column" block
+              ><mp-cell>{{ row.description }}</mp-cell
+              ><mp-progress :percent="row.progress" /><mp-tag
+                >Due {{ row.dueDate || 'Unscheduled' }} · Budget {{ money(row.budget) }} CNY</mp-tag
+              ></mp-space
+            ><template #footer
+              ><mp-space wrap
+                ><mp-button status="primary" @click="go('detail', { project: row.key })">Open project</mp-button
+                ><mp-button :aria-pressed="favorites.includes(row.key)" @click="favorite(row)">{{
+                  favorites.includes(row.key) ? 'Remove from favorites' : 'Add to favorites'
+                }}</mp-button
+                ><mp-button v-if="!row.archived" @click="startEdit(row)">Edit details</mp-button
+                ><mp-button v-else @click="restore(row)">Restore project</mp-button></mp-space
+              ></template
+            ></mp-card
+          ></mp-grid-item
+        ></mp-grid
+      ><mp-empty
+        v-if="!filtered.length"
+        description="No projects match. Change the filters or create a project."
+      /><mp-cell role="status" aria-live="polite">{{ notice }}</mp-cell
+      ><mp-dialog
+        v-model:open="createOpen"
+        :title="editingKey ? 'Edit project details' : 'Create a project'"
+        :footer="false"
+        :unmount-on-close="true"
+        ><mp-form :model="draft" layout="vertical" @submit="create"
+          ><mp-grid :cols="{ xs: 1, md: 2 }" :col-gap="16" :row-gap="8"
+            ><mp-grid-item
+              ><mp-form-item label="Project name" field="name" :rules="required" feedback
+                ><mp-input
+                  v-model="draft.name"
+                  edit-mode="direct"
+                  placeholder="Project name" /></mp-form-item></mp-grid-item
+            ><mp-grid-item
+              ><mp-form-item label="Owner" field="owner" :rules="required" feedback
+                ><mp-input v-model="draft.owner" edit-mode="direct" placeholder="Owner" /></mp-form-item></mp-grid-item
+            ><mp-grid-item
+              ><mp-form-item label="Category" field="category"
+                ><mp-select
+                  v-model="draft.category"
+                  :options="categories"
+                  edit-mode="popup" /></mp-form-item></mp-grid-item
+            ><mp-grid-item
+              ><mp-form-item label="Priority" field="priority"
+                ><mp-select
+                  v-model="draft.priority"
+                  :options="priorities"
+                  edit-mode="popup" /></mp-form-item></mp-grid-item
+            ><mp-grid-item
+              ><mp-form-item label="Start date" field="startDate"
+                ><mp-date
+                  v-model="draft.startDate"
+                  value-format="YYYY-MM-DD"
+                  edit-mode="popup" /></mp-form-item></mp-grid-item
+            ><mp-grid-item
+              ><mp-form-item label="Due date" field="dueDate"
+                ><mp-date
+                  v-model="draft.dueDate"
+                  value-format="YYYY-MM-DD"
+                  edit-mode="popup" /></mp-form-item></mp-grid-item
+            ><mp-grid-item
+              ><mp-form-item label="Project budget (CNY)" field="budget"
+                ><mp-input-number
+                  v-model="draft.budget"
+                  :min="0"
+                  :precision="2"
+                  edit-mode="direct" /></mp-form-item></mp-grid-item></mp-grid
+          ><mp-form-item label="Description" field="description"
+            ><mp-textarea
+              v-model="draft.description"
+              edit-mode="direct"
+              placeholder="Goals, deliverables and acceptance criteria" /></mp-form-item
+          ><mp-space wrap
+            ><mp-button html-type="submit" status="primary">{{
+              editingKey ? 'Save project' : 'Create project'
+            }}</mp-button
+            ><mp-button @click="createOpen = false">Cancel</mp-button></mp-space
+          ><mp-cell role="status" aria-live="polite">{{ notice }}</mp-cell></mp-form
+        ></mp-dialog
+      ></mp-space
+    >
+  </mp-locale-provider>
 </template>
 <style scoped>
 .practice-page {
@@ -43138,13 +43466,11 @@ const money = (value) => Number(value).toLocaleString('zh-CN', { maximumFraction
 </style>
 ```
 
-## 移动端业务适配
+## Use the example in your app
 
-全部使用 Maple 自有组件。手机列表使用可选择的项目卡片，资料使用 Cell 展示，选择与日期使用 Popup。任务、跟进、收藏、归档和草稿在这些页面间共享，刷新保留当前浏览器会话数据。
+Copy the Vue single-file component into a project with Maple installed. It includes the component imports, styles, English text, sample records and interaction logic. The examples share data through this tab’s session storage. To connect the pages in your app, adapt the navigation paths to your routes.
 
-业务数据在 `practices-examples/shared/usePracticeData.js` 中；示例使用合成数据，不访问真实业务接口。归档可恢复，重置会还原整个工作区。
-
-参考信息组织：[Ant Design 表单页面](https://ant.design/docs/spec/research-form/) · [Arco Design Pro](https://github.com/arco-design/arco-design-pro) · [TDesign Starter](https://tdesign.tencent.com/starter)。全部界面使用本库组件组合。
+[All mobile business scenarios](llms/en-US/showcasePractices.md) · [Install Maple](llms/en-US/quickstart.md)
 
 ---
 
@@ -43152,152 +43478,331 @@ Document: llms/en-US/practiceDashboard.md
 
 <!-- Source: docs/practiceDashboard.en-US.md; locale: en-US; page: /en-US/practiceDashboard -->
 
-# 团队工作台
+# Team dashboard
 
-按类型汇总项目指标、预算、待办与最近动态。
+Review project counts, budgets and pending deliveries for one team or category.
 
-## 完整业务体验
+## Try the workflow
 
-选择业务范围，处理待办中的项目；再进入列表或详情，核对同一个项目的状态。创建、编辑、归档和跟进都会进入最近动态。
+Select a category and deliver a pending project. Check the completion rate and recent activity, then open the project details to review the updated record.
 
-Example source: docs/practices-examples/dashboard/basic.vue
+Example source: docs/practices-examples/dashboard/basic.en-US.vue
 
 ```vue
 <script setup>
-import { computed, ref } from 'vue'
-import { projectError, usePracticeData } from '../shared/usePracticeData.js'
-import { usePracticeNavigation } from '../shared/usePracticeNavigation.js'
+import { ref, computed, reactive, toRef, watch, onMounted } from 'vue'
+import {
+  Button as MpButton,
+  Card as MpCard,
+  Cell as MpCell,
+  Empty as MpEmpty,
+  Form as MpForm,
+  FormItem as MpFormItem,
+  Grid as MpGrid,
+  GridItem as MpGridItem,
+  LocaleProvider as MpLocaleProvider,
+  PageHeader as MpPageHeader,
+  Progress as MpProgress,
+  Select as MpSelect,
+  Space as MpSpace,
+  Statistic as MpStatistic,
+} from '@maple-design/ui-vue'
+import '@maple-design/ui-vue/style'
 
-const data = usePracticeData()
-const {
-  workspace,
-  rows,
-  projects,
-  favorites,
-  activity,
-  savedDraft,
-  latest,
-  query,
-  applied,
-  current,
-  selected,
-  notice,
-  statusOptions,
-  categories,
-  categoryOptions,
-  priorities,
-  filtered,
-  pageRows,
-  done,
-  budget,
-  overdue,
-  active,
-  detailOpen,
-  createOpen,
-  archiveOpen,
-  editingKey,
-  draft,
-  fresh,
-  search,
-  clear,
-  show,
-  finish,
-  finishSelected,
-  startCreate,
-  startEdit,
-  create,
-  requestArchive,
-  confirmArchive,
-  restore,
-  favorite,
-  reset,
-  exportCsv,
-} = data
-const { route, go, href } = usePracticeNavigation()
-const required = [(value) => !!value?.trim() || '此项不能为空']
-const money = (value) => Number(value).toLocaleString('zh-CN', { maximumFractionDigits: 2 })
-const category = ref('全部')
-const visible = computed(() =>
-  projects.value.filter((row) => category.value === '全部' || row.category === category.value),
+const day = (offset) => {
+  const date = new Date()
+  date.setDate(date.getDate() + offset)
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+}
+
+function initialProjects() {
+  return [
+    ['Service portal upgrade', 'Product team', 'Engineering', 48000, 3, 5, 'High'],
+    ['Brand refresh', 'Design team', 'Design', 26000, 0, 12, 'Normal'],
+    ['Equipment inspection', 'Operations team', 'Operations', 18000, 2, -1, 'High'],
+    ['Mobile usability review', 'Engineering team', 'Engineering', 12000, 4, -2, 'Normal'],
+    ['Design asset inventory', 'Design team', 'Design', 8000, 3, 8, 'Normal'],
+    ['Quarterly service review', 'Operations team', 'Operations', 6000, 0, 15, 'Normal'],
+  ].map(([name, owner, category, budget, completed, due, priority], index) => ({
+    key: `P-${1001 + index}`,
+    name,
+    owner,
+    category,
+    budget,
+    priority,
+    description: `${name} covers requirements, delivery and acceptance. Follow the checklist and record progress in the activity log.`,
+    startDate: day(-8),
+    dueDate: day(due),
+    archived: false,
+    tasks: ['Requirements', 'Planning', 'Delivery', 'Acceptance'].map((title, i) => ({
+      key: `task-${i}`,
+      title,
+      done: i < completed,
+    })),
+    progress: completed * 25,
+    status: completed === 4 ? 'Completed' : completed ? 'In progress' : 'Not started',
+  }))
+}
+
+const storageKey = 'maple-english-practices-v1'
+
+const sample = reactive({
+  rows: initialProjects(),
+  favorites: [],
+  activity: [],
+  savedDraft: null,
+  latest: null,
+})
+
+onMounted(() => {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(storageKey))
+    if (Array.isArray(saved?.rows) && Array.isArray(saved.activity) && Array.isArray(saved.favorites)) {
+      Object.assign(sample, saved)
+    }
+  } catch {
+    /* The demo also works with in-memory data. */
+  }
+  watch(
+    sample,
+    () => {
+      try {
+        sessionStorage.setItem(storageKey, JSON.stringify(sample))
+      } catch {
+        /* Continue in memory if storage is unavailable. */
+      }
+    },
+    { flush: 'sync' },
+  )
+})
+
+const rows = toRef(sample, 'rows')
+
+const favorites = toRef(sample, 'favorites')
+
+const activity = toRef(sample, 'activity')
+
+const savedDraft = toRef(sample, 'savedDraft')
+
+const latest = toRef(sample, 'latest')
+
+function record(project, text) {
+  activity.value.unshift({
+    key: `event-${Date.now()}-${activity.value.length}`,
+    project,
+    text,
+    at: new Date().toISOString(),
+  })
+  activity.value = activity.value.slice(0, 100)
+}
+
+function deliverProject(row) {
+  row.tasks.forEach((task) => {
+    task.done = true
+  })
+  row.status = 'Completed'
+  row.progress = 100
+  record(row.key, `Project delivered: ${row.name}`)
+}
+
+function resetWorkspace() {
+  rows.value = initialProjects()
+  favorites.value = []
+  savedDraft.value = null
+  latest.value = null
+  activity.value = []
+
+  record('', 'Sample workspace restored')
+}
+
+const query = ref({
+  keyword: '',
+  status: 'All',
+  category: 'All',
+  archived: false,
+  favorites: false,
+})
+
+const applied = ref({ ...query.value })
+
+const current = ref(1)
+
+const selected = ref([])
+
+const notice = ref("Pages share this tab's data, including after a refresh.")
+
+const categories = ['Engineering', 'Design', 'Operations'].map((value) => ({
+  value,
+  label: value,
+}))
+
+const categoryOptions = [{ value: 'All', label: 'All categories' }, ...categories]
+
+const projects = computed(() => rows.value.filter((row) => !row.archived))
+
+const filtered = computed(() =>
+  rows.value.filter(
+    (row) =>
+      Boolean(row.archived) === applied.value.archived &&
+      (!applied.value.keyword ||
+        `${row.key} ${row.name} ${row.owner} ${row.category}`
+          .toLowerCase()
+          .includes(applied.value.keyword.toLowerCase())) &&
+      (applied.value.status === 'All' || row.status === applied.value.status) &&
+      (applied.value.category === 'All' || row.category === applied.value.category) &&
+      (!applied.value.favorites || favorites.value.includes(row.key)),
+  ),
 )
-const completed = computed(() => visible.value.filter((row) => row.status === '已完成').length)
+
+const activeKey = ref(null)
+
+const detailOpen = ref(false)
+
+const createOpen = ref(false)
+
+function search() {
+  applied.value = { ...query.value, keyword: query.value.keyword.trim() }
+  current.value = 1
+  selected.value = []
+  notice.value = `Matching projects: ${filtered.value.length}.`
+}
+
+function clear() {
+  query.value = {
+    keyword: '',
+    status: 'All',
+    category: 'All',
+    archived: false,
+    favorites: false,
+  }
+  search()
+}
+
+function finish(row) {
+  deliverProject(row)
+  notice.value = `‘${row.name}’ is complete. Metrics and details are up to date.`
+}
+
+function reset() {
+  resetWorkspace()
+  clear()
+  activeKey.value = null
+  detailOpen.value = false
+  createOpen.value = false
+  selected.value = []
+  notice.value = 'Sample workspace reset.'
+}
+
+function href(page, query = {}) {
+  const prefix = typeof window === 'undefined' ? '' : (window.location.pathname.match(/^(.*?)\/en-US\//)?.[1] ?? '')
+  const path = prefix + '/en-US/practice' + page[0].toUpperCase() + page.slice(1) + '/'
+  const search = new URLSearchParams(query).toString()
+  return path + (search ? '?' + search : '')
+}
+
+function go(page, query) {
+  window.location.assign(href(page, query))
+}
+
+const category = ref('All')
+
+const visible = computed(() =>
+  projects.value.filter((row) => category.value === 'All' || row.category === category.value),
+)
+
+const completed = computed(() => visible.value.filter((row) => row.status === 'Completed').length)
+
 const completion = computed(() =>
   visible.value.length ? Math.round((completed.value / visible.value.length) * 100) : 0,
 )
+
 const totalBudget = computed(() => visible.value.reduce((sum, row) => sum + row.budget, 0))
+
 const visibleEvents = computed(() =>
   activity.value
     .filter((event) => !event.project || visible.value.some((row) => row.key === event.project))
     .slice(0, 6),
 )
-const pending = computed(() => visible.value.filter((row) => row.status !== '已完成').slice(0, 4))
-const timeLabel = (value) => new Date(value).toLocaleString('zh-CN')
+
+const pending = computed(() => visible.value.filter((row) => row.status !== 'Completed').slice(0, 4))
+
+const timeLabel = (value) => new Date(value).toLocaleString('en-US')
 </script>
 <template>
-  <mp-space class="practice-page" direction="column" block size="lg"
-    ><mp-page-header title="团队工作台" subtitle="一份项目数据驱动指标、待办、交付与操作动态" :show-back="false"
-      ><template #extra
-        ><mp-space wrap><mp-button @click="reset">重置工作区</mp-button></mp-space></template
-      ></mp-page-header
-    ><mp-space wrap size="sm"
-      ><mp-button @click="go('dashboard')">工作台</mp-button><mp-button @click="go('list')">项目列表</mp-button
-      ><mp-button @click="go('card')">卡片视图</mp-button
-      ><mp-button status="primary" @click="go('form')">创建申请</mp-button></mp-space
-    ><mp-cell>本地演示工作区 · 各页面共享数据，刷新保留本次会话。归档可恢复，重置会还原整个工作区。</mp-cell
-    ><mp-card title="业务概况"
-      ><mp-form layout="vertical"
-        ><mp-form-item label="业务范围"
-          ><mp-select v-model="category" :options="categoryOptions" edit-mode="popup" /></mp-form-item></mp-form
-      ><mp-grid :cols="{ xs: 2, md: 4 }" :col-gap="16" :row-gap="16"
-        ><mp-grid-item><mp-statistic title="范围内项目" :value="visible.length" /></mp-grid-item
-        ><mp-grid-item><mp-statistic title="已交付项目" :value="completed" /></mp-grid-item
-        ><mp-grid-item><mp-statistic title="预算（元）" :value="totalBudget" show-group-separator /></mp-grid-item
+  <mp-locale-provider locale="en-US">
+    <mp-space class="practice-page" direction="column" block size="lg"
+      ><mp-page-header
+        title="Team dashboard"
+        subtitle="Project metrics, outstanding tasks, deliveries and team activity"
+        :show-back="false"
+        ><template #extra
+          ><mp-space wrap><mp-button @click="reset">Reset workspace</mp-button></mp-space></template
+        ></mp-page-header
+      ><mp-space wrap size="sm"
+        ><mp-button @click="go('dashboard')">Dashboard</mp-button><mp-button @click="go('list')">Project list</mp-button
+        ><mp-button @click="go('card')">Card view</mp-button
+        ><mp-button status="primary" @click="go('form')">New request</mp-button></mp-space
+      ><mp-cell
+        >Local sample workspace · Changes are shared across these pages for this tab. You can restore archived projects.
+        Reset restores the sample data.</mp-cell
+      ><mp-card title="Overview"
+        ><mp-form layout="vertical"
+          ><mp-form-item label="Scope"
+            ><mp-select v-model="category" :options="categoryOptions" edit-mode="popup" /></mp-form-item></mp-form
+        ><mp-grid :cols="{ xs: 2, md: 4 }" :col-gap="16" :row-gap="16"
+          ><mp-grid-item><mp-statistic title="Projects in scope" :value="visible.length" /></mp-grid-item
+          ><mp-grid-item><mp-statistic title="Delivered projects" :value="completed" /></mp-grid-item
+          ><mp-grid-item><mp-statistic title="Budget (CNY)" :value="totalBudget" show-group-separator /></mp-grid-item
+          ><mp-grid-item
+            ><mp-statistic title="Completion rate" :value="completion" suffix="%" /></mp-grid-item></mp-grid></mp-card
+      ><mp-grid :cols="{ xs: 1, lg: 2 }" :col-gap="16" :row-gap="16"
         ><mp-grid-item
-          ><mp-statistic title="交付完成率" :value="completion" suffix="%" /></mp-grid-item></mp-grid></mp-card
-    ><mp-grid :cols="{ xs: 1, lg: 2 }" :col-gap="16" :row-gap="16"
-      ><mp-grid-item
-        ><mp-card title="我的待办"
-          ><mp-space direction="column" block
-            ><mp-card
-              v-for="row in pending"
-              :key="row.key"
-              :title="row.name"
-              :description="row.owner + ' · 截止 ' + row.dueDate"
-              ><mp-progress :percent="row.progress" /><template #footer
-                ><mp-space wrap
-                  ><mp-button @click="go('detail', { project: row.key })">处理项目</mp-button
-                  ><mp-button @click="finish(row)">完成交付</mp-button></mp-space
-                ></template
-              ></mp-card
-            ><mp-empty v-if="!pending.length" description="该范围内的项目均已交付" /></mp-space></mp-card></mp-grid-item
-      ><mp-grid-item
-        ><mp-space direction="column" block
-          ><mp-card title="类型交付分布"
+          ><mp-card title="My tasks"
             ><mp-space direction="column" block
-              ><mp-space v-for="item in categories" :key="item.value" direction="column" block
-                ><mp-cell
-                  >{{ item.label }} ·
-                  {{ projects.filter((row) => row.category === item.value && row.status === '已完成').length }} /
-                  {{ projects.filter((row) => row.category === item.value).length }} 已完成</mp-cell
-                ><mp-progress
-                  :percent="
-                    projects.filter((row) => row.category === item.value).length
-                      ? Math.round(
-                          (projects.filter((row) => row.category === item.value && row.status === '已完成').length /
-                            projects.filter((row) => row.category === item.value).length) *
-                            100,
-                        )
-                      : 0
-                  " /></mp-space></mp-space></mp-card
-          ><mp-card title="最近动态"
-            ><mp-space direction="column" block
-              ><mp-cell v-for="event in visibleEvents" :key="event.key"
-                >{{ timeLabel(event.at) }} · {{ event.text }}</mp-cell
+              ><mp-card
+                v-for="row in pending"
+                :key="row.key"
+                :title="row.name"
+                :description="row.owner + ' · Due ' + row.dueDate"
+                ><mp-progress :percent="row.progress" /><template #footer
+                  ><mp-space wrap
+                    ><mp-button @click="go('detail', { project: row.key })">Open project</mp-button
+                    ><mp-button @click="finish(row)">Mark delivered</mp-button></mp-space
+                  ></template
+                ></mp-card
               ><mp-empty
-                v-if="!visibleEvents.length"
-                description="暂无操作记录" /></mp-space></mp-card></mp-space></mp-grid-item></mp-grid
-    ><mp-cell role="status" aria-live="polite">{{ notice }}</mp-cell></mp-space
-  >
+                v-if="!pending.length"
+                description="All projects in this scope have been delivered." /></mp-space></mp-card></mp-grid-item
+        ><mp-grid-item
+          ><mp-space direction="column" block
+            ><mp-card title="Deliveries by category"
+              ><mp-space direction="column" block
+                ><mp-space v-for="item in categories" :key="item.value" direction="column" block
+                  ><mp-cell
+                    >{{ item.label }} ·
+                    {{ projects.filter((row) => row.category === item.value && row.status === 'Completed').length }} /
+                    {{ projects.filter((row) => row.category === item.value).length }} Completed</mp-cell
+                  ><mp-progress
+                    :percent="
+                      projects.filter((row) => row.category === item.value).length
+                        ? Math.round(
+                            (projects.filter((row) => row.category === item.value && row.status === 'Completed')
+                              .length /
+                              projects.filter((row) => row.category === item.value).length) *
+                              100,
+                          )
+                        : 0
+                    " /></mp-space></mp-space></mp-card
+            ><mp-card title="Recent activity"
+              ><mp-space direction="column" block
+                ><mp-cell v-for="event in visibleEvents" :key="event.key"
+                  >{{ timeLabel(event.at) }} · {{ event.text }}</mp-cell
+                ><mp-empty
+                  v-if="!visibleEvents.length"
+                  description="No activity yet" /></mp-space></mp-card></mp-space></mp-grid-item></mp-grid
+      ><mp-cell role="status" aria-live="polite">{{ notice }}</mp-cell></mp-space
+    >
+  </mp-locale-provider>
 </template>
 <style scoped>
 .practice-page {
@@ -43316,13 +43821,11 @@ const timeLabel = (value) => new Date(value).toLocaleString('zh-CN')
 </style>
 ```
 
-## 移动端业务适配
+## Use the example in your app
 
-全部使用 Maple 自有组件。手机列表使用可选择的项目卡片，资料使用 Cell 展示，选择与日期使用 Popup。任务、跟进、收藏、归档和草稿在这些页面间共享，刷新保留当前浏览器会话数据。
+Copy the Vue single-file component into a project with Maple installed. It includes the component imports, styles, English text, sample records and interaction logic. The examples share data through this tab’s session storage. To connect the pages in your app, adapt the navigation paths to your routes.
 
-业务数据在 `practices-examples/shared/usePracticeData.js` 中；示例使用合成数据，不访问真实业务接口。归档可恢复，重置会还原整个工作区。
-
-参考信息组织：[Ant Design 表单页面](https://ant.design/docs/spec/research-form/) · [Arco Design Pro](https://github.com/arco-design/arco-design-pro) · [TDesign Starter](https://tdesign.tencent.com/starter)。全部界面使用本库组件组合。
+[All mobile business scenarios](llms/en-US/showcasePractices.md) · [Install Maple](llms/en-US/quickstart.md)
 
 ---
 
@@ -43330,233 +43833,545 @@ Document: llms/en-US/practiceDetail.md
 
 <!-- Source: docs/practiceDetail.en-US.md; locale: en-US; page: /en-US/practiceDetail -->
 
-# 业务详情页
+# Project details
 
-动态项目资料、任务清单、交付进度、跟进、操作记录与归档。
+Keep project information, delivery tasks and follow-up notes together while someone works on one record.
 
-## 完整业务体验
+## Try the workflow
 
-从列表或卡片进入一个具体项目；编辑资料后取消，确认原值未变；保存编辑、完成任务并添加跟进，再到工作台查看操作动态。
+Open a project from the list or cards. Edit its owner and cancel to check the original value. Save a second edit, complete a task and add a follow-up note. Review the activity history.
 
-Example source: docs/practices-examples/detail/basic.vue
+Example source: docs/practices-examples/detail/basic.en-US.vue
 
 ```vue
 <script setup>
-import { computed, ref } from 'vue'
-import { projectError, usePracticeData } from '../shared/usePracticeData.js'
-import { usePracticeNavigation } from '../shared/usePracticeNavigation.js'
+import { ref, computed, reactive, toRef, watch, onMounted } from 'vue'
+import {
+  Button as MpButton,
+  Card as MpCard,
+  Cell as MpCell,
+  Checkbox as MpCheckbox,
+  Date as MpDate,
+  Dialog as MpDialog,
+  Empty as MpEmpty,
+  Form as MpForm,
+  FormItem as MpFormItem,
+  Grid as MpGrid,
+  GridItem as MpGridItem,
+  Input as MpInput,
+  InputNumber as MpInputNumber,
+  LocaleProvider as MpLocaleProvider,
+  PageHeader as MpPageHeader,
+  Progress as MpProgress,
+  Result as MpResult,
+  Select as MpSelect,
+  Space as MpSpace,
+  Step as MpStep,
+  Steps as MpSteps,
+  TabPane as MpTabPane,
+  Tabs as MpTabs,
+  Tag as MpTag,
+  Textarea as MpTextarea,
+} from '@maple-design/ui-vue'
+import '@maple-design/ui-vue/style'
 
-const data = usePracticeData()
-const {
-  workspace,
-  rows,
-  projects,
-  favorites,
-  activity,
-  savedDraft,
-  latest,
-  query,
-  applied,
-  current,
-  selected,
-  notice,
-  statusOptions,
-  categories,
-  categoryOptions,
-  priorities,
-  filtered,
-  pageRows,
-  done,
-  budget,
-  overdue,
-  active,
-  detailOpen,
-  createOpen,
-  archiveOpen,
-  editingKey,
-  draft,
-  fresh,
-  search,
-  clear,
-  show,
-  finish,
-  finishSelected,
-  startCreate,
-  startEdit,
-  create,
-  requestArchive,
-  confirmArchive,
-  restore,
-  favorite,
-  reset,
-  exportCsv,
-} = data
-const { route, go, href } = usePracticeNavigation()
-const required = [(value) => !!value?.trim() || '此项不能为空']
-const money = (value) => Number(value).toLocaleString('zh-CN', { maximumFractionDigits: 2 })
-const project = computed(() => rows.value.find((row) => row.key === (route.query.project || projects.value[0]?.key)))
+const day = (offset) => {
+  const date = new Date()
+  date.setDate(date.getDate() + offset)
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+}
+
+const clone = (value) => JSON.parse(JSON.stringify(value))
+
+function initialProjects() {
+  return [
+    ['Service portal upgrade', 'Product team', 'Engineering', 48000, 3, 5, 'High'],
+    ['Brand refresh', 'Design team', 'Design', 26000, 0, 12, 'Normal'],
+    ['Equipment inspection', 'Operations team', 'Operations', 18000, 2, -1, 'High'],
+    ['Mobile usability review', 'Engineering team', 'Engineering', 12000, 4, -2, 'Normal'],
+    ['Design asset inventory', 'Design team', 'Design', 8000, 3, 8, 'Normal'],
+    ['Quarterly service review', 'Operations team', 'Operations', 6000, 0, 15, 'Normal'],
+  ].map(([name, owner, category, budget, completed, due, priority], index) => ({
+    key: `P-${1001 + index}`,
+    name,
+    owner,
+    category,
+    budget,
+    priority,
+    description: `${name} covers requirements, delivery and acceptance. Follow the checklist and record progress in the activity log.`,
+    startDate: day(-8),
+    dueDate: day(due),
+    archived: false,
+    tasks: ['Requirements', 'Planning', 'Delivery', 'Acceptance'].map((title, i) => ({
+      key: `task-${i}`,
+      title,
+      done: i < completed,
+    })),
+    progress: completed * 25,
+    status: completed === 4 ? 'Completed' : completed ? 'In progress' : 'Not started',
+  }))
+}
+
+function projectError(project) {
+  if (!project.name?.trim() || !project.owner?.trim()) return 'Enter a project name and an owner.'
+  if (!Number.isFinite(Number(project.budget)) || Number(project.budget) < 0)
+    return 'Budget must be a non-negative amount.'
+  if (project.startDate && project.dueDate && project.startDate > project.dueDate)
+    return 'The due date cannot precede the start date.'
+  return ''
+}
+
+const storageKey = 'maple-english-practices-v1'
+
+const sample = reactive({
+  rows: initialProjects(),
+  favorites: [],
+  activity: [],
+  savedDraft: null,
+  latest: null,
+})
+
+onMounted(() => {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(storageKey))
+    if (Array.isArray(saved?.rows) && Array.isArray(saved.activity) && Array.isArray(saved.favorites)) {
+      Object.assign(sample, saved)
+    }
+  } catch {
+    /* The demo also works with in-memory data. */
+  }
+  watch(
+    sample,
+    () => {
+      try {
+        sessionStorage.setItem(storageKey, JSON.stringify(sample))
+      } catch {
+        /* Continue in memory if storage is unavailable. */
+      }
+    },
+    { flush: 'sync' },
+  )
+})
+
+const rows = toRef(sample, 'rows')
+
+const favorites = toRef(sample, 'favorites')
+
+const activity = toRef(sample, 'activity')
+
+const latest = toRef(sample, 'latest')
+
+function record(project, text) {
+  activity.value.unshift({
+    key: `event-${Date.now()}-${activity.value.length}`,
+    project,
+    text,
+    at: new Date().toISOString(),
+  })
+  activity.value = activity.value.slice(0, 100)
+}
+
+function saveProject(payload, id) {
+  if (projectError(payload)) return null
+  const fields = {
+    name: payload.name.trim(),
+    owner: payload.owner.trim(),
+    category: payload.category,
+    budget: Number(payload.budget),
+    description: payload.description || '',
+    priority: payload.priority || 'Normal',
+    startDate: payload.startDate || '',
+    dueDate: payload.dueDate || '',
+  }
+  let row = rows.value.find((item) => item.key === id)
+  if (id && !row) return null
+  if (row) {
+    Object.assign(row, fields)
+    record(row.key, `Updated project: ${row.name}`)
+  } else {
+    row = {
+      ...fields,
+      key: `P-${Math.max(1006, ...rows.value.map((item) => Number(item.key.slice(2)))) + 1}`,
+      status: 'Not started',
+      progress: 0,
+      archived: false,
+      tasks: ['Requirements', 'Planning', 'Delivery', 'Acceptance'].map((title, i) => ({
+        key: `task-${i}`,
+        title,
+        done: false,
+      })),
+    }
+    rows.value.unshift(row)
+    latest.value = row.key
+    record(row.key, `Created project: ${row.name}`)
+  }
+  return row
+}
+
+function deliverProject(row) {
+  row.tasks.forEach((task) => {
+    task.done = true
+  })
+  row.status = 'Completed'
+  row.progress = 100
+  record(row.key, `Project delivered: ${row.name}`)
+}
+
+function setArchived(ids, archived = true) {
+  rows.value
+    .filter((row) => ids.includes(row.key))
+    .forEach((row) => {
+      row.archived = archived
+      record(row.key, `${archived ? 'Archived' : 'Restored'} project: ${row.name}`)
+    })
+}
+
+function toggleTask(row, key, done) {
+  const task = row.tasks.find((item) => item.key === key)
+  if (!task) return
+  task.done = done
+  row.progress = Math.round((row.tasks.filter((item) => item.done).length / row.tasks.length) * 100)
+  row.status = row.progress === 100 ? 'Completed' : row.progress ? 'In progress' : 'Not started'
+  record(row.key, `${done ? 'Complete' : 'Reopen'}task: ${task.title}`)
+}
+
+function recordNote(row, text) {
+  const value = text.trim()
+  if (!value) return false
+  record(row.key, `Update: ${value}`)
+  return true
+}
+
+const query = ref({
+  keyword: '',
+  status: 'All',
+  category: 'All',
+  archived: false,
+  favorites: false,
+})
+
+const applied = ref({ ...query.value })
+
+const current = ref(1)
+
+const selected = ref([])
+
+const notice = ref("Pages share this tab's data, including after a refresh.")
+
+const categories = ['Engineering', 'Design', 'Operations'].map((value) => ({
+  value,
+  label: value,
+}))
+
+const priorities = ['Normal', 'High', 'Urgent'].map((value) => ({
+  value,
+  label: value,
+}))
+
+const projects = computed(() => rows.value.filter((row) => !row.archived))
+
+const filtered = computed(() =>
+  rows.value.filter(
+    (row) =>
+      Boolean(row.archived) === applied.value.archived &&
+      (!applied.value.keyword ||
+        `${row.key} ${row.name} ${row.owner} ${row.category}`
+          .toLowerCase()
+          .includes(applied.value.keyword.toLowerCase())) &&
+      (applied.value.status === 'All' || row.status === applied.value.status) &&
+      (applied.value.category === 'All' || row.category === applied.value.category) &&
+      (!applied.value.favorites || favorites.value.includes(row.key)),
+  ),
+)
+
+const createOpen = ref(false)
+
+const archiveOpen = ref(false)
+
+const editingKey = ref(null)
+
+const pendingArchive = ref([])
+
+const fresh = () => ({
+  name: '',
+  owner: '',
+  category: 'Engineering',
+  priority: 'Normal',
+  budget: 0,
+  startDate: day(0),
+  dueDate: day(7),
+  description: '',
+})
+
+const draft = ref(fresh())
+
+function search() {
+  applied.value = { ...query.value, keyword: query.value.keyword.trim() }
+  current.value = 1
+  selected.value = []
+  notice.value = `Matching projects: ${filtered.value.length}.`
+}
+
+function clear() {
+  query.value = {
+    keyword: '',
+    status: 'All',
+    category: 'All',
+    archived: false,
+    favorites: false,
+  }
+  search()
+}
+
+function finish(row) {
+  deliverProject(row)
+  notice.value = `‘${row.name}’ is complete. Metrics and details are up to date.`
+}
+
+function startEdit(row) {
+  editingKey.value = row.key
+  draft.value = clone(row)
+  createOpen.value = true
+}
+
+function create({ errors } = {}) {
+  if (errors || projectError(draft.value)) {
+    notice.value = errors ? 'Check the required fields.' : projectError(draft.value)
+    return null
+  }
+  const row = saveProject(draft.value, editingKey.value)
+  if (!row) return null
+  const editing = Boolean(editingKey.value)
+  createOpen.value = false
+  clear()
+  notice.value = `${editing ? 'Saved' : 'Created'} ${row.name}.`
+  return row
+}
+
+function requestArchive(ids) {
+  pendingArchive.value = ids
+  archiveOpen.value = true
+}
+
+function confirmArchive() {
+  setArchived(pendingArchive.value)
+  selected.value = []
+  archiveOpen.value = false
+  notice.value = 'Projects archived. Use the archive filter to restore them.'
+}
+
+function restore(row) {
+  setArchived([row.key], false)
+  notice.value = `Restored ${row.name}.`
+}
+
+const params = ref({})
+
+onMounted(() => {
+  params.value = Object.fromEntries(new URLSearchParams(window.location.search))
+})
+
+function href(page, query = {}) {
+  const prefix = typeof window === 'undefined' ? '' : (window.location.pathname.match(/^(.*?)\/en-US\//)?.[1] ?? '')
+  const path = prefix + '/en-US/practice' + page[0].toUpperCase() + page.slice(1) + '/'
+  const search = new URLSearchParams(query).toString()
+  return path + (search ? '?' + search : '')
+}
+
+function go(page, query) {
+  window.location.assign(href(page, query))
+}
+
+const required = [(value) => !!value?.trim() || 'This field is required.']
+
+const money = (value) => Number(value).toLocaleString('en-US', { maximumFractionDigits: 2 })
+
+const project = computed(() => rows.value.find((row) => row.key === (params.value.project || projects.value[0]?.key)))
+
 const noteText = ref('')
+
 const projectEvents = computed(() => activity.value.filter((event) => event.project === project.value?.key))
+
 const info = computed(() =>
   project.value
     ? [
-        { label: '项目编号', value: project.value.key },
-        { label: '负责人', value: project.value.owner },
-        { label: '业务类型', value: project.value.category },
-        { label: '优先级', value: project.value.priority },
-        { label: '开始日期', value: project.value.startDate },
-        { label: '截止日期', value: project.value.dueDate },
-        { label: '预算', value: money(project.value.budget) + ' 元' },
-        { label: '当前状态', value: project.value.archived ? '已归档' : project.value.status },
+        { label: 'Project ID', value: project.value.key },
+        { label: 'Owner', value: project.value.owner },
+        { label: 'Category', value: project.value.category },
+        { label: 'Priority', value: project.value.priority },
+        { label: 'Start date', value: project.value.startDate },
+        { label: 'Due date', value: project.value.dueDate },
+        { label: 'Budget', value: money(project.value.budget) + ' CNY' },
+        { label: 'Current status', value: project.value.archived ? 'Archived' : project.value.status },
       ]
     : [],
 )
+
 function addNote() {
-  if (workspace.note(project.value, noteText.value)) {
+  if (recordNote(project.value, noteText.value)) {
     noteText.value = ''
-    notice.value = '跟进已添加到项目记录和工作台动态。'
+    notice.value = 'Update added to the project history and dashboard.'
   }
 }
-const timeLabel = (value) => new Date(value).toLocaleString('zh-CN')
+
+const timeLabel = (value) => new Date(value).toLocaleString('en-US')
 </script>
 <template>
-  <mp-space class="practice-page" direction="column" block size="lg"
-    ><mp-result v-if="!project" status="404" title="项目不存在" subtitle="该项目可能已重置或编号无效"
-      ><template #extra><mp-button @click="go('list')">返回项目列表</mp-button></template></mp-result
-    ><template v-else
-      ><mp-page-header title="项目业务详情" subtitle="项目资料、任务清单和操作记录在所有页面同步" :show-back="false"
-        ><template #extra
-          ><mp-space wrap
-            ><mp-button v-if="!project.archived" @click="startEdit(project)">编辑项目</mp-button
-            ><mp-button
-              v-if="!project.archived"
-              :disabled="project.status === '已完成'"
-              status="primary"
-              @click="finish(project)"
-              >完成交付</mp-button
-            ><mp-button v-if="project.archived" @click="restore(project)">恢复项目</mp-button
-            ><mp-button v-else @click="requestArchive([project.key])">归档项目</mp-button></mp-space
-          ></template
-        ></mp-page-header
-      ><mp-space wrap size="sm"
-        ><mp-button @click="go('dashboard')">工作台</mp-button><mp-button @click="go('list')">项目列表</mp-button
-        ><mp-button @click="go('card')">卡片视图</mp-button
-        ><mp-button status="primary" @click="go('form')">创建申请</mp-button></mp-space
-      ><mp-card :title="project.name" :subtitle="project.key" :description="project.description"
-        ><template #title-action
-          ><mp-tag>{{ project.archived ? '已归档' : project.status }}</mp-tag></template
-        ><mp-progress :percent="project.progress" /><mp-steps
-          :model-value="project.status === '已完成' ? 3 : project.status === '进行中' ? 2 : 1"
-          ><mp-step>项目创建</mp-step><mp-step>执行交付</mp-step><mp-step>交付完成</mp-step></mp-steps
-        ></mp-card
-      ><mp-tabs default-value="info"
-        ><mp-tab-pane name="info" title="基本资料"
-          ><mp-card title="项目资料"
-            ><mp-space direction="column" block
-              ><mp-cell v-for="item in info" :key="item.label" :title="item.label">{{ item.value }}</mp-cell></mp-space
-            ></mp-card
-          ></mp-tab-pane
-        ><mp-tab-pane name="tasks" title="任务清单"
-          ><mp-card title="交付任务"
-            ><mp-space direction="column" block
-              ><mp-checkbox
-                v-for="task in project.tasks"
-                :key="task.key"
-                :model-value="task.done"
+  <mp-locale-provider locale="en-US">
+    <mp-space class="practice-page" direction="column" block size="lg"
+      ><mp-result
+        v-if="!project"
+        status="404"
+        title="Project not found"
+        subtitle="The workspace may have been reset, or the project ID may be invalid."
+        ><template #extra><mp-button @click="go('list')">Back to project list</mp-button></template></mp-result
+      ><template v-else
+        ><mp-page-header
+          title="Project details"
+          subtitle="Project details, tasks and activity stay in sync across pages"
+          :show-back="false"
+          ><template #extra
+            ><mp-space wrap
+              ><mp-button v-if="!project.archived" @click="startEdit(project)">Edit project</mp-button
+              ><mp-button
+                v-if="!project.archived"
+                :disabled="project.status === 'Completed'"
+                status="primary"
+                @click="finish(project)"
+                >Mark delivered</mp-button
+              ><mp-button v-if="project.archived" @click="restore(project)">Restore project</mp-button
+              ><mp-button v-else @click="requestArchive([project.key])">Archive project</mp-button></mp-space
+            ></template
+          ></mp-page-header
+        ><mp-space wrap size="sm"
+          ><mp-button @click="go('dashboard')">Dashboard</mp-button
+          ><mp-button @click="go('list')">Project list</mp-button><mp-button @click="go('card')">Card view</mp-button
+          ><mp-button status="primary" @click="go('form')">New request</mp-button></mp-space
+        ><mp-card :title="project.name" :subtitle="project.key" :description="project.description"
+          ><template #title-action
+            ><mp-tag>{{ project.archived ? 'Archived' : project.status }}</mp-tag></template
+          ><mp-progress :percent="project.progress" /><mp-steps
+            :model-value="project.status === 'Completed' ? 3 : project.status === 'In progress' ? 2 : 1"
+            ><mp-step>Create project</mp-step><mp-step>Delivery</mp-step><mp-step>Delivered</mp-step></mp-steps
+          ></mp-card
+        ><mp-tabs default-value="info"
+          ><mp-tab-pane name="info" title="Project information"
+            ><mp-card title="Project details"
+              ><mp-space direction="column" block
+                ><mp-cell v-for="item in info" :key="item.label" :title="item.label">{{
+                  item.value
+                }}</mp-cell></mp-space
+              ></mp-card
+            ></mp-tab-pane
+          ><mp-tab-pane name="tasks" title="Tasks"
+            ><mp-card title="Delivery tasks"
+              ><mp-space direction="column" block
+                ><mp-checkbox
+                  v-for="task in project.tasks"
+                  :key="task.key"
+                  :model-value="task.done"
+                  :disabled="project.archived"
+                  @update:model-value="(checked) => toggleTask(project, task.key, checked)"
+                  >{{ task.title }}</mp-checkbox
+                ></mp-space
+              ></mp-card
+            ></mp-tab-pane
+          ><mp-tab-pane name="history" title="Activity log"
+            ><mp-card title="Project activity"
+              ><mp-space direction="column" block
+                ><mp-cell v-for="event in projectEvents" :key="event.key"
+                  >{{ timeLabel(event.at) }} · {{ event.text }}</mp-cell
+                ><mp-empty
+                  v-if="!projectEvents.length"
+                  description="No updates for this project yet" /></mp-space></mp-card></mp-tab-pane></mp-tabs
+        ><mp-card title="New update"
+          ><mp-form layout="vertical"
+            ><mp-form-item label="Update"
+              ><mp-textarea
+                v-model="noteText"
+                placeholder="Describe progress, risks or next steps"
                 :disabled="project.archived"
-                @update:model-value="(checked) => workspace.toggleTask(project, task.key, checked)"
-                >{{ task.title }}</mp-checkbox
-              ></mp-space
-            ></mp-card
-          ></mp-tab-pane
-        ><mp-tab-pane name="history" title="操作记录"
-          ><mp-card title="项目动态"
-            ><mp-space direction="column" block
-              ><mp-cell v-for="event in projectEvents" :key="event.key"
-                >{{ timeLabel(event.at) }} · {{ event.text }}</mp-cell
-              ><mp-empty
-                v-if="!projectEvents.length"
-                description="项目尚无新增记录" /></mp-space></mp-card></mp-tab-pane></mp-tabs
-      ><mp-card title="新增跟进"
-        ><mp-form layout="vertical"
-          ><mp-form-item label="跟进内容"
-            ><mp-textarea
-              v-model="noteText"
-              placeholder="记录当前进展、风险或下一步计划"
-              :disabled="project.archived"
-              edit-mode="direct" /></mp-form-item></mp-form
-        ><mp-button status="primary" :disabled="!noteText.trim() || project.archived" @click="addNote"
-          >添加跟进</mp-button
-        ></mp-card
-      ><mp-cell role="status" aria-live="polite">{{ notice }}</mp-cell
-      ><mp-dialog
-        v-model:open="createOpen"
-        :title="editingKey ? '编辑项目资料' : '快速创建项目'"
-        :footer="false"
-        :unmount-on-close="true"
-        ><mp-form :model="draft" layout="vertical" @submit="create"
-          ><mp-grid :cols="{ xs: 1, md: 2 }" :col-gap="16" :row-gap="8"
-            ><mp-grid-item
-              ><mp-form-item label="项目名称" field="name" :rules="required" feedback
-                ><mp-input
-                  v-model="draft.name"
-                  edit-mode="direct"
-                  placeholder="项目名称" /></mp-form-item></mp-grid-item
-            ><mp-grid-item
-              ><mp-form-item label="负责人" field="owner" :rules="required" feedback
-                ><mp-input v-model="draft.owner" edit-mode="direct" placeholder="负责人" /></mp-form-item></mp-grid-item
-            ><mp-grid-item
-              ><mp-form-item label="业务类型" field="category"
-                ><mp-select
-                  v-model="draft.category"
-                  :options="categories"
-                  edit-mode="popup" /></mp-form-item></mp-grid-item
-            ><mp-grid-item
-              ><mp-form-item label="优先级" field="priority"
-                ><mp-select
-                  v-model="draft.priority"
-                  :options="priorities"
-                  edit-mode="popup" /></mp-form-item></mp-grid-item
-            ><mp-grid-item
-              ><mp-form-item label="开始日期" field="startDate"
-                ><mp-date
-                  v-model="draft.startDate"
-                  value-format="YYYY-MM-DD"
-                  edit-mode="popup" /></mp-form-item></mp-grid-item
-            ><mp-grid-item
-              ><mp-form-item label="截止日期" field="dueDate"
-                ><mp-date
-                  v-model="draft.dueDate"
-                  value-format="YYYY-MM-DD"
-                  edit-mode="popup" /></mp-form-item></mp-grid-item
-            ><mp-grid-item
-              ><mp-form-item label="项目预算（元）" field="budget"
-                ><mp-input-number
-                  v-model="draft.budget"
-                  :min="0"
-                  :precision="2"
-                  edit-mode="direct" /></mp-form-item></mp-grid-item></mp-grid
-          ><mp-form-item label="项目说明" field="description"
-            ><mp-textarea
-              v-model="draft.description"
-              edit-mode="direct"
-              placeholder="项目目标、交付物和验收要求" /></mp-form-item
-          ><mp-space wrap
-            ><mp-button html-type="submit" status="primary">{{ editingKey ? '保存项目' : '创建项目' }}</mp-button
-            ><mp-button @click="createOpen = false">取消</mp-button></mp-space
-          ><mp-cell role="status" aria-live="polite">{{ notice }}</mp-cell></mp-form
-        ></mp-dialog
-      ><mp-dialog v-model:open="archiveOpen" title="确认归档项目" :footer="false"
-        ><mp-space direction="column" block
-          ><mp-cell>将归档所选项目。项目、任务和操作记录会保留，可在“已归档”筛选中恢复。</mp-cell
-          ><mp-space wrap
-            ><mp-button status="warning" @click="confirmArchive">确认归档</mp-button
-            ><mp-button @click="archiveOpen = false">取消归档</mp-button></mp-space
-          ></mp-space
-        ></mp-dialog
-      ></template
-    ></mp-space
-  >
+                edit-mode="direct" /></mp-form-item></mp-form
+          ><mp-button status="primary" :disabled="!noteText.trim() || project.archived" @click="addNote"
+            >Add update</mp-button
+          ></mp-card
+        ><mp-cell role="status" aria-live="polite">{{ notice }}</mp-cell
+        ><mp-dialog
+          v-model:open="createOpen"
+          :title="editingKey ? 'Edit project details' : 'Create a project'"
+          :footer="false"
+          :unmount-on-close="true"
+          ><mp-form :model="draft" layout="vertical" @submit="create"
+            ><mp-grid :cols="{ xs: 1, md: 2 }" :col-gap="16" :row-gap="8"
+              ><mp-grid-item
+                ><mp-form-item label="Project name" field="name" :rules="required" feedback
+                  ><mp-input
+                    v-model="draft.name"
+                    edit-mode="direct"
+                    placeholder="Project name" /></mp-form-item></mp-grid-item
+              ><mp-grid-item
+                ><mp-form-item label="Owner" field="owner" :rules="required" feedback
+                  ><mp-input
+                    v-model="draft.owner"
+                    edit-mode="direct"
+                    placeholder="Owner" /></mp-form-item></mp-grid-item
+              ><mp-grid-item
+                ><mp-form-item label="Category" field="category"
+                  ><mp-select
+                    v-model="draft.category"
+                    :options="categories"
+                    edit-mode="popup" /></mp-form-item></mp-grid-item
+              ><mp-grid-item
+                ><mp-form-item label="Priority" field="priority"
+                  ><mp-select
+                    v-model="draft.priority"
+                    :options="priorities"
+                    edit-mode="popup" /></mp-form-item></mp-grid-item
+              ><mp-grid-item
+                ><mp-form-item label="Start date" field="startDate"
+                  ><mp-date
+                    v-model="draft.startDate"
+                    value-format="YYYY-MM-DD"
+                    edit-mode="popup" /></mp-form-item></mp-grid-item
+              ><mp-grid-item
+                ><mp-form-item label="Due date" field="dueDate"
+                  ><mp-date
+                    v-model="draft.dueDate"
+                    value-format="YYYY-MM-DD"
+                    edit-mode="popup" /></mp-form-item></mp-grid-item
+              ><mp-grid-item
+                ><mp-form-item label="Project budget (CNY)" field="budget"
+                  ><mp-input-number
+                    v-model="draft.budget"
+                    :min="0"
+                    :precision="2"
+                    edit-mode="direct" /></mp-form-item></mp-grid-item></mp-grid
+            ><mp-form-item label="Description" field="description"
+              ><mp-textarea
+                v-model="draft.description"
+                edit-mode="direct"
+                placeholder="Goals, deliverables and acceptance criteria" /></mp-form-item
+            ><mp-space wrap
+              ><mp-button html-type="submit" status="primary">{{
+                editingKey ? 'Save project' : 'Create project'
+              }}</mp-button
+              ><mp-button @click="createOpen = false">Cancel</mp-button></mp-space
+            ><mp-cell role="status" aria-live="polite">{{ notice }}</mp-cell></mp-form
+          ></mp-dialog
+        ><mp-dialog v-model:open="archiveOpen" title="Archive selected projects?" :footer="false"
+          ><mp-space direction="column" block
+            ><mp-cell
+              >Archive the selected projects? Their tasks and history are kept. Restore them using the ‘Archived’
+              filter.</mp-cell
+            ><mp-space wrap
+              ><mp-button status="warning" @click="confirmArchive">Confirm archive</mp-button
+              ><mp-button @click="archiveOpen = false">Keep project</mp-button></mp-space
+            ></mp-space
+          ></mp-dialog
+        ></template
+      ></mp-space
+    >
+  </mp-locale-provider>
 </template>
 <style scoped>
 .practice-page {
@@ -43575,13 +44390,11 @@ const timeLabel = (value) => new Date(value).toLocaleString('zh-CN')
 </style>
 ```
 
-## 移动端业务适配
+## Use the example in your app
 
-全部使用 Maple 自有组件。手机列表使用可选择的项目卡片，资料使用 Cell 展示，选择与日期使用 Popup。任务、跟进、收藏、归档和草稿在这些页面间共享，刷新保留当前浏览器会话数据。
+Copy the Vue single-file component into a project with Maple installed. It includes the component imports, styles, English text, sample records and interaction logic. The examples share data through this tab’s session storage. To connect the pages in your app, adapt the navigation paths to your routes.
 
-业务数据在 `practices-examples/shared/usePracticeData.js` 中；示例使用合成数据，不访问真实业务接口。归档可恢复，重置会还原整个工作区。
-
-参考信息组织：[Ant Design 表单页面](https://ant.design/docs/spec/research-form/) · [Arco Design Pro](https://github.com/arco-design/arco-design-pro) · [TDesign Starter](https://tdesign.tencent.com/starter)。全部界面使用本库组件组合。
+[All mobile business scenarios](llms/en-US/showcasePractices.md) · [Install Maple](llms/en-US/quickstart.md)
 
 ---
 
@@ -43589,79 +44402,229 @@ Document: llms/en-US/practiceForm.md
 
 <!-- Source: docs/practiceForm.en-US.md; locale: en-US; page: /en-US/practiceForm -->
 
-# 分步表单页
+# Multi-step project form
 
-基础资料、计划预算、核对提交、办理结果四阶段。
+Split a request into project information, schedule and budget, and final review. Preserve the draft when the user leaves before submission.
 
-## 完整业务体验
+## Try the workflow
 
-先提交空资料查看校验；填写名称和负责人，设置计划与预算。保存草稿后离开并回来恢复；确认页模拟失败并重试，成功后点击“查看项目详情”。新项目同时进入列表、卡片和工作台。
+Continue with an empty name to see validation. Enter a name and owner, set a budget and save the draft. Refresh the tab and restore it. At review, simulate a submission failure and retry, then open the new project.
 
-Example source: docs/practices-examples/form/basic.vue
+Example source: docs/practices-examples/form/basic.en-US.vue
 
 ```vue
 <script setup>
-import { computed, ref } from 'vue'
-import { projectError, usePracticeData } from '../shared/usePracticeData.js'
-import { usePracticeNavigation } from '../shared/usePracticeNavigation.js'
+import { ref, reactive, toRef, watch, onMounted } from 'vue'
+import {
+  Button as MpButton,
+  Card as MpCard,
+  Cell as MpCell,
+  Checkbox as MpCheckbox,
+  Date as MpDate,
+  Form as MpForm,
+  FormItem as MpFormItem,
+  Grid as MpGrid,
+  GridItem as MpGridItem,
+  Input as MpInput,
+  InputNumber as MpInputNumber,
+  LocaleProvider as MpLocaleProvider,
+  PageHeader as MpPageHeader,
+  Result as MpResult,
+  Select as MpSelect,
+  Space as MpSpace,
+  Step as MpStep,
+  Steps as MpSteps,
+  Textarea as MpTextarea,
+} from '@maple-design/ui-vue'
+import '@maple-design/ui-vue/style'
 
-const data = usePracticeData()
-const {
-  workspace,
-  rows,
-  projects,
-  favorites,
-  activity,
-  savedDraft,
-  latest,
-  query,
-  applied,
-  current,
-  selected,
-  notice,
-  statusOptions,
-  categories,
-  categoryOptions,
-  priorities,
-  filtered,
-  pageRows,
-  done,
-  budget,
-  overdue,
-  active,
-  detailOpen,
-  createOpen,
-  archiveOpen,
-  editingKey,
-  draft,
-  fresh,
-  search,
-  clear,
-  show,
-  finish,
-  finishSelected,
-  startCreate,
-  startEdit,
-  create,
-  requestArchive,
-  confirmArchive,
-  restore,
-  favorite,
-  reset,
-  exportCsv,
-} = data
-const { route, go, href } = usePracticeNavigation()
-const required = [(value) => !!value?.trim() || '此项不能为空']
-const money = (value) => Number(value).toLocaleString('zh-CN', { maximumFractionDigits: 2 })
+const day = (offset) => {
+  const date = new Date()
+  date.setDate(date.getDate() + offset)
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+}
+
+function initialProjects() {
+  return [
+    ['Service portal upgrade', 'Product team', 'Engineering', 48000, 3, 5, 'High'],
+    ['Brand refresh', 'Design team', 'Design', 26000, 0, 12, 'Normal'],
+    ['Equipment inspection', 'Operations team', 'Operations', 18000, 2, -1, 'High'],
+    ['Mobile usability review', 'Engineering team', 'Engineering', 12000, 4, -2, 'Normal'],
+    ['Design asset inventory', 'Design team', 'Design', 8000, 3, 8, 'Normal'],
+    ['Quarterly service review', 'Operations team', 'Operations', 6000, 0, 15, 'Normal'],
+  ].map(([name, owner, category, budget, completed, due, priority], index) => ({
+    key: `P-${1001 + index}`,
+    name,
+    owner,
+    category,
+    budget,
+    priority,
+    description: `${name} covers requirements, delivery and acceptance. Follow the checklist and record progress in the activity log.`,
+    startDate: day(-8),
+    dueDate: day(due),
+    archived: false,
+    tasks: ['Requirements', 'Planning', 'Delivery', 'Acceptance'].map((title, i) => ({
+      key: `task-${i}`,
+      title,
+      done: i < completed,
+    })),
+    progress: completed * 25,
+    status: completed === 4 ? 'Completed' : completed ? 'In progress' : 'Not started',
+  }))
+}
+
+function projectError(project) {
+  if (!project.name?.trim() || !project.owner?.trim()) return 'Enter a project name and an owner.'
+  if (!Number.isFinite(Number(project.budget)) || Number(project.budget) < 0)
+    return 'Budget must be a non-negative amount.'
+  if (project.startDate && project.dueDate && project.startDate > project.dueDate)
+    return 'The due date cannot precede the start date.'
+  return ''
+}
+
+const storageKey = 'maple-english-practices-v1'
+
+const sample = reactive({
+  rows: initialProjects(),
+  favorites: [],
+  activity: [],
+  savedDraft: null,
+  latest: null,
+})
+
+onMounted(() => {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(storageKey))
+    if (Array.isArray(saved?.rows) && Array.isArray(saved.activity) && Array.isArray(saved.favorites)) {
+      Object.assign(sample, saved)
+    }
+  } catch {
+    /* The demo also works with in-memory data. */
+  }
+  watch(
+    sample,
+    () => {
+      try {
+        sessionStorage.setItem(storageKey, JSON.stringify(sample))
+      } catch {
+        /* Continue in memory if storage is unavailable. */
+      }
+    },
+    { flush: 'sync' },
+  )
+})
+
+const rows = toRef(sample, 'rows')
+
+const activity = toRef(sample, 'activity')
+
+const savedDraft = toRef(sample, 'savedDraft')
+
+const latest = toRef(sample, 'latest')
+
+function record(project, text) {
+  activity.value.unshift({
+    key: `event-${Date.now()}-${activity.value.length}`,
+    project,
+    text,
+    at: new Date().toISOString(),
+  })
+  activity.value = activity.value.slice(0, 100)
+}
+
+function saveProject(payload, id) {
+  if (projectError(payload)) return null
+  const fields = {
+    name: payload.name.trim(),
+    owner: payload.owner.trim(),
+    category: payload.category,
+    budget: Number(payload.budget),
+    description: payload.description || '',
+    priority: payload.priority || 'Normal',
+    startDate: payload.startDate || '',
+    dueDate: payload.dueDate || '',
+  }
+  let row = rows.value.find((item) => item.key === id)
+  if (id && !row) return null
+  if (row) {
+    Object.assign(row, fields)
+    record(row.key, `Updated project: ${row.name}`)
+  } else {
+    row = {
+      ...fields,
+      key: `P-${Math.max(1006, ...rows.value.map((item) => Number(item.key.slice(2)))) + 1}`,
+      status: 'Not started',
+      progress: 0,
+      archived: false,
+      tasks: ['Requirements', 'Planning', 'Delivery', 'Acceptance'].map((title, i) => ({
+        key: `task-${i}`,
+        title,
+        done: false,
+      })),
+    }
+    rows.value.unshift(row)
+    latest.value = row.key
+    record(row.key, `Created project: ${row.name}`)
+  }
+  return row
+}
+
+const categories = ['Engineering', 'Design', 'Operations'].map((value) => ({
+  value,
+  label: value,
+}))
+
+const priorities = ['Normal', 'High', 'Urgent'].map((value) => ({
+  value,
+  label: value,
+}))
+
+const fresh = () => ({
+  name: '',
+  owner: '',
+  category: 'Engineering',
+  priority: 'Normal',
+  budget: 0,
+  startDate: day(0),
+  dueDate: day(7),
+  description: '',
+})
+
+const draft = ref(fresh())
+
+function href(page, query = {}) {
+  const prefix = typeof window === 'undefined' ? '' : (window.location.pathname.match(/^(.*?)\/en-US\//)?.[1] ?? '')
+  const path = prefix + '/en-US/practice' + page[0].toUpperCase() + page.slice(1) + '/'
+  const search = new URLSearchParams(query).toString()
+  return path + (search ? '?' + search : '')
+}
+
+function go(page, query) {
+  window.location.assign(href(page, query))
+}
+
+const required = [(value) => !!value?.trim() || 'This field is required.']
+
+const money = (value) => Number(value).toLocaleString('en-US', { maximumFractionDigits: 2 })
+
 const step = ref(0)
+
 const failNext = ref(false)
+
 const committed = ref(null)
+
 const formMessage = ref(
-  savedDraft.value ? '存在可恢复草稿，可先恢复继续办理。' : '填写基础信息后，设置计划与预算，再核对提交。',
+  savedDraft.value
+    ? 'A saved draft is available. Restore it to continue.'
+    : 'Enter the project information, set a schedule and budget, then review your request.',
 )
+
+onMounted(() => {
+  if (savedDraft.value) formMessage.value = 'A saved draft is available. Restore it to continue.'
+})
 function next({ errors } = {}) {
   if (errors) {
-    formMessage.value = '请补全必填项。'
+    formMessage.value = 'Complete the required fields.'
     return
   }
   if (step.value === 1 && projectError(draft.value)) {
@@ -43669,26 +44632,30 @@ function next({ errors } = {}) {
     return
   }
   step.value++
-  formMessage.value = step.value === 2 ? '请确认全部资料，返回修改不会生成项目。' : '设置项目执行计划。'
+  formMessage.value =
+    step.value === 2 ? 'Review your request. You can still go back and edit it.' : 'Set the project schedule.'
 }
+
 function saveDraft() {
   savedDraft.value = JSON.parse(JSON.stringify(draft.value))
-  formMessage.value = '草稿已保存，切换页面或刷新后仍可恢复。'
+  formMessage.value = 'Draft saved. Return to this page or refresh this tab to restore it.'
 }
+
 function restoreDraft() {
   if (savedDraft.value) {
     draft.value = JSON.parse(JSON.stringify(savedDraft.value))
     step.value = 0
-    formMessage.value = '已恢复上次保存的草稿。'
+    formMessage.value = 'Your saved draft has been restored.'
   }
 }
+
 function submit() {
   if (failNext.value) {
     failNext.value = false
-    formMessage.value = '模拟保存失败，草稿已保留，请重试提交。'
+    formMessage.value = 'Save failed. Your entries are still here. Retry to submit the request.'
     return
   }
-  const row = workspace.save(draft.value)
+  const row = saveProject(draft.value)
   if (!row) {
     formMessage.value = projectError(draft.value)
     return
@@ -43696,117 +44663,128 @@ function submit() {
   committed.value = row
   savedDraft.value = null
   step.value = 3
-  formMessage.value = '项目已创建，列表、卡片和工作台已同步。'
+  formMessage.value = 'Project created. Open it in the list, cards or dashboard.'
 }
+
 function resetForm() {
   step.value = 0
   draft.value = fresh()
   committed.value = null
   failNext.value = false
-  formMessage.value = '已清空当前表单，工作区里的项目不受影响。'
+  formMessage.value = 'Form cleared. Existing projects are unchanged.'
 }
 </script>
 <template>
-  <mp-space class="practice-page" direction="column" block size="lg"
-    ><mp-page-header title="创建项目申请" subtitle="基础资料 → 计划预算 → 核对提交 → 办理完成" :show-back="false"
-      ><template #extra
-        ><mp-space wrap><mp-button @click="resetForm">清空当前表单</mp-button></mp-space></template
-      ></mp-page-header
-    ><mp-space wrap size="sm"
-      ><mp-button @click="go('dashboard')">工作台</mp-button><mp-button @click="go('list')">项目列表</mp-button
-      ><mp-button @click="go('card')">卡片视图</mp-button
-      ><mp-button status="primary" @click="go('form')">创建申请</mp-button></mp-space
-    ><mp-card
-      ><mp-steps :model-value="step + 1"
-        ><mp-step>基础资料</mp-step><mp-step>计划预算</mp-step><mp-step>核对提交</mp-step
-        ><mp-step>办理完成</mp-step></mp-steps
-      ></mp-card
-    ><mp-card v-if="step === 0" title="基础资料"
-      ><mp-form :model="draft" layout="vertical" @submit="next"
-        ><mp-grid :cols="{ xs: 1, md: 2 }" :col-gap="16" :row-gap="8"
-          ><mp-grid-item
-            ><mp-form-item label="项目名称" field="name" :rules="required" feedback
-              ><mp-input v-model="draft.name" edit-mode="direct" placeholder="项目名称" /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="负责人" field="owner" :rules="required" feedback
-              ><mp-input v-model="draft.owner" edit-mode="direct" placeholder="负责人" /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="业务类型" field="category"
-              ><mp-select
-                v-model="draft.category"
-                :options="categories"
-                edit-mode="popup" /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="优先级" field="priority"
-              ><mp-select
-                v-model="draft.priority"
-                :options="priorities"
-                edit-mode="popup" /></mp-form-item></mp-grid-item></mp-grid
-        ><mp-space wrap
-          ><mp-button html-type="submit" status="primary">下一步：计划预算</mp-button
-          ><mp-button @click="saveDraft">保存草稿</mp-button
-          ><mp-button :disabled="!savedDraft" @click="restoreDraft">恢复草稿</mp-button></mp-space
-        ></mp-form
-      ></mp-card
-    ><mp-card v-else-if="step === 1" title="计划与预算"
-      ><mp-form :model="draft" layout="vertical" @submit="next"
-        ><mp-grid :cols="{ xs: 1, md: 2 }" :col-gap="16" :row-gap="8"
-          ><mp-grid-item
-            ><mp-form-item label="开始日期" field="startDate"
-              ><mp-date
-                v-model="draft.startDate"
-                value-format="YYYY-MM-DD"
-                edit-mode="popup" /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="截止日期" field="dueDate"
-              ><mp-date
-                v-model="draft.dueDate"
-                value-format="YYYY-MM-DD"
-                edit-mode="popup" /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="项目预算（元）" field="budget"
-              ><mp-input-number
-                v-model="draft.budget"
-                :min="0"
-                :precision="2"
-                edit-mode="direct" /></mp-form-item></mp-grid-item></mp-grid
-        ><mp-form-item label="项目说明" field="description"
-          ><mp-textarea
-            v-model="draft.description"
-            edit-mode="direct"
-            placeholder="项目目标、交付物和验收要求" /></mp-form-item
-        ><mp-space wrap
-          ><mp-button html-type="submit" status="primary">下一步：核对提交</mp-button
-          ><mp-button @click="step = 0">上一步</mp-button><mp-button @click="saveDraft">保存草稿</mp-button></mp-space
-        ></mp-form
-      ></mp-card
-    ><mp-card v-else-if="step === 2" title="核对项目申请"
-      ><mp-space direction="column" block
-        ><mp-cell>项目：{{ draft.name }} · 负责人：{{ draft.owner }}</mp-cell
-        ><mp-cell
-          >类型：{{ draft.category }} · 优先级：{{ draft.priority }} · 预算：{{ money(draft.budget) }} 元</mp-cell
-        ><mp-cell>执行计划：{{ draft.startDate || '待安排' }} 至 {{ draft.dueDate || '待安排' }}</mp-cell
-        ><mp-cell>项目说明：{{ draft.description || '未填写' }}</mp-cell
-        ><mp-checkbox v-model="failNext">模拟本次提交失败</mp-checkbox
-        ><mp-space wrap
-          ><mp-button status="primary" @click="submit">{{
-            formMessage.includes('失败') ? '重试提交' : '确认创建项目'
-          }}</mp-button
-          ><mp-button @click="step = 0">返回修改</mp-button></mp-space
-        ></mp-space
-      ></mp-card
-    ><mp-card v-else
-      ><mp-result status="success" title="项目已创建" :subtitle="committed.key + ' · ' + committed.name"
+  <mp-locale-provider locale="en-US">
+    <mp-space class="practice-page" direction="column" block size="lg"
+      ><mp-page-header
+        title="New project request"
+        subtitle="Project information → Plan and budget → Review → Complete"
+        :show-back="false"
         ><template #extra
+          ><mp-space wrap><mp-button @click="resetForm">Clear form</mp-button></mp-space></template
+        ></mp-page-header
+      ><mp-space wrap size="sm"
+        ><mp-button @click="go('dashboard')">Dashboard</mp-button><mp-button @click="go('list')">Project list</mp-button
+        ><mp-button @click="go('card')">Card view</mp-button
+        ><mp-button status="primary" @click="go('form')">New request</mp-button></mp-space
+      ><mp-card
+        ><mp-steps :model-value="step + 1"
+          ><mp-step>Project information</mp-step><mp-step>Plan and budget</mp-step><mp-step>Review</mp-step
+          ><mp-step>Complete</mp-step></mp-steps
+        ></mp-card
+      ><mp-card v-if="step === 0" title="Project information"
+        ><mp-form :model="draft" layout="vertical" @submit="next"
+          ><mp-grid :cols="{ xs: 1, md: 2 }" :col-gap="16" :row-gap="8"
+            ><mp-grid-item
+              ><mp-form-item label="Project name" field="name" :rules="required" feedback
+                ><mp-input
+                  v-model="draft.name"
+                  edit-mode="direct"
+                  placeholder="Project name" /></mp-form-item></mp-grid-item
+            ><mp-grid-item
+              ><mp-form-item label="Owner" field="owner" :rules="required" feedback
+                ><mp-input v-model="draft.owner" edit-mode="direct" placeholder="Owner" /></mp-form-item></mp-grid-item
+            ><mp-grid-item
+              ><mp-form-item label="Category" field="category"
+                ><mp-select
+                  v-model="draft.category"
+                  :options="categories"
+                  edit-mode="popup" /></mp-form-item></mp-grid-item
+            ><mp-grid-item
+              ><mp-form-item label="Priority" field="priority"
+                ><mp-select
+                  v-model="draft.priority"
+                  :options="priorities"
+                  edit-mode="popup" /></mp-form-item></mp-grid-item></mp-grid
           ><mp-space wrap
-            ><mp-button status="primary" @click="go('detail', { project: committed.key })">查看项目详情</mp-button
-            ><mp-button @click="go('list')">返回项目列表</mp-button
-            ><mp-button @click="resetForm">继续创建</mp-button></mp-space
-          ></template
-        ></mp-result
-      ></mp-card
-    ><mp-cell role="status" aria-live="polite">{{ formMessage }}</mp-cell></mp-space
-  >
+            ><mp-button html-type="submit" status="primary">Next: plan and budget</mp-button
+            ><mp-button @click="saveDraft">Save draft</mp-button
+            ><mp-button :disabled="!savedDraft" @click="restoreDraft">Restore draft</mp-button></mp-space
+          ></mp-form
+        ></mp-card
+      ><mp-card v-else-if="step === 1" title="Plan and budget"
+        ><mp-form :model="draft" layout="vertical" @submit="next"
+          ><mp-grid :cols="{ xs: 1, md: 2 }" :col-gap="16" :row-gap="8"
+            ><mp-grid-item
+              ><mp-form-item label="Start date" field="startDate"
+                ><mp-date
+                  v-model="draft.startDate"
+                  value-format="YYYY-MM-DD"
+                  edit-mode="popup" /></mp-form-item></mp-grid-item
+            ><mp-grid-item
+              ><mp-form-item label="Due date" field="dueDate"
+                ><mp-date
+                  v-model="draft.dueDate"
+                  value-format="YYYY-MM-DD"
+                  edit-mode="popup" /></mp-form-item></mp-grid-item
+            ><mp-grid-item
+              ><mp-form-item label="Project budget (CNY)" field="budget"
+                ><mp-input-number
+                  v-model="draft.budget"
+                  :min="0"
+                  :precision="2"
+                  edit-mode="direct" /></mp-form-item></mp-grid-item></mp-grid
+          ><mp-form-item label="Description" field="description"
+            ><mp-textarea
+              v-model="draft.description"
+              edit-mode="direct"
+              placeholder="Goals, deliverables and acceptance criteria" /></mp-form-item
+          ><mp-space wrap
+            ><mp-button html-type="submit" status="primary">Next: review</mp-button
+            ><mp-button @click="step = 0">Back</mp-button><mp-button @click="saveDraft">Save draft</mp-button></mp-space
+          ></mp-form
+        ></mp-card
+      ><mp-card v-else-if="step === 2" title="Review your request"
+        ><mp-space direction="column" block
+          ><mp-cell>Project: {{ draft.name }} · Owner: {{ draft.owner }}</mp-cell
+          ><mp-cell
+            >Category: {{ draft.category }} · Priority: {{ draft.priority }} · Budget:
+            {{ money(draft.budget) }} CNY</mp-cell
+          ><mp-cell>Schedule: {{ draft.startDate || 'Unscheduled' }} to {{ draft.dueDate || 'Unscheduled' }}</mp-cell
+          ><mp-cell>Description: {{ draft.description || 'Not provided' }}</mp-cell
+          ><mp-checkbox v-model="failNext">Simulate a failed submission</mp-checkbox
+          ><mp-space wrap
+            ><mp-button status="primary" @click="submit">{{
+              formMessage.includes('failed') ? 'Retry submission' : 'Create project'
+            }}</mp-button
+            ><mp-button @click="step = 0">Back to edit</mp-button></mp-space
+          ></mp-space
+        ></mp-card
+      ><mp-card v-else
+        ><mp-result status="success" title="Project created" :subtitle="committed.key + ' · ' + committed.name"
+          ><template #extra
+            ><mp-space wrap
+              ><mp-button status="primary" @click="go('detail', { project: committed.key })"
+                >View project details</mp-button
+              ><mp-button @click="go('list')">Back to project list</mp-button
+              ><mp-button @click="resetForm">Create another</mp-button></mp-space
+            ></template
+          ></mp-result
+        ></mp-card
+      ><mp-cell role="status" aria-live="polite">{{ formMessage }}</mp-cell></mp-space
+    >
+  </mp-locale-provider>
 </template>
 <style scoped>
 .practice-page {
@@ -43825,13 +44803,11 @@ function resetForm() {
 </style>
 ```
 
-## 移动端业务适配
+## Use the example in your app
 
-全部使用 Maple 自有组件。手机列表使用可选择的项目卡片，资料使用 Cell 展示，选择与日期使用 Popup。任务、跟进、收藏、归档和草稿在这些页面间共享，刷新保留当前浏览器会话数据。
+Copy the Vue single-file component into a project with Maple installed. It includes the component imports, styles, English text, sample records and interaction logic. The examples share data through this tab’s session storage. To connect the pages in your app, adapt the navigation paths to your routes.
 
-业务数据在 `practices-examples/shared/usePracticeData.js` 中；示例使用合成数据，不访问真实业务接口。归档可恢复，重置会还原整个工作区。
-
-参考信息组织：[Ant Design 表单页面](https://ant.design/docs/spec/research-form/) · [Arco Design Pro](https://github.com/arco-design/arco-design-pro) · [TDesign Starter](https://tdesign.tencent.com/starter)。全部界面使用本库组件组合。
+[All mobile business scenarios](llms/en-US/showcasePractices.md) · [Install Maple](llms/en-US/quickstart.md)
 
 ---
 
@@ -43839,242 +44815,602 @@ Document: llms/en-US/practiceList.md
 
 <!-- Source: docs/practiceList.en-US.md; locale: en-US; page: /en-US/practiceList -->
 
-# 查询列表页
+# Project list
 
-组合筛选、分页、编辑、交付、批量归档、恢复与 CSV 导出。
+Find projects by keyword, category or status and act on a selection from a phone.
 
-## 完整业务体验
+## Try the workflow
 
-按关键词、类型和状态组合查询；编辑项目后查看详情；归档所选项目，再勾选“查看已归档项目”并查询，恢复记录。导出的是当前筛选结果。
+Apply two filters and edit a matching project. Archive selected projects, turn on the archived filter and search again to restore them. Export CSV to see which records match the current filters.
 
-Example source: docs/practices-examples/list/basic.vue
+Example source: docs/practices-examples/list/basic.en-US.vue
 
 ```vue
 <script setup>
-import { computed, ref } from 'vue'
-import { projectError, usePracticeData } from '../shared/usePracticeData.js'
-import { usePracticeNavigation } from '../shared/usePracticeNavigation.js'
+import { ref, computed, reactive, toRef, watch, onMounted } from 'vue'
+import {
+  Button as MpButton,
+  Card as MpCard,
+  Cell as MpCell,
+  Checkbox as MpCheckbox,
+  Date as MpDate,
+  Dialog as MpDialog,
+  Empty as MpEmpty,
+  Form as MpForm,
+  FormItem as MpFormItem,
+  Grid as MpGrid,
+  GridItem as MpGridItem,
+  Input as MpInput,
+  InputNumber as MpInputNumber,
+  LocaleProvider as MpLocaleProvider,
+  PageHeader as MpPageHeader,
+  Pagination as MpPagination,
+  Progress as MpProgress,
+  Select as MpSelect,
+  Space as MpSpace,
+  Statistic as MpStatistic,
+  Tag as MpTag,
+  Textarea as MpTextarea,
+} from '@maple-design/ui-vue'
+import '@maple-design/ui-vue/style'
 
-const data = usePracticeData()
-const {
-  workspace,
-  rows,
-  projects,
-  favorites,
-  activity,
-  savedDraft,
-  latest,
-  query,
-  applied,
-  current,
-  selected,
-  notice,
-  statusOptions,
-  categories,
-  categoryOptions,
-  priorities,
-  filtered,
-  pageRows,
-  done,
-  budget,
-  overdue,
-  active,
-  detailOpen,
-  createOpen,
-  archiveOpen,
-  editingKey,
-  draft,
-  fresh,
-  search,
-  clear,
-  show,
-  finish,
-  finishSelected,
-  startCreate,
-  startEdit,
-  create,
-  requestArchive,
-  confirmArchive,
-  restore,
-  favorite,
-  reset,
-  exportCsv,
-} = data
-const { route, go, href } = usePracticeNavigation()
-const required = [(value) => !!value?.trim() || '此项不能为空']
-const money = (value) => Number(value).toLocaleString('zh-CN', { maximumFractionDigits: 2 })
-const columns = [
-  { title: '项目 / 编号', slotName: 'project' },
-  { title: '负责人', dataIndex: 'owner' },
-  { title: '进度与状态', slotName: 'state' },
-  { title: '预算', slotName: 'budget' },
-  { title: '截止日期', dataIndex: 'dueDate' },
-  { title: '操作', slotName: 'actions' },
-]
+const day = (offset) => {
+  const date = new Date()
+  date.setDate(date.getDate() + offset)
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+}
+
+const clone = (value) => JSON.parse(JSON.stringify(value))
+
+function initialProjects() {
+  return [
+    ['Service portal upgrade', 'Product team', 'Engineering', 48000, 3, 5, 'High'],
+    ['Brand refresh', 'Design team', 'Design', 26000, 0, 12, 'Normal'],
+    ['Equipment inspection', 'Operations team', 'Operations', 18000, 2, -1, 'High'],
+    ['Mobile usability review', 'Engineering team', 'Engineering', 12000, 4, -2, 'Normal'],
+    ['Design asset inventory', 'Design team', 'Design', 8000, 3, 8, 'Normal'],
+    ['Quarterly service review', 'Operations team', 'Operations', 6000, 0, 15, 'Normal'],
+  ].map(([name, owner, category, budget, completed, due, priority], index) => ({
+    key: `P-${1001 + index}`,
+    name,
+    owner,
+    category,
+    budget,
+    priority,
+    description: `${name} covers requirements, delivery and acceptance. Follow the checklist and record progress in the activity log.`,
+    startDate: day(-8),
+    dueDate: day(due),
+    archived: false,
+    tasks: ['Requirements', 'Planning', 'Delivery', 'Acceptance'].map((title, i) => ({
+      key: `task-${i}`,
+      title,
+      done: i < completed,
+    })),
+    progress: completed * 25,
+    status: completed === 4 ? 'Completed' : completed ? 'In progress' : 'Not started',
+  }))
+}
+
+function projectError(project) {
+  if (!project.name?.trim() || !project.owner?.trim()) return 'Enter a project name and an owner.'
+  if (!Number.isFinite(Number(project.budget)) || Number(project.budget) < 0)
+    return 'Budget must be a non-negative amount.'
+  if (project.startDate && project.dueDate && project.startDate > project.dueDate)
+    return 'The due date cannot precede the start date.'
+  return ''
+}
+
+const storageKey = 'maple-english-practices-v1'
+
+const sample = reactive({
+  rows: initialProjects(),
+  favorites: [],
+  activity: [],
+  savedDraft: null,
+  latest: null,
+})
+
+onMounted(() => {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(storageKey))
+    if (Array.isArray(saved?.rows) && Array.isArray(saved.activity) && Array.isArray(saved.favorites)) {
+      Object.assign(sample, saved)
+    }
+  } catch {
+    /* The demo also works with in-memory data. */
+  }
+  watch(
+    sample,
+    () => {
+      try {
+        sessionStorage.setItem(storageKey, JSON.stringify(sample))
+      } catch {
+        /* Continue in memory if storage is unavailable. */
+      }
+    },
+    { flush: 'sync' },
+  )
+})
+
+const rows = toRef(sample, 'rows')
+
+const favorites = toRef(sample, 'favorites')
+
+const activity = toRef(sample, 'activity')
+
+const savedDraft = toRef(sample, 'savedDraft')
+
+const latest = toRef(sample, 'latest')
+
+function record(project, text) {
+  activity.value.unshift({
+    key: `event-${Date.now()}-${activity.value.length}`,
+    project,
+    text,
+    at: new Date().toISOString(),
+  })
+  activity.value = activity.value.slice(0, 100)
+}
+
+function saveProject(payload, id) {
+  if (projectError(payload)) return null
+  const fields = {
+    name: payload.name.trim(),
+    owner: payload.owner.trim(),
+    category: payload.category,
+    budget: Number(payload.budget),
+    description: payload.description || '',
+    priority: payload.priority || 'Normal',
+    startDate: payload.startDate || '',
+    dueDate: payload.dueDate || '',
+  }
+  let row = rows.value.find((item) => item.key === id)
+  if (id && !row) return null
+  if (row) {
+    Object.assign(row, fields)
+    record(row.key, `Updated project: ${row.name}`)
+  } else {
+    row = {
+      ...fields,
+      key: `P-${Math.max(1006, ...rows.value.map((item) => Number(item.key.slice(2)))) + 1}`,
+      status: 'Not started',
+      progress: 0,
+      archived: false,
+      tasks: ['Requirements', 'Planning', 'Delivery', 'Acceptance'].map((title, i) => ({
+        key: `task-${i}`,
+        title,
+        done: false,
+      })),
+    }
+    rows.value.unshift(row)
+    latest.value = row.key
+    record(row.key, `Created project: ${row.name}`)
+  }
+  return row
+}
+
+function deliverProject(row) {
+  row.tasks.forEach((task) => {
+    task.done = true
+  })
+  row.status = 'Completed'
+  row.progress = 100
+  record(row.key, `Project delivered: ${row.name}`)
+}
+
+function setArchived(ids, archived = true) {
+  rows.value
+    .filter((row) => ids.includes(row.key))
+    .forEach((row) => {
+      row.archived = archived
+      record(row.key, `${archived ? 'Archived' : 'Restored'} project: ${row.name}`)
+    })
+}
+
+function resetWorkspace() {
+  rows.value = initialProjects()
+  favorites.value = []
+  savedDraft.value = null
+  latest.value = null
+  activity.value = []
+
+  record('', 'Sample workspace restored')
+}
+
+const query = ref({
+  keyword: '',
+  status: 'All',
+  category: 'All',
+  archived: false,
+  favorites: false,
+})
+
+const applied = ref({ ...query.value })
+
+const current = ref(1)
+
+const selected = ref([])
+
+const notice = ref("Pages share this tab's data, including after a refresh.")
+
+const statusOptions = ['All', 'Not started', 'In progress', 'Completed'].map((value) => ({
+  value,
+  label: value,
+}))
+
+const categories = ['Engineering', 'Design', 'Operations'].map((value) => ({
+  value,
+  label: value,
+}))
+
+const categoryOptions = [{ value: 'All', label: 'All categories' }, ...categories]
+
+const priorities = ['Normal', 'High', 'Urgent'].map((value) => ({
+  value,
+  label: value,
+}))
+
+const projects = computed(() => rows.value.filter((row) => !row.archived))
+
+const filtered = computed(() =>
+  rows.value.filter(
+    (row) =>
+      Boolean(row.archived) === applied.value.archived &&
+      (!applied.value.keyword ||
+        `${row.key} ${row.name} ${row.owner} ${row.category}`
+          .toLowerCase()
+          .includes(applied.value.keyword.toLowerCase())) &&
+      (applied.value.status === 'All' || row.status === applied.value.status) &&
+      (applied.value.category === 'All' || row.category === applied.value.category) &&
+      (!applied.value.favorites || favorites.value.includes(row.key)),
+  ),
+)
+
+const pageRows = computed(() => filtered.value.slice((current.value - 1) * 4, current.value * 4))
+
+watch(
+  () => filtered.value.length,
+  (length) => {
+    current.value = Math.min(current.value, Math.max(1, Math.ceil(length / 4)))
+  },
+  { flush: 'sync' },
+)
+
+const done = computed(() => projects.value.filter((row) => row.status === 'Completed').length)
+
+const budget = computed(() => projects.value.reduce((sum, row) => sum + row.budget, 0))
+
+const overdue = computed(
+  () => projects.value.filter((row) => row.status !== 'Completed' && row.dueDate && row.dueDate < day(0)).length,
+)
+
+const activeKey = ref(null)
+
+const detailOpen = ref(false)
+
+const createOpen = ref(false)
+
+const archiveOpen = ref(false)
+
+const editingKey = ref(null)
+
+const pendingArchive = ref([])
+
+const fresh = () => ({
+  name: '',
+  owner: '',
+  category: 'Engineering',
+  priority: 'Normal',
+  budget: 0,
+  startDate: day(0),
+  dueDate: day(7),
+  description: '',
+})
+
+const draft = ref(fresh())
+
+function search() {
+  applied.value = { ...query.value, keyword: query.value.keyword.trim() }
+  current.value = 1
+  selected.value = []
+  notice.value = `Matching projects: ${filtered.value.length}.`
+}
+
+function clear() {
+  query.value = {
+    keyword: '',
+    status: 'All',
+    category: 'All',
+    archived: false,
+    favorites: false,
+  }
+  search()
+}
+
+function finish(row) {
+  deliverProject(row)
+  notice.value = `‘${row.name}’ is complete. Metrics and details are up to date.`
+}
+
+function finishSelected() {
+  const batch = filtered.value.filter((row) => selected.value.includes(row.key))
+  batch.forEach(deliverProject)
+  notice.value = `Completed ${batch.length} selected projects.`
+  selected.value = []
+}
+
+function startCreate() {
+  editingKey.value = null
+  draft.value = fresh()
+  createOpen.value = true
+}
+
+function startEdit(row) {
+  editingKey.value = row.key
+  draft.value = clone(row)
+  createOpen.value = true
+}
+
+function create({ errors } = {}) {
+  if (errors || projectError(draft.value)) {
+    notice.value = errors ? 'Check the required fields.' : projectError(draft.value)
+    return null
+  }
+  const row = saveProject(draft.value, editingKey.value)
+  if (!row) return null
+  const editing = Boolean(editingKey.value)
+  createOpen.value = false
+  clear()
+  notice.value = `${editing ? 'Saved' : 'Created'} ${row.name}.`
+  return row
+}
+
+function requestArchive(ids) {
+  pendingArchive.value = ids
+  archiveOpen.value = true
+}
+
+function confirmArchive() {
+  setArchived(pendingArchive.value)
+  selected.value = []
+  archiveOpen.value = false
+  notice.value = 'Projects archived. Use the archive filter to restore them.'
+}
+
+function restore(row) {
+  setArchived([row.key], false)
+  notice.value = `Restored ${row.name}.`
+}
+
+function reset() {
+  resetWorkspace()
+  clear()
+  activeKey.value = null
+  detailOpen.value = false
+  createOpen.value = false
+  selected.value = []
+  notice.value = 'Sample workspace reset.'
+}
+
+function csv() {
+  const escape = (value) =>
+    `"${String(typeof value === 'string' && /^[=+@-]/.test(value) ? `'${value}` : value).replace(/"/g, '""')}"`
+  return (
+    '\ufeff' +
+    [
+      ['Project ID', 'Project name', 'Owner', 'Category', 'Status', 'Budget', 'Due date'],
+      ...filtered.value.map((row) => [row.key, row.name, row.owner, row.category, row.status, row.budget, row.dueDate]),
+    ]
+      .map((line) => line.map(escape).join(','))
+      .join('\r\n')
+  )
+}
+
+function exportCsv() {
+  const url = URL.createObjectURL(new Blob([csv()], { type: 'text/csv;charset=utf-8' }))
+  const link = document.createElement('a')
+  link.href = url
+  link.download = 'Project search results.csv'
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+  notice.value = `Exported ${filtered.value.length} matching records.`
+}
+
+function href(page, query = {}) {
+  const prefix = typeof window === 'undefined' ? '' : (window.location.pathname.match(/^(.*?)\/en-US\//)?.[1] ?? '')
+  const path = prefix + '/en-US/practice' + page[0].toUpperCase() + page.slice(1) + '/'
+  const search = new URLSearchParams(query).toString()
+  return path + (search ? '?' + search : '')
+}
+
+function go(page, query) {
+  window.location.assign(href(page, query))
+}
+
+const required = [(value) => !!value?.trim() || 'This field is required.']
+
+const money = (value) => Number(value).toLocaleString('en-US', { maximumFractionDigits: 2 })
 </script>
 <template>
-  <mp-space class="practice-page" direction="column" block size="lg"
-    ><mp-page-header title="项目管理" subtitle="统一查询、编辑、交付与归档的项目台账" :show-back="false"
-      ><template #extra
-        ><mp-space wrap
-          ><mp-button @click="exportCsv">导出查询结果</mp-button><mp-button @click="reset">重置工作区</mp-button
-          ><mp-button status="primary" @click="startCreate">快速新建</mp-button></mp-space
-        ></template
-      ></mp-page-header
-    ><mp-space wrap size="sm"
-      ><mp-button @click="go('dashboard')">工作台</mp-button><mp-button @click="go('list')">项目列表</mp-button
-      ><mp-button @click="go('card')">卡片视图</mp-button
-      ><mp-button status="primary" @click="go('form')">创建申请</mp-button></mp-space
-    ><mp-cell>本地演示工作区 · 各页面共享数据，刷新保留本次会话。归档可恢复，重置会还原整个工作区。</mp-cell
-    ><mp-grid :cols="{ xs: 2, md: 4 }" :col-gap="16" :row-gap="16"
-      ><mp-grid-item
-        ><mp-card><mp-statistic title="在管项目" :value="projects.length" /></mp-card></mp-grid-item
-      ><mp-grid-item
-        ><mp-card><mp-statistic title="已交付" :value="done" /></mp-card></mp-grid-item
-      ><mp-grid-item
-        ><mp-card><mp-statistic title="逾期待处理" :value="overdue" /></mp-card></mp-grid-item
-      ><mp-grid-item
-        ><mp-card
-          ><mp-statistic
-            title="预算合计（元）"
-            :value="budget"
-            show-group-separator /></mp-card></mp-grid-item></mp-grid
-    ><mp-card title="项目筛选"
-      ><mp-form :model="query" layout="vertical" @submit="search"
-        ><mp-grid :cols="{ xs: 1, md: 3 }" :col-gap="16" :row-gap="8"
-          ><mp-grid-item
-            ><mp-form-item label="关键词"
-              ><mp-input
-                v-model="query.keyword"
-                placeholder="项目、编号、负责人或类型"
-                edit-mode="direct"
-                clearable /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="项目状态"
-              ><mp-select
-                v-model="query.status"
-                :options="statusOptions"
-                edit-mode="popup" /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="业务类型"
-              ><mp-select
-                v-model="query.category"
-                :options="categoryOptions"
-                edit-mode="popup" /></mp-form-item></mp-grid-item></mp-grid
-        ><mp-space wrap
-          ><mp-checkbox v-model="query.archived" edit-mode="direct">查看已归档项目</mp-checkbox
-          ><mp-checkbox v-model="query.favorites" edit-mode="direct">仅看收藏</mp-checkbox
-          ><mp-button html-type="submit" status="primary">查询项目</mp-button
-          ><mp-button @click="clear">清空筛选</mp-button></mp-space
-        ></mp-form
-      ></mp-card
-    ><mp-card title="项目台账"
-      ><template #title-action
-        ><mp-space wrap
-          ><mp-button :disabled="!selected.length || applied.archived" @click="finishSelected"
-            >交付选中（{{ selected.length }}）</mp-button
-          ><mp-button :disabled="!selected.length || applied.archived" @click="requestArchive([...selected])"
-            >归档选中</mp-button
+  <mp-locale-provider locale="en-US">
+    <mp-space class="practice-page" direction="column" block size="lg"
+      ><mp-page-header
+        title="Project management"
+        subtitle="Search, edit, deliver and archive projects in one list"
+        :show-back="false"
+        ><template #extra
+          ><mp-space wrap
+            ><mp-button @click="exportCsv">Export filtered results</mp-button
+            ><mp-button @click="reset">Reset workspace</mp-button
+            ><mp-button status="primary" @click="startCreate">Quick create</mp-button></mp-space
+          ></template
+        ></mp-page-header
+      ><mp-space wrap size="sm"
+        ><mp-button @click="go('dashboard')">Dashboard</mp-button><mp-button @click="go('list')">Project list</mp-button
+        ><mp-button @click="go('card')">Card view</mp-button
+        ><mp-button status="primary" @click="go('form')">New request</mp-button></mp-space
+      ><mp-cell
+        >Local sample workspace · Changes are shared across these pages for this tab. You can restore archived projects.
+        Reset restores the sample data.</mp-cell
+      ><mp-grid :cols="{ xs: 2, md: 4 }" :col-gap="16" :row-gap="16"
+        ><mp-grid-item
+          ><mp-card><mp-statistic title="Active projects" :value="projects.length" /></mp-card></mp-grid-item
+        ><mp-grid-item
+          ><mp-card><mp-statistic title="Delivered" :value="done" /></mp-card></mp-grid-item
+        ><mp-grid-item
+          ><mp-card><mp-statistic title="Overdue" :value="overdue" /></mp-card></mp-grid-item
+        ><mp-grid-item
+          ><mp-card
+            ><mp-statistic
+              title="Total budget (CNY)"
+              :value="budget"
+              show-group-separator /></mp-card></mp-grid-item></mp-grid
+      ><mp-card title="Filter projects"
+        ><mp-form :model="query" layout="vertical" @submit="search"
+          ><mp-grid :cols="{ xs: 1, md: 3 }" :col-gap="16" :row-gap="8"
+            ><mp-grid-item
+              ><mp-form-item label="Keyword"
+                ><mp-input
+                  v-model="query.keyword"
+                  placeholder="Project name, ID, owner or category"
+                  edit-mode="direct"
+                  clearable /></mp-form-item></mp-grid-item
+            ><mp-grid-item
+              ><mp-form-item label="Project status"
+                ><mp-select
+                  v-model="query.status"
+                  :options="statusOptions"
+                  edit-mode="popup" /></mp-form-item></mp-grid-item
+            ><mp-grid-item
+              ><mp-form-item label="Category"
+                ><mp-select
+                  v-model="query.category"
+                  :options="categoryOptions"
+                  edit-mode="popup" /></mp-form-item></mp-grid-item></mp-grid
+          ><mp-space wrap
+            ><mp-checkbox v-model="query.archived" edit-mode="direct">Show archived projects</mp-checkbox
+            ><mp-checkbox v-model="query.favorites" edit-mode="direct">Favorites only</mp-checkbox
+            ><mp-button html-type="submit" status="primary">Search projects</mp-button
+            ><mp-button @click="clear">Clear filters</mp-button></mp-space
+          ></mp-form
+        ></mp-card
+      ><mp-card title="Project register"
+        ><template #title-action
+          ><mp-space wrap
+            ><mp-button :disabled="!selected.length || applied.archived" @click="finishSelected"
+              >Deliver selected ({{ selected.length }})</mp-button
+            ><mp-button :disabled="!selected.length || applied.archived" @click="requestArchive([...selected])"
+              >Archive selected</mp-button
+            ></mp-space
+          ></template
+        ><mp-space direction="column" block
+          ><mp-card
+            v-for="row in pageRows"
+            :key="row.key"
+            :title="row.name"
+            :subtitle="row.key"
+            :description="row.owner + ' · ' + row.category"
+            ><template #title-action
+              ><mp-checkbox
+                :model-value="selected.includes(row.key)"
+                :aria-label="`Select ${row.name}`"
+                @update:model-value="
+                  (checked) => (selected = checked ? [...selected, row.key] : selected.filter((key) => key !== row.key))
+                " /></template
+            ><mp-space direction="column" block
+              ><mp-space wrap
+                ><mp-tag>{{ row.status }}</mp-tag
+                ><mp-tag>{{ row.priority }}Priority</mp-tag></mp-space
+              ><mp-progress :percent="row.progress" /><mp-cell title="Due date">{{ row.dueDate || 'Not set' }}</mp-cell
+              ><mp-cell title="Budget">{{ money(row.budget) }} CNY</mp-cell></mp-space
+            ><template #footer
+              ><mp-space wrap
+                ><mp-button size="sm" @click="go('detail', { project: row.key })">Details</mp-button
+                ><mp-button v-if="!row.archived" size="sm" @click="startEdit(row)">Edit</mp-button
+                ><mp-button v-if="!row.archived" size="sm" :disabled="row.status === 'Completed'" @click="finish(row)"
+                  >Deliver</mp-button
+                ><mp-button v-if="row.archived" size="sm" @click="restore(row)">Restore</mp-button
+                ><mp-button v-else size="sm" @click="requestArchive([row.key])">Archive</mp-button></mp-space
+              ></template
+            ></mp-card
           ></mp-space
-        ></template
-      ><mp-space direction="column" block
-        ><mp-card
-          v-for="row in pageRows"
-          :key="row.key"
-          :title="row.name"
-          :subtitle="row.key"
-          :description="row.owner + ' · ' + row.category"
-          ><template #title-action
-            ><mp-checkbox
-              :model-value="selected.includes(row.key)"
-              :aria-label="`选择${row.name}`"
-              @update:model-value="
-                (checked) => (selected = checked ? [...selected, row.key] : selected.filter((key) => key !== row.key))
-              " /></template
-          ><mp-space direction="column" block
-            ><mp-space wrap
-              ><mp-tag>{{ row.status }}</mp-tag
-              ><mp-tag>{{ row.priority }}优先级</mp-tag></mp-space
-            ><mp-progress :percent="row.progress" /><mp-cell title="截止日期">{{ row.dueDate || '未设置' }}</mp-cell
-            ><mp-cell title="预算">{{ money(row.budget) }} 元</mp-cell></mp-space
-          ><template #footer
-            ><mp-space wrap
-              ><mp-button size="sm" @click="go('detail', { project: row.key })">详情</mp-button
-              ><mp-button v-if="!row.archived" size="sm" @click="startEdit(row)">编辑</mp-button
-              ><mp-button v-if="!row.archived" size="sm" :disabled="row.status === '已完成'" @click="finish(row)"
-                >交付</mp-button
-              ><mp-button v-if="row.archived" size="sm" @click="restore(row)">恢复</mp-button
-              ><mp-button v-else size="sm" @click="requestArchive([row.key])">归档</mp-button></mp-space
-            ></template
-          ></mp-card
-        ></mp-space
-      ><mp-empty v-if="!filtered.length" description="没有匹配项目，清空筛选可恢复结果" /><template #footer
-        ><mp-pagination v-model="current" :total="filtered.length" :page-size="4" /></template></mp-card
-    ><mp-cell role="status" aria-live="polite">{{ notice }}</mp-cell
-    ><mp-dialog
-      v-model:open="createOpen"
-      :title="editingKey ? '编辑项目资料' : '快速创建项目'"
-      :footer="false"
-      :unmount-on-close="true"
-      ><mp-form :model="draft" layout="vertical" @submit="create"
-        ><mp-grid :cols="{ xs: 1, md: 2 }" :col-gap="16" :row-gap="8"
-          ><mp-grid-item
-            ><mp-form-item label="项目名称" field="name" :rules="required" feedback
-              ><mp-input v-model="draft.name" edit-mode="direct" placeholder="项目名称" /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="负责人" field="owner" :rules="required" feedback
-              ><mp-input v-model="draft.owner" edit-mode="direct" placeholder="负责人" /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="业务类型" field="category"
-              ><mp-select
-                v-model="draft.category"
-                :options="categories"
-                edit-mode="popup" /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="优先级" field="priority"
-              ><mp-select
-                v-model="draft.priority"
-                :options="priorities"
-                edit-mode="popup" /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="开始日期" field="startDate"
-              ><mp-date
-                v-model="draft.startDate"
-                value-format="YYYY-MM-DD"
-                edit-mode="popup" /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="截止日期" field="dueDate"
-              ><mp-date
-                v-model="draft.dueDate"
-                value-format="YYYY-MM-DD"
-                edit-mode="popup" /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="项目预算（元）" field="budget"
-              ><mp-input-number
-                v-model="draft.budget"
-                :min="0"
-                :precision="2"
-                edit-mode="direct" /></mp-form-item></mp-grid-item></mp-grid
-        ><mp-form-item label="项目说明" field="description"
-          ><mp-textarea
-            v-model="draft.description"
-            edit-mode="direct"
-            placeholder="项目目标、交付物和验收要求" /></mp-form-item
-        ><mp-space wrap
-          ><mp-button html-type="submit" status="primary">{{ editingKey ? '保存项目' : '创建项目' }}</mp-button
-          ><mp-button @click="createOpen = false">取消</mp-button></mp-space
-        ><mp-cell role="status" aria-live="polite">{{ notice }}</mp-cell></mp-form
-      ></mp-dialog
-    ><mp-dialog v-model:open="archiveOpen" title="确认归档项目" :footer="false"
-      ><mp-space direction="column" block
-        ><mp-cell>将归档所选项目。项目、任务和操作记录会保留，可在“已归档”筛选中恢复。</mp-cell
-        ><mp-space wrap
-          ><mp-button status="warning" @click="confirmArchive">确认归档</mp-button
-          ><mp-button @click="archiveOpen = false">取消归档</mp-button></mp-space
-        ></mp-space
-      ></mp-dialog
-    ></mp-space
-  >
+        ><mp-empty
+          v-if="!filtered.length"
+          description="No matching projects. Clear the filters to see all projects." /><template #footer
+          ><mp-pagination v-model="current" :total="filtered.length" :page-size="4" /></template></mp-card
+      ><mp-cell role="status" aria-live="polite">{{ notice }}</mp-cell
+      ><mp-dialog
+        v-model:open="createOpen"
+        :title="editingKey ? 'Edit project details' : 'Create a project'"
+        :footer="false"
+        :unmount-on-close="true"
+        ><mp-form :model="draft" layout="vertical" @submit="create"
+          ><mp-grid :cols="{ xs: 1, md: 2 }" :col-gap="16" :row-gap="8"
+            ><mp-grid-item
+              ><mp-form-item label="Project name" field="name" :rules="required" feedback
+                ><mp-input
+                  v-model="draft.name"
+                  edit-mode="direct"
+                  placeholder="Project name" /></mp-form-item></mp-grid-item
+            ><mp-grid-item
+              ><mp-form-item label="Owner" field="owner" :rules="required" feedback
+                ><mp-input v-model="draft.owner" edit-mode="direct" placeholder="Owner" /></mp-form-item></mp-grid-item
+            ><mp-grid-item
+              ><mp-form-item label="Category" field="category"
+                ><mp-select
+                  v-model="draft.category"
+                  :options="categories"
+                  edit-mode="popup" /></mp-form-item></mp-grid-item
+            ><mp-grid-item
+              ><mp-form-item label="Priority" field="priority"
+                ><mp-select
+                  v-model="draft.priority"
+                  :options="priorities"
+                  edit-mode="popup" /></mp-form-item></mp-grid-item
+            ><mp-grid-item
+              ><mp-form-item label="Start date" field="startDate"
+                ><mp-date
+                  v-model="draft.startDate"
+                  value-format="YYYY-MM-DD"
+                  edit-mode="popup" /></mp-form-item></mp-grid-item
+            ><mp-grid-item
+              ><mp-form-item label="Due date" field="dueDate"
+                ><mp-date
+                  v-model="draft.dueDate"
+                  value-format="YYYY-MM-DD"
+                  edit-mode="popup" /></mp-form-item></mp-grid-item
+            ><mp-grid-item
+              ><mp-form-item label="Project budget (CNY)" field="budget"
+                ><mp-input-number
+                  v-model="draft.budget"
+                  :min="0"
+                  :precision="2"
+                  edit-mode="direct" /></mp-form-item></mp-grid-item></mp-grid
+          ><mp-form-item label="Description" field="description"
+            ><mp-textarea
+              v-model="draft.description"
+              edit-mode="direct"
+              placeholder="Goals, deliverables and acceptance criteria" /></mp-form-item
+          ><mp-space wrap
+            ><mp-button html-type="submit" status="primary">{{
+              editingKey ? 'Save project' : 'Create project'
+            }}</mp-button
+            ><mp-button @click="createOpen = false">Cancel</mp-button></mp-space
+          ><mp-cell role="status" aria-live="polite">{{ notice }}</mp-cell></mp-form
+        ></mp-dialog
+      ><mp-dialog v-model:open="archiveOpen" title="Archive selected projects?" :footer="false"
+        ><mp-space direction="column" block
+          ><mp-cell
+            >Archive the selected projects? Their tasks and history are kept. Restore them using the ‘Archived’
+            filter.</mp-cell
+          ><mp-space wrap
+            ><mp-button status="warning" @click="confirmArchive">Confirm archive</mp-button
+            ><mp-button @click="archiveOpen = false">Keep project</mp-button></mp-space
+          ></mp-space
+        ></mp-dialog
+      ></mp-space
+    >
+  </mp-locale-provider>
 </template>
 <style scoped>
 .practice-page {
@@ -44093,13 +45429,11 @@ const columns = [
 </style>
 ```
 
-## 移动端业务适配
+## Use the example in your app
 
-全部使用 Maple 自有组件。手机列表使用可选择的项目卡片，资料使用 Cell 展示，选择与日期使用 Popup。任务、跟进、收藏、归档和草稿在这些页面间共享，刷新保留当前浏览器会话数据。
+Copy the Vue single-file component into a project with Maple installed. It includes the component imports, styles, English text, sample records and interaction logic. The examples share data through this tab’s session storage. To connect the pages in your app, adapt the navigation paths to your routes.
 
-业务数据在 `practices-examples/shared/usePracticeData.js` 中；示例使用合成数据，不访问真实业务接口。归档可恢复，重置会还原整个工作区。
-
-参考信息组织：[Ant Design 表单页面](https://ant.design/docs/spec/research-form/) · [Arco Design Pro](https://github.com/arco-design/arco-design-pro) · [TDesign Starter](https://tdesign.tencent.com/starter)。全部界面使用本库组件组合。
+[All mobile business scenarios](llms/en-US/showcasePractices.md) · [Install Maple](llms/en-US/quickstart.md)
 
 ---
 
@@ -44107,100 +45441,162 @@ Document: llms/en-US/practiceResult.md
 
 <!-- Source: docs/practiceResult.en-US.md; locale: en-US; page: /en-US/practiceResult -->
 
-# 结果与异常页
+# Results and recovery
 
-结合最新项目记录提供成功反馈、异常恢复与下一步。
+Give the user a next action after submission, an empty search, a service failure or an access error.
 
-## 完整业务体验
+## Try the workflow
 
-体验服务失败重试、空状态创建申请和项目详情返回；办理成功时可以打开最近创建的真实本地项目。结果类型只用于本地演示，不调用真实业务后端。
+Select a service failure and retry. Switch to the empty state and start a request. After creating a project in the form, return to the success state and open the latest project.
 
-Example source: docs/practices-examples/result/basic.vue
+Example source: docs/practices-examples/result/basic.en-US.vue
 
 ```vue
 <script setup>
-import { computed, ref } from 'vue'
-import { projectError, usePracticeData } from '../shared/usePracticeData.js'
-import { usePracticeNavigation } from '../shared/usePracticeNavigation.js'
+import { ref, computed, reactive, toRef, watch, onMounted } from 'vue'
+import {
+  Button as MpButton,
+  Card as MpCard,
+  Cell as MpCell,
+  Form as MpForm,
+  FormItem as MpFormItem,
+  LocaleProvider as MpLocaleProvider,
+  PageHeader as MpPageHeader,
+  Result as MpResult,
+  Select as MpSelect,
+  Space as MpSpace,
+} from '@maple-design/ui-vue'
+import '@maple-design/ui-vue/style'
 
-const data = usePracticeData()
-const {
-  workspace,
-  rows,
-  projects,
-  favorites,
-  activity,
-  savedDraft,
-  latest,
-  query,
-  applied,
-  current,
-  selected,
-  notice,
-  statusOptions,
-  categories,
-  categoryOptions,
-  priorities,
-  filtered,
-  pageRows,
-  done,
-  budget,
-  overdue,
-  active,
-  detailOpen,
-  createOpen,
-  archiveOpen,
-  editingKey,
-  draft,
-  fresh,
-  search,
-  clear,
-  show,
-  finish,
-  finishSelected,
-  startCreate,
-  startEdit,
-  create,
-  requestArchive,
-  confirmArchive,
-  restore,
-  favorite,
-  reset,
-  exportCsv,
-} = data
-const { route, go, href } = usePracticeNavigation()
-const required = [(value) => !!value?.trim() || '此项不能为空']
-const money = (value) => Number(value).toLocaleString('zh-CN', { maximumFractionDigits: 2 })
-const state = ref(String(route.query.state || 'success'))
+const day = (offset) => {
+  const date = new Date()
+  date.setDate(date.getDate() + offset)
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+}
+
+function initialProjects() {
+  return [
+    ['Service portal upgrade', 'Product team', 'Engineering', 48000, 3, 5, 'High'],
+    ['Brand refresh', 'Design team', 'Design', 26000, 0, 12, 'Normal'],
+    ['Equipment inspection', 'Operations team', 'Operations', 18000, 2, -1, 'High'],
+    ['Mobile usability review', 'Engineering team', 'Engineering', 12000, 4, -2, 'Normal'],
+    ['Design asset inventory', 'Design team', 'Design', 8000, 3, 8, 'Normal'],
+    ['Quarterly service review', 'Operations team', 'Operations', 6000, 0, 15, 'Normal'],
+  ].map(([name, owner, category, budget, completed, due, priority], index) => ({
+    key: `P-${1001 + index}`,
+    name,
+    owner,
+    category,
+    budget,
+    priority,
+    description: `${name} covers requirements, delivery and acceptance. Follow the checklist and record progress in the activity log.`,
+    startDate: day(-8),
+    dueDate: day(due),
+    archived: false,
+    tasks: ['Requirements', 'Planning', 'Delivery', 'Acceptance'].map((title, i) => ({
+      key: `task-${i}`,
+      title,
+      done: i < completed,
+    })),
+    progress: completed * 25,
+    status: completed === 4 ? 'Completed' : completed ? 'In progress' : 'Not started',
+  }))
+}
+
+const storageKey = 'maple-english-practices-v1'
+
+const sample = reactive({
+  rows: initialProjects(),
+  favorites: [],
+  activity: [],
+  savedDraft: null,
+  latest: null,
+})
+
+onMounted(() => {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(storageKey))
+    if (Array.isArray(saved?.rows) && Array.isArray(saved.activity) && Array.isArray(saved.favorites)) {
+      Object.assign(sample, saved)
+    }
+  } catch {
+    /* The demo also works with in-memory data. */
+  }
+  watch(
+    sample,
+    () => {
+      try {
+        sessionStorage.setItem(storageKey, JSON.stringify(sample))
+      } catch {
+        /* Continue in memory if storage is unavailable. */
+      }
+    },
+    { flush: 'sync' },
+  )
+})
+
+const rows = toRef(sample, 'rows')
+
+const latest = toRef(sample, 'latest')
+
+const notice = ref("Pages share this tab's data, including after a refresh.")
+
+const params = ref({})
+
+onMounted(() => {
+  params.value = Object.fromEntries(new URLSearchParams(window.location.search))
+})
+
+function href(page, query = {}) {
+  const prefix = typeof window === 'undefined' ? '' : (window.location.pathname.match(/^(.*?)\/en-US\//)?.[1] ?? '')
+  const path = prefix + '/en-US/practice' + page[0].toUpperCase() + page.slice(1) + '/'
+  const search = new URLSearchParams(query).toString()
+  return path + (search ? '?' + search : '')
+}
+
+function go(page, query) {
+  window.location.assign(href(page, query))
+}
+
+const state = ref('success')
+
+onMounted(() => {
+  state.value = String(params.value.state || 'success')
+})
+
 const retries = ref(0)
-const lastProject = computed(() => rows.value.find((row) => row.key === (route.query.project || latest.value)))
+
+const lastProject = computed(() => rows.value.find((row) => row.key === (params.value.project || latest.value)))
+
 const resultOptions = [
-  { value: 'success', label: '办理成功' },
-  { value: '500', label: '服务异常' },
-  { value: '403', label: '无权限访问' },
-  { value: '404', label: '项目不存在' },
-  { value: 'empty', label: '暂无项目' },
+  { value: 'success', label: 'Success' },
+  { value: '500', label: 'Service error' },
+  { value: '403', label: 'Access denied' },
+  { value: '404', label: 'Project not found' },
+  { value: 'empty', label: 'No projects' },
 ]
+
 const content = computed(
   () =>
     ({
       success: [
-        '办理成功',
+        'Success',
         lastProject.value
           ? `${lastProject.value.key} · ${lastProject.value.name}`
-          : '可返回项目列表，或创建一份新申请。',
+          : 'Return to the project list or start a new request.',
       ],
-      500: ['保存暂时失败', '这是一种本地演示状态，重试恢复后可继续处理。'],
-      403: ['暂时无法访问', '当前演示权限不足，请返回工作台。'],
-      404: ['未找到项目', '请从项目列表重新选择，避免使用失效的项目编号。'],
-      empty: ['尚未建立项目', '创建一份申请，建立完整的项目与任务清单。'],
-    })[state.value] || ['结果类型无效', '请从下方选择一个演示状态。'],
+      500: ['Could not save', 'This example simulates a temporary failure. Retry to continue.'],
+      403: ['Access restricted', 'This example simulates restricted access. Return to the dashboard.'],
+      404: ['Project not found', 'Choose a project from the list to open its current details.'],
+      empty: ['No projects yet', 'Create a request to start a project with a delivery checklist.'],
+    })[state.value] || ['Unknown result', 'Select a result below.'],
 )
+
 function recover() {
   if (state.value === '500') {
     retries.value++
     state.value = 'success'
-    notice.value = `重试成功（${retries.value} 次），可以继续处理。`
+    notice.value = `Retry ${retries.value} succeeded.`
   } else if (state.value === 'empty') {
     go('form')
   } else {
@@ -44209,35 +45605,40 @@ function recover() {
 }
 </script>
 <template>
-  <mp-space class="practice-page" direction="column" block size="lg"
-    ><mp-page-header title="办理结果与异常恢复" subtitle="结合实际项目记录提供下一步操作" :show-back="false"
-      ><template #extra><mp-space wrap></mp-space></template></mp-page-header
-    ><mp-space wrap size="sm"
-      ><mp-button @click="go('dashboard')">工作台</mp-button><mp-button @click="go('list')">项目列表</mp-button
-      ><mp-button @click="go('card')">卡片视图</mp-button
-      ><mp-button status="primary" @click="go('form')">创建申请</mp-button></mp-space
-    ><mp-card title="结果体验"
-      ><mp-form layout="vertical"
-        ><mp-form-item label="演示结果类型"
-          ><mp-select v-model="state" :options="resultOptions" edit-mode="popup" /></mp-form-item></mp-form></mp-card
-    ><mp-card
-      ><mp-result
-        :status="resultOptions.some((item) => item.value === state) ? state : 'warning'"
-        :title="content[0]"
-        :subtitle="content[1]"
-        ><template #extra
-          ><mp-space wrap
-            ><mp-button status="primary" @click="recover">{{
-              state === '500' ? '重试处理' : state === 'empty' ? '创建项目申请' : '返回项目列表'
-            }}</mp-button
-            ><mp-button v-if="state === 'success' && lastProject" @click="go('detail', { project: lastProject.key })"
-              >查看最新项目</mp-button
-            ><mp-button @click="go('dashboard')">返回工作台</mp-button></mp-space
-          ></template
-        ></mp-result
-      ></mp-card
-    ><mp-cell role="status" aria-live="polite">{{ notice }}</mp-cell></mp-space
-  >
+  <mp-locale-provider locale="en-US">
+    <mp-space class="practice-page" direction="column" block size="lg"
+      ><mp-page-header
+        title="Results and recovery"
+        subtitle="Choose the next action for a project or recover from an error"
+        :show-back="false"
+        ><template #extra><mp-space wrap></mp-space></template></mp-page-header
+      ><mp-space wrap size="sm"
+        ><mp-button @click="go('dashboard')">Dashboard</mp-button><mp-button @click="go('list')">Project list</mp-button
+        ><mp-button @click="go('card')">Card view</mp-button
+        ><mp-button status="primary" @click="go('form')">New request</mp-button></mp-space
+      ><mp-card title="View result"
+        ><mp-form layout="vertical"
+          ><mp-form-item label="Result to preview"
+            ><mp-select v-model="state" :options="resultOptions" edit-mode="popup" /></mp-form-item></mp-form></mp-card
+      ><mp-card
+        ><mp-result
+          :status="resultOptions.some((item) => item.value === state) ? state : 'warning'"
+          :title="content[0]"
+          :subtitle="content[1]"
+          ><template #extra
+            ><mp-space wrap
+              ><mp-button status="primary" @click="recover">{{
+                state === '500' ? 'Retry' : state === 'empty' ? 'New project request' : 'Back to project list'
+              }}</mp-button
+              ><mp-button v-if="state === 'success' && lastProject" @click="go('detail', { project: lastProject.key })"
+                >View latest project</mp-button
+              ><mp-button @click="go('dashboard')">Back to dashboard</mp-button></mp-space
+            ></template
+          ></mp-result
+        ></mp-card
+      ><mp-cell role="status" aria-live="polite">{{ notice }}</mp-cell></mp-space
+    >
+  </mp-locale-provider>
 </template>
 <style scoped>
 .practice-page {
@@ -44256,13 +45657,11 @@ function recover() {
 </style>
 ```
 
-## 移动端业务适配
+## Use the example in your app
 
-全部使用 Maple 自有组件。手机列表使用可选择的项目卡片，资料使用 Cell 展示，选择与日期使用 Popup。任务、跟进、收藏、归档和草稿在这些页面间共享，刷新保留当前浏览器会话数据。
+Copy the Vue single-file component into a project with Maple installed. It includes the component imports, styles, English text, sample records and interaction logic. The examples share data through this tab’s session storage. To connect the pages in your app, adapt the navigation paths to your routes.
 
-业务数据在 `practices-examples/shared/usePracticeData.js` 中；示例使用合成数据，不访问真实业务接口。归档可恢复，重置会还原整个工作区。
-
-参考信息组织：[Ant Design 表单页面](https://ant.design/docs/spec/research-form/) · [Arco Design Pro](https://github.com/arco-design/arco-design-pro) · [TDesign Starter](https://tdesign.tencent.com/starter)。全部界面使用本库组件组合。
+[All mobile business scenarios](llms/en-US/showcasePractices.md) · [Install Maple](llms/en-US/quickstart.md)
 
 ---
 
@@ -45355,6 +46754,34 @@ import '@maple-design/ui-vue/button/style'
 ```
 
 The component style entry includes the required foundation styles. Run your project’s development command to see the button.
+
+## Use a CDN
+
+Save the following as `index.html` and open it in a browser. Click the button to increment the counter.
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maple CDN</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@maple-design/ui-vue@1.8.2/umd/maple.css">
+</head>
+<body>
+  <div id="app">
+    <mp-button status="primary" @click="count++">Clicks {{ count }}</mp-button>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/vue@3.5.46/dist/vue.global.prod.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@maple-design/ui-vue@1.8.2/umd/maple.js"></script>
+  <script>
+    Vue.createApp({ data: () => ({ count: 0 }) }).use(Maple.default).mount('#app')
+  </script>
+</body>
+</html>
+```
+
+UNPKG mirror · [JS](https://unpkg.com/@maple-design/ui-vue@1.8.2/umd/maple.js) · [CSS](https://unpkg.com/@maple-design/ui-vue@1.8.2/umd/maple.css)
 
 ## Next steps
 
@@ -54035,89 +55462,199 @@ Document: llms/en-US/showcasePractices.md
 
 <!-- Source: docs/showcasePractices.en-US.md; locale: en-US; page: /en-US/showcasePractices -->
 
-# 最佳实践
+# Mobile business scenarios
 
-Example source: docs/practices-examples/overview.vue
+Follow one project from creation to delivery. Start with the page that matches the task. Each example includes a working mobile interface and its complete Vue source.
+
+Example source: docs/practices-examples/overview.en-US.vue
 
 ```vue
 <script setup>
-import { useRoute, useRouter } from 'vue-router'
-import { usePracticeData } from './shared/usePracticeData.js'
-import { usePracticeNavigation } from './shared/usePracticeNavigation.js'
+import { computed, reactive, toRef, watch, onMounted } from 'vue'
+import {
+  Button as MpButton,
+  Card as MpCard,
+  Cell as MpCell,
+  Grid as MpGrid,
+  GridItem as MpGridItem,
+  LocaleProvider as MpLocaleProvider,
+  PageHeader as MpPageHeader,
+  Space as MpSpace,
+  Statistic as MpStatistic,
+  Tag as MpTag,
+} from '@maple-design/ui-vue'
+import '@maple-design/ui-vue/style'
 
-const { projects, done, overdue, savedDraft } = usePracticeData()
-const { go } = usePracticeNavigation()
+const day = (offset) => {
+  const date = new Date()
+  date.setDate(date.getDate() + offset)
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+}
 
-const route = useRoute()
-const router = useRouter()
+function initialProjects() {
+  return [
+    ['Service portal upgrade', 'Product team', 'Engineering', 48000, 3, 5, 'High'],
+    ['Brand refresh', 'Design team', 'Design', 26000, 0, 12, 'Normal'],
+    ['Equipment inspection', 'Operations team', 'Operations', 18000, 2, -1, 'High'],
+    ['Mobile usability review', 'Engineering team', 'Engineering', 12000, 4, -2, 'Normal'],
+    ['Design asset inventory', 'Design team', 'Design', 8000, 3, 8, 'Normal'],
+    ['Quarterly service review', 'Operations team', 'Operations', 6000, 0, 15, 'Normal'],
+  ].map(([name, owner, category, budget, completed, due, priority], index) => ({
+    key: `P-${1001 + index}`,
+    name,
+    owner,
+    category,
+    budget,
+    priority,
+    description: `${name} covers requirements, delivery and acceptance. Follow the checklist and record progress in the activity log.`,
+    startDate: day(-8),
+    dueDate: day(due),
+    archived: false,
+    tasks: ['Requirements', 'Planning', 'Delivery', 'Acceptance'].map((title, i) => ({
+      key: `task-${i}`,
+      title,
+      done: i < completed,
+    })),
+    progress: completed * 25,
+    status: completed === 4 ? 'Completed' : completed ? 'In progress' : 'Not started',
+  }))
+}
+
+const storageKey = 'maple-english-practices-v1'
+
+const sample = reactive({
+  rows: initialProjects(),
+  favorites: [],
+  activity: [],
+  savedDraft: null,
+  latest: null,
+})
+
+onMounted(() => {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(storageKey))
+    if (Array.isArray(saved?.rows) && Array.isArray(saved.activity) && Array.isArray(saved.favorites)) {
+      Object.assign(sample, saved)
+    }
+  } catch {
+    /* The demo also works with in-memory data. */
+  }
+  watch(
+    sample,
+    () => {
+      try {
+        sessionStorage.setItem(storageKey, JSON.stringify(sample))
+      } catch {
+        /* Continue in memory if storage is unavailable. */
+      }
+    },
+    { flush: 'sync' },
+  )
+})
+
+const rows = toRef(sample, 'rows')
+
+const savedDraft = toRef(sample, 'savedDraft')
+
+const projects = computed(() => rows.value.filter((row) => !row.archived))
+
+const done = computed(() => projects.value.filter((row) => row.status === 'Completed').length)
+
+const overdue = computed(
+  () => projects.value.filter((row) => row.status !== 'Completed' && row.dueDate && row.dueDate < day(0)).length,
+)
+
+function href(page, query = {}) {
+  const prefix = typeof window === 'undefined' ? '' : (window.location.pathname.match(/^(.*?)\/en-US\//)?.[1] ?? '')
+  const path = prefix + '/en-US/practice' + page[0].toUpperCase() + page.slice(1) + '/'
+  const search = new URLSearchParams(query).toString()
+  return path + (search ? '?' + search : '')
+}
+
+function go(page, query) {
+  window.location.assign(href(page, query))
+}
+
 const pages = [
   {
     slug: 'dashboard',
-    title: '团队工作台',
-    doc: 'practiceDashboard',
-    summary: '范围筛选、指标联动、待办完成与详情查看。',
+    title: 'Team dashboard',
+    summary: 'Filter project metrics, complete pending work and open project details.',
   },
-  { slug: 'list', title: '查询列表页', doc: 'practiceList', summary: '查询、重置、分页、选择、批量完成、新建与详情。' },
-  { slug: 'card', title: '项目卡片页', doc: 'practiceCard', summary: '响应式项目空间、筛选、收藏、新建与详情。' },
+  { slug: 'list', title: 'Project list', summary: 'Search, paginate, select records and complete projects in bulk.' },
+  {
+    slug: 'card',
+    title: 'Project cards',
+    summary: 'Filter mobile cards, save favorites and open individual projects.',
+  },
   {
     slug: 'detail',
-    title: '业务详情页',
-    doc: 'practiceDetail',
-    summary: '动态项目资料、交付任务、进度、跟进与可恢复归档。',
+    title: 'Project details',
+    summary: 'Manage tasks, delivery progress, follow-up notes and archiving.',
   },
-  { slug: 'form', title: '分步表单页', doc: 'practiceForm', summary: '必填校验、草稿恢复、信息确认、失败重试与结果。' },
+  {
+    slug: 'form',
+    title: 'Multi-step project form',
+    summary: 'Validate required fields, recover a draft and retry a submission.',
+  },
   {
     slug: 'result',
-    title: '结果与异常页',
-    doc: 'practiceResult',
-    summary: '成功、服务失败、无权限、页面丢失和空结果。',
+    title: 'Results and recovery',
+    summary: 'Explore success, service errors, denied access, missing pages and empty results.',
   },
 ]
-function open(page) {
-  router.push(`/${route.path.startsWith('/en-US/') ? 'en-US' : 'zh-CN'}/${page.doc}`)
-}
 </script>
 <template>
-  <mp-space direction="column" block size="lg"
-    ><mp-page-header
-      title="常用业务页面"
-      subtitle="从查询、创建到处理与反馈，全部使用自有组件"
-      :show-back="false"
-    /><mp-grid :cols="{ xs: 2, md: 4 }" :col-gap="16" :row-gap="16"
-      ><mp-grid-item
-        ><mp-card><mp-statistic title="在管项目" :value="projects.length" /></mp-card></mp-grid-item
-      ><mp-grid-item
-        ><mp-card><mp-statistic title="已交付" :value="done" /></mp-card></mp-grid-item
-      ><mp-grid-item
-        ><mp-card><mp-statistic title="逾期待处理" :value="overdue" /></mp-card></mp-grid-item
-      ><mp-grid-item
-        ><mp-card
-          ><mp-space direction="column"
-            ><mp-tag>{{ savedDraft ? '有未提交草稿' : '没有未提交草稿' }}</mp-tag
-            ><mp-button @click="go('form')">{{ savedDraft ? '继续填写草稿' : '创建第一份申请' }}</mp-button></mp-space
-          ></mp-card
-        ></mp-grid-item
-      ></mp-grid
-    ><mp-card
-      ><mp-cell
-        >以项目协作为同一业务背景，演示真实的查询、校验、取消、提交和恢复。所有页面共享项目台账与操作记录，刷新保留会话数据，归档可恢复。</mp-cell
-      ></mp-card
-    ><mp-grid style="width: 100%" :cols="{ xs: 1, md: 2 }" :col-gap="16" :row-gap="16"
-      ><mp-grid-item v-for="(page, index) in pages" :key="page.slug"
-        ><mp-card :title="page.title" :subtitle="'0' + (index + 1)" :description="page.summary"
-          ><template #footer
-            ><mp-button status="primary" @click="open(page)">打开{{ page.title }}</mp-button></template
-          ></mp-card
-        ></mp-grid-item
-      ></mp-grid
-    ></mp-space
-  >
+  <mp-locale-provider locale="en-US">
+    <mp-space direction="column" block size="lg"
+      ><mp-page-header
+        title="Mobile business scenarios"
+        subtitle="A project workspace built with Maple mobile components"
+        :show-back="false"
+      /><mp-grid :cols="{ xs: 2, md: 4 }" :col-gap="16" :row-gap="16"
+        ><mp-grid-item
+          ><mp-card><mp-statistic title="Active projects" :value="projects.length" /></mp-card></mp-grid-item
+        ><mp-grid-item
+          ><mp-card><mp-statistic title="Delivered" :value="done" /></mp-card></mp-grid-item
+        ><mp-grid-item
+          ><mp-card><mp-statistic title="Overdue" :value="overdue" /></mp-card></mp-grid-item
+        ><mp-grid-item
+          ><mp-card
+            ><mp-space direction="column"
+              ><mp-tag>{{ savedDraft ? 'Draft available' : 'No pending drafts' }}</mp-tag
+              ><mp-button @click="go('form')">{{
+                savedDraft ? 'Continue draft' : 'Create a request'
+              }}</mp-button></mp-space
+            ></mp-card
+          ></mp-grid-item
+        ></mp-grid
+      ><mp-card
+        ><mp-cell
+          >Follow one project through search, validation, submission and recovery. The pages share records in this tab.
+          Refresh to retain the session or restore an archived project.</mp-cell
+        ></mp-card
+      ><mp-grid style="width: 100%" :cols="{ xs: 1, md: 2 }" :col-gap="16" :row-gap="16"
+        ><mp-grid-item v-for="(page, index) in pages" :key="page.slug"
+          ><mp-card :title="page.title" :subtitle="'0' + (index + 1)" :description="page.summary"
+            ><template #footer
+              ><mp-button status="primary" @click="go(page.slug)">Open {{ page.title }}</mp-button></template
+            ></mp-card
+          ></mp-grid-item
+        ></mp-grid
+      ></mp-space
+    >
+  </mp-locale-provider>
 </template>
 ```
 
-参考页面的信息分组与操作流程，界面全部由本库组件实现，不引入 Ant Design、Arco 或 TDesign 的组件和样式。
+## Choose a workflow
 
-参考：[Ant Design 表单页面设计](https://ant.design/docs/spec/research-form/) · [Arco Design Pro](https://github.com/arco-design/arco-design-pro) · [TDesign Starter](https://tdesign.tencent.com/starter)。
+- [Team dashboard](llms/en-US/practiceDashboard.md) — Review project counts, budgets and pending deliveries for one team or category.
+- [Project list](llms/en-US/practiceList.md) — Find projects by keyword, category or status and act on a selection from a phone.
+- [Project cards](llms/en-US/practiceCard.md) — Browse projects as cards when the project name, owner and delivery status matter more than a dense table.
+- [Project details](llms/en-US/practiceDetail.md) — Keep project information, delivery tasks and follow-up notes together while someone works on one record.
+- [Multi-step project form](llms/en-US/practiceForm.md) — Split a request into project information, schedule and budget, and final review. Preserve the draft when the user leaves before submission.
+- [Results and recovery](llms/en-US/practiceResult.md) — Give the user a next action after submission, an empty search, a service failure or an access error.
 
 ---
 
