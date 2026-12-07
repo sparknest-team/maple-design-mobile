@@ -72,7 +72,7 @@ Documentation language: zh-CN.
 - [加载](./llms/zh-CN/loading.md): /zh-CN/loading
 - [LocaleProvider](./llms/zh-CN/locale-provider.md): /zh-CN/locale-provider
 - [国际化](./llms/zh-CN/locale.md): /zh-CN/locale
-- [MCP 接入与故障排查](./llms/zh-CN/mcp.md): /zh-CN/mcp
+- [MCP 接入](./llms/zh-CN/mcp.md): /zh-CN/mcp
 - [Mention](./llms/zh-CN/mention.md): /zh-CN/mention
 - [Menu 菜单](./llms/zh-CN/menu.md): /zh-CN/menu
 - [全局提示](./llms/zh-CN/message.md): /zh-CN/message
