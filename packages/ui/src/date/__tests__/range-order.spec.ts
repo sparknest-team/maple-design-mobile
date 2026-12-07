@@ -157,7 +157,7 @@ it('cancels a reversed Now draft and restores the committed range on reopen', as
   expect(wrapper.emitted('update:modelValue')).toBeUndefined()
   await wrapper.get('[aria-haspopup=dialog]:not(:disabled):not([aria-disabled=true])').trigger('click')
   expect(wrapper.find('[role=alert]').exists()).toBe(false)
-  expect(rangeControls(wrapper)[0].get('small').text()).toBe('09:30:00')
+  expect(wrapper.get('.mp-date-range-picker__view-toggle').text()).toBe('09:30:00')
   expect(wrapper.find('.mp-date-range-picker__summaries').exists()).toBe(true)
   expect(action(wrapper, '确认').attributes('disabled')).toBeUndefined()
 })

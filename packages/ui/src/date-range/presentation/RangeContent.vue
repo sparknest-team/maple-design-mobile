@@ -260,7 +260,9 @@ export default defineComponent({
       const values = summaryDisplays.value.map(({ date, time }, index) =>
         focusKind.value === 'date' ? time : endpointValues.value[index] && date,
       )
-      if (singleEndpoint.value) return values[activeIndex.value]
+      if (singleEndpoint.value) {
+        return values[activeIndex.value]
+      }
       return values.some(Boolean) ? values.map((value) => value || '—').join(' – ') : undefined
     })
     const summaryLabels = computed(() =>
