@@ -75,6 +75,7 @@ test('discover the official draft workflow and return the entry and every import
   }
   const page = await call('get_practice', { practice: 'form' })
   assert.match(page.content[0].text, /保存草稿/)
+  assert.ok(page.content[1].text.includes('/zh-CN/practices/form/ → practices-examples/form/basic.vue'))
   for (const path of ['form/basic.vue', 'shared/usePracticeData.js', 'shared/usePracticeNavigation.js']) {
     const name = 'practices-examples/' + path
     const source = await readFile(new URL('../../packages/ui/docs/' + name, import.meta.url), 'utf8')
@@ -98,6 +99,7 @@ test('English scenario search and detail return the English page and its standal
     const source = await readFile(new URL(path, docs), 'utf8')
     assert.ok(content[0].text.includes(markdown))
     assert.ok(markdown.includes('./' + path))
+    assert.ok(content[1].text.includes(`/en-US/practices/${id}/ → ${path}`))
     assert.deepEqual(content.slice(2).map((block) => block.text), [path + '\n\n' + source])
     assert.doesNotMatch(source, /from\s+['"]\.|\p{Script=Han}/u)
   }

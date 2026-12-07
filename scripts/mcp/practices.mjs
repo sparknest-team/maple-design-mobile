@@ -14,7 +14,7 @@ export async function readPractices(docs, locale, demoReferences) {
     }
     const [slug] = path.split('.')
     const id = slug.slice('practice'.length).toLowerCase()
-    const route = `/${locale}/${slug}/`
+    const route = `/${locale}/practices/${id}/`
     const title = markdown.match(/^#\s+(.+)$/m)?.[1]?.trim() ?? id
     const summary =
       markdown

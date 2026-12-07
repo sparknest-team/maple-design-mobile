@@ -43,7 +43,7 @@ export function liveCatalog(source) {
       const file = resolve(source, path)
       const markdown = await readSource(file)
       const [id] = path.split(sep)
-      const route = `/${language}/${id}/`
+      const route = `/${language}/components/${id}/`
       const title = markdown.match(/^#\s+(.+)$/m)?.[1] ?? id
       docs.push({ id, title, file, route, markdown })
     }

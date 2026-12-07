@@ -78,14 +78,18 @@ test('one HTTP endpoint serves exact versions, both languages, and newly publish
   assert.deepEqual((await call('list_versions', {})).content[0].text.split('\n'), ['1.1.0', '1.0.0'])
   for (const version of ['1.1.0', '1.0.0']) {
     const practice = await call('get_practice', { version, practice: 'form' })
+    assert.ok(practice.content[1].text.endsWith('https://maple.show/vue/zh-CN/practices/form/'))
     assert.ok(practice.content.some((block) => block.text.endsWith('<template>' + version + '</template>')))
     assert.equal((await call('search_practices', { version, locale: 'en-US' })).isError, true)
     for (const locale of ['zh-CN', 'en-US']) {
       const args = { version, locale, component: 'select' }
       const component = await call('get_component', args)
       assert.ok(component.content[0].text.includes(locale + ' ' + version))
-      assert.ok(component.content[1].text.endsWith(`https://maple.show/${locale}/select/`))
-      assert.equal((await call('get_demo', { ...args, src })).content[0].text, version)
+      const website = `https://maple.show/vue/${locale}/components/select/`
+      assert.ok(component.content[1].text.endsWith(website))
+      const demo = await call('get_demo', { ...args, src })
+      assert.equal(demo.content[0].text, version)
+      assert.ok(demo.content[1].text.endsWith(website))
     }
   }
   await writeFile(
