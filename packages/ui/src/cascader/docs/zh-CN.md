@@ -90,6 +90,12 @@
 ../example/demos/panel-review.vue
 ```
 
+### 字段外观
+
+```demo
+../example/demos/appearance-lab.vue
+```
+
 ## API
 
 ### Cascader Props

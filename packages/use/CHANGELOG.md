@@ -1,5 +1,26 @@
 # @maple-design/use-vue
 
+## 1.8.2
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @maple-design/shared-vue@1.8.2
+
+## 1.8.1
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @maple-design/shared-vue@1.8.1
+
+## 1.8.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @maple-design/shared-vue@1.8.0
+
 ## 1.7.0
 
 ### Patch Changes

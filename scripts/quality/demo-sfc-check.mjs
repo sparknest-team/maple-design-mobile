@@ -112,7 +112,7 @@ function checkResolverImports(filename, code) {
         if (!publicRuntimeExports.has(name)) {
           issues.push(`"${name}" is not exported by the public library entry`)
         }
-        if (!programmaticApis.has(name)) {
+        if (!programmaticApis.has(name) && !new RegExp(`\\bh\\(\\s*${name}\\s*,`).test(code)) {
           issues.push(`do not import template component "${name}"; use MapleResolver`)
         }
       }

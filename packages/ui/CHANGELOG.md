@@ -1,5 +1,41 @@
 # @maple-design/ui-vue
 
+## 1.8.2
+
+### Patch Changes
+
+- [#94](https://github.com/sparknest-team/maple-design-mobile/pull/94) [`d854d15`](https://github.com/sparknest-team/maple-design-mobile/commit/d854d153435e5adc0cc1ea0d1b22dffca8078eba) Thanks [@sparknest-team](https://github.com/sparknest-team)! - 修复按需引入 Cascader 时搜索输入框缺少 Input 样式的问题。
+- Updated dependencies []:
+  - @maple-design/icons-vue@1.8.2
+  - @maple-design/shared-vue@1.8.2
+  - @maple-design/use-vue@1.8.2
+
+## 1.8.1
+
+### Patch Changes
+
+- [#89](https://github.com/sparknest-team/maple-design-mobile/pull/89) [`00ccb98`](https://github.com/sparknest-team/maple-design-mobile/commit/00ccb9843cf61b190c8214148c506a67376f863b) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Use a shared underlined start/end switch in DateRange and TimeRange endpoint mode. Each button displays the selected value on a smaller second line.
+
+  Paired wheels show both draft times as captions. The active wheel marks the endpoint that Now updates.
+
+- Updated dependencies []:
+  - @maple-design/icons-vue@1.8.1
+  - @maple-design/shared-vue@1.8.1
+  - @maple-design/use-vue@1.8.1
+
+## 1.8.0
+
+### Minor Changes
+
+- [#87](https://github.com/sparknest-team/maple-design-mobile/pull/87) [`3f09ccc`](https://github.com/sparknest-team/maple-design-mobile/commit/3f09cccc38bd2e9d5b736662fd6c7acd62238730) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Align Button, Alert and Message appearances across five variants. Message supports independent loading and overlay controls. This 1.x release removes three previously supported Message values. Migrate variant `solid` to `default`, variant `neutral` to `text`, and status `loading` to the boolean `loading` option. Omitting the Message variant now selects the filled appearance.
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @maple-design/icons-vue@1.8.0
+  - @maple-design/shared-vue@1.8.0
+  - @maple-design/use-vue@1.8.0
+
 ## 1.7.0
 
 ### Minor Changes

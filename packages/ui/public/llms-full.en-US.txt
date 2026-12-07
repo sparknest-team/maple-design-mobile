@@ -129,7 +129,9 @@ function disableCloseOnClickAction() {
     <mp-button status="primary" block @click="createBasic">Open sheet</mp-button>
     <mp-button status="primary" block @click="modifyTitle">Custom title</mp-button>
     <mp-button status="primary" block @click="disableAction">Disabled item</mp-button>
-    <mp-button status="primary" block @click="disableCloseOnClickAction">Keep the sheet open after selecting </mp-button>
+    <mp-button status="primary" block @click="disableCloseOnClickAction"
+      >Keep the sheet open after selecting
+    </mp-button>
     <mp-button status="primary" block @click="customActionStyles">Custom item styles</mp-button>
   </mp-space>
 </template>
@@ -931,18 +933,12 @@ Example source: src/alert/example/demos/content-comparison.en-US.vue
 
     <section class="demo-comparison-case demo-comparison-case--2" data-comparison-scene="center">
       <h4>center</h4>
-      <mp-alert
-        message="I cannot say when or where I first fell in love with you."
-        center
-      />
+      <mp-alert message="I cannot say when or where I first fell in love with you." center />
     </section>
 
     <section class="demo-comparison-case demo-comparison-case--3" data-comparison-scene="banner">
       <h4>banner</h4>
-      <mp-alert
-        message="I cannot say when or where I first fell in love with you."
-        banner
-      />
+      <mp-alert message="I cannot say when or where I first fell in love with you." banner />
     </section>
   </div>
 </template>
@@ -962,7 +958,6 @@ Example source: src/alert/example/demos/content-comparison.en-US.vue
   margin: 0 0 12px;
   font-size: 14px;
 }
-
 </style>
 ```
 
@@ -988,10 +983,7 @@ Example source: src/alert/example/demos/action.en-US.vue
 <script setup></script>
 
 <template>
-  <mp-alert
-    title="Pride and Prejudice"
-    message="I cannot say when or where I first fell in love with you."
-  >
+  <mp-alert title="Pride and Prejudice" message="I cannot say when or where I first fell in love with you.">
     <template #action>
       <mp-button size="xs" status="primary">Details</mp-button>
     </template>
@@ -1022,10 +1014,7 @@ Example source: src/alert/example/demos/custom-icon.en-US.vue
 <script setup></script>
 
 <template>
-  <mp-alert
-    title="Pride and Prejudice"
-    message="I cannot say when or where I first fell in love with you."
-  >
+  <mp-alert title="Pride and Prejudice" message="I cannot say when or where I first fell in love with you.">
     <template #icon>
       <m-icon-heart-fill />
     </template>
@@ -1132,7 +1121,6 @@ const scene2 = demoProxyRefs(
   margin: 0 0 12px;
   font-size: 14px;
 }
-
 </style>
 ```
 
@@ -1507,9 +1495,6 @@ const fonts = [
 </template>
 
 <style lang="less">
-
-
-
 .demo {
   font-size: 13px;
 }
@@ -1857,9 +1842,6 @@ import '@maple-design/ui-vue/utilities/style'
 </template>
 
 <style lang="less">
-
-
-
 .box {
   display: flex;
   align-items: center;
@@ -2005,7 +1987,8 @@ const demoComparedOptions = demoComputed(
       </mp-form-item>
     </mp-form>
     <p class="demo-config-comparison-hint">
-      Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
     </p>
     <mp-radio-group
       v-model="demoCompareAxis"
@@ -2042,7 +2025,6 @@ const demoComparedOptions = demoComputed(
 .demo-config-comparison p {
   margin: 0 0 8px;
 }
-
 </style>
 ```
 
@@ -3021,7 +3003,12 @@ Example source: src/avatar/example/demos/fallback.en-US.vue
       <span class="label">lazy + loading</span>
     </mp-space>
     <mp-space direction="column" align="center" :size="8">
-      <mp-avatar image-url="data:image/png;base64,AA==" error="/cat.jpg" alt="Show a placeholder when the image fails to load" :size="48" />
+      <mp-avatar
+        image-url="data:image/png;base64,AA=="
+        error="/cat.jpg"
+        alt="Show a placeholder when the image fails to load"
+        :size="48"
+      />
       <span class="label">error image</span>
     </mp-space>
     <mp-space direction="column" align="center" :size="8">
@@ -3054,7 +3041,13 @@ Example source: src/avatar/example/demos/trigger.en-US.vue
 <template>
   <mp-space align="flex-end" :size="32" wrap>
     <mp-space direction="column" align="center" :size="8">
-      <mp-avatar image-url="/cat.jpg" alt="Avatar" trigger-aria-label="Edit avatar" :size="56" @click="onClick('button')">
+      <mp-avatar
+        image-url="/cat.jpg"
+        alt="Avatar"
+        trigger-aria-label="Edit avatar"
+        :size="56"
+        @click="onClick('button')"
+      >
         <template #trigger-icon>+</template>
       </mp-avatar>
       <span class="label">{{ last === 'button' ? 'click · button' : 'trigger-type="button"' }}</span>
@@ -3820,7 +3813,8 @@ const demoComparedOptions = demoComputed(
       </mp-form-item>
     </mp-form>
     <p class="demo-config-comparison-hint">
-      Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
     </p>
     <mp-radio-group
       v-model="demoCompareAxis"
@@ -3852,7 +3846,6 @@ const demoComparedOptions = demoComputed(
 .demo-config-comparison p {
   margin: 0 0 8px;
 }
-
 </style>
 ```
 
@@ -4482,31 +4475,28 @@ Compare the separator slot, parent separator prop and child override. Child sett
 Example source: src/breadcrumb/example/demos/separator.en-US.vue
 
 ```vue
-<script setup>
-
-
-</script>
+<script setup></script>
 
 <template>
   <mp-space direction="column">
     <mp-breadcrumb>
-    <template #separator>
-      <m-icon-menu-right style="margin: 1px 4px 0" />
-    </template>
-    <mp-breadcrumb-item>Home</mp-breadcrumb-item>
-    <mp-breadcrumb-item>Level one</mp-breadcrumb-item>
-    <mp-breadcrumb-item>Level two</mp-breadcrumb-item>
-  </mp-breadcrumb>
+      <template #separator>
+        <m-icon-menu-right style="margin: 1px 4px 0" />
+      </template>
+      <mp-breadcrumb-item>Home</mp-breadcrumb-item>
+      <mp-breadcrumb-item>Level one</mp-breadcrumb-item>
+      <mp-breadcrumb-item>Level two</mp-breadcrumb-item>
+    </mp-breadcrumb>
     <mp-breadcrumb separator="~">
       <mp-breadcrumb-item>Home</mp-breadcrumb-item>
       <mp-breadcrumb-item>Channel</mp-breadcrumb-item>
       <mp-breadcrumb-item>News</mp-breadcrumb-item>
     </mp-breadcrumb>
     <mp-breadcrumb>
-    <mp-breadcrumb-item>Home</mp-breadcrumb-item>
-    <mp-breadcrumb-item separator="~">Level one</mp-breadcrumb-item>
-    <mp-breadcrumb-item>Level two</mp-breadcrumb-item>
-  </mp-breadcrumb>
+      <mp-breadcrumb-item>Home</mp-breadcrumb-item>
+      <mp-breadcrumb-item separator="~">Level one</mp-breadcrumb-item>
+      <mp-breadcrumb-item>Level two</mp-breadcrumb-item>
+    </mp-breadcrumb>
   </mp-space>
 </template>
 ```
@@ -5373,10 +5363,12 @@ function resetSelections() {
 
     <section aria-label="Selected control size comparison" class="control-size-comparison__states">
       <mp-space wrap align="center" :size="12">
-        <span>Selected / Clearable / Multiple — Populated and clearable fields with single-line multiple selection</span>
         <span
-          >Hover or focus truncated text; tap on touch screens /
-          Hover or focus to see the full text. On a touch screen, tap to open and tap outside to close.</span
+          >Selected / Clearable / Multiple — Populated and clearable fields with single-line multiple selection</span
+        >
+        <span
+          >Hover or focus truncated text; tap on touch screens / Hover or focus to see the full text. On a touch screen,
+          tap to open and tap outside to close.</span
         >
         <mp-button size="sm" variant="outline" @click="resetSelections">Reset / Restore selection</mp-button>
       </mp-space>
@@ -5695,7 +5687,8 @@ async function recover() {
 <template>
   <mp-space direction="column" :size="12">
     <p>
-      click Supports async callback. Your application uses loading shows the loading state in finally Async click handlers own their loading state.
+      click Supports async callback. Your application uses loading shows the loading state in finally Async click
+      handlers own their loading state.
     </p>
     <mp-space wrap :size="12">
       <mp-button :loading="saving" @click="save">Save</mp-button>
@@ -6008,7 +6001,8 @@ demoCompareFields.push({ name: 'elevation', values: [0, 2, 6] })
       /></mp-form-item>
     </mp-form>
     <p class="demo-config-comparison-hint">
-      Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
     </p>
     <mp-radio-group
       v-model="demoCompareAxis"
@@ -6044,7 +6038,6 @@ demoCompareFields.push({ name: 'elevation', values: [0, 2, 6] })
 .demo-config-comparison p {
   margin: 0 0 8px;
 }
-
 </style>
 ```
 
@@ -6187,7 +6180,13 @@ const rows = [
   ['2026 Q1', '18.12', '-31.0%', '24.6%', '0.82'],
   ['2026 Q2', '16.77', '-7.4%', '25.1%', '-0.12'],
 ]
-const columns = ['Quarter', 'Revenue(hundred million)', 'Quarter-over-quarter', 'Gross margin', 'Net profit(hundred million)'].map((title, index) => ({
+const columns = [
+  'Quarter',
+  'Revenue(hundred million)',
+  'Quarter-over-quarter',
+  'Gross margin',
+  'Net profit(hundred million)',
+].map((title, index) => ({
   title,
   dataIndex: String(index),
   minWidth: 104,
@@ -6198,7 +6197,12 @@ const records = rows.map((row) => ({ ...row, key: row[0] }))
 <template>
   <mp-card title="Third-quarter outlook" :heading-level="2" class="nested-card-demo" :elevation="false">
     <template #title-action><span class="report-date">2026-08</span></template>
-    <mp-tabs swipeable default-value="performance" :item-style="{ padding: '16px 0 0' }" tab-list-aria-label="Analysis dimension">
+    <mp-tabs
+      swipeable
+      default-value="performance"
+      :item-style="{ padding: '16px 0 0' }"
+      tab-list-aria-label="Analysis dimension"
+    >
       <mp-tab-pane name="industry" title="Supply chain">
         <mp-section title="Supply chain trends" size="sm" :heading-level="3">
           <mp-space direction="column" size="lg" align="stretch">
@@ -6225,7 +6229,9 @@ const records = rows.map((row) => ({ ...row, key: row[0] }))
         </mp-space>
       </mp-tab-pane>
       <mp-tab-pane name="capital" title="Holdings and flows">
-        <mp-section title="Fund flows" size="sm" :heading-level="3">Institutional holdings are not yet available for this period.</mp-section>
+        <mp-section title="Fund flows" size="sm" :heading-level="3"
+          >Institutional holdings are not yet available for this period.</mp-section
+        >
       </mp-tab-pane>
       <mp-tab-pane name="technical" title="Technology">
         <mp-section title="Technical analysis" size="sm" :heading-level="3">No technical analysis data.</mp-section>
@@ -7229,7 +7235,6 @@ img {
   object-fit: cover;
   pointer-events: none;
 }
-
 </style>
 ```
 
@@ -8161,7 +8166,10 @@ const changes = ref(0)
 </script>
 
 <template>
-  <p>Drag the background; inputs retain normal editing. / Drag the background to switch. The input retains native editing.</p>
+  <p>
+    Drag the background; inputs retain normal editing. / Drag the background to switch. The input retains native
+    editing.
+  </p>
   <p role="status">Current: {{ current }} · Changes: {{ changes }}</p>
   <mp-carousel
     v-model="current"
@@ -8220,8 +8228,8 @@ const moves = ref(0)
     <mp-button @click="active = !active">Activate / Deactivate and reactivate</mp-button>
     <mp-button @click="mounted = !mounted">Mount / Mount</mp-button>
     <p>
-      Current / Active: {{ current }}; changes / Notification: {{ moves }}. Suspend during autoplay or loop settlement, then
-      activate. Old work must not replay.
+      Current / Active: {{ current }}; changes / Notification: {{ moves }}. Suspend during autoplay or loop settlement,
+      then activate. Old work must not replay.
     </p>
     <KeepAlive v-if="mounted">
       <mp-carousel
@@ -8708,9 +8716,7 @@ function settle(success: boolean) {
   const callbacks = requests.value
   requests.value = []
   callbacks.forEach((done) => done(success ? [{ value: 'leaf', label: 'Loaded child', isLeaf: true }] : undefined))
-  status.value = success
-    ? 'Children received'
-    : 'Retry by expanding again'
+  status.value = success ? 'Children received' : 'Retry by expanding again'
 }
 function replace() {
   stale.value = [...stale.value, ...requests.value]
@@ -8726,12 +8732,7 @@ function settleOld() {
 </script>
 <template>
   <mp-space direction="column" size="lg">
-    <mp-cascader
-      :options="options"
-      edit-mode="direct"
-      :load-more="loadMore"
-      placeholder="Expand remote group"
-    />
+    <mp-cascader :options="options" edit-mode="direct" :load-more="loadMore" placeholder="Expand remote group" />
     <mp-cascader-panel :options="options" :load-more="loadMore" />
     <mp-space wrap>
       <mp-button :disabled="!requests.length" @click="settle(true)">Resolve</mp-button>
@@ -8740,9 +8741,7 @@ function settleOld() {
       <mp-button :disabled="!stale.length" @click="settleOld">Resolve old</mp-button>
     </mp-space>
     <p role="status">{{ status }}</p>
-    <p>
-      Call done(children) to add children or done() to allow another attempt.
-    </p>
+    <p>Call done(children) to add children or done() to allow another attempt.</p>
   </mp-space>
 </template>
 ```
@@ -8870,6 +8869,35 @@ function loadMore(option: CascaderOption, done: (children: CascaderOption[]) => 
       <template #empty><mp-tag>No options</mp-tag></template>
     </mp-cascader-panel>
     <p role="status">Selection: {{ JSON.stringify(value) }}; load requests: {{ loads }}</p>
+  </mp-space>
+</template>
+```
+
+### Field appearance
+
+Example source: src/cascader/example/demos/en-US/appearance-lab.vue
+
+```vue
+<script setup>
+import { ref } from 'vue'
+
+const axis = ref('variant')
+const selected = ref()
+const styles = ['filled', 'outline', 'standard']
+const sizes = ['xs', 'sm', 'md', 'lg', 'xl']
+const axes = [{ label: 'Style', value: 'variant' }, { label: 'Size', value: 'size' }]
+const regions = [{ label: 'East China', value: 'east', children: [{ label: 'Shanghai', value: 'shanghai' }] }]
+</script>
+
+<template>
+  <mp-space direction="column">
+    <mp-radio-group v-model="axis" :options="axes" aria-label="Compare field settings" />
+    <div class="demo-config-comparison">
+      <section v-for="sample in axis === 'variant' ? styles : sizes" :key="sample">
+        <p><code>{{ axis }}={{ sample }}</code></p>
+        <mp-cascader v-model="selected" :options="regions" v-bind="{ [axis]: sample }" placeholder="Select a region" />
+      </section>
+    </div>
   </mp-space>
 </template>
 ```
@@ -9172,7 +9200,6 @@ Example source: src/cell/example/demos/content-comparison.en-US.vue
   margin: 0 0 12px;
   font-size: 14px;
 }
-
 </style>
 ```
 
@@ -11554,7 +11581,6 @@ const scene2 = demoProxyRefs(
   margin: 0 0 12px;
   font-size: 14px;
 }
-
 </style>
 ```
 
@@ -11988,10 +12014,7 @@ const levels = [1, 2, 3, 4]
   </div>
 </template>
 
-<style lang="less">
-
-
-</style>
+<style lang="less"></style>
 ```
 
 ---
@@ -12837,7 +12860,6 @@ Example source: src/count-to/example/demos/number-format-comparison.en-US.vue
   margin: 0 0 12px;
   font-size: 14px;
 }
-
 </style>
 ```
 
@@ -12935,7 +12957,9 @@ Example source: src/count-to/example/demos/zero-duration.en-US.vue
       <mp-button @click="duration = duration === 0 ? 600 : 0">Toggle duration</mp-button>
       <mp-button @click="counter?.reset()">Replay</mp-button>
     </mp-space>
-    <p role="status">Duration: {{ duration }}ms; end: {{ ends }}. 0 finishes on the next frame without scheduling continuous animation.</p>
+    <p role="status">
+      Duration: {{ duration }}ms; end: {{ ends }}. 0 finishes on the next frame without scheduling continuous animation.
+    </p>
   </mp-space>
 </template>
 <script setup lang="ts">
@@ -13659,7 +13683,8 @@ const demoComparedOptions = demoComputed(
       </mp-form-item>
     </mp-form>
     <p class="demo-config-comparison-hint">
-      Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
     </p>
     <mp-radio-group
       v-model="demoCompareAxis"
@@ -13695,7 +13720,6 @@ const demoComparedOptions = demoComputed(
 .demo-config-comparison p {
   margin: 0 0 8px;
 }
-
 </style>
 ```
 
@@ -14489,9 +14513,7 @@ function beforeCommit(
     }
     const cancel = () => finish(false)
     const timer = setTimeout(() => {
-      status.value = allowed.value
-        ? `Committed: ${JSON.stringify(next)}`
-        : 'Rejected; model preserved'
+      status.value = allowed.value ? `Committed: ${JSON.stringify(next)}` : 'Rejected; model preserved'
       finish(allowed.value)
     }, 600)
     signal.addEventListener('abort', cancel, { once: true })
@@ -14519,8 +14541,8 @@ function beforeCommit(
       Committed model: <output>{{ JSON.stringify(value) }}</output>
     </p>
     <p>
-      Clearing the trigger opens an empty draft. Cancel restores the previous range. Confirm runs the guard and submits. null.Clearing opens an empty draft; cancel
-      restores the range and confirm runs the guard before committing null.
+      Clearing the trigger opens an empty draft. Cancel restores the previous range. Confirm runs the guard and submits.
+      null.Clearing opens an empty draft; cancel restores the range and confirm runs the guard before committing null.
     </p>
   </mp-space>
 </template>
@@ -15113,7 +15135,8 @@ const demoComparedOptions = demoComputed(
       </mp-form-item>
     </mp-form>
     <p class="demo-config-comparison-hint">
-      Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
     </p>
     <mp-radio-group
       v-model="demoCompareAxis"
@@ -15149,7 +15172,6 @@ const demoComparedOptions = demoComputed(
 .demo-config-comparison p {
   margin: 0 0 8px;
 }
-
 </style>
 ```
 
@@ -15352,10 +15374,12 @@ function resetSelections() {
 
     <section aria-label="Selected control size comparison" class="control-size-comparison__states">
       <mp-space wrap align="center" :size="12">
-        <span>Selected / Clearable / Multiple — Populated and clearable fields with single-line multiple selection</span>
         <span
-          >Hover or focus truncated text; tap on touch screens /
-          Hover or focus to see the full text. On a touch screen, tap to open and tap outside to close.</span
+          >Selected / Clearable / Multiple — Populated and clearable fields with single-line multiple selection</span
+        >
+        <span
+          >Hover or focus truncated text; tap on touch screens / Hover or focus to see the full text. On a touch screen,
+          tap to open and tap outside to close.</span
         >
         <mp-button size="sm" variant="outline" @click="resetSelections">Reset / Restore selection</mp-button>
       </mp-space>
@@ -21809,10 +21833,8 @@ Example source: src/dialog/example/demos/service-container.en-US.vue
 
 ```vue
 <script setup lang="ts">
-import { getCurrentInstance, h, onBeforeUnmount, ref, shallowRef } from 'vue'
-import { Dialog } from '@maple-design/ui-vue'
-import { defineComponent } from 'vue'
-import { Button, Input } from '@maple-design/ui-vue'
+import { defineComponent, getCurrentInstance, h, onBeforeUnmount, ref, shallowRef } from 'vue'
+import { Button, Dialog, Input } from '@maple-design/ui-vue'
 
 const ServiceContainerContent = defineComponent({
   emits: ['move'],
@@ -21823,15 +21845,20 @@ const ServiceContainerContent = defineComponent({
       target.value = to
       emit('move', to)
     }
-    return () => h('div', [
-      h('p', `Current target: ${target.value}`),
-      h(Input, {
-        modelValue: draft.value, editMode: 'direct', 'aria-label': 'Service draft',
-        'onUpdate:modelValue': (value: string) => { draft.value = value },
-      }),
-      h('p', 'Moving the same dialog preserves its draft.'),
-      ...(['A', 'B'] as const).map(to => h(Button, { onClick: () => move(to) }, () => `Move to ${to}`)),
-    ])
+    return () =>
+      h('div', [
+        h('p', `Current target: ${target.value}`),
+        h(Input, {
+          modelValue: draft.value,
+          editMode: 'direct',
+          'aria-label': 'Service draft',
+          'onUpdate:modelValue': (value: string) => {
+            draft.value = value
+          },
+        }),
+        h('p', 'Moving the same dialog preserves its draft.'),
+        ...(['A', 'B'] as const).map((to) => h(Button, { onClick: () => move(to) }, () => `Move to ${to}`)),
+      ])
   },
 })
 
@@ -21937,13 +21964,33 @@ const scene2 = demoProxyRefs(
     <section class="demo-comparison-case demo-comparison-case--1" data-comparison-scene="layout">
       <h4>Layout</h4>
       <mp-button status="warning" block @click="scene1.widthOpen = true">Custom width</mp-button>
-      <mp-dialog v-model:open="scene1.widthOpen" :width="320" title="Orchid Pavilion Preface" message="Calligraphy practice Flowing brushwork" />
+      <mp-dialog
+        v-model:open="scene1.widthOpen"
+        :width="320"
+        title="Orchid Pavilion Preface"
+        message="Calligraphy practice Flowing brushwork"
+      />
       <mp-button status="warning" block @click="scene1.simpleOpen = true">Simple dialog</mp-button>
-      <mp-dialog v-model:open="scene1.simpleOpen" simple title="Orchid Pavilion Preface" message="Calligraphy practice Flowing brushwork" />
+      <mp-dialog
+        v-model:open="scene1.simpleOpen"
+        simple
+        title="Orchid Pavilion Preface"
+        message="Calligraphy practice Flowing brushwork"
+      />
       <mp-button status="warning" block @click="scene1.draggableOpen = true">Draggable dialog</mp-button>
-      <mp-dialog v-model:open="scene1.draggableOpen" draggable title="Orchid Pavilion Preface" message="Calligraphy practice Flowing brushwork" />
+      <mp-dialog
+        v-model:open="scene1.draggableOpen"
+        draggable
+        title="Orchid Pavilion Preface"
+        message="Calligraphy practice Flowing brushwork"
+      />
       <mp-button status="warning" block @click="scene1.fullscreenOpen = true">Full-screen dialog</mp-button>
-      <mp-dialog v-model:open="scene1.fullscreenOpen" fullscreen title="Orchid Pavilion Preface" message="Calligraphy practice Flowing brushwork" />
+      <mp-dialog
+        v-model:open="scene1.fullscreenOpen"
+        fullscreen
+        title="Orchid Pavilion Preface"
+        message="Calligraphy practice Flowing brushwork"
+      />
     </section>
 
     <section class="demo-comparison-case demo-comparison-case--2" data-comparison-scene="long-content">
@@ -22061,16 +22108,12 @@ function keyboard(event: KeyboardEvent) {
     @cancel="open = false"
   >
     <p>
-      While dragging the title, press D Toggle dragging. Press F toggles full screen. Reopen after closing. Drag the title, press D to disable dragging or F for
-      fullscreen, and reopen after closing.
+      While dragging the title, press D Toggle dragging. Press F toggles full screen. Reopen after closing. Drag the
+      title, press D to disable dragging or F for fullscreen, and reopen after closing.
     </p>
     <mp-space wrap>
-      <mp-button @click="draggable = !draggable">{{
-        draggable ? 'Disable drag' : 'Enable drag'
-      }}</mp-button>
-      <mp-button @click="fullscreen = !fullscreen">{{
-        fullscreen ? 'Exit fullscreen' : 'Fullscreen'
-      }}</mp-button>
+      <mp-button @click="draggable = !draggable">{{ draggable ? 'Disable drag' : 'Enable drag' }}</mp-button>
+      <mp-button @click="fullscreen = !fullscreen">{{ fullscreen ? 'Exit fullscreen' : 'Fullscreen' }}</mp-button>
     </mp-space>
     <p role="status">{{ draggable ? 'Drag enabled' : 'Drag stopped' }}</p>
   </mp-dialog>
@@ -22251,7 +22294,12 @@ const unmountOpen = ref(false)
     <div class="dialog-demo__body-content">Calligraphy practice Flowing brushwork</div>
   </mp-dialog>
   <mp-button status="warning" block @click="unmountOpen = true">Unmount on close</mp-button>
-  <mp-dialog v-model:open="unmountOpen" unmount-on-close title="Orchid Pavilion Preface" message="Calligraphy practice Flowing brushwork" />
+  <mp-dialog
+    v-model:open="unmountOpen"
+    unmount-on-close
+    title="Orchid Pavilion Preface"
+    message="Calligraphy practice Flowing brushwork"
+  />
 </template>
 
 <style lang="less" scoped>
@@ -22905,12 +22953,7 @@ Example source: src/divider/example/demos/content-flow.en-US.vue
   <section class="divider-flow-demo">
     <h4>Minimum explicit width</h4>
     <div class="flow-sample">
-      <mp-divider
-        data-min-line
-        :thickness="1"
-        :spacing="0"
-        description="Content stays in normal flow"
-      />
+      <mp-divider data-min-line :thickness="1" :spacing="0" description="Content stays in normal flow" />
       <p>Following content</p>
     </div>
     <h4>Multiline content</h4>
@@ -23677,7 +23720,6 @@ const scene1 = demoProxyRefs(
   margin: 0 0 12px;
   font-size: 14px;
 }
-
 </style>
 ```
 
@@ -24155,7 +24197,8 @@ import { Message } from '@maple-design/ui-vue'
 const demoText = {
   basic: 'Basic usage',
   preview: 'Live preview',
-  previewHint: 'Click the floating button to expand or collapse it. Click an action for feedback. Settings below take effect immediately.',
+  previewHint:
+    'Click the floating button to expand or collapse it. Click an action for feedback. Settings below take effect immediately.',
   dragHint: 'Drag the button from the screen corner. Turn dragging off to restore its preview position.',
   hiddenState: 'Button hidden',
   expandedState: 'Actions expanded',
@@ -24192,7 +24235,10 @@ function runAction(action) {
 
 <template>
   <div class="fab-demo-stage">
-    <p>Click the floating button to expand or collapse it. Click an action for feedback. Settings below take effect immediately.</p>
+    <p>
+      Click the floating button to expand or collapse it. Click an action for feedback. Settings below take effect
+      immediately.
+    </p>
     <mp-fab v-model:open="open" :fixed="false" :popup-container="false" status="primary">
       <mp-button status="info" variant="tonal" :elevation="false" aria-label="View user" @click="runAction('profile')">
         <template #icon><m-icon-user-circle-fill /></template>
@@ -24206,7 +24252,13 @@ function runAction(action) {
       >
         <template #icon><m-icon-checkbox-marked-circle-fill /></template>
       </mp-button>
-      <mp-button status="warning" variant="tonal" :elevation="false" aria-label="Send reminder" @click="runAction('notify')">
+      <mp-button
+        status="warning"
+        variant="tonal"
+        :elevation="false"
+        aria-label="Send reminder"
+        @click="runAction('notify')"
+      >
         <template #icon><m-icon-bell-fill /></template>
       </mp-button>
     </mp-fab>
@@ -24247,7 +24299,8 @@ import { ref } from 'vue'
 const demoText = {
   basic: 'Basic usage',
   preview: 'Live preview',
-  previewHint: 'Click the floating button to expand or collapse it. Click an action for feedback. Settings below take effect immediately.',
+  previewHint:
+    'Click the floating button to expand or collapse it. Click an action for feedback. Settings below take effect immediately.',
   dragHint: 'Drag the button from the screen corner. Turn dragging off to restore its preview position.',
   hiddenState: 'Button hidden',
   expandedState: 'Actions expanded',
@@ -24931,10 +24984,12 @@ function resetSelections() {
 
     <section aria-label="Selected control size comparison" class="control-size-comparison__states">
       <mp-space wrap align="center" :size="12">
-        <span>Selected / Clearable / Multiple — Populated and clearable fields with single-line multiple selection</span>
         <span
-          >Hover or focus truncated text; tap on touch screens /
-          Hover or focus to see the full text. On a touch screen, tap to open and tap outside to close.</span
+          >Selected / Clearable / Multiple — Populated and clearable fields with single-line multiple selection</span
+        >
+        <span
+          >Hover or focus truncated text; tap on touch screens / Hover or focus to see the full text. On a touch screen,
+          tap to open and tap outside to close.</span
         >
         <mp-button size="sm" variant="outline" @click="resetSelections">Reset / Restore selection</mp-button>
       </mp-space>
@@ -25108,13 +25163,18 @@ const text = ref('Editable while loading')
     <mp-radio-group v-model="mode" :options="['default', 'line']" variant="button" aria-label="Field loading layout" />
     <mp-form layout="vertical">
       <mp-form-item label="Item"><mp-input v-model="text" :loading="busy" :loading-mode="mode" /></mp-form-item>
-      <mp-form-item label="Multiline text"><mp-textarea v-model="text" :loading="busy" :loading-mode="mode" /></mp-form-item>
+      <mp-form-item label="Multiline text"
+        ><mp-textarea v-model="text" :loading="busy" :loading-mode="mode"
+      /></mp-form-item>
       <mp-form-item label="Select"
         ><mp-select edit-mode="direct" :options="[{ label: 'Item', value: 'a' }]" :loading="busy" :loading-mode="mode"
       /></mp-form-item>
       <mp-form-item label="Date"><mp-date edit-mode="direct" :loading="busy" :loading-mode="mode" /></mp-form-item>
     </mp-form>
-    <p>The loading state uses the same FieldDecorator controls appearance independently. To disable interaction, set disabled or readonly.</p>
+    <p>
+      The loading state uses the same FieldDecorator controls appearance independently. To disable interaction, set
+      disabled or readonly.
+    </p>
   </mp-space>
 </template>
 ```
@@ -26175,7 +26235,9 @@ const model = ref({
       <mp-form-item field="count" label="Quantity"
         ><mp-input-number v-model="model.count" :min="0" :max="100"
       /></mp-form-item>
-      <mp-form-item field="code" label="verification code"><mp-verification-code v-model="model.code" :length="6" /></mp-form-item>
+      <mp-form-item field="code" label="verification code"
+        ><mp-verification-code v-model="model.code" :length="6"
+      /></mp-form-item>
     </mp-form>
     <pre class="form-model-output" aria-label="Current model">{{ JSON.stringify(model, null, 2) }}</pre>
   </mp-space>
@@ -26334,7 +26396,11 @@ const people = [
   { value: 'zhou', label: 'Ning Zhou · Operations' },
 ]
 const suggestions = [
-  { isGroup: true, label: 'Engineering team', options: [{ value: 'Engineering' }, { value: 'Engineering platform' }, { value: 'Engineering infrastructure' }] },
+  {
+    isGroup: true,
+    label: 'Engineering team',
+    options: [{ value: 'Engineering' }, { value: 'Engineering platform' }, { value: 'Engineering infrastructure' }],
+  },
   {
     isGroup: true,
     label: 'Partner team',
@@ -26368,7 +26434,11 @@ const model = ref({
         ><mp-select v-model="model.devices" :options="devices" multiple filterable :limit="3"
       /></mp-form-item>
       <mp-form-item field="keyword" label="Autocomplete"
-        ><mp-auto-complete v-model="model.keyword" :options="suggestions" clearable placeholder="Enter or select a team"
+        ><mp-auto-complete
+          v-model="model.keyword"
+          :options="suggestions"
+          clearable
+          placeholder="Enter or select a team"
       /></mp-form-item>
       <mp-form-item field="person" label="Staff (Select)"
         ><mp-select
@@ -27193,7 +27263,12 @@ const options = ref([
   { value: 2, label: 'Design equipment' },
   { value: 3, label: 'Operations equipment' },
 ])
-const form = ref({ name: 'Confirm to save by default', deviceIds: [2], note: 'This field always uses direct editing.', summary: 'Read-only display' })
+const form = ref({
+  name: 'Confirm to save by default',
+  deviceIds: [2],
+  note: 'This field always uses direct editing.',
+  summary: 'Read-only display',
+})
 const status = ref('')
 
 const modeOptions = ['direct', 'popup'].map((value) => ({ label: value, value }))
@@ -27209,7 +27284,13 @@ const presentationHint = computed(() =>
 <template>
   <mp-space direction="column" align="stretch" :size="16">
     <mp-form-item layout="vertical" size="sm" label="Form Presentation">
-      <mp-radio-group v-model="editMode" aria-label="Form Presentation" :options="modeOptions" variant="button" size="sm" />
+      <mp-radio-group
+        v-model="editMode"
+        aria-label="Form Presentation"
+        :options="modeOptions"
+        variant="button"
+        size="sm"
+      />
     </mp-form-item>
     <mp-form-item layout="vertical" size="sm" label="layout">
       <mp-radio-group v-model="layout" aria-label="layout" :options="layoutOptions" variant="button" size="sm" />
@@ -27217,7 +27298,10 @@ const presentationHint = computed(() =>
     <mp-space wrap>
       <mp-checkbox v-model="readPretty">Reading readPretty</mp-checkbox>
     </mp-space>
-    <p>{{ presentationHint }}<br />The first two inherit Form presentation. The last two examples override individual fields.</p>
+    <p>
+      {{ presentationHint }}<br />The first two inherit Form presentation. The last two examples override individual
+      fields.
+    </p>
     <mp-form
       :layout="layout"
       :model="form"
@@ -27230,7 +27314,14 @@ const presentationHint = computed(() =>
         <mp-input v-model="form.name" placeholder="Enter name" clearable />
       </mp-form-item>
       <mp-form-item field="deviceIds" label="Device" :rules="[(value) => value.length > 0 || 'Select a device']">
-        <mp-select v-model="form.deviceIds" :options="options" multiple filterable :limit="3" placeholder="Search devices" />
+        <mp-select
+          v-model="form.deviceIds"
+          :options="options"
+          multiple
+          filterable
+          :limit="3"
+          placeholder="Search devices"
+        />
       </mp-form-item>
       <mp-form-item field="note" label="Field override direct" edit-mode="direct" :read-pretty="false">
         <mp-input v-model="form.note" />
@@ -27621,7 +27712,11 @@ function save(value, { signal }) {
         if (pending.value === task) {
           pending.value = undefined
         }
-        result.value = aborted ? 'Save canceled. The previous result will be discarded.' : error ? 'Save failed. Draft retained.' : 'Saved'
+        result.value = aborted
+          ? 'Save canceled. The previous result will be discarded.'
+          : error
+            ? 'Save failed. Draft retained.'
+            : 'Saved'
         if (error) {
           reject(new Error('Simulated save failed. Try again.'))
         } else {
@@ -27655,11 +27750,20 @@ onBeforeUnmount(() => pending.value?.finish(false, true))
 <template>
   <mp-space direction="column" align="stretch" :size="16">
     <mp-form-item layout="vertical" size="sm" label="Asynchronous save">
-      <mp-radio-group v-model="scenario" aria-label="Asynchronous save" :options="scenarios" variant="button" size="sm" />
+      <mp-radio-group
+        v-model="scenario"
+        aria-label="Asynchronous save"
+        :options="scenarios"
+        variant="button"
+        size="sm"
+      />
     </mp-form-item>
     <mp-checkbox v-model="disabled">Disabled example</mp-checkbox>
     <mp-checkbox v-model="readonly">Read-only example</mp-checkbox>
-    <p>Edit the name, notes or department, then save to simulate a delay of 1.2 seconds. Choose a save result or disable, lock or reset the form while waiting to see whether the draft is submitted.</p>
+    <p>
+      Edit the name, notes or department, then save to simulate a delay of 1.2 seconds. Choose a save result or disable,
+      lock or reset the form while waiting to see whether the draft is submitted.
+    </p>
     <mp-form ref="form" :model="model" :edit-mode="editMode" :disabled="disabled" :readonly="readonly" :rules="rules">
       <mp-form-item field="title" label="Transaction name"
         ><mp-input v-model="model.title" :before-commit="save"
@@ -28016,8 +28120,8 @@ onDeactivated(cleanup)
 <template>
   <section>
     <p>
-      Edit the input after submission, then return the old result. Submission count remains 0.Edit while waiting, then resolve:
-      submit again to validate the new input.
+      Edit the input after submission, then return the old result. Submission count remains 0.Edit while waiting, then
+      resolve: submit again to validate the new input.
     </p>
     <mp-form :model="model" edit-mode="direct" @submit="submitted">
       <mp-form-item field="name" label="Name" :for="id" :rules="rules" :validate-trigger="[]" feedback>
@@ -28025,9 +28129,7 @@ onDeactivated(cleanup)
       </mp-form-item>
       <mp-space wrap>
         <mp-button html-type="submit">Submit</mp-button>
-        <mp-button html-type="button" :disabled="!pending.length" @click="complete"
-          >Resolve oldest</mp-button
-        >
+        <mp-button html-type="button" :disabled="!pending.length" @click="complete">Resolve oldest</mp-button>
       </mp-space>
     </mp-form>
     <p role="status">Submissions: {{ submissions }}; pending: {{ pending.length }}</p>
@@ -28066,10 +28168,7 @@ function submitted(data) {
 </script>
 <template>
   <section>
-    <p>
-      the same FormItem Toggle A/B: The same item retains a separate initial value
-      for each field.
-    </p>
+    <p>the same FormItem Toggle A/B: The same item retains a separate initial value for each field.</p>
     <mp-space wrap>
       <mp-button :disabled="field === 'a'" @click="field = 'a'">Bind A</mp-button>
       <mp-button :disabled="field === 'b'" @click="field = 'b'">Bind B</mp-button>
@@ -28233,8 +28332,7 @@ Example source: src/form/example/demos/en-US/custom-control.vue
 
 ```vue
 <script setup>
-import { reactive, ref } from 'vue'
-import { computed, defineComponent, h } from 'vue'
+import { reactive, ref, computed, defineComponent, h } from 'vue'
 import { Button, Form, useFormErrorDescription } from '@maple-design/ui-vue'
 import { IconCheckboxMarkedCircleFill, IconCloseCircleFill } from '@maple-design/icons-vue'
 
@@ -28252,24 +28350,48 @@ const MpCustomFormComponent = defineComponent({
       readonly: computed(() => props.readonly),
     })
     function toggle(event) {
-      if (mergedDisabled.value || mergedReadonly.value) return
+      if (mergedDisabled.value || mergedReadonly.value) {
+        return
+      }
       emit('update:modelValue', !props.modelValue)
       eventHandlers.value.onChange?.(event)
     }
-    return () => h('div', {
-      class: ['mp-custom-form-component', {
-        'mp-custom-form-component--disabled': mergedDisabled.value || mergedReadonly.value,
-        'mp-custom-form-component--error': mergedError.value,
-      }],
-    }, [h(Button, {
-      htmlType: 'button', role: 'checkbox', class: 'mp-custom-form-component__container',
-      'aria-checked': props.modelValue, 'aria-readonly': mergedReadonly.value,
-      'aria-describedby': describe(attrs['aria-describedby']), disabled: mergedDisabled.value,
-      onClick: toggle, onFocus: eventHandlers.value.onFocus, onBlur: eventHandlers.value.onBlur,
-    }, () => [
-      h(props.modelValue ? IconCheckboxMarkedCircleFill : IconCloseCircleFill, { class: 'mp-custom-form-component__icon' }),
-      slots.default?.(),
-    ])])
+    return () =>
+      h(
+        'div',
+        {
+          class: [
+            'mp-custom-form-component',
+            {
+              'mp-custom-form-component--disabled': mergedDisabled.value || mergedReadonly.value,
+              'mp-custom-form-component--error': mergedError.value,
+            },
+          ],
+        },
+        [
+          h(
+            Button,
+            {
+              htmlType: 'button',
+              role: 'checkbox',
+              class: 'mp-custom-form-component__container',
+              'aria-checked': props.modelValue,
+              'aria-readonly': mergedReadonly.value,
+              'aria-describedby': describe(attrs['aria-describedby']),
+              disabled: mergedDisabled.value,
+              onClick: toggle,
+              onFocus: eventHandlers.value.onFocus,
+              onBlur: eventHandlers.value.onBlur,
+            },
+            () => [
+              h(props.modelValue ? IconCheckboxMarkedCircleFill : IconCloseCircleFill, {
+                class: 'mp-custom-form-component__icon',
+              }),
+              slots.default?.(),
+            ],
+          ),
+        ],
+      )
   },
 })
 
@@ -28573,7 +28695,9 @@ function fill() {
     <mp-collapse>
       <mp-collapse-item title="View submitted records" name="saved">
         <pre>{{
-          saved ? JSON.stringify(saved, null, 2) : 'No records yet. A failed validation, edit or unsuccessful save does not create a record.'
+          saved
+            ? JSON.stringify(saved, null, 2)
+            : 'No records yet. A failed validation, edit or unsuccessful save does not create a record.'
         }}</pre>
       </mp-collapse-item>
     </mp-collapse>
@@ -29620,7 +29744,6 @@ Example source: src/icon/example/demos/appearance-comparison.en-US.vue
   margin: 0 0 12px;
   font-size: 14px;
 }
-
 </style>
 ```
 
@@ -29784,7 +29907,6 @@ async function copyIcon(name) {
 </template>
 
 <style lang="less" scoped>
-
 .icon-example {
   &__icons {
     width: 100%;
@@ -29869,7 +29991,14 @@ Example source: src/icon/example/demos/custom.en-US.vue
 ```vue
 <template>
   <mp-icon size="40" color="currentColor">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" role="img" aria-label="Custom diamond icon">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      role="img"
+      aria-label="Custom diamond icon"
+    >
       <path d="M12 2 22 12 12 22 2 12Z" />
       <path d="M8 12h8M12 8v8" />
     </svg>
@@ -29927,8 +30056,8 @@ function toggle() {
 </script>
 <template>
   <p>
-    name is a registered icon name. This example provides
-    arrow-left, arrow-right, check-circle, info-circle, refresh, search; Default slot content takes precedence.
+    name is a registered icon name. This example provides arrow-left, arrow-right, check-circle, info-circle, refresh,
+    search; Default slot content takes precedence.
   </p>
   <div class="icon-name-demo">
     <mp-space wrap align="center" :size="24">
@@ -30157,7 +30286,13 @@ Example source: src/image/example/demos/content-comparison.en-US.vue
       <h4>Caption</h4>
       <mp-space :size="24" wrap>
         <mp-image width="200" src="/cat.jpg" title="A cat" description="Footer inside the image" />
-        <mp-image width="200" src="/cat2.jpg" title="A cat" description="Footer outside the image" footer-position="outer" />
+        <mp-image
+          width="200"
+          src="/cat2.jpg"
+          title="A cat"
+          description="Footer outside the image"
+          footer-position="outer"
+        />
       </mp-space>
     </section>
 
@@ -30751,8 +30886,12 @@ function replaceImages() {
     <KeepAlive>
       <mp-image-preview-group v-if="active" v-model:open="open" v-model="current" :images="images" :loop="loop">
         <template #actions>
-          <mp-image-preview-action name="Replace images / Change image" @click="replaceImages">Change image</mp-image-preview-action>
-          <mp-image-preview-action name="Deactivate / Deactivate" @click="active = false">Deactivate</mp-image-preview-action>
+          <mp-image-preview-action name="Replace images / Change image" @click="replaceImages"
+            >Change image</mp-image-preview-action
+          >
+          <mp-image-preview-action name="Deactivate / Deactivate" @click="active = false"
+            >Deactivate</mp-image-preview-action
+          >
         </template>
       </mp-image-preview-group>
     </KeepAlive>
@@ -30795,8 +30934,12 @@ const switchSource = () => {
         @long-press="presses++"
       >
         <template #actions>
-          <mp-image-preview-action name="Switch source / Change image" @click="switchSource">Change image</mp-image-preview-action>
-          <mp-image-preview-action name="Deactivate / Deactivate" @click="active = false">Deactivate</mp-image-preview-action>
+          <mp-image-preview-action name="Switch source / Change image" @click="switchSource"
+            >Change image</mp-image-preview-action
+          >
+          <mp-image-preview-action name="Deactivate / Deactivate" @click="active = false"
+            >Deactivate</mp-image-preview-action
+          >
         </template>
       </mp-image-preview>
     </KeepAlive>
@@ -32039,7 +32182,8 @@ const demoComparedOptions = demoComputed(
       </mp-form-item>
     </mp-form>
     <p class="demo-config-comparison-hint">
-      Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
     </p>
     <mp-radio-group
       v-model="demoCompareAxis"
@@ -32076,7 +32220,6 @@ const demoComparedOptions = demoComputed(
 .demo-config-comparison p {
   margin: 0 0 8px;
 }
-
 </style>
 ```
 
@@ -32279,10 +32422,12 @@ function resetSelections() {
 
     <section aria-label="Selected control size comparison" class="control-size-comparison__states">
       <mp-space wrap align="center" :size="12">
-        <span>Selected / Clearable / Multiple — Populated and clearable fields with single-line multiple selection</span>
         <span
-          >Hover or focus truncated text; tap on touch screens /
-          Hover or focus to see the full text. On a touch screen, tap to open and tap outside to close.</span
+          >Selected / Clearable / Multiple — Populated and clearable fields with single-line multiple selection</span
+        >
+        <span
+          >Hover or focus truncated text; tap on touch screens / Hover or focus to see the full text. On a touch screen,
+          tap to open and tap outside to close.</span
         >
         <mp-button size="sm" variant="outline" @click="resetSelections">Reset / Restore selection</mp-button>
       </mp-space>
@@ -33113,7 +33258,6 @@ const scene1 = demoProxyRefs(
   margin: 0 0 12px;
   font-size: 14px;
 }
-
 </style>
 ```
 
@@ -33187,7 +33331,10 @@ async function searchPeople(query: string, { signal }: { signal: AbortSignal }) 
 
 <template>
   <mp-space direction="column" style="width: 100%" :size="12">
-    <p>Type or paste at least two characters. Enter al Choose one of the matches. Enter bob Automatically submit the only match.</p>
+    <p>
+      Type or paste at least two characters. Enter al Choose one of the matches. Enter bob Automatically submit the only
+      match.
+    </p>
     <p>Type or paste at least two characters. Choose an “al” result, or type “bob” to commit the only result.</p>
     <mp-input-tag
       v-model="tags"
@@ -33271,7 +33418,9 @@ const loading = ref(true)
       ><mp-form-item label="Loading"><mp-switch v-model="loading" /></mp-form-item
     ></mp-form>
     <mp-input-tag :loading="loading" :default-value="['Example']" />
-    <p>Valid loading Set the loading state explicitly. The event returns Promise Loading is controlled by business state.</p>
+    <p>
+      Valid loading Set the loading state explicitly. The event returns Promise Loading is controlled by business state.
+    </p>
   </mp-space>
 </template>
 ```
@@ -33328,8 +33477,8 @@ async function searchLinks(query: string, { signal }: { signal: AbortSignal }) {
 <template>
   <mp-space direction="column" style="width: 100%" :size="12">
     <p>
-      Paste or enter https://vuejs.org or https://github.com; Paste or type one of
-      the example URLs to resolve its title.
+      Paste or enter https://vuejs.org or https://github.com; Paste or type one of the example URLs to resolve its
+      title.
     </p>
     <mp-input-tag
       v-model="links"
@@ -33437,15 +33586,11 @@ onBeforeUnmount(() => {
 
 <template>
   <mp-space direction="column" style="width: 100%" :size="12" data-demo="input-tag-async-fallback-restore">
-    <p>
-      Save and reload to resolve names asynchronously.
-    </p>
+    <p>Save and reload to resolve names asynchronously.</p>
     <mp-input-tag :key="generation" v-model="values" :fallback-option="fallbackOption" :read-pretty="readPretty" />
     <mp-space wrap>
       <mp-button @click="saveAndReload">Save and reload</mp-button>
-      <mp-button @click="readPretty = !readPretty">{{
-        readPretty ? 'Edit' : 'Read'
-      }}</mp-button>
+      <mp-button @click="readPretty = !readPretty">{{ readPretty ? 'Edit' : 'Read' }}</mp-button>
     </mp-space>
     <div role="status">{{ loading ? 'Loading names…' : 'Names loaded' }}</div>
     <div>
@@ -33889,10 +34034,12 @@ function resetSelections() {
 
     <section aria-label="Selected control size comparison" class="control-size-comparison__states">
       <mp-space wrap align="center" :size="12">
-        <span>Selected / Clearable / Multiple — Populated and clearable fields with single-line multiple selection</span>
         <span
-          >Hover or focus truncated text; tap on touch screens /
-          Hover or focus to see the full text. On a touch screen, tap to open and tap outside to close.</span
+          >Selected / Clearable / Multiple — Populated and clearable fields with single-line multiple selection</span
+        >
+        <span
+          >Hover or focus truncated text; tap on touch screens / Hover or focus to see the full text. On a touch screen,
+          tap to open and tap outside to close.</span
         >
         <mp-button size="sm" variant="outline" @click="resetSelections">Reset / Restore selection</mp-button>
       </mp-space>
@@ -34118,7 +34265,8 @@ const demoComparedOptions = demoComputed(
       </mp-form-item>
     </mp-form>
     <p class="demo-config-comparison-hint">
-      Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
     </p>
     <mp-radio-group
       v-model="demoCompareAxis"
@@ -34150,7 +34298,6 @@ const demoComparedOptions = demoComputed(
 .demo-config-comparison p {
   margin: 0 0 8px;
 }
-
 </style>
 ```
 
@@ -34802,18 +34949,10 @@ const value = ref('Editable while loading')
     <mp-form layout="vertical">
       <mp-form-item label="Loading"><mp-switch v-model="busy" /></mp-form-item>
       <mp-form-item label="Default"
-        ><mp-input
-          v-model="value"
-          :loading="busy"
-          placeholder="Editable while loading"
-          loading-mode="default"
+        ><mp-input v-model="value" :loading="busy" placeholder="Editable while loading" loading-mode="default"
       /></mp-form-item>
       <mp-form-item label="Line"
-        ><mp-input
-          v-model="value"
-          :loading="busy"
-          placeholder="Editable while loading"
-          loading-mode="line"
+        ><mp-input v-model="value" :loading="busy" placeholder="Editable while loading" loading-mode="line"
       /></mp-form-item>
     </mp-form>
     <p>Loading keeps the input editable.</p>
@@ -35222,7 +35361,6 @@ const scene1 = demoProxyRefs(
   margin: 0 0 12px;
   font-size: 14px;
 }
-
 </style>
 ```
 
@@ -36632,9 +36770,7 @@ const fallbackOption = (value: string | number | boolean) => ({ value, label: na
 
 <template>
   <mp-space direction="column" style="width: 100%" :size="12">
-    <p>
-      Input @ Type @ to select a person; Backspace removes a whole mention.
-    </p>
+    <p>Input @ Type @ to select a person; Backspace removes a whole mention.</p>
     <mp-mention
       v-model="content"
       atomic
@@ -36645,10 +36781,7 @@ const fallbackOption = (value: string | number | boolean) => ({ value, label: na
     />
     <mp-button @click="names['shuai.meng'] = 'Shuai Meng (updated)'">Update mock name</mp-button>
     <pre>{{ content }}</pre>
-    <p>
-      With no suggestions, enter @xiaoming Without options, type @xiaoming and press Enter to
-      resolve the name.
-    </p>
+    <p>With no suggestions, enter @xiaoming Without options, type @xiaoming and press Enter to resolve the name.</p>
     <mp-mention
       v-model="fallbackContent"
       atomic
@@ -36709,7 +36842,10 @@ const searchPeople: OptionsLoader<(typeof people)[number]> = (query, { signal })
 
 <template>
   <mp-space direction="column" style="width: 100%" :size="12" data-demo="mention-search-options">
-    <p>Filter local candidates by account or name. For asynchronous search, quickly switch from @xi Change to @lisi, Observe dropdown loading and the latest results.</p>
+    <p>
+      Filter local candidates by account or name. For asynchronous search, quickly switch from @xi Change to @lisi,
+      Observe dropdown loading and the latest results.
+    </p>
     <p>
       Local options match ID or name. For remote search, quickly change @xi to @lisi to see loading and the latest
       results.
@@ -36788,8 +36924,7 @@ const searchPeople = (query: string, { signal }: { signal: AbortSignal }) =>
 <template>
   <mp-space direction="column" style="width: 100%" :size="12" data-demo="async-read-pretty">
     <p>
-      Input @xiaoming and select Alex, then enter @lisi Select @xiaoming, search @lisi,
-      then switch to reading mode.
+      Input @xiaoming and select Alex, then enter @lisi Select @xiaoming, search @lisi, then switch to reading mode.
     </p>
     <mp-mention
       v-model="content"
@@ -36800,9 +36935,7 @@ const searchPeople = (query: string, { signal }: { signal: AbortSignal }) =>
       :read-pretty="readPretty"
       aria-label="Asynchronous mentions"
     />
-    <mp-button @click="readPretty = !readPretty">{{
-      readPretty ? 'Edit' : 'Read'
-    }}</mp-button>
+    <mp-button @click="readPretty = !readPretty">{{ readPretty ? 'Edit' : 'Read' }}</mp-button>
     <div>
       Model: <code data-mention-model>{{ content }}</code>
     </div>
@@ -36859,9 +36992,7 @@ onBeforeUnmount(() => {
 
 <template>
   <mp-space direction="column" style="width: 100%" :size="12" data-demo="mention-async-fallback-restore">
-    <p>
-      Save and reload to resolve names asynchronously.
-    </p>
+    <p>Save and reload to resolve names asynchronously.</p>
     <mp-mention
       :key="generation"
       v-model="content"
@@ -36874,9 +37005,7 @@ onBeforeUnmount(() => {
     />
     <mp-space wrap>
       <mp-button @click="saveAndReload">Save and reload</mp-button>
-      <mp-button @click="readPretty = !readPretty">{{
-        readPretty ? 'Edit' : 'Read'
-      }}</mp-button>
+      <mp-button @click="readPretty = !readPretty">{{ readPretty ? 'Edit' : 'Read' }}</mp-button>
     </mp-space>
     <div role="status">{{ loading ? 'Loading names…' : 'Names loaded' }}</div>
     <div>
@@ -36930,7 +37059,10 @@ const value = ref('First line\n Second line\n Third row\n@al')
     <mp-button html-type="button" @click="active = !active">Toggle KeepAlive</mp-button>
     <mp-button html-type="button" @click="mounted = !mounted">Unmount／Mount</mp-button>
     <mp-button html-type="button" @click="disabled = !disabled">Toggle disabled</mp-button>
-    <p>Search notifications: {{ searches }}.Scroll the text area, then type @al, Deactivate and reactivate, then type to check caret alignment.</p>
+    <p>
+      Search notifications: {{ searches }}.Scroll the text area, then type @al, Deactivate and reactivate, then type to
+      check caret alignment.
+    </p>
     <KeepAlive v-if="mounted">
       <mp-mention
         v-if="active"
@@ -37009,16 +37141,11 @@ onBeforeUnmount(() => settle())
       placeholder="Type @ in this multiline field"
     />
     <p>
-      loading controls the display. Both inputs remain editable. The event returns Promise Loading does not disable editing or
-      await notification handlers.
+      loading controls the display. Both inputs remain editable. The event returns Promise Loading does not disable
+      editing or await notification handlers.
     </p>
     <h4>Remote candidates</h4>
-    <mp-mention
-      edit-mode="direct"
-      :options="load"
-      placeholder="Input @a, Type @a"
-      @load-error="() => {}"
-    />
+    <mp-mention edit-mode="direct" :options="load" placeholder="Input @a, Type @a" @load-error="() => {}" />
     <mp-space>
       <mp-button :disabled="!pending" @click="settle()">Resolve</mp-button>
       <mp-button :disabled="!pending" @click="settle(true)">Reject</mp-button>
@@ -37442,11 +37569,14 @@ const options = [
   },
   { label: 'Help', value: 'help', extra: status },
 ]
-const helpLabel = ({ active }: MenuRenderContext) => (active ? 'Help (selected)' : 'Help (unselected, visually highlighted)')
+const helpLabel = ({ active }: MenuRenderContext) =>
+  active ? 'Help (selected)' : 'Help (unselected, visually highlighted)'
 </script>
 
 <template>
-  <p>Current value: {{ selectedValue }}.Account is selected by default. Settings is on the active path, but active=false.</p>
+  <p>
+    Current value: {{ selectedValue }}.Account is selected by default. Settings is on the active path, but active=false.
+  </p>
   <mp-space wrap>
     <mp-menu v-model="selectedValue" :options="options" :hide-on-select="false" submenu-trigger="click">
       <mp-button>in the render function active</mp-button>
@@ -37454,7 +37584,9 @@ const helpLabel = ({ active }: MenuRenderContext) => (active ? 'Help (selected)'
     <mp-menu v-model="selectedValue" :options="options" :hide-on-select="false" submenu-trigger="click">
       <mp-button>in the scoped slot active</mp-button>
       <template #option-extra="{ active }">
-        <mp-tag :status="active ? 'primary' : 'default'">{{ active ? 'Current item selected' : 'Current item unselected' }}</mp-tag>
+        <mp-tag :status="active ? 'primary' : 'default'">{{
+          active ? 'Current item selected' : 'Current item unselected'
+        }}</mp-tag>
       </template>
     </mp-menu>
     <mp-menu v-model="selectedValue" :hide-on-select="false">
@@ -38654,7 +38786,9 @@ function applyFilters(close: () => void) {
         </template>
       </mp-nav-menu-item>
     </mp-nav-menu>
-    <p aria-live="polite">Category: {{ categoryLabel }}; Region: {{ regionLabel }}; Keyword: {{ appliedKeyword || 'Any' }}</p>
+    <p aria-live="polite">
+      Category: {{ categoryLabel }}; Region: {{ regionLabel }}; Keyword: {{ appliedKeyword || 'Any' }}
+    </p>
   </div>
 </template>
 ```
@@ -38694,7 +38828,12 @@ function reset(close: () => void) {
   <div data-nav-long-demo>
     <mp-nav-menu>
       <mp-nav-menu-item v-model="value" label="Long list" :options="options" />
-      <mp-nav-menu-item label="More conditions" popup-layout="full" :highlight="applied.length > 0" :hide-on-select="false">
+      <mp-nav-menu-item
+        label="More conditions"
+        popup-layout="full"
+        :highlight="applied.length > 0"
+        :hide-on-select="false"
+      >
         <template #content="{ close }">
           <div style="height: 100%; display: flex; flex-direction: column; gap: 16px">
             <strong>Filters</strong>
@@ -38793,14 +38932,21 @@ const options = [
       <mp-nav-menu-item label="Draft form" :unmount-on-close="unmountOnClose">
         <template #content="{ close }">
           <mp-space direction="column" style="width: 100%">
-            <mp-input default-value="" placeholder="Enter text, close, then reopen to see the draft." aria-label="Panel draft" />
+            <mp-input
+              default-value=""
+              placeholder="Enter text, close, then reopen to see the draft."
+              aria-label="Panel draft"
+            />
             <mp-button @click="close">Close and return to trigger</mp-button>
           </mp-space>
         </template>
       </mp-nav-menu-item>
       <mp-nav-menu-item label="Category" :options="options" />
     </mp-nav-menu>
-    <p>The panel keeps its draft by default. Unmount on close to recreate it next time. Closing leaves applied filters unchanged.</p>
+    <p>
+      The panel keeps its draft by default. Unmount on close to recreate it next time. Closing leaves applied filters
+      unchanged.
+    </p>
   </mp-space>
 </template>
 ```
@@ -38958,7 +39104,11 @@ Example source: src/notice-bar/example/demos/basic.en-US.vue
     <mp-notice-bar text="This is a notification." />
     <mp-notice-bar style="margin-top: 12px" type="info" text="Information" />
     <mp-notice-bar style="margin-top: 12px" mode="closeable" text="Dismissible notification" />
-    <mp-notice-bar style="margin-top: 12px" scrollable text="This long announcement scrolls horizontally so you can read the entire message." />
+    <mp-notice-bar
+      style="margin-top: 12px"
+      scrollable
+      text="This long announcement scrolls horizontally so you can read the entire message."
+    />
   </div>
 </template>
 ```
@@ -39516,7 +39666,6 @@ const scene2 = demoProxyRefs(
   margin: 0 0 12px;
   font-size: 14px;
 }
-
 </style>
 ```
 
@@ -39888,9 +40037,7 @@ const scene2 = demoProxyRefs(
     </section>
 
     <section class="demo-comparison-case demo-comparison-case--2" data-comparison-scene="show-page-size">
-      <h4>
-        Page size and shared selector options
-      </h4>
+      <h4>Page size and shared selector options</h4>
       <div class="pagination-demo">
         <mp-pagination
           v-model="scene2.current"
@@ -40370,7 +40517,6 @@ const steps = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 </template>
 
 <style lang="less">
-
 .palette-demo {
   box-sizing: border-box;
   width: 100%;
@@ -41260,8 +41406,10 @@ Example source: src/picker/example/demos/en-US/area-picker.vue
 import { ref } from 'vue'
 import { Message } from '@maple-design/ui-vue'
 
-const regions = ref([{ text: 'Sichuan', children: [{ text: 'Chengdu', children: [{ text: 'Wenjiang' }, { text: 'Qingyang' }] }] },
-  { text: 'Jiangsu', children: [{ text: 'Wuxi', children: [{ text: 'Binhu' }, { text: 'Xinwu' }] }] }])
+const regions = ref([
+  { text: 'Sichuan', children: [{ text: 'Chengdu', children: [{ text: 'Wenjiang' }, { text: 'Qingyang' }] }] },
+  { text: 'Jiangsu', children: [{ text: 'Wuxi', children: [{ text: 'Binhu' }, { text: 'Xinwu' }] }] },
+])
 
 function handleChange(values, indexes) {
   Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
@@ -41282,8 +41430,10 @@ Example source: src/picker/example/demos/en-US/columns-count.vue
 import { ref } from 'vue'
 import { Message } from '@maple-design/ui-vue'
 
-const regions = ref([{ text: 'Sichuan', children: [{ text: 'Chengdu', children: [{ text: 'Wenjiang' }, { text: 'Qingyang' }] }] },
-  { text: 'Jiangsu', children: [{ text: 'Wuxi', children: [{ text: 'Binhu' }, { text: 'Xinwu' }] }] }])
+const regions = ref([
+  { text: 'Sichuan', children: [{ text: 'Chengdu', children: [{ text: 'Wenjiang' }, { text: 'Qingyang' }] }] },
+  { text: 'Jiangsu', children: [{ text: 'Wuxi', children: [{ text: 'Binhu' }, { text: 'Xinwu' }] }] },
+])
 
 function handleChange(values, indexes) {
   Message(`values: ${values.toString()}, indexes: ${indexes.toString()}`)
@@ -41443,8 +41593,10 @@ const columns3 = ref([
     ],
   },
 ])
-const columns4 = ref([{ text: 'Sichuan', children: [{ text: 'Chengdu', children: [{ text: 'Wenjiang' }, { text: 'Qingyang' }] }] },
-  { text: 'Jiangsu', children: [{ text: 'Wuxi', children: [{ text: 'Binhu' }, { text: 'Xinwu' }] }] }])
+const columns4 = ref([
+  { text: 'Sichuan', children: [{ text: 'Chengdu', children: [{ text: 'Wenjiang' }, { text: 'Qingyang' }] }] },
+  { text: 'Jiangsu', children: [{ text: 'Wuxi', children: [{ text: 'Binhu' }, { text: 'Xinwu' }] }] },
+])
 const columns5 = ref([
   [
     { text: 'A', value: 1 },
@@ -42388,27 +42540,32 @@ const { center, top, bottom, left, right, overlayClass, overlayStyle, event } = 
 
   <mp-popup v-model:open="center">
     <div class="block">
-      Blue brushstrokes fade across the porcelain, Peonies decorate the vase, Incense drifts past the window, The brush pauses halfway across the paper.
+      Blue brushstrokes fade across the porcelain, Peonies decorate the vase, Incense drifts past the window, The brush
+      pauses halfway across the paper.
     </div>
   </mp-popup>
   <mp-popup v-model:open="bottom" placement="bottom">
     <div class="block">
-      Blue brushstrokes fade across the porcelain, Peonies decorate the vase, Incense drifts past the window, The brush pauses halfway across the paper.
+      Blue brushstrokes fade across the porcelain, Peonies decorate the vase, Incense drifts past the window, The brush
+      pauses halfway across the paper.
     </div>
   </mp-popup>
   <mp-popup v-model:open="top" placement="top">
     <div class="block">
-      Blue brushstrokes fade across the porcelain, Peonies decorate the vase, Incense drifts past the window, The brush pauses halfway across the paper.
+      Blue brushstrokes fade across the porcelain, Peonies decorate the vase, Incense drifts past the window, The brush
+      pauses halfway across the paper.
     </div>
   </mp-popup>
   <mp-popup v-model:open="left" placement="left">
     <div class="block">
-      Blue brushstrokes fade across the porcelain, Peonies decorate the vase, Incense drifts past the window, The brush pauses halfway across the paper.
+      Blue brushstrokes fade across the porcelain, Peonies decorate the vase, Incense drifts past the window, The brush
+      pauses halfway across the paper.
     </div>
   </mp-popup>
   <mp-popup v-model:open="right" placement="right">
     <div class="block">
-      Blue brushstrokes fade across the porcelain, Peonies decorate the vase, Incense drifts past the window, The brush pauses halfway across the paper.
+      Blue brushstrokes fade across the porcelain, Peonies decorate the vase, Incense drifts past the window, The brush
+      pauses halfway across the paper.
     </div>
   </mp-popup>
 </template>
@@ -42456,7 +42613,8 @@ const { center, top, bottom, left, right, overlayClass, overlayStyle, event } = 
 
   <mp-popup v-model:open="overlayClass" overlay-class="custom-overlay">
     <div class="block">
-      Blue brushstrokes fade across the porcelain, Peonies decorate the vase, Incense drifts past the window, The brush pauses halfway across the paper.
+      Blue brushstrokes fade across the porcelain, Peonies decorate the vase, Incense drifts past the window, The brush
+      pauses halfway across the paper.
     </div>
   </mp-popup>
   <mp-popup
@@ -42466,7 +42624,8 @@ const { center, top, bottom, left, right, overlayClass, overlayStyle, event } = 
     }"
   >
     <div class="block">
-      Blue brushstrokes fade across the porcelain, Peonies decorate the vase, Incense drifts past the window, The brush pauses halfway across the paper.
+      Blue brushstrokes fade across the porcelain, Peonies decorate the vase, Incense drifts past the window, The brush
+      pauses halfway across the paper.
     </div>
   </mp-popup>
 </template>
@@ -42520,7 +42679,8 @@ const { center, top, bottom, left, right, overlayClass, overlayStyle, event } = 
     @closed="Message.error('closed')"
   >
     <div class="block">
-      Blue brushstrokes fade across the porcelain, Peonies decorate the vase, Incense drifts past the window, The brush pauses halfway across the paper.
+      Blue brushstrokes fade across the porcelain, Peonies decorate the vase, Incense drifts past the window, The brush
+      pauses halfway across the paper.
     </div>
   </mp-popup>
 </template>
@@ -44785,7 +44945,6 @@ const scene2 = demoProxyRefs(
   margin: 0 0 12px;
   font-size: 14px;
 }
-
 </style>
 ```
 
@@ -46533,7 +46692,6 @@ const scene2 = demoProxyRefs(
   margin: 0 0 12px;
   font-size: 14px;
 }
-
 </style>
 ```
 
@@ -46876,7 +47034,9 @@ const empty = ref(false)
     <mp-button color="var(--mp-result-question-color)" text-color="#fff" block @click="question = true">
       Question
     </mp-button>
-    <mp-button color="var(--mp-result-empty-color)" text-color="#fff" block @click="empty = true"> Empty value </mp-button>
+    <mp-button color="var(--mp-result-empty-color)" text-color="#fff" block @click="empty = true">
+      Empty value
+    </mp-button>
   </mp-space>
 
   <mp-popup v-model:open="success" unstyled>
@@ -46904,7 +47064,12 @@ const empty = ref(false)
   </mp-popup>
 
   <mp-popup v-model:open="info" unstyled>
-    <mp-result class="result" status="info" title="Information" subtitle="Hello~ This description explains the result.~">
+    <mp-result
+      class="result"
+      status="info"
+      title="Information"
+      subtitle="Hello~ This description explains the result.~"
+    >
       <template #extra>
         <mp-button status="info" @click="info = false">Got it</mp-button>
       </template>
@@ -46912,7 +47077,12 @@ const empty = ref(false)
   </mp-popup>
 
   <mp-popup v-model:open="question" unstyled>
-    <mp-result class="result" status="question" title="Question" subtitle="Hello~ This description explains the result.~">
+    <mp-result
+      class="result"
+      status="question"
+      title="Question"
+      subtitle="Hello~ This description explains the result.~"
+    >
       <template #extra>
         <mp-button color="var(--mp-result-question-color)" text-color="#fff" @click="question = false"
           >Got it
@@ -46922,7 +47092,12 @@ const empty = ref(false)
   </mp-popup>
 
   <mp-popup v-model:open="empty" unstyled>
-    <mp-result class="result" status="empty" title="Empty value" subtitle="Hello~ This description explains the result.~">
+    <mp-result
+      class="result"
+      status="empty"
+      title="Empty value"
+      subtitle="Hello~ This description explains the result.~"
+    >
       <template #extra>
         <mp-button color="var(--mp-result-empty-color)" text-color="#fff" @click="empty = false">Got it </mp-button>
       </template>
@@ -47042,7 +47217,6 @@ Example source: src/ripple/example/demos/basic-usage.en-US.vue
 </template>
 
 <style lang="less" scoped>
-
 .ripple-example__block {
   display: flex;
   justify-content: center;
@@ -47071,7 +47245,6 @@ Example source: src/ripple/example/demos/custom-color.en-US.vue
 </template>
 
 <style lang="less" scoped>
-
 .ripple-example__block {
   display: flex;
   justify-content: center;
@@ -47098,7 +47271,6 @@ Example source: src/ripple/example/demos/disabled-status.en-US.vue
 </template>
 
 <style lang="less" scoped>
-
 .ripple-example__block {
   display: flex;
   justify-content: center;
@@ -47716,7 +47888,7 @@ Example source: src/safe-area/example/demos/app-form.en-US.vue
 
 ```vue
 <script setup>
-import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 
 const duoViewports = {
   'duo-outer-portrait': {
@@ -47763,8 +47935,8 @@ const duoViewports = {
   },
 }
 
-const demoVideo = 'data:video/webm;base64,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'
-
+const demoVideo =
+  'data:video/webm;base64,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'
 
 const form = ref(null)
 const disabled = ref(false)
@@ -47911,7 +48083,11 @@ function addDemoVideo() {
   })
 }
 function rejected(files) {
-  const reasons = { 'max-files': 'At most 3 attachments', 'max-file-size': 'Maximum file size 5MB', accept: 'Unsupported file type' }
+  const reasons = {
+    'max-files': 'At most 3 attachments',
+    'max-file-size': 'Maximum file size 5MB',
+    accept: 'Unsupported file type',
+  }
   result.value = files.map(({ reason }) => reasons[reason] || 'Attachment failed validation').join('; ')
 }
 const orientation = ref('portrait')
@@ -48067,7 +48243,10 @@ defineExpose({
     <p>Choose the orientation and safe area. Open a field to see how the popup avoids the striped edges.</p>
     <section class="brand-form-simulation" aria-label="App Simulate safe area">
       <h3>App Simulate safe area</h3>
-      <p>Input CSS px.Stripes mark the safe area. The submit bar stays at the preview bottom. The preview scales to fit by default. Scroll horizontally at actual size.</p>
+      <p>
+        Input CSS px.Stripes mark the safe area. The submit bar stays at the preview bottom. The preview scales to fit
+        by default. Scroll horizontally at actual size.
+      </p>
       <mp-space wrap>
         <mp-button @click="preset('portrait')">Portrait notch</mp-button>
         <mp-button @click="preset('landscape')">Landscape notch</mp-button>
@@ -48117,16 +48296,20 @@ defineExpose({
         </div>
       </div>
       <p v-if="measurements" role="status" aria-label="Safe area measurements">
-        Page inset: top {{ measurements.top }} / Right {{ measurements.right }} / Left {{ measurements.left }}px;  Submit bar bottom
-        {{ measurements.footer }}px, Nested safe areas {{ measurements.nested }}px.
+        Page inset: top {{ measurements.top }} / Right {{ measurements.right }} / Left {{ measurements.left }}px; Submit
+        bar bottom {{ measurements.footer }}px, Nested safe areas {{ measurements.nested }}px.
         <strong>{{ noDuplicate ? 'Check passed. No duplicate spacing.' : 'Checking spacing' }}</strong>
-        <br />Edit popup: {{
+        <br />Edit popup:
+        {{
           measurements.panel
             ? `Left ${measurements.panel[0]} / Right ${measurements.panel[1]} / Down ${measurements.panel[2]}px (Includes the original panel ${measurements.panelBase}px Spacing)`
             : 'Open the field to inspect its spacing.'
         }}
       </p>
-      <p>Mount the popup inside this simulated viewport and apply separately inset; Simulated values are scoped to this example.</p>
+      <p>
+        Mount the popup inside this simulated viewport and apply separately inset; Simulated values are scoped to this
+        example.
+      </p>
     </section>
     <mp-collapse class="brand-form-options"
       ><mp-collapse-item title="More form options (status, date, uploads and closing)" name="details">
@@ -48198,7 +48381,10 @@ defineExpose({
           />
         </mp-form-item>
         <p>Current instant: {{ instantDescription }}</p>
-        <p>Calendar strings use {{ calendarZone }} local date interpretation; Date／The timestamp represents the same instant.</p>
+        <p>
+          Calendar strings use {{ calendarZone }} local date interpretation; Date／The timestamp represents the same
+          instant.
+        </p>
         <mp-form-item layout="vertical" size="sm" label="Date and time example">
           <mp-radio-group
             v-model="dateScenario"
@@ -48260,7 +48446,10 @@ defineExpose({
           <template #default="{ close, pending }">
             <div class="brand-form-guard">
               <header data-popup-swipe-handle>Drag here to close · Asynchronous guard</header>
-              <p>Mask, Esc, Route, dropdown, button, instance method or external open Both use the same check. Repeated activation is ignored while waiting.</p>
+              <p>
+                Mask, Esc, Route, dropdown, button, instance method or external open Both use the same check. Repeated
+                activation is ignored while waiting.
+              </p>
               <mp-input default-value="Draft retained after close was rejected" aria-label="Close validation draft" />
               <mp-button :disabled="pending" @click="close('close', $event)">{{
                 pending ? 'Checking…' : 'Close popup'
@@ -48301,7 +48490,10 @@ defineExpose({
           >Add 2 second demo video</mp-button
         >
         <mp-checkbox v-model="protectFiles">Protect existing attachments (block replacement and removal)</mp-checkbox>
-        <p>Replace attachments individually. Canceling or failing validation keeps the original file. Drag down from the title area to close and discard the unconfirmed draft.</p>
+        <p>
+          Replace attachments individually. Canceling or failing validation keeps the original file. Drag down from the
+          title area to close and discard the unconfirmed draft.
+        </p>
       </mp-collapse-item></mp-collapse
     >
 
@@ -48341,7 +48533,11 @@ defineExpose({
                     clearable
                   />
                 </mp-form-item>
-                <mp-form-item field="phone" label="Mobile number" help="Used only to contact you about this appointment.">
+                <mp-form-item
+                  field="phone"
+                  label="Mobile number"
+                  help="Used only to contact you about this appointment."
+                >
                   <mp-input
                     v-model="model.phone"
                     :variant="fieldVariant"
@@ -48374,7 +48570,11 @@ defineExpose({
                 <mp-form-item
                   field="date"
                   label="Appointment date"
-                  :help="calendarMode === 'scroll' ? 'Optional 2021–2030 years. Months render on demand.' : 'Optional 2026 year 11 Month'"
+                  :help="
+                    calendarMode === 'scroll'
+                      ? 'Optional 2021–2030 years. Months render on demand.'
+                      : 'Optional 2026 year 11 Month'
+                  "
                   ><mp-date
                     v-model="model.date"
                     :interactive-mode="calendarMode"
@@ -48439,7 +48639,8 @@ defineExpose({
                 /></mp-form-item>
                 <mp-form-item field="service" label="Project">
                   <mp-radio-group v-model="model.service" :popup-container="previewRoot || undefined">
-                    <mp-radio value="test-drive">Test drive experience</mp-radio><mp-radio value="showroom">Vehicle preview</mp-radio>
+                    <mp-radio value="test-drive">Test drive experience</mp-radio
+                    ><mp-radio value="showroom">Vehicle preview</mp-radio>
                   </mp-radio-group>
                 </mp-form-item>
                 <mp-form-item field="features" label="Services of interest">
@@ -49980,7 +50181,8 @@ const demoComparedOptions = demoComputed(
       </mp-form-item>
     </mp-form>
     <p class="demo-config-comparison-hint">
-      Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
     </p>
     <mp-radio-group
       v-model="demoCompareAxis"
@@ -50017,7 +50219,6 @@ const demoComparedOptions = demoComputed(
 .demo-config-comparison p {
   margin: 0 0 8px;
 }
-
 </style>
 ```
 
@@ -50220,10 +50421,12 @@ function resetSelections() {
 
     <section aria-label="Selected control size comparison" class="control-size-comparison__states">
       <mp-space wrap align="center" :size="12">
-        <span>Selected / Clearable / Multiple — Populated and clearable fields with single-line multiple selection</span>
         <span
-          >Hover or focus truncated text; tap on touch screens /
-          Hover or focus to see the full text. On a touch screen, tap to open and tap outside to close.</span
+          >Selected / Clearable / Multiple — Populated and clearable fields with single-line multiple selection</span
+        >
+        <span
+          >Hover or focus truncated text; tap on touch screens / Hover or focus to see the full text. On a touch screen,
+          tap to open and tap outside to close.</span
         >
         <mp-button size="sm" variant="outline" @click="resetSelections">Reset / Restore selection</mp-button>
       </mp-space>
@@ -50721,7 +50924,9 @@ const searchFields = computed<('label' | 'value')[]>(() => (mode.value === 'both
       filterable
       placeholder="Input Apple, apple or USER_A"
     />
-    <p>Default search label, Case insensitive. With two fields configured,, USER_A and Apple can find the same option.</p>
+    <p>
+      Default search label, Case insensitive. With two fields configured,, USER_A and Apple can find the same option.
+    </p>
   </mp-space>
 </template>
 ```
@@ -51031,7 +51236,9 @@ function onClear(clear: (event: MouseEvent) => void, event: MouseEvent) {
         ><mp-tag>Selected: {{ data.label }}</mp-tag></template
       >
       <template #clear-icon="{ clear }"
-        ><mp-button size="xs" @mousedown.prevent @click.stop="onClear(clear, $event)">Clear via slot</mp-button></template
+        ><mp-button size="xs" @mousedown.prevent @click.stop="onClear(clear, $event)"
+          >Clear via slot</mp-button
+        ></template
       >
       <template #arrow-icon><mp-tag>Expand</mp-tag></template>
       <template #search-icon><mp-tag>Search</mp-tag></template>
@@ -51373,10 +51580,7 @@ const options = [
           edit-mode="direct"
       /></mp-form-item>
     </mp-form>
-    <p>
-      Loading pauses selection, clearing and removal
-      while search remains editable.
-    </p>
+    <p>Loading pauses selection, clearing and removal while search remains editable.</p>
   </mp-space>
 </template>
 ```
@@ -54486,8 +54690,8 @@ onBeforeUnmount(clearPending)
 <template>
   <mp-space direction="column" style="width: 100%" :size="16">
     <p>
-      Select auto-reset or deactivate. Draw on the touch surface and hold. Moving again should not resume a canceled stroke. Arm a cleanup, then draw and keep the
-      contact down; later moves must not resume the canceled stroke.
+      Select auto-reset or deactivate. Draw on the touch surface and hold. Moving again should not resume a canceled
+      stroke. Arm a cleanup, then draw and keep the contact down; later moves must not resume the canceled stroke.
     </p>
     <KeepAlive>
       <mp-signature
@@ -54619,8 +54823,7 @@ Compare text-row placeholders with avatar and card shapes according to the final
 Example source: src/skeleton/example/demos/content-comparison.en-US.vue
 
 ```vue
-<script setup lang="ts">
-</script>
+<script setup lang="ts"></script>
 
 <template>
   <div class="demo-comparison">
@@ -54651,7 +54854,6 @@ Example source: src/skeleton/example/demos/content-comparison.en-US.vue
   margin: 0 0 12px;
   font-size: 14px;
 }
-
 </style>
 ```
 
@@ -54711,8 +54913,7 @@ onUnmounted(() => clearTimeout(timer))
 Example source: src/skeleton/example/demos/custom-template.en-US.vue
 
 ```vue
-<script setup>
-</script>
+<script setup></script>
 
 <template>
   <mp-skeleton>
@@ -55516,8 +55717,8 @@ function restore() {
 <template>
   <div style="width: 100%; padding: 24px 0" @keydown="keyboard">
     <p>
-      While dragging the slider, press D Disabled, R Read only, M to change the upper bound. Canceling still emits one end.While dragging, press D, R or M to cancel by
-      changing the configuration.
+      While dragging the slider, press D Disabled, R Read only, M to change the upper bound. Canceling still emits one
+      end.While dragging, press D, R or M to cancel by changing the configuration.
     </p>
     <mp-slider
       v-model="value"
@@ -55815,7 +56016,6 @@ Example source: src/space/example/demos/en-US/alignment-comparison.vue
   margin: 0 0 12px;
   font-size: 14px;
 }
-
 </style>
 ```
 
@@ -56744,7 +56944,13 @@ Example source: src/statistic/example/demos/extra.en-US.vue
 
 <template>
   <mp-space direction="column" size="lg">
-    <mp-statistic title="Revenue" :value="9280" prefix="$" show-group-separator extra="Compared with yesterday +12.8%" />
+    <mp-statistic
+      title="Revenue"
+      :value="9280"
+      prefix="$"
+      show-group-separator
+      extra="Compared with yesterday +12.8%"
+    />
     <mp-statistic title="New users" :value="1280" show-group-separator>
       <template #extra>
         <span style="color: var(--mp-color-success)">Compared with last week +8.4%</span>
@@ -56787,7 +56993,15 @@ const duration = ref(800)
 
 <template>
   <mp-space align="flex-end" size="lg">
-    <mp-statistic title="Growth rate" :value="50.52" :precision="2" :value-from="0" :start="started" suffix="%" animation>
+    <mp-statistic
+      title="Growth rate"
+      :value="50.52"
+      :precision="2"
+      :value-from="0"
+      :start="started"
+      suffix="%"
+      animation
+    >
       <template #prefix>▲</template>
     </mp-statistic>
     <mp-button status="primary" @click="started = true">Start</mp-button>
@@ -56803,9 +57017,7 @@ const duration = ref(800)
       :animation-duration="duration"
     />
     <mp-space wrap>
-      <mp-button @click="enabled = !enabled">{{
-        enabled ? 'Disable animation' : 'Enable animation'
-      }}</mp-button>
+      <mp-button @click="enabled = !enabled">{{ enabled ? 'Disable animation' : 'Enable animation' }}</mp-button>
       <mp-button @click="origin = origin === 0 ? 20 : 0">Change origin</mp-button>
       <mp-button @click="duration = duration === 800 ? 1600 : 800">Change duration</mp-button>
     </mp-space>
@@ -57117,7 +57329,8 @@ const demoComparedOptions = demoComputed(
       </mp-form-item>
     </mp-form>
     <p class="demo-config-comparison-hint">
-      Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
     </p>
     <mp-radio-group
       v-model="demoCompareAxis"
@@ -57162,7 +57375,6 @@ const demoComparedOptions = demoComputed(
 .demo-config-comparison p {
   margin: 0 0 8px;
 }
-
 </style>
 ```
 
@@ -57224,27 +57436,15 @@ const types: StepsType[] = ['default', 'arrow', 'dot', 'navigation']
         <code>{{ type }}</code>
       </p>
       <mp-steps v-model="current" :type="type" :status="status" changeable>
-        <mp-step
-          >Submit<template #description
-            >Details</template
-          ></mp-step
-        >
-        <mp-step
-          >Review<template #description>Review</template></mp-step
-        >
-        <mp-step
-          >Done<template #description
-            >Complete</template
-          ></mp-step
-        >
+        <mp-step>Submit<template #description>Details</template></mp-step>
+        <mp-step>Review<template #description>Review</template></mp-step>
+        <mp-step>Done<template #description>Complete</template></mp-step>
       </mp-steps>
     </section>
   </section>
 </template>
 
-<style scoped>
-
-</style>
+<style scoped></style>
 ```
 
 ## Layout and arrangement
@@ -57613,9 +57813,7 @@ const elevations = Array.from({ length: 25 }).map((_, index) => index)
   </mp-space>
 </template>
 
-<style lang="less">
-
-</style>
+<style lang="less"></style>
 
 <style>
 .elevation-example-list {
@@ -57975,7 +58173,8 @@ const demoComparedOptions = demoComputed(
       </mp-form-item>
     </mp-form>
     <p class="demo-config-comparison-hint">
-      Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
     </p>
     <mp-radio-group
       v-model="demoCompareAxis"
@@ -58007,7 +58206,6 @@ const demoComparedOptions = demoComputed(
 .demo-config-comparison p {
   margin: 0 0 8px;
 }
-
 </style>
 ```
 
@@ -58592,7 +58790,10 @@ function handlePublish() {
 </script>
 
 <template>
-  <p>Use the floating action button to publish, take a photo or create an item. Click the plus sign to open the composer and keep the current tab.</p>
+  <p>
+    Use the floating action button to publish, take a photo or create an item. Click the plus sign to open the composer
+    and keep the current tab.
+  </p>
   <mp-space wrap role="group" aria-label="Floating button position">
     <mp-button :variant="isEven ? 'default' : 'outline'" :aria-pressed="isEven" @click="isEven = true"
       >4 navigation items: centered button</mp-button
@@ -58819,7 +59020,6 @@ const scene2 = demoProxyRefs(
   margin: 0 0 12px;
   font-size: 14px;
 }
-
 </style>
 ```
 
@@ -58830,7 +59030,9 @@ Example source: src/tab-bar/example/demos/uncontrolled.en-US.vue
 ```vue
 <script setup></script>
 <template>
-  <p>No need for v-model, Favorite is selected initially. Click to toggle.default-value Read only during initialization.</p>
+  <p>
+    No need for v-model, Favorite is selected initially. Click to toggle.default-value Read only during initialization.
+  </p>
   <mp-tab-bar default-value="favorites">
     <mp-tab-bar-item name="home" label="Home" />
     <mp-tab-bar-item name="favorites" label="Favorite" />
@@ -58891,7 +59093,8 @@ async function beforeChange(value) {
 </script>
 <template>
   <p>
-    Start the slow request first (1.2 seconds), then click Fast (0.25 seconds). Only Fast is selected. Rejections and errors preserve the selection. Click the active tab to cancel a pending change.
+    Start the slow request first (1.2 seconds), then click Fast (0.25 seconds). Only Fast is selected. Rejections and
+    errors preserve the selection. Click the active tab to cancel a pending change.
   </p>
   <mp-tab-bar v-model="active" :before-change="beforeChange">
     <mp-tab-bar-item label="Home" />
@@ -59319,7 +59522,8 @@ Example source: src/table/example/demos/fixed-column-and-header.en-US.vue
 ```vue
 <template>
   <p style="margin-bottom: 8px">
-    Also set <code>height</code> and the left and right <code>fixed</code> columns with fixed headers + Fixed columns stay visible when scrolling horizontally.
+    Also set <code>height</code> and the left and right <code>fixed</code> columns with fixed headers + Fixed columns
+    stay visible when scrolling horizontally.
   </p>
   <mp-table :columns="columns" :data="data" :height="250" :pagination="false" />
 </template>
@@ -60212,7 +60416,8 @@ const demoComparedOptions = demoComputed(
       </mp-form-item>
     </mp-form>
     <p class="demo-config-comparison-hint">
-      Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
     </p>
     <mp-radio-group
       v-model="demoCompareAxis"
@@ -60248,7 +60453,6 @@ const demoComparedOptions = demoComputed(
 .demo-config-comparison p {
   margin: 0 0 8px;
 }
-
 </style>
 ```
 
@@ -60449,7 +60653,9 @@ Example source: src/tabs/example/demos/custom-style.en-US.vue
     </mp-tabs-navs>
     <mp-tabs-items>
       <mp-tab-item name="overview">Set styles for the navigation, content and wrapper.</mp-tab-item>
-      <mp-tab-item name="details">Keep the built-in selected state with a custom class. Styles update reactively.</mp-tab-item>
+      <mp-tab-item name="details"
+        >Keep the built-in selected state with a custom class. Styles update reactively.</mp-tab-item
+      >
     </mp-tabs-items>
   </mp-tabs>
 </template>
@@ -61031,7 +61237,8 @@ const demoComparedOptions = demoComputed(
       </mp-form-item>
     </mp-form>
     <p class="demo-config-comparison-hint">
-      Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
     </p>
     <mp-radio-group
       v-model="demoCompareAxis"
@@ -61063,7 +61270,6 @@ const demoComparedOptions = demoComputed(
 .demo-config-comparison p {
   margin: 0 0 8px;
 }
-
 </style>
 ```
 
@@ -61603,7 +61809,8 @@ const demoComparedOptions = demoComputed(
       </mp-form-item>
     </mp-form>
     <p class="demo-config-comparison-hint">
-      Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
     </p>
     <mp-radio-group
       v-model="demoCompareAxis"
@@ -61635,7 +61842,6 @@ const demoComparedOptions = demoComputed(
 .demo-config-comparison p {
   margin: 0 0 8px;
 }
-
 </style>
 ```
 
@@ -61870,9 +62076,7 @@ function reset() {
       aria-label="Deferred text"
       placeholder="Deferred"
     />
-    <p>
-      Change the policy before clearing; deferred changes publish on confirm.
-    </p>
+    <p>Change the policy before clearing; deferred changes publish on confirm.</p>
     <pre class="empty-policy-model">{{ JSON.stringify({ direct, deferred }) }}</pre>
   </mp-space>
 </template>
@@ -62382,8 +62586,8 @@ Example source: src/themes/example/ThemeDetails.en-US.vue
 
 ```vue
 <script setup lang="ts">
-import type { UploadFileItem } from "@maple-design/ui-vue";
-import { computed, ref } from "vue";
+import type { UploadFileItem } from '@maple-design/ui-vue'
+import { computed, ref } from 'vue'
 
 const sizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const
 const variants = ['outline', 'filled', 'standard'] as const
@@ -62424,8 +62628,6 @@ function resetSelections() {
   selectOverflow.value = ['long', 'beijing', 'shanghai']
   cascaderOverflow.value = ['long', 'beijing', 'shanghai']
 }
-
-
 
 const formVariant = ref<'outline' | 'filled' | 'standard'>('outline')
 const editMode = ref<'direct' | 'popup'>('direct')
@@ -62471,7 +62673,15 @@ const files = (): UploadFileItem[] => [
     status: 'success',
     percent: 100,
   },
-  { uid: 'video', name: 'Preview video.mp4', type: 'video/mp4', duration: 125, size: 8192, status: 'success', percent: 100 },
+  {
+    uid: 'video',
+    name: 'Preview video.mp4',
+    type: 'video/mp4',
+    duration: 125,
+    size: 8192,
+    status: 'success',
+    percent: 100,
+  },
   { uid: 'pending', name: 'Uploading.txt', size: 1024, status: 'uploading', percent: 42 },
   { uid: 'error', name: 'Upload failed.txt', size: 2048, status: 'error', percent: 0 },
 ]
@@ -62485,447 +62695,462 @@ function resetUploads() {
   <section class="theme-details" aria-label="More theme comparisons">
     <mp-collapse>
       <mp-collapse-item title="Field variants, sizes and states" name="fields">
-        <p>Compare outlined, filled and underlined fields at different sizes. Toggle disabled, read-only and error states.</p>
+        <p>
+          Compare outlined, filled and underlined fields at different sizes. Toggle disabled, read-only and error
+          states.
+        </p>
         <section aria-label="Form control size comparison" class="control-size-comparison">
-    <mp-space wrap :size="12">
-      <mp-radio-group v-model="size" edit-mode="direct" aria-label="Comparison size">
-        <mp-radio v-for="item in sizes" :key="item" edit-mode="direct" :value="item">{{ item }}</mp-radio>
-      </mp-radio-group>
-      <mp-radio-group v-model="variant" edit-mode="direct" aria-label="Comparison variant">
-        <mp-radio v-for="item in variants" :key="item" edit-mode="direct" :value="item">{{ item }}</mp-radio>
-      </mp-radio-group>
-    </mp-space>
-    <mp-space wrap>
-      <mp-checkbox v-model="disabled" edit-mode="direct">Disabled / Disabled comparison</mp-checkbox>
-      <mp-checkbox v-model="readonly" edit-mode="direct">Readonly / Read-only comparison</mp-checkbox>
-      <mp-checkbox v-model="error" edit-mode="direct">Error / Error comparison</mp-checkbox>
-    </mp-space>
-    <div class="control-size-comparison__grid">
-      <div data-control="Input">
-        <p>Input</p>
-        <mp-input
-          :disabled="disabled"
-          :readonly="readonly"
-          :error="error"
-          edit-mode="direct"
-          :size="size"
-          :variant="variant"
-          placeholder="Input"
-        />
-      </div>
-      <div data-control="Textarea">
-        <p>Textarea</p>
-        <mp-textarea
-          v-model="textareaValue"
-          edit-mode="direct"
-          :size="size"
-          :variant="variant"
-          :disabled="disabled"
-          :readonly="readonly"
-          :error="error"
-          placeholder="Textarea"
-          :rows="2"
-        />
-      </div>
-      <div data-control="Button">
-        <p>Button</p>
-        <mp-button :size="size" variant="outline">Button</mp-button>
-      </div>
-      <div data-control="Select">
-        <p>Select</p>
-        <mp-select
-          :disabled="disabled"
-          :readonly="readonly"
-          :error="error"
-          edit-mode="direct"
-          :size="size"
-          :variant="variant"
-          :options="options"
-          placeholder="Select"
-        />
-      </div>
-      <div data-control="Date">
-        <p>Date</p>
-        <mp-date
-          :disabled="disabled"
-          :readonly="readonly"
-          :error="error"
-          edit-mode="direct"
-          :size="size"
-          :variant="variant"
-          placeholder="Date"
-        />
-      </div>
-      <div data-control="Time">
-        <p>Time</p>
-        <mp-time
-          :disabled="disabled"
-          :readonly="readonly"
-          :error="error"
-          edit-mode="direct"
-          :size="size"
-          :variant="variant"
-          placeholder="Time"
-        />
-      </div>
-      <div data-control="InputNumber">
-        <p>InputNumber</p>
-        <mp-input-number
-          :disabled="disabled"
-          :readonly="readonly"
-          :error="error"
-          edit-mode="direct"
-          :size="size"
-          :variant="variant"
-          placeholder="Number"
-        />
-      </div>
-      <div data-control="AutoComplete">
-        <p>AutoComplete</p>
-        <mp-auto-complete
-          :disabled="disabled"
-          :readonly="readonly"
-          :error="error"
-          edit-mode="direct"
-          :size="size"
-          :variant="variant"
-          :options="options"
-          placeholder="AutoComplete"
-        />
-      </div>
-      <div data-control="Cascader">
-        <p>Cascader</p>
-        <mp-cascader
-          :disabled="disabled"
-          :readonly="readonly"
-          :error="error"
-          edit-mode="direct"
-          :size="size"
-          :variant="variant"
-          :options="cascaderOptions"
-          placeholder="Cascader"
-        />
-      </div>
-      <div data-control="DateRange">
-        <p>DateRange</p>
-        <mp-date-range
-          :disabled="disabled"
-          :readonly="readonly"
-          :error="error"
-          edit-mode="direct"
-          :size="size"
-          :variant="variant"
-          :placeholder="['Start', 'End']"
-        />
-      </div>
-      <div data-control="TimeRange">
-        <p>TimeRange</p>
-        <mp-time-range
-          :disabled="disabled"
-          :readonly="readonly"
-          :error="error"
-          edit-mode="direct"
-          :size="size"
-          :variant="variant"
-          :placeholder="['Start', 'End']"
-        />
-      </div>
-    </div>
+          <mp-space wrap :size="12">
+            <mp-radio-group v-model="size" edit-mode="direct" aria-label="Comparison size">
+              <mp-radio v-for="item in sizes" :key="item" edit-mode="direct" :value="item">{{ item }}</mp-radio>
+            </mp-radio-group>
+            <mp-radio-group v-model="variant" edit-mode="direct" aria-label="Comparison variant">
+              <mp-radio v-for="item in variants" :key="item" edit-mode="direct" :value="item">{{ item }}</mp-radio>
+            </mp-radio-group>
+          </mp-space>
+          <mp-space wrap>
+            <mp-checkbox v-model="disabled" edit-mode="direct">Disabled / Disabled comparison</mp-checkbox>
+            <mp-checkbox v-model="readonly" edit-mode="direct">Readonly / Read-only comparison</mp-checkbox>
+            <mp-checkbox v-model="error" edit-mode="direct">Error / Error comparison</mp-checkbox>
+          </mp-space>
+          <div class="control-size-comparison__grid">
+            <div data-control="Input">
+              <p>Input</p>
+              <mp-input
+                :disabled="disabled"
+                :readonly="readonly"
+                :error="error"
+                edit-mode="direct"
+                :size="size"
+                :variant="variant"
+                placeholder="Input"
+              />
+            </div>
+            <div data-control="Textarea">
+              <p>Textarea</p>
+              <mp-textarea
+                v-model="textareaValue"
+                edit-mode="direct"
+                :size="size"
+                :variant="variant"
+                :disabled="disabled"
+                :readonly="readonly"
+                :error="error"
+                placeholder="Textarea"
+                :rows="2"
+              />
+            </div>
+            <div data-control="Button">
+              <p>Button</p>
+              <mp-button :size="size" variant="outline">Button</mp-button>
+            </div>
+            <div data-control="Select">
+              <p>Select</p>
+              <mp-select
+                :disabled="disabled"
+                :readonly="readonly"
+                :error="error"
+                edit-mode="direct"
+                :size="size"
+                :variant="variant"
+                :options="options"
+                placeholder="Select"
+              />
+            </div>
+            <div data-control="Date">
+              <p>Date</p>
+              <mp-date
+                :disabled="disabled"
+                :readonly="readonly"
+                :error="error"
+                edit-mode="direct"
+                :size="size"
+                :variant="variant"
+                placeholder="Date"
+              />
+            </div>
+            <div data-control="Time">
+              <p>Time</p>
+              <mp-time
+                :disabled="disabled"
+                :readonly="readonly"
+                :error="error"
+                edit-mode="direct"
+                :size="size"
+                :variant="variant"
+                placeholder="Time"
+              />
+            </div>
+            <div data-control="InputNumber">
+              <p>InputNumber</p>
+              <mp-input-number
+                :disabled="disabled"
+                :readonly="readonly"
+                :error="error"
+                edit-mode="direct"
+                :size="size"
+                :variant="variant"
+                placeholder="Number"
+              />
+            </div>
+            <div data-control="AutoComplete">
+              <p>AutoComplete</p>
+              <mp-auto-complete
+                :disabled="disabled"
+                :readonly="readonly"
+                :error="error"
+                edit-mode="direct"
+                :size="size"
+                :variant="variant"
+                :options="options"
+                placeholder="AutoComplete"
+              />
+            </div>
+            <div data-control="Cascader">
+              <p>Cascader</p>
+              <mp-cascader
+                :disabled="disabled"
+                :readonly="readonly"
+                :error="error"
+                edit-mode="direct"
+                :size="size"
+                :variant="variant"
+                :options="cascaderOptions"
+                placeholder="Cascader"
+              />
+            </div>
+            <div data-control="DateRange">
+              <p>DateRange</p>
+              <mp-date-range
+                :disabled="disabled"
+                :readonly="readonly"
+                :error="error"
+                edit-mode="direct"
+                :size="size"
+                :variant="variant"
+                :placeholder="['Start', 'End']"
+              />
+            </div>
+            <div data-control="TimeRange">
+              <p>TimeRange</p>
+              <mp-time-range
+                :disabled="disabled"
+                :readonly="readonly"
+                :error="error"
+                edit-mode="direct"
+                :size="size"
+                :variant="variant"
+                :placeholder="['Start', 'End']"
+              />
+            </div>
+          </div>
 
-    <section aria-label="Selected control size comparison" class="control-size-comparison__states">
-      <mp-space wrap align="center" :size="12">
-        <span>Selected / Clearable / Multiple — Populated and clearable fields with single-line multiple selection</span>
-        <span
-          >Hover or focus truncated text; tap on touch screens /
-          Hover or focus to see the full text. On a touch screen, tap to open and tap outside to close.</span
-        >
-        <mp-button size="sm" variant="outline" @click="resetSelections">Reset / Restore selection</mp-button>
-      </mp-space>
-      <div class="control-size-comparison__grid">
-        <div data-control="InputValue">
-          <p>Input · clearable</p>
-          <mp-input
-            v-model="inputValue"
-            :disabled="disabled"
-            :readonly="readonly"
-            :error="error"
-            edit-mode="direct"
-            :size="size"
-            :variant="variant"
-            clearable
-            placeholder="Input value"
-          />
-        </div>
-        <div data-control="ButtonReference">
-          <p>Button · reference</p>
-          <mp-button :size="size" variant="outline">Button</mp-button>
-        </div>
-        <div data-control="SelectValue">
-          <p>Select · clearable</p>
-          <mp-select
-            v-model="selectValue"
-            :disabled="disabled"
-            :readonly="readonly"
-            :error="error"
-            edit-mode="direct"
-            :size="size"
-            :variant="variant"
-            :options="selectedOptions"
-            clearable
-            placeholder="Select value"
-          />
-        </div>
-        <div data-control="CascaderValue">
-          <p>Cascader · clearable</p>
-          <mp-cascader
-            v-model="cascaderValue"
-            :disabled="disabled"
-            :readonly="readonly"
-            :error="error"
-            edit-mode="direct"
-            :size="size"
-            :variant="variant"
-            :options="selectedCascaderOptions"
-            clearable
-            placeholder="Cascader value"
-          />
-        </div>
-        <div data-control="SelectMultiple">
-          <p>Select · multiple / nowrap</p>
-          <mp-select
-            v-model="selectMultiple"
-            :disabled="disabled"
-            :readonly="readonly"
-            :error="error"
-            edit-mode="direct"
-            :size="size"
-            :variant="variant"
-            :options="selectedOptions"
-            multiple
-            tag-nowrap
-            clearable
-            placeholder="Select multiple"
-          />
-        </div>
-        <div data-control="CascaderMultiple">
-          <p>Cascader · multiple / nowrap</p>
-          <mp-cascader
-            v-model="cascaderMultiple"
-            :disabled="disabled"
-            :readonly="readonly"
-            :error="error"
-            edit-mode="direct"
-            :size="size"
-            :variant="variant"
-            :options="selectedCascaderOptions"
-            multiple
-            tag-nowrap
-            clearable
-            placeholder="Cascader multiple"
-          />
-        </div>
-        <div data-control="SelectOverflow">
-          <p>Select · long values / nowrap</p>
-          <mp-select
-            v-model="selectOverflow"
-            :disabled="disabled"
-            :readonly="readonly"
-            :error="error"
-            edit-mode="direct"
-            :size="size"
-            :variant="variant"
-            :options="selectedOptions"
-            multiple
-            tag-nowrap
-            clearable
-            placeholder="Select long values"
-          />
-        </div>
-        <div data-control="CascaderOverflow">
-          <p>Cascader · long values / nowrap</p>
-          <mp-cascader
-            v-model="cascaderOverflow"
-            :disabled="disabled"
-            :readonly="readonly"
-            :error="error"
-            edit-mode="direct"
-            :size="size"
-            :variant="variant"
-            :options="selectedCascaderOptions"
-            multiple
-            tag-nowrap
-            clearable
-            placeholder="Cascader long values"
-          />
-        </div>
-      </div>
-    </section>
-  </section>
+          <section aria-label="Selected control size comparison" class="control-size-comparison__states">
+            <mp-space wrap align="center" :size="12">
+              <span
+                >Selected / Clearable / Multiple — Populated and clearable fields with single-line multiple
+                selection</span
+              >
+              <span
+                >Hover or focus truncated text; tap on touch screens / Hover or focus to see the full text. On a touch
+                screen, tap to open and tap outside to close.</span
+              >
+              <mp-button size="sm" variant="outline" @click="resetSelections">Reset / Restore selection</mp-button>
+            </mp-space>
+            <div class="control-size-comparison__grid">
+              <div data-control="InputValue">
+                <p>Input · clearable</p>
+                <mp-input
+                  v-model="inputValue"
+                  :disabled="disabled"
+                  :readonly="readonly"
+                  :error="error"
+                  edit-mode="direct"
+                  :size="size"
+                  :variant="variant"
+                  clearable
+                  placeholder="Input value"
+                />
+              </div>
+              <div data-control="ButtonReference">
+                <p>Button · reference</p>
+                <mp-button :size="size" variant="outline">Button</mp-button>
+              </div>
+              <div data-control="SelectValue">
+                <p>Select · clearable</p>
+                <mp-select
+                  v-model="selectValue"
+                  :disabled="disabled"
+                  :readonly="readonly"
+                  :error="error"
+                  edit-mode="direct"
+                  :size="size"
+                  :variant="variant"
+                  :options="selectedOptions"
+                  clearable
+                  placeholder="Select value"
+                />
+              </div>
+              <div data-control="CascaderValue">
+                <p>Cascader · clearable</p>
+                <mp-cascader
+                  v-model="cascaderValue"
+                  :disabled="disabled"
+                  :readonly="readonly"
+                  :error="error"
+                  edit-mode="direct"
+                  :size="size"
+                  :variant="variant"
+                  :options="selectedCascaderOptions"
+                  clearable
+                  placeholder="Cascader value"
+                />
+              </div>
+              <div data-control="SelectMultiple">
+                <p>Select · multiple / nowrap</p>
+                <mp-select
+                  v-model="selectMultiple"
+                  :disabled="disabled"
+                  :readonly="readonly"
+                  :error="error"
+                  edit-mode="direct"
+                  :size="size"
+                  :variant="variant"
+                  :options="selectedOptions"
+                  multiple
+                  tag-nowrap
+                  clearable
+                  placeholder="Select multiple"
+                />
+              </div>
+              <div data-control="CascaderMultiple">
+                <p>Cascader · multiple / nowrap</p>
+                <mp-cascader
+                  v-model="cascaderMultiple"
+                  :disabled="disabled"
+                  :readonly="readonly"
+                  :error="error"
+                  edit-mode="direct"
+                  :size="size"
+                  :variant="variant"
+                  :options="selectedCascaderOptions"
+                  multiple
+                  tag-nowrap
+                  clearable
+                  placeholder="Cascader multiple"
+                />
+              </div>
+              <div data-control="SelectOverflow">
+                <p>Select · long values / nowrap</p>
+                <mp-select
+                  v-model="selectOverflow"
+                  :disabled="disabled"
+                  :readonly="readonly"
+                  :error="error"
+                  edit-mode="direct"
+                  :size="size"
+                  :variant="variant"
+                  :options="selectedOptions"
+                  multiple
+                  tag-nowrap
+                  clearable
+                  placeholder="Select long values"
+                />
+              </div>
+              <div data-control="CascaderOverflow">
+                <p>Cascader · long values / nowrap</p>
+                <mp-cascader
+                  v-model="cascaderOverflow"
+                  :disabled="disabled"
+                  :readonly="readonly"
+                  :error="error"
+                  edit-mode="direct"
+                  :size="size"
+                  :variant="variant"
+                  :options="selectedCascaderOptions"
+                  multiple
+                  tag-nowrap
+                  clearable
+                  placeholder="Cascader long values"
+                />
+              </div>
+            </div>
+          </section>
+        </section>
       </mp-collapse-item>
       <mp-collapse-item title="Selection, switches and uploads" name="selection">
         <p>Check selection, loading and attachments. Uploads are simulated locally.</p>
         <section class="form-state-demo" aria-label="Selection and upload states">
-    <p>Switch among eight themes above and try the controls. File uploads stay local.</p>
-    <mp-space direction="column" block>
-      <mp-radio-group v-model="formVariant" edit-mode="direct" aria-label="Field variant comparison">
-        <mp-radio v-for="v in ['outline', 'filled', 'standard']" :key="v" :value="v">{{ v }}</mp-radio>
-      </mp-radio-group>
-      <mp-radio-group v-model="editMode" edit-mode="direct" aria-label="Editing mode comparison">
-        <mp-radio value="inline">inline Popup layer</mp-radio><mp-radio value="popup">popup Popup</mp-radio>
-      </mp-radio-group>
-      <mp-radio-group v-model="state" edit-mode="direct" aria-label="Interaction state comparison">
-        <mp-radio value="normal">Normal</mp-radio><mp-radio value="disabled">Disabled</mp-radio>
-        <mp-radio value="readonly">Read only</mp-radio><mp-radio value="error">Error</mp-radio>
-      </mp-radio-group>
-    </mp-space>
-    <h3>Select / Cascader: Single and multiple selection, search and disabled options</h3>
-    <mp-space direction="column" block>
-      <mp-select
-        v-model="formSingle"
-        v-bind="flags"
-        :variant="formVariant"
-        :edit-mode="editMode"
-        :options="formCities"
-        filterable
-        clearable
-        placeholder="Select one city"
-        aria-label="City single selection"
-      />
-      <mp-select
-        v-model="formMultiple"
-        v-bind="flags"
-        :variant="formVariant"
-        :edit-mode="editMode"
-        :options="formCities"
-        multiple
-        filterable
-        clearable
-        placeholder="Select multiple cities"
-        aria-label="City multiple selection"
-      />
-      <mp-cascader
-        v-model="region"
-        v-bind="flags"
-        :variant="formVariant"
-        :edit-mode="editMode"
-        :options="regions"
-        filterable
-        clearable
-        placeholder="Select one region"
-        aria-label="Region single selection"
-      />
-      <mp-cascader
-        v-model="regionMultiple"
-        v-bind="flags"
-        :variant="formVariant"
-        :edit-mode="editMode"
-        :options="regions"
-        multiple
-        filterable
-        clearable
-        placeholder="Select multiple regions"
-        aria-label="Region multiple selection"
-      />
-    </mp-space>
-    <h3>Dates, date and time, time and ranges</h3>
-    <mp-space direction="column" block>
-      <mp-date
-        v-model="formDate"
-        v-bind="flags"
-        :variant="formVariant"
-        :edit-mode="editMode"
-        clearable
-        placeholder="Date"
-        aria-label="Date state"
-      />
-      <mp-date
-        v-model="datetime"
-        v-bind="flags"
-        :variant="formVariant"
-        :edit-mode="editMode"
-        show-time
-        clearable
-        placeholder="Date and time"
-        aria-label="Date and time state"
-      />
-      <mp-time
-        v-model="formTime"
-        v-bind="flags"
-        :variant="formVariant"
-        :edit-mode="editMode"
-        clearable
-        placeholder="Time"
-        aria-label="Time state"
-      />
-      <mp-date-range
-        v-model="dates"
-        v-bind="flags"
-        :variant="formVariant"
-        :edit-mode="editMode"
-        clearable
-        aria-label="Date range state"
-      />
-      <mp-time-range
-        v-model="times"
-        v-bind="flags"
-        :variant="formVariant"
-        :edit-mode="editMode"
-        clearable
-        aria-label="Time range state"
-      />
-    </mp-space>
-    <h3>Checkbox: Unselected, selected and indeterminate</h3>
-    <mp-checkbox-group v-model="checks" v-bind="flags" edit-mode="direct" aria-label="Checkbox group state">
-      <mp-checkbox value="empty">Unselected</mp-checkbox><mp-checkbox value="selected">Selected</mp-checkbox>
-    </mp-checkbox-group>
-    <mp-checkbox v-bind="flags" indeterminate edit-mode="direct">Partially selected</mp-checkbox>
-    <h3>Radio: Standard and button styles</h3>
-    <mp-radio-group v-model="radio" v-bind="flags" edit-mode="direct" aria-label="Radio group state">
-      <mp-radio value="empty">Unselected</mp-radio><mp-radio value="selected">Selected</mp-radio>
-    </mp-radio-group>
-    <mp-radio-group
-      v-model="buttonRadio"
-      v-bind="flags"
-      variant="button"
-      edit-mode="direct"
-      aria-label="Radio button group state"
-    >
-      <mp-radio value="empty">Unselected</mp-radio><mp-radio value="selected">Selected</mp-radio>
-    </mp-radio-group>
-    <h3>Switch: Four variants, switches and loading</h3>
-    <mp-space wrap :size="20">
-      <div v-for="v in switchVariants" :key="v" :data-switch-variant="v">
-        <p>{{ v }}</p>
-        <mp-space direction="column">
-          <mp-switch
-            v-model="switches[v]"
+          <p>Switch among eight themes above and try the controls. File uploads stay local.</p>
+          <mp-space direction="column" block>
+            <mp-radio-group v-model="formVariant" edit-mode="direct" aria-label="Field variant comparison">
+              <mp-radio v-for="v in ['outline', 'filled', 'standard']" :key="v" :value="v">{{ v }}</mp-radio>
+            </mp-radio-group>
+            <mp-radio-group v-model="editMode" edit-mode="direct" aria-label="Editing mode comparison">
+              <mp-radio value="inline">inline Popup layer</mp-radio><mp-radio value="popup">popup Popup</mp-radio>
+            </mp-radio-group>
+            <mp-radio-group v-model="state" edit-mode="direct" aria-label="Interaction state comparison">
+              <mp-radio value="normal">Normal</mp-radio><mp-radio value="disabled">Disabled</mp-radio>
+              <mp-radio value="readonly">Read only</mp-radio><mp-radio value="error">Error</mp-radio>
+            </mp-radio-group>
+          </mp-space>
+          <h3>Select / Cascader: Single and multiple selection, search and disabled options</h3>
+          <mp-space direction="column" block>
+            <mp-select
+              v-model="formSingle"
+              v-bind="flags"
+              :variant="formVariant"
+              :edit-mode="editMode"
+              :options="formCities"
+              filterable
+              clearable
+              placeholder="Select one city"
+              aria-label="City single selection"
+            />
+            <mp-select
+              v-model="formMultiple"
+              v-bind="flags"
+              :variant="formVariant"
+              :edit-mode="editMode"
+              :options="formCities"
+              multiple
+              filterable
+              clearable
+              placeholder="Select multiple cities"
+              aria-label="City multiple selection"
+            />
+            <mp-cascader
+              v-model="region"
+              v-bind="flags"
+              :variant="formVariant"
+              :edit-mode="editMode"
+              :options="regions"
+              filterable
+              clearable
+              placeholder="Select one region"
+              aria-label="Region single selection"
+            />
+            <mp-cascader
+              v-model="regionMultiple"
+              v-bind="flags"
+              :variant="formVariant"
+              :edit-mode="editMode"
+              :options="regions"
+              multiple
+              filterable
+              clearable
+              placeholder="Select multiple regions"
+              aria-label="Region multiple selection"
+            />
+          </mp-space>
+          <h3>Dates, date and time, time and ranges</h3>
+          <mp-space direction="column" block>
+            <mp-date
+              v-model="formDate"
+              v-bind="flags"
+              :variant="formVariant"
+              :edit-mode="editMode"
+              clearable
+              placeholder="Date"
+              aria-label="Date state"
+            />
+            <mp-date
+              v-model="datetime"
+              v-bind="flags"
+              :variant="formVariant"
+              :edit-mode="editMode"
+              show-time
+              clearable
+              placeholder="Date and time"
+              aria-label="Date and time state"
+            />
+            <mp-time
+              v-model="formTime"
+              v-bind="flags"
+              :variant="formVariant"
+              :edit-mode="editMode"
+              clearable
+              placeholder="Time"
+              aria-label="Time state"
+            />
+            <mp-date-range
+              v-model="dates"
+              v-bind="flags"
+              :variant="formVariant"
+              :edit-mode="editMode"
+              clearable
+              aria-label="Date range state"
+            />
+            <mp-time-range
+              v-model="times"
+              v-bind="flags"
+              :variant="formVariant"
+              :edit-mode="editMode"
+              clearable
+              aria-label="Time range state"
+            />
+          </mp-space>
+          <h3>Checkbox: Unselected, selected and indeterminate</h3>
+          <mp-checkbox-group v-model="checks" v-bind="flags" edit-mode="direct" aria-label="Checkbox group state">
+            <mp-checkbox value="empty">Unselected</mp-checkbox><mp-checkbox value="selected">Selected</mp-checkbox>
+          </mp-checkbox-group>
+          <mp-checkbox v-bind="flags" indeterminate edit-mode="direct">Partially selected</mp-checkbox>
+          <h3>Radio: Standard and button styles</h3>
+          <mp-radio-group v-model="radio" v-bind="flags" edit-mode="direct" aria-label="Radio group state">
+            <mp-radio value="empty">Unselected</mp-radio><mp-radio value="selected">Selected</mp-radio>
+          </mp-radio-group>
+          <mp-radio-group
+            v-model="buttonRadio"
             v-bind="flags"
-            :variant="v"
-            checked-text="On"
-            unchecked-text="Off"
-            :aria-label="`Switch state ${v}`"
-          />
-          <mp-switch v-bind="flags" :variant="v" checked-text="On" unchecked-text="Off" :aria-label="`Off state ${v}`" />
-          <mp-switch :variant="v" loading :model-value="true" :aria-label="`Loading switch ${v}`" />
-        </mp-space>
-      </div>
-    </mp-space>
-    <h3>Upload text, images and cards in completed, active and failed states.</h3>
-    <mp-button @click="resetUploads">Reset upload demo</mp-button>
-    <section v-for="kind in listTypes" :key="kind" :data-upload-type="kind">
-      <h4>{{ kind }}</h4>
-      <mp-upload
-        v-model="uploads[kind]"
-        :list-type="kind"
-        :disabled="flags.disabled"
-        :readonly="flags.readonly"
-        :auto-upload="false"
-        reupload
-        :draggable="kind === 'text'"
-      />
-    </section>
-    <p>The error switch applies to selection and date controls that support form errors.; Upload Set the file upload status to failed.</p>
-  </section>
+            variant="button"
+            edit-mode="direct"
+            aria-label="Radio button group state"
+          >
+            <mp-radio value="empty">Unselected</mp-radio><mp-radio value="selected">Selected</mp-radio>
+          </mp-radio-group>
+          <h3>Switch: Four variants, switches and loading</h3>
+          <mp-space wrap :size="20">
+            <div v-for="v in switchVariants" :key="v" :data-switch-variant="v">
+              <p>{{ v }}</p>
+              <mp-space direction="column">
+                <mp-switch
+                  v-model="switches[v]"
+                  v-bind="flags"
+                  :variant="v"
+                  checked-text="On"
+                  unchecked-text="Off"
+                  :aria-label="`Switch state ${v}`"
+                />
+                <mp-switch
+                  v-bind="flags"
+                  :variant="v"
+                  checked-text="On"
+                  unchecked-text="Off"
+                  :aria-label="`Off state ${v}`"
+                />
+                <mp-switch :variant="v" loading :model-value="true" :aria-label="`Loading switch ${v}`" />
+              </mp-space>
+            </div>
+          </mp-space>
+          <h3>Upload text, images and cards in completed, active and failed states.</h3>
+          <mp-button @click="resetUploads">Reset upload demo</mp-button>
+          <section v-for="kind in listTypes" :key="kind" :data-upload-type="kind">
+            <h4>{{ kind }}</h4>
+            <mp-upload
+              v-model="uploads[kind]"
+              :list-type="kind"
+              :disabled="flags.disabled"
+              :readonly="flags.readonly"
+              :auto-upload="false"
+              reupload
+              :draggable="kind === 'text'"
+            />
+          </section>
+          <p>
+            The error switch applies to selection and date controls that support form errors.; Upload Set the file
+            upload status to failed.
+          </p>
+        </section>
       </mp-collapse-item>
     </mp-collapse>
   </section>
@@ -64504,10 +64729,12 @@ function resetSelections() {
 
     <section aria-label="Selected control size comparison" class="control-size-comparison__states">
       <mp-space wrap align="center" :size="12">
-        <span>Selected / Clearable / Multiple — Populated and clearable fields with single-line multiple selection</span>
         <span
-          >Hover or focus truncated text; tap on touch screens /
-          Hover or focus to see the full text. On a touch screen, tap to open and tap outside to close.</span
+          >Selected / Clearable / Multiple — Populated and clearable fields with single-line multiple selection</span
+        >
+        <span
+          >Hover or focus truncated text; tap on touch screens / Hover or focus to see the full text. On a touch screen,
+          tap to open and tap outside to close.</span
         >
         <mp-button size="sm" variant="outline" @click="resetSelections">Reset / Restore selection</mp-button>
       </mp-space>
@@ -66126,7 +66353,6 @@ const scene3 = demoProxyRefs(
   margin: 0 0 12px;
   font-size: 14px;
 }
-
 </style>
 ```
 
@@ -66557,7 +66783,8 @@ const demoComparedOptions = demoComputed(
       </mp-form-item>
     </mp-form>
     <p class="demo-config-comparison-hint">
-      Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
     </p>
     <mp-radio-group
       v-model="demoCompareAxis"
@@ -66599,7 +66826,6 @@ const demoComparedOptions = demoComputed(
 .demo-config-comparison p {
   margin: 0 0 8px;
 }
-
 </style>
 ```
 
@@ -67290,14 +67516,13 @@ import '@maple-design/ui-vue/utilities/style'
     <div class="mp-text-2 mp-mb-8">mp-text-2 Secondary</div>
     <div class="mp-text-3 mp-mb-8">mp-text-3 Supporting</div>
     <div class="mp-text-4">mp-text-4 Subtle</div>
-    <div class="mp-text-3 mp-mt-24">PC For typography utilities see Cedar Typography; Mobile using token / Utility classes CSS.</div>
+    <div class="mp-text-3 mp-mt-24">
+      PC For typography utilities see Cedar Typography; Mobile using token / Utility classes CSS.
+    </div>
   </div>
 </template>
 
-<style lang="less">
-
-
-</style>
+<style lang="less"></style>
 ```
 
 ---
@@ -68477,9 +68702,7 @@ const spaceSamples = [
   </div>
 </template>
 
-<style lang="less">
-
-</style>
+<style lang="less"></style>
 ```
 
 ---
@@ -68656,7 +68879,8 @@ const demoComparedOptions = demoComputed(
       </mp-form-item>
     </mp-form>
     <p class="demo-config-comparison-hint">
-      Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
     </p>
     <mp-radio-group
       v-model="demoCompareAxis"
@@ -68692,7 +68916,6 @@ const demoComparedOptions = demoComputed(
 .demo-config-comparison p {
   margin: 0 0 8px;
 }
-
 </style>
 ```
 

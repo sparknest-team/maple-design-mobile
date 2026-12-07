@@ -124,7 +124,7 @@ describe('live configuration models', () => {
           const controls = owner.findAllComponents({ name: 'MpCheckbox' })
           const first = controls[0]
           const specimen = owner.findAllComponents(target.default).at(-1)
-          const disabled = first.text().includes('disabled')
+          const disabled = /disabled|禁用/i.test(first.text())
           const key = disabled ? 'disabled' : 'readonly'
           await first.get('input').setValue(true)
           await flushPromises()

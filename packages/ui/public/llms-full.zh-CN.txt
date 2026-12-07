@@ -4581,20 +4581,28 @@ const record = (label: string) => {
 Example source: src/breadcrumb/example/demos/separator.vue
 
 ```vue
-<script setup>
-import ChildSeparatorDemo from './child-separator.vue'
-import SeparatorSlotDemo from './separator-slot.vue'
-</script>
+<script setup></script>
 
 <template>
   <mp-space direction="column">
-    <SeparatorSlotDemo />
-    <mp-breadcrumb separator="~">
-      <mp-breadcrumb-item>Home</mp-breadcrumb-item>
-      <mp-breadcrumb-item>Channel</mp-breadcrumb-item>
-      <mp-breadcrumb-item>News</mp-breadcrumb-item>
+    <mp-breadcrumb>
+      <template #separator>
+        <m-icon-menu-right style="margin: 1px 4px 0" />
+      </template>
+      <mp-breadcrumb-item>首页</mp-breadcrumb-item>
+      <mp-breadcrumb-item>一级</mp-breadcrumb-item>
+      <mp-breadcrumb-item>二级</mp-breadcrumb-item>
     </mp-breadcrumb>
-    <ChildSeparatorDemo />
+    <mp-breadcrumb separator="~">
+      <mp-breadcrumb-item>首页</mp-breadcrumb-item>
+      <mp-breadcrumb-item>频道</mp-breadcrumb-item>
+      <mp-breadcrumb-item>新闻</mp-breadcrumb-item>
+    </mp-breadcrumb>
+    <mp-breadcrumb>
+      <mp-breadcrumb-item>首页</mp-breadcrumb-item>
+      <mp-breadcrumb-item separator="~">一级</mp-breadcrumb-item>
+      <mp-breadcrumb-item>二级</mp-breadcrumb-item>
+    </mp-breadcrumb>
   </mp-space>
 </template>
 ```
@@ -8794,9 +8802,7 @@ function settle(success: boolean) {
   const callbacks = requests.value
   requests.value = []
   callbacks.forEach((done) => done(success ? [{ value: 'leaf', label: '已加载子项', isLeaf: true }] : undefined))
-  status.value = success
-    ? '子项已返回'
-    : 'done() 结束等待，可重新展开重试'
+  status.value = success ? '子项已返回' : 'done() 结束等待，可重新展开重试'
 }
 function replace() {
   stale.value = [...stale.value, ...requests.value]
@@ -8812,12 +8818,7 @@ function settleOld() {
 </script>
 <template>
   <mp-space direction="column" size="lg">
-    <mp-cascader
-      :options="options"
-      edit-mode="direct"
-      :load-more="loadMore"
-      placeholder="展开远程分组"
-    />
+    <mp-cascader :options="options" edit-mode="direct" :load-more="loadMore" placeholder="展开远程分组" />
     <mp-cascader-panel :options="options" :load-more="loadMore" />
     <mp-space wrap>
       <mp-button :disabled="!requests.length" @click="settle(true)">返回子项</mp-button>
@@ -8826,9 +8827,7 @@ function settleOld() {
       <mp-button :disabled="!stale.length" @click="settleOld">返回旧请求</mp-button>
     </mp-space>
     <p role="status">{{ status }}</p>
-    <p>
-      调用 done(children) 加入子项，调用 done() 后可以重试。
-    </p>
+    <p>调用 done(children) 加入子项，调用 done() 后可以重试。</p>
   </mp-space>
 </template>
 ```
@@ -8956,6 +8955,35 @@ function loadMore(option: CascaderOption, done: (children: CascaderOption[]) => 
       <template #empty><mp-tag>子面板空状态</mp-tag></template>
     </mp-cascader-panel>
     <p role="status">面板值：{{ JSON.stringify(value) }}；加载回调：{{ loads }}</p>
+  </mp-space>
+</template>
+```
+
+### 字段外观
+
+Example source: src/cascader/example/demos/appearance-lab.vue
+
+```vue
+<script setup>
+import { ref } from 'vue'
+
+const axis = ref('variant')
+const selected = ref()
+const styles = ['filled', 'outline', 'standard']
+const sizes = ['xs', 'sm', 'md', 'lg', 'xl']
+const axes = [{ label: '样式', value: 'variant' }, { label: '尺寸', value: 'size' }]
+const regions = [{ label: '华东', value: 'east', children: [{ label: '上海', value: 'shanghai' }] }]
+</script>
+
+<template>
+  <mp-space direction="column">
+    <mp-radio-group v-model="axis" :options="axes" aria-label="对比字段配置" />
+    <div class="demo-config-comparison">
+      <section v-for="sample in axis === 'variant' ? styles : sizes" :key="sample">
+        <p><code>{{ axis }}={{ sample }}</code></p>
+        <mp-cascader v-model="selected" :options="regions" v-bind="{ [axis]: sample }" placeholder="选择地区" />
+      </section>
+    </div>
   </mp-space>
 </template>
 ```
@@ -12061,10 +12089,7 @@ const levels = [1, 2, 3, 4]
   </div>
 </template>
 
-<style lang="less">
-
-
-</style>
+<style lang="less"></style>
 ```
 
 ---
@@ -23426,22 +23451,12 @@ Example source: src/divider/example/demos/content-flow.vue
   <section class="divider-flow-demo">
     <h4>1px：最小显式线宽</h4>
     <div class="flow-sample">
-      <mp-divider
-        data-min-line
-        :thickness="1"
-        :spacing="0"
-        description="内容仍正常占位"
-      />
+      <mp-divider data-min-line :thickness="1" :spacing="0" description="内容仍正常占位" />
       <p>后续正文</p>
     </div>
     <h4>4px：多行文字</h4>
     <div class="flow-sample">
-      <mp-divider
-        data-multiline
-        :thickness="4"
-        :spacing="0"
-        description="分区标题支持换行，并为后续内容保留完整空间"
-      />
+      <mp-divider data-multiline :thickness="4" :spacing="0" description="分区标题支持换行，并为后续内容保留完整空间" />
       <p>后续正文</p>
     </div>
     <h4>默认插槽</h4>
@@ -41295,8 +41310,10 @@ Example source: src/picker/example/demos/area-picker.vue
 import { ref } from 'vue'
 import { Message } from '@maple-design/ui-vue'
 
-const regions = ref([{ text: '四川省', children: [{ text: '成都市', children: [{ text: '温江区' }, { text: '青羊区' }] }] },
-  { text: '江苏省', children: [{ text: '无锡市', children: [{ text: '滨湖区' }, { text: '新吴区' }] }] }])
+const regions = ref([
+  { text: '四川省', children: [{ text: '成都市', children: [{ text: '温江区' }, { text: '青羊区' }] }] },
+  { text: '江苏省', children: [{ text: '无锡市', children: [{ text: '滨湖区' }, { text: '新吴区' }] }] },
+])
 
 function handleChange(values, indexes) {
   Message(`选中值：${values.toString()}，索引：${indexes.toString()}`)
@@ -41317,8 +41334,10 @@ Example source: src/picker/example/demos/columns-count.vue
 import { ref } from 'vue'
 import { Message } from '@maple-design/ui-vue'
 
-const regions = ref([{ text: '四川省', children: [{ text: '成都市', children: [{ text: '温江区' }, { text: '青羊区' }] }] },
-  { text: '江苏省', children: [{ text: '无锡市', children: [{ text: '滨湖区' }, { text: '新吴区' }] }] }])
+const regions = ref([
+  { text: '四川省', children: [{ text: '成都市', children: [{ text: '温江区' }, { text: '青羊区' }] }] },
+  { text: '江苏省', children: [{ text: '无锡市', children: [{ text: '滨湖区' }, { text: '新吴区' }] }] },
+])
 
 function handleChange(values, indexes) {
   Message(`选中值：${values.toString()}，索引：${indexes.toString()}`)
@@ -41477,8 +41496,10 @@ const columns3 = ref([
     ],
   },
 ])
-const columns4 = ref([{ text: '四川省', children: [{ text: '成都市', children: [{ text: '温江区' }, { text: '青羊区' }] }] },
-  { text: '江苏省', children: [{ text: '无锡市', children: [{ text: '滨湖区' }, { text: '新吴区' }] }] }])
+const columns4 = ref([
+  { text: '四川省', children: [{ text: '成都市', children: [{ text: '温江区' }, { text: '青羊区' }] }] },
+  { text: '江苏省', children: [{ text: '无锡市', children: [{ text: '滨湖区' }, { text: '新吴区' }] }] },
+])
 const columns5 = ref([
   [
     { text: 'A', value: 1 },
@@ -55740,7 +55761,6 @@ Example source: src/space/example/demos/alignment-comparison.vue
   margin: 0 0 12px;
   font-size: 14px;
 }
-
 </style>
 ```
 
@@ -55902,9 +55922,7 @@ const items = ref(['A', 'B', 'C'])
 <template>
   <mp-space wrap :size="8">
     <mp-button data-space-toggle-wrap @click="wrap = !wrap">换行</mp-button>
-    <mp-button data-space-toggle-direction @click="direction = direction === 'row' ? 'column' : 'row'"
-      >方向</mp-button
-    >
+    <mp-button data-space-toggle-direction @click="direction = direction === 'row' ? 'column' : 'row'">方向</mp-button>
     <mp-button data-space-reorder @click="items = [...items].reverse()">重排</mp-button>
   </mp-space>
   <p>输入草稿后切换布局或重排，文字仍跟随对应项。</p>
@@ -57539,9 +57557,7 @@ const elevations = Array.from({ length: 25 }).map((_, index) => index)
   </mp-space>
 </template>
 
-<style lang="less">
-
-</style>
+<style lang="less"></style>
 
 <style>
 .elevation-example-list {
@@ -67834,9 +67850,7 @@ const spaceSamples = [
   </div>
 </template>
 
-<style lang="less">
-
-</style>
+<style lang="less"></style>
 ```
 
 ---

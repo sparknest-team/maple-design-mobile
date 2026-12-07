@@ -1,5 +1,30 @@
 # @maple-design/resolver-vue
 
+## 1.8.2
+
+### Patch Changes
+
+- [#92](https://github.com/sparknest-team/maple-design-mobile/pull/92) [`45d69b4`](https://github.com/sparknest-team/maple-design-mobile/commit/45d69b44b8d9e2396efc63d953b3dcb8e3eade93) Thanks [@sparknest-team](https://github.com/sparknest-team)! - 支持按需引入 Table 的列和行列子组件及其样式。
+- Updated dependencies []:
+  - @maple-design/icons-vue@1.8.2
+  - @maple-design/shared-vue@1.8.2
+
+## 1.8.1
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @maple-design/icons-vue@1.8.1
+  - @maple-design/shared-vue@1.8.1
+
+## 1.8.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @maple-design/icons-vue@1.8.0
+  - @maple-design/shared-vue@1.8.0
+
 ## 1.7.0
 
 ### Patch Changes

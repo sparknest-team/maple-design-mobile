@@ -1,6 +1,6 @@
 {
   "name": "@maple-design/preset-tailwindcss-vue",
-  "version": "1.7.0",
+  "version": "1.8.2",
   "description": "tailwindcss preset of maple",
   "keywords": [
     "tailwindcss",
