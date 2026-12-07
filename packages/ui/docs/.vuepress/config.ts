@@ -101,6 +101,7 @@ export default defineDemoSite({
   theme: hopeTheme(
     {
       hostname: 'https://maple.show',
+      pageInfo: false,
       logo,
       navbarLayout: { start: ['Brand'], center: ['Links'], end: ['MapleThemeMenu'] },
       locales: { '/': { navbar: themeLocales['/zh-CN/'].navbar, home: '/zh-CN/' }, ...themeLocales },
