@@ -46,7 +46,7 @@ it('shows 48 half-hour quick options without rounding the model on opening', asy
         .map((option) => option.value),
     ).toEqual(['00:00', '00:30', '01:00'])
     expect(quick.props('columns')[0].at(-1).value).toBe('23:30')
-    expect(summary(wrapper, 0).get('.mp-date-range-picker__summary-time').text()).toBe('09:45:17')
+    expect(toggle(wrapper).text()).toBe('09:45:17')
     expect(wrapper.emitted('update:modelValue')).toBeUndefined()
     await summary(wrapper, 1).trigger('click')
     picker(wrapper, '.mp-date-range-picker__quick-time').vm.$emit('change', ['10:30'])
@@ -71,9 +71,9 @@ for (const useSeconds of [false, true]) {
       },
     })
     try {
-      expect(toggle(wrapper).text()).toBe('选择时间')
+      expect(toggle(wrapper).text()).toBe(value[0].split(' ')[1])
       await toggle(wrapper).get('svg').trigger('click')
-      expect(toggle(wrapper).text()).toBe('选择日期')
+      expect(toggle(wrapper).text()).toBe(value[0].split(' ')[0])
       expect(wrapper.find('.mp-date-range-picker__quick-time').exists()).toBe(false)
       const detail = picker(wrapper, '.mp-date-range-picker__datetime-picker')
       expect(detail.props('columns')).toHaveLength(useSeconds ? 3 : 2)
@@ -90,7 +90,7 @@ for (const useSeconds of [false, true]) {
         `2026-10-25 19:15${useSeconds ? ':12' : ''}`,
       ])
       await toggle(wrapper).get('.mp-button__content').trigger('click')
-      expect(toggle(wrapper).text()).toBe('选择时间')
+      expect(toggle(wrapper).text()).toBe(useSeconds ? '19:15:12' : '19:15')
       expect(wrapper.get('.mp-date-picker__body').isVisible()).toBe(true)
     } finally {
       wrapper.unmount()

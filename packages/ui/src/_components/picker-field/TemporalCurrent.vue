@@ -10,7 +10,7 @@
         variant="tonal"
         status="primary"
         :class="[n('view-toggle'), c('toggle')]"
-        :aria-label="toggleLabel"
+        :aria-label="switchValue ? toggleLabel + ' ' + switchValue : toggleLabel"
         :title="toggleLabel"
         :aria-pressed="view === 'time'"
         @click="emit('update:view', view === 'date' ? 'time' : 'date')"
@@ -19,7 +19,7 @@
           <IconClockCircle v-if="view === 'date'" aria-hidden="true" />
           <IconCalendar v-else aria-hidden="true" />
         </template>
-        {{ toggleLabel }}
+        {{ switchValue || toggleLabel }}
       </MpButton>
     </div>
   </div>
@@ -39,6 +39,7 @@ const props = defineProps({
   time: String,
   showTime: Boolean,
   toggleOnly: Boolean,
+  switchValue: String,
   view: { type: String as PropType<'date' | 'time'>, default: 'date' },
 })
 const emit = defineEmits<{ 'update:view': [view: 'date' | 'time'] }>()

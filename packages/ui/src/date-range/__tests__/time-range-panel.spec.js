@@ -17,10 +17,8 @@ for (const useSeconds of [false, true]) {
         modelValue: [`2026-10-20 09:30${suffix}`, `2026-10-25 18:00${suffix}`],
       },
     })
-    expect(wrapper.findAll('.mp-date-range-picker__summary small').map((line) => line.text())).toEqual([
-      `09:30${suffix}`,
-      `18:00${suffix}`,
-    ])
+    expect(wrapper.find('.mp-date-range-picker__summary small').exists()).toBe(false)
+    expect(wrapper.get('.mp-date-range-picker__view-toggle').text()).toBe(`09:30${suffix}`)
     const quick = wrapper.get('.mp-date-range-picker__quick-time').getComponent(Picker)
     expect(quick.props('columns')).toHaveLength(1)
     expect(quick.props('columns')[0].map((option) => option.text)).toContain('09:30')
@@ -41,7 +39,6 @@ for (const useSeconds of [false, true]) {
     expect(summaries).toHaveLength(2)
     for (const [index, summary] of summaries.entries()) {
       expect(summary.get('.mp-date-range-picker__summary-date').text()).toBe(updated[index].split(' ')[0])
-      expect(summary.get('.mp-date-range-picker__summary-time').text()).toBe(updated[index].split(' ')[1])
     }
     await wrapper.get('.mp-date-range-picker__view-toggle').trigger('click')
     expect(wrapper.get('.mp-date-picker').isVisible()).toBe(true)
@@ -119,7 +116,8 @@ for (const presentation of ['calendarPicker', 'picker']) {
       expect(wrapper.emitted('select').at(-1)[0]).toEqual(['2026-10-21 09:30:12', '2026-10-24 18:45:56'])
       const switchButton = () => wrapper.get('.mp-date-range-picker__current .mp-date-range-picker__view-toggle')
       await switchButton().trigger('click')
-      expect(switchButton().attributes('aria-label')).toBe('选择日期')
+      expect(switchButton().text()).toBe('2026-10-21 – 2026-10-24')
+      expect(switchButton().attributes('aria-label')).toContain('选择日期')
       const wheel = wrapper.getComponent(Picker)
       expect(wheel.props('modelValue')).toEqual(['09', '30', '12', '18', '45', '56'])
       wheel.vm.$emit('change', ['09', '30', '12', '19', '10', '44'])
@@ -151,6 +149,7 @@ it('keeps the locked start and applies end-time rules in the shared time panel',
   })
   try {
     expect(wrapper.find('.mp-date-range-picker__summaries').exists()).toBe(false)
+    expect(wrapper.get('.mp-date-range-picker__view-toggle').text()).toBe('09:30 – 18:45')
     await wrapper.get('.mp-date-range-picker__view-toggle').trigger('click')
     const wheel = wrapper.getComponent(Picker)
     const endpoints = wrapper.findAll('.mp-time-range-picker__captions > div')
@@ -205,7 +204,7 @@ it('moves an earlier end time to the start on the same day and follows the edite
     await wrapper.vm.$nextTick()
     const ordered = ['2026-10-20 08:45:00', '2026-10-20 09:30:00']
     expect(wrapper.emitted('select').at(-1)[0]).toEqual(ordered)
-    expect(wrapper.get('.mp-date-range-picker__current').text()).toBe('选择日期')
+    expect(wrapper.get('.mp-date-range-picker__current').text()).toBe('2026-10-20 – 2026-10-20')
     expect(wrapper.find('[role=alert]').exists()).toBe(false)
     await wrapper.get('.mp-date-panel-actions .mp-button:last-child').trigger('click')
     expect(wrapper.emitted('update:modelValue').at(-1)[0]).toEqual(ordered)

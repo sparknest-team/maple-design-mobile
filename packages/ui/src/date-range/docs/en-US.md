@@ -22,7 +22,7 @@ Form date-range **field** that opens DateRangePicker. Range panel demos are incl
 
 ### Date-time grouping
 
-In `endpoint` mode, each endpoint shows its date above its time. Use the clock button at the bottom right to edit the active time. The calendar button returns to date selection. Tap either endpoint at the top to edit it in the current view. Your selection is preserved.
+In `part` mode, the footer button shows the start and end times. In `endpoint` mode, select a date at the top to see its time on the button. Select the time to open the time wheels, then select the date range or active date on the same button to return to the calendar.
 
 ```demo
 ../example/demos/en-US/datetime-grouping.vue
