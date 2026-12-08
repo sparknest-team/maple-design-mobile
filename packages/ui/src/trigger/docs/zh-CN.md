@@ -110,7 +110,11 @@ placement 是首选方位，auto-fit-position 默认 true 时最终方位可能�
 
 ### Trigger Slots
 
-默认插槽提供参考节点，`content` 提供浮层内容。
+| 插槽 | 说明 | 参数 |
+| --- | --- | --- |
+| `default` | 触发浮层的参考元素。 | — |
+| `reference` | 将触发属性绑定到指定元素。 | `{ bindReference }` |
+| `content` | 浮层内容。 | — |
 
 默认插槽适用于单个原生元素，或将属性透传给触发元素的单根组件。复杂结构使用 `#reference`，将 `bindReference()` 绑定到实际接收点击和焦点的原生元素。已有描述 ID 可以传给 `bindReference` 合并。
 

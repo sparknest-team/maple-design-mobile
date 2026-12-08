@@ -147,6 +147,8 @@ Inline commits immediately by default. Popup single selection commits on choice 
 
 ### Selection and popup slots
 
+Use the option’s plain-text `label` for search, the `option` slot for list content, and the `label` slot for the selected label. Group options with `{ isGroup: true, label, options }`.
+
 Single/multiple options both use popup-option-padding-horizontal. There is no implicit search-highlight DOM; custom option slots style their own highlighted fragments.
 
 Select and clear options to compare customized labels, option content and popup slots. The model remains the option value while the slots change its presentation.
@@ -365,23 +367,56 @@ Use `v-model`, `v-model:open` and `v-model:input-value` for controlled state. Cl
 | `empty-values` | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](/en-US/guide/empty-values/) | `readonly unknown[]` | Inherited |
 | `empty-text` | Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid. | `string` | `'-'` |
 
-### Select Events / Methods
+### Select Slots
 
-- `update:modelValue`, `change(value)`: emitted on commit, not while editing a draft.
-- `update:open`, `open-change(open)`: request an expanded-state change.
-- `update:inputValue`, `input-value-change(text)`, `search(text)`: search state.
-- `focus(event)`, `blur(event)`, `clear(event)`: native field events; only the field owner notifies Form.
-- Methods: `focus()`, `blur()`.
+| Slot | Description | Arguments |
+| --- | --- | --- |
+| `default` | Supply Option or Optgroup children. | — |
+| `header` | Menu header. | — |
+| `footer` | Menu footer. | — |
+| `trigger` | Customize the trigger. | — |
+| `option` | Customize an option. | `{ data }` |
+| `label` | Customize an individual selected label. | `{ data }` |
+| `selected` | Replace the entire selection area. | — |
+| `prefix` | Field prefix. | — |
+| `suffix` | Field suffix. | — |
+| `clear-icon` | Clear control. Call `clear(event?)` to clear the selection. | `{ clear }` |
+| `arrow-icon` | Dropdown arrow. | `{ focus, menuOpen }` |
+| `loading-icon` | Loading indicator. | — |
+| `search-icon` | Search icon. | — |
+| `empty` | Content for an empty option list. | — |
+| `read` | Content in read mode. | `{ value, text }` |
 
-Select also emits `remove(value)`, `exceed-limit(value, event)`, `dropdown-scroll(event)`, and `dropdown-reach-bottom(event)`.
+### Select Events
 
-### Slots and option data
+| Event | Description | Arguments |
+| --- | --- | --- |
+| `update:model-value` | Requests a model update on commit. | `value` |
+| `change` | Emitted when the selection is committed. Editing a draft does not trigger it. | `value` |
+| `update:open` | Requests a change to popup visibility. | `open: boolean` |
+| `open-change` | Reports a change to popup visibility. | `open: boolean` |
+| `update:input-value` | Requests a search text update. | `text: string` |
+| `input-value-change` | Emitted when the search text changes. | `text: string` |
+| `search` | Emitted when the user searches. | `text: string` |
+| `focus` | The field gains focus. | `event: FocusEvent` |
+| `blur` | The field loses focus. | `event: FocusEvent` |
+| `keydown` | Call `preventDefault()` to suppress built-in keyboard handling. | `event: KeyboardEvent` |
+| `clear` | Emitted when the user clears the selection. | `event: Event` |
+| `load-error` | Loading options failed. | `error: unknown` |
+| `remove` | A selected option was removed. | `value` |
+| `exceed-limit` | The attempted selection exceeds the limit. | `value, event` |
+| `dropdown-scroll` | The menu scrolled. | `event: Event` |
+| `dropdown-reach-bottom` | The menu reached the bottom. | `event: Event` |
 
-Use `label({ data })` for custom `selected` labels; `selected` replaces the whole selection area. Also supports `prefix`, `suffix`, `clear-icon({ clear })`, `arrow-icon`, `loading-icon`, `search-icon`, `empty`, and `option({ data })`.
+### Select Methods
 
-An option’s `label` is plain text used for search. Use `render` or the `option` slot for custom option content, and `format-label` or the `label` slot for custom selected-value rendering. Options are identified by value rather than label. An option’s `disabled` prevents selection and removal, while `tagProps` customizes its selected tag. It supports attributes such as `style` and listeners such as `onClose`; Select controls tag visibility and removability according to its current state, and close events also participate in Select’s removal flow.
+| Method | Description | Arguments |
+| --- | --- | --- |
+| `focus` | Focus the field. | — |
+| `blur` | Blur the field. | — |
+| `refresh` | Reload options supplied by a function. Returns `Promise<void>`. | — |
 
-Select additionally supports `header`, `footer`, `trigger`, and default `Option / Optgroup` children. Option props: `value`, `label`, `disabled`, `tagProps`, `index`; its default slot receives `selected`. Group data uses `{ isGroup: true, label, options }`. List and Picker also accept slot options; Picker displays their text labels.
+Async search should clear old candidates when requests start and accept only the latest current-query response. Combine remote results with `loading`, `:filter-option="false"` and `show-extra-options="false"` to avoid treating ID display fallbacks as search results. Popup arrows/Enter operate current candidates; confirmation mode saves with the bottom button, while immediate single selection commits on choice. Failed validation in confirmation mode preserves drafts. Pending confirmation locks editing/closing; reset closes Popup and aborts submission. Closing/reset invalidates request ownership. See Form’s unified field-presentation examples.
 
 ### Option Props
 
@@ -414,55 +449,6 @@ Select additionally supports `header`, `footer`, `trigger`, and default `Option 
 | label | Option group title | - |
 | default | Option children inside a group | - |
 
-### Select Slots
-
-| Slot | Description | Arguments |
-| ------------ | ------------------------ | --------------- |
-| default | Option / Optgroup children | - |
-| option | Custom option content | { data } |
-| label | Option group title | { data } |
-| selected | Replace the whole selected-value region | - |
-| header | Menu header | - |
-| footer | Menu footer | - |
-| trigger | Custom field trigger | - |
-| prefix | Field prefix | - |
-| suffix | Field suffix | - |
-| clear-icon | Custom clear action | { clear } |
-| arrow-icon | Dropdown arrow | - |
-| search-icon | Search icon | - |
-| loading-icon | Loading icon | - |
-| empty | Empty-state content | - |
-| read | Read-mode content | { value, text } |
-
-### Select Events
-
-| Event | Description | Arguments |
-| --------------------- | ------------ | ------------ |
-| update:model-value | Request a model value update | value |
-| change | Option | value |
-| update:open | Request popup visibility | open |
-| open-change | Popup visibility changes | open |
-| update:input-value | Request search text update | text |
-| input-value-change | Search text changes | text |
-| search | Triggered when the user searches | text |
-| focus | Field gains focus | event |
-| blur | Field loses focus | event |
-| keydown | Field or editor search key; `preventDefault()` suppresses internal keyboard handling | event: KeyboardEvent |
-| clear | Triggered when the value of the input changes | event |
-| remove | Triggered when the delete button of the label is clicked | value |
-| exceed-limit | Selection would exceed the multiple-selection limit | value, event |
-| dropdown-scroll | Menu scrolls | event |
-| dropdown-reach-bottom | Menu reaches its bottom | event |
-
-### Select Methods
-
-| Method | Description | Arguments |
-| ----- | ---------------- | ---- |
-| focus | Focus the actual field | - |
-| blur | Blur the actual field | - |
-
-Async search should clear old candidates when requests start and accept only the latest current-query response. Combine remote results with `loading`, `:filter-option="false"` and `show-extra-options="false"` to avoid treating ID display fallbacks as search results. Popup arrows/Enter operate current candidates; confirmation mode saves with the bottom button, while immediate single selection commits on choice. Failed validation in confirmation mode preserves drafts. Pending confirmation locks editing/closing; reset closes Popup and aborts submission. Closing/reset invalidates request ownership. See Form’s unified field-presentation examples.
-
 ## Types
 
 ```ts
@@ -479,7 +465,7 @@ import {
 } from '@maple-design/ui-vue'
 ```
 
-Root and component entries export `SelectEmits`、`SelectSlots`、`SelectExpose` alongside Props and Instance. Emits are event argument tuples derived from the runtime validators; Expose contains focus/blur.
+Root and component entries export `SelectEmits`、`SelectSlots`、`SelectExpose` alongside Props and Instance. Emits are event argument tuples derived from the runtime validators; Expose includes focus, blur and refresh.
 
 ## Loading options through a function prop
 

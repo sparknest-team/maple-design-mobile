@@ -66,12 +66,25 @@ duration must be finite, nonnegative milliseconds; zero scrolls immediately. Inv
 
 When `popup-container=false`, the button is positioned absolutely; give its containing block `position: relative`. Repeated clicks replace the previous animation; changing target, deactivation and unmount cancel queued work. Reduced-motion preference skips animation. Horizontal scroll position is preserved.
 
-### BackTop Events / Slots / Methods
+### BackTop Events
 
-- `click(event: MouseEvent)`: emitted once per activation.
-- Default slot: noninteractive text or icons. The root is already a native button; do not nest another Button or link.
-- `scrollToTop()`: scrolls the current target without emitting an additional click.
-- Keyboard: Tab focuses the visible button; Enter / Space activates it. Hidden buttons are not focusable.
+| Event | Description | Arguments |
+| --- | --- | --- |
+| `click` | emitted once per activation. | `event: MouseEvent` |
+
+### BackTop Slots
+
+| Slot | Description | Arguments |
+| --- | --- | --- |
+| `default` | noninteractive text or icons. The root is already a native button; do not nest another Button or link. | — |
+
+### BackTop Methods
+
+| Method | Description | Arguments |
+| --- | --- | --- |
+| `scrollToTop` | scrolls the current target without emitting an additional click. | — |
+
+Tab focuses the visible button; Enter / Space activates it. Hidden buttons are not focusable.
 
 ## Types
 

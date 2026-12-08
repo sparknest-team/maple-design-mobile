@@ -257,7 +257,12 @@ UploadFileItem 的 uid、status、percent 必填，name/size/type/file/url/thumb
 
 ### Upload Slots
 
-- trigger({chooseFile,dragOver,disabled,describedBy})：自定义选择入口。
+| 插槽 | 说明 | 参数 |
+| --- | --- | --- |
+| `trigger` | 自定义选择入口。 | `{chooseFile, dragOver, disabled, describedBy}` |
+| `item` | 自定义整项。 | `{file, index, remove, retry, abort, replace}` |
+| `remove-button` | 自定义删除操作。 | `{file, index, remove, retry, abort, replace}` |
+| `read` | 字段阅读内容；value 为文件模型或 null，text 为格式化文字，与读取完成的 read 事件不同。 | `{value, text}` |
 
 如果 `trigger` 插槽在服务端首屏渲染可见按钮，请在 Upload 上设置 `initial-trigger-interactive`，由插槽内的按钮提供键盘入口。插槽为文字或纯展示内容时省略此属性，由外层提供入口。接管后，Upload 按实际渲染的控件及其可见性调整。视口尺寸、减少动态效果、明暗配色或强制颜色设置变化时，会重新检查触发控件。
 
@@ -273,9 +278,6 @@ UploadFileItem 的 uid、status、percent 必填，name/size/type/file/url/thumb
 ```
 
 异步选择判断请使用 requestChoose，或先同步 event.preventDefault() 取消默认选择，再自行等待并调用 chooseFile；普通点击事件的 Promise 不会被收集。requestChoose 收到的选择回调每次操作至多执行一次，卸载或 KeepAlive 停用后的旧回调不会在重开时恢复。
-- item({file,index,remove,retry,abort,replace})：自定义整项。
-- remove-button({file,index,remove,retry,abort,replace})：自定义删除操作。
-- read({value,text})：字段阅读内容；value 为文件模型或 null，text 为格式化文字，与读取完成的 read 事件不同。
 
 ### Upload Methods
 
