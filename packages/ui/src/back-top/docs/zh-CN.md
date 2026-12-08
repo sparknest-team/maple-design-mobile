@@ -62,12 +62,25 @@ duration 必须是有限非负毫秒数；0 立即回顶。非法时长在开发
 
 `popup-container=false` 时按钮绝对定位，父级需 `position: relative`。重复点击替换前次动画；切换目标、KeepAlive 停用和卸载都会清理监听与动画。系统开启减少动态效果时立即回顶，不改变横向滚动位置。
 
-### BackTop Events / Slots / Methods
+### BackTop Events
 
-- `click(event: MouseEvent)`：每次激活通知一次。
-- 默认插槽：文字、图标等非交互内容；根节点已是原生 button，不再嵌套 Button 或链接。
-- `scrollToTop()`：滚动当前目标，不额外触发 click。
-- 键盘：Tab 聚焦可见按钮，Enter / Space 激活；隐藏时不可聚焦。
+| 事件 | 说明 | 参数 |
+| --- | --- | --- |
+| `click` | 每次激活通知一次。 | `event: MouseEvent` |
+
+### BackTop Slots
+
+| 插槽 | 说明 | 参数 |
+| --- | --- | --- |
+| `default` | 文字、图标等非交互内容；根节点已是原生 button，不再嵌套 Button 或链接。 | — |
+
+### BackTop Methods
+
+| 方法 | 说明 | 参数 |
+| --- | --- | --- |
+| `scrollToTop` | 滚动当前目标，不额外触发 click。 | — |
+
+Tab 聚焦可见按钮，Enter / Space 激活；隐藏时不可聚焦。
 
 ## Types
 

@@ -111,14 +111,35 @@ ListScrollbarProps 支持 type: 'track'|'embed'、outerClass、outerStyle、hide
 
 List 与 InfiniteScroll 分工独立：List管理展示与可选虚拟视口；无限分页应组合 InfiniteScroll 的 status/target 交互，不在 List 中重复维护加载状态机。
 
-### List Events / Methods
+### List Events
 
-- scroll(event: Event)：真实滚动事件，一次滚动通知一次。
-- scrollIntoView({ index?, key?, align })：虚拟列表定位，index 优先；align 为 top/bottom/auto。auto 在项目已完整可见时不滚动，否则最小滚动使其可见。无效目标、非虚拟模式不操作。
+| 事件 | 说明 | 参数 |
+| --- | --- | --- |
+| `scroll` | 真实滚动事件，一次滚动通知一次。 | `event: Event` |
+
+### List Methods
+
+| 方法 | 说明 | 参数 |
+| --- | --- | --- |
+| `scrollIntoView` | 虚拟列表定位，index 优先；align 为 top/bottom/auto。auto 在项目已完整可见时不滚动，否则最小滚动使其可见。无效目标、非虚拟模式不操作。 | `{ index?, key?, align? }` |
 
 ### List Slots
 
-List：default（优先于data）、item({ item, index })、header、footer、empty。空态仅无默认插槽、无数据、非加载时渲染。ListItem：prefix、default、suffix，保持列表项语义，不管理按钮/业务交互。
+| 插槽 | 说明 | 参数 |
+| --- | --- | --- |
+| `default` | 列表正文，优先于 data。 | — |
+| `item` | 渲染一条数据。 | `{ item, index }` |
+| `header` | 列表页头。 | — |
+| `footer` | 列表页脚。 | — |
+| `empty` | 没有默认插槽、没有数据且未加载时展示。 | — |
+
+### ListItem Slots
+
+| 插槽 | 说明 | 参数 |
+| --- | --- | --- |
+| `prefix` | 列表项前缀。 | — |
+| `default` | 列表项内容。 | — |
+| `suffix` | 列表项后缀。 | — |
 
 ## Types
 

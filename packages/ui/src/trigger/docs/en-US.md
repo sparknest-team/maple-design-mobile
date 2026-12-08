@@ -111,7 +111,11 @@ Interaction timing and dismissal props also include `mouse-enter-delay`, `mouse-
 
 ### Trigger Slots
 
-default provides the reference; `content` supplies popup `content`.
+| Slot | Description | Arguments |
+| --- | --- | --- |
+| `default` | The reference element that triggers the popup. | — |
+| `reference` | Bind trigger attributes to a specific element. | `{ bindReference }` |
+| `content` | Popup content. | — |
 
 Use the default slot for a native element or a single-root component that forwards attributes to the trigger. For a composite layout, use `#reference` and apply `bindReference()` to the native element that receives clicks and focus. Pass existing description IDs to `bindReference` to merge them.
 

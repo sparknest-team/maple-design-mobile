@@ -288,17 +288,6 @@ open/defaultOpen、disabled、trigger、closeOnClickReference、preventFocus 和
 
 延迟编辑中，清空会保留配置的合法 empty-value，确认后提交该空值；例如 null 不会被重新替换成午夜。首次创建的空滚轮面板可以初始化可视候选，但这不是用户选择，也不提交模型；同一面板之后明确清空的草稿不再自动补候选。重新打开后取消不会额外提交。
 
-## 面板事件
-
-纯面板业务事件为 update:modelValue、change、select、confirm。select 通知候选，确认有效后通知 confirm；值实际改变时才通知 update:modelValue 和 change。关闭、清空、焦点等字段事件不属于纯面板。
-
-面板 actions 的完整作用域如下；extra 无参数。
-
-```ts
-import type { TimeValue } from '@maple-design/ui-vue'
-type PanelActionsScope = { confirm: () => boolean; canConfirm: boolean; value: TimeValue | undefined; selectNow: () => boolean; nowDisabled: boolean }
-```
-
 ## 显式保存守卫
 
 beforeCommit(payload, done, context) 仅属于字段保存。payload 含 value、previousValue，context 含 signal 和可选 event。返回 undefined 等待 done；返回 boolean 或 Promise 按结果结算。FormItem 先校验候选；失败保留草稿。普通 select、change、confirm 和 click 监听器返回值不会执行该任务协议。
@@ -309,17 +298,7 @@ beforeCommit(payload, done, context) 仅属于字段保存。payload 含 value�
 
 字段图标插槽为 `suffix-icon`，参数为 `focus: boolean`、`popupOpen: boolean`，不再使用 arrow-icon。实例方法 `focus(index = 0)` 聚焦指定端点而不提交值；`blur()` 失焦并请求关闭。
 
-### 纯面板事件与插槽边界
-
 `TimePicker` / `TimeRangePicker` 不管理字段或弹层；`open`、`size`、`variant`、清除和浮层配置应传给 `Time` / `TimeRange`。
-
-- `select(value, date)`：修改草稿。
-- `change(value, date)`：有效确认且值变化时触发，并更新模型。
-- `confirm(value, date)`：每次有效确认均触发，包括值未变化；`disableConfirm` 模式在有效选择提交时也触发。禁用、只读或无效草稿不会触发。
-- `extra`：附加说明内容。
-- `actions({ confirm, canConfirm, value })`：替换默认操作栏；`value` 是草稿，调用 `confirm()` 提交，并根据 `canConfirm` 禁用按钮。
-
-单时间事件值为格式化字符串及 Date；范围事件值为对应数组。纯面板不再派发 `open-change`、`update:open` 或 `clear`。
 
 面板编辑草稿，确认才写回；取消或关闭不写回，清除立即提交空值并关闭。移动端时间字段不唤起软键盘。四类字段的组合示例见 Date 文档“统一字段与提交”。
 
@@ -426,9 +405,10 @@ beforeCommit(payload, done, context) 仅属于字段保存。payload 含 value�
 
 ### TimePicker Slots
 
-| 名称      | 说明           | 参数                                                                                                  |
-| --------- | -------------- | ----------------------------------------------------------------------------------------------------- |
-| `actions` | 替换面板操作栏 | _{ confirm: () => boolean, canConfirm: boolean, value, selectNow: () => boolean, nowDisabled: boolean }_ |
+| 插槽 | 说明 | 参数 |
+| --- | --- | --- |
+| `actions` | 自定义操作区。value 是草稿值，可根据 canConfirm 禁用确认按钮。 | `{ confirm, canConfirm, value, selectNow, nowDisabled }` |
+| `extra` | 面板的附加内容。 | — |
 
 ### 字段通知与公开类型
 

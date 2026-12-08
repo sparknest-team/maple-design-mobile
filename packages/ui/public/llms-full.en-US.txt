@@ -3606,12 +3606,25 @@ const lower = () => {
 
 When `popup-container=false`, the button is positioned absolutely; give its containing block `position: relative`. Repeated clicks replace the previous animation; changing target, deactivation and unmount cancel queued work. Reduced-motion preference skips animation. Horizontal scroll position is preserved.
 
-### BackTop Events / Slots / Methods
+### BackTop Events
 
-- `click(event: MouseEvent)`: emitted once per activation.
-- Default slot: noninteractive text or icons. The root is already a native button; do not nest another Button or link.
-- `scrollToTop()`: scrolls the current target without emitting an additional click.
-- Keyboard: Tab focuses the visible button; Enter / Space activates it. Hidden buttons are not focusable.
+| Event | Description | Arguments |
+| --- | --- | --- |
+| `click` | emitted once per activation. | `event: MouseEvent` |
+
+### BackTop Slots
+
+| Slot | Description | Arguments |
+| --- | --- | --- |
+| `default` | noninteractive text or icons. The root is already a native button; do not nest another Button or link. | — |
+
+### BackTop Methods
+
+| Method | Description | Arguments |
+| --- | --- | --- |
+| `scrollToTop` | scrolls the current target without emitting an additional click. | — |
+
+Tab focuses the visible button; Enter / Space activates it. Hidden buttons are not focusable.
 
 ## Types
 
@@ -23320,12 +23333,20 @@ Example source: src/ellipsis/example/demos/en-US/expand.vue
 
 Providing `expand` makes the component request updates from its parent rather than changing controlled state. When omitted, internal state is used, initialized once by `default-expand`. Tooltip follows its own width and trigger defaults; display does not depend on measured overflow. Touch callers can include `click` in `tooltip.trigger` explicitly. External class/style/width apply directly to the text node.
 
-### Ellipsis Events / Slots
+### Ellipsis Events
 
-- `update:expand(expand: boolean)`: the new state requested by user interaction; external updates do not emit it.
-- `default`: body text.
-- `tooltip-content`: tooltip content. Without it, tooltip.content takes precedence, then body text; content is not concatenated twice.
-- Keyboard: expandable text supports Enter / Space; tooltip-enabled text is focusable with Tab. No public instance methods.
+| Event | Description | Arguments |
+| --- | --- | --- |
+| `update:expand` | the new state requested by user interaction; external updates do not emit it. | `expand: boolean` |
+
+### Ellipsis Slots
+
+| Slot | Description | Arguments |
+| --- | --- | --- |
+| `default` | body text. | — |
+| `tooltip-content` | tooltip content. Without it, tooltip.content takes precedence, then body text; content is not concatenated twice. | — |
+
+expandable text supports Enter / Space; tooltip-enabled text is focusable with Tab. No public instance methods.
 
 ## Types
 
@@ -24988,13 +25009,24 @@ The floating hint leaves a gap in the outline, aligned with the content column. 
 | `blur-color` | `string` | Custom per-instance unfocused color; prefer tokens for static themes |
 | `cursor` | `string` | Custom caret |
 
-### FieldDecorator Slots / Events
+### FieldDecorator Slots
 
-`default` contains a native input, tags or display content. `prefix` / `suffix` contain adornments. `clear-icon` receives `clear(event?)`; a custom button should call it. Clearing does not bubble to open the selection panel.
+| Slot | Description | Arguments |
+| --- | --- | --- |
+| `default` | Input, tags or display content. | — |
+| `prefix` | Field prefix. | — |
+| `suffix` | Field suffix. | — |
+| `clear-icon` | Call `clear(event?)` from the custom clear button. | `{ clear }` |
+| `loading-icon` | Replace the indicator in default loading mode. | — |
+
+### FieldDecorator Events
+
+| Event | Description | Arguments |
+| --- | --- | --- |
+| `clear` | Requests that the consumer clear the field. | `event` |
+| `mousedown` | Emitted on mouse down for focus management. | `event` |
 
 `loading-icon` replaces the indicator icon only when `loading=true` and `loading-mode=default`; `line` mode renders no icon. `fieldLoadingProps` contains `loading` and `loadingMode`; `fieldLoadingModes`, `FieldLoadingMode`, and `FieldLoadingProps` are exported from the component and root entry points.
-
-`clear(event)` asks the consumer to update the value; `mousedown(event)` lets the consumer manage focus. The wrapper does not mutate the model itself.
 
 Style semantics use `--c-field-*` / `--mp-field-*`, declared in each library's `style/token.less`. Implementations are not shared across libraries. Consumers must not draw a second border.
 
@@ -35653,14 +35685,35 @@ ListScrollbarProps supports type: 'track'|'embed', outerClass, outerStyle, hide,
 
 List handles display and an optional virtual viewport. Compose InfiniteScroll status/target behavior for pagination rather than duplicating its loading state machine inside List.
 
-### List Events / Methods
+### List Events
 
-- scroll(event: Event): one notification per real scroll event.
-- scrollIntoView({ index?, key?, align }): virtual-list positioning. index overrides key; align is top/bottom/auto. auto does nothing for a fully visible item, otherwise scrolls the minimum distance required. Invalid targets or nonvirtual mode do nothing.
+| Event | Description | Arguments |
+| --- | --- | --- |
+| `scroll` | one notification per real scroll event. | `event: Event` |
+
+### List Methods
+
+| Method | Description | Arguments |
+| --- | --- | --- |
+| `scrollIntoView` | virtual-list positioning. index overrides key; align is top/bottom/auto. auto does nothing for a fully visible item, otherwise scrolls the minimum distance required. Invalid targets or nonvirtual mode do nothing. | `{ index?, key?, align? }` |
 
 ### List Slots
 
-List slots: default (overrides data), item({ item, index }), header, footer, empty. Empty state appears only without a default slot/data and while not loading. ListItem prefix/default/suffix retain list-item semantics without managing buttons/business interactions.
+| Slot | Description | Arguments |
+| --- | --- | --- |
+| `default` | List content, taking precedence over data. | — |
+| `item` | Render a data item. | `{ item, index }` |
+| `header` | List header. | — |
+| `footer` | List footer. | — |
+| `empty` | Shown without default content or data while idle. | — |
+
+### ListItem Slots
+
+| Slot | Description | Arguments |
+| --- | --- | --- |
+| `prefix` | Item prefix. | — |
+| `default` | Item content. | — |
+| `suffix` | Item suffix. | — |
 
 ## Types
 
@@ -37863,9 +37916,19 @@ Kept for SplitButton and hand-written `content`. Groups and submenus are describ
 | `ripple` | Whether to show the click ripple | _boolean_ | `true` |
 | `highlight` | Visual emphasis without changing selection | _boolean_ | `false` |
 
-### MenuOption Events / Slots
+### MenuOption Events
 
-`click` fires when the option is not disabled. The `default`, `icon` and `suffix` slots and the `label` render function receive the same `{ option, active, level }` context.
+| Event | Description | Arguments |
+| --- | --- | --- |
+| `click` | An enabled option was clicked. | `event: MouseEvent` |
+
+### MenuOption Slots
+
+| Slot | Description | Arguments |
+| --- | --- | --- |
+| `default` | Option content. | `{ option, active, level }` |
+| `icon` | Option icon. | `{ option, active, level }` |
+| `suffix` | Option suffix. | `{ option, active, level }` |
 
 ## Types
 
@@ -38386,8 +38449,11 @@ duration must be finite and nonnegative. Negative values, NaN and Infinity do no
 
 ### Message Slots
 
-`default`、`icon`、`action`。
-
+| Slot | Description | Arguments |
+| --- | --- | --- |
+| `default` | Message content. | — |
+| `icon` | Message icon. | — |
+| `action` | Message action. | — |
 
 A teleported Message keeps its placement and actions through its leave transition when a Card is expanded. Standalone messages center horizontally. The message queue uses `--mp-message-margin` for spacing between items.
 
@@ -52421,6 +52487,8 @@ Inline commits immediately by default. Popup single selection commits on choice 
 
 ### Selection and popup slots
 
+Use the option’s plain-text `label` for search, the `option` slot for list content, and the `label` slot for the selected label. Group options with `{ isGroup: true, label, options }`.
+
 Single/multiple options both use popup-option-padding-horizontal. There is no implicit search-highlight DOM; custom option slots style their own highlighted fragments.
 
 Select and clear options to compare customized labels, option content and popup slots. The model remains the option value while the slots change its presentation.
@@ -53252,23 +53320,56 @@ Use `v-model`, `v-model:open` and `v-model:input-value` for controlled state. Cl
 | `empty-values` | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](en-US/guide/empty-values) | `readonly unknown[]` | Inherited |
 | `empty-text` | Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid. | `string` | `'-'` |
 
-### Select Events / Methods
+### Select Slots
 
-- `update:modelValue`, `change(value)`: emitted on commit, not while editing a draft.
-- `update:open`, `open-change(open)`: request an expanded-state change.
-- `update:inputValue`, `input-value-change(text)`, `search(text)`: search state.
-- `focus(event)`, `blur(event)`, `clear(event)`: native field events; only the field owner notifies Form.
-- Methods: `focus()`, `blur()`.
+| Slot | Description | Arguments |
+| --- | --- | --- |
+| `default` | Supply Option or Optgroup children. | — |
+| `header` | Menu header. | — |
+| `footer` | Menu footer. | — |
+| `trigger` | Customize the trigger. | — |
+| `option` | Customize an option. | `{ data }` |
+| `label` | Customize an individual selected label. | `{ data }` |
+| `selected` | Replace the entire selection area. | — |
+| `prefix` | Field prefix. | — |
+| `suffix` | Field suffix. | — |
+| `clear-icon` | Clear control. Call `clear(event?)` to clear the selection. | `{ clear }` |
+| `arrow-icon` | Dropdown arrow. | `{ focus, menuOpen }` |
+| `loading-icon` | Loading indicator. | — |
+| `search-icon` | Search icon. | — |
+| `empty` | Content for an empty option list. | — |
+| `read` | Content in read mode. | `{ value, text }` |
 
-Select also emits `remove(value)`, `exceed-limit(value, event)`, `dropdown-scroll(event)`, and `dropdown-reach-bottom(event)`.
+### Select Events
 
-### Slots and option data
+| Event | Description | Arguments |
+| --- | --- | --- |
+| `update:model-value` | Requests a model update on commit. | `value` |
+| `change` | Emitted when the selection is committed. Editing a draft does not trigger it. | `value` |
+| `update:open` | Requests a change to popup visibility. | `open: boolean` |
+| `open-change` | Reports a change to popup visibility. | `open: boolean` |
+| `update:input-value` | Requests a search text update. | `text: string` |
+| `input-value-change` | Emitted when the search text changes. | `text: string` |
+| `search` | Emitted when the user searches. | `text: string` |
+| `focus` | The field gains focus. | `event: FocusEvent` |
+| `blur` | The field loses focus. | `event: FocusEvent` |
+| `keydown` | Call `preventDefault()` to suppress built-in keyboard handling. | `event: KeyboardEvent` |
+| `clear` | Emitted when the user clears the selection. | `event: Event` |
+| `load-error` | Loading options failed. | `error: unknown` |
+| `remove` | A selected option was removed. | `value` |
+| `exceed-limit` | The attempted selection exceeds the limit. | `value, event` |
+| `dropdown-scroll` | The menu scrolled. | `event: Event` |
+| `dropdown-reach-bottom` | The menu reached the bottom. | `event: Event` |
 
-Use `label({ data })` for custom `selected` labels; `selected` replaces the whole selection area. Also supports `prefix`, `suffix`, `clear-icon({ clear })`, `arrow-icon`, `loading-icon`, `search-icon`, `empty`, and `option({ data })`.
+### Select Methods
 
-An option’s `label` is plain text used for search. Use `render` or the `option` slot for custom option content, and `format-label` or the `label` slot for custom selected-value rendering. Options are identified by value rather than label. An option’s `disabled` prevents selection and removal, while `tagProps` customizes its selected tag. It supports attributes such as `style` and listeners such as `onClose`; Select controls tag visibility and removability according to its current state, and close events also participate in Select’s removal flow.
+| Method | Description | Arguments |
+| --- | --- | --- |
+| `focus` | Focus the field. | — |
+| `blur` | Blur the field. | — |
+| `refresh` | Reload options supplied by a function. Returns `Promise<void>`. | — |
 
-Select additionally supports `header`, `footer`, `trigger`, and default `Option / Optgroup` children. Option props: `value`, `label`, `disabled`, `tagProps`, `index`; its default slot receives `selected`. Group data uses `{ isGroup: true, label, options }`. List and Picker also accept slot options; Picker displays their text labels.
+Async search should clear old candidates when requests start and accept only the latest current-query response. Combine remote results with `loading`, `:filter-option="false"` and `show-extra-options="false"` to avoid treating ID display fallbacks as search results. Popup arrows/Enter operate current candidates; confirmation mode saves with the bottom button, while immediate single selection commits on choice. Failed validation in confirmation mode preserves drafts. Pending confirmation locks editing/closing; reset closes Popup and aborts submission. Closing/reset invalidates request ownership. See Form’s unified field-presentation examples.
 
 ### Option Props
 
@@ -53301,55 +53402,6 @@ Select additionally supports `header`, `footer`, `trigger`, and default `Option 
 | label | Option group title | - |
 | default | Option children inside a group | - |
 
-### Select Slots
-
-| Slot | Description | Arguments |
-| ------------ | ------------------------ | --------------- |
-| default | Option / Optgroup children | - |
-| option | Custom option content | { data } |
-| label | Option group title | { data } |
-| selected | Replace the whole selected-value region | - |
-| header | Menu header | - |
-| footer | Menu footer | - |
-| trigger | Custom field trigger | - |
-| prefix | Field prefix | - |
-| suffix | Field suffix | - |
-| clear-icon | Custom clear action | { clear } |
-| arrow-icon | Dropdown arrow | - |
-| search-icon | Search icon | - |
-| loading-icon | Loading icon | - |
-| empty | Empty-state content | - |
-| read | Read-mode content | { value, text } |
-
-### Select Events
-
-| Event | Description | Arguments |
-| --------------------- | ------------ | ------------ |
-| update:model-value | Request a model value update | value |
-| change | Option | value |
-| update:open | Request popup visibility | open |
-| open-change | Popup visibility changes | open |
-| update:input-value | Request search text update | text |
-| input-value-change | Search text changes | text |
-| search | Triggered when the user searches | text |
-| focus | Field gains focus | event |
-| blur | Field loses focus | event |
-| keydown | Field or editor search key; `preventDefault()` suppresses internal keyboard handling | event: KeyboardEvent |
-| clear | Triggered when the value of the input changes | event |
-| remove | Triggered when the delete button of the label is clicked | value |
-| exceed-limit | Selection would exceed the multiple-selection limit | value, event |
-| dropdown-scroll | Menu scrolls | event |
-| dropdown-reach-bottom | Menu reaches its bottom | event |
-
-### Select Methods
-
-| Method | Description | Arguments |
-| ----- | ---------------- | ---- |
-| focus | Focus the actual field | - |
-| blur | Blur the actual field | - |
-
-Async search should clear old candidates when requests start and accept only the latest current-query response. Combine remote results with `loading`, `:filter-option="false"` and `show-extra-options="false"` to avoid treating ID display fallbacks as search results. Popup arrows/Enter operate current candidates; confirmation mode saves with the bottom button, while immediate single selection commits on choice. Failed validation in confirmation mode preserves drafts. Pending confirmation locks editing/closing; reset closes Popup and aborts submission. Closing/reset invalidates request ownership. See Form’s unified field-presentation examples.
-
 ## Types
 
 ```ts
@@ -53366,7 +53418,7 @@ import {
 } from '@maple-design/ui-vue'
 ```
 
-Root and component entries export `SelectEmits`、`SelectSlots`、`SelectExpose` alongside Props and Instance. Emits are event argument tuples derived from the runtime validators; Expose contains focus/blur.
+Root and component entries export `SelectEmits`、`SelectSlots`、`SelectExpose` alongside Props and Instance. Emits are event argument tuples derived from the runtime validators; Expose includes focus, blur and refresh.
 
 ## Loading options through a function prop
 
@@ -65615,17 +65667,7 @@ The time field manages open/defaultOpen, disabled, trigger, closeOnClickReferenc
 
 Range `placeholder` accepts `string | string[]`: a string labels both endpoints; array entries label each endpoint, with missing entries empty. Explicit empty strings do not fall back to defaults.
 
-### Pure-panel event and slot boundaries
-
 `TimePicker`/`TimeRangePicker` do not manage fields/popups. Pass `open`, `size`, `variant`, clearing and popup configuration to `Time`/`TimeRange`.
-
-- `select(value, date)`: edit the draft.
-- `change(value, date)`: valid confirmation with a changed value; updates the model.
-- `confirm(value, date)`: every valid confirmation, including unchanged values. `disableConfirm` also emits it on valid selection commits. Disabled, readonly or invalid drafts do not emit it.
-- `extra`: additional explanatory content.
-- `actions({ confirm, canConfirm, value })`: replace default tools. `value` is the draft; call `confirm()` to commit and disable buttons according to `canConfirm`.
-
-Single-time events carry formatted strings and Date objects; range events carry corresponding arrays. Use field `open-change` and `update:open` to manage the popup, and field `clear` for clearing the value.
 
 Panels edit a draft and commit on confirmation. Cancellation or closing does not commit, while clearing commits an empty value and closes immediately. Mobile time fields do not open the software keyboard. See the combined field examples in the Date documentation.
 
@@ -65743,9 +65785,10 @@ With `disable-confirm`, a valid selection confirms immediately. An unchanged val
 
 ### TimeRangePicker Slots
 
-| Name | Description | Arguments |
-| --------- | ---------------- | ----------------------------------------------------- |
-| `actions` | Replace panel confirmation action | _{ confirm: () => boolean, canConfirm: boolean, value }_ |
+| Slot | Description | Arguments |
+| --- | --- | --- |
+| `actions` | Customize panel actions. value is the draft. Use canConfirm to enable the confirm button. | `{ confirm, canConfirm, value, selectNow, nowDisabled }` |
+| `extra` | Additional panel content. | — |
 
 ### Field notifications and public types
 
@@ -65764,17 +65807,6 @@ Events notify only; listener Promises are not collected. update:modelValue and c
 Field focus(index?)/blur() target the actual input or trigger without changing model. read receives value/text, suffix-icon receives focus/popupOpen, and clear-icon receives guarded clear(event?). prefix, selected, suffix and extra are unscoped; ranges also have separator. Cedar direct mode has a custom default trigger slot; Maple does not.
 
 actions/extra belong to panel draft: Cedar direct forwards them, Maple direct does not, and deferred editing forwards them. Panel confirm() is not the outer field final-save entry point. Pure panels have actions/extra, without field read/clear-icon/loading-icon slots. Standalone panels expose no ref.confirm() method; custom confirmation uses actions.confirm.
-
-### Panel Events
-
-Pure-panel business events are update:modelValue, change, select and confirm. select reports candidates; valid confirmation notifies confirm, while update:modelValue/change only occur for an actual value change. Field opening, clearing and focus events do not belong to pure panels.
-
-Complete panel actions scope below; extra has no arguments.
-
-```ts
-import type { TimeValue } from '@maple-design/ui-vue'
-type PanelActionsScope = { confirm: () => boolean; canConfirm: boolean; value: Array<TimeValue | undefined> | undefined; selectNow: () => boolean; nowDisabled: boolean }
-```
 
 ### Explicit save guard
 
@@ -67063,32 +67095,12 @@ beforeCommit(payload, done, context) belongs to field saving. payload contains v
 
 ## API
 
-### Panel Events
-
-Pure-panel business events are update:modelValue, change, select and confirm. select reports candidates; valid confirmation notifies confirm, while update:modelValue/change only occur for an actual value change. Field opening, clearing and focus events do not belong to pure panels.
-
-Complete panel actions scope below; extra has no arguments.
-
-```ts
-import type { TimeValue } from '@maple-design/ui-vue'
-type PanelActionsScope = { confirm: () => boolean; canConfirm: boolean; value: TimeValue | undefined; selectNow: () => boolean; nowDisabled: boolean }
-```
 
 `popup-props` configures the anchored Trigger popover on both platforms. It cannot replace field open/disabled/trigger ownership. Top-level popup-container, including false, takes precedence. Panel and popup options are separate. `click(event)` fires once for an enabled field; readonly fields notify but do not open. Use `open-change(false)` for close requests, not proof that a controlled state changed.
 
 `suffix-icon` receives `focus: boolean` and `popupOpen: boolean`, replacing arrow-icon. `focus(index = 0)` focuses an endpoint without committing; `blur()` removes focus and requests closing.
 
-### Pure-panel event and slot boundaries
-
 `TimePicker`/`TimeRangePicker` do not manage fields/popups. Pass `open`, `size`, `variant`, clearing and popup configuration to `Time`/`TimeRange`.
-
-- `select(value, date)`: edit the draft.
-- `change(value, date)`: valid confirmation with a changed value; updates the model.
-- `confirm(value, date)`: every valid confirmation, including unchanged values. `disableConfirm` also emits it on valid selection commits. Disabled, readonly or invalid drafts do not emit it.
-- `extra`: additional explanatory content.
-- `actions({ confirm, canConfirm, value })`: replace default tools. `value` is the draft; call `confirm()` to commit and disable buttons according to `canConfirm`.
-
-Single-time events carry formatted strings and Date objects; range events carry corresponding arrays. Use field `open-change` and `update:open` to manage the popup, and field `clear` for clearing the value.
 
 Panels edit a draft and commit on confirmation. Cancellation or closing does not commit, while clearing commits an empty value and closes immediately. Mobile time fields do not open the software keyboard. See the combined field examples in the Date documentation.
 
@@ -67195,9 +67207,10 @@ With `disable-confirm`, a valid selection confirms immediately. An unchanged val
 
 ### TimePicker Slots
 
-| Name | Description | Arguments |
-| --------- | -------------- | ----------------------------------------------------------------------------------------------------- |
-| `actions` | Replace panel actions | _{ confirm: () => boolean, canConfirm: boolean, value, selectNow: () => boolean, nowDisabled: boolean }_ |
+| Slot | Description | Arguments |
+| --- | --- | --- |
+| `actions` | Customize panel actions. value is the draft. Use canConfirm to enable the confirm button. | `{ confirm, canConfirm, value, selectNow, nowDisabled }` |
+| `extra` | Additional panel content. | — |
 
 ### Field notifications and public types
 
@@ -68746,7 +68759,11 @@ Interaction timing and dismissal props also include `mouse-enter-delay`, `mouse-
 
 ### Trigger Slots
 
-default provides the reference; `content` supplies popup `content`.
+| Slot | Description | Arguments |
+| --- | --- | --- |
+| `default` | The reference element that triggers the popup. | — |
+| `reference` | Bind trigger attributes to a specific element. | `{ bindReference }` |
+| `content` | Popup content. | — |
 
 Use the default slot for a native element or a single-root component that forwards attributes to the trigger. For a composite layout, use `#reference` and apply `bindReference()` to the native element that receives clicks and focus. Pass existing description IDs to `bindReference` to merge them.
 
@@ -69817,7 +69834,12 @@ UploadFileItem requires uid, status and percent. name/size/type/file/url/thumbna
 
 ### Upload Slots
 
-- trigger({chooseFile,dragOver,disabled,describedBy}): custom selection entry.
+| Slot | Description | Arguments |
+| --- | --- | --- |
+| `trigger` | custom selection entry. | `{chooseFile, dragOver, disabled, describedBy}` |
+| `item` | customize a whole file item. | `{file, index, remove, retry, abort, replace}` |
+| `remove-button` | customize removal actions. | `{file, index, remove, retry, abort, replace}` |
+| `read` | field reading content; value is the nullable file model and text is formatted content. This differs from the file-read completion event. | `{value, text}` |
 
 If your `trigger` slot renders a visible button on the server, set `initial-trigger-interactive` on Upload. The button then supplies the initial keyboard entry. Omit the prop for text or decorative content so the wrapper supplies that entry. After hydration, Upload uses the rendered controls and their visibility. The control is checked again when the viewport resizes or the reduced-motion, color-scheme, or forced-colors preference changes.
 
@@ -69833,9 +69855,6 @@ Display-only content uses the wrapper button role and Enter/Space entry. Interac
 ```
 
 Use requestChoose for asynchronous decisions, or synchronously call event.preventDefault() before awaiting and invoking chooseFile yourself. Click listener Promises are not collected. Each requestChoose callback selects at most once and expires on unmount or KeepAlive deactivation, even after reopening.
-- item({file,index,remove,retry,abort,replace}): customize a whole file item.
-- remove-button({file,index,remove,retry,abort,replace}): customize removal actions.
-- read({value,text}): field reading content; value is the nullable file model and text is formatted content. This differs from the file-read completion event.
 
 ### Upload Methods
 

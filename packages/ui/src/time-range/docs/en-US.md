@@ -353,17 +353,7 @@ The time field manages open/defaultOpen, disabled, trigger, closeOnClickReferenc
 
 Range `placeholder` accepts `string | string[]`: a string labels both endpoints; array entries label each endpoint, with missing entries empty. Explicit empty strings do not fall back to defaults.
 
-### Pure-panel event and slot boundaries
-
 `TimePicker`/`TimeRangePicker` do not manage fields/popups. Pass `open`, `size`, `variant`, clearing and popup configuration to `Time`/`TimeRange`.
-
-- `select(value, date)`: edit the draft.
-- `change(value, date)`: valid confirmation with a changed value; updates the model.
-- `confirm(value, date)`: every valid confirmation, including unchanged values. `disableConfirm` also emits it on valid selection commits. Disabled, readonly or invalid drafts do not emit it.
-- `extra`: additional explanatory content.
-- `actions({ confirm, canConfirm, value })`: replace default tools. `value` is the draft; call `confirm()` to commit and disable buttons according to `canConfirm`.
-
-Single-time events carry formatted strings and Date objects; range events carry corresponding arrays. Use field `open-change` and `update:open` to manage the popup, and field `clear` for clearing the value.
 
 Panels edit a draft and commit on confirmation. Cancellation or closing does not commit, while clearing commits an empty value and closes immediately. Mobile time fields do not open the software keyboard. See the combined field examples in the Date documentation.
 
@@ -481,9 +471,10 @@ With `disable-confirm`, a valid selection confirms immediately. An unchanged val
 
 ### TimeRangePicker Slots
 
-| Name | Description | Arguments |
-| --------- | ---------------- | ----------------------------------------------------- |
-| `actions` | Replace panel confirmation action | _{ confirm: () => boolean, canConfirm: boolean, value }_ |
+| Slot | Description | Arguments |
+| --- | --- | --- |
+| `actions` | Customize panel actions. value is the draft. Use canConfirm to enable the confirm button. | `{ confirm, canConfirm, value, selectNow, nowDisabled }` |
+| `extra` | Additional panel content. | — |
 
 ### Field notifications and public types
 
@@ -502,17 +493,6 @@ Events notify only; listener Promises are not collected. update:modelValue and c
 Field focus(index?)/blur() target the actual input or trigger without changing model. read receives value/text, suffix-icon receives focus/popupOpen, and clear-icon receives guarded clear(event?). prefix, selected, suffix and extra are unscoped; ranges also have separator. Cedar direct mode has a custom default trigger slot; Maple does not.
 
 actions/extra belong to panel draft: Cedar direct forwards them, Maple direct does not, and deferred editing forwards them. Panel confirm() is not the outer field final-save entry point. Pure panels have actions/extra, without field read/clear-icon/loading-icon slots. Standalone panels expose no ref.confirm() method; custom confirmation uses actions.confirm.
-
-### Panel Events
-
-Pure-panel business events are update:modelValue, change, select and confirm. select reports candidates; valid confirmation notifies confirm, while update:modelValue/change only occur for an actual value change. Field opening, clearing and focus events do not belong to pure panels.
-
-Complete panel actions scope below; extra has no arguments.
-
-```ts
-import type { TimeValue } from '@maple-design/ui-vue'
-type PanelActionsScope = { confirm: () => boolean; canConfirm: boolean; value: Array<TimeValue | undefined> | undefined; selectNow: () => boolean; nowDisabled: boolean }
-```
 
 ### Explicit save guard
 

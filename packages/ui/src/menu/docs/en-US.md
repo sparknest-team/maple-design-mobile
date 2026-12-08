@@ -219,9 +219,19 @@ Kept for SplitButton and hand-written `content`. Groups and submenus are describ
 | `ripple` | Whether to show the click ripple | _boolean_ | `true` |
 | `highlight` | Visual emphasis without changing selection | _boolean_ | `false` |
 
-### MenuOption Events / Slots
+### MenuOption Events
 
-`click` fires when the option is not disabled. The `default`, `icon` and `suffix` slots and the `label` render function receive the same `{ option, active, level }` context.
+| Event | Description | Arguments |
+| --- | --- | --- |
+| `click` | An enabled option was clicked. | `event: MouseEvent` |
+
+### MenuOption Slots
+
+| Slot | Description | Arguments |
+| --- | --- | --- |
+| `default` | Option content. | `{ option, active, level }` |
+| `icon` | Option icon. | `{ option, active, level }` |
+| `suffix` | Option suffix. | `{ option, active, level }` |
 
 ## Types
 

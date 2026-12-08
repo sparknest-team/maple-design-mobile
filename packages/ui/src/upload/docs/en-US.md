@@ -259,7 +259,12 @@ UploadFileItem requires uid, status and percent. name/size/type/file/url/thumbna
 
 ### Upload Slots
 
-- trigger({chooseFile,dragOver,disabled,describedBy}): custom selection entry.
+| Slot | Description | Arguments |
+| --- | --- | --- |
+| `trigger` | custom selection entry. | `{chooseFile, dragOver, disabled, describedBy}` |
+| `item` | customize a whole file item. | `{file, index, remove, retry, abort, replace}` |
+| `remove-button` | customize removal actions. | `{file, index, remove, retry, abort, replace}` |
+| `read` | field reading content; value is the nullable file model and text is formatted content. This differs from the file-read completion event. | `{value, text}` |
 
 If your `trigger` slot renders a visible button on the server, set `initial-trigger-interactive` on Upload. The button then supplies the initial keyboard entry. Omit the prop for text or decorative content so the wrapper supplies that entry. After hydration, Upload uses the rendered controls and their visibility. The control is checked again when the viewport resizes or the reduced-motion, color-scheme, or forced-colors preference changes.
 
@@ -275,9 +280,6 @@ Display-only content uses the wrapper button role and Enter/Space entry. Interac
 ```
 
 Use requestChoose for asynchronous decisions, or synchronously call event.preventDefault() before awaiting and invoking chooseFile yourself. Click listener Promises are not collected. Each requestChoose callback selects at most once and expires on unmount or KeepAlive deactivation, even after reopening.
-- item({file,index,remove,retry,abort,replace}): customize a whole file item.
-- remove-button({file,index,remove,retry,abort,replace}): customize removal actions.
-- read({value,text}): field reading content; value is the nullable file model and text is formatted content. This differs from the file-read completion event.
 
 ### Upload Methods
 

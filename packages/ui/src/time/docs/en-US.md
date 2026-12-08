@@ -286,32 +286,12 @@ beforeCommit(payload, done, context) belongs to field saving. payload contains v
 
 ## API
 
-### Panel Events
-
-Pure-panel business events are update:modelValue, change, select and confirm. select reports candidates; valid confirmation notifies confirm, while update:modelValue/change only occur for an actual value change. Field opening, clearing and focus events do not belong to pure panels.
-
-Complete panel actions scope below; extra has no arguments.
-
-```ts
-import type { TimeValue } from '@maple-design/ui-vue'
-type PanelActionsScope = { confirm: () => boolean; canConfirm: boolean; value: TimeValue | undefined; selectNow: () => boolean; nowDisabled: boolean }
-```
 
 `popup-props` configures the anchored Trigger popover on both platforms. It cannot replace field open/disabled/trigger ownership. Top-level popup-container, including false, takes precedence. Panel and popup options are separate. `click(event)` fires once for an enabled field; readonly fields notify but do not open. Use `open-change(false)` for close requests, not proof that a controlled state changed.
 
 `suffix-icon` receives `focus: boolean` and `popupOpen: boolean`, replacing arrow-icon. `focus(index = 0)` focuses an endpoint without committing; `blur()` removes focus and requests closing.
 
-### Pure-panel event and slot boundaries
-
 `TimePicker`/`TimeRangePicker` do not manage fields/popups. Pass `open`, `size`, `variant`, clearing and popup configuration to `Time`/`TimeRange`.
-
-- `select(value, date)`: edit the draft.
-- `change(value, date)`: valid confirmation with a changed value; updates the model.
-- `confirm(value, date)`: every valid confirmation, including unchanged values. `disableConfirm` also emits it on valid selection commits. Disabled, readonly or invalid drafts do not emit it.
-- `extra`: additional explanatory content.
-- `actions({ confirm, canConfirm, value })`: replace default tools. `value` is the draft; call `confirm()` to commit and disable buttons according to `canConfirm`.
-
-Single-time events carry formatted strings and Date objects; range events carry corresponding arrays. Use field `open-change` and `update:open` to manage the popup, and field `clear` for clearing the value.
 
 Panels edit a draft and commit on confirmation. Cancellation or closing does not commit, while clearing commits an empty value and closes immediately. Mobile time fields do not open the software keyboard. See the combined field examples in the Date documentation.
 
@@ -418,9 +398,10 @@ With `disable-confirm`, a valid selection confirms immediately. An unchanged val
 
 ### TimePicker Slots
 
-| Name | Description | Arguments |
-| --------- | -------------- | ----------------------------------------------------------------------------------------------------- |
-| `actions` | Replace panel actions | _{ confirm: () => boolean, canConfirm: boolean, value, selectNow: () => boolean, nowDisabled: boolean }_ |
+| Slot | Description | Arguments |
+| --- | --- | --- |
+| `actions` | Customize panel actions. value is the draft. Use canConfirm to enable the confirm button. | `{ confirm, canConfirm, value, selectNow, nowDisabled }` |
+| `extra` | Additional panel content. | — |
 
 ### Field notifications and public types
 

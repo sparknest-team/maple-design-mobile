@@ -51,13 +51,24 @@ The floating hint leaves a gap in the outline, aligned with the content column. 
 | `blur-color` | `string` | Custom per-instance unfocused color; prefer tokens for static themes |
 | `cursor` | `string` | Custom caret |
 
-### FieldDecorator Slots / Events
+### FieldDecorator Slots
 
-`default` contains a native input, tags or display content. `prefix` / `suffix` contain adornments. `clear-icon` receives `clear(event?)`; a custom button should call it. Clearing does not bubble to open the selection panel.
+| Slot | Description | Arguments |
+| --- | --- | --- |
+| `default` | Input, tags or display content. | — |
+| `prefix` | Field prefix. | — |
+| `suffix` | Field suffix. | — |
+| `clear-icon` | Call `clear(event?)` from the custom clear button. | `{ clear }` |
+| `loading-icon` | Replace the indicator in default loading mode. | — |
+
+### FieldDecorator Events
+
+| Event | Description | Arguments |
+| --- | --- | --- |
+| `clear` | Requests that the consumer clear the field. | `event` |
+| `mousedown` | Emitted on mouse down for focus management. | `event` |
 
 `loading-icon` replaces the indicator icon only when `loading=true` and `loading-mode=default`; `line` mode renders no icon. `fieldLoadingProps` contains `loading` and `loadingMode`; `fieldLoadingModes`, `FieldLoadingMode`, and `FieldLoadingProps` are exported from the component and root entry points.
-
-`clear(event)` asks the consumer to update the value; `mousedown(event)` lets the consumer manage focus. The wrapper does not mutate the model itself.
 
 Style semantics use `--c-field-*` / `--mp-field-*`, declared in each library's `style/token.less`. Implementations are not shared across libraries. Consumers must not draw a second border.
 

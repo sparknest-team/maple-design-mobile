@@ -56,12 +56,20 @@ expand-trigger 仅支持 click；非法值在开发环境由 Vue 属性校验提
 
 传入 `expand` 后只通知父级，不擅自修改受控值；省略时由内部状态管理，`default-expand` 仅用于初始化。Tooltip 遵循自身默认宽度及触发方式，不以实际测量是否溢出作为显示条件；触控场景可显式设置 `tooltip.trigger` 包含 `click`。外部 class/style/width 直接作用于文本节点。
 
-### Ellipsis Events / Slots
+### Ellipsis Events
 
-- `update:expand(expand: boolean)`：用户操作请求的新状态；外部更新不触发。
-- `default`：正文。
-- `tooltip-content`：提示内容；未提供时优先 tooltip.content，否则使用正文，不重复拼接。
-- 键盘：可展开文本支持 Enter / Space；启用 Tooltip 的文本可通过 Tab 聚焦。无公开实例方法。
+| 事件 | 说明 | 参数 |
+| --- | --- | --- |
+| `update:expand` | 用户操作请求的新状态；外部更新不触发。 | `expand: boolean` |
+
+### Ellipsis Slots
+
+| 插槽 | 说明 | 参数 |
+| --- | --- | --- |
+| `default` | 正文。 | — |
+| `tooltip-content` | 提示内容；未提供时优先 tooltip.content，否则使用正文，不重复拼接。 | — |
+
+可展开文本支持 Enter / Space；启用 Tooltip 的文本可通过 Tab 聚焦。无公开实例方法。
 
 ## Types
 

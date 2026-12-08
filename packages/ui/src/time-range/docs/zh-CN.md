@@ -321,17 +321,7 @@ open/defaultOpen、disabled、trigger、closeOnClickReference、preventFocus 和
 
 `placeholder` 支持 `string | string[]`：字符串用于两端；数组分别指定起止文案，缺项为空；显式空字符串不会回退默认文案。
 
-### 纯面板事件与插槽边界
-
 `TimePicker` / `TimeRangePicker` 不管理字段或弹层；`open`、`size`、`variant`、清除和浮层配置应传给 `Time` / `TimeRange`。
-
-- `select(value, date)`：修改草稿。
-- `change(value, date)`：有效确认且值变化时触发，并更新模型。
-- `confirm(value, date)`：每次有效确认均触发，包括值未变化；`disableConfirm` 模式在有效选择提交时也触发。禁用、只读或无效草稿不会触发。
-- `extra`：附加说明内容。
-- `actions({ confirm, canConfirm, value })`：替换默认操作栏；`value` 是草稿，调用 `confirm()` 提交，并根据 `canConfirm` 禁用按钮。
-
-单时间事件值为格式化字符串及 Date；范围事件值为对应数组。纯面板不再派发 `open-change`、`update:open` 或 `clear`。
 
 面板编辑草稿，确认才写回；取消或关闭不写回，清除立即提交空值并关闭。移动端时间字段不唤起软键盘。四类字段的组合示例见 Date 文档“统一字段与提交”。
 
@@ -449,9 +439,10 @@ open/defaultOpen、disabled、trigger、closeOnClickReference、preventFocus 和
 
 ### TimeRangePicker Slots
 
-| 名称      | 说明             | 参数                                                  |
-| --------- | ---------------- | ----------------------------------------------------- |
-| `actions` | 替换面板确认操作 | _{ confirm: () => boolean, canConfirm: boolean, value }_ |
+| 插槽 | 说明 | 参数 |
+| --- | --- | --- |
+| `actions` | 自定义操作区。value 是草稿值，可根据 canConfirm 禁用确认按钮。 | `{ confirm, canConfirm, value, selectNow, nowDisabled }` |
+| `extra` | 面板的附加内容。 | — |
 
 ### 字段通知与公开类型
 
@@ -470,17 +461,6 @@ open/defaultOpen、disabled、trigger、closeOnClickReference、preventFocus 和
 字段 focus(index?)、blur() 作用于真实输入或触发区，不改变模型。read 插槽接收 value、text；suffix-icon 接收 focus、popupOpen；clear-icon 接收受保护的 clear(event?)。prefix、selected、suffix 和 extra 无作用域参数，范围另有 separator。Cedar direct 模式支持 default 自定义触发区；Maple 不支持。
 
 actions 和 extra 属于面板草稿，Cedar direct 转发；Maple direct 不转发，延迟编辑转发。面板 confirm() 不是外层字段最终保存入口。纯面板只有 actions/extra 插槽，没有字段 read、clear-icon 或 loading-icon 插槽；独立面板没有公开 ref.confirm() 方法，定制确认使用 actions.confirm。
-
-### 面板事件
-
-纯面板业务事件为 update:modelValue、change、select、confirm。select 通知候选，确认有效后通知 confirm；值实际改变时才通知 update:modelValue 和 change。关闭、清空、焦点等字段事件不属于纯面板。
-
-面板 actions 的完整作用域如下；extra 无参数。
-
-```ts
-import type { TimeValue } from '@maple-design/ui-vue'
-type PanelActionsScope = { confirm: () => boolean; canConfirm: boolean; value: Array<TimeValue | undefined> | undefined; selectNow: () => boolean; nowDisabled: boolean }
-```
 
 ### 显式保存守卫
 
