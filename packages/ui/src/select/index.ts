@@ -25,7 +25,6 @@ export type { SelectProps, SelectEditMode } from './props'
 export type {
   OptionSearchField,
   SelectOptionsLoader,
-  SelectValue,
   SelectEmptyValue,
   SelectOption,
   SelectOptionData,

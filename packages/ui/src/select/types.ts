@@ -20,10 +20,10 @@ export type SelectOptionTagProps = TagProps &
 export type SelectOptionValue = string | number | boolean | Record<string, unknown>
 
 /** Published 1.x value contract, including the existing empty-string-option clear result. */
-export type SelectValue = SelectOptionValue | SelectOptionValue[] | null | undefined
+type ModelValue = SelectOptionValue | SelectOptionValue[] | null | undefined
 
 /** Optional single-select clear override; a function may explicitly return undefined. */
-export type SelectEmptyValue = SelectValue | (() => SelectValue)
+export type SelectEmptyValue = ModelValue | (() => ModelValue)
 
 export interface OptionValueWithKey {
   value: SelectOptionValue
@@ -116,7 +116,7 @@ export interface SelectSlots {
   default?(): VNodeChild
   option?(scope: { data: SelectOptionData }): VNodeChild
   label?(scope: { data: SelectOptionData }): VNodeChild
-  read?(scope: { value: SelectValue; text: string }): VNodeChild
+  read?(scope: { value: ModelValue; text: string }): VNodeChild
   selected?(): VNodeChild
   prefix?(): VNodeChild
   suffix?(): VNodeChild

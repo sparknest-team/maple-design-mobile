@@ -282,11 +282,11 @@ scrollTo(0,0)／单轴0是合法坐标，不用真值判断；恢复零位置也
 
 ### 清空值
 
-`SelectValue` 包含 `undefined`。默认单选清空发出 `''`；当前候选中有 `value: ''` 时发出 `undefined`，用于区分清空与选中空字符串选项。`change` 和 `update:modelValue` 均使用 `SelectValue` 类型。
+清空单选时，`change` 和 `update:modelValue` 默认都发出 `''`。如果选项中有 `value: ''`，清空时会发出 `undefined`，以区别于选中该选项。
 
 `empty-value` 指定清空输出；省略时保留原有默认值。单选可使用 `() => undefined` 明确返回 undefined；多选应返回符合模型形状的数组。存在不可清除的禁用选中项时，优先保留这些项，不执行清空覆盖。受控模式仍需父级接受更新。
 
-根入口与组件入口均导出 `SelectValue`、`SelectEmptyValue`。
+根入口与组件入口均导出 `SelectEmptyValue`。
 
 ### Select Props
 

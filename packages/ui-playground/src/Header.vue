@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { nextTick, onMounted, ref, watch } from 'vue'
-import { Message, type SelectValue } from '@maple-design/ui-vue'
+import { Message, type SelectProps } from '@maple-design/ui-vue'
 import { downloadProject } from './download/download'
 import Close from './icons/Close.vue'
 import Download from './icons/Download.vue'
@@ -14,8 +14,8 @@ const siteLogo = import.meta.env.BASE_URL + 'maple_icon.png'
 const props = defineProps(['store', 'theme'])
 const emit = defineEmits(['update:theme'])
 const inIframe = ref(window.self !== window.top)
-const currentVueVersion = ref<SelectValue>('')
-const currentMapleVersion = ref<SelectValue>('')
+const currentVueVersion = ref<SelectProps['modelValue']>('')
+const currentMapleVersion = ref<SelectProps['modelValue']>('')
 const vueVersions = ref<string[]>([])
 const mapleVersions = ref<string[]>([])
 const currentTheme = ref(props.theme)

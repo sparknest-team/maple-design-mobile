@@ -25,7 +25,7 @@ import type {
   SelectOptionData,
   SelectOptionGroup,
   SelectOptionTagProps,
-  SelectValue,
+  SelectOptionValue,
 } from './types'
 
 export type SelectEditMode = FieldEditMode
@@ -72,7 +72,7 @@ export const selectProps = {
    * @en Value
    */
   modelValue: {
-    type: [String, Number, Boolean, Object, Array] as PropType<SelectValue | null>,
+    type: [String, Number, Boolean, Object, Array] as PropType<SelectOptionValue | SelectOptionValue[] | null | undefined>,
     default: undefined,
   },
   /**
@@ -81,7 +81,7 @@ export const selectProps = {
    * @default-value '' \| []
    */
   defaultValue: {
-    type: [String, Number, Boolean, Object, Array] as PropType<SelectValue>,
+    type: [String, Number, Boolean, Object, Array] as PropType<SelectOptionValue | SelectOptionValue[] | null | undefined>,
     default: (props: { multiple?: boolean }) => (props.multiple ? [] : ''),
   },
   /**

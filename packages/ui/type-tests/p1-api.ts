@@ -13,7 +13,6 @@ import type {
   ResultStatus as ResultRootStatus,
   SelectInstance,
   SelectProps,
-  SelectValue,
   TimeRangeProps,
 } from '@maple-design/ui-vue'
 import { hoverOverlayProps, useHoverOverlay } from '@maple-design/ui-vue'
@@ -44,16 +43,16 @@ function popupCommands(instance: PopupInstance, event: Event) {
 }
 void [popupConfig, popupCommands]
 
-const cleared: SelectValue = undefined
-const empty: SelectValue = ''
-const multiple: SelectValue = [false, 0, { id: 'a' }]
+const cleared = undefined
+const empty: SelectProps = { modelValue: '' }
+const multiple: SelectProps = { modelValue: [false, 0, { id: 'a' }] }
 const select: SelectProps = { modelValue: cleared, emptyValue: () => undefined }
 function acceptsClear(instance: SelectInstance) {
   instance.$emit('change', cleared)
   instance.$emit('update:modelValue', cleared)
 }
 // @ts-expect-error Dates/functions are not part of the Select scalar value contract.
-const invalid: SelectValue = () => 1
+const invalid: SelectProps = { modelValue: () => 1 }
 void [empty, multiple, select, acceptsClear, invalid]
 
 const loadingBarOptions: LoadingBarOptions = { color: 'red', height: 3, finishDelay: 500 }
@@ -110,3 +109,8 @@ type AssertTrue<T extends true> = T
 type NoDateInputAttrs = AssertTrue<'inputAttrs' extends keyof DateRangeProps ? false : true>
 type NoTimeInputAttrs = AssertTrue<'inputAttrs' extends keyof TimeRangeProps ? false : true>
 type NoLabelAttrs = AssertTrue<'labelAttrs' extends keyof import('@maple-design/ui-vue').FormItemProps ? false : true>
+
+// @ts-expect-error Select values are typed through the modelValue prop.
+export type { SelectValue as RootSelectValue } from '@maple-design/ui-vue'
+// @ts-expect-error The component entry follows the same public contract.
+export type { SelectValue as SubpathSelectValue } from '@maple-design/ui-vue/select'
