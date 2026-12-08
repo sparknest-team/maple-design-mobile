@@ -253,11 +253,11 @@ Grouped option lists share Menu spacing: a 20px title line with 4px vertical pad
 
 ### Clear values
 
-`SelectValue` includes `undefined`. By default, single-select clear emits `''`; if the current options contain a `value: ''` option, it emits `undefined` to distinguish clearing from selecting that option. This published behavior is preserved. Both `change` and `update:modelValue` use `SelectValue`.
+Clearing a single selection emits `''` for both `change` and `update:modelValue`. If an option has `value: ''`, clearing emits `undefined` so consumers can distinguish it from selecting that option.
 
 `empty-value` defines clear output; omission preserves the existing fallback. Single selection can use `() => undefined` to explicitly return undefined; multiple selection should return an array matching its model shape. Protected disabled selections take priority and prevent the clear override from running. Controlled mode still requires parent acceptance.
 
-Root and component entries export `SelectValue` and `SelectEmptyValue`.
+Both entries export `SelectEmptyValue`.
 
 ### Thumb drag lifecycle
 
@@ -299,11 +299,11 @@ Presentation containers use internal `src/_components/field-presentation/token.l
 
 ### Clear values
 
-`SelectValue` includes `undefined`. By default, single-select clear emits `''`; if the current options contain a `value: ''` option, it emits `undefined` to distinguish clearing from selecting that option. This published behavior is preserved. Both `change` and `update:modelValue` use `SelectValue`.
+Clearing a single selection emits `''` for both `change` and `update:modelValue`. If an option has `value: ''`, clearing emits `undefined` so consumers can distinguish it from selecting that option.
 
 `empty-value` defines clear output; omission preserves the existing fallback. Single selection can use `() => undefined` to explicitly return undefined; multiple selection should return an array matching its model shape. Protected disabled selections take priority and prevent the clear override from running. Controlled mode still requires parent acceptance.
 
-Root and component entries export `SelectValue` and `SelectEmptyValue`.
+Both entries export `SelectEmptyValue`.
 
 ### Select Props
 

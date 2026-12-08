@@ -36381,7 +36381,7 @@ Document: llms/zh-CN/mcp.md
 
 # MCP 接入
 
-**接入预览。** Maple MCP 的公开地址正在准备中。下文按预期接口说明接入步骤、工具名和参数，上线时会按实际服务核对。部署后，使用 Maple Vue 专用地址 `https://maple.show/vue/mcp`，传输方式选择 **Streamable HTTP**。现在可查阅[中文文档索引](llms.zh-CN.txt)和[移动端最佳实践](zh-CN/practices)。
+**Maple Vue MCP 已上线。** 使用 `https://maple.show/vue/mcp` 接入，传输方式选择 **Streamable HTTP**。也可查阅[中文文档索引](llms.zh-CN.txt)和[移动端最佳实践](zh-CN/practices)。
 
 ## 配置客户端
 
@@ -51589,11 +51589,11 @@ const value = ref('a')
 
 ### 清空值
 
-`SelectValue` 包含 `undefined`。默认单选清空发出 `''`；当前候选中有 `value: ''` 时发出 `undefined`，用于区分清空与选中空字符串选项。`change` 和 `update:modelValue` 均使用 `SelectValue` 类型。
+清空单选时，`change` 和 `update:modelValue` 默认都发出 `''`。如果选项中有 `value: ''`，清空时会发出 `undefined`，以区别于选中该选项。
 
 `empty-value` 指定清空输出；省略时保留原有默认值。单选可使用 `() => undefined` 明确返回 undefined；多选应返回符合模型形状的数组。存在不可清除的禁用选中项时，优先保留这些项，不执行清空覆盖。受控模式仍需父级接受更新。
 
-根入口与组件入口均导出 `SelectValue`、`SelectEmptyValue`。
+根入口与组件入口均导出 `SelectEmptyValue`。
 
 ### Select Props
 

@@ -241,7 +241,7 @@ export type { SearchEditMode, SearchActionType, SearchField, SearchProps, Search
 export { sectionProps } from './section'
 export type { SectionProps, SectionSlots, SectionSize, SectionMarkerPlacement, SectionStatus, SectionVariant, SectionInstance } from './section'
 export { selectProps, optionProps, optgroupProps } from './select'
-export type { OptgroupInstance, OptgroupProps, SelectProps, SelectEditMode, OptionSearchField, SelectOptionsLoader, SelectValue, SelectEmptyValue, SelectOption, SelectOptionData, SelectOptionTagProps, SelectOptionGroup, SelectFieldNames, FilterOption, SelectInstance, OptionInstance, OptionProps, SelectEmits, SelectSlots, SelectExpose, SelectTriggerOptions } from './select'
+export type { OptgroupInstance, OptgroupProps, SelectProps, SelectEditMode, OptionSearchField, SelectOptionsLoader, SelectEmptyValue, SelectOption, SelectOptionData, SelectOptionTagProps, SelectOptionGroup, SelectFieldNames, FilterOption, SelectInstance, OptionInstance, OptionProps, SelectEmits, SelectSlots, SelectExpose, SelectTriggerOptions } from './select'
 export { signatureProps } from './signature'
 export type { SignatureInstance, SignatureProps } from './signature'
 export { skeletonLineProps, skeletonProps, skeletonShapeProps } from './skeleton'
