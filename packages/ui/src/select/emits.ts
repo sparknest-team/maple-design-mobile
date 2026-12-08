@@ -1,4 +1,4 @@
-import type { SelectValue } from './types'
+import type { SelectProps } from './props'
 
 export const selectEmits = {
   'load-error': (error: unknown) => true,
@@ -9,7 +9,7 @@ export const selectEmits = {
    * @en Field key event; call preventDefault to suppress internal keyboard handling
    */
   keydown: (event: KeyboardEvent) => true,
-  'update:modelValue': (value: SelectValue) => true,
+  'update:modelValue': (value: SelectProps['modelValue']) => true,
   'update:inputValue': (inputValue: string) => true,
   'update:open': (visible: boolean) => true,
   /**
@@ -17,7 +17,7 @@ export const selectEmits = {
    * @en Triggered when the value changes
    * @param { string | number | boolean | Record<string, any> | (string | number | boolean | Record<string, any>)[] } value
    */
-  change: (value: SelectValue) => true,
+  change: (value: SelectProps['modelValue']) => true,
   /**
    * @zh 输入框的值发生改变时触发
    * @en Triggered when the value of the input changes
