@@ -1,5 +1,23 @@
 # @maple-design/ui-vue
 
+## 1.8.5
+
+### Patch Changes
+
+- [#107](https://github.com/sparknest-team/maple-design-mobile/pull/107) [`9faa21f`](https://github.com/sparknest-team/maple-design-mobile/commit/9faa21f52c5f8fb445f807548b819772daa391c9) Thanks [@sparknest-team](https://github.com/sparknest-team)! - 新增文档站部署脚本，使用本地环境文件配置 SSH 和同步目录，并支持预演同步。
+
+- [#109](https://github.com/sparknest-team/maple-design-mobile/pull/109) [`cedcb57`](https://github.com/sparknest-team/maple-design-mobile/commit/cedcb57bac21192f7b694c361d43bbb1bff83071) Thanks [@sparknest-team](https://github.com/sparknest-team)! - 修复 macOS 自带的 openrsync 不支持 `rsync -s`，导致文档部署脚本失败的问题。
+
+- [#106](https://github.com/sparknest-team/maple-design-mobile/pull/106) [`16523be`](https://github.com/sparknest-team/maple-design-mobile/commit/16523be83f4c33ab5aad8bf182536780c5fd67c8) Thanks [@sparknest-team](https://github.com/sparknest-team)! - 根目录的 `pnpm build:doc` 现在固定生成以 `/vue/` 为部署前缀的文档站。
+
+- [#101](https://github.com/sparknest-team/maple-design-mobile/pull/101) [`fdfa71a`](https://github.com/sparknest-team/maple-design-mobile/commit/fdfa71aa3ad1a1b8bc5501b7eed0e117a087fdda) Thanks [@sparknest-team](https://github.com/sparknest-team)! - 为每个 Maple Vue 发布版本生成中英文组件文档与 Vue 示例快照，支持通过官网 MCP（https://maple.show/vue/mcp）按版本查询；业务场景可按工作流检索。
+
+- [#111](https://github.com/sparknest-team/maple-design-mobile/pull/111) [`5046464`](https://github.com/sparknest-team/maple-design-mobile/commit/5046464d820484406e46ed87a10685304985992c) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Remove the SelectValue type export. Use SelectProps['modelValue'] for the selection value type.
+- Updated dependencies []:
+  - @maple-design/icons-vue@1.8.5
+  - @maple-design/shared-vue@1.8.5
+  - @maple-design/use-vue@1.8.5
+
 ## 1.8.4
 
 ### Patch Changes
