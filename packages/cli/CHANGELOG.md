@@ -1,5 +1,14 @@
 # @maple-design/cli-vue
 
+## 1.8.5
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @maple-design/resolver-vue@1.8.5
+  - @maple-design/shared-vue@1.8.5
+  - @maple-design/vite-plugins-vue@1.8.5
+
 ## 1.8.4
 
 ### Patch Changes
