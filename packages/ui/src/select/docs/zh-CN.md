@@ -145,6 +145,10 @@ inline 默认即选即提交；popup 单选默认即选即提交，多选或显�
 
 ### 复杂插槽组合
 
+选项分组使用 `{ isGroup: true, label, options }`。
+
+选项 `label` 是用于搜索的纯文本；自定义选项内容使用 `render` 或 `option` 插槽，自定义反显使用 `format-label` 或 `label` 插槽。以 value 而非 label 识别选项。选项的 `disabled` 禁止选择和删除，`tagProps` 可定制已选标签。 它支持 `style` 和 `onClose` 等监听；标签的显示和可移除状态由 Select 根据当前状态控制，关闭事件同时参与 Select 的移除流程。
+
 ```demo
 ../example/demos/slots-review.vue
 ```
@@ -348,23 +352,56 @@ scrollTo(0,0)／单轴0是合法坐标，不用真值判断；恢复零位置也
 | `empty-values` | 判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/zh-CN/guide/empty-values/) | `readonly unknown[]` | 继承 |
 | `empty-text` | 纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。 | `string` | `'-'` |
 
-### Select Events / Methods
+### Select Slots
 
-- `update:modelValue`、`change(value)`：提交时触发，编辑草稿不触发。
-- `update:open`、`open-change(open)`：请求改变展开状态。
-- `update:inputValue`、`input-value-change(text)`、`search(text)`：搜索状态。
-- `focus(event)`、`blur(event)`、`clear(event)`：原生字段事件；只有字段所有者通知 Form。
-- 方法：`focus()`、`blur()`。
+| 插槽 | 说明 | 参数 |
+| --- | --- | --- |
+| `default` | 放置 Option 或 Optgroup 子组件。 | — |
+| `header` | 菜单页头。 | — |
+| `footer` | 菜单页脚。 | — |
+| `trigger` | 自定义触发器。 | — |
+| `option` | 自定义候选项内容。 | `{ data }` |
+| `label` | 自定义单个已选标签。 | `{ data }` |
+| `selected` | 替换整个已选区域。 | — |
+| `prefix` | 字段前缀。 | — |
+| `suffix` | 字段后缀。 | — |
+| `clear-icon` | 清空按钮。调用 `clear(event?)` 清空选择。 | `{ clear }` |
+| `arrow-icon` | 下拉箭头。 | `{ focus, menuOpen }` |
+| `loading-icon` | 加载图标。 | — |
+| `search-icon` | 搜索图标。 | — |
+| `empty` | 无候选项时的内容。 | — |
+| `read` | 纯阅读模式的内容。 | `{ value, text }` |
 
-Select 还提供 `remove(value)`、`exceed-limit(value, event)`、`dropdown-scroll(event)`、`dropdown-reach-bottom(event)`。
+### Select Events
 
-### 插槽与选项数据
+| 事件 | 说明 | 参数 |
+| --- | --- | --- |
+| `update:model-value` | 请求更新绑定值。 | `value` |
+| `change` | 提交选中值时触发。编辑草稿时不触发。 | `value` |
+| `update:open` | 请求更新展开状态。 | `open: boolean` |
+| `open-change` | 通知展开状态变化。 | `open: boolean` |
+| `update:input-value` | 请求更新搜索文本。 | `text: string` |
+| `input-value-change` | 搜索文本变化时触发。 | `text: string` |
+| `search` | 用户搜索时触发。 | `text: string` |
+| `focus` | 字段获得焦点。 | `event: FocusEvent` |
+| `blur` | 字段失去焦点。 | `event: FocusEvent` |
+| `keydown` | 按键时触发，可调用 `preventDefault()` 阻止内置键盘操作。 | `event: KeyboardEvent` |
+| `clear` | 用户清空选择时触发。 | `event: Event` |
+| `load-error` | 加载选项失败。 | `error: unknown` |
+| `remove` | 移除已选项。 | `value` |
+| `exceed-limit` | 本次选择将超过多选上限。 | `value, event` |
+| `dropdown-scroll` | 菜单滚动。 | `event: Event` |
+| `dropdown-reach-bottom` | 菜单滚动到底部。 | `event: Event` |
 
-使用 `label({ data })` 自定义已选标签，`selected` 替换整个已选区域。还支持 `prefix`、`suffix`、`clear-icon({ clear })`、`arrow-icon`、`loading-icon`、`search-icon`、`empty`、`option({ data })`。
+### Select Methods
 
-选项 `label` 是用于搜索的纯文本；自定义选项内容使用 `render` 或 `option` 插槽，自定义反显使用 `format-label` 或 `label` 插槽。以 value 而非 label 识别选项。选项的 `disabled` 禁止选择和删除，`tagProps` 可定制已选标签。 它支持 `style` 和 `onClose` 等监听；标签的显示和可移除状态由 Select 根据当前状态控制，关闭事件同时参与 Select 的移除流程。
+| 方法 | 说明 | 参数 |
+| --- | --- | --- |
+| `focus` | 聚焦字段。 | — |
+| `blur` | 移出字段焦点。 | — |
+| `refresh` | 重新加载函数提供的选项，返回 `Promise<void>`。 | — |
 
-Select 还支持 `header`、`footer`、`trigger` 和默认插槽中的 `Option / Optgroup`。Option 属性为 `value`、`label`、`disabled`、`tagProps`、`index`；默认插槽提供 `selected`。分组数据为 `{ isGroup: true, label, options }`。所有编辑展示共用相同选项模型；read 插槽可自定义阅读内容。
+异步搜索时应在新请求开始时清除旧候选，并只采纳当前搜索词的最后一次响应。远程结果可配合 `loading`、`:filter-option="false"`、`show-extra-options="false"` 使用，避免将 ID 回显项当作搜索候选。popup 内方向键与 Enter 操作当前候选；确认模式通过底部按钮提交，单选即时模式选中即提交。确认模式校验失败保留草稿；确认期间锁定编辑和关闭，表单重置会关闭 popup 并中止提交。请求归属应在关闭和重置时失效，完整示例见 Form 的“各类字段统一展示”。
 
 ### Option Props
 
@@ -396,55 +433,6 @@ Select 还支持 `header`、`footer`、`trigger` 和默认插槽中的 `Option /
 | ------- | ---------------------- | ---- |
 | label   | 自定义分组标题         | -    |
 | default | 分组下的 Option 子组件 | -    |
-
-### Select Slots
-
-| 插槽         | 说明                     | 参数            |
-| ------------ | ------------------------ | --------------- |
-| default      | Option / Optgroup 子组件 | -               |
-| option       | 自定义选项内容           | { data }        |
-| label        | 自定义已选标签           | { data }        |
-| selected     | 替换整个已选区域         | -               |
-| header       | 菜单页头                 | -               |
-| footer       | 菜单页脚                 | -               |
-| trigger      | 自定义选择器触发器       | -               |
-| prefix       | 字段前缀                 | -               |
-| suffix       | 字段后缀                 | -               |
-| clear-icon   | 自定义清空操作           | { clear }       |
-| arrow-icon   | 下拉箭头                 | -               |
-| search-icon  | 搜索图标                 | -               |
-| loading-icon | 加载图标                 | -               |
-| empty        | 无选项内容               | -               |
-| read         | 阅读展示                 | { value, text } |
-
-### Select Events
-
-| 事件                  | 说明         | 参数         |
-| --------------------- | ------------ | ------------ |
-| update:model-value    | 更新绑定值   | value        |
-| change                | 提交选择     | value        |
-| update:open           | 请求展开状态 | open         |
-| open-change           | 展开状态改变 | open         |
-| update:input-value    | 更新搜索文本 | text         |
-| input-value-change    | 搜索文本改变 | text         |
-| search                | 搜索通知     | text         |
-| focus                 | 字段获得焦点 | event        |
-| blur                  | 字段失去焦点 | event        |
-| keydown               | 字段或编辑器搜索按键；`preventDefault()` 阻止内部键盘处理 | event: KeyboardEvent |
-| clear                 | 清空选择     | event        |
-| remove                | 移除已选项   | value        |
-| exceed-limit          | 超过多选上限 | value, event |
-| dropdown-scroll       | 菜单滚动     | event        |
-| dropdown-reach-bottom | 菜单滚到底部 | event        |
-
-### Select Methods
-
-| 方法  | 说明             | 参数 |
-| ----- | ---------------- | ---- |
-| focus | 聚焦实际字段     | -    |
-| blur  | 移出实际字段焦点 | -    |
-
-异步搜索时应在新请求开始时清除旧候选，并只采纳当前搜索词的最后一次响应。远程结果可配合 `loading`、`:filter-option="false"`、`show-extra-options="false"` 使用，避免将 ID 回显项当作搜索候选。popup 内方向键与 Enter 操作当前候选；确认模式通过底部按钮提交，单选即时模式选中即提交。确认模式校验失败保留草稿；确认期间锁定编辑和关闭，表单重置会关闭 popup 并中止提交。请求归属应在关闭和重置时失效，完整示例见 Form 的“各类字段统一展示”。
 
 ## Types
 

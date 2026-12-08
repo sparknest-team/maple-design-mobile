@@ -60,13 +60,24 @@ FieldDecorator 是 Input、Textarea、Select 与日期时间控件的展示外�
 | `blur-color` | `string` | 逐实例自定义未聚焦颜色；静态主题优先使用 token |
 | `cursor` | `string` | 自定义光标 |
 
-### FieldDecorator Slots / Events
+### FieldDecorator Slots
 
-`default` 放原生输入框、标签或展示内容；`prefix` / `suffix` 放附加内容；`clear-icon` 接收 `clear(event?)`，自定义按钮应调用它，清除不会冒泡打开选择面板。
+| 插槽 | 说明 | 参数 |
+| --- | --- | --- |
+| `default` | 输入控件、标签或展示内容。 | — |
+| `prefix` | 字段前缀。 | — |
+| `suffix` | 字段后缀。 | — |
+| `clear-icon` | 自定义按钮调用 `clear(event?)` 清空字段。 | `{ clear }` |
+| `loading-icon` | 替换默认加载模式下的图标。 | — |
+
+### FieldDecorator Events
+
+| 事件 | 说明 | 参数 |
+| --- | --- | --- |
+| `clear` | 请求清空字段值。 | `event` |
+| `mousedown` | 按下鼠标时触发，用于管理焦点。 | `event` |
 
 `loading-icon` 仅在 `loading=true` 且 `loading-mode=default` 时替换加载指示器的图标；`line` 模式不渲染图标。`fieldLoadingProps` 包含 `loading` 和 `loadingMode`；`fieldLoadingModes`、`FieldLoadingMode` 与 `FieldLoadingProps` 可从组件入口或根入口导入。
-
-`clear(event)` 通知消费者更新值；`mousedown(event)` 供消费者管理焦点。外壳不自行修改模型。
 
 样式语义统一使用 `--c-field-*` / `--mp-field-*`；声明集中在各自 `style/token.less`，实现不跨库共享。不要在消费者中重复绘制边框。
 

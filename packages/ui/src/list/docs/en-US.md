@@ -88,14 +88,35 @@ ListScrollbarProps supports type: 'track'|'embed', outerClass, outerStyle, hide,
 
 List handles display and an optional virtual viewport. Compose InfiniteScroll status/target behavior for pagination rather than duplicating its loading state machine inside List.
 
-### List Events / Methods
+### List Events
 
-- scroll(event: Event): one notification per real scroll event.
-- scrollIntoView({ index?, key?, align }): virtual-list positioning. index overrides key; align is top/bottom/auto. auto does nothing for a fully visible item, otherwise scrolls the minimum distance required. Invalid targets or nonvirtual mode do nothing.
+| Event | Description | Arguments |
+| --- | --- | --- |
+| `scroll` | one notification per real scroll event. | `event: Event` |
+
+### List Methods
+
+| Method | Description | Arguments |
+| --- | --- | --- |
+| `scrollIntoView` | virtual-list positioning. index overrides key; align is top/bottom/auto. auto does nothing for a fully visible item, otherwise scrolls the minimum distance required. Invalid targets or nonvirtual mode do nothing. | `{ index?, key?, align? }` |
 
 ### List Slots
 
-List slots: default (overrides data), item({ item, index }), header, footer, empty. Empty state appears only without a default slot/data and while not loading. ListItem prefix/default/suffix retain list-item semantics without managing buttons/business interactions.
+| Slot | Description | Arguments |
+| --- | --- | --- |
+| `default` | List content, taking precedence over data. | — |
+| `item` | Render a data item. | `{ item, index }` |
+| `header` | List header. | — |
+| `footer` | List footer. | — |
+| `empty` | Shown without default content or data while idle. | — |
+
+### ListItem Slots
+
+| Slot | Description | Arguments |
+| --- | --- | --- |
+| `prefix` | Item prefix. | — |
+| `default` | Item content. | — |
+| `suffix` | Item suffix. | — |
 
 ## Types
 

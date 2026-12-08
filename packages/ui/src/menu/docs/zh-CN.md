@@ -218,9 +218,19 @@
 | `ripple` | 是否显示点击波纹 | _boolean_ | `true` |
 | `highlight` | 视觉强调，不改变选中值 | _boolean_ | `false` |
 
-### MenuOption Events / Slots
+### MenuOption Events
 
-`click` 事件在未禁用时触发；`default`、`icon`、`suffix` 插槽统一接收 `{ option, active, level }`。`label` 渲染函数也接收同一对象。
+| 事件 | 说明 | 参数 |
+| --- | --- | --- |
+| `click` | 点击可用选项。 | `event: MouseEvent` |
+
+### MenuOption Slots
+
+| 插槽 | 说明 | 参数 |
+| --- | --- | --- |
+| `default` | 选项内容。 | `{ option, active, level }` |
+| `icon` | 选项图标。 | `{ option, active, level }` |
+| `suffix` | 选项后缀。 | `{ option, active, level }` |
 
 ## Types
 

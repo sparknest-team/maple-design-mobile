@@ -58,12 +58,20 @@ expand-trigger supports only click. Invalid values produce Vue prop validation w
 
 Providing `expand` makes the component request updates from its parent rather than changing controlled state. When omitted, internal state is used, initialized once by `default-expand`. Tooltip follows its own width and trigger defaults; display does not depend on measured overflow. Touch callers can include `click` in `tooltip.trigger` explicitly. External class/style/width apply directly to the text node.
 
-### Ellipsis Events / Slots
+### Ellipsis Events
 
-- `update:expand(expand: boolean)`: the new state requested by user interaction; external updates do not emit it.
-- `default`: body text.
-- `tooltip-content`: tooltip content. Without it, tooltip.content takes precedence, then body text; content is not concatenated twice.
-- Keyboard: expandable text supports Enter / Space; tooltip-enabled text is focusable with Tab. No public instance methods.
+| Event | Description | Arguments |
+| --- | --- | --- |
+| `update:expand` | the new state requested by user interaction; external updates do not emit it. | `expand: boolean` |
+
+### Ellipsis Slots
+
+| Slot | Description | Arguments |
+| --- | --- | --- |
+| `default` | body text. | — |
+| `tooltip-content` | tooltip content. Without it, tooltip.content takes precedence, then body text; content is not concatenated twice. | — |
+
+expandable text supports Enter / Space; tooltip-enabled text is focusable with Tab. No public instance methods.
 
 ## Types
 

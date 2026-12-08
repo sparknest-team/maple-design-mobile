@@ -129,8 +129,11 @@ duration 应为有限非负数；负数、NaN、Infinity 等非法值不调度�
 
 ### Message Slots
 
-`default`、`icon`、`action`。
-
+| 插槽 | 说明 | 参数 |
+| --- | --- | --- |
+| `default` | 消息正文。 | — |
+| `icon` | 消息图标。 | — |
+| `action` | 消息操作。 | — |
 
 Card 展开时，传送到浮层容器的 Message 保持原有位置，操作按钮可用，直至退场结束。独立消息水平居中，消息队列使用 `--mp-message-margin` 控制条目间距。
 
