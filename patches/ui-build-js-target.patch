@@ -1,7 +1,7 @@
 diff --git a/src/index.mjs b/src/index.mjs
 --- a/src/index.mjs
 +++ b/src/index.mjs
-@@ -357,7 +357,7 @@
+@@ -356,7 +356,7 @@
      logLevel: 'warn',
      plugins: vitePlugins(config),
      build: {
@@ -10,7 +10,7 @@ diff --git a/src/index.mjs b/src/index.mjs
        cssTarget: [...browserTargets],
        copyPublicDir: false,
        emptyOutDir: false,
-@@ -423,14 +423,14 @@
+@@ -422,14 +422,14 @@
      logLevel: 'warn',
      plugins: vitePlugins(config),
      build: {
