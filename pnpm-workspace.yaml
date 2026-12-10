@@ -48,5 +48,5 @@ packageExtensions:
       '@babel/types': 7.29.14
 
 patchedDependencies:
-  '@sparknest/ui-build-vue@1.8.2': patches/ui-build-js-target.patch
+  '@sparknest/ui-build-vue@1.10.0': patches/ui-build-js-target.patch
   '@vuepress/bundler-vite@2.0.0-rc.32': patches/vuepress-bundler-vite-main-entry.patch
