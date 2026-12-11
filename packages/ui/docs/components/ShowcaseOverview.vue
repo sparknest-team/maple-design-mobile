@@ -2,7 +2,9 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { docPath } from '../site/doc-path.mjs'
-import catalog from './component-catalog.json'
+import { useComponentCatalog } from './use-component-catalog'
+
+const { catalog } = useComponentCatalog()
 
 const route = useRoute()
 const mobile = true
