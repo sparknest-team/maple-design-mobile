@@ -5,8 +5,8 @@ import { tmpdir } from 'node:os'
 import { extname, resolve, sep } from 'node:path'
 import { after, before, describe, it } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { navigateWithDiagnostics } from '@sparknest/vuepress-plugins-vue/quality/browser/navigation.mjs'
-import { copyProductionSnapshot } from '@sparknest/vuepress-plugins-vue/quality/browser/snapshot.mjs'
+import { navigateWithDiagnostics } from '@sparknest/ui-doc-preview-vue/quality/browser/navigation.mjs'
+import { copyProductionSnapshot } from '@sparknest/ui-doc-preview-vue/quality/browser/snapshot.mjs'
 import { chromium, devices } from 'playwright'
 
 const root = fileURLToPath(new URL('../../', import.meta.url))

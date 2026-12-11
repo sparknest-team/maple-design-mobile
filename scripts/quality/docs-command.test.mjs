@@ -8,25 +8,23 @@ import { fileURLToPath } from 'node:url'
 
 const cli = fileURLToPath(new URL('../../packages/cli/bin/cli.mjs', import.meta.url))
 
-test('documentation commands dispatch only to the project VuePress installation', async () => {
-  const cwd = await mkdtemp(join(tmpdir(), 'maple-vuepress-'))
+test('documentation commands dispatch only to the project Vite installation', async () => {
+  const cwd = await mkdtemp(join(tmpdir(), 'maple-vite-docs-'))
   const run = (...args) => spawnSync(process.execPath, [cli, ...args], { cwd, encoding: 'utf8' })
   try {
-    assert.match(run('build').stderr, /docs\/\.vuepress\/config/)
+    assert.match(run('build').stderr, /vite\.docs\.config/)
     assert.match(run('dev', '--draft').stderr, /unknown option/)
-    const docs = join(cwd, 'docs/.vuepress')
-    const vuepress = join(cwd, 'node_modules/vuepress')
-    await mkdir(docs, { recursive: true })
-    await mkdir(vuepress, { recursive: true })
-    await writeFile(join(docs, 'config.ts'), 'export default {}')
-    await writeFile(join(vuepress, 'package.json'), JSON.stringify({ exports: { './bin': './bin.cjs' } }))
-    await writeFile(join(vuepress, 'bin.cjs'), 'console.log(JSON.stringify(process.argv.slice(2)))')
+    const vitePkg = join(cwd, 'node_modules/vite/bin')
+    await mkdir(vitePkg, { recursive: true })
+    await writeFile(join(cwd, 'vite.docs.config.mts'), 'export default {}')
+    await writeFile(join(cwd, 'node_modules/vite/package.json'), JSON.stringify({ name: 'vite' }))
+    await writeFile(join(vitePkg, 'vite.js'), 'console.log(JSON.stringify(process.argv.slice(2)))')
     for (const [args, expected] of [
       [
         ['dev', '--force'],
-        ['dev', 'docs', '--clean-cache'],
+        ['--config', 'vite.docs.config.mts', '--force'],
       ],
-      [['build'], ['build', 'docs', '--dest', join(await realpath(cwd), 'site')]],
+      [['build'], ['build', '--config', 'vite.docs.config.mts', '--outDir', join(await realpath(cwd), 'site')]],
     ]) {
       const result = run(...args)
       assert.equal(result.status, 0, result.stderr)

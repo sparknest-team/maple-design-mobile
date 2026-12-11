@@ -13,6 +13,3 @@ es
 umd
 coverage
 highlight
-
-docs/.vuepress/.temp*/
-docs/.vuepress/.cache*/

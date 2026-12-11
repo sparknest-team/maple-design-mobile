@@ -59,7 +59,7 @@
     "typecheck": "tsc --runExternalCode --noEmit -p tsconfig.contract.json"
   },
   "devDependencies": {
-    "@sparknest/ui-build-vue": "^1.10.0",
+    "@sparknest/ui-build-vue": "^1.11.0",
     "@sparknest/ui-icons-vue": "^1.10.0",
     "@vitejs/plugin-vue": "catalog:",
     "@vue/content-mapper": "4.0.0-alpha.0",

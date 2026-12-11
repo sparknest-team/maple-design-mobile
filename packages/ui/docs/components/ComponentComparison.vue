@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
-import { docPath } from '../.vuepress/doc-path.mjs'
+import { docPath } from '../site/doc-path.mjs'
 import catalog from './component-catalog.json'
 
 const route = useRoute()
