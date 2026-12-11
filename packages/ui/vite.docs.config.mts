@@ -10,8 +10,7 @@ import {
   getMapleConfig,
   getSectionMenu,
 } from '@maple-design/cli-vue/docs'
-import { mapleDemoMarkdown } from '@maple-design/vite-plugins-vue'
-import { vueMarkdownDocs } from '@sparknest/ui-doc-preview-vue/vite'
+import { expandGroupedDemoMarkdown, vueMarkdownDocs } from '@sparknest/ui-doc-preview-vue/vite'
 import previewPackage from '@sparknest/ui-doc-preview-vue/package.json' with { type: 'json' }
 import uiPackage from './package.json' with { type: 'json' }
 import sharedPackage from '../shared/package.json' with { type: 'json' }
@@ -125,6 +124,17 @@ export default defineConfig({
   },
   build: {
     outDir: 'site',
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'vendor-vue', test: /node_modules\/(?:vue|@vue|vue-router)\// },
+            { name: 'vendor-docs-shell', test: /@sparknest\/ui-doc-preview-vue/ },
+            { name: 'vendor-highlight', test: /node_modules\/(?:shiki|highlight\.js|prismjs)\// },
+          ],
+        },
+      },
+    },
   },
   plugins: [
     ...getDocumentationPlugins(),
@@ -156,6 +166,7 @@ export default defineConfig({
       pagePatterns: ['*.zh-CN.md', '*.en-US.md', '../src/*/docs/*.md'],
       ignorePatterns: ['site/**'],
       base,
+      siteTitle: 'Maple Design Mobile',
       resolvePage(filePath, raw) {
         const match =
           /\/src\/([^/]+)\/docs\/(zh-CN|en-US)\.md$/.exec(filePath) ??
@@ -175,7 +186,7 @@ export default defineConfig({
         return {
           path: docPath(lang, id),
           lang,
-          content: !documentationRedirect(raw) ? mapleDemoMarkdown(raw, filePath) : raw,
+          content: !documentationRedirect(raw) ? expandGroupedDemoMarkdown(raw, filePath) : raw,
         }
       },
       extraPages: () =>

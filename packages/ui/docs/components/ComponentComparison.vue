@@ -2,27 +2,32 @@
 import { computed, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { docPath } from '../site/doc-path.mjs'
-import catalog from './component-catalog.json'
+import { useComponentCatalog, type CatalogComponent, type CatalogExample } from './use-component-catalog'
 
+const { catalog } = useComponentCatalog()
 const route = useRoute()
 const english = computed(() => route.path.startsWith('/en-US/'))
-type Example = { source: string; title: string; anchor: string; enTitle?: string; enAnchor?: string }
-const visibleDemos = (examples: Example[]) => english.value
-  ? examples.flatMap(example => example.enTitle && example.enAnchor ? [{ ...example, title: example.enTitle, anchor: example.enAnchor }] : [])
-  : examples
+const visibleDemos = (examples: CatalogExample[]) =>
+  english.value
+    ? examples.flatMap((example) =>
+        example.enTitle && example.enAnchor
+          ? [{ ...example, title: example.enTitle, anchor: example.enAnchor }]
+          : [],
+      )
+    : examples
 const query = ref('')
 const group = ref('all')
 const library = ref('all')
 const limit = ref(12)
 const view = ref('all')
-const rowsFor = (component: (typeof catalog.components)[number]) =>
+const rowsFor = (component: CatalogComponent) =>
   component.featurePoints.filter(
     (point) =>
       (view.value !== 'supplement' || point.status !== 'demo') &&
       (library.value === 'all' || point.evidence.some((source) => source.library === library.value)),
   )
 const increments = computed(() =>
-  catalog.improvements.filter(
+  catalog.value.improvements.filter(
     (item) =>
       (group.value === 'all' || item.group === group.value) &&
       (library.value === 'all' || item.evidence.some((source) => source.library === library.value)),
@@ -35,7 +40,7 @@ const localeLink = (url: string) => {
 }
 const filtered = computed(() => {
   const term = query.value.trim().toLocaleLowerCase()
-  return catalog.components.filter(
+  return catalog.value.components.filter(
     (component) =>
       (group.value === 'all' || component.group === group.value) &&
       (view.value !== 'supplement' || rowsFor(component).length > 0) &&
