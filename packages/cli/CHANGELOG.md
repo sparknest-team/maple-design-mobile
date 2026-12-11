@@ -1,5 +1,14 @@
 # @maple-design/cli-vue
 
+## 1.9.1
+
+### Patch Changes
+
+- Updated dependencies [[`d7cd30d`](https://github.com/sparknest-team/maple-design-mobile/commit/d7cd30d1eafb8df8bf6e3c41f0770aac7dd80f35), [`99782e2`](https://github.com/sparknest-team/maple-design-mobile/commit/99782e2ad0f57c39ef3dd614eb4ec83c745ab6c5)]:
+  - @maple-design/vite-plugins-vue@1.9.1
+  - @maple-design/resolver-vue@1.9.1
+  - @maple-design/shared-vue@1.9.1
+
 ## 1.9.0
 
 ### Minor Changes
