@@ -105,7 +105,7 @@
     "@maple-design/touch-emulator-vue": "workspace:*",
     "@maple-design/vite-plugins-vue": "workspace:*",
     "@mdit-vue/shared": "^4.0.0",
-    "@sparknest/ui-doc-preview-vue": "^1.12.0",
+    "@sparknest/ui-doc-preview-vue": "^1.13.0",
     "@types/node": "catalog:",
     "@vitejs/plugin-vue": "catalog:",
     "@vitest/coverage-istanbul": "catalog:",
