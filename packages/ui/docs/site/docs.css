@@ -1,0 +1,63 @@
+/* Keep Maple primary accents and scrollbar tokens synced inside ThemeProvider */
+html:root,
+.ds-shell {
+  --vp-c-accent: var(--mp-color-primary);
+  --vp-c-accent-bg: var(--mp-color-primary);
+  --vp-c-accent-hover: rgb(var(--mp-primary-5));
+  --vp-c-accent-soft: rgba(var(--mp-primary-6), 0.15);
+  --site-accent: var(--mp-color-primary);
+  --site-bg: var(--vp-c-bg, var(--mp-sys-color-background-default, #ffffff));
+  --site-panel: var(--mp-sys-color-background-subtle, #f7f8fa);
+  --site-text: var(--vp-c-text, var(--mp-sys-color-text-primary, #1d2129));
+  --site-muted: var(--mp-sys-color-text-secondary, #6b7280);
+  --site-line: var(--mp-sys-color-border-default, #e5e7eb);
+  --mp-doc-scroll-thumb: var(--mp-sys-color-border-default);
+  --mp-doc-scroll-thumb-active: var(--mp-color-border-3);
+}
+
+body {
+  margin: 0;
+  font-size: 14px;
+  scrollbar-color: var(--mp-doc-scroll-thumb) transparent;
+}
+
+.maple-mobile-preview .ds-shell {
+  min-height: 100vh;
+}
+
+.vmi-previewer {
+  --c-border: var(--mp-sys-color-border-default);
+}
+
+.maple-site-doc > :is(p, ul, ol, table) code:not(pre code),
+.ds-md-doc > :is(p, ul, ol, table) code:not(pre code),
+.ds-md-doc .token-reference-table > table code {
+  color: var(--vp-c-accent);
+  background: transparent;
+  font-size: 0.85em;
+}
+
+.maple-site-doc > table,
+.ds-md-doc > table,
+.ds-md-doc .token-reference-table > table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+}
+
+.maple-site-doc > table :is(th, td),
+.ds-md-doc > table :is(th, td),
+.ds-md-doc .token-reference-table > table :is(th, td) {
+  padding: 0.6em 1em;
+  border: 1px solid var(--mp-sys-color-border-strong, var(--site-line));
+}
+
+@media (max-width: 719px) {
+  .maple-site-doc > table,
+  .ds-md-doc > table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}

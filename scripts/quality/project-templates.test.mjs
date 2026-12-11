@@ -94,8 +94,8 @@ test('real compiled CLI honors --locale and writes a standalone package with the
     ),
   )
   assert.ok(existsSync(resolve(folder, 'example-ui-vue/src/locale')))
-  assert.equal(pkg.scripts.dev, 'vuepress dev docs')
-  assert.equal(pkg.scripts.build, 'vuepress build docs --dest site')
+  assert.equal(pkg.scripts.dev, 'vite --config vite.docs.config.mjs')
+  assert.equal(pkg.scripts.build, 'vite build --config vite.docs.config.mjs --outDir site')
   const project = resolve(folder, 'example-ui-vue')
   for (const locale of ['zh-CN', 'en-US']) {
     const markdown = readFileSync(resolve(project, 'src/button/docs', locale + '.md'), 'utf8')

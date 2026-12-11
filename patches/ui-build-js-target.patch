@@ -1,27 +1,24 @@
-diff --git a/src/index.mjs b/src/index.mjs
---- a/src/index.mjs
-+++ b/src/index.mjs
-@@ -356,7 +356,7 @@
+diff --git a/src/core/bundler.mjs b/src/core/bundler.mjs
+--- a/src/core/bundler.mjs
++++ b/src/core/bundler.mjs
+@@ -14,7 +14,7 @@ export async function buildModules(config, entries, format, outDir, extension, p
      logLevel: 'warn',
-     plugins: vitePlugins(config),
+     plugins,
      build: {
 -      target: [...browserTargets],
 +      target: config.jsTarget ?? [...browserTargets],
        cssTarget: [...browserTargets],
        copyPublicDir: false,
        emptyOutDir: false,
-@@ -422,14 +422,14 @@
+@@ -45,11 +45,11 @@ export async function buildBundle(config, format, outDir, fileName, plugins) {
      logLevel: 'warn',
-     plugins: vitePlugins(config),
+     plugins,
      build: {
 -      target: [...browserTargets],
 +      target: config.jsTarget ?? [...browserTargets],
        cssTarget: [...browserTargets],
        copyPublicDir: false,
        emptyOutDir: false,
-       // vite 8 (rolldown) dropped esbuild from its own dependencies; naming the
-       // `'esbuild'` minifier requires installing esbuild separately. `true` selects
-       // the bundler's default minifier (oxc on vite 8).
 -      minify: format === 'cjs',
 +      minify: format === 'cjs' || (format === 'umd' && config.minifyUmd === true),
        outDir,

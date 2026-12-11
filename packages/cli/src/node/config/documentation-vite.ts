@@ -55,7 +55,7 @@ export function getDocumentationViteOptions({ alias = {} }: MapleConfig) {
       extensions: VITE_RESOLVE_EXTENSIONS,
 
       alias: [
-        { find: '@sparknest/ui-doc-preview-vue', replacement: uiDocPreviewEntry },
+        { find: /^@sparknest\/ui-doc-preview-vue$/, replacement: uiDocPreviewEntry },
         ...Object.entries(resolveAlias).map(([find, replacement]) => ({ find, replacement })),
         ...getWorkspaceSourceAliases(SRC_DIR),
         { find: '@config', replacement: SITE_CONFIG },

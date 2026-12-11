@@ -1,6 +1,6 @@
 export { defineConfig } from './config/maple.config.js'
 export * from './release/index.js'
-export { dev, build } from './commands/vuepress.js'
+export { dev, build } from './commands/docs.js'
 export * from './commands/compile.js'
 export * from './commands/gen.js'
 export * from './commands/test.js'

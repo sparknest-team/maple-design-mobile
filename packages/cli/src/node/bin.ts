@@ -11,7 +11,7 @@ program
   .option('-f --force', 'Force dep pre-optimization regardless of whether deps have changed')
   .description('Run maple development environment')
   .action(async (options) => {
-    const { dev } = await import('./commands/vuepress.js')
+    const { dev } = await import('./commands/docs.js')
 
     return dev(options)
   })
@@ -20,7 +20,7 @@ program
   .command('build')
   .description('Build maple site for production')
   .action(async () => {
-    const { build } = await import('./commands/vuepress.js')
+    const { build } = await import('./commands/docs.js')
 
     return build()
   })
