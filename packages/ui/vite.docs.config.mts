@@ -20,7 +20,9 @@ import iconPackage from '../icons/package.json' with { type: 'json' }
 import { docPath } from './docs/site/doc-path.mjs'
 import { prepareMapleDocs } from './scripts/prepare-docs.mjs'
 
-if (process.argv.includes('build')) prepareMapleDocs('site')
+if (process.argv.includes('build')) {
+  prepareMapleDocs('site')
+}
 
 const maple = await getMapleConfig(true)
 const docsVite = getDocumentationViteOptions(maple)
@@ -130,14 +132,18 @@ export default defineConfig({
       name: 'maple:code-demo-theme',
       enforce: 'pre',
       resolveId(id, importer) {
-        if (importer?.startsWith('\0maple-themed:')) return
+        if (importer?.startsWith('\0maple-themed:')) {
+          return
+        }
         if (['basic-usage', 'word-wrap'].some((name) => id === resolve('src/code/example/demos', name + '.vue'))) {
           return '\0maple-themed:' + id
         }
       },
       load(id) {
         const prefix = '\0maple-themed:'
-        if (!id.startsWith(prefix)) return
+        if (!id.startsWith(prefix)) {
+          return
+        }
         return [
           'import Demo from ' + JSON.stringify(id.slice(prefix.length)),
           'import { themedCodeDemo } from ' + JSON.stringify(resolve('docs/site/ThemedCodeDemo.ts')),
