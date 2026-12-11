@@ -1,5 +1,15 @@
 # @maple-design/ui-vue
 
+## 1.9.0
+
+### Patch Changes
+
+- [#116](https://github.com/sparknest-team/maple-design-mobile/pull/116) [`100d1fb`](https://github.com/sparknest-team/maple-design-mobile/commit/100d1fb14aea6b123a03396138e530f70c80bc5e) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Migrate Maple Vue documentation site and CLI templates off VuePress to native Vite powered by `@sparknest/ui-doc-preview-vue@1.11.0`.
+- Updated dependencies []:
+  - @maple-design/icons-vue@1.9.0
+  - @maple-design/shared-vue@1.9.0
+  - @maple-design/use-vue@1.9.0
+
 ## 1.8.6
 
 ### Patch Changes
