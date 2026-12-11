@@ -58,7 +58,7 @@
     "@vue/content-mapper": "4.0.0-alpha.0",
     "@vitejs/plugin-vue": "6.0.11",
     "@vitejs/plugin-vue-jsx": "5.1.6",
-    "@sparknest/ui-doc-preview-vue": "^1.11.0",
+    "@sparknest/ui-doc-preview-vue": "^1.12.0",
     "sass-embedded": "^1.108.2",
     "less": "^4.9.1",
     "vite": "8.3.8",

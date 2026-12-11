@@ -27,8 +27,6 @@ catalog:
 
 overrides:
   # 全仓强制统一到 catalog 的 TypeScript 7.1.0-beta，不允许任何旧版本残留。
-  # vuepress 文档链对 typescript 是可选 peer，pnpm 会从历史 lock 里挑旧实例挂上，
-  # 导致锁文件里长期游荡一份 TS6；这里一律收敛到 catalog，不留例外。
   typescript: 'catalog:'
   # @sparknest/* 四个包全部改用 npm 正式版，vendor 本地候选包已清空。
   array-includes: npm:@nolyfill/array-includes@latest
@@ -46,6 +44,3 @@ packageExtensions:
   '@vue/compiler-sfc@3.2.47 || 3.3.13 || 3.4.38 || 3.5.46':
     dependencies:
       '@babel/types': 7.29.14
-
-patchedDependencies:
-  '@sparknest/ui-build-vue@1.11.0': patches/ui-build-js-target.patch

@@ -9,7 +9,7 @@ import {
   useDocsDirection,
 } from '@sparknest/ui-doc-preview-vue'
 import { currentStyleVars, currentThemePreset } from '@maple-design/cli-vue/docs/theme'
-import { pages } from 'virtual:docs-site'
+import { pages, searchIndexUrl } from 'virtual:docs-site'
 import { iframeLoaders } from 'virtual:docs-iframes'
 import ThemeProvider from '../../src/theme-provider'
 import Landing from './Landing.vue'
@@ -63,15 +63,6 @@ const activeSidebar = computed(() => {
   return matched ? table[matched] : []
 })
 
-const searchDocs = computed(() =>
-  pages.map((p) => ({
-    path: p.path,
-    title: p.title,
-    lang: p.lang,
-    excerpt: (p.searchText ?? '').slice(0, 120),
-  })),
-)
-
 const mobileFrameUrl = computed(() => {
   const cleanBase = baseUrl.endsWith('/') ? baseUrl.slice(0, -1) : baseUrl
   return cleanBase + route.fullPath
@@ -100,7 +91,7 @@ watch(
       :home-path="`/${lang}/`"
       :navbar="activeNavbar"
       :sidebar="activeSidebar"
-      :search-docs="searchDocs"
+      :search-index-url="searchIndexUrl"
       :hide-sidebar="isLanding"
       :hide-toc="isLanding"
     >

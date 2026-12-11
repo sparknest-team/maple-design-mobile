@@ -10,7 +10,7 @@ import {
   getMapleConfig,
   getSectionMenu,
 } from '@maple-design/cli-vue/docs'
-import { vuepressDemoMarkdown } from '@maple-design/vite-plugins-vue'
+import { mapleDemoMarkdown } from '@maple-design/vite-plugins-vue'
 import { vueMarkdownDocs } from '@sparknest/ui-doc-preview-vue/vite'
 import previewPackage from '@sparknest/ui-doc-preview-vue/package.json' with { type: 'json' }
 import uiPackage from './package.json' with { type: 'json' }
@@ -175,7 +175,7 @@ export default defineConfig({
         return {
           path: docPath(lang, id),
           lang,
-          content: !documentationRedirect(raw) ? vuepressDemoMarkdown(raw, filePath) : raw,
+          content: !documentationRedirect(raw) ? mapleDemoMarkdown(raw, filePath) : raw,
         }
       },
       extraPages: () =>
