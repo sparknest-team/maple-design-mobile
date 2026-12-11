@@ -160,6 +160,10 @@
   &:not(&--disabled):not(&--loading):active > .mp-hover-overlay {
     opacity: var(--mp-internal-button-state-opacity-active);
   }
+  &:not(&--disabled):not(&--loading):focus-visible {
+    outline: var(--mp-button-focus-ring-width) solid var(--mp-button-focus-color);
+    outline-offset: var(--mp-button-focus-ring-offset);
+  }
   &&--disabled {
     color: var(--mp-button-disabled-text-color);
     background-color: var(--mp-button-disabled-color);
