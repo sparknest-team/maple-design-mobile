@@ -1,6 +1,6 @@
 {
   "name": "@maple-design/icons-vue",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "description": "Tree-shakable SVG icon components for Maple",
   "repository": {
     "type": "git",

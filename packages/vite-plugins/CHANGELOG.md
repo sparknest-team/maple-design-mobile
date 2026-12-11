@@ -1,5 +1,25 @@
 # @maple-design/vite-plugins-vue
 
+## 1.9.1
+
+### Patch Changes
+
+- [#118](https://github.com/sparknest-team/maple-design-mobile/pull/118) [`d7cd30d`](https://github.com/sparknest-team/maple-design-mobile/commit/d7cd30d1eafb8df8bf6e3c41f0770aac7dd80f35) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Upgrade `@sparknest/*-vue` tooling to `1.12.0`:
+
+  - Remove `patches/ui-build-js-target.patch` and `patchedDependencies` now that `jsTarget` and `minifyUmd` are built into `@sparknest/ui-build-vue`.
+  - Switch docs search in `DocsShell` to lazy `searchIndexUrl` (`/__docs-search.json`), trimming the docs entry bundle.
+  - Export `mapleDemoMarkdown` (retaining `vuepressDemoMarkdown` as deprecated alias) and use it in `vite.docs.config.mts`.
+
+- [#120](https://github.com/sparknest-team/maple-design-mobile/pull/120) [`99782e2`](https://github.com/sparknest-team/maple-design-mobile/commit/99782e2ad0f57c39ef3dd614eb4ec83c745ab6c5) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Optimize Maple Vue documentation site architecture:
+
+  - Upgrade `@sparknest/*-vue` to `^1.13.0` to enable built-in SSG route pre-rendering (`<title>`, `<meta name="description">`, and semantic pre-rendered Markdown HTML per route).
+  - Replace `@maple-design/vite-plugins-vue`'s `mapleDemoMarkdown` / `vuepressDemoMarkdown` bridge layer with native `expandGroupedDemoMarkdown` from `@sparknest/ui-doc-preview-vue/vite` and remove the obsolete bridge exports.
+  - Load `component-catalog.json` lazily as a static hashed JSON asset (`?url` + `fetch`) instead of bundling 2.0 MB JSON into JS chunks.
+  - Configure Rolldown `codeSplitting` vendor groups (`vendor-vue`, `vendor-docs-shell`, `vendor-highlight`) for better caching and smaller entry chunks.
+
+- Updated dependencies []:
+  - @maple-design/shared-vue@1.9.1
+
 ## 1.9.0
 
 ### Patch Changes
