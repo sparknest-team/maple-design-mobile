@@ -454,9 +454,9 @@ export function markdown(options: MarkdownOptions): Plugin {
   }
 }
 
-// Normalize Maple's authored demo references for Cedar's VuePress renderer.
+// Normalize Maple's authored demo references for the native Vite Markdown docs renderer.
 // Keep page and phone renderers on the same demo discovery and locale rules.
-export function vuepressDemoMarkdown(source: string, id: string) {
+export function mapleDemoMarkdown(source: string, id: string) {
   const expanded = expandDemoFiles(source, id)
   const withDemos = expanded.source.replace(
     /MAPLE_DOC_DEMO_(\d+)/g,
@@ -469,3 +469,6 @@ export function vuepressDemoMarkdown(source: string, id: string) {
     ).join('\n\n'),
   )
 }
+
+/** @deprecated Use `mapleDemoMarkdown` instead. */
+export const vuepressDemoMarkdown = mapleDemoMarkdown
