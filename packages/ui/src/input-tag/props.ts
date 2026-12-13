@@ -1,8 +1,8 @@
 import type { PropType } from 'vue'
 import { fieldPresentationProps } from '../_components/field-presentation/props'
 import type { OptionsLoader } from '../_hooks/use-option-request'
-import type { ComponentSize } from '../_utils/constant'
-import { componentSizes } from '../_utils/constant'
+import type { ComponentSize, SemanticStatus } from '../_utils/constant'
+import { componentSizes, semanticStatuses } from '../_utils/constant'
 import type { CompatiblePublicProps as ExtractPublicPropTypes } from '../_utils/public-props'
 import { fieldLoadingProps } from '../field-decorator/props'
 import { emptyValueProp } from '../utils/empty-value'
@@ -108,6 +108,10 @@ export const inputTagProps = {
     type: String as PropType<'filled' | 'outline' | 'standard'>,
     default: undefined,
     validator: (value: string) => ['filled', 'outline', 'standard'].includes(value),
+  },
+  status: {
+    type: String as PropType<SemanticStatus>,
+    validator: (value: SemanticStatus) => semanticStatuses.includes(value),
   },
   /**
    * @zh 最多展示的标签个数，`0` 表示不限制

@@ -21,6 +21,16 @@ FieldDecorator 是 Input、Textarea、Select 与日期时间控件的展示外�
 ../example/demos/control-sizes.vue
 ```
 
+## 外观与状态
+
+### 外观配置对比
+
+选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。
+
+```demo
+../example/demos/appearance-lab.vue
+```
+
 ## 加载与等待
 
 ### 共享字段加载
@@ -48,16 +58,13 @@ FieldDecorator 是 Input、Textarea、Select 与日期时间控件的展示外�
 | `placeholder` | `string` | 浮动标签文本 |
 | `hint` | `boolean` | `false` |
 | `hint-center` | `boolean` | `true`；多行控件设为 false |
-| `line` | `boolean` | `true`，是否显示边框或底线 |
 | `focused` | `boolean` | 消费者传入焦点状态 |
 | `composing` | `boolean` | 输入法组合期间保持标签浮起 |
 | `disabled` | `boolean` | 消费者合并 Form / Group 后传入的禁用状态 |
 | `readonly` | `boolean` | 消费者合并 Form / Group 后传入的只读状态 |
 | `error` | `boolean` | 消费者合并 Form / Group 后传入的错误状态 |
+| `status` | `SemanticStatus` | `undefined`。语义色彩状态；控制外框、底线、填充与聚焦光环色 |
 | `clearable` | `boolean` | `false`，是否允许清除 |
-| `text-color` | `string` | 逐实例自定义文字颜色；静态主题优先使用 token |
-| `focus-color` | `string` | 逐实例自定义聚焦颜色；静态主题优先使用 token |
-| `blur-color` | `string` | 逐实例自定义未聚焦颜色；静态主题优先使用 token |
 | `cursor` | `string` | 自定义光标 |
 
 ### FieldDecorator Slots
@@ -111,7 +118,7 @@ outline 变体通过边框、filled 通过背景、standard 通过底线反馈�
 | --- | --- | --- |
 | `--mp-field-blur-color` | `var(--mp-sys-color-content-tertiary)` | `border-bottom`, `color` |
 | `--mp-field-border-radius` | `var(--mp-sys-radius-md)` | `border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius` |
-| `--mp-field-border-width` | `1px` | `border`, `border-bottom`, `margin-inline-start`, `min-height`, `outline`, `outline-offset`, `padding-inline-start` |
+| `--mp-field-border-width` | `1px` | `border`, `border-bottom`, `margin-inline-start`, `min-height`, `padding-inline-start` |
 | `--mp-field-caret-color` | `currentColor` | `caret-color` |
 | `--mp-field-clear-icon-color` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-field-clear-icon-size` | `var(--mp-field-icon-size)` | `font-size` |
@@ -123,7 +130,7 @@ outline 变体通过边框、filled 通过背景、standard 通过底线反馈�
 | `--mp-field-control-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-field-control-text-color-disabled` | `var(--mp-sys-color-content-disabled)` | `-webkit-text-fill-color`, `color` |
 | `--mp-field-error-color` | `var(--mp-sys-color-status-danger)` | `border-bottom-color`, `border-color`, `color` |
-| `--mp-field-focus-color` | `var(--mp-sys-color-action-primary)` | `border-bottom-color`, `color`, `outline` |
+| `--mp-field-focus-color` | `var(--mp-sys-color-action-primary)` | `border-bottom-color`, `color` |
 | `--mp-field-hint-duration` | `0.2s` | `transition` |
 | `--mp-field-hint-scale` | `0.75` | `font-size`, `top`, `transform` |
 | `--mp-field-hint-space` | `4px` | `padding`, `padding-inline-start` |
@@ -145,6 +152,20 @@ outline 变体通过边框、filled 通过背景、standard 通过底线反馈�
 | `--mp-field-size-xl-height` | `64px` | `flex`, `height`, `min-height` |
 | `--mp-field-size-xs-font-size` | `12px` | `font-size` |
 | `--mp-field-size-xs-height` | `32px` | `flex`, `height`, `min-height` |
+| `--mp-field-status-danger-background` | `var(--mp-field-variant-filled-background-error)` | `background` |
+| `--mp-field-status-danger-color` | `var(--mp-sys-color-status-danger)` | `border-bottom-color`, `border-color`, `color` |
+| `--mp-field-status-info-background` | `color-mix(in srgb, var(--mp-field-status-info-color) 12%, var(--mp-field-variant-filled-background))` | `background` |
+| `--mp-field-status-info-color` | `var(--mp-sys-color-status-info)` | `background`, `border-bottom-color`, `border-color`, `color` |
+| `--mp-field-status-primary-background` | `color-mix(in srgb, var(--mp-field-status-primary-color) 12%, var(--mp-field-variant-filled-background))` | `background` |
+| `--mp-field-status-primary-color` | `var(--mp-sys-color-action-primary)` | `background`, `border-bottom-color`, `border-color`, `color` |
+| `--mp-field-status-secondary-background` | `color-mix(in srgb, var(--mp-field-status-secondary-color) 10%, var(--mp-field-variant-filled-background))` | `background` |
+| `--mp-field-status-secondary-color` | `var(--mp-sys-color-content-secondary)` | `background`, `border-bottom-color`, `border-color`, `color` |
+| `--mp-field-status-success-background` | `color-mix(in srgb, var(--mp-field-status-success-color) 12%, var(--mp-field-variant-filled-background))` | `background` |
+| `--mp-field-status-success-color` | `var(--mp-sys-color-status-success)` | `background`, `border-bottom-color`, `border-color`, `color` |
+| `--mp-field-status-tertiary-background` | `color-mix(in srgb, var(--mp-field-status-tertiary-color) 10%, var(--mp-field-variant-filled-background))` | `background` |
+| `--mp-field-status-tertiary-color` | `var(--mp-sys-color-content-tertiary)` | `background`, `border-bottom-color`, `border-color`, `color` |
+| `--mp-field-status-warning-background` | `color-mix(in srgb, var(--mp-field-status-warning-color) 12%, var(--mp-field-variant-filled-background))` | `background` |
+| `--mp-field-status-warning-color` | `var(--mp-sys-color-status-warning)` | `background`, `border-bottom-color`, `border-color`, `color` |
 | `--mp-field-suffix-text-color` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-field-variant-filled-background` | `var(--mp-sys-color-surface-muted)` | `background` |
 | `--mp-field-variant-filled-background-disabled` | `var(--mp-color-fill-2)` | `background` |
@@ -177,6 +198,7 @@ outline 变体通过边框、filled 通过背景、standard 通过底线反馈�
 显式行内样式及直接写入同一 CSS 属性的 Props 优先于样式表默认值。Teleport 后，普通 CSS 变量按实际挂载位置继承；使用 ThemeProvider 时，请遵循其局部主题与弹层配置规则。局部定制请直接覆盖组件变量；仅修改后代的 system 变量不会重新计算从根继承的组件别名。内部变量不属于公共 API。
 
 <!-- component-css-variables:end -->
+
 
 ### 错误与禁用边框
 

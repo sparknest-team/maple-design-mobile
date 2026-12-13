@@ -22,7 +22,7 @@ const choices = computed(() =>
     <mp-form
       :model="model"
       layout="horizontal"
-      label-align="left"
+      label-align="start"
       :auto-label-width="mode === 'auto'"
       :label-col-flex="mode === 'fixed' ? '6rem' : undefined"
       :label-col-props="mode === 'columns' ? { span: 6, xs: 24, sm: 6 } : undefined"

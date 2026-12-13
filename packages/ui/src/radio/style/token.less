@@ -12,6 +12,39 @@
   --mp-radio-label-gap: 0;
   --mp-radio-group-gap: 0;
   --mp-radio-animation-duration: var(--mp-sys-motion-duration-standard);
+
+  --mp-radio-status-default-color: var(--mp-color-black);
+  --mp-radio-status-default-bg-color: var(--mp-radio-status-default-color);
+  --mp-radio-status-default-text-color: var(--mp-sys-color-content-on-dark);
+  --mp-radio-status-primary-color: var(--mp-sys-color-action-primary);
+  --mp-radio-status-primary-bg-color: var(--mp-radio-status-primary-color);
+  --mp-radio-status-primary-text-color: var(--mp-sys-color-content-on-dark);
+  --mp-radio-status-secondary-color: rgb(var(--mp-gray-7));
+  --mp-radio-status-secondary-bg-color: var(--mp-radio-status-secondary-color);
+  --mp-radio-status-secondary-text-color: var(--mp-sys-color-content-on-dark);
+  --mp-radio-status-tertiary-color: rgb(var(--mp-gray-6));
+  --mp-radio-status-tertiary-bg-color: var(--mp-radio-status-tertiary-color);
+  --mp-radio-status-tertiary-text-color: var(--mp-sys-color-content-on-dark);
+  --mp-radio-status-info-color: var(--mp-sys-color-status-info);
+  --mp-radio-status-info-bg-color: var(--mp-radio-status-info-color);
+  --mp-radio-status-info-text-color: var(--mp-sys-color-content-on-dark);
+  --mp-radio-status-success-color: var(--mp-sys-color-status-success);
+  --mp-radio-status-success-bg-color: var(--mp-radio-status-success-color);
+  --mp-radio-status-success-text-color: var(--mp-sys-color-content-on-dark);
+  --mp-radio-status-warning-color: var(--mp-sys-color-status-warning);
+  --mp-radio-status-warning-bg-color: var(--mp-radio-status-warning-color);
+  --mp-radio-status-warning-text-color: var(--mp-sys-color-content-on-dark);
+  --mp-radio-status-danger-color: var(--mp-sys-color-status-danger);
+  --mp-radio-status-danger-bg-color: var(--mp-radio-status-danger-color);
+  --mp-radio-status-danger-text-color: var(--mp-sys-color-content-on-dark);
+}
+
+:root[maple-theme='dark'] {
+  --mp-radio-status-default-color: rgb(var(--mp-gray-9));
+  --mp-radio-status-default-text-color: var(--mp-sys-color-content-on-bright);
+  --mp-radio-status-secondary-color: rgb(var(--mp-gray-4));
+  --mp-radio-status-tertiary-color: rgb(var(--mp-gray-2));
+  --mp-radio-status-tertiary-text-color: var(--mp-sys-color-content-primary);
 }
 
 @import './radio-button-token.less';

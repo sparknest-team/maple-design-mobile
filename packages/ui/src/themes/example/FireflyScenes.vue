@@ -57,7 +57,7 @@ const contact = ref('')
       为紫色辅助。切换整张卡片背景对照文字与描边按钮；黄色文字适合深色背景。
     </p>
     <mp-form-item layout="vertical" size="sm" label="卡片背景">
-      <mp-radio-group v-model="background" aria-label="卡片背景" :options="backgrounds" variant="button" size="sm" />
+      <mp-radio-group v-model="background" aria-label="卡片背景" :options="backgrounds" variant="enclosed" size="sm" />
     </mp-form-item>
     <mp-theme-provider :style-vars="cardVars" class="firefly-button-scenes__panel" :data-surface="background">
       <div v-for="role in roles" :key="role.status" class="firefly-button-scenes__family">

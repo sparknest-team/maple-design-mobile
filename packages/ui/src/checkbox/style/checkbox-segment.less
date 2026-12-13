@@ -1,0 +1,329 @@
+.mp-checkbox-group--segment {
+  --mp-internal-checkbox-segment-current-radius: var(--mp-internal-checkbox-segment-radius);
+  --mp-internal-checkbox-segment-item-radius: ~'min(var(--mp-internal-checkbox-segment-current-radius), max(2px, calc(var(--mp-internal-checkbox-segment-current-radius) - var(--mp-internal-checkbox-segment-gap))))';
+  --mp-internal-checkbox-segment-item-height: calc(
+    var(--mp-internal-checkbox-segment-height) - var(--mp-internal-checkbox-segment-gap) * 2
+  );
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  &.mp-checkbox-group--vertical {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  &.mp-checkbox-group--block {
+    display: flex;
+    width: 100%;
+    &.mp-checkbox-group--horizontal .mp-checkbox--segment {
+      flex: 1;
+    }
+  }
+  &.mp-checkbox-group--variant-capsule {
+    --mp-internal-checkbox-segment-current-radius: var(--mp-internal-checkbox-segment-capsule-radius);
+    --mp-internal-checkbox-segment-item-radius: var(--mp-internal-checkbox-segment-capsule-radius);
+  }
+  gap: var(--mp-internal-checkbox-segment-gap);
+  padding: var(--mp-internal-checkbox-segment-gap);
+  background: var(--mp-internal-checkbox-segment-group-bg);
+  border-radius: var(--mp-internal-checkbox-segment-current-radius);
+}
+
+.mp-checkbox-segment-size(@size, @padding, @gap) {
+  .mp-checkbox-group--size-@{size},
+  .mp-checkbox--segment.mp-checkbox--size-@{size},
+  .mp-checkbox--variant-outline.mp-checkbox--size-@{size} {
+    --mp-internal-checkbox-segment-height: var(~'--mp-sys-control-height-@{size}');
+    --mp-internal-checkbox-segment-font-size: var(~'--mp-sys-font-size-@{size}');
+    --mp-internal-checkbox-segment-padding: @padding;
+    --mp-internal-checkbox-segment-gap: @gap;
+  }
+}
+.mp-checkbox-segment-size(xs, var(--mp-sys-space-4), var(--mp-sys-space-1));
+.mp-checkbox-segment-size(sm, var(--mp-sys-space-5), var(--mp-sys-space-1));
+.mp-checkbox-segment-size(md, var(--mp-sys-space-6), 3px);
+.mp-checkbox-segment-size(lg, var(--mp-sys-space-7), 3px);
+.mp-checkbox-segment-size(xl, var(--mp-sys-space-8), 3px);
+
+.mp-checkbox--segment {
+  background: var(--mp-internal-checkbox-segment-group-bg);
+}
+
+.mp-checkbox-group--segment .mp-checkbox--segment {
+  background: transparent;
+}
+
+.mp-checkbox--segment,
+.mp-checkbox-group--segment .mp-checkbox--segment {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: var(--mp-internal-checkbox-segment-item-height, var(--mp-internal-checkbox-segment-height));
+  min-width: calc(
+    var(--mp-internal-checkbox-segment-item-height, var(--mp-internal-checkbox-segment-height)) *
+      var(--mp-internal-checkbox-segment-min-width-ratio)
+  );
+  margin: 0;
+  padding: 0;
+  transform: none;
+  color: var(--mp-checkbox-label-text-color);
+  font-size: var(--mp-internal-checkbox-segment-font-size);
+  line-height: 1.2;
+  border-radius: var(--mp-internal-checkbox-segment-item-radius, var(--mp-internal-checkbox-segment-radius));
+  cursor: pointer;
+
+  &.mp-checkbox--variant-capsule {
+    border-radius: var(--mp-internal-checkbox-segment-capsule-radius);
+  }
+
+  .mp-checkbox__button-label {
+    display: block;
+    padding-block: var(--mp-sys-space-1);
+    padding-inline: var(--mp-internal-checkbox-segment-padding);
+    text-align: center;
+  }
+  &:not(.mp-checkbox--disabled):not(.mp-checkbox--checked):not(.mp-checkbox--indeterminate):hover {
+    background: var(--mp-internal-checkbox-segment-hover);
+  }
+  &.mp-checkbox--checked,
+  &.mp-checkbox--indeterminate {
+    color: var(--mp-checkbox-label-text-color);
+    font-weight: var(--mp-internal-checkbox-segment-active-weight);
+    background: var(--mp-internal-checkbox-segment-bg);
+  }
+  .status(@status) {
+    &.mp-checkbox--status-@{status}.mp-checkbox--checked:not(.mp-checkbox--error):not(.mp-checkbox--disabled),
+    &.mp-checkbox--status-@{status}.mp-checkbox--indeterminate:not(.mp-checkbox--error):not(.mp-checkbox--disabled) {
+      color: var(~'--mp-checkbox-status-@{status}-text-color');
+      background: var(--mp-internal-checkbox-instance-checked-color, var(~'--mp-checkbox-status-@{status}-color'));
+    }
+  }
+  .status(default);
+  .status(primary);
+  .status(secondary);
+  .status(tertiary);
+  .status(info);
+  .status(success);
+  .status(warning);
+  .status(danger);
+  &.mp-checkbox--error:not(.mp-checkbox--disabled) {
+    box-shadow: inset 0 0 0 var(--mp-internal-checkbox-focus-width) var(--mp-checkbox-control-color-error);
+  }
+  &.mp-checkbox--disabled {
+    color: var(--mp-checkbox-label-text-color-disabled);
+    cursor: not-allowed;
+  }
+}
+
+.mp-checkbox-group--variant-outline {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  background: transparent;
+
+  &.mp-checkbox-group--vertical {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  &.mp-checkbox-group--block {
+    display: flex;
+    width: 100%;
+    &.mp-checkbox-group--horizontal .mp-checkbox--variant-outline {
+      flex: 1;
+    }
+  }
+
+  &.mp-checkbox-group--horizontal {
+    > .mp-checkbox--variant-outline {
+      border-radius: 0;
+    }
+    &:dir(ltr) > .mp-checkbox--variant-outline:first-child,
+    &:dir(rtl) > .mp-checkbox--variant-outline:last-child {
+      border-top-left-radius: var(--mp-internal-checkbox-outline-radius);
+      border-bottom-left-radius: var(--mp-internal-checkbox-outline-radius);
+    }
+    &:dir(ltr) > .mp-checkbox--variant-outline:last-child,
+    &:dir(rtl) > .mp-checkbox--variant-outline:first-child {
+      border-top-right-radius: var(--mp-internal-checkbox-outline-radius);
+      border-bottom-right-radius: var(--mp-internal-checkbox-outline-radius);
+    }
+    > .mp-checkbox--variant-outline:only-child {
+      border-radius: var(--mp-internal-checkbox-outline-radius);
+    }
+    > .mp-checkbox--variant-outline + .mp-checkbox--variant-outline {
+      margin-inline-start: calc(-1 * var(--mp-internal-checkbox-outline-border-width));
+    }
+    > .mp-checkbox--variant-outline:not(.mp-checkbox--disabled) + .mp-checkbox--variant-outline > .mp-checkbox__border {
+      border-inline-start-color: transparent;
+    }
+  }
+
+  &.mp-checkbox-group--vertical {
+    > .mp-checkbox--variant-outline {
+      border-radius: 0;
+    }
+    > .mp-checkbox--variant-outline:first-child {
+      border-start-start-radius: var(--mp-internal-checkbox-outline-radius);
+      border-start-end-radius: var(--mp-internal-checkbox-outline-radius);
+    }
+    > .mp-checkbox--variant-outline:last-child {
+      border-end-start-radius: var(--mp-internal-checkbox-outline-radius);
+      border-end-end-radius: var(--mp-internal-checkbox-outline-radius);
+    }
+    > .mp-checkbox--variant-outline:only-child {
+      border-radius: var(--mp-internal-checkbox-outline-radius);
+    }
+    > .mp-checkbox--variant-outline + .mp-checkbox--variant-outline {
+      margin-block-start: calc(-1 * var(--mp-internal-checkbox-outline-border-width));
+    }
+    > .mp-checkbox--variant-outline:not(.mp-checkbox--disabled) + .mp-checkbox--variant-outline > .mp-checkbox__border {
+      border-block-start-color: transparent;
+    }
+  }
+}
+
+.mp-checkbox--variant-outline {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: var(--mp-internal-checkbox-segment-height);
+  min-width: calc(var(--mp-internal-checkbox-segment-height) * var(--mp-internal-checkbox-segment-min-width-ratio));
+  margin: 0;
+  padding: 0;
+  background: var(--mp-internal-checkbox-outline-bg);
+  color: var(--mp-checkbox-label-text-color);
+  font-size: var(--mp-internal-checkbox-segment-font-size);
+  line-height: 1.2;
+  border-radius: var(--mp-internal-checkbox-outline-radius);
+  cursor: pointer;
+
+  .mp-checkbox__button-label {
+    display: block;
+    padding-block: var(--mp-sys-space-1);
+    padding-inline: var(--mp-internal-checkbox-segment-padding);
+    text-align: center;
+  }
+
+  .mp-checkbox__border,
+  .mp-checkbox__border-state {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    border: var(--mp-internal-checkbox-outline-border-width) solid transparent;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .mp-checkbox__border {
+    border-color: var(
+      --mp-internal-checkbox-instance-unchecked-color,
+      var(--mp-internal-checkbox-outline-border-color)
+    );
+  }
+
+  .mp-checkbox__border-state {
+    opacity: 0;
+    transition:
+      opacity var(--mp-checkbox-animation-duration),
+      border-color var(--mp-checkbox-animation-duration),
+      box-shadow var(--mp-checkbox-animation-duration);
+  }
+
+  &.mp-checkbox--checked,
+  &.mp-checkbox--indeterminate {
+    z-index: 2;
+    color: var(--mp-checkbox-label-text-color);
+    font-weight: var(--mp-internal-checkbox-segment-active-weight);
+    background: var(--mp-internal-checkbox-outline-checked-bg);
+    > .mp-checkbox__border-state {
+      opacity: 1;
+      border-color: var(
+        --mp-internal-checkbox-instance-checked-color,
+        var(--mp-internal-checkbox-outline-border-color-checked)
+      );
+    }
+  }
+
+  .outline-status(@status) {
+    &.mp-checkbox--status-@{status}.mp-checkbox--checked:not(.mp-checkbox--error):not(.mp-checkbox--disabled),
+    &.mp-checkbox--status-@{status}.mp-checkbox--indeterminate:not(.mp-checkbox--error):not(.mp-checkbox--disabled) {
+      color: var(--mp-checkbox-label-text-color);
+      background: color-mix(
+        in srgb,
+        var(--mp-internal-checkbox-instance-checked-color, var(~'--mp-checkbox-status-@{status}-color')) 14%,
+        transparent
+      );
+      > .mp-checkbox__border-state {
+        opacity: 1;
+        border-color: var(--mp-internal-checkbox-instance-checked-color, var(~'--mp-checkbox-status-@{status}-color'));
+      }
+    }
+  }
+  .outline-status(default);
+  .outline-status(primary);
+  .outline-status(secondary);
+  .outline-status(tertiary);
+  .outline-status(info);
+  .outline-status(success);
+  .outline-status(warning);
+  .outline-status(danger);
+
+  &.mp-checkbox--error:not(.mp-checkbox--disabled) {
+    z-index: 3;
+    > .mp-checkbox__border-state {
+      opacity: 1;
+      border-color: var(--mp-checkbox-control-color-error);
+    }
+  }
+
+  &:has(> .mp-checkbox__input:focus-visible):not(.mp-checkbox--disabled) {
+    z-index: 5;
+    > .mp-checkbox__border-state {
+      opacity: 1;
+      border-color: var(
+        --mp-internal-checkbox-instance-checked-color,
+        var(--mp-internal-checkbox-outline-border-color-checked)
+      );
+      box-shadow: 0 0 0 var(--mp-internal-checkbox-focus-width)
+        color-mix(in srgb, var(--mp-sys-color-action-primary) 24%, transparent);
+    }
+  }
+
+  &.mp-checkbox--disabled {
+    z-index: 0;
+    color: var(--mp-checkbox-label-text-color-disabled);
+    cursor: not-allowed;
+    > .mp-checkbox__border {
+      border-color: var(--mp-internal-checkbox-outline-border-color-disabled);
+    }
+    > .mp-checkbox__border-state {
+      opacity: 0;
+    }
+    &.mp-checkbox--checked,
+    &.mp-checkbox--indeterminate {
+      background: var(--mp-sys-color-surface-muted);
+      > .mp-checkbox__border {
+        border-color: var(--mp-internal-checkbox-outline-border-color);
+      }
+    }
+  }
+}
+
+@media (hover: hover) {
+  .mp-checkbox--variant-outline:not(.mp-checkbox--disabled):not(.mp-checkbox--readonly):hover {
+    z-index: 4;
+    > .mp-checkbox__border-state {
+      opacity: 1;
+      border-color: var(
+        --mp-internal-checkbox-instance-checked-color,
+        var(--mp-internal-checkbox-outline-border-color-hover)
+      );
+    }
+  }
+}

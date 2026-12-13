@@ -38,7 +38,7 @@ const indicatorSize = computed(() => {
         n(`--status-${states.status}`),
         n(`--variant-${states.variant}`),
         [block, n('--block')],
-        [round, n('--round')],
+        [states.shape !== 'default', n(`--shape-${states.shape}`)],
         [states.stacked, n('--stacked')],
         [$slots.icon && !$slots.default, n('--icon-only')],
         [states.variant === 'default', states.elevation],
@@ -87,5 +87,7 @@ const indicatorSize = computed(() => {
       ><slot
     /></span>
     <BaseHoverOverlay :hovering="!blocked && hovering" />
+    <span :class="n('border')" aria-hidden="true" />
+    <span :class="n('border-state')" aria-hidden="true" />
   </component>
 </template>

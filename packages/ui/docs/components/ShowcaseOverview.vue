@@ -391,7 +391,7 @@ function restart() {
   min-height: 32px;
 }
 .showcase-hub input[type='checkbox'] {
-  accent-color: var(--mp-color-primary);
+  accent-color: var(--site-accent, var(--mp-color-primary));
   width: 18px;
   height: 18px;
 }
@@ -418,7 +418,7 @@ function restart() {
   margin: 6px 0 0;
 }
 .showcase-hub :is(a, button, input):focus-visible {
-  outline: 2px solid var(--mp-color-primary);
+  outline: 2px solid var(--site-accent, var(--mp-color-primary));
   outline-offset: 3px;
 }
 @media (max-width: 720px) {

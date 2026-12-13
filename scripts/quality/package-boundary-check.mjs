@@ -74,9 +74,7 @@ function validateFrameworkReference(value, where) {
 }
 function excluded(root, folder) {
   const path = relative(root, folder).replaceAll('\\', '/')
-  return (
-    /^(?:release|audits\/evidence)(?:\/|$)/.test(path) || /^packages\/(?:ui|ui-playground)\/site(?:\/|$)/.test(path)
-  )
+  return /^(?:release|audits\/evidence)(?:\/|$)/.test(path) || /^packages\/ui\/site(?:\/|$)/.test(path)
 }
 function filesIn(root, visit) {
   function walk(folder) {
@@ -220,7 +218,6 @@ export function auditPackages(root) {
     rootManifest.name === '@maple-design/workspace-vue'
       ? {
           'packages/cli/template/generators/base/package.json': 'maple-library-template-vue',
-          'packages/ui-playground/src/download/template/package.json': 'maple-playground-demo-vue',
         }
       : {}
   const manifests = []
@@ -234,7 +231,8 @@ export function auditPackages(root) {
   const workspaceNames = new Set(manifests.filter(({ label }) => isWorkspace(label)).map(({ pkg }) => pkg.name))
   for (const { file, label, pkg } of manifests) {
     const workspace = isWorkspace(label)
-    const privateMcpService = label === 'scripts/mcp/package.json' && pkg.name === '@maple-design/local-mcp-vue' && pkg.private === true
+    const privateMcpService =
+      label === 'scripts/mcp/package.json' && pkg.name === '@maple-design/local-mcp-vue' && pkg.private === true
     if (!workspace && !privateMcpService && !(label in templates)) {
       throw new Error(`Unclassified package.json: ${label}; internal source modules must not contain package manifests`)
     }
@@ -252,15 +250,9 @@ export function auditPackages(root) {
     if (label in templates && pkg.name !== templates[label]) {
       throw new Error(`Template name mismatch: ${label}: expected ${templates[label]}`)
     }
-    if (label === 'packages/ui-playground/src/download/template/package.json' && pkg.private !== true) {
-      throw new Error(`${label}: application template must be private`)
-    }
     for (const field of dependencyFields) {
       for (const [name, specifier] of Object.entries(pkg[field] ?? {})) {
-        if (
-          label in templates &&
-          (specifier.startsWith('catalog:') || (label.includes('ui-playground/') && specifier.startsWith('workspace:')))
-        ) {
+        if (label in templates && specifier.startsWith('catalog:')) {
           throw new Error(`${label}: project template leaks a local dependency ${name}: ${specifier}`)
         }
         const alias = /^npm:(@[^/]+\/[^@/]+|[^@/]+)(?:@|$)/.exec(specifier)?.[1]

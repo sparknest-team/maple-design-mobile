@@ -21,6 +21,7 @@ export const verificationCodeProps = {
     validator: (value: string) => ['digit', 'text', 'alphanumeric'].includes(value),
   },
   /** 输入外观 */ variant: inputProps.variant,
+  /** 语义状态，继承表单 */ status: inputProps.status,
   /** 五档尺寸，继承表单 */ size: inputProps.size,
   /** 禁用，继承表单 */ disabled: inputProps.disabled,
   /** 只读，继承表单 */ readonly: inputProps.readonly,
@@ -39,8 +40,5 @@ export const verificationCodeProps = {
   /** 格间分隔符 */ separator: Function as PropType<VerificationCodeSeparator>,
   /** 字符格式化，false 拒绝 */ formatter: Function as PropType<VerificationCodeFormatter>,
   /** 无障碍组名 */ ariaLabel: String,
-  /** 实例文字颜色 */ textColor: inputProps.textColor,
-  /** 实例聚焦颜色 */ focusColor: inputProps.focusColor,
-  /** 实例失焦颜色 */ blurColor: inputProps.blurColor,
 }
 export type VerificationCodeProps = ExtractPublicPropTypes<typeof verificationCodeProps>

@@ -2,35 +2,49 @@
   "fields": [
     {
       "name": "model-value",
-      "description": "受控值；range 使用二元组",
-      "type": "SliderValue",
+      "description": "受控数值或范围二元组；null 为显式空值。",
+      "type": "SliderValue / null",
       "defaultValue": "undefined",
       "kind": "scenario"
     },
     {
       "name": "default-value",
-      "description": "非受控初始值",
+      "description": "非受控初始值；范围模型按升序二元组归一化。",
       "type": "SliderValue",
       "defaultValue": "0",
       "kind": "scenario"
     },
     {
+      "name": "min",
+      "description": "有限最小边界，支持十进制与科学计数法数字字符串。",
+      "type": "number / string",
+      "defaultValue": "0",
+      "kind": "scalar"
+    },
+    {
+      "name": "max",
+      "description": "有限最大边界；不大于 min 时不可交互。",
+      "type": "number / string",
+      "defaultValue": "100",
+      "kind": "scalar"
+    },
+    {
       "name": "step",
-      "description": "正有限步长，非法值回退1，按min对齐；max端点可达",
-      "type": "number | string",
+      "description": "正有限步长，以 min 对齐；非法值回退 1。",
+      "type": "number / string",
       "defaultValue": "1",
       "kind": "scalar"
     },
     {
       "name": "range",
-      "description": "两个固定低/高端，不可交叉；初始倒序自动排序",
+      "description": "双拇指范围，端点保持有序且不能交叉。",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
     },
     {
       "name": "orientation",
-      "description": "整体朝向，垂直需要父容器提供高度",
+      "description": "轨道朝向；非法枚举在开发期提示。",
       "type": "\"horizontal\" | \"vertical\"",
       "defaultValue": "'horizontal'",
       "kind": "enum",
@@ -41,53 +55,145 @@
       "initial": "horizontal"
     },
     {
+      "name": "disabled",
+      "description": "禁用交互，省略时继承表单。",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "readonly",
+      "description": "只读保留焦点和提示，禁止改变数值。",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "error",
+      "description": "错误外观，省略时继承表单。",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "status",
+      "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "default",
+        "primary",
+        "secondary",
+        "tertiary",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "initial": "default"
+    },
+    {
+      "name": "marks",
+      "description": "范围内位置的文字标记。",
+      "type": "Record<number, string>",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
       "name": "show-ticks",
-      "description": "按step显示刻度，过密时省略，最多1000个",
+      "description": "显示步长刻度，最多 1000 个。",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
     },
     {
-      "name": "marks",
-      "description": "有限范围内位置到文本的映射",
-      "type": "Record<number,string>",
-      "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
       "name": "show-input",
-      "description": "显示InputNumber；Enter或失焦提交，使用同一归一化规则",
+      "description": "显示附带 InputNumber；范围模式显示两个。滑块的 aria-describedby 也用于数字输入，并与表单错误说明合并。显式 aria-description 会透传给滑块及数字输入；浏览器优先使用可解析的 aria-describedby，两者不一定合并。",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
     },
     {
       "name": "show-tooltip",
-      "description": "true悬浮/聚焦/拖动显示；false隐藏；always常驻",
-      "type": "boolean | 'always'",
+      "description": "true 在悬浮、聚焦、拖动时显示；false 隐藏；always 常驻。",
+      "type": "boolean / 'always'",
       "defaultValue": "true",
       "kind": "scenario"
     },
     {
       "name": "format-tooltip",
-      "description": "提示与aria-valuetext格式化",
-      "type": "(value:number)=>string|number",
+      "description": "格式化提示及 aria-valuetext，不改变模型。",
+      "type": "SliderTooltipFormatter",
       "defaultValue": "undefined",
       "kind": "scenario"
     },
     {
       "name": "aria-label",
-      "description": "可访问名称；范围可分别传入两个名称",
-      "type": "string | [string,string]",
+      "description": "单拇指名称或范围两个拇指的名称。",
+      "type": "string / [string, string]",
       "defaultValue": "undefined",
       "kind": "scenario"
     },
     {
+      "name": "active-color",
+      "description": "已选轨道颜色。",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string",
+      "initial": "#5268cc"
+    },
+    {
+      "name": "track-color",
+      "description": "背景轨道颜色。",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string",
+      "initial": "#5268cc"
+    },
+    {
+      "name": "thumb-color",
+      "description": "拇指颜色。",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string",
+      "initial": "#5268cc"
+    },
+    {
+      "name": "label-color",
+      "description": "提示背景颜色。",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string",
+      "initial": "#5268cc"
+    },
+    {
+      "name": "label-text-color",
+      "description": "提示文字颜色。",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string",
+      "initial": "#5268cc"
+    },
+    {
+      "name": "track-height",
+      "description": "轨道厚度，数字为 px；非法长度保留主题默认。",
+      "type": "number / string",
+      "defaultValue": "undefined",
+      "kind": "scalar"
+    },
+    {
+      "name": "thumb-size",
+      "description": "拇指直径，数字为 px；非法长度保留主题默认。",
+      "type": "number / string",
+      "defaultValue": "undefined",
+      "kind": "scalar"
+    },
+    {
       "name": "edit-mode",
+      "description": "字段编辑入口，省略时继承表单，否则 direct。",
       "type": "'direct' | 'popup'",
       "defaultValue": "undefined",
-      "description": "字段编辑方式，字段 > FormItem > Form 继承；默认 direct。",
       "kind": "enum",
       "options": [
         "direct",
@@ -97,128 +203,67 @@
     },
     {
       "name": "read-pretty",
+      "description": "统一纯阅读状态，独立于只读和禁用。",
       "type": "boolean",
       "defaultValue": "undefined",
-      "description": "纯阅读展示；字段 > FormItem > Form 继承，显式 false 覆盖父级。",
       "kind": "boolean"
     },
     {
       "name": "before-commit",
+      "description": "延迟确认协议 ({ value, previousValue }, done, { signal })；布尔、Promise 或 done 完成，同步 undefined 等待 done。",
       "type": "BeforeFieldCommit",
       "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "open",
+      "description": "受控延迟编辑层状态。",
       "type": "boolean",
       "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
       "kind": "boolean"
     },
     {
       "name": "default-open",
+      "description": "非受控延迟编辑层初始状态。",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "源码公开属性 / Public source prop",
       "kind": "boolean"
     },
     {
       "name": "popup-container",
-      "type": "string | HTMLElement | false",
+      "description": "延迟编辑层挂载目标：选择器、HTMLElement 或 false。",
+      "type": "PopupContainer",
       "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
       "kind": "json",
       "initial": "\"body\""
     },
     {
-      "name": "min",
-      "type": "string | number",
-      "defaultValue": "0",
-      "description": "最小值",
-      "kind": "scalar"
-    },
-    {
-      "name": "max",
-      "type": "string | number",
-      "defaultValue": "100",
-      "description": "最大值，max <= min 时不可交互",
-      "kind": "scalar"
-    },
-    {
-      "name": "disabled",
+      "name": "clearable",
+      "description": "延迟编辑层提供清空操作；不为内联滑块增加清除按钮。",
       "type": "boolean",
-      "defaultValue": "undefined",
-      "description": "未传时继承表单禁用状态",
+      "defaultValue": "false",
       "kind": "boolean"
     },
     {
-      "name": "readonly",
-      "type": "boolean",
+      "name": "empty-value",
+      "description": "清空提交覆盖值，可显式返回 null。",
+      "type": "SliderProps['emptyValue']",
       "defaultValue": "undefined",
-      "description": "未传时继承表单只读状态",
-      "kind": "boolean"
+      "kind": "scenario"
     },
     {
-      "name": "error",
-      "type": "boolean",
+      "name": "empty-values",
+      "description": "空值识别策略，按字段、FormItem、Form 继承。",
+      "type": "readonly unknown[]。[空值规则](/zh-CN/guide/empty-values/)",
       "defaultValue": "undefined",
-      "description": "未传时继承表单错误状态",
-      "kind": "boolean"
+      "kind": "scenario"
     },
     {
-      "name": "active-color",
+      "name": "empty-text",
+      "description": "默认纯阅读空文案，继承后缺省为短横线。",
       "type": "string",
       "defaultValue": "undefined",
-      "description": "已选轨道颜色",
-      "kind": "string",
-      "initial": "#5268cc"
-    },
-    {
-      "name": "track-color",
-      "type": "string",
-      "defaultValue": "undefined",
-      "description": "背景轨道颜色",
-      "kind": "string",
-      "initial": "#5268cc"
-    },
-    {
-      "name": "thumb-color",
-      "type": "string",
-      "defaultValue": "undefined",
-      "description": "拇指颜色",
-      "kind": "string",
-      "initial": "#5268cc"
-    },
-    {
-      "name": "label-color",
-      "type": "string",
-      "defaultValue": "undefined",
-      "description": "提示背景颜色",
-      "kind": "string",
-      "initial": "#5268cc"
-    },
-    {
-      "name": "label-text-color",
-      "type": "string",
-      "defaultValue": "undefined",
-      "description": "提示文字颜色",
-      "kind": "string",
-      "initial": "#5268cc"
-    },
-    {
-      "name": "track-height",
-      "type": "string | number",
-      "defaultValue": "undefined",
-      "description": "轨道厚度，数字为 px",
-      "kind": "scalar"
-    },
-    {
-      "name": "thumb-size",
-      "type": "string | number",
-      "defaultValue": "undefined",
-      "description": "拇指直径，数字为 px",
-      "kind": "scalar"
+      "kind": "string"
     }
   ],
   "events": [
@@ -256,6 +301,7 @@
       "demos": [
         "controlled-range.vue",
         "range.vue",
+        "thumb-label-comparison.en-US.vue",
         "thumb-label-comparison.vue",
         "touch-and-labels.vue",
         "vertical.vue"
@@ -272,7 +318,11 @@
       "name": "aria-label",
       "kind": "prop",
       "demos": [
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
         "controlled-range.vue",
+        "interaction-session.en-US.vue",
+        "interaction-session.vue",
         "keyboard-input.vue",
         "touch-and-labels.vue",
         "vertical.vue"
@@ -282,9 +332,45 @@
       "name": "before-commit",
       "kind": "prop",
       "demos": []
+    },
+    {
+      "name": "empty-value",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "empty-values",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "button",
+      "kind": "slot",
+      "demos": [
+        "interaction-session.en-US.vue",
+        "interaction-session.vue",
+        "thumb-label-comparison.en-US.vue",
+        "thumb-label-comparison.vue",
+        "touch-and-labels.vue"
+      ]
+    },
+    {
+      "name": "read",
+      "kind": "slot",
+      "demos": [
+        "controlled-range.vue",
+        "interaction-session.en-US.vue",
+        "interaction-session.vue",
+        "state-lab.vue"
+      ]
     }
   ],
-  "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": []
+  "slotNames": [
+    "button",
+    "read"
+  ],
+  "slotDefaults": {
+    "button": false,
+    "read": false
+  }
 }

@@ -54,7 +54,7 @@ after(async () => {
     await rm(directory, { recursive: true, force: true })
   }
 })
-for (const brand of ['alps', 'firefly']) {
+for (const brand of ['firefly']) {
   for (const mode of ['light', 'dark']) {
     test(
       brand + ' ' + mode + ' booking preview loads from production docs through the resolver',
@@ -81,17 +81,19 @@ for (const brand of ['alps', 'firefly']) {
           await name.waitFor()
           assert.equal(
             await name.evaluate((el) => getComputedStyle(el.closest('.mp-field-decorator')).borderRadius),
-            brand === 'alps' ? '0px' : '24px',
+            '24px',
           )
           assert.equal(await name.getAttribute('autocomplete'), 'off')
-          for (const active of [brand === 'alps' ? 'firefly' : 'alps', brand]) {
-            const label = (active === 'alps' ? 'Alps 乐道' : 'Firefly 萤火虫') + (mode === 'dark' ? '暗色' : '')
+          for (const [label, radius] of [
+            [mode === 'dark' ? '默认暗色' : '默认亮色', '4px'],
+            ['Firefly 萤火虫' + (mode === 'dark' ? '暗色' : ''), '24px'],
+          ]) {
             await page.getByRole('button', { name: label, exact: true }).click()
             await page.waitForFunction(
-              (radius) =>
+              (expected) =>
                 getComputedStyle(document.querySelector('input[aria-label="联系人"]').closest('.mp-field-decorator'))
-                  .borderRadius === radius,
-              active === 'alps' ? '0px' : '24px',
+                  .borderRadius === expected,
+              radius,
             )
           }
           const form = preview.locator('form')
@@ -186,16 +188,7 @@ test(
 )
 
 test('documentation text uses readable foregrounds across all eight themes', { timeout: 120000 }, async () => {
-  for (const theme of [
-    'lightTheme',
-    'darkTheme',
-    'mapleLightTheme',
-    'mapleDarkTheme',
-    'alpsLightTheme',
-    'alpsDarkTheme',
-    'fireflyLightTheme',
-    'fireflyDarkTheme',
-  ]) {
+  for (const theme of ['lightTheme', 'darkTheme', 'fireflyLightTheme', 'fireflyDarkTheme']) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' })
     try {
       await context.addInitScript((theme) => localStorage.setItem('MAPLE_V3_THEME', theme), theme)

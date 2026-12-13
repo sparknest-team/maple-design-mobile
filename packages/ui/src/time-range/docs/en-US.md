@@ -54,10 +54,18 @@ Range values stay `[start, end]`. LTR/RTL changes affect layout without swapping
 
 ## Appearance and presentation
 
+### Appearance configuration comparison
+
+Choose a dimension to compare all its values side by side while keeping other settings and content identical.
+
+```demo
+../example/demos/appearance-lab.en-US.vue
+```
+
 ### Field appearance and nested options
 
 
-hint controls the floating label (both Cedar and Maple default to false) and is suppressed by an outer Form label. line defaults to true; text-color/focus-color/blur-color accept optional color strings. An unset error inherits Form state; explicit false overrides it. TimeRange separator defaults to `~` and accepts an empty string. Cedar and Maple fields both default to outline; filled and standard remain explicit options.
+hint controls the floating label (both Cedar and Maple default to false) and is suppressed by an outer Form label. An unset error inherits Form state; explicit false overrides it. TimeRange separator defaults to `~` and accepts an empty string. Cedar and Maple fields both default to outline; filled and standard remain explicit options.
 
 The field owns values, defaults, open state, format, steps, bounds, disabled rules and readonly/disabled state. Set these directly on the field, not inside timeRangePickerProps. Nested options customize presentation only; model/select/confirm listeners cannot replace the field flow. Types reject owner properties and runtime filtering removes them, even when a top-level constraint is unset.
 
@@ -367,7 +375,6 @@ When FormItem's `for` explicitly targets one input, unnamed range endpoints use 
 | --- | --- | --- | --- |
 | `range-grouping` | Choose an endpoint to edit with `endpoint`. With `part`, edit both times side by side. | `endpoint \| part` | `part` |
 | `before-commit` | Explicit field-save guard using payload, done and context | `BeforeFieldCommit` | `undefined` |
-| `blur-color` | Color while unfocused | `string` | Theme default |
 | `clearable` | Allow clearing with disabled, readonly and pending guards | `boolean` | `false` |
 | `default-open` | Initial uncontrolled opening, read only at creation | `boolean` | `false` |
 | `default-value` | Initial uncontrolled value, read only at creation | `TimeValue[]` | `undefined` |
@@ -381,12 +388,11 @@ When FormItem's `for` explicitly targets one input, unnamed range endpoints use 
 | `empty-value` | Clear output or factory, independent of empty-value recognition | `TimeValue[] \| null \| (() => TimeValue[] \| null \| undefined)` | `undefined` |
 | `empty-values` | Empty-value recognition list, replaced rather than merged. [Empty value rules](/en-US/guide/empty-values/) | `readonly unknown[]` | Inherited/family default |
 | `error` | Field error presentation, inherited when unset | `boolean` | Inherited, finally false |
-| `focus-color` | Color while focused | `string` | Theme default |
+| `status` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | `undefined` |
 | `format` | String parsing, display and output format; 12-hour defaults include a | `string` | From use12Hours |
 | `hide-disabled-options` | Hide disabled time options; clocks retain tick positions | `boolean` | `false` |
 | `hint` | Floating placeholder hint, suppressed by an outer Form label | `boolean` | `false` |
 | `input-editable` | Allow text input without removing panel selection | `boolean` | `false` |
-| `line` | Show the field border or underline | `boolean` | `true` |
 | `loading` | Manual loading feedback, independent of event return values | `boolean` | `false` |
 | `loading-mode` | Loading indicator style. Use default for the spinner or line for a progress line beneath the field. Loading does not implicitly disable editing or change readonly. Set those states separately. | `default \| line` | `default` |
 | `max` | Maximum inclusive clock time in HH:mm or HH:mm:ss | `string` | `undefined` |
@@ -406,7 +412,6 @@ When FormItem's `for` explicitly targets one input, unnamed range endpoints use 
 | `show-now-button` | Show the now action, changing only draft and requiring confirmation | `boolean` | `true` |
 | `size` | Five sizes, following field Form inheritance | `ComponentSize`<br>`'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | Inherited, finally md |
 | `step` | Hour/minute/second steps from midnight; invalid steps fall back to 1 | `TimeStep` | Effective steps are all 1 |
-| `text-color` | Content text color | `string` | Theme default |
 | `time-fields` | Wheel columns and order; an explicit list controls visibility without changing format or model | `readonly TimePickerField[]`<br>`TimePickerField: 'hour' \| 'minute' \| 'second'` | Derived from format |
 | `time-range-picker-props` | Range-panel presentation options; model, rules and state remain owned by the field | `TimePanelPresentationProps` | `{}` |
 | `use12-hours` | 12-hour panel; disabled-hour callbacks still use 0–23 | `boolean` | `false` |

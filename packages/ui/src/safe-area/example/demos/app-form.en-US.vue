@@ -382,7 +382,7 @@ defineExpose({
           { label: 'Toolbar expanded (small viewport)', value: 'small' },
           { label: 'Toolbar collapsed (large viewport)', value: 'large' },
         ]"
-        variant="button"
+        variant="enclosed"
         size="sm"
       />
       <p>
@@ -438,7 +438,7 @@ defineExpose({
               { label: 'filled Fill', value: 'filled' },
               { label: 'standard Underline', value: 'standard' },
             ]"
-            variant="button"
+            variant="enclosed"
             size="sm"
           />
         </mp-form-item>
@@ -447,7 +447,7 @@ defineExpose({
             v-model="fieldSize"
             aria-label="Form control size"
             :options="['xs', 'sm', 'md', 'lg', 'xl'].map((value) => ({ label: value, value }))"
-            variant="button"
+            variant="enclosed"
             size="sm"
           />
         </mp-form-item>
@@ -459,7 +459,7 @@ defineExpose({
               { label: 'Direct', value: 'direct' },
               { label: 'Save after confirming the popup', value: 'popup' },
             ]"
-            variant="button"
+            variant="enclosed"
             size="sm"
           />
         </mp-form-item>
@@ -473,7 +473,7 @@ defineExpose({
               { label: 'Virtual scrolling across months (ten years)', value: 'scroll' },
               { label: 'Single-row week calendar', value: 'line' },
             ]"
-            variant="button"
+            variant="enclosed"
             size="sm"
           />
         </mp-form-item>
@@ -487,7 +487,7 @@ defineExpose({
               { label: 'UTC', value: 'UTC' },
               { label: 'Lord Howe Island (half-hour daylight saving shift)', value: 'Australia/Lord_Howe' },
             ]"
-            variant="button"
+            variant="enclosed"
             size="sm"
           />
         </mp-form-item>
@@ -507,7 +507,7 @@ defineExpose({
               { label: 'Second occurrence in New York in autumn 01:30', value: 'dst-fold-late' },
               { label: 'Half-hour daylight saving shift', value: 'dst-half-hour' },
             ]"
-            variant="button"
+            variant="enclosed"
             size="sm"
           />
         </mp-form-item>
@@ -521,7 +521,7 @@ defineExpose({
               { label: 'Lock end', value: 'end' },
               { label: 'Both endpoints locked', value: 'both' },
             ]"
-            variant="button"
+            variant="enclosed"
             size="sm"
           />
         </mp-form-item>
@@ -534,7 +534,7 @@ defineExpose({
               { label: 'Reject after delay', value: 'reject' },
               { label: 'Check failed', value: 'error' },
             ]"
-            variant="button"
+            variant="enclosed"
             size="sm"
           />
         </mp-form-item>
@@ -579,7 +579,7 @@ defineExpose({
               { label: 'First attempt fails. Retry succeeds.', value: 'retry' },
               { label: 'Slow progress, cancelable', value: 'slow' },
             ]"
-            variant="button"
+            variant="enclosed"
             size="sm"
           />
         </mp-form-item>
@@ -592,7 +592,7 @@ defineExpose({
               { label: 'Media list', value: 'picture' },
               { label: 'File list', value: 'text' },
             ]"
-            variant="button"
+            variant="enclosed"
             size="sm"
           />
         </mp-form-item>

@@ -25,6 +25,8 @@ export const splitButtonProps = {
   size: buttonGroupProps.size,
   /** 按钮组变体 */
   variant: buttonGroupProps.variant,
+  /** 按钮组几何形状 */
+  shape: buttonGroupProps.shape,
   /** 自定义背景色 */
   color: buttonGroupProps.color,
   /** 自定义文字色 */

@@ -25,7 +25,6 @@
         :placeholder="state.searchPlaceholder"
         :class="n('input')"
         :hint="false"
-        :line="false"
         autofocus
         @update:model-value="state.updateValue"
         @input="state.handleInput"
@@ -80,19 +79,7 @@ const inputRef = ref<InstanceType<typeof SearchInput>>()
 watch(inputRef, (target) => props.state.setPopupInput(target))
 onBeforeUnmount(() => props.state.setPopupInput(undefined))
 const inputOptions = computed(() => {
-  const {
-    modelModifiers,
-    type,
-    ariaLabel,
-    maxLength,
-    enterkeyhint,
-    textColor,
-    focusColor,
-    blurColor,
-    size,
-    variant,
-    clearable,
-  } = props.settings
+  const { modelModifiers, type, ariaLabel, maxLength, enterkeyhint, size, variant, clearable } = props.settings
   const label = ariaLabel ?? props.inputAttrs?.['aria-label'] ?? props.settings.label
   return {
     modelModifiers,
@@ -102,9 +89,6 @@ const inputOptions = computed(() => {
     readonly: props.state.mergedReadonly,
     disabled: props.state.mergedDisabled,
     enterkeyhint: enterkeyhint || 'search',
-    textColor,
-    focusColor,
-    blurColor,
     size,
     variant,
     clearable,

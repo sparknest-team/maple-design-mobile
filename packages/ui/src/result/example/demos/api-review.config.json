@@ -60,6 +60,7 @@
       "kind": "slot",
       "demos": [
         "basic-usage.vue",
+        "type.en-US.vue",
         "type.vue"
       ]
     },
@@ -68,6 +69,7 @@
       "kind": "slot",
       "demos": [
         "basic-usage.vue",
+        "type.en-US.vue",
         "type.vue"
       ]
     },
@@ -76,6 +78,7 @@
       "kind": "slot",
       "demos": [
         "basic-usage.vue",
+        "type.en-US.vue",
         "type.vue"
       ]
     },
@@ -98,6 +101,5 @@
     "title": false,
     "subtitle": false,
     "default": false
-  },
-  "methodNames": []
+  }
 }

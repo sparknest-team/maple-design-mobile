@@ -70,7 +70,11 @@
       "name": "tip",
       "kind": "slot",
       "demos": [
+        "basic.vue",
+        "basic.en-US.vue",
+        "directive.en-US.vue",
         "directive.vue",
+        "wrap.en-US.vue",
         "wrap.vue"
       ]
     },
@@ -87,6 +91,5 @@
   "slotDefaults": {
     "tip": false,
     "icon": false
-  },
-  "methodNames": []
+  }
 }

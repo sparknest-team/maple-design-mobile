@@ -81,7 +81,13 @@ onBeforeUnmount(() => pending.value?.finish(false, true))
   <DemoApiReviewPanel v-slot="__apiReview" v-bind="defineReviewConfig(__apiReviewRawConfig)">
     <mp-space direction="column" align="stretch" :size="16">
       <mp-form-item layout="vertical" size="sm" label="异步保存场景">
-        <mp-radio-group v-model="scenario" aria-label="异步保存场景" :options="scenarios" variant="button" size="sm" />
+        <mp-radio-group
+          v-model="scenario"
+          aria-label="异步保存场景"
+          :options="scenarios"
+          variant="enclosed"
+          size="sm"
+        />
       </mp-form-item>
       <mp-checkbox v-model="disabled">禁用状态示例</mp-checkbox>
       <mp-checkbox v-model="readonly">只读状态示例</mp-checkbox>

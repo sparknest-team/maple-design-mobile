@@ -3,7 +3,15 @@
     v-bind="$attrs"
     ref="rootEl"
     :aria-describedby="describeError($attrs['aria-describedby'])"
-    :class="classes(n(), n(`--size-${mergedSize}`), n(`--align-${resolvedAlign}`))"
+    :class="
+      classes(
+        n(),
+        n(`--size-${mergedSize}`),
+        n(`--align-${resolvedAlign}`),
+        [mergedStatus, n(`--status-${mergedStatus}`)],
+        [isCompact, n('--compact')],
+      )
+    "
     :style="
       gutter === undefined
         ? undefined
@@ -25,14 +33,12 @@
             :model-value="display(index)"
             :size="mergedSize"
             :variant="variant"
+            :status="mergedStatus"
             :hint="false"
             :clearable="false"
             :disabled="mergedDisabled"
             :readonly="mergedReadonly"
             :error="mergedError"
-            :text-color="textColor"
-            :focus-color="focusColor"
-            :blur-color="blurColor"
             :ariaLabel="ariaLabel ? `${ariaLabel} ${index + 1}/${lengthValue}` : undefined"
             v-bind="{
               inputmode: resolvedType === 'digit' ? 'numeric' : 'text',
@@ -84,7 +90,8 @@ const emit = defineEmits<VerificationCodeEmits>()
 defineSlots<VerificationCodeSlots>()
 const slots = useSlots()
 const { n, classes } = createNamespace('verification-code')
-const { mergedDisabled, mergedReadonly, mergedError, mergedSize, eventHandlers } = useVerificationForm(props)
+const { mergedDisabled, mergedReadonly, mergedError, mergedSize, mergedStatus, eventHandlers } =
+  useVerificationForm(props)
 const rootEl = ref<HTMLElement>()
 const inputs = ref<Array<InputInstance | null>>([])
 const inner = ref(props.defaultValue)
@@ -114,6 +121,7 @@ function afterRender(callback: () => void) {
 const lengthValue = computed(() => (Number.isInteger(props.length) && props.length > 0 ? props.length : 6))
 const resolvedType = computed(() => (['digit', 'text', 'alphanumeric'].includes(props.type) ? props.type : 'digit'))
 const resolvedAlign = computed(() => (['start', 'center', 'end'].includes(props.align) ? props.align : 'center'))
+const isCompact = computed(() => props.gutter === 0 || props.gutter === '0' || props.gutter === '0px')
 const filter = (value: string) =>
   resolvedType.value === 'digit'
     ? value.replace(/\D/g, '')

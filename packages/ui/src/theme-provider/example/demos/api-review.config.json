@@ -2,34 +2,40 @@
   "fields": [
     {
       "name": "theme",
-      "description": "亮暗模式或主题预设，省略时继承外层",
-      "type": "ThemeProviderTheme",
+      "type": "ThemeProviderMode | StyleVars",
       "defaultValue": "undefined",
-      "kind": "enum",
-      "options": [
-        "light",
-        "dark"
-      ]
+      "description": "亮暗模式或主题预设，省略时继承外层；不修改文档主题。",
+      "kind": "scenario"
     },
     {
       "name": "style-vars",
-      "description": "局部变量，null 清空本层覆盖",
       "type": "StyleVars | null",
       "defaultValue": "(): StyleVars | null => ({})",
+      "description": "局部 CSS 变量，null 清空覆盖",
       "kind": "json",
       "initial": "{}"
     },
     {
       "name": "tag",
-      "description": "包裹标签",
       "type": "string",
       "defaultValue": "'div'",
+      "description": "包裹元素的标签名",
       "kind": "string"
     }
   ],
   "events": [],
-  "scenarios": [],
+  "scenarios": [
+    {
+      "name": "theme",
+      "kind": "prop",
+      "demos": [
+        "basic.vue",
+        "basic.en-US.vue",
+        "local-theme.en-US.vue",
+        "local-theme.vue"
+      ]
+    }
+  ],
   "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": []
+  "slotDefaults": {}
 }

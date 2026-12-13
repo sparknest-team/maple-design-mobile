@@ -21,7 +21,7 @@ const record = (name: string) => {
       @update:model-value="record('update:modelValue')"
       @change="record('change')"
     />
-    <mp-textarea :line="false" placeholder="Borderless input" focus-color="#137547" :rows="2" />
+    <mp-textarea variant="filled" placeholder="Filled input" :rows="2" />
     <p>Enter inserts a newline; blur commits; clearing notifies each semantic once.</p>
     <output>{{ events.join(' → ') || 'Waiting for interaction' }}</output>
   </div>

@@ -17,7 +17,7 @@ const searchFields = computed<('label' | 'value')[]>(() => (mode.value === 'both
 <template>
   <mp-space direction="column" align="stretch" fill>
     <mp-form-item layout="vertical" size="sm" label="匹配字段">
-      <mp-radio-group v-model="mode" aria-label="匹配字段" :options="modes" variant="button" size="sm" />
+      <mp-radio-group v-model="mode" aria-label="匹配字段" :options="modes" variant="enclosed" size="sm" />
     </mp-form-item>
     <mp-space><mp-switch v-model="caseSensitive" /><span>区分大小写</span></mp-space>
     <mp-select

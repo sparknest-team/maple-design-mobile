@@ -48,7 +48,7 @@ describe('dialog props', () => {
     const wrapper = mountDialog({
       title: 'Title',
       message: 'Message',
-      type: 'warning',
+      status: 'warning',
       simple: true,
       fullscreen: true,
       messageAlign: 'center',
@@ -57,7 +57,7 @@ describe('dialog props', () => {
     expect(wrapper.find('.mp-dialog__message').text()).toBe('Message')
     expect(wrapper.find('.mp-dialog__message').attributes('style')).toContain('text-align: center')
     expect(wrapper.find('.mp-dialog').classes()).toEqual(
-      expect.arrayContaining(['mp-dialog--type-warning', 'mp-dialog--simple', 'mp-dialog--fullscreen']),
+      expect.arrayContaining(['mp-dialog--status-warning', 'mp-dialog--simple', 'mp-dialog--fullscreen']),
     )
   })
 

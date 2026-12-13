@@ -4,14 +4,14 @@
       "name": "model-value",
       "description": "是否处于加载中",
       "type": "boolean",
-      "defaultValue": "false",
+      "defaultValue": "undefined",
       "kind": "boolean"
     },
     {
       "name": "default-value",
-      "description": "非受控初始值，仅创建时读取",
+      "description": "非受控初始刷新状态，仅创建时读取",
       "type": "boolean",
-      "defaultValue": "undefined",
+      "defaultValue": "false",
       "kind": "boolean"
     },
     {
@@ -26,8 +26,7 @@
       "description": "滚动容器，未传入时监听最近的可滚动祖先",
       "type": "string | HTMLElement",
       "defaultValue": "undefined",
-      "kind": "string",
-      "initial": "body"
+      "kind": "scenario"
     },
     {
       "name": "animation-duration",
@@ -93,6 +92,5 @@
     }
   ],
   "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": []
+  "slotDefaults": {}
 }

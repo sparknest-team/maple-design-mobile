@@ -4,13 +4,20 @@ import type { CompatibleStyleValue as StyleValue } from '../_utils/style-value'
 import { buttonProps } from '../button/props'
 import { type ExtractPublicPropTypes } from '../utils/components'
 import { popupContainerProp } from '../utils/popup-container'
-import type { DialogAction, DialogBeforeClose, DialogMessageAlign, DialogTitleAlign, DialogType } from './types'
+import {
+  dialogStatuses,
+  type DialogAction,
+  type DialogBeforeClose,
+  type DialogMessageAlign,
+  type DialogStatus,
+  type DialogTitleAlign,
+} from './types'
 
-export const DIALOG_TYPE_ICON: Record<DialogType, string> = {
+export const DIALOG_STATUS_ICON: Record<DialogStatus, string> = {
   info: 'info-circle-fill',
   success: 'checkbox-marked-circle-fill',
   warning: 'warning',
-  error: 'error',
+  danger: 'error',
 }
 
 export const dialogProps = {
@@ -24,7 +31,10 @@ export const dialogProps = {
   defaultOpen: { type: Boolean, default: false },
   title: String,
   message: String,
-  type: String as PropType<DialogType>,
+  status: {
+    type: String as PropType<DialogStatus>,
+    validator: (value: DialogStatus) => dialogStatuses.includes(value),
+  },
   simple: { type: Boolean, default: false },
   width: [Number, String],
   top: [Number, String],

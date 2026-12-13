@@ -35,6 +35,12 @@ const { errorId, describe: describeError } = useFormErrorDescription()
 const input = ref<HTMLInputElement>()
 const { nativeAttrs, rootAttrs } = useChoiceNativeAttrs()
 const form = useRadioForm({
+  get size() {
+    return props.size ?? group?.size
+  },
+  get status() {
+    return props.status ?? group?.status
+  },
   get disabled() {
     return props.disabled ?? group?.disabled
   },
@@ -50,6 +56,11 @@ const disabled = computed(() => Boolean(group?.disabled || form.mergedDisabled.v
 const readonly = computed(() => Boolean(group?.readonly || form.mergedReadonly.value))
 const error = computed(() => Boolean(group?.error || form.mergedError.value))
 const variant = computed(() => group?.variant ?? props.variant)
+const size = computed(() => group?.size ?? form.mergedSize.value)
+const status = computed(() => props.status ?? group?.status ?? form.mergedStatus.value)
+const isSegment = computed(() => variant.value === 'capsule' || variant.value === 'enclosed')
+const isOutline = computed(() => variant.value === 'outline')
+const isButton = computed(() => isSegment.value || isOutline.value)
 const { checked, select } = useRadioControl(
   props,
   (value, event) => {
@@ -141,7 +152,10 @@ defineExpose<RadioMethods>({
     :class="
       classes(
         n(),
-        [variant === 'button', n('--button')],
+        [isSegment, n('--segment')],
+        [isButton, n(`--variant-${variant}`)],
+        [isButton && !group, n(`--size-${size}`)],
+        [status, n(`--status-${status}`)],
         [checked, n('--checked')],
         [disabled, n('--disabled')],
         [readonly, n('--readonly')],
@@ -177,7 +191,13 @@ defineExpose<RadioMethods>({
       @focus="handleFocus"
       @blur="handleBlur"
     />
-    <span v-if="variant === 'button'" :class="n('button-label')"><slot :checked="checked" :disabled="disabled" /></span>
+    <template v-if="isButton">
+      <span :class="n('button-label')"><slot :checked="checked" :disabled="disabled" /></span>
+      <template v-if="isOutline">
+        <span :class="n('border')" aria-hidden="true" />
+        <span :class="n('border-state')" aria-hidden="true" />
+      </template>
+    </template>
     <slot v-else name="radio" :checked="checked" :disabled="disabled">
       <choice-label v-if="group?.slots.radio" :content="group.slots.radio({ checked, disabled })" />
       <template v-else>

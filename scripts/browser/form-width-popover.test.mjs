@@ -4,16 +4,7 @@ import { test } from 'node:test'
 import { chromium } from 'playwright'
 
 const output = new URL('../../artifacts/form-width-popover/', import.meta.url).pathname
-const themes = [
-  'lightTheme',
-  'darkTheme',
-  'mapleLightTheme',
-  'mapleDarkTheme',
-  'alpsLightTheme',
-  'alpsDarkTheme',
-  'fireflyLightTheme',
-  'fireflyDarkTheme',
-]
+const themes = ['lightTheme', 'darkTheme', 'fireflyLightTheme', 'fireflyDarkTheme']
 test('basic form fields fill their row in every theme, and Firefly preserves popover geometry', async () => {
   const browser = await chromium.launch()
   await mkdir(output, { recursive: true })

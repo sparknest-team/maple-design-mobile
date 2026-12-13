@@ -1,9 +1,10 @@
 <script setup>
 import { reactive as __demoReactive, computed as demoComputed, ref as demoRef } from 'vue'
 
-const __demoAppearance = __demoReactive({ variant: 'default', status: 'default', size: 'md' })
+const __demoAppearance = __demoReactive({ variant: 'tonal', shape: 'default', status: 'default', size: 'md' })
 const demoCompareFields = [
-  { name: 'variant', values: ['default', 'outline'] },
+  { name: 'variant', values: ['default', 'standard', 'text', 'outline', 'tonal'] },
+  { name: 'shape', values: ['default', 'rounded', 'pill'] },
   { name: 'status', values: ['default', 'primary', 'secondary', 'tertiary', 'info', 'success', 'warning', 'danger'] },
   { name: 'size', values: ['xs', 'sm', 'md', 'lg', 'xl'] },
 ]
@@ -21,9 +22,25 @@ const demoComparedOptions = demoComputed(
           aria-label="variant"
           :options="[
             { label: 'default', value: 'default' },
+            { label: 'standard', value: 'standard' },
+            { label: 'text', value: 'text' },
             { label: 'outline', value: 'outline' },
+            { label: 'tonal', value: 'tonal' },
           ]"
-          variant="button"
+          variant="enclosed"
+          size="sm"
+        />
+      </mp-form-item>
+      <mp-form-item layout="vertical" size="sm" label="shape">
+        <mp-radio-group
+          v-model="__demoAppearance['shape']"
+          aria-label="shape"
+          :options="[
+            { label: 'default', value: 'default' },
+            { label: 'rounded', value: 'rounded' },
+            { label: 'pill', value: 'pill' },
+          ]"
+          variant="enclosed"
           size="sm"
         />
       </mp-form-item>
@@ -55,7 +72,20 @@ const demoComparedOptions = demoComputed(
             { label: 'lg', value: 'lg' },
             { label: 'xl', value: 'xl' },
           ]"
-          variant="button"
+          variant="enclosed"
+          size="sm"
+        />
+      </mp-form-item>
+      <mp-form-item layout="vertical" size="sm" label="shape">
+        <mp-radio-group
+          v-model="__demoAppearance['shape']"
+          aria-label="shape"
+          :options="[
+            { label: 'default', value: 'default' },
+            { label: 'rounded', value: 'rounded' },
+            { label: 'pill', value: 'pill' },
+          ]"
+          variant="enclosed"
           size="sm"
         />
       </mp-form-item>

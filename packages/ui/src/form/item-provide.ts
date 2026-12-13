@@ -1,5 +1,5 @@
 import { computed, inject, provide, type ComputedRef, type InjectionKey, type Ref } from 'vue'
-import { type ComponentSize } from '../utils/constants'
+import { type ComponentSize, type SemanticStatus } from '../utils/constants'
 import { resolveFormControlState } from '../utils/form-control-context'
 import { type FormItemValidateTrigger } from './item-props'
 import { useForm } from './provide'
@@ -18,6 +18,7 @@ export interface FormItemProvider {
   disabled: ComputedRef<boolean>
   readonly: ComputedRef<boolean>
   size: ComputedRef<ComponentSize | undefined>
+  status?: ComputedRef<SemanticStatus | undefined>
   hasOuterLabel: ComputedRef<boolean>
   feedback?: ComputedRef<string | undefined>
   eventHandlers: ComputedRef<FormItemEventHandlers>
@@ -31,6 +32,7 @@ export function useFormItem(
     disabled?: Ref<boolean | undefined> | ComputedRef<boolean | undefined>
     readonly?: Ref<boolean | undefined> | ComputedRef<boolean | undefined>
     size?: Ref<ComponentSize | undefined> | ComputedRef<ComponentSize | undefined>
+    status?: Ref<SemanticStatus | undefined> | ComputedRef<SemanticStatus | undefined>
     error?: Ref<boolean | undefined> | ComputedRef<boolean | undefined>
     formDisabled?: Ref<boolean | undefined> | ComputedRef<boolean | undefined>
     formReadonly?: Ref<boolean | undefined> | ComputedRef<boolean | undefined>
@@ -67,6 +69,9 @@ export function useFormItem(
       'md',
     ),
   )
+  const mergedStatus = computed(() =>
+    resolveFormControlState(options.status?.value, formItem?.status?.value, undefined, undefined),
+  )
   const mergedError = computed(() =>
     resolveFormControlState(options.error?.value, formItem?.error.value, undefined, false),
   )
@@ -80,6 +85,7 @@ export function useFormItem(
     mergedDisabled,
     mergedReadonly,
     mergedSize,
+    mergedStatus,
     mergedError,
     errorMessage,
     eventHandlers,

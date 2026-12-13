@@ -18,7 +18,7 @@
       default-value="12"
       :length="4"
       variant="standard"
-      focus-color="#6750a4"
+      status="primary"
       aria-label="线条验证码"
     />
   </div>

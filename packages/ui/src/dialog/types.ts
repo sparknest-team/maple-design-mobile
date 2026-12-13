@@ -12,7 +12,8 @@ export type DialogBeforeClose = (
 ) => BeforeHookResult
 
 export type DialogAction = 'confirm' | 'cancel' | 'close'
-export type DialogType = 'info' | 'success' | 'warning' | 'error'
+export const dialogStatuses = ['info', 'success', 'warning', 'danger'] as const
+export type DialogStatus = (typeof dialogStatuses)[number]
 export type DialogMessageAlign = 'left' | 'center' | 'right'
 export type DialogTitleAlign = 'start' | 'center'
 export type DialogRenderContent = string | number | VNodeChild | (() => VNodeChild)
@@ -29,7 +30,7 @@ export interface DialogConfig {
   title?: DialogRenderContent
   message?: DialogRenderContent
   content?: DialogRenderContent
-  type?: DialogType
+  status?: DialogStatus
   simple?: boolean
   width?: string | number
   top?: string | number

@@ -6,50 +6,13 @@ import { tmpdir } from 'node:os'
 import { delimiter, resolve } from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { ScriptTarget } from 'typescript/ast'
-import { API, ModuleKind } from 'typescript/sync'
 import { parse } from 'yaml'
 
 const root = fileURLToPath(new URL('../../', import.meta.url))
-const require = createRequire(resolve(root, 'packages/ui-playground/package.json'))
+const require = createRequire(resolve(root, 'packages/cli/package.json'))
 const read = (path) => readFileSync(resolve(root, path), 'utf8')
-async function loadPureModule(path) {
-  using api = new API()
-  const { outputText } = api.transpileModule(read(path), {
-    fileName: path,
-    compilerOptions: { module: ModuleKind.ESNext, target: ScriptTarget.ES2020 },
-  })
-  return import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`)
-}
-const template = JSON.parse(read('packages/ui-playground/src/download/template/package.json'))
 
-test('downloaded app is private and retains the selected UI/Vue dependency versions', async () => {
-  const { createDownloadManifest } = await loadPureModule('packages/ui-playground/src/download/manifest.ts')
-  const pkg = createDownloadManifest(
-    template,
-    { mapleVersion: '1.2.3', vueVersion: '3.5.14' },
-    { mapleVersion: '1.1.0', vueVersion: '3.5.13', typescriptVersion: '7.1.0-beta' },
-  )
-  assert.equal(pkg.private, true)
-  assert.equal(pkg.name, 'maple-playground-demo-vue')
-  assert.equal(pkg.dependencies['@maple-design/ui-vue'], '1.2.3')
-  assert.equal(pkg.dependencies['@maple-design/touch-emulator-vue'], '1.2.3')
-  assert.equal(pkg.dependencies.vue, '3.5.14')
-  assert.equal(pkg.devDependencies.typescript, '7.1.0-beta')
-  const preview = createDownloadManifest(
-    template,
-    { mapleVersion: 'preview' },
-    { mapleVersion: '1.1.0', vueVersion: '3.5.13', typescriptVersion: '7.1.0-beta' },
-  )
-  assert.equal(preview.dependencies['@maple-design/ui-vue'], '1.1.0')
-  assert.equal(preview.devDependencies.typescript, '7.1.0-beta')
-  assert.equal(template.dependencies['@maple-design/ui-vue'], 'latest')
-})
-test('downloaded imports and extension JSON files resolve through real package exports', () => {
-  const source = read('packages/ui-playground/src/download/template/main.js')
-  for (const [, name] of source.matchAll(/(?:from\s+|import\s*)['"](@maple-design\/[^'"]+)['"]/g)) {
-    assert.ok(existsSync(require.resolve(name)), name)
-  }
+test('public utility styles and extension JSON files resolve through real package exports', () => {
   for (const name of [
     '@maple-design/ui-vue/utilities/style',
     '@maple-design/ui-vue/json/area.json',
@@ -58,17 +21,6 @@ test('downloaded imports and extension JSON files resolve through real package e
   ]) {
     assert.ok(existsSync(require.resolve(name)), name)
   }
-})
-test('browser package URLs resolve dependencies and preserve the same selected version for JS and CSS', async () => {
-  const { getMaplePackageUrls } = await loadPureModule('packages/ui-playground/src/utils/package-urls.ts')
-  const selected = getMaplePackageUrls('1.2.3')
-  assert.equal(new URL(selected.module).searchParams.get('external'), 'vue')
-  for (const url of Object.values(selected)) {
-    assert.match(url, /@1\.2\.3/)
-  }
-  assert.match(getMaplePackageUrls('latest').module, /esm\.sh\/@maple-design\/ui-vue\?/)
-  assert.equal(getMaplePackageUrls('preview').module, './maple.esm.js')
-  assert.equal(getMaplePackageUrls('preview').touchEmulator, './touch-emulator.js')
 })
 test('real compiled CLI honors --locale and writes a standalone package with the requested name', (t) => {
   const folder = mkdtempSync(resolve(tmpdir(), 'maple-template-cli-'))

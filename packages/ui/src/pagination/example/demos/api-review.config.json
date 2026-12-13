@@ -94,11 +94,10 @@
     },
     {
       "name": "page-size-props",
-      "description": "公共选择器配置，不能覆盖分页值、选项和尺寸",
+      "description": "可选的条数 Select 受限配置；placement 默认 bottom-start，经 Select.triggerProps 交给 Trigger 自动定位；不能覆盖分页值、选项和尺寸",
       "type": "PaginationPageSizeProps",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "size",
@@ -186,6 +185,7 @@
       "name": "page-size-props",
       "kind": "prop",
       "demos": [
+        "auxiliary-controls-comparison.en-US.vue",
         "auxiliary-controls-comparison.vue"
       ]
     },
@@ -196,11 +196,12 @@
         "basic.vue",
         "all.vue",
         "auto-adjust.vue",
+        "auxiliary-controls-comparison.en-US.vue",
+        "auxiliary-controls-comparison.vue",
         "custom-page-button.vue",
         "disabled.vue",
         "more-page-size.vue",
         "responsive.vue",
-        "auxiliary-controls-comparison.vue",
         "simple.vue",
         "size.vue"
       ]
@@ -230,6 +231,7 @@
       "name": "jumper-prepend",
       "kind": "slot",
       "demos": [
+        "auxiliary-controls-comparison.en-US.vue",
         "auxiliary-controls-comparison.vue"
       ]
     },
@@ -237,6 +239,7 @@
       "name": "jumper-append",
       "kind": "slot",
       "demos": [
+        "auxiliary-controls-comparison.en-US.vue",
         "auxiliary-controls-comparison.vue"
       ]
     }
@@ -256,6 +259,5 @@
     "page-item-ellipsis": false,
     "jumper-prepend": false,
     "jumper-append": false
-  },
-  "methodNames": []
+  }
 }

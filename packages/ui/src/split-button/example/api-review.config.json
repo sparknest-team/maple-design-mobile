@@ -11,7 +11,7 @@
       "name": "default-open",
       "description": "菜单默认是否打开",
       "type": "boolean",
-      "defaultValue": "undefined",
+      "defaultValue": "false",
       "kind": "boolean"
     },
     {
@@ -24,7 +24,7 @@
     {
       "name": "status",
       "description": "按钮组主题色",
-      "type": "SemanticStatus",
+      "type": "SemanticStatus 'default' | 'primary' | 'secondary' | 'tertiary' | 'info' | 'success' | 'warning' | 'danger'",
       "defaultValue": "undefined",
       "kind": "enum",
       "options": [
@@ -42,24 +42,23 @@
     {
       "name": "variant",
       "description": "按钮组变体",
-      "type": "ButtonVariant",
-      "defaultValue": "undefined",
-      "kind": "scenario"
-    },
-    {
-      "name": "size",
-      "description": "按钮组尺寸",
-      "type": "ComponentSize",
+      "type": "ButtonVariant 'text' | 'default' | 'outline' | 'tonal'",
       "defaultValue": "undefined",
       "kind": "enum",
       "options": [
-        "xs",
-        "sm",
-        "md",
-        "lg",
-        "xl"
+        "text",
+        "default",
+        "outline",
+        "tonal"
       ],
-      "initial": "xs"
+      "initial": "text"
+    },
+    {
+      "name": "size",
+      "description": "按钮组尺寸，不影响菜单项尺寸",
+      "type": "ComponentSize 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+      "defaultValue": "undefined",
+      "kind": "scenario"
     },
     {
       "name": "color",
@@ -87,34 +86,46 @@
     },
     {
       "name": "button-props",
-      "description": "主按钮属性",
-      "type": "Partial<ButtonProps>",
+      "description": "主按钮属性，支持原生属性及事件",
+      "type": "SplitButtonButtonProps",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "trigger-button-props",
-      "description": "菜单触发按钮属性",
-      "type": "Partial<ButtonProps>",
+      "description": "菜单触发按钮属性，支持原生属性及事件",
+      "type": "SplitButtonButtonProps",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "trigger",
       "description": "菜单触发方式",
-      "type": "TriggerEvent | TriggerEvent[]",
-      "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "[]"
+      "type": "TriggerEvent | TriggerEvent[] TriggerEvent: 'manual' | 'focus' | 'hover' | 'click' | 'contextMenu'",
+      "defaultValue": "'click'",
+      "kind": "scenario"
     },
     {
       "name": "placement",
-      "description": "菜单弹出位置",
-      "type": "PopoverPlacement",
-      "defaultValue": "undefined",
-      "kind": "scenario"
+      "description": "浮层相对触发元素的首选方位，默认 bottom；启用默认的 auto-fit-position 时，空间不足会自动翻转并约束到可视区域，不保证最终停在该侧",
+      "type": "MenuPlacement 'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end' | 'right' | 'right-start' | 'right-end'",
+      "defaultValue": "'bottom'",
+      "kind": "enum",
+      "options": [
+        "top",
+        "top-start",
+        "top-end",
+        "bottom",
+        "bottom-start",
+        "bottom-end",
+        "left",
+        "left-start",
+        "left-end",
+        "right",
+        "right-start",
+        "right-end"
+      ],
+      "initial": "bottom"
     },
     {
       "name": "popup-container",
@@ -128,38 +139,44 @@
       "name": "popup-max-height",
       "description": "菜单最大高度",
       "type": "boolean | number",
-      "defaultValue": "undefined",
+      "defaultValue": "true",
       "kind": "json",
-      "initial": "0"
+      "initial": "true"
     },
     {
       "name": "popup-class",
       "description": "菜单浮层类名",
       "type": "string | array | object",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "offset-x",
       "description": "菜单横向偏移",
       "type": "string | number",
-      "defaultValue": "undefined",
+      "defaultValue": "0",
       "kind": "scalar"
     },
     {
       "name": "offset-y",
       "description": "菜单纵向偏移",
       "type": "string | number",
-      "defaultValue": "undefined",
+      "defaultValue": "0",
       "kind": "scalar"
     },
     {
       "name": "hide-on-select",
       "description": "选择菜单项后是否关闭菜单",
       "type": "boolean",
-      "defaultValue": "undefined",
+      "defaultValue": "true",
       "kind": "boolean"
+    },
+    {
+      "name": "shape",
+      "type": "buttonGroupProps.shape",
+      "defaultValue": "undefined",
+      "description": "按钮组几何形状",
+      "kind": "scenario"
     }
   ],
   "events": [
@@ -170,17 +187,17 @@
   ],
   "scenarios": [
     {
-      "name": "variant",
+      "name": "size",
       "kind": "prop",
       "demos": [
-        "../variants.vue",
-        "variants.vue"
+        "appearance-lab.vue"
       ]
     },
     {
       "name": "button-props",
       "kind": "prop",
       "demos": [
+        "../async-action.vue",
         "../disabled.vue"
       ]
     },
@@ -199,15 +216,12 @@
       ]
     },
     {
-      "name": "placement",
+      "name": "popup-class",
       "kind": "prop",
-      "demos": [
-        "../basic.vue",
-        "../popup.vue"
-      ]
+      "demos": []
     },
     {
-      "name": "popup-class",
+      "name": "shape",
       "kind": "prop",
       "demos": []
     },
@@ -215,15 +229,15 @@
       "name": "default",
       "kind": "slot",
       "demos": [
-        "../variants.vue"
+        "../variants.vue",
+        "appearance-lab.vue"
       ]
     },
     {
       "name": "icon",
       "kind": "slot",
       "demos": [
-        "../custom-icon.vue",
-        "custom-icon.vue"
+        "../custom-icon.vue"
       ]
     },
     {
@@ -236,8 +250,8 @@
         "../custom-icon.vue",
         "../disabled.vue",
         "../popup.vue",
-        "../sizes.vue",
-        "../variants.vue"
+        "../variants.vue",
+        "appearance-lab.vue"
       ]
     },
     {
@@ -245,15 +259,14 @@
       "kind": "method",
       "demos": [
         "../controlled.vue",
-        "../custom-icon.vue",
-        "../popup.vue"
+        "../custom-icon.vue"
       ]
     },
     {
       "name": "close",
       "kind": "method",
       "demos": [
-        "../popup.vue"
+        "appearance-lab.vue"
       ]
     },
     {
@@ -269,10 +282,5 @@
   "slotDefaults": {
     "content": true,
     "icon": false
-  },
-  "methodNames": [
-    "open",
-    "close",
-    "resize"
-  ]
+  }
 }

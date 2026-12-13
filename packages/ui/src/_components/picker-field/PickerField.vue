@@ -2,7 +2,7 @@
   <FieldDecorator
     v-bind="{ ...splitInputAttrs($attrs).root, ...decoration }"
     decorative-hint
-    :class="n()"
+    :class="[n(), textReference && n('--text-reference')]"
     @clear="emit('clear', $event)"
     @click="handleClick"
   >

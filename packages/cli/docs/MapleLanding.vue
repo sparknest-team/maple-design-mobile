@@ -143,8 +143,8 @@ const to = (url: string) => window.open(url, '_blank', 'noopener')
 <style lang="less">
 .maple-doc-index {
   min-height: 100vh;
-  background: var(--site-config-color-index-page-background);
-  color: var(--site-config-color-text);
+  background: var(--site-bg, var(--site-config-color-index-page-background));
+  color: var(--site-text, var(--site-config-color-text));
 
   &__layout {
     width: 100%;
@@ -165,7 +165,7 @@ const to = (url: string) => window.open(url, '_blank', 'noopener')
     min-width: 0;
   }
   &__eyebrow {
-    color: var(--site-config-color-text);
+    color: var(--site-accent, var(--site-config-color-text));
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -174,7 +174,7 @@ const to = (url: string) => window.open(url, '_blank', 'noopener')
   &__product {
     font-size: 18px;
     margin: 0 0 12px;
-    color: var(--site-config-color-index-page-second-text-color);
+    color: var(--site-muted, var(--site-config-color-index-page-second-text-color));
   }
   &__title {
     font-size: clamp(34px, 4.4vw, 56px);
@@ -189,7 +189,7 @@ const to = (url: string) => window.open(url, '_blank', 'noopener')
     font-size: 17px;
     line-height: 1.9;
     margin: 24px 0 30px;
-    color: var(--site-config-color-index-page-second-text-color);
+    color: var(--site-muted, var(--site-config-color-index-page-second-text-color));
   }
   &__logo-container {
     width: 160px;
@@ -211,17 +211,17 @@ const to = (url: string) => window.open(url, '_blank', 'noopener')
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    color: var(--site-config-color-text);
+    color: var(--site-text, var(--site-config-color-text));
     text-decoration: none;
     font-weight: 600;
   }
   a:focus-visible {
-    outline: 2px solid var(--site-config-color-primary);
+    outline: 2px solid var(--site-accent, var(--site-config-color-primary));
     outline-offset: 5px;
     border-radius: 4px;
   }
   a:hover {
-    color: var(--site-config-color-text);
+    color: var(--site-accent, var(--site-config-color-text));
   }
   &__pair {
     display: grid;
@@ -229,7 +229,7 @@ const to = (url: string) => window.open(url, '_blank', 'noopener')
     align-items: center;
     gap: 40px;
     padding: 32px;
-    border: 1px solid var(--site-config-color-border);
+    border: 1px solid var(--site-line, var(--site-config-color-border));
     border-radius: 16px;
   }
   &__pair h2 {
@@ -240,7 +240,7 @@ const to = (url: string) => window.open(url, '_blank', 'noopener')
   &__pair p {
     line-height: 1.8;
     margin: 0;
-    color: var(--site-config-color-index-page-second-text-color);
+    color: var(--site-muted, var(--site-config-color-index-page-second-text-color));
   }
   &__platforms {
     display: grid;
@@ -253,14 +253,14 @@ const to = (url: string) => window.open(url, '_blank', 'noopener')
     gap: 16px;
     padding: 24px;
     border-radius: 10px;
-    background: var(--site-config-color-side-bar-active-background);
+    background: var(--site-panel, var(--site-config-color-side-bar-active-background));
     color: inherit;
     text-decoration: none;
   }
   &__platforms span {
     font-size: 11px;
     letter-spacing: 1px;
-    color: var(--site-config-color-index-page-second-text-color);
+    color: var(--site-muted, var(--site-config-color-index-page-second-text-color));
   }
   &__platforms strong {
     font-size: 24px;
@@ -273,9 +273,9 @@ const to = (url: string) => window.open(url, '_blank', 'noopener')
   }
   &__feature {
     padding: 28px;
-    border: 1px solid var(--site-config-color-border);
+    border: 1px solid var(--site-line, var(--site-config-color-border));
     border-radius: 12px;
-    background: var(--site-config-color-index-page-feature-background);
+    background: var(--site-panel, var(--site-config-color-index-page-feature-background));
   }
   &__feature-name {
     font-size: 18px;
@@ -285,14 +285,14 @@ const to = (url: string) => window.open(url, '_blank', 'noopener')
     font-size: 14px;
     line-height: 1.9;
     margin-top: 12px;
-    color: var(--site-config-color-index-page-second-text-color);
+    color: var(--site-muted, var(--site-config-color-index-page-second-text-color));
   }
   &__team-members,
   &__contributors,
   &__sponsors {
     padding-top: 32px;
     margin-bottom: 48px;
-    border-top: 1px solid var(--site-config-color-border);
+    border-top: 1px solid var(--site-line, var(--site-config-color-border));
   }
   &__team-members-title,
   &__contributors-title,
@@ -322,8 +322,8 @@ const to = (url: string) => window.open(url, '_blank', 'noopener')
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--site-config-color-text);
-    background: var(--site-config-color-side-bar-active-background);
+    color: var(--site-text, var(--site-config-color-text));
+    background: var(--site-panel, var(--site-config-color-side-bar-active-background));
     font-size: 20px;
   }
   &__team-member-name {
@@ -334,7 +334,7 @@ const to = (url: string) => window.open(url, '_blank', 'noopener')
   &__team-member-description {
     font-size: 12px;
     line-height: 22px;
-    color: var(--site-config-color-index-page-second-text-color);
+    color: var(--site-muted, var(--site-config-color-index-page-second-text-color));
   }
   &__team-member-social {
     grid-column: 2;
@@ -349,10 +349,10 @@ const to = (url: string) => window.open(url, '_blank', 'noopener')
   }
   &__footer {
     padding: 24px 0;
-    border-top: 1px solid var(--site-config-color-border);
+    border-top: 1px solid var(--site-line, var(--site-config-color-border));
     font-size: 12px;
     line-height: 1.8;
-    color: var(--site-config-color-index-page-second-text-color);
+    color: var(--site-muted, var(--site-config-color-index-page-second-text-color));
   }
 
   @media (max-width: 767px) {

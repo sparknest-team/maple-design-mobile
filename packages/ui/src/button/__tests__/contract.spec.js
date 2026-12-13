@@ -1,7 +1,7 @@
 import { h } from 'vue'
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import Button from '..'
+import Button, { ButtonGroup } from '..'
 
 const wrappers = []
 const render = (props = {}, slots = { default: 'Action' }) => {
@@ -158,10 +158,34 @@ describe('Button shared contract', () => {
   })
 })
 
-describe('Button icon layout', () => {
+describe('Button icon layout and shape', () => {
   it('does not add an empty text box to an icon-only button', () => {
-    const wrapper = render({ round: true }, { icon: () => h('svg') })
+    const wrapper = render({ shape: 'circle' }, { icon: () => h('svg') })
+    expect(wrapper.classes()).toContain('mp-button--shape-circle')
     expect(wrapper.find('.mp-button__content').exists()).toBe(false)
+  })
+  it('supports default, rounded, pill, circle shapes and ButtonGroup shape inheritance', async () => {
+    const standalone = render({ shape: 'pill' }, { default: () => 'Capsule' })
+    expect(standalone.classes()).toContain('mp-button--shape-pill')
+    await standalone.setProps({ shape: 'rounded' })
+    expect(standalone.classes()).toContain('mp-button--shape-rounded')
+    await standalone.setProps({ shape: 'default' })
+    expect(standalone.classes().some((c) => c.includes('--shape-'))).toBe(false)
+
+    const grouped = mount(Button.Group, {
+      props: { shape: 'pill' },
+      slots: {
+        default: () => [
+          h(Button, null, { default: () => 'First' }),
+          h(Button, { shape: 'rounded' }, { default: () => 'Second' }),
+        ],
+      },
+    })
+    wrappers.push(grouped)
+    expect(grouped.classes()).toContain('mp-button-group--shape-pill')
+    const [first, second] = grouped.findAllComponents(Button)
+    expect(first.classes()).toContain('mp-button--shape-pill')
+    expect(second.classes()).toContain('mp-button--shape-rounded')
   })
   it('reuses the icon position while a stacked action is pending', async () => {
     const wrapper = render({ stacked: true, ripple: false }, { icon: () => h('svg'), default: 'Save' })

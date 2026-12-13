@@ -40,7 +40,7 @@ async function load() {
             { label: 'inline', value: 'inline' },
             { label: 'popup', value: 'popup' },
           ]"
-          variant="button"
+          variant="enclosed"
           size="sm"
         />
       </mp-form-item>

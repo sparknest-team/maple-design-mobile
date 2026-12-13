@@ -6,6 +6,7 @@ import type { SwitchProps, SwitchSize } from './props'
 export function useSwitchPlatform(props: Readonly<SwitchProps>) {
   const { form } = useForm()
   const item = useFormItem({
+    status: computed(() => props.status),
     disabled: computed(() => props.disabled),
     readonly: computed(() => props.readonly),
     formDisabled: form?.disabled,
@@ -13,6 +14,7 @@ export function useSwitchPlatform(props: Readonly<SwitchProps>) {
   })
   return {
     size: computed<SwitchSize>(() => props.size ?? 'md'),
+    status: item.mergedStatus,
     disabled: item.mergedDisabled,
     readonly: item.mergedReadonly,
     error: computed(() => !!item.mergedError.value),

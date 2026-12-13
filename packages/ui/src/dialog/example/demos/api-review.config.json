@@ -1,6 +1,27 @@
 {
   "fields": [
     {
+      "name": "top-divider",
+      "description": "标题与内容之间的分割线",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "bottom-divider",
+      "description": "内容与底部之间的分割线",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "dir",
+      "description": "阅读方向；省略时继承来源作用域。物理 left/right 方位保持原意。",
+      "type": "ReadingDirection (ltr / rtl)",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
       "name": "open",
       "description": "是否显示",
       "type": "boolean",
@@ -29,16 +50,16 @@
       "kind": "string"
     },
     {
-      "name": "type",
-      "description": "类型图标",
-      "type": "'info' | 'success' | 'warning' | 'error'",
+      "name": "status",
+      "description": "状态图标",
+      "type": "\"info\" | \"success\" | \"warning\" | \"danger\"",
       "defaultValue": "undefined",
       "kind": "enum",
       "options": [
         "info",
         "success",
         "warning",
-        "error"
+        "danger"
       ],
       "initial": "info"
     },
@@ -103,10 +124,80 @@
       "kind": "boolean"
     },
     {
+      "name": "confirm-button",
+      "description": "是否显示确认按钮",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
+      "name": "cancel-button",
+      "description": "是否显示取消按钮",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
       "name": "closable",
       "description": "显示右上角关闭按钮",
       "type": "boolean",
       "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
+      "name": "confirm-button-text",
+      "description": "确认按钮的文字",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "cancel-button-text",
+      "description": "取消按钮的文字",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "confirm-button-props",
+      "description": "确认按钮的属性配置",
+      "type": "ButtonProps",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "cancel-button-props",
+      "description": "取消按钮的属性配置",
+      "type": "ButtonProps",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "confirm-button-loading",
+      "description": "确认按钮的加载状态",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "cancel-button-loading",
+      "description": "取消按钮的加载状态",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "confirm-button-disabled",
+      "description": "确认按钮的禁用状态",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "cancel-button-disabled",
+      "description": "取消按钮的禁用状态",
+      "type": "boolean",
+      "defaultValue": "false",
       "kind": "boolean"
     },
     {
@@ -115,6 +206,51 @@
       "type": "boolean",
       "defaultValue": "true",
       "kind": "boolean"
+    },
+    {
+      "name": "overlay-class",
+      "description": "遮罩的自定义类名",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "dialog-class",
+      "description": "对话框面板的自定义类名",
+      "type": "string | any[]",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "body-class",
+      "description": "内容区的自定义类名",
+      "type": "string | any[]",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "overlay-style",
+      "description": "遮罩的自定义样式",
+      "type": "StyleValue",
+      "defaultValue": "undefined",
+      "kind": "json",
+      "initial": "{}"
+    },
+    {
+      "name": "dialog-style",
+      "description": "对话框面板的自定义样式",
+      "type": "StyleValue",
+      "defaultValue": "undefined",
+      "kind": "json",
+      "initial": "{}"
+    },
+    {
+      "name": "body-style",
+      "description": "内容区的自定义样式",
+      "type": "StyleValue",
+      "defaultValue": "undefined",
+      "kind": "json",
+      "initial": "{}"
     },
     {
       "name": "overlay-closable",
@@ -210,158 +346,21 @@
     },
     {
       "name": "z-index",
-      "description": "层级",
+      "description": "最外层层级",
       "type": "number",
       "defaultValue": "undefined",
       "kind": "number"
     },
     {
       "name": "before-close",
-      "description": "before hook; synchronous void waits for done; first completion wins",
-      "type": "boolean | Promise<boolean | void> | done callback",
+      "description": "返回 boolean/Promise 或调用 done；首次完成生效",
+      "type": "DialogBeforeClose",
       "defaultValue": "undefined",
-      "kind": "callback"
-    },
-    {
-      "name": "confirm-button",
-      "type": "boolean",
-      "defaultValue": "true",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "boolean"
-    },
-    {
-      "name": "cancel-button",
-      "type": "boolean",
-      "defaultValue": "true",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "boolean"
-    },
-    {
-      "name": "confirm-button-text",
-      "type": "string",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "string"
-    },
-    {
-      "name": "cancel-button-text",
-      "type": "string",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "string"
-    },
-    {
-      "name": "confirm-button-props",
-      "type": "ExtractPublicPropTypes<typeof buttonProps>",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
-      "name": "cancel-button-props",
-      "type": "ExtractPublicPropTypes<typeof buttonProps>",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
-      "name": "confirm-button-loading",
-      "type": "boolean",
-      "defaultValue": "false",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "boolean"
-    },
-    {
-      "name": "cancel-button-loading",
-      "type": "boolean",
-      "defaultValue": "false",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "boolean"
-    },
-    {
-      "name": "confirm-button-disabled",
-      "type": "boolean",
-      "defaultValue": "false",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "boolean"
-    },
-    {
-      "name": "cancel-button-disabled",
-      "type": "boolean",
-      "defaultValue": "false",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "boolean"
-    },
-    {
-      "name": "overlay-class",
-      "type": "string",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "string"
-    },
-    {
-      "name": "overlay-style",
-      "type": "CSSProperties",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
-      "name": "dialog-class",
-      "type": "string | any[]",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "[]"
-    },
-    {
-      "name": "dialog-style",
-      "type": "CSSProperties",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
-      "name": "body-class",
-      "type": "string | any[]",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "[]"
-    },
-    {
-      "name": "body-style",
-      "type": "StyleValue",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
-      "name": "top-divider",
-      "description": "标题与内容之间的分割线",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean"
-    },
-    {
-      "name": "bottom-divider",
-      "description": "内容与底部之间的分割线",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean"
+      "kind": "scenario"
     }
   ],
   "events": [
     "update:open",
-    "open",
-    "opened",
-    "close",
-    "closed",
     "confirm",
     "cancel",
     "click-overlay",
@@ -369,17 +368,22 @@
   ],
   "scenarios": [
     {
-      "name": "before-close",
+      "name": "dir",
       "kind": "prop",
       "demos": [
-        "async-close.vue",
-        "form-dialog.vue"
+        "dividers.en-US.vue",
+        "dividers.vue",
+        "guard-protocol.vue",
+        "service-container-content.vue",
+        "service-container.en-US.vue",
+        "service-container.vue"
       ]
     },
     {
       "name": "confirm-button-props",
       "kind": "prop",
       "demos": [
+        "confirm-box.en-US.vue",
         "confirm-box.vue"
       ]
     },
@@ -397,14 +401,30 @@
       "name": "body-class",
       "kind": "prop",
       "demos": [
+        "advanced-props.en-US.vue",
         "advanced-props.vue"
+      ]
+    },
+    {
+      "name": "before-close",
+      "kind": "prop",
+      "demos": [
+        "async-close.en-US.vue",
+        "async-close.vue",
+        "form-dialog.en-US.vue",
+        "form-dialog.vue",
+        "guard-protocol.vue"
       ]
     },
     {
       "name": "default",
       "kind": "slot",
       "demos": [
-        "confirm-box.vue"
+        "confirm-box.en-US.vue",
+        "confirm-box.vue",
+        "dividers.en-US.vue",
+        "dividers.vue",
+        "guard-protocol.vue"
       ]
     },
     {
@@ -412,15 +432,32 @@
       "kind": "slot",
       "demos": [
         "basic-usage.vue",
+        "advanced-props.en-US.vue",
         "advanced-props.vue",
+        "alert-dialog.en-US.vue",
         "alert-dialog.vue",
+        "async-close.en-US.vue",
         "async-close.vue",
+        "basic-usage.en-US.vue",
+        "confirm-box.en-US.vue",
         "confirm-box.vue",
+        "custom-button-text.en-US.vue",
         "custom-button-text.vue",
+        "custom-footer.en-US.vue",
         "custom-footer.vue",
+        "dividers.en-US.vue",
+        "dividers.vue",
+        "draggable.en-US.vue",
+        "draggable.vue",
+        "form-dialog.en-US.vue",
         "form-dialog.vue",
+        "function-call.en-US.vue",
         "function-call.vue",
+        "service-container.en-US.vue",
+        "service-container.vue",
+        "size-comparison.en-US.vue",
         "size-comparison.vue",
+        "type-icon.en-US.vue",
         "type-icon.vue"
       ]
     },
@@ -429,15 +466,26 @@
       "kind": "slot",
       "demos": [
         "basic-usage.vue",
+        "advanced-props.en-US.vue",
         "advanced-props.vue",
+        "alert-dialog.en-US.vue",
         "alert-dialog.vue",
+        "async-close.en-US.vue",
         "async-close.vue",
+        "basic-usage.en-US.vue",
+        "confirm-box.en-US.vue",
         "confirm-box.vue",
+        "custom-button-text.en-US.vue",
         "custom-button-text.vue",
+        "custom-footer.en-US.vue",
         "custom-footer.vue",
+        "form-dialog.en-US.vue",
         "form-dialog.vue",
+        "function-call.en-US.vue",
         "function-call.vue",
+        "size-comparison.en-US.vue",
         "size-comparison.vue",
+        "type-icon.en-US.vue",
         "type-icon.vue"
       ]
     },
@@ -479,13 +527,5 @@
   "slotDefaults": {
     "title": false,
     "footer": false
-  },
-  "methodNames": [
-    "dialog.open",
-    "dialog.confirm",
-    "dialog.alert",
-    "dialog.close",
-    "dialog.set-default-options",
-    "dialog.reset-default-options"
-  ]
+  }
 }

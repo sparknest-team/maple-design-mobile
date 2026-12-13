@@ -82,18 +82,20 @@ test('max diagnoses non-integer/nonfinite counts while preserving zero and legac
   }
 })
 
-test('radio slot replaces circle content while button variant retains its default label and native input', () => {
-  const custom = vi.fn(() => 'Custom radio')
-  const owner = mount(Radio, {
-    props: { editMode: 'direct', variant: 'button' },
-    slots: { radio: custom, default: () => 'Button label' },
-  })
-  try {
-    expect(custom).not.toHaveBeenCalled()
-    expect(owner.text()).toContain('Button label')
-    expect(owner.findAll('input[type=radio]')).toHaveLength(1)
-  } finally {
-    owner.unmount()
+test('radio slot replaces circle content while capsule and enclosed variants retain default label and native input', () => {
+  for (const variant of ['capsule', 'enclosed'] as const) {
+    const custom = vi.fn(() => 'Custom radio')
+    const owner = mount(Radio, {
+      props: { editMode: 'direct', variant },
+      slots: { radio: custom, default: () => 'Segment label' },
+    })
+    try {
+      expect(custom).not.toHaveBeenCalled()
+      expect(owner.text()).toContain('Segment label')
+      expect(owner.findAll('input[type=radio]')).toHaveLength(1)
+    } finally {
+      owner.unmount()
+    }
   }
 })
 

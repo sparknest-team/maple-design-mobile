@@ -1,9 +1,10 @@
 import type { ComputedRef, InjectionKey } from 'vue'
-import type { ComponentSize } from '../utils/constants'
+import type { ComponentSize, SemanticStatus } from '../utils/constants'
 import type { InputVariant } from './props'
 
 export interface InputGroupContext {
   size: ComputedRef<ComponentSize>
+  status: ComputedRef<SemanticStatus | undefined>
   disabled: ComputedRef<boolean>
   readonly: ComputedRef<boolean>
   variant: ComputedRef<InputVariant>

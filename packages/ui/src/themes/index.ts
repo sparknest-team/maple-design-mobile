@@ -1,10 +1,7 @@
-import alpsLight from './alps-light'
 import { convert } from './convert'
 import { createBrandDark } from './create-brand-dark'
 import defaultDark from './dark'
 import fireflyLight from './firefly-light'
-import mapleDark from './maple-dark'
-import mapleLight from './maple-light'
 import { toRem } from './toRem'
 import { toViewport } from './toViewport'
 
@@ -37,8 +34,6 @@ const defaultLight = {
 
 const Themes = {
   default: { light: defaultLight, dark: defaultDark },
-  maple: { light: mapleLight, dark: mapleDark },
-  alps: { light: alpsLight, dark: createBrandDark(alpsLight, 'alps') },
   firefly: { light: fireflyLight, dark: createBrandDark(fireflyLight, 'firefly') },
   toViewport,
   toRem,

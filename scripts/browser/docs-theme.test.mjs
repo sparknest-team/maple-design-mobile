@@ -13,11 +13,7 @@ const root = fileURLToPath(new URL('../../', import.meta.url))
 const themes = [
   { label: '默认暗色', value: 'darkTheme', dark: true },
   { label: '默认亮色', value: 'lightTheme', dark: false },
-  { label: '枫叶暗色', value: 'mapleDarkTheme', dark: true },
-  { label: '枫叶亮色', value: 'mapleLightTheme', dark: false },
-  { label: 'Alps 乐道', value: 'alpsLightTheme', dark: false },
   { label: 'Firefly 萤火虫', value: 'fireflyLightTheme', dark: false },
-  { label: 'Alps 乐道暗色', value: 'alpsDarkTheme', dark: true },
   { label: 'Firefly 萤火虫暗色', value: 'fireflyDarkTheme', dark: true },
 ]
 const contentTypes = {

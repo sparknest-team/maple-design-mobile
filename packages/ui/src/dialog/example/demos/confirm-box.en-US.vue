@@ -30,7 +30,7 @@ async function createDangerConfirm() {
   <mp-button status="primary" block @click="createConfirm">Confirmation dialog</mp-button>
   <mp-button status="danger" block @click="createDangerConfirm">Confirm destructive action</mp-button>
   <mp-button status="warning" block @click="confirmOpen = true">Component invocation</mp-button>
-  <mp-dialog v-model:open="confirmOpen" type="warning" title="Confirm action" message="Proceed with this action??" />
+  <mp-dialog v-model:open="confirmOpen" status="warning" title="Confirm action" message="Proceed with this action??" />
 </template>
 
 <style lang="less" scoped>

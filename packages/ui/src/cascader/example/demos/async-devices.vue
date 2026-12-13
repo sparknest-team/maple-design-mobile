@@ -35,7 +35,7 @@ async function load() {
           { label: '直接编辑', value: 'direct' },
           { label: '弹窗编辑', value: 'popup' },
         ]"
-        variant="button"
+        variant="enclosed"
         size="sm"
       />
     </mp-form-item>

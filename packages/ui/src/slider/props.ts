@@ -1,7 +1,7 @@
 import type { PropType, VNodeChild } from 'vue'
 import { fieldPresentationProps } from '../_components/field-presentation/props'
 import type { CompatiblePublicProps as ExtractPublicPropTypes } from '../_utils/public-props'
-import type { Orientation } from '../utils/constants'
+import { semanticStatuses, type Orientation, type SemanticStatus } from '../utils/constants'
 import { emptyValueProp } from '../utils/empty-value'
 
 export type SliderValue = number | [number, number]
@@ -35,6 +35,11 @@ export const sliderProps = {
   readonly: { type: Boolean, default: undefined },
   /** 未传时继承表单错误状态 */
   error: { type: Boolean, default: undefined },
+  /** 语义状态；未传时继承表单状态 */
+  status: {
+    type: String as PropType<SemanticStatus>,
+    validator: (value: SemanticStatus) => semanticStatuses.includes(value),
+  },
   /** 显示步长刻度，最多 1000 个 */
   showTicks: Boolean,
   /** 显示 InputNumber 数字输入 */

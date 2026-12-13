@@ -61,7 +61,7 @@ const contact = ref('')
         v-model="background"
         aria-label="Card background"
         :options="backgrounds"
-        variant="button"
+        variant="enclosed"
         size="sm"
       />
     </mp-form-item>

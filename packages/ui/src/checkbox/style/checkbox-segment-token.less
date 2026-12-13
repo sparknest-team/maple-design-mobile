@@ -1,0 +1,26 @@
+@import '../../style/theme/local-scope.less';
+:root {
+  --mp-internal-checkbox-segment-height: var(--mp-sys-control-height-md);
+  --mp-internal-checkbox-segment-font-size: var(--mp-sys-font-size-md);
+  --mp-internal-checkbox-segment-padding: var(--mp-sys-space-6);
+  --mp-internal-checkbox-segment-gap: 3px;
+  --mp-internal-checkbox-segment-min-width-ratio: 1.5;
+  --mp-internal-checkbox-segment-radius: ~'min(12px, var(--mp-sys-radius-md))';
+  --mp-internal-checkbox-segment-capsule-radius: var(--mp-sys-radius-pill);
+  --mp-internal-checkbox-segment-group-bg: var(--mp-sys-color-surface-muted);
+  --mp-internal-checkbox-segment-bg: var(--mp-sys-color-surface-default);
+  --mp-internal-checkbox-segment-hover: var(--mp-sys-color-state-hover);
+  --mp-internal-checkbox-segment-active-weight: var(--mp-sys-font-weight-medium);
+  --mp-internal-checkbox-outline-border-width: 1px;
+  --mp-internal-checkbox-outline-radius: var(--mp-sys-radius-md);
+  --mp-internal-checkbox-outline-bg: transparent;
+  --mp-internal-checkbox-outline-checked-bg: color-mix(
+    in srgb,
+    var(--mp-checkbox-control-color-checked) 10%,
+    transparent
+  );
+  --mp-internal-checkbox-outline-border-color: var(--mp-checkbox-control-color);
+  --mp-internal-checkbox-outline-border-color-hover: var(--mp-checkbox-control-color-checked);
+  --mp-internal-checkbox-outline-border-color-checked: var(--mp-checkbox-control-color-checked);
+  --mp-internal-checkbox-outline-border-color-disabled: var(--mp-sys-color-border-subtle);
+}

@@ -5,8 +5,7 @@
       "description": "单行或多行文字；图片加载失败时作为回退内容",
       "type": "string | string[]",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "image",
@@ -34,16 +33,14 @@
       "description": "水印间距 [x, y]",
       "type": "[number, number]",
       "defaultValue": "(): [number, number] => [90, 90]",
-      "kind": "json",
-      "initial": "[16,16]"
+      "kind": "scenario"
     },
     {
       "name": "offset",
       "description": "第一块水印相对容器的偏移，默认是间距的一半",
       "type": "[number, number]",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "[16,16]"
+      "kind": "scenario"
     },
     {
       "name": "rotate",
@@ -107,97 +104,6 @@
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
-    },
-    {
-      "name": "WatermarkFont.color",
-      "description": "font · ",
-      "type": "string",
-      "defaultValue": "var(--mp-watermark-content-color)",
-      "kind": "string",
-      "path": [
-        "font",
-        "color"
-      ]
-    },
-    {
-      "name": "WatermarkFont.font-size",
-      "description": "font · ",
-      "type": "number",
-      "defaultValue": "16",
-      "kind": "number",
-      "path": [
-        "font",
-        "fontSize"
-      ]
-    },
-    {
-      "name": "WatermarkFont.font-family",
-      "description": "font · ",
-      "type": "string",
-      "defaultValue": "sans-serif",
-      "kind": "string",
-      "path": [
-        "font",
-        "fontFamily"
-      ]
-    },
-    {
-      "name": "WatermarkFont.font-style",
-      "description": "font · ",
-      "type": "'normal' | 'italic' | 'oblique'",
-      "defaultValue": "normal",
-      "kind": "enum",
-      "options": [
-        "normal",
-        "italic",
-        "oblique"
-      ],
-      "initial": "normal",
-      "path": [
-        "font",
-        "fontStyle"
-      ]
-    },
-    {
-      "name": "WatermarkFont.font-weight",
-      "description": "font · ",
-      "type": "string | number",
-      "defaultValue": "normal",
-      "kind": "scalar",
-      "path": [
-        "font",
-        "fontWeight"
-      ]
-    },
-    {
-      "name": "WatermarkFont.text-align",
-      "description": "font · ",
-      "type": "CanvasTextAlign",
-      "defaultValue": "center",
-      "kind": "enum",
-      "options": [
-        "left",
-        "right",
-        "center",
-        "start",
-        "end"
-      ],
-      "initial": "center",
-      "path": [
-        "font",
-        "textAlign"
-      ]
-    },
-    {
-      "name": "WatermarkFont.line-height",
-      "description": "font · ",
-      "type": "number",
-      "defaultValue": "fontSize × 1.4",
-      "kind": "number",
-      "path": [
-        "font",
-        "lineHeight"
-      ]
     }
   ],
   "events": [
@@ -208,10 +114,14 @@
       "name": "content",
       "kind": "prop",
       "demos": [
-        "geometry-comparison.vue",
+        "fullscreen.en-US.vue",
         "fullscreen.vue",
+        "geometry-comparison.en-US.vue",
+        "geometry-comparison.vue",
+        "image-watermark.en-US.vue",
         "image-watermark.vue",
         "multiline.vue",
+        "text-watermark.en-US.vue",
         "text-watermark.vue"
       ]
     },
@@ -219,7 +129,9 @@
       "name": "gap",
       "kind": "prop",
       "demos": [
+        "geometry-comparison.en-US.vue",
         "geometry-comparison.vue",
+        "text-watermark.en-US.vue",
         "text-watermark.vue"
       ]
     },
@@ -227,15 +139,21 @@
       "name": "offset",
       "kind": "prop",
       "demos": [
-        "geometry-comparison.vue",
-        "fullscreen.vue"
+        "fullscreen.en-US.vue",
+        "fullscreen.vue",
+        "geometry-comparison.en-US.vue",
+        "geometry-comparison.vue"
       ]
     },
     {
       "name": "font",
       "kind": "prop",
       "demos": [
+        "geometry-comparison.en-US.vue",
+        "geometry-comparison.vue",
+        "image-watermark.en-US.vue",
         "image-watermark.vue",
+        "text-watermark.en-US.vue",
         "text-watermark.vue"
       ]
     },
@@ -251,8 +169,5 @@
     }
   ],
   "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": [
-    "redraw"
-  ]
+  "slotDefaults": {}
 }

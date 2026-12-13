@@ -55,8 +55,6 @@ maple-cli gen
 | `themeKey`          | 主题在本地存储中的 key                         | _string_                                                                                                                            | `MAPLE_THEME` |
 | `lightTheme`        | 默认品牌亮色文档主题                           | _Record<string, any>_                                                                                                               | `-`           |
 | `darkTheme`         | 默认品牌暗色文档主题                           | _Record<string, any>_                                                                                                               | `-`           |
-| `mapleLightTheme`   | 枫叶品牌亮色文档主题                           | _Record<string, any>_                                                                                                               | `-`           |
-| `mapleDarkTheme`    | 枫叶品牌暗色文档主题                           | _Record<string, any>_                                                                                                               | `-`           |
 | `pc`                | pc 端文档结构配置                              | _[MapleConfigPc](https://github.com/sparknest-team/maple-design-mobile/blob/main/packages/cli/src/node/config/maple.config.ts)_     | `-`           |
 | `mobile`            | mobile 端文档结构配置                          | _[MapleConfigMobile](https://github.com/sparknest-team/maple-design-mobile/blob/main/packages/cli/src/node/config/maple.config.ts)_ | `-`           |
 | `directives`        | 组件库指令文件夹名称                           | _string[]_                                                                                                                          | `[]`          |
@@ -95,8 +93,6 @@ Markdown 支持独立一行的 `<demo src="../example/demos/basic.vue"></demo>`�
 Demo 通过 `import { demoEnglish } from '@maple-design/cli-vue/demo-language'` 读取站点语言。桌面卡片和手机预览都随全局 Locale 更新，模板直接使用 `demoEnglish`，脚本读取 `demoEnglish.value`。
 
 文档站自动组件引用依据公开导出表直达源码模块，避免组件内部再经过全库根入口导致循环分包；显式函数导入仍可写 `import { Message } from '@maple-design/ui-vue'`，自动样式注入保留。该解析只作用于站点，不改变 npm 包入口或共享两库运行时。
-
-独立 Playground 仍需要已构建的组件包：先在仓库根执行 `pnpm build:lib`，再执行 `pnpm dev:play`。它读取发布入口与 CSS 并将浏览器资源写入自己的 `public`，不是文档 dev 的占位入口。
 
 ```shell
 # playground-ignore

@@ -1,5 +1,10 @@
 <template>
-  <div :class="classes(n(), n('--' + listType))" :aria-busy="uploader.guardPending.value || undefined">
+  <div
+    :class="
+      classes(n(), n('--' + listType), [mergedStatus, n('--status-' + mergedStatus)], [mergedError, n('--error')])
+    "
+    :aria-busy="uploader.guardPending.value || undefined"
+  >
     <input
       ref="inputRef"
       :aria-describedby="describeError($attrs['aria-describedby'])"
@@ -207,7 +212,7 @@ const slots = defineSlots<UploadSlots>()
 const vRipple = Ripple
 const { n, classes } = createNamespace('upload')
 const text = useUploadLocale()
-const { mergedDisabled, mergedReadonly, eventHandlers } = useUploadForm(props)
+const { mergedDisabled, mergedReadonly, mergedError, mergedStatus, eventHandlers } = useUploadForm(props)
 const video = ref<UploadFileItem>()
 let imageHandle: ImagePreviewHandle | undefined
 const previewReleases = new Set<() => void>()

@@ -1,6 +1,25 @@
 {
   "fields": [
     {
+      "name": "loading",
+      "description": "",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "loading-mode",
+      "description": "",
+      "type": "\"default\" | \"line\"",
+      "defaultValue": "'default'",
+      "kind": "enum",
+      "options": [
+        "default",
+        "line"
+      ],
+      "initial": "default"
+    },
+    {
       "name": "tag",
       "description": "",
       "type": "'div' | 'span'",
@@ -17,8 +36,7 @@
       "description": "",
       "type": "unknown",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "null"
+      "kind": "scenario"
     },
     {
       "name": "id",
@@ -84,13 +102,6 @@
       "kind": "boolean"
     },
     {
-      "name": "line",
-      "description": "",
-      "type": "boolean",
-      "defaultValue": "true",
-      "kind": "boolean"
-    },
-    {
       "name": "focused",
       "description": "",
       "type": "boolean",
@@ -105,6 +116,45 @@
       "kind": "boolean"
     },
     {
+      "name": "disabled",
+      "description": "",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "readonly",
+      "description": "",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "error",
+      "description": "",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "status",
+      "description": "",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "default",
+        "primary",
+        "secondary",
+        "tertiary",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "initial": "default"
+    },
+    {
       "name": "clearable",
       "description": "",
       "type": "boolean",
@@ -117,70 +167,71 @@
       "type": "string",
       "defaultValue": "undefined",
       "kind": "string"
-    },
-    {
-      "name": "error",
-      "type": "boolean",
-      "defaultValue": "false",
-      "description": "错误状态，由消费者管理。",
-      "kind": "boolean"
-    },
-    {
-      "name": "disabled",
-      "type": "boolean",
-      "defaultValue": "false",
-      "description": "禁用状态，由消费者合并 Form/Group 后传入。",
-      "kind": "boolean"
-    },
-    {
-      "name": "readonly",
-      "type": "boolean",
-      "defaultValue": "false",
-      "description": "只读状态，禁止清除但保留展示。",
-      "kind": "boolean"
-    },
-    {
-      "name": "text-color",
-      "type": "string",
-      "defaultValue": "undefined",
-      "description": "自定义文字颜色。",
-      "kind": "string",
-      "initial": "#5268cc"
-    },
-    {
-      "name": "focus-color",
-      "type": "string",
-      "defaultValue": "undefined",
-      "description": "自定义聚焦颜色。",
-      "kind": "string",
-      "initial": "#5268cc"
-    },
-    {
-      "name": "blur-color",
-      "type": "string",
-      "defaultValue": "undefined",
-      "description": "自定义未聚焦颜色。",
-      "kind": "string",
-      "initial": "#5268cc"
     }
   ],
-  "events": [],
+  "events": [
+    "clear",
+    "mousedown"
+  ],
   "scenarios": [
     {
       "name": "value",
       "kind": "prop",
       "demos": [
+        "../review-fixture.vue",
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "control-sizes.en-US.vue",
+        "control-sizes.vue",
+        "loading.en-US.vue",
+        "loading.vue"
+      ]
+    },
+    {
+      "name": "default",
+      "kind": "slot",
+      "demos": [
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "loading.en-US.vue",
+        "loading.vue"
+      ]
+    },
+    {
+      "name": "prefix",
+      "kind": "slot",
+      "demos": [
         "../review-fixture.vue"
       ]
+    },
+    {
+      "name": "suffix",
+      "kind": "slot",
+      "demos": [
+        "../review-fixture.vue"
+      ]
+    },
+    {
+      "name": "clear-icon",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "loading-icon",
+      "kind": "slot",
+      "demos": []
     }
   ],
   "slotNames": [
     "prefix",
-    "suffix"
+    "suffix",
+    "clear-icon",
+    "loading-icon"
   ],
   "slotDefaults": {
     "prefix": true,
-    "suffix": true
-  },
-  "methodNames": []
+    "suffix": true,
+    "clear-icon": false,
+    "loading-icon": false
+  }
 }

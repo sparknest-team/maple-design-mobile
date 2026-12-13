@@ -2,26 +2,24 @@
   "fields": [
     {
       "name": "model-value",
-      "description": "绑定的值",
+      "description": "外部列值数组；初始化及外部变化同步候选",
       "type": "(string | number)[]",
-      "defaultValue": "() => []",
-      "kind": "json",
-      "initial": "[]"
+      "defaultValue": "undefined",
+      "kind": "scenario"
     },
     {
       "name": "default-value",
-      "description": "非受控初始值，仅创建时读取",
+      "description": "非受控初始列值，仅创建时读取",
       "type": "(string | number)[]",
-      "defaultValue": "undefined",
-      "kind": "json"
+      "defaultValue": "() => []",
+      "kind": "scenario"
     },
     {
       "name": "columns",
       "description": "列内容",
       "type": "PickerColumnOption[] | PickerColumnOption[][]",
       "defaultValue": "() => []",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "title",
@@ -35,8 +33,7 @@
       "description": "自定义列字段映射（label 对应文本，默认 text）",
       "type": "{ label?, value?, children? }",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "toolbar",
@@ -57,8 +54,7 @@
       "description": "已选中的选项值，选项右侧显示对号",
       "type": "(string | number)[]",
       "defaultValue": "() => []",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "cascade",
@@ -119,98 +115,54 @@
       "kind": "boolean"
     },
     {
+      "name": "dynamic",
+      "description": "内部弹层适配开关；false 为嵌入式组件",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "open",
+      "description": "dynamic=true 时的受控开关",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "default-open",
+      "description": "非受控初始开关，仅创建时读取",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "popup-container",
+      "description": "dynamic=true 时的挂载容器；false 保持原位",
+      "type": "string | HTMLElement | false",
+      "defaultValue": "undefined",
+      "kind": "json",
+      "initial": "\"body\""
+    },
+    {
+      "name": "overlay-closable",
+      "description": "动态弹层点击遮罩时请求关闭",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
+      "name": "safe-area",
+      "description": "动态弹层底部及左右安全区",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
       "name": "columns-count",
       "type": "string | number",
       "defaultValue": "undefined",
       "description": "源码公开属性 / Public source prop",
       "kind": "scalar"
-    },
-    {
-      "name": "dynamic",
-      "type": "boolean",
-      "defaultValue": "false",
-      "description": "// dynamic internal",
-      "kind": "boolean"
-    },
-    {
-      "name": "safe-area",
-      "type": "boolean",
-      "defaultValue": "false",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "boolean"
-    },
-    {
-      "name": "PickerColumnOption.text",
-      "description": "columns.0 · 文本",
-      "type": "string | number",
-      "defaultValue": "-",
-      "kind": "scalar",
-      "path": [
-        "columns",
-        0,
-        "text"
-      ]
-    },
-    {
-      "name": "PickerColumnOption.value",
-      "description": "columns.0 · 值",
-      "type": "string | number",
-      "defaultValue": "-",
-      "kind": "scalar",
-      "path": [
-        "columns",
-        0,
-        "value"
-      ]
-    },
-    {
-      "name": "PickerColumnOption.disabled",
-      "description": "columns.0 · 是否禁用",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean",
-      "path": [
-        "columns",
-        0,
-        "disabled"
-      ]
-    },
-    {
-      "name": "PickerColumnOption.children",
-      "description": "columns.0 · 子列表",
-      "type": "PickerColumnOption[]",
-      "defaultValue": "-",
-      "kind": "json",
-      "initial": "[]",
-      "path": [
-        "columns",
-        0,
-        "children"
-      ]
-    },
-    {
-      "name": "PickerColumnOption.class-name",
-      "description": "columns.0 · 附加的类名",
-      "type": "string",
-      "defaultValue": "-",
-      "kind": "string",
-      "path": [
-        "columns",
-        0,
-        "className"
-      ]
-    },
-    {
-      "name": "PickerColumnOption.text-class-name",
-      "description": "columns.0 · 文本附加的类名",
-      "type": "string",
-      "defaultValue": "-",
-      "kind": "string",
-      "path": [
-        "columns",
-        0,
-        "textClassName"
-      ]
     }
   ],
   "events": [
@@ -218,11 +170,22 @@
     "cancel",
     "confirm",
     "key-escape",
-    "update:modelValue"
+    "update:modelValue",
+    "update:open",
+    "open",
+    "opened",
+    "close",
+    "closed",
+    "click-overlay"
   ],
   "scenarios": [
     {
       "name": "model-value",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "default-value",
       "kind": "prop",
       "demos": []
     },
@@ -286,9 +249,5 @@
     "title": false,
     "cancel": false,
     "confirm": false
-  },
-  "methodNames": [
-    "confirm",
-    "cancel"
-  ]
+  }
 }

@@ -1,6 +1,6 @@
 import type { PropType } from 'vue'
 import type { CompatiblePublicProps as ExtractPublicPropTypes } from '../_utils/public-props'
-import { componentSizes, type ComponentSize } from '../utils/constants'
+import { componentSizes, semanticStatuses, type ComponentSize, type SemanticStatus } from '../utils/constants'
 
 export const fieldVariants = ['filled', 'outline', 'standard'] as const
 export type FieldDecoratorVariant = (typeof fieldVariants)[number]
@@ -42,14 +42,17 @@ export const fieldDecoratorProps = {
     default: 'outline',
     validator: (value: FieldDecoratorVariant) => fieldVariants.includes(value),
   },
+  /** 语义状态。 */
+  status: {
+    type: String as PropType<SemanticStatus>,
+    validator: (value: SemanticStatus) => semanticStatuses.includes(value),
+  },
   /** 提示文字。 */
   placeholder: String,
   /** 是否启用浮动提示。 */
   hint: { type: Boolean, default: false },
   /** 未浮起时是否垂直居中；多行控件可设为 false。 */
   hintCenter: { type: Boolean, default: true },
-  /** 是否显示边框或底线。 */
-  line: { type: Boolean, default: true },
   /** 焦点状态，由消费者管理。 */
   focused: Boolean,
   /** 错误状态，由消费者管理。 */
@@ -62,12 +65,6 @@ export const fieldDecoratorProps = {
   clearable: Boolean,
   /** 正在输入法组合输入。 */
   composing: Boolean,
-  /** 自定义文字颜色。 */
-  textColor: String,
-  /** 自定义聚焦颜色。 */
-  focusColor: String,
-  /** 自定义未聚焦颜色。 */
-  blurColor: String,
   /** 光标样式。 */
   cursor: String,
 }

@@ -1,0 +1,158 @@
+{
+  "fields": [
+    {
+      "name": "id",
+      "description": "分区锚点",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "title",
+      "description": "标题文本",
+      "type": "string",
+      "defaultValue": "''",
+      "kind": "string"
+    },
+    {
+      "name": "description",
+      "description": "标题下方的说明",
+      "type": "string",
+      "defaultValue": "''",
+      "kind": "string"
+    },
+    {
+      "name": "size",
+      "description": "视觉尺寸（xs / sm / md / lg / xl）",
+      "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+      "defaultValue": "'md'",
+      "kind": "enum",
+      "options": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "initial": "md"
+    },
+    {
+      "name": "variant",
+      "description": "外观，可选 plain、heading-line、tonal、outline",
+      "type": "'heading-line' | 'plain' | 'tonal' | 'outline'",
+      "defaultValue": "'heading-line'",
+      "kind": "enum",
+      "options": [
+        "heading-line",
+        "plain",
+        "tonal",
+        "outline"
+      ],
+      "initial": "heading-line"
+    },
+    {
+      "name": "status",
+      "description": "状态决定色条、tonal 浅色背景和 outline 描边的颜色（default / info / success / warning / danger）",
+      "type": "SectionStatus",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "heading-level",
+      "description": "标题层级，取值 1 至 6",
+      "type": "1 | 2 | 3 | 4 | 5 | 6",
+      "defaultValue": "4",
+      "kind": "enum",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "initial": "4"
+    },
+    {
+      "name": "show-marker",
+      "description": "显示色条",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "marker-placement",
+      "description": "色条位置（title / section）",
+      "type": "'title' | 'section'",
+      "defaultValue": "'title'",
+      "kind": "enum",
+      "options": [
+        "title",
+        "section"
+      ],
+      "initial": "title"
+    }
+  ],
+  "events": [],
+  "scenarios": [
+    {
+      "name": "status",
+      "kind": "prop",
+      "demos": [
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "sizes.vue"
+      ]
+    },
+    {
+      "name": "default",
+      "kind": "slot",
+      "demos": [
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "sizes.vue"
+      ]
+    },
+    {
+      "name": "title",
+      "kind": "slot",
+      "demos": [
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "inline-form.vue",
+        "line.vue",
+        "outline.vue",
+        "plain.vue",
+        "sizes.vue"
+      ]
+    },
+    {
+      "name": "description",
+      "kind": "slot",
+      "demos": [
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "outline.vue",
+        "plain.vue",
+        "sizes.vue"
+      ]
+    },
+    {
+      "name": "extra",
+      "kind": "slot",
+      "demos": [
+        "line.vue"
+      ]
+    }
+  ],
+  "slotNames": [
+    "title",
+    "description",
+    "extra"
+  ],
+  "slotDefaults": {
+    "title": false,
+    "description": false,
+    "extra": false
+  }
+}

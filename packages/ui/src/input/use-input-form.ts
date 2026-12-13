@@ -7,7 +7,7 @@ import type { InputProps } from './props'
 
 /** Connect field controls to Maple's existing Form system. */
 export function useInputForm(
-  props: Readonly<Pick<InputProps, 'size' | 'disabled' | 'readonly' | 'error'>>,
+  props: Readonly<Pick<InputProps, 'size' | 'status' | 'disabled' | 'readonly' | 'error'>>,
   options: { uninject?: boolean } = {},
 ) {
   const boundary = inject(fieldEditorBoundary, false)
@@ -21,6 +21,7 @@ export function useInputForm(
   const { form } = useForm()
   const state = useFormItem({
     size: computed(() => props.size ?? group?.size.value),
+    status: computed(() => props.status ?? group?.status.value),
     disabled: computed(() => props.disabled ?? group?.disabled.value),
     readonly: computed(() => props.readonly ?? group?.readonly.value),
     error: toRef(props, 'error'),

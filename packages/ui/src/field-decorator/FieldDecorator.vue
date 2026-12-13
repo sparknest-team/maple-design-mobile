@@ -8,6 +8,7 @@
         n(),
         n(`--size-${size}`),
         n(`--variant-${variant}`),
+        [status, n(`--status-${status}`)],
         [disabled, n('--disabled')],
         [readonly, n('--readonly')],
         [error, n('--error')],
@@ -17,7 +18,7 @@
         [!hintCenter, n('--multiline')],
       )
     "
-    :style="[geometry, colors]"
+    :style="[geometry, cursorStyle]"
     :title="title"
     @mousedown="emit('mousedown', $event)"
   >
@@ -45,19 +46,17 @@
       <slot name="suffix" />
     </span>
     <span v-if="loading && loadingMode === 'line'" :class="n('loading-line')" aria-hidden="true"><span /></span>
-    <template v-if="line">
-      <template v-for="part in ['border', 'border-state']" :key="part">
-        <fieldset
-          v-if="variant === 'outline' && hasHint"
-          :class="classes(n(part), n('border--notched'))"
-          aria-hidden="true"
-        >
-          <legend :class="classes(n('legend'), [floating, n('legend--open')])">
-            <span>{{ placeholder }}</span>
-          </legend>
-        </fieldset>
-        <span v-else :class="n(part)" aria-hidden="true" />
-      </template>
+    <template v-for="part in ['border', 'border-state']" :key="part">
+      <fieldset
+        v-if="variant === 'outline' && hasHint"
+        :class="classes(n(part), n('border--notched'))"
+        aria-hidden="true"
+      >
+        <legend :class="classes(n('legend'), [floating, n('legend--open')])">
+          <span>{{ placeholder }}</span>
+        </legend>
+      </fieldset>
+      <span v-else :class="n(part)" aria-hidden="true" />
     </template>
   </component>
 </template>
@@ -86,10 +85,7 @@ const hasValue = computed(() =>
 const hasHint = computed(() => props.hint && Boolean(props.placeholder))
 const floating = computed(() => hasHint.value && (props.focused || props.composing || hasValue.value))
 const showClear = computed(() => props.clearable && hasValue.value && !props.disabled && !props.readonly)
-const colors = computed(() => ({
-  '--mp-field-custom-text': props.textColor,
-  '--mp-field-custom-focus': props.focusColor,
-  '--mp-field-custom-blur': props.blurColor,
+const cursorStyle = computed(() => ({
   cursor: props.disabled ? undefined : props.cursor,
 }))
 function handleClear(event: Event = new Event('clear')) {

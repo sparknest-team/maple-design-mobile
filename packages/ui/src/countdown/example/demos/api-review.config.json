@@ -31,6 +31,7 @@
       "name": "default",
       "kind": "slot",
       "demos": [
+        "format-comparison.en-US.vue",
         "format-comparison.vue"
       ]
     },
@@ -38,6 +39,7 @@
       "name": "start",
       "kind": "method",
       "demos": [
+        "manual-control.en-US.vue",
         "manual-control.vue"
       ]
     },
@@ -45,6 +47,7 @@
       "name": "pause",
       "kind": "method",
       "demos": [
+        "manual-control.en-US.vue",
         "manual-control.vue"
       ]
     },
@@ -52,15 +55,11 @@
       "name": "reset",
       "kind": "method",
       "demos": [
+        "manual-control.en-US.vue",
         "manual-control.vue"
       ]
     }
   ],
   "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": [
-    "start",
-    "pause",
-    "reset"
-  ]
+  "slotDefaults": {}
 }

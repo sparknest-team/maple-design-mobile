@@ -11,7 +11,6 @@ packages/ui/types
 packages/icons/types
 # docs site build output (static assets live in public/)
 packages/ui/site
-packages/ui-playground/site
 node_modules/
 artifacts/docs-components/
 storybook-static/

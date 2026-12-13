@@ -49,13 +49,6 @@
       "type": "string | number",
       "defaultValue": "0",
       "kind": "scalar"
-    },
-    {
-      "name": "index",
-      "description": "索引字符",
-      "type": "number | string",
-      "defaultValue": "-",
-      "kind": "scalar"
     }
   ],
   "events": [
@@ -69,6 +62,11 @@
       "demos": []
     },
     {
+      "name": "anchor-name",
+      "kind": "slot",
+      "demos": []
+    },
+    {
       "name": "scroll-to",
       "kind": "method",
       "demos": [
@@ -76,9 +74,10 @@
       ]
     }
   ],
-  "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": [
-    "scroll-to"
-  ]
+  "slotNames": [
+    "anchor-name"
+  ],
+  "slotDefaults": {
+    "anchor-name": false
+  }
 }

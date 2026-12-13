@@ -10,8 +10,6 @@ packages/ui/types-generated/**
 packages/cli/template/**
 packages/ui/site/**
 packages/ui/public/**
-packages/ui-playground/site/**
-packages/ui-playground/public/**
 .maple/**
 packages/ui/.maple/**
 

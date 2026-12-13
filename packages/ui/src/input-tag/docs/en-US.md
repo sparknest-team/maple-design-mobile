@@ -14,6 +14,14 @@ Tags wrap automatically and scroll inside the input after three rows. Candidates
 
 ## Appearance and states
 
+### Appearance configuration comparison
+
+Choose a dimension to compare all its values side by side while keeping other settings and content identical.
+
+```demo
+../example/demos/appearance-lab.en-US.vue
+```
+
 ### Tag input size and state
 
 
@@ -130,6 +138,7 @@ Public Props exclude the internal composition controls `baseCls`, `focused`, `di
 | placeholder | Placeholder | `string` | `-` |
 | disabled | Whether disabled | `boolean` | `-` |
 | error | Whether it is an error state | `boolean` | `-` |
+| status | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | undefined |
 | readonly | Whether it is read-only mode | `boolean` | `-` |
 | clearable | Enables the clear action | `boolean` | `false` |
 | size | The size of the input | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` |

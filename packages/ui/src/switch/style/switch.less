@@ -14,7 +14,7 @@
   height: calc(var(--mp-switch-local-height) * var(--mp-switch-scale));
   padding: 0;
   border: 0;
-  border-radius: var(--mp-switch-radius);
+  border-radius: var(--mp-switch-border-radius);
   background: transparent;
   vertical-align: middle;
   cursor: pointer;
@@ -61,7 +61,7 @@
     justify-content: center;
     width: calc(var(--mp-switch-local-handle) * var(--mp-switch-scale));
     height: calc(var(--mp-switch-local-handle) * var(--mp-switch-scale));
-    border-radius: var(--mp-switch-radius);
+    border-radius: inherit;
     background: var(--mp-switch-handle-background);
     color: var(--mp-switch-handle-color);
     transition:
@@ -84,6 +84,28 @@
     padding-inline: calc(2 * var(--mp-switch-gap) * var(--mp-switch-scale))
       calc((var(--mp-switch-local-handle) + 2 * var(--mp-switch-gap)) * var(--mp-switch-scale));
   }
+  .status(@status) {
+    &--status-@{status}.mp-switch--checked:not(.mp-switch--error) {
+      .mp-switch__track {
+        background: var(--mp-switch-current-track, var(~'--mp-switch-status-@{status}-color'));
+      }
+      .mp-switch__handle {
+        background: var(~'--mp-switch-status-@{status}-handle-background');
+        color: var(~'--mp-switch-status-@{status}-handle-color');
+      }
+      .mp-switch__text {
+        color: var(~'--mp-switch-status-@{status}-text-color');
+      }
+    }
+  }
+  .status(default);
+  .status(primary);
+  .status(secondary);
+  .status(tertiary);
+  .status(info);
+  .status(success);
+  .status(warning);
+  .status(danger);
   &__loading {
     width: 80%;
     height: 80%;
@@ -98,9 +120,11 @@
     opacity: 0;
     animation: mp-switch-ripple var(--mp-switch-ripple-duration) ease-out;
   }
-  &--variant-round,
-  &--variant-round &__handle {
-    border-radius: var(--mp-switch-round-radius);
+  &--shape-rounded {
+    border-radius: min(8px, var(--mp-sys-radius-md));
+  }
+  &--shape-pill {
+    border-radius: var(--mp-sys-radius-pill);
   }
   &--variant-line {
     --mp-switch-local-handle: var(--mp-switch-line-handle-size);
@@ -111,25 +135,95 @@
     height: calc(var(--mp-switch-line-height) * var(--mp-switch-scale));
     transform: translateY(-50%);
   }
-  &--variant-tonal {
-    --mp-switch-local-width: var(--mp-switch-tonal-width);
-    --mp-switch-local-height: var(--mp-switch-tonal-height);
-    --mp-switch-local-handle: var(--mp-switch-tonal-handle-size);
-  }
   &--variant-tonal:not(.mp-switch--checked) &__track {
     background: var(--mp-switch-current-track, var(--mp-switch-tonal-track-background));
-    border: var(--mp-switch-tonal-border-width) solid var(--mp-switch-tonal-border-color);
-    box-sizing: border-box;
   }
   &--variant-tonal:not(.mp-switch--checked) &__handle {
-    background: var(--mp-switch-tonal-border-color);
-  }
-  &--variant-tonal:not(.mp-switch--checked) &__handle {
+    background: var(--mp-switch-tonal-unchecked-handle-background);
     color: var(--mp-switch-tonal-handle-color);
   }
   &--variant-tonal:not(.mp-switch--checked) &__text {
     color: var(--mp-switch-tonal-text-color);
   }
+  &--variant-tonal.mp-switch--checked:not(.mp-switch--error) {
+    .mp-switch__track {
+      background: var(
+        --mp-switch-current-track,
+        color-mix(in srgb, var(--mp-switch-track-active-background) 18%, transparent)
+      );
+    }
+    .mp-switch__handle {
+      background: var(--mp-switch-track-active-background);
+      color: var(--mp-switch-handle-background);
+    }
+    .mp-switch__text {
+      color: var(--mp-sys-color-content-brand);
+    }
+  }
+  &--variant-outline &__track {
+    background: transparent;
+    border: var(--mp-switch-outline-border-width) solid
+      var(--mp-switch-current-track, var(--mp-switch-outline-border-color));
+    box-sizing: border-box;
+  }
+  &--variant-outline:not(.mp-switch--checked) &__handle {
+    background: var(--mp-switch-outline-border-color);
+    color: var(--mp-switch-tonal-handle-color);
+  }
+  &--variant-outline:not(.mp-switch--checked) &__text {
+    color: var(--mp-switch-tonal-text-color);
+  }
+  &--variant-outline.mp-switch--checked:not(.mp-switch--error) {
+    .mp-switch__track {
+      background: transparent;
+      border-color: var(--mp-switch-current-track, var(--mp-switch-track-active-background));
+    }
+    .mp-switch__handle {
+      background: var(--mp-switch-track-active-background);
+      color: var(--mp-switch-handle-background);
+    }
+    .mp-switch__text {
+      color: var(--mp-sys-color-content-brand);
+    }
+  }
+  .variant-status(@status) {
+    &--variant-tonal&--status-@{status}.mp-switch--checked:not(.mp-switch--error) {
+      .mp-switch__track {
+        background: var(
+          --mp-switch-current-track,
+          color-mix(in srgb, var(~'--mp-switch-status-@{status}-color') 18%, transparent)
+        );
+      }
+      .mp-switch__handle {
+        background: var(~'--mp-switch-status-@{status}-color');
+        color: var(~'--mp-switch-status-@{status}-text-color');
+      }
+      .mp-switch__text {
+        color: var(~'--mp-switch-status-@{status}-color');
+      }
+    }
+    &--variant-outline&--status-@{status}.mp-switch--checked:not(.mp-switch--error) {
+      .mp-switch__track {
+        background: transparent;
+        border-color: var(--mp-switch-current-track, var(~'--mp-switch-status-@{status}-color'));
+      }
+      .mp-switch__handle {
+        background: var(~'--mp-switch-status-@{status}-color');
+        color: var(~'--mp-switch-status-@{status}-text-color');
+      }
+      .mp-switch__text {
+        color: var(~'--mp-switch-status-@{status}-color');
+      }
+    }
+  }
+  .variant-status(default);
+  .variant-status(primary);
+  .variant-status(secondary);
+  .variant-status(tertiary);
+  .variant-status(info);
+  .variant-status(success);
+  .variant-status(warning);
+  .variant-status(danger);
   &--error:not(.mp-switch--disabled):not(.mp-switch--loading) &__handle {
     background: var(--mp-switch-handle-background);
     color: var(--mp-switch-handle-color);

@@ -12,8 +12,7 @@
       "description": "表单数据对象，FormItem 通过 field 从中读取和写入数据",
       "type": "Record<string, any>",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "layout",
@@ -31,30 +30,67 @@
     {
       "name": "label-align",
       "description": "标签对齐",
-      "type": "'left' | 'right'",
-      "defaultValue": "'right'",
+      "type": "'start' | 'end'",
+      "defaultValue": "'end'",
       "kind": "enum",
       "options": [
-        "left",
-        "right"
+        "start",
+        "end"
       ],
-      "initial": "right"
+      "initial": "end"
+    },
+    {
+      "name": "content-align",
+      "description": "内容对齐，统一控制 direct 字段、弹出入口及 readPretty；与 label-align 独立",
+      "type": "'start' | 'center' | 'end'",
+      "defaultValue": "'start'",
+      "kind": "enum",
+      "options": [
+        "start",
+        "center",
+        "end"
+      ],
+      "initial": "start"
+    },
+    {
+      "name": "read-pretty",
+      "description": "独立的阅读开关；为 true 时展示已保存的值，关闭后恢复当前 edit-mode 的编辑方式；FormItem 未传时继承 Form",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "item-divider",
+      "description": "在同一组相邻的表单项之间显示分割线",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "edit-mode",
+      "description": "表单内字段的统一编辑模式；未设置时保留各字段默认值",
+      "type": "'direct' | 'popup'",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "direct",
+        "popup"
+      ],
+      "initial": "direct"
     },
     {
       "name": "label-col-props",
       "description": "横向标签 Col 参数，支持响应式断点",
       "type": "FormColProps",
       "defaultValue": "() => ({ span: 5, offset: 0 })",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "wrapper-col-props",
       "description": "横向内容 Col 参数",
       "type": "FormColProps",
       "defaultValue": "() => ({ span: 19, offset: 0 })",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "label-col-style",
@@ -104,10 +140,9 @@
     {
       "name": "rules",
       "description": "按字段名配置的表单校验规则",
-      "type": "Record<string, rule | rule[]>",
+      "type": "FormRules",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "readonly",
@@ -143,30 +178,26 @@
       "kind": "scalar"
     },
     {
-      "name": "edit-mode",
-      "type": "'direct' | 'popup'",
+      "name": "empty-values",
+      "description": "后代字段用于展示和必填校验的空值列表，可由 FormItem 或字段覆盖。 [空值规则](/zh-CN/guide/empty-values/)",
+      "type": "readonly unknown[]",
       "defaultValue": "undefined",
-      "description": "字段编辑方式，字段 > FormItem > Form 继承；默认 direct。",
-      "kind": "enum",
-      "options": [
-        "direct",
-        "popup"
-      ],
-      "initial": "direct"
+      "kind": "scenario"
     },
     {
-      "name": "read-pretty",
-      "type": "boolean",
+      "name": "empty-text",
+      "description": "纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。",
+      "type": "string",
       "defaultValue": "undefined",
-      "description": "纯阅读展示；字段 > FormItem > Form 继承，显式 false 覆盖父级。",
-      "kind": "boolean"
+      "kind": "string"
     }
   ],
   "events": [
     "submit",
     "submit-success",
     "submit-failed",
-    "reset"
+    "reset",
+    "validate"
   ],
   "scenarios": [
     {
@@ -177,20 +208,58 @@
         "../CustomFormComponent.vue",
         "async-fields.vue",
         "async-race.vue",
-        "label-width-comparison.vue",
+        "change-source.en-US.vue",
+        "change-source.vue",
         "clear-trigger.vue",
+        "compact-account.vue",
         "controller.vue",
         "cross-field.vue",
         "custom-control.vue",
         "decoration.vue",
+        "empty-text.vue",
+        "empty-values-validation.vue",
         "events.vue",
         "example.vue",
+        "field-choice.en-US.vue",
+        "field-choice.vue",
+        "field-components.en-US.vue",
         "field-components.vue",
+        "field-date.en-US.vue",
+        "field-date.vue",
+        "field-identity.en-US.vue",
+        "field-identity.vue",
+        "field-presentation.en-US.vue",
         "field-presentation.vue",
+        "field-range-boundaries.en-US.vue",
+        "field-range-boundaries.vue",
+        "field-rating.en-US.vue",
+        "field-rating.vue",
+        "field-selection.en-US.vue",
+        "field-selection.vue",
+        "field-time.en-US.vue",
+        "field-time.vue",
+        "field-tree.en-US.vue",
+        "field-tree.vue",
+        "field-upload.en-US.vue",
+        "field-upload.vue",
         "floating-placeholder.vue",
         "help-extra.vue",
         "horizontal-layout.vue",
+        "label-width-comparison.vue",
+        "layout-comparison.vue",
+        "platform-presentation.en-US.vue",
+        "platform-presentation.vue",
+        "presentation-state.en-US.vue",
         "presentation-state.vue",
+        "section-actions.vue",
+        "section.vue",
+        "selection-summary.vue",
+        "state-lab.en-US.vue",
+        "state-lab.vue",
+        "submit-inputs.en-US.vue",
+        "submit-inputs.vue",
+        "task-workflow.en-US.vue",
+        "task-workflow.vue",
         "vertical-label.vue"
       ]
     },
@@ -220,18 +289,129 @@
         "custom-control.vue",
         "events.vue",
         "example.vue",
+        "field-presentation.en-US.vue",
         "field-presentation.vue",
         "floating-placeholder.vue",
+        "presentation-state.en-US.vue",
         "presentation-state.vue",
+        "section.vue",
+        "submit-inputs.en-US.vue",
+        "submit-inputs.vue",
+        "task-workflow.en-US.vue",
+        "task-workflow.vue",
         "vertical-label.vue"
+      ]
+    },
+    {
+      "name": "empty-values",
+      "kind": "prop",
+      "demos": [
+        "empty-values-validation.vue"
       ]
     },
     {
       "name": "default",
       "kind": "slot",
       "demos": [
+        "../components/ModelOutput.vue",
         "../CustomFormComponent.vue",
-        "field-components.vue"
+        "field-choice.en-US.vue",
+        "field-components.en-US.vue",
+        "field-date.en-US.vue",
+        "field-panel-actions.en-US.vue",
+        "field-panel-actions.vue",
+        "field-presentation.en-US.vue",
+        "field-range-boundaries.en-US.vue",
+        "field-rating.en-US.vue",
+        "field-selection.en-US.vue",
+        "field-time.en-US.vue",
+        "field-tree.en-US.vue",
+        "field-upload.en-US.vue",
+        "presentation-state.en-US.vue"
+      ]
+    },
+    {
+      "name": "label",
+      "kind": "slot",
+      "demos": [
+        "async-fields.vue",
+        "async-race.vue",
+        "clear-trigger.vue",
+        "compact-account.vue",
+        "cross-field.vue",
+        "custom-control.vue",
+        "decoration.vue",
+        "empty-text.vue",
+        "empty-values-validation.vue",
+        "example.vue",
+        "field-choice.en-US.vue",
+        "field-choice.vue",
+        "field-components.en-US.vue",
+        "field-components.vue",
+        "field-date.en-US.vue",
+        "field-date.vue",
+        "field-identity.en-US.vue",
+        "field-identity.vue",
+        "field-presentation.en-US.vue",
+        "field-presentation.vue",
+        "field-range-boundaries.en-US.vue",
+        "field-range-boundaries.vue",
+        "field-rating.en-US.vue",
+        "field-rating.vue",
+        "field-selection.en-US.vue",
+        "field-selection.vue",
+        "field-time.en-US.vue",
+        "field-time.vue",
+        "field-tree.en-US.vue",
+        "field-tree.vue",
+        "field-upload.en-US.vue",
+        "field-upload.vue",
+        "help-extra.vue",
+        "horizontal-layout.vue",
+        "label-width-comparison.vue",
+        "layout-comparison.vue",
+        "mixed-field-label.vue",
+        "platform-presentation.en-US.vue",
+        "platform-presentation.vue",
+        "presentation-state.en-US.vue",
+        "presentation-state.vue",
+        "presentation-status.vue",
+        "section-actions.vue",
+        "section.vue",
+        "selection-summary.vue",
+        "state-lab.en-US.vue",
+        "state-lab.vue",
+        "submit-inputs.en-US.vue",
+        "submit-inputs.vue",
+        "task-workflow.en-US.vue",
+        "task-workflow.vue",
+        "vertical-label.vue"
+      ]
+    },
+    {
+      "name": "help",
+      "kind": "slot",
+      "demos": [
+        "custom-control.vue",
+        "help-extra.vue",
+        "layout-comparison.vue",
+        "presentation-status.vue",
+        "state-lab.en-US.vue",
+        "state-lab.vue",
+        "vertical-label.vue"
+      ]
+    },
+    {
+      "name": "extra",
+      "kind": "slot",
+      "demos": [
+        "field-presentation.en-US.vue",
+        "field-selection.en-US.vue",
+        "field-selection.vue",
+        "help-extra.vue",
+        "section-actions.vue",
+        "state-lab.en-US.vue",
+        "state-lab.vue"
       ]
     },
     {
@@ -244,7 +424,12 @@
         "controller.vue",
         "cross-field.vue",
         "custom-control.vue",
+        "empty-values-validation.vue",
+        "field-identity.en-US.vue",
+        "field-identity.vue",
         "presentation-status.vue",
+        "submit-inputs.en-US.vue",
+        "submit-inputs.vue",
         "vertical-label.vue"
       ]
     },
@@ -265,6 +450,9 @@
         "clear-trigger.vue",
         "controller.vue",
         "custom-control.vue",
+        "field-identity.en-US.vue",
+        "field-identity.vue",
+        "presentation-state.en-US.vue",
         "presentation-state.vue"
       ]
     },
@@ -274,7 +462,9 @@
       "demos": [
         "async-fields.vue",
         "async-race.vue",
-        "controller.vue"
+        "controller.vue",
+        "task-workflow.en-US.vue",
+        "task-workflow.vue"
       ]
     },
     {
@@ -286,6 +476,9 @@
         "clear-trigger.vue",
         "controller.vue",
         "custom-control.vue",
+        "field-identity.en-US.vue",
+        "field-identity.vue",
+        "presentation-state.en-US.vue",
         "presentation-state.vue"
       ]
     },
@@ -303,18 +496,21 @@
         "clear-trigger.vue",
         "controller.vue",
         "custom-control.vue",
+        "field-identity.en-US.vue",
+        "field-identity.vue",
+        "presentation-state.en-US.vue",
         "presentation-state.vue"
       ]
     }
   ],
-  "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": [
-    "validate",
-    "validate-field",
-    "reset-fields",
-    "clear-validate",
-    "set-fields",
-    "scroll-to-field"
-  ]
+  "slotNames": [
+    "label",
+    "help",
+    "extra"
+  ],
+  "slotDefaults": {
+    "label": false,
+    "help": false,
+    "extra": false
+  }
 }

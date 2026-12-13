@@ -6,12 +6,12 @@ exports[`cascade column picker columnsCount 1`] = `
     <div class="mp-picker__toolbar"><button mp-picker-cover="" class="mp-button mp-button--size-md mp-button--status-default mp-button--variant-text mp-picker__cancel-button" type="button">
         <!--v-if-->
         <!--v-if--><span class="mp-button__content">取消</span>
-        <div class="mp-hover-overlay"></div>
+        <div class="mp-hover-overlay"></div><span class="mp-button__border" aria-hidden="true"></span><span class="mp-button__border-state" aria-hidden="true"></span>
       </button>
       <div class="mp-picker__title">请选择</div><button mp-picker-cover="" class="mp-button mp-button--size-md mp-button--status-default mp-button--variant-text mp-picker__confirm-button" type="button">
         <!--v-if-->
         <!--v-if--><span class="mp-button__content">确认</span>
-        <div class="mp-hover-overlay"></div>
+        <div class="mp-hover-overlay"></div><span class="mp-button__border" aria-hidden="true"></span><span class="mp-button__border-state" aria-hidden="true"></span>
       </button>
     </div>
     <div class="mp-picker__columns" style="height: 264px;">
@@ -52,12 +52,12 @@ exports[`cascade mode 1`] = `
     <div class="mp-picker__toolbar"><button mp-picker-cover="" class="mp-button mp-button--size-md mp-button--status-default mp-button--variant-text mp-picker__cancel-button" type="button">
         <!--v-if-->
         <!--v-if--><span class="mp-button__content">取消</span>
-        <div class="mp-hover-overlay"></div>
+        <div class="mp-hover-overlay"></div><span class="mp-button__border" aria-hidden="true"></span><span class="mp-button__border-state" aria-hidden="true"></span>
       </button>
       <div class="mp-picker__title">请选择</div><button mp-picker-cover="" class="mp-button mp-button--size-md mp-button--status-default mp-button--variant-text mp-picker__confirm-button" type="button">
         <!--v-if-->
         <!--v-if--><span class="mp-button__content">确认</span>
-        <div class="mp-hover-overlay"></div>
+        <div class="mp-hover-overlay"></div><span class="mp-button__border" aria-hidden="true"></span><span class="mp-button__border-state" aria-hidden="true"></span>
       </button>
     </div>
     <div class="mp-picker__columns" style="height: 264px;">
@@ -98,12 +98,12 @@ exports[`column option className 1`] = `
     <div class="mp-picker__toolbar"><button mp-picker-cover="" class="mp-button mp-button--size-md mp-button--status-default mp-button--variant-text mp-picker__cancel-button" type="button">
         <!--v-if-->
         <!--v-if--><span class="mp-button__content">取消</span>
-        <div class="mp-hover-overlay"></div>
+        <div class="mp-hover-overlay"></div><span class="mp-button__border" aria-hidden="true"></span><span class="mp-button__border-state" aria-hidden="true"></span>
       </button>
       <div class="mp-picker__title">请选择</div><button mp-picker-cover="" class="mp-button mp-button--size-md mp-button--status-default mp-button--variant-text mp-picker__confirm-button" type="button">
         <!--v-if-->
         <!--v-if--><span class="mp-button__content">确认</span>
-        <div class="mp-hover-overlay"></div>
+        <div class="mp-hover-overlay"></div><span class="mp-button__border" aria-hidden="true"></span><span class="mp-button__border-state" aria-hidden="true"></span>
       </button>
     </div>
     <div class="mp-picker__columns" style="height: 264px;">
@@ -132,12 +132,12 @@ exports[`custom key 1`] = `
     <div class="mp-picker__toolbar"><button mp-picker-cover="" class="mp-button mp-button--size-md mp-button--status-default mp-button--variant-text mp-picker__cancel-button" type="button">
         <!--v-if-->
         <!--v-if--><span class="mp-button__content">取消</span>
-        <div class="mp-hover-overlay"></div>
+        <div class="mp-hover-overlay"></div><span class="mp-button__border" aria-hidden="true"></span><span class="mp-button__border-state" aria-hidden="true"></span>
       </button>
       <div class="mp-picker__title">请选择</div><button mp-picker-cover="" class="mp-button mp-button--size-md mp-button--status-default mp-button--variant-text mp-picker__confirm-button" type="button">
         <!--v-if-->
         <!--v-if--><span class="mp-button__content">确认</span>
-        <div class="mp-hover-overlay"></div>
+        <div class="mp-hover-overlay"></div><span class="mp-button__border" aria-hidden="true"></span><span class="mp-button__border-state" aria-hidden="true"></span>
       </button>
     </div>
     <div class="mp-picker__columns" style="height: 264px;">
@@ -174,12 +174,12 @@ exports[`custom key 2`] = `
     <div class="mp-picker__toolbar"><button mp-picker-cover="" class="mp-button mp-button--size-md mp-button--status-default mp-button--variant-text mp-picker__cancel-button" type="button">
         <!--v-if-->
         <!--v-if--><span class="mp-button__content">取消</span>
-        <div class="mp-hover-overlay"></div>
+        <div class="mp-hover-overlay"></div><span class="mp-button__border" aria-hidden="true"></span><span class="mp-button__border-state" aria-hidden="true"></span>
       </button>
       <div class="mp-picker__title">请选择</div><button mp-picker-cover="" class="mp-button mp-button--size-md mp-button--status-default mp-button--variant-text mp-picker__confirm-button" type="button">
         <!--v-if-->
         <!--v-if--><span class="mp-button__content">确认</span>
-        <div class="mp-hover-overlay"></div>
+        <div class="mp-hover-overlay"></div><span class="mp-button__border" aria-hidden="true"></span><span class="mp-button__border-state" aria-hidden="true"></span>
       </button>
     </div>
     <div class="mp-picker__columns" style="height: 264px;">
@@ -216,12 +216,12 @@ exports[`multiple column picker columnsCount 1`] = `
     <div class="mp-picker__toolbar"><button mp-picker-cover="" class="mp-button mp-button--size-md mp-button--status-default mp-button--variant-text mp-picker__cancel-button" type="button">
         <!--v-if-->
         <!--v-if--><span class="mp-button__content">取消</span>
-        <div class="mp-hover-overlay"></div>
+        <div class="mp-hover-overlay"></div><span class="mp-button__border" aria-hidden="true"></span><span class="mp-button__border-state" aria-hidden="true"></span>
       </button>
       <div class="mp-picker__title">请选择</div><button mp-picker-cover="" class="mp-button mp-button--size-md mp-button--status-default mp-button--variant-text mp-picker__confirm-button" type="button">
         <!--v-if-->
         <!--v-if--><span class="mp-button__content">确认</span>
-        <div class="mp-hover-overlay"></div>
+        <div class="mp-hover-overlay"></div><span class="mp-button__border" aria-hidden="true"></span><span class="mp-button__border-state" aria-hidden="true"></span>
       </button>
     </div>
     <div class="mp-picker__columns" style="height: 264px;">
@@ -270,12 +270,12 @@ exports[`scroll down & onCancel 1`] = `
     <div class="mp-picker__toolbar"><button mp-picker-cover="" class="mp-button mp-button--size-md mp-button--status-default mp-button--variant-text mp-picker__cancel-button" type="button">
         <!--v-if-->
         <!--v-if--><span class="mp-button__content">取消</span>
-        <div class="mp-hover-overlay"></div>
+        <div class="mp-hover-overlay"></div><span class="mp-button__border" aria-hidden="true"></span><span class="mp-button__border-state" aria-hidden="true"></span>
       </button>
       <div class="mp-picker__title">请选择</div><button mp-picker-cover="" class="mp-button mp-button--size-md mp-button--status-default mp-button--variant-text mp-picker__confirm-button" type="button">
         <!--v-if-->
         <!--v-if--><span class="mp-button__content">确认</span>
-        <div class="mp-hover-overlay"></div>
+        <div class="mp-hover-overlay"></div><span class="mp-button__border" aria-hidden="true"></span><span class="mp-button__border-state" aria-hidden="true"></span>
       </button>
     </div>
     <div class="mp-picker__columns" style="height: 264px;">
@@ -308,12 +308,12 @@ exports[`scroll down & onCancel 2`] = `
     <div class="mp-picker__toolbar"><button mp-picker-cover="" class="mp-button mp-button--size-md mp-button--status-default mp-button--variant-text mp-picker__cancel-button" type="button">
         <!--v-if-->
         <!--v-if--><span class="mp-button__content">取消</span>
-        <div class="mp-hover-overlay"></div>
+        <div class="mp-hover-overlay"></div><span class="mp-button__border" aria-hidden="true"></span><span class="mp-button__border-state" aria-hidden="true"></span>
       </button>
       <div class="mp-picker__title">请选择</div><button mp-picker-cover="" class="mp-button mp-button--size-md mp-button--status-default mp-button--variant-text mp-picker__confirm-button" type="button">
         <!--v-if-->
         <!--v-if--><span class="mp-button__content">确认</span>
-        <div class="mp-hover-overlay"></div>
+        <div class="mp-hover-overlay"></div><span class="mp-button__border" aria-hidden="true"></span><span class="mp-button__border-state" aria-hidden="true"></span>
       </button>
     </div>
     <div class="mp-picker__columns" style="height: 264px;">
@@ -346,12 +346,12 @@ exports[`scroll up & onConfirm 1`] = `
     <div class="mp-picker__toolbar"><button mp-picker-cover="" class="mp-button mp-button--size-md mp-button--status-default mp-button--variant-text mp-picker__cancel-button" type="button">
         <!--v-if-->
         <!--v-if--><span class="mp-button__content">取消</span>
-        <div class="mp-hover-overlay"></div>
+        <div class="mp-hover-overlay"></div><span class="mp-button__border" aria-hidden="true"></span><span class="mp-button__border-state" aria-hidden="true"></span>
       </button>
       <div class="mp-picker__title">请选择</div><button mp-picker-cover="" class="mp-button mp-button--size-md mp-button--status-default mp-button--variant-text mp-picker__confirm-button" type="button">
         <!--v-if-->
         <!--v-if--><span class="mp-button__content">确认</span>
-        <div class="mp-hover-overlay"></div>
+        <div class="mp-hover-overlay"></div><span class="mp-button__border" aria-hidden="true"></span><span class="mp-button__border-state" aria-hidden="true"></span>
       </button>
     </div>
     <div class="mp-picker__columns" style="height: 264px;">
@@ -384,12 +384,12 @@ exports[`scroll up & onConfirm 2`] = `
     <div class="mp-picker__toolbar"><button mp-picker-cover="" class="mp-button mp-button--size-md mp-button--status-default mp-button--variant-text mp-picker__cancel-button" type="button">
         <!--v-if-->
         <!--v-if--><span class="mp-button__content">取消</span>
-        <div class="mp-hover-overlay"></div>
+        <div class="mp-hover-overlay"></div><span class="mp-button__border" aria-hidden="true"></span><span class="mp-button__border-state" aria-hidden="true"></span>
       </button>
       <div class="mp-picker__title">请选择</div><button mp-picker-cover="" class="mp-button mp-button--size-md mp-button--status-default mp-button--variant-text mp-picker__confirm-button" type="button">
         <!--v-if-->
         <!--v-if--><span class="mp-button__content">确认</span>
-        <div class="mp-hover-overlay"></div>
+        <div class="mp-hover-overlay"></div><span class="mp-button__border" aria-hidden="true"></span><span class="mp-button__border-state" aria-hidden="true"></span>
       </button>
     </div>
     <div class="mp-picker__columns" style="height: 264px;">

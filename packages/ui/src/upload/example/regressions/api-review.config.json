@@ -1,0 +1,675 @@
+{
+  "fields": [
+    {
+      "name": "model-value",
+      "description": "受控文件列表，配合 v-model 使用",
+      "type": "UploadFileItem[] | null",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "default-value",
+      "description": "非受控文件列表的初始值",
+      "type": "UploadFileItem[]",
+      "defaultValue": "() => []",
+      "kind": "scenario"
+    },
+    {
+      "name": "accept",
+      "description": "允许选择的文件类型，例如 image/",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "capture",
+      "description": "false 或未设置时保留相册选择；true 启用采集，user / environment 指定前 / 后摄像头，具体支持由设备和浏览器决定",
+      "type": "boolean | 'user' | 'environment'",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "multiple",
+      "description": "允许多选文件",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "reupload",
+      "description": "允许替换已选择的文件",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "directory",
+      "description": "选择文件夹；不支持的设备可使用 multiple 作为回退",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "draggable",
+      "description": "启用拖拽上传",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "disabled",
+      "description": "禁用交互；继承 Form，显式 false 优先",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "status",
+      "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "default",
+        "primary",
+        "secondary",
+        "tertiary",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "initial": "default"
+    },
+    {
+      "name": "readonly",
+      "description": "只读；继承 Form，显式 false 优先",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "read-pretty",
+      "description": "纯阅读模式：隐藏上传编辑器并展示字段值；继承 FormItem / Form，显式 false 覆盖父级，未配置时最终为 false",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "action",
+      "description": "上传请求地址",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "method",
+      "description": "上传请求方法",
+      "type": "string",
+      "defaultValue": "'post'",
+      "kind": "string"
+    },
+    {
+      "name": "headers",
+      "description": "请求头对象或异步函数；请求准备阶段仍可取消",
+      "type": "UploadHeaders",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "data",
+      "description": "附加请求数据对象或异步函数；请求准备阶段仍可取消",
+      "type": "UploadData",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "name",
+      "description": "上传文件的表单字段名",
+      "type": "string | ((file: UploadFileItem) => string)",
+      "defaultValue": "'file'",
+      "kind": "scenario"
+    },
+    {
+      "name": "with-credentials",
+      "description": "跨域请求是否携带凭据",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "custom-request",
+      "description": "自定义上传请求，可返回含 abort 的对象",
+      "type": "UploadCustomRequest",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "auto-upload",
+      "description": "选取后自动上传；必须同时配置 action 或 custom-request",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
+      "name": "max-files",
+      "description": "最多文件数量；大于 0 时生效",
+      "type": "number",
+      "defaultValue": "undefined",
+      "kind": "number"
+    },
+    {
+      "name": "max-file-size",
+      "description": "单个文件的大小上限，单位字节",
+      "type": "number",
+      "defaultValue": "undefined",
+      "kind": "number"
+    },
+    {
+      "name": "max-total-size",
+      "description": "文件总大小上限，单位字节",
+      "type": "number",
+      "defaultValue": "undefined",
+      "kind": "number"
+    },
+    {
+      "name": "resolve-type",
+      "description": "文件读取方式；object-url 为文件生成 url，为图片生成 thumbnailUrl",
+      "type": "'file' | 'data-url' | 'object-url'",
+      "defaultValue": "'object-url'",
+      "kind": "enum",
+      "options": [
+        "file",
+        "data-url",
+        "object-url"
+      ],
+      "initial": "object-url"
+    },
+    {
+      "name": "create-thumbnail-url",
+      "description": "自定义缩略图地址；URL 归调用方所有，组件不自动回收",
+      "type": "UploadCreateThumbnailUrl",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "before-add",
+      "description": "批次筛选或替换待添加文件",
+      "type": "(files: File[]) => File[] | Promise<File[]>",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "before-read",
+      "description": "读取前校验；false / reject 拒绝，替换后重新校验",
+      "type": "UploadBeforeRead",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "before-upload",
+      "description": "上传前校验；false 保留 ready，抛错 / reject 进入 error，替换后重新校验",
+      "type": "UploadBeforeUpload",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "before-remove",
+      "description": "删除前校验；false / reject 阻止删除",
+      "type": "UploadBeforeRemove",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "is-success-response",
+      "description": "自定义响应成功判断；默认 HTTP 2xx 为成功",
+      "type": "UploadIsSuccessResponse",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "request-choose",
+      "description": "接管选择入口；异常不会自动打开文件框",
+      "type": "import('./interfaces').UploadRequestChoose",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "./interfaces"
+      ],
+      "initial": "./interfaces"
+    },
+    {
+      "name": "list-type",
+      "description": "文件列表展示方式；两端均支持",
+      "type": "'text' | 'picture' | 'picture-card'",
+      "defaultValue": "'text'",
+      "kind": "enum",
+      "options": [
+        "text",
+        "picture",
+        "picture-card"
+      ],
+      "initial": "text"
+    },
+    {
+      "name": "initial-trigger-interactive",
+      "description": "自定义触发插槽在首屏提供交互控件。挂载后由 Upload 检查实际内容。",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "trigger-position",
+      "description": "上传入口在文件列表之前或之后；适用于所有 list-type、自定义 trigger 插槽和拖拽入口；前后按 DOM 顺序解释，不因 RTL 改写",
+      "type": "'before' | 'after'",
+      "defaultValue": "'after'",
+      "kind": "enum",
+      "options": [
+        "before",
+        "after"
+      ],
+      "initial": "after"
+    },
+    {
+      "name": "image-fit",
+      "description": "缩略图填充方式；文件项 fit 优先",
+      "type": "'fill' | 'contain' | 'cover' | 'none' | 'scale-down'",
+      "defaultValue": "'cover'",
+      "kind": "enum",
+      "options": [
+        "fill",
+        "contain",
+        "cover",
+        "none",
+        "scale-down"
+      ],
+      "initial": "cover"
+    },
+    {
+      "name": "preview",
+      "description": "启用内建图片 / 视频预览",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
+      "name": "show-file-list",
+      "description": "显示文件列表",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
+      "name": "show-upload-button",
+      "description": "显示文件选择按钮",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
+      "name": "show-remove-button",
+      "description": "显示删除按钮",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
+      "name": "show-retry-button",
+      "description": "显示重试按钮",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
+      "name": "show-cancel-button",
+      "description": "显示取消按钮",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
+      "name": "show-preview-button",
+      "description": "显示预览按钮",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
+      "name": "show-download-button",
+      "description": "显示下载按钮；禁用时不可操作",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "elevation",
+      "description": "上传入口的阴影层级",
+      "type": "boolean | number",
+      "defaultValue": "false",
+      "kind": "json",
+      "initial": "false"
+    },
+    {
+      "name": "ripple",
+      "description": "启用上传入口的涟漪效果",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
+      "name": "empty-values",
+      "description": "判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/zh-CN/guide/empty-values/)",
+      "type": "readonly unknown[]",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "empty-text",
+      "description": "纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "clearable",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "弹出编辑模式显示清空操作；不改变内联控件的交互。",
+      "kind": "boolean"
+    },
+    {
+      "name": "empty-value",
+      "type": "emptyValueProp<UploadFileItem[]>()",
+      "defaultValue": "undefined",
+      "description": "源码公开属性 / Public source prop",
+      "kind": "scenario"
+    },
+    {
+      "name": "edit-mode",
+      "type": "'direct' | 'popup'",
+      "defaultValue": "undefined",
+      "description": "编辑模式，未设置时继承 FormItem / Form。",
+      "kind": "enum",
+      "options": [
+        "direct",
+        "popup"
+      ],
+      "initial": "direct"
+    },
+    {
+      "name": "before-commit",
+      "type": "BeforeFieldCommit",
+      "defaultValue": "undefined",
+      "description": "源码公开属性 / Public source prop",
+      "kind": "scenario"
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "description": "源码公开属性 / Public source prop",
+      "kind": "boolean"
+    },
+    {
+      "name": "default-open",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "源码公开属性 / Public source prop",
+      "kind": "boolean"
+    },
+    {
+      "name": "popup-container",
+      "type": "string | HTMLElement | false",
+      "defaultValue": "undefined",
+      "description": "源码公开属性 / Public source prop",
+      "kind": "json",
+      "initial": "\"body\""
+    }
+  ],
+  "events": [
+    "update:modelValue",
+    "change",
+    "read",
+    "rejected",
+    "exceed",
+    "progress",
+    "success",
+    "error",
+    "replace",
+    "remove",
+    "preview",
+    "update:open"
+  ],
+  "scenarios": [
+    {
+      "name": "model-value",
+      "kind": "prop",
+      "demos": [
+        "../regressions/late-request.vue",
+        "../regressions/metadata-request.vue",
+        "../regressions/prepare-request.vue",
+        "../regressions/replacement-validation.vue",
+        "clipboard.vue"
+      ]
+    },
+    {
+      "name": "default-value",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "capture",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "headers",
+      "kind": "prop",
+      "demos": [
+        "../regressions/metadata-request.vue"
+      ]
+    },
+    {
+      "name": "data",
+      "kind": "prop",
+      "demos": [
+        "../regressions/before-remove.vue",
+        "../regressions/custom-preview.vue",
+        "../regressions/custom-render.vue",
+        "../regressions/metadata-request.vue",
+        "../regressions/picture.vue",
+        "../regressions/remove-button-slot.vue",
+        "../regressions/replacement-validation.vue",
+        "../regressions/selection-limits-comparison.vue",
+        "../regressions/state-controls.vue",
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "custom-surface.vue",
+        "dialog-upload.vue",
+        "draggable-picture.vue",
+        "external-trigger.vue",
+        "list-type.vue",
+        "preview.vue",
+        "remove-confirm.vue",
+        "replacement.vue",
+        "states.vue",
+        "trigger-position.vue"
+      ]
+    },
+    {
+      "name": "name",
+      "kind": "prop",
+      "demos": [
+        "../regressions/before-add.vue",
+        "../regressions/before-remove.vue",
+        "../regressions/custom-preview.vue",
+        "../regressions/custom-render.vue",
+        "../regressions/late-request.vue",
+        "../regressions/metadata-request.vue",
+        "../regressions/picture.vue",
+        "../regressions/prepare-request.vue",
+        "../regressions/queue-request.vue",
+        "../regressions/remove-button-slot.vue",
+        "../regressions/replacement-validation.vue",
+        "../regressions/state-controls.vue",
+        "../regressions/state.vue",
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "clipboard.vue",
+        "custom-surface.vue",
+        "dialog-upload.vue",
+        "draggable-picture.vue",
+        "external-state.vue",
+        "external-trigger.vue",
+        "list-type.vue",
+        "manual-upload.vue",
+        "picture-limits.vue",
+        "preview.vue",
+        "remove-confirm.vue",
+        "replacement.vue",
+        "states.vue",
+        "trigger-position.vue"
+      ]
+    },
+    {
+      "name": "custom-request",
+      "kind": "prop",
+      "demos": [
+        "../regressions/late-request.vue",
+        "../regressions/prepare-request.vue",
+        "../regressions/queue-request.vue",
+        "manual-upload.vue"
+      ]
+    },
+    {
+      "name": "create-thumbnail-url",
+      "kind": "prop",
+      "demos": [
+        "../regressions/replacement-validation.vue"
+      ]
+    },
+    {
+      "name": "before-add",
+      "kind": "prop",
+      "demos": [
+        "../regressions/before-add.vue"
+      ]
+    },
+    {
+      "name": "before-read",
+      "kind": "prop",
+      "demos": [
+        "../regressions/before-read.vue",
+        "../regressions/replacement-validation.vue"
+      ]
+    },
+    {
+      "name": "before-upload",
+      "kind": "prop",
+      "demos": [
+        "../regressions/prepare-request.vue"
+      ]
+    },
+    {
+      "name": "before-remove",
+      "kind": "prop",
+      "demos": [
+        "../regressions/before-remove.vue",
+        "remove-confirm.vue"
+      ]
+    },
+    {
+      "name": "is-success-response",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "empty-values",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "empty-value",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "before-commit",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "trigger",
+      "kind": "slot",
+      "demos": [
+        "../regressions/style.vue",
+        "custom-surface.vue",
+        "dialog-upload.vue",
+        "draggable-picture.vue",
+        "trigger-position.vue"
+      ]
+    },
+    {
+      "name": "item",
+      "kind": "slot",
+      "demos": [
+        "../regressions/before-remove.vue",
+        "../regressions/custom-render.vue",
+        "../regressions/prepare-request.vue",
+        "../regressions/replacement-validation.vue",
+        "../regressions/selection-limits-comparison.vue",
+        "../regressions/state-controls.vue",
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "clipboard.vue",
+        "dialog-upload.vue",
+        "draggable-picture.vue",
+        "external-state.vue",
+        "external-trigger.vue",
+        "list-type.vue",
+        "picture-limits.vue",
+        "states.vue",
+        "trigger-position.vue"
+      ]
+    },
+    {
+      "name": "remove-button",
+      "kind": "slot",
+      "demos": [
+        "../regressions/remove-button-slot.vue",
+        "custom-surface.vue"
+      ]
+    },
+    {
+      "name": "read",
+      "kind": "slot",
+      "demos": [
+        "../regressions/before-read.vue",
+        "../regressions/late-request.vue",
+        "../regressions/metadata-request.vue",
+        "../regressions/prepare-request.vue",
+        "../regressions/queue-request.vue",
+        "../regressions/replacement-validation.vue",
+        "../regressions/state-controls.vue",
+        "../regressions/state-lab.vue",
+        "../regressions/state.vue",
+        "../regressions/use-progress.vue",
+        "external-state.vue",
+        "manual-upload.vue",
+        "states.vue"
+      ]
+    }
+  ],
+  "slotNames": [
+    "trigger",
+    "item",
+    "remove-button",
+    "read"
+  ],
+  "slotDefaults": {
+    "trigger": false,
+    "item": false,
+    "remove-button": false,
+    "read": false
+  }
+}

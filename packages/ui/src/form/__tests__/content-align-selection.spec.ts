@@ -11,7 +11,7 @@ it('lets Select text-align override inherited alignment in inline and readPretty
     readPretty: false,
   })
   const wrapper = mount(Form, {
-    props: { contentAlign: 'right', editMode: 'direct' },
+    props: { contentAlign: 'end', editMode: 'direct' },
     slots: {
       default: () =>
         h(FormItem, { label: 'Team' }, () =>

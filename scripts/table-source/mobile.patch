@@ -7,7 +7,7 @@
 +import { useI18n } from "../../mobile-locale";
  import VirtualList from "../../../_components/virtual-list-v2";
  import { firstStructuralNode } from "../../structural-slot";
- 
+
 @@ -43,6 +44,7 @@
      renderRecord,
      onTbodyScroll,
@@ -47,7 +47,7 @@
 +import type { ScrollbarProps } from "../_components/selection-scrollbar";
  import type { VirtualListProps } from "../_components/virtual-list-v2/interface";
  import type { BaseType } from "../_utils/types";
- 
+
 @@ -331,7 +331,7 @@
       */
      scrollbar: {
@@ -60,7 +60,7 @@
 @@ -350,3 +350,5 @@
        default: false,
      },
--  } 
+-  }
 +  }
 +
 +export { tableProps as props }
@@ -78,12 +78,12 @@
  @import "./token.less";
 -@import "./filters-popup.less";
 +
- 
+
  .expandBtn() {
    display: inline-flex;
 @@ -87,6 +92,8 @@
  }
- 
+
  .mp-table {
 +  display: flex;
 +  flex-direction: column;
@@ -102,7 +102,7 @@
 @@ -177,13 +184,15 @@
      min-width: 0;
    }
- 
+
 -  .mp-loading {
 +  // Flex sizing preserves natural height in WebKit when the table has no definite height.
 +  > .mp-loading {
@@ -115,16 +115,45 @@
      min-width: 0;
 -    height: 100%;
    }
- 
+
    // Loading's content wrapper must carry the constrained height through to the table.
-@@ -323,7 +332,7 @@
+@@ -222,12 +231,26 @@
+   .mp-table-element {
++    display: table;
+     width: 100%;
+     margin: 0;
++    overflow: visible;
+     border-collapse: separate;
+     border-spacing: 0;
+   }
+
+   // 需要横滚时由 JS 设置明确像素宽，并保证不小于容器
+   &-scroll-x .mp-table-element {
+     min-width: 100%;
+   }
+
++  & &-th {
++    padding: 0;
++    border: 0;
++    font-weight: var(~'--mp-table-header-text-font-weight');
++    background-color: var(~'--mp-table-header-cell-bg');
++  }
++
++  & &-td {
++    padding: 0;
++    border: 0;
++    border-bottom: var(~'--mp-table-border-width') var(~'--mp-table-border-style') var(~'--mp-table-border-color');
++  }
++
+   &-th {
+@@ -323,7 +346,7 @@
    &-col-fixed-left,
    &-col-fixed-right {
      position: sticky;
 -    z-index: var(--mp-z-index-local-navigation);
 +    z-index: var(--mp-z-index-local-navigation, 3);
    }
- 
+
    &-col-fixed-left-last::after,
 @@ -636,7 +645,7 @@
      &::before,
@@ -154,7 +183,7 @@
            height: 100%;
            background-color: var(~"--mp-table-body-row-hover-bg");
 @@ -911,7 +920,7 @@
- 
+
    &-tfoot {
      position: relative;
 -    z-index: var(--mp-z-index-local-raised);
@@ -165,7 +194,7 @@
 @@ -998,7 +1007,7 @@
    }
  }
- 
+
 -:root[cedar-theme="dark"] {
 +[data-mp-theme="dark"] {
    .mp-table-tr-checked .mp-table-td {
@@ -190,7 +219,7 @@
  @import "../../style/theme/local-scope.less";
 -@import '../../style/theme/index.less';
 +
- 
+
  /******** Table CSS Variables *******/
  :root {
    --mp-table-sticky-scrollbar-height: 16px;
@@ -206,7 +235,7 @@
    --mp-table-size-xs-padding-vertical: 2px;
    --mp-table-size-lg-padding-horizontal: var(~'--mp-table-size-md-padding-horizontal');
    --mp-table-size-lg-padding-vertical: var(~'--mp-table-size-md-padding-vertical');
- 
+
 -  --mp-table-size-md-font-size: var(~'--mp-font-size-body-3');
 -  --mp-table-size-sm-font-size: var(~'--mp-font-size-body-3');
 -  --mp-table-size-xs-font-size: var(~'--mp-font-size-body-1');
@@ -214,7 +243,7 @@
 +  --mp-table-size-sm-font-size: var(~'--mp-sys-font-size-md');
 +  --mp-table-size-xs-font-size: var(~'--mp-sys-font-size-xs');
    --mp-table-size-lg-font-size: var(~'--mp-table-size-md-font-size');
- 
+
 -  --mp-table-size-md-header-font-size: var(~'--mp-font-size-body-3');
 -  --mp-table-size-sm-header-font-size: var(~'--mp-font-size-body-3');
 -  --mp-table-size-xs-header-font-size: var(~'--mp-font-size-body-1');
@@ -222,7 +251,7 @@
 +  --mp-table-size-sm-header-font-size: var(~'--mp-sys-font-size-md');
 +  --mp-table-size-xs-header-font-size: var(~'--mp-sys-font-size-xs');
    --mp-table-size-lg-header-font-size: var(~'--mp-table-size-md-header-font-size');
- 
+
 -  --mp-table-size-xs-extra-padding-horizontal: var(~'--mp-spacing-1');
 -  --mp-table-size-sm-extra-padding-horizontal: var(~'--mp-spacing-1');
 -  --mp-table-size-md-extra-padding-horizontal: var(~'--mp-spacing-2');
@@ -231,22 +260,21 @@
 +  --mp-table-size-sm-extra-padding-horizontal: var(~'--mp-sys-space-1');
 +  --mp-table-size-md-extra-padding-horizontal: var(~'--mp-sys-space-2');
 +  --mp-table-size-lg-extra-padding-horizontal: var(~'--mp-sys-space-2');
- 
+
    --mp-table-size-xs-extra-icon-font-size: 14px;
    --mp-table-size-sm-extra-icon-font-size: 14px;
 @@ -35,34 +35,34 @@
    --mp-table-size-lg-extra-icon-font-size: 16px;
- 
+
    // Border / radius
 -  --mp-table-border-width: var(~'--mp-border-width-1');
 +  --mp-table-border-width: 1px;
    --mp-table-border-style: solid;
--  --mp-table-border-color: var(~'--mp-color-neutral-3');
+   --mp-table-border-color: var(--mp-sys-color-border-default);
 -  --mp-table-border-radius: var(~'--mp-border-radius-md');
-+  --mp-table-border-color: rgb(var(--mp-gray-3));
 +  --mp-table-border-radius: var(~'--mp-sys-radius-md');
    --mp-table-resizing-border-color: var(--mp-sys-color-action-primary);
- 
+
    // Expand button
    --mp-table-expand-button-size: 14px;
 -  --mp-table-expand-button-margin-right: var(~'--mp-spacing-2');
@@ -266,7 +294,7 @@
    --mp-table-expand-content-bg: var(~'--mp-color-fill-1');
    --mp-table-expand-content-hover-bg: var(~'--mp-color-fill-1');
    --mp-table-expand-loading-icon-color: var(--mp-sys-color-content-brand);
- 
+
    // Header
    --mp-table-header-cell-text-color: rgb(var(~'--mp-gray-10'));
 -  --mp-table-header-cell-bg: var(~'--mp-color-neutral-2');
@@ -288,7 +316,7 @@
    --mp-table-filters-icon-font-size: 16px;
    --mp-table-filters-width: 24px;
    --mp-table-filters-icon-hover-bg: var(~'--mp-color-fill-4');
- 
+
    // Header sorter
 -  --mp-table-header-sorter-icon-color: var(~'--mp-color-neutral-5');
 -  --mp-table-header-sorter-icon-next-color: var(~'--mp-color-neutral-6');
@@ -339,7 +367,7 @@
    --mp-table-shadow-left: inset 6px 0 8px -3px rgba(0, 0, 0, 0.15);
 @@ -137,7 +116,7 @@
    --mp-table-column-handle-right: -4px;
- 
+
    // Pagination
 -  --mp-table-pagination-margin: var(~'--mp-spacing-6');
 +  --mp-table-pagination-margin: var(~'--mp-sys-space-5');
@@ -347,7 +375,7 @@
    --mp-table-sticky-scrollbar-opacity: 0.8;
    --mp-table-pagination-sticky-bg: var(~'--mp-color-bg-1');
 @@ -161,6 +140,6 @@
- 
+
    // Shared
    --mp-table-line-height: var(~'--mp-line-height');
 -  --mp-table-transition-duration: var(~'--mp-transition-duration-1');
@@ -398,8 +426,8 @@
  import { TableContext, tableInjectionKey } from './context'
 -import { useI18n } from '../locale'
 +import { useI18n } from './mobile-locale'
- 
- 
+
+
  const { name } = createNamespace('operation-th')
 --- a/table/table-th.tsx
 +++ b/table/table-th.tsx
@@ -419,11 +447,11 @@
 +import { useI18n } from "./mobile-locale";
  import TableSlot from "./TableSlot.vue";
  import { forwardTableColumnSlot, forwardTableSlot } from "./forward-table-slot";
- 
+
 @@ -62,19 +62,7 @@
        return undefined;
      });
- 
+
 -    const filterIconAlignLeft = computed(() => {
 -      if (
 -        props.column?.filterable &&
@@ -437,7 +465,7 @@
      const { sortOrder, hasSorter, nextSortOrder, handleClickSorter, renderSorterNode } = useDesktopHeaderSorter(column, tableCtx, prefixCls);
 -
 -    const { renderFilter } = useDesktopHeaderFilter({ props, column, tableCtx, prefixCls, inline: () => inlineFilter.value, t });
- 
+
      const cellCls = computed(() => {
        const cls: any[] = [
 @@ -87,10 +75,6 @@
@@ -449,7 +477,7 @@
 -      if (filterIconAlignLeft.value) {
 -        cls.push(`${prefixCls}-cell-with-filter`);
        }
- 
+
        if (showHeaderActions.value) {
 @@ -139,19 +123,6 @@
        if (!showHeaderActions.value || !props.column?.dataIndex) return null;
@@ -468,7 +496,7 @@
 -    const inlineFilter = computed(
 -      () => filterIconAlignLeft.value || filterInActions.value,
 -    );
- 
+
      const renderTitleNode = () => {
        if (props.column?.ellipsis && props.column?.tooltip) {
 @@ -215,8 +186,7 @@
@@ -480,7 +508,7 @@
 +        actions: showHeaderActions.value ? renderHeaderActions : undefined,
        });
      };
- 
+
 @@ -272,7 +242,6 @@
          },
          () => [
@@ -574,12 +602,12 @@
      });
 
 @@ -1364,7 +1367,7 @@
- 
+
      const renderEmptyContent = (compact = false) => slots.empty
        ? <TableSlot v-slots={forwardTableSlot(slots.empty)} />
 -      : configCtx?.slots.empty?.({ component: "table" }) ?? <Empty imageSize={compact ? "var(--mp-table-empty-image-size)" : undefined} />;
 +      : <Empty imageSize={compact ? "var(--mp-table-empty-image-size)" : undefined} />;
- 
+
      const renderEmpty = (rowPosition?: number) => {
        return (
 @@ -1487,8 +1490,8 @@
@@ -632,16 +660,25 @@
                    ref={(ins: ComponentPublicInstance) => {
                      if (ins?.$el && layoutKey) {
                        thRefs.value[layoutKey] = ins.$el;
-@@ -1828,7 +1834,7 @@
+@@ -1816,7 +1822,6 @@
+       renderSemanticHeader, renderRecord, onTbodyScroll,
+     });
+
+-    const managedStickyFooter = computed(() => props.pagination !== false && props.stickyPagination !== false && (flattenData.value.length > 0 || sortedData.value.length > 0));
+     const renderContent = () => {
+       // Slots can change without invalidating a computed value. Capture once
+       // per render so slot changes are observed without per-row scans in SSR.
+@@ -1825,21 +1830,21 @@
          const stickyTop = isNumber(props.stickyHeader)
            ? `${props.stickyHeader}px`
            : undefined;
 -        const Component = displayScrollbar.value || managedStickyFooter.value ? Scrollbar : "div";
 +        const Component = displayScrollbar.value ? Scrollbar : "div";
- 
+
          const renderHeaderPanel = () => (
            <Component
-@@ -1837,7 +1843,7 @@
+             ref={theadComRef}
+             class={`${prefixCls}-header`}
              style={{
                overflowY: hasScrollBar.value ? "scroll" : undefined,
              }}
@@ -650,7 +687,13 @@
                ? {
                    disableVertical: true,
                    ...scrollbarProps.value,
-@@ -1876,9 +1882,9 @@
+                   hide: true,
+-                  disableHorizontal: managedStickyFooter.value || !hasHorizontalOverflow.value,
++                  disableHorizontal: !hasHorizontalOverflow.value,
+                 }
+               : undefined)}
+           >
+@@ -1874,12 +1879,12 @@
                {flattenData.value.length === 0 ? (
                  <div class={`${prefixCls}-empty-body`} style={{ maxHeight: bodyMaxHeight.value }}>
                    <Component
@@ -661,8 +704,12 @@
 +                    {...((scrollbar.value) ? {
                        outerStyle: { height: "100%", minHeight: "0" },
                        ...scrollbarProps.value,
-                       disableHorizontal: managedStickyFooter.value || !hasHorizontalOverflow.value,
-@@ -1903,12 +1909,12 @@
+-                      disableHorizontal: managedStickyFooter.value || !hasHorizontalOverflow.value,
++                      disableHorizontal: !hasHorizontalOverflow.value,
+                     } : undefined)}
+                     onScroll={onTbodyScroll}
+                   >
+@@ -1900,16 +1905,16 @@
                  virtualBody.render(positions, prepareRange)
                ) : (
                  <Component
@@ -677,13 +724,18 @@
                      ? {
                          outerStyle: { display: "flex", minHeight: "0" },
                          ...scrollbarProps.value,
-@@ -1955,16 +1961,20 @@
+-                        disableHorizontal: managedStickyFooter.value || !hasHorizontalOverflow.value,
++                        disableHorizontal: !hasHorizontalOverflow.value,
+                       }
+                     : undefined)}
+                   onScroll={onTbodyScroll}
+@@ -1952,16 +1957,20 @@
      };
- 
+
      const renderTable = (content?: Slot) => {
 -      const Component = displayScrollbar.value || managedStickyFooter.value ? Scrollbar : "div";
 +      const Component = displayScrollbar.value ? Scrollbar : "div";
- 
+
        return (
          <>
            <div
@@ -699,7 +751,7 @@
                class={[
                  `${prefixCls}-content`,
                  {
-@@ -1973,7 +1983,7 @@
+@@ -1970,11 +1979,11 @@
                      !splitTable.value && hasHorizontalOverflow.value,
                  },
                ]}
@@ -708,7 +760,12 @@
                  ? {
                      outerStyle: { height: "100%" },
                      ...scrollbarProps.value,
-@@ -2096,7 +2106,7 @@
+-                    disableHorizontal: managedStickyFooter.value || !hasHorizontalOverflow.value,
++                    disableHorizontal: !hasHorizontalOverflow.value,
+                   }
+                 : undefined)}
+               onScroll={handleScroll}
+@@ -2093,7 +2102,7 @@
      const renderPaginationArea = () => {
        const content = props.stickyPagination !== false ? (
          <div {...themeScope.value} dir={readingDirection.value} class={`${prefixCls}-footer-sticky`} style={[themeScope.value.style, isNumber(props.stickyPagination) ? { bottom: `${props.stickyPagination}px` } : undefined]}>
@@ -733,7 +790,7 @@
 -  <c-table :columns="columns" :data="data" :bordered="{ headerCell: true }" />
 +  <mp-table :columns="columns" :data="data" :bordered="{ headerCell: true }" />
  </template>
- 
+
  <script lang="ts" setup>
 +import type { TableColumnData } from '../../types'
  import { reactive } from 'vue'
@@ -751,11 +808,11 @@
 -  <c-table :columns="columns" :data="data" :height="250" :pagination="false" />
 +  <mp-table :columns="columns" :data="data" :height="250" :pagination="false" />
  </template>
- 
+
  <script lang="ts" setup>
 +import type { TableColumnData } from '../../types'
  import { reactive } from 'vue'
- 
+
 -const columns = [
 +const columns: TableColumnData[] = [
    {
@@ -773,7 +830,7 @@
      :virtual-list-props="{ height: 400 }"
      :pagination="false" />
  </template>
- 
+
  <script lang="ts" setup>
 +import type { TableColumnData } from '../../types'
  import { reactive } from 'vue'
@@ -812,7 +869,7 @@
 -import Table from '../table'
 +import Table from '..'
  import type { TableColumnData, TableData } from '../types'
- 
+
  const modes = [
 --- a/table/__tests__/virtual-expanded-rows.spec.ts
 +++ b/table/__tests__/virtual-expanded-rows.spec.ts
@@ -822,7 +879,7 @@
  import { describe, expect, it } from 'vitest'
 -import Table from '../table'
 +import Table from '..'
- 
+
  describe('virtual table expanded rows', () => {
    it('renders expanded detail rows and tree children', async () => {
 --- a/table/__tests__/virtual-lazy-row-positions.spec.ts
@@ -833,7 +890,7 @@
 -import Table from '../table'
 +import Table from '..'
  import type { TableData } from '../types'
- 
+
  it('updates virtual row positions as lazy tree children load and collapse', async () => {
 --- a/table/__tests__/expand-instance.spec.ts
 +++ b/table/__tests__/expand-instance.spec.ts
@@ -842,7 +899,7 @@
  import { expect, test } from 'vitest'
 -import Table from '../table'
 +import Table from '..'
- 
+
  const data = [{ key: 'a', name: 'A', expand: 'details' }, { key: 'b', name: 'B', expand: 'details' }]
  const columns = [{ title: 'Name', dataIndex: 'name' }]
 --- a/table/__tests__/selection-accessibility.spec.ts
@@ -861,7 +918,7 @@
 +import en from '../../locale/en-US'
 +import zh from '../../locale/zh-CN'
 +import Table from '..'
- 
+
  test.each(['checkbox', 'radio'] as const)('%s selection controls follow the locale and identify each row', async type => {
 -  const locale = ref<CedarLang>(en)
 -  const wrapper = mount({ render: () => h(ConfigProvider, { locale: locale.value }, () => h(Table, {

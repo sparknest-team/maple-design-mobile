@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const variants = ['circle', 'round', 'line', 'tonal'] as const
+const variants = ['default', 'outline', 'tonal', 'line'] as const
 </script>
 
 <template>

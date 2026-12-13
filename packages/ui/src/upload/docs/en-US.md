@@ -28,6 +28,16 @@ Switch the entry between before and after the file list, then compare the three 
 ../example/demos/en-US/trigger-position.vue
 ```
 
+## Appearance and states
+
+### Appearance configuration comparison
+
+Choose a dimension to compare all its values side by side while keeping other settings and content identical.
+
+```demo
+../example/demos/appearance-lab.en-US.vue
+```
+
 ## Selection and validation
 
 ### Drag and drop
@@ -201,6 +211,7 @@ Public variable suffixes match across platforms; all defaults appear below with 
 | directory | `boolean` | `false` | Select a directory; multiple provides an alternative on unsupported devices |
 | draggable | `boolean` | `false` | Enable drag and drop |
 | disabled | `boolean` | `undefined` | Disable interaction; inherits Form, explicit false overrides |
+| status | `SemanticStatus` | undefined | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | readonly | `boolean` | `undefined` | Read-only; inherits Form, explicit false overrides |
 | read-pretty | `boolean` | `undefined` | Pure reading mode: hides the editor and shows the field value. Inherits from FormItem / Form; explicit false overrides inheritance. Resolves to false when unset. |
 | action | `string` | `undefined` | Upload request URL |
@@ -312,7 +323,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
 | `--mp-upload-action-size` | `var(--mp-sys-control-touch-target)` | `height`, `width` |
-| `--mp-upload-active-color` | `var(--mp-sys-color-action-primary)` | `accent-color`, `border-color`, `outline` |
+| `--mp-upload-active-color` | `var(--mp-sys-color-action-primary)` | `accent-color`, `border-color` |
 | `--mp-upload-background` | `var(--mp-sys-color-surface-default)` | `background` |
 | `--mp-upload-border-color` | `var(--mp-sys-color-border-default)` | `border` |
 | `--mp-upload-border-radius` | `var(--mp-sys-radius-md)` | `border-radius` |
@@ -323,7 +334,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-upload-duration-font-size` | `var(--mp-sys-font-size-sm)` | `font-size` |
 | `--mp-upload-duration-padding` | `var(--mp-sys-space-1) var(--mp-sys-space-2)` | `padding` |
 | `--mp-upload-duration-radius` | `var(--mp-sys-radius-sm)` | `border-radius` |
-| `--mp-upload-error-color` | `var(--mp-sys-color-content-danger)` | `color` |
+| `--mp-upload-error-color` | `var(--mp-sys-color-content-danger)` | `border-color`, `color` |
 | `--mp-upload-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |
 | `--mp-upload-gap` | `var(--mp-sys-space-4)` | `gap` |
 | `--mp-upload-hover-background` | `var(--mp-sys-color-state-hover)` | `background` |
@@ -331,6 +342,13 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-upload-item-padding` | `var(--mp-sys-space-4)` | `padding` |
 | `--mp-upload-progress-height` | `var(--mp-sys-space-2)` | `height` |
 | `--mp-upload-secondary-text-color` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-upload-status-danger-color` | `var(--mp-sys-color-status-danger)` | `background`, `border-color` |
+| `--mp-upload-status-info-color` | `var(--mp-sys-color-status-info)` | `background`, `border-color` |
+| `--mp-upload-status-primary-color` | `var(--mp-sys-color-action-primary)` | `background`, `border-color` |
+| `--mp-upload-status-secondary-color` | `var(--mp-sys-color-content-secondary)` | `background`, `border-color` |
+| `--mp-upload-status-success-color` | `var(--mp-sys-color-status-success)` | `background`, `border-color` |
+| `--mp-upload-status-tertiary-color` | `var(--mp-sys-color-content-tertiary)` | `background`, `border-color` |
+| `--mp-upload-status-warning-color` | `var(--mp-sys-color-status-warning)` | `background`, `border-color` |
 | `--mp-upload-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-upload-thumb-size` | `var(--mp-sys-control-height-lg)` | `height`, `width` |
 | `--mp-upload-trigger-draggable-min-height` | `calc(var(--mp-sys-control-height-md) * 2)` | `min-height` |

@@ -1,0 +1,131 @@
+{
+  "fields": [
+    {
+      "name": "mode",
+      "description": "移动端仅 horizontal",
+      "type": "",
+      "defaultValue": "'horizontal'",
+      "kind": "scenario"
+    },
+    {
+      "name": "active-item",
+      "description": "具名入口的受控激活项，支持 v-model:active-item",
+      "type": "",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "default-active-item",
+      "description": "具名入口的非受控初始激活项",
+      "type": "",
+      "defaultValue": "null",
+      "kind": "scenario"
+    },
+    {
+      "name": "size",
+      "description": "xs / sm / md / lg / xl",
+      "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+      "defaultValue": "'md'",
+      "kind": "enum",
+      "options": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "initial": "md"
+    },
+    {
+      "name": "disabled",
+      "description": "禁用所有入口",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "popup-container",
+      "description": "浮层挂载容器；false 原地渲染；不改变视口布局参照，祖先 transform 可能改变 fixed 定位基准",
+      "type": "string | HTMLElement | false",
+      "defaultValue": "undefined",
+      "kind": "json",
+      "initial": "\"body\""
+    },
+    {
+      "name": "popup-class",
+      "description": "面板附加类名",
+      "type": "",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "overlay",
+      "description": "显示背景遮罩；false 保留透明的点击关闭区域",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
+      "name": "overlay-closable",
+      "description": "点击遮罩区域关闭",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
+      "name": "lock-scroll",
+      "description": "展开及关闭过渡期间锁定背景滚动",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
+      "name": "esc-to-close",
+      "description": "Escape 关闭当前面板",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
+      "name": "z-index",
+      "description": "遮罩与面板的层级",
+      "type": "number",
+      "defaultValue": "undefined",
+      "kind": "number"
+    }
+  ],
+  "events": [],
+  "scenarios": [
+    {
+      "name": "mode",
+      "kind": "prop",
+      "demos": [
+        "basic.vue",
+        "basic.en-US.vue",
+        "controlled.en-US.vue",
+        "controlled.vue",
+        "long-content.en-US.vue",
+        "long-content.vue",
+        "panel-state.en-US.vue",
+        "panel-state.vue"
+      ]
+    },
+    {
+      "name": "active-item",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "default-active-item",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "popup-class",
+      "kind": "prop",
+      "demos": []
+    }
+  ],
+  "slotNames": [],
+  "slotDefaults": {}
+}

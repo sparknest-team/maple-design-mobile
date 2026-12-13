@@ -197,18 +197,18 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-message-text-warning-close-color` | `var(--mp-sys-color-content-warning)` | `color` |
 | `--mp-message-text-warning-content-color` | `var(--mp-sys-color-content-warning)` | `color` |
 | `--mp-message-text-warning-icon-color` | `var(--mp-sys-color-content-warning)` | `color` |
-| `--mp-message-default-danger-bg` | `color-mix(in srgb, var(--mp-sys-color-status-danger) 92%, black)` | `background-color` |
+| `--mp-message-default-danger-bg` | `var(--mp-sys-color-status-danger)` | `background-color` |
 | `--mp-message-default-danger-border-color` | `transparent` | `border-color` |
 | `--mp-message-default-danger-close-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
 | `--mp-message-default-danger-content-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
 | `--mp-message-default-danger-icon-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
-| `--mp-message-default-default-bg` | `#333` | `background-color` |
+| `--mp-message-default-default-bg` | `var(--mp-color-black)`<br>`rgb(var(--mp-gray-9))` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-message-default-default-border-color` | `transparent` | `border-color` |
-| `--mp-message-default-default-close-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
-| `--mp-message-default-default-content-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
-| `--mp-message-default-default-icon-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
-| `--mp-message-default-info-bg` | `color-mix(in srgb, var(--mp-sys-color-status-info) 92%, black)` | `background-color` |
-| `--mp-message-default-primary-bg` | `color-mix(in srgb, var(--mp-sys-color-action-primary) 92%, black)` | `background-color` |
+| `--mp-message-default-default-close-color` | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | `color` |
+| `--mp-message-default-default-content-color` | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | `color` |
+| `--mp-message-default-default-icon-color` | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | `color` |
+| `--mp-message-default-info-bg` | `var(--mp-sys-color-status-info)` | `background-color` |
+| `--mp-message-default-primary-bg` | `var(--mp-sys-color-action-primary)` | `background-color` |
 | `--mp-message-default-info-border-color` | `transparent` | `border-color` |
 | `--mp-message-default-primary-border-color` | `transparent` | `border-color` |
 | `--mp-message-default-info-close-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
@@ -217,28 +217,28 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-message-default-primary-content-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
 | `--mp-message-default-info-icon-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
 | `--mp-message-default-primary-icon-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
-| `--mp-message-default-success-bg` | `color-mix(in srgb, var(--mp-sys-color-status-success) 92%, black)` | `background-color` |
+| `--mp-message-default-success-bg` | `var(--mp-sys-color-status-success)` | `background-color` |
 | `--mp-message-default-success-border-color` | `transparent` | `border-color` |
 | `--mp-message-default-success-close-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
 | `--mp-message-default-success-content-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
 | `--mp-message-default-success-icon-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
-| `--mp-message-default-warning-bg` | `color-mix(in srgb, var(--mp-sys-color-status-warning) 92%, black)` | `background-color` |
+| `--mp-message-default-warning-bg` | `var(--mp-sys-color-status-warning)` | `background-color` |
 | `--mp-message-default-warning-border-color` | `transparent` | `border-color` |
 | `--mp-message-default-warning-close-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
 | `--mp-message-default-warning-content-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
 | `--mp-message-default-warning-icon-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
-| `--mp-message-tonal-danger-bg` | `var(--mp-color-danger-light-1)` | `background-color` |
+| `--mp-message-tonal-danger-bg` | `color-mix(in srgb, var(--mp-sys-color-status-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-danger) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-message-tonal-danger-border-color` | `transparent` | `border-color` |
 | `--mp-message-tonal-danger-close-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-message-tonal-danger-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-message-tonal-danger-icon-color` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-message-tonal-default-bg` | `var(--mp-sys-color-surface-muted)` | `background-color` |
+| `--mp-message-tonal-default-bg` | `color-mix(in srgb, var(--mp-sys-color-content-primary) 8%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 12%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-message-tonal-default-border-color` | `transparent` | `border-color` |
 | `--mp-message-tonal-default-close-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-message-tonal-default-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-message-tonal-default-icon-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-message-tonal-info-bg` | `var(--mp-color-info-light-1)` | `background-color` |
-| `--mp-message-tonal-primary-bg` | `var(--mp-color-primary-light-1)` | `background-color` |
+| `--mp-message-tonal-info-bg` | `color-mix(in srgb, var(--mp-sys-color-status-info) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-info) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-message-tonal-primary-bg` | `color-mix(in srgb, var(--mp-sys-color-action-primary) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-action-primary) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-message-tonal-info-border-color` | `transparent` | `border-color` |
 | `--mp-message-tonal-primary-border-color` | `transparent` | `border-color` |
 | `--mp-message-tonal-info-close-color` | `var(--mp-sys-color-content-primary)` | `color` |
@@ -247,12 +247,12 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-message-tonal-primary-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-message-tonal-info-icon-color` | `var(--mp-sys-color-content-info)` | `color` |
 | `--mp-message-tonal-primary-icon-color` | `var(--mp-sys-color-content-brand)` | `color` |
-| `--mp-message-tonal-success-bg` | `var(--mp-color-success-light-1)` | `background-color` |
+| `--mp-message-tonal-success-bg` | `color-mix(in srgb, var(--mp-sys-color-status-success) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-success) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-message-tonal-success-border-color` | `transparent` | `border-color` |
 | `--mp-message-tonal-success-close-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-message-tonal-success-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-message-tonal-success-icon-color` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-message-tonal-warning-bg` | `var(--mp-color-warning-light-1)` | `background-color` |
+| `--mp-message-tonal-warning-bg` | `color-mix(in srgb, var(--mp-sys-color-status-warning) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-warning) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-message-tonal-warning-border-color` | `transparent` | `border-color` |
 | `--mp-message-tonal-warning-close-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-message-tonal-warning-content-color` | `var(--mp-sys-color-content-primary)` | `color` |

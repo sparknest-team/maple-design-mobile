@@ -8,6 +8,13 @@
       "kind": "boolean"
     },
     {
+      "name": "back-button-aria-label",
+      "description": "返回按钮的可访问名称",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
       "name": "title",
       "description": "主标题",
       "type": "string",
@@ -38,7 +45,11 @@
       "kind": "slot",
       "demos": [
         "basic-usage.vue",
-        "complete.vue"
+        "basic-usage.en-US.vue",
+        "complete.en-US.vue",
+        "complete.vue",
+        "surface-comparison.en-US.vue",
+        "surface-comparison.vue"
       ]
     },
     {
@@ -46,13 +57,18 @@
       "kind": "slot",
       "demos": [
         "basic-usage.vue",
-        "complete.vue"
+        "basic-usage.en-US.vue",
+        "complete.en-US.vue",
+        "complete.vue",
+        "surface-comparison.en-US.vue",
+        "surface-comparison.vue"
       ]
     },
     {
       "name": "avatar",
       "kind": "slot",
       "demos": [
+        "complete.en-US.vue",
         "complete.vue"
       ]
     },
@@ -61,22 +77,28 @@
       "kind": "slot",
       "demos": [
         "basic-usage.vue",
-        "complete.vue"
+        "basic-usage.en-US.vue",
+        "complete.en-US.vue",
+        "complete.vue",
+        "surface-comparison.en-US.vue",
+        "surface-comparison.vue"
       ]
     },
     {
       "name": "subtitle",
       "kind": "slot",
-      "demos": [
-        "basic-usage.vue",
-        "complete.vue"
-      ]
+      "demos": []
     },
     {
       "name": "extra",
       "kind": "slot",
       "demos": [
-        "complete.vue"
+        "basic-usage.vue",
+        "basic-usage.en-US.vue",
+        "complete.en-US.vue",
+        "complete.vue",
+        "surface-comparison.en-US.vue",
+        "surface-comparison.vue"
       ]
     },
     {
@@ -88,6 +110,9 @@
       "name": "footer",
       "kind": "slot",
       "demos": [
+        "basic-usage.vue",
+        "basic-usage.en-US.vue",
+        "complete.en-US.vue",
         "complete.vue"
       ]
     }
@@ -109,6 +134,5 @@
     "back": false,
     "avatar": false,
     "subtitle": false
-  },
-  "methodNames": []
+  }
 }

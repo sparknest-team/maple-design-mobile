@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/JetBrains/web-types/master/schema/web-types.json",
   "framework": "vue",
-  "version": "1.6.0",
+  "version": "1.9.0",
   "name": "Maple Design Mobile",
   "contributions": {
     "html": {
@@ -570,6 +570,15 @@
               }
             },
             {
+              "name": "status",
+              "description": "Semantic status color; inherits FormItem / Form when omitted and preserves default appearance",
+              "default": "undefined",
+              "value": {
+                "type": "`SemanticStatus`",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "clearable",
               "description": "Allow clearing a nonempty editable value",
               "default": "false",
@@ -593,42 +602,6 @@
               "default": "undefined",
               "value": {
                 "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "line",
-              "description": "Show border or underline",
-              "default": "true",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "text-color",
-              "description": "Instance text color",
-              "default": "—",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "focus-color",
-              "description": "Instance focus color",
-              "default": "—",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "blur-color",
-              "description": "Instance unfocused hint color",
-              "default": "—",
-              "value": {
-                "type": "`string`",
                 "kind": "expression"
               }
             },
@@ -715,7 +688,7 @@
             },
             {
               "name": "empty-values",
-              "description": "Empty-value recognition; field takes precedence over FormItem and Form",
+              "description": "Empty-value recognition; field takes precedence over FormItem and Form. [Empty value rules](/en-US/guide/empty-values/)",
               "default": "-",
               "value": {
                 "type": "`readonly unknown[]`",
@@ -787,7 +760,7 @@
             },
             {
               "name": "loading-mode",
-              "description": "Field waiting feedback style",
+              "description": "Loading indicator style. Use default for the spinner or line for a progress line beneath the field. Loading does not implicitly disable editing or change readonly. Set those states separately.",
               "default": "default",
               "value": {
                 "type": "default | line",
@@ -1130,8 +1103,18 @@
               }
             }
           ],
-          "events": [],
-          "slots": []
+          "events": [
+            {
+              "name": "click",
+              "description": "emitted once per activation."
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "noninteractive text or icons. The root is already a native button; do not nest another Button or link."
+            }
+          ]
         },
         {
           "name": "mp-badge",
@@ -1147,7 +1130,7 @@
             },
             {
               "name": "content",
-              "description": "Badge content",
+              "description": "Badge content. Omit to show a dot.",
               "default": "-",
               "value": {
                 "type": "`number | string`",
@@ -1210,7 +1193,7 @@
             },
             {
               "name": "mode",
-              "description": "Layout mode",
+              "description": "Layout mode Displays inline when the default slot and description are empty.",
               "default": "floating",
               "value": {
                 "type": "`'floating' | 'inline'`",
@@ -1276,7 +1259,7 @@
               "description": "Appearance",
               "default": "default",
               "value": {
-                "type": "`'outline' | 'default'`",
+                "type": "`'default' | 'outline' | 'tonal'`",
                 "kind": "expression"
               }
             }
@@ -1394,11 +1377,11 @@
               }
             },
             {
-              "name": "round",
-              "description": "Round button",
-              "default": "false",
+              "name": "shape",
+              "description": "Geometric shape; inherits from the button group when omitted, otherwise follows theme `--mp-button-border-radius`",
+              "default": "undefined",
               "value": {
-                "type": "`boolean`",
+                "type": "`default / rounded / pill / circle`",
                 "kind": "expression"
               }
             },
@@ -1560,7 +1543,7 @@
             },
             {
               "name": "size",
-              "description": "Density; omitted value follows platform rules below",
+              "description": "Content density. Cedar maps global xs/sm to sm and other sizes to md. Maple defaults to md.",
               "default": "undefined",
               "value": {
                 "type": "`xs / sm / md / lg / xl`",
@@ -2217,6 +2200,15 @@
               }
             },
             {
+              "name": "status",
+              "description": "Semantic status color; inherits FormItem / Form when omitted and preserves default appearance",
+              "default": "undefined",
+              "value": {
+                "type": "`SemanticStatus`",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "placeholder",
               "description": "Placeholder",
               "default": "—",
@@ -2231,42 +2223,6 @@
               "default": "false",
               "value": {
                 "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "line",
-              "description": "Show the underline in the standard variant",
-              "default": "true",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "text-color",
-              "description": "Custom per-instance text color; prefer tokens for static themes",
-              "default": "—",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "focus-color",
-              "description": "Custom per-instance focused color; prefer tokens for static themes",
-              "default": "—",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "blur-color",
-              "description": "Custom per-instance unfocused color; prefer tokens for static themes",
-              "default": "—",
-              "value": {
-                "type": "`string`",
                 "kind": "expression"
               }
             },
@@ -2557,18 +2513,96 @@
                 "type": "`PopupProps`",
                 "kind": "expression"
               }
+            },
+            {
+              "name": "empty-values",
+              "description": "Values treated as empty",
+              "default": "Inherited",
+              "value": {
+                "type": "`readonly unknown[]`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "empty-text",
+              "description": "Empty text in read-pretty mode",
+              "default": "'-'",
+              "value": {
+                "type": "`string`",
+                "kind": "expression"
+              }
             }
           ],
           "events": [
             {
-              "name": "change",
-              "description": "Emitted when the selected value changes"
+              "name": "update:modelValue / change",
+              "description": "Commit a selection"
+            },
+            {
+              "name": "update:open / open-change",
+              "description": "Request opening or closing"
+            },
+            {
+              "name": "update:inputValue / input-value-change",
+              "description": "Search text changes"
+            },
+            {
+              "name": "search",
+              "description": "Run a search"
+            },
+            {
+              "name": "clear",
+              "description": "Clear the selection"
+            },
+            {
+              "name": "focus / blur",
+              "description": "Field gains or loses focus"
+            },
+            {
+              "name": "keydown",
+              "description": "Key press. Call preventDefault() to override handling"
+            },
+            {
+              "name": "load-error",
+              "description": "Root options failed to load"
             }
           ],
           "slots": [
             {
+              "name": "option",
+              "description": "Render an option. data.raw contains the original data"
+            },
+            {
+              "name": "label",
+              "description": "Render a selected label"
+            },
+            {
+              "name": "selected",
+              "description": "Replace the selection display"
+            },
+            {
+              "name": "read",
+              "description": "Read-pretty display"
+            },
+            {
+              "name": "prefix / suffix",
+              "description": "Content before or after the field"
+            },
+            {
               "name": "empty",
-              "description": "Content displayed when no options are available"
+              "description": "Empty options content"
+            },
+            {
+              "name": "clear-icon",
+              "description": "Clear icon"
+            },
+            {
+              "name": "arrow-icon",
+              "description": "Expand icon"
+            },
+            {
+              "name": "loading-icon / search-icon",
+              "description": "Loading or search icon"
             }
           ]
         },
@@ -2740,6 +2774,33 @@
               }
             },
             {
+              "name": "variant",
+              "description": "Checkbox visual variant; group takes precedence",
+              "default": "'default'",
+              "value": {
+                "type": "`'default' | 'capsule' | 'enclosed' | 'outline'`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "size",
+              "description": "Segment control size; inherits group or form when omitted",
+              "default": "undefined",
+              "value": {
+                "type": "`'xs' | 'sm' | 'md' | 'lg' | 'xl'`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "status",
+              "description": "Semantic status color; inherits group when omitted",
+              "default": "undefined",
+              "value": {
+                "type": "`SemanticStatus`",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "disabled",
               "description": "Disabled state; inherits from the form/group when omitted",
               "default": "undefined",
@@ -2795,7 +2856,7 @@
             },
             {
               "name": "icon-size",
-              "description": "Positive length; invalid values diagnose and fall back to the theme",
+              "description": "Positive length; invalid values diagnose and fall back to the theme Numbers are pixels, including positive fractions.",
               "default": "undefined",
               "value": {
                 "type": "number | string",
@@ -2813,7 +2874,7 @@
             },
             {
               "name": "uninject-group-context",
-              "description": "Ignore surrounding CheckboxGroup; form state still applies",
+              "description": "Ignore surrounding CheckboxGroup; form state still applies Read on mount. Remount the field to change its group membership.",
               "default": "false",
               "value": {
                 "type": "boolean",
@@ -2876,7 +2937,7 @@
             },
             {
               "name": "empty-values",
-              "description": "Empty-value recognition; field takes precedence over FormItem and Form",
+              "description": "Empty-value recognition; field takes precedence over FormItem and Form. [Empty value rules](/en-US/guide/empty-values/)",
               "default": "-",
               "value": {
                 "type": "`readonly unknown[]`",
@@ -3135,7 +3196,7 @@
           "events": [
             {
               "name": "click",
-              "description": "Native MouseEvent, emitted once per click"
+              "description": "The root element is clicked."
             }
           ],
           "slots": [
@@ -3385,15 +3446,6 @@
               }
             },
             {
-              "name": "blur-color",
-              "description": "Color while unfocused",
-              "default": "Theme default",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "clearable",
               "description": "Allow clearing with disabled, readonly and pending guards",
               "default": "true",
@@ -3404,8 +3456,8 @@
             },
             {
               "name": "date-fields",
-              "description": "Date wheel columns and order; an explicit list controls visibility",
-              "default": "Derived from precision",
+              "description": "Date wheel columns in display order, e.g. `['month', 'day']` for month and day.",
+              "default": "Based on type",
               "value": {
                 "type": "`readonly DatePickerField[]`<br>`DatePickerField: 'month' | 'year' | 'day'`",
                 "kind": "expression"
@@ -3512,7 +3564,7 @@
             },
             {
               "name": "empty-values",
-              "description": "Empty-value recognition list, replaced rather than merged",
+              "description": "Empty-value recognition list, replaced rather than merged. [Empty value rules](/en-US/guide/empty-values/)",
               "default": "Inherited/family default",
               "value": {
                 "type": "`readonly unknown[]`",
@@ -3529,11 +3581,11 @@
               }
             },
             {
-              "name": "focus-color",
-              "description": "Color while focused",
-              "default": "Theme default",
+              "name": "status",
+              "description": "Semantic status color; inherits FormItem / Form when omitted and preserves default appearance",
+              "default": "undefined",
               "value": {
-                "type": "`string`",
+                "type": "`SemanticStatus`",
                 "kind": "expression"
               }
             },
@@ -3574,15 +3626,6 @@
               }
             },
             {
-              "name": "line",
-              "description": "Show the field border or underline",
-              "default": "true",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "loading",
               "description": "Manual loading feedback, independent of event return values",
               "default": "false",
@@ -3593,7 +3636,7 @@
             },
             {
               "name": "loading-mode",
-              "description": "Field loading presentation mode",
+              "description": "Loading indicator style. Use default for the spinner or line for a progress line beneath the field. Loading does not implicitly disable editing or change readonly. Set those states separately.",
               "default": "default",
               "value": {
                 "type": "`default | line`",
@@ -3745,18 +3788,9 @@
               }
             },
             {
-              "name": "text-color",
-              "description": "Content text color",
-              "default": "Theme default",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "time-fields",
-              "description": "Wheel columns and order; an explicit list controls visibility without changing format or model",
-              "default": "Derived from format",
+              "description": "Time wheel columns in display order when `show-time` is enabled.",
+              "default": "Hour, minute, second",
               "value": {
                 "type": "`readonly TimePickerField[]`<br>`TimePickerField: 'hour' | 'minute' | 'second'`",
                 "kind": "expression"
@@ -3808,15 +3842,68 @@
               }
             }
           ],
-          "events": [],
+          "events": [
+            {
+              "name": "update:modelValue",
+              "description": "Requests a v-model update when a value is committed."
+            },
+            {
+              "name": "change",
+              "description": "The committed value changes."
+            },
+            {
+              "name": "select",
+              "description": "The user selects a candidate and updates the draft."
+            },
+            {
+              "name": "update:pickerValue",
+              "description": "Calendar navigation requests an updated viewport."
+            },
+            {
+              "name": "picker-value-change",
+              "description": "The visible calendar dates change."
+            },
+            {
+              "name": "select-shortcut",
+              "description": "A shortcut is accepted. The argument is the original shortcut item."
+            },
+            {
+              "name": "clear",
+              "description": "The user clears the field."
+            },
+            {
+              "name": "click",
+              "description": "The user clicks the field trigger."
+            },
+            {
+              "name": "focus",
+              "description": "Focus enters the field."
+            },
+            {
+              "name": "blur",
+              "description": "Focus leaves the field."
+            },
+            {
+              "name": "update:open",
+              "description": "Requests an update to v-model:open."
+            },
+            {
+              "name": "open-change",
+              "description": "Opening or closing is requested."
+            }
+          ],
           "slots": [
             {
               "name": "selected",
               "description": "Selected content"
             },
             {
+              "name": "read",
+              "description": "Customize the read-pretty display"
+            },
+            {
               "name": "prefix",
-              "description": "The prepend icon of alert"
+              "description": "Content before the date"
             },
             {
               "name": "clear-icon",
@@ -3846,8 +3933,8 @@
             },
             {
               "name": "date-fields",
-              "description": "Date wheel columns and order; an explicit list controls visibility",
-              "default": "Derived from precision",
+              "description": "Date wheel columns in display order, e.g. `['month', 'day']` for month and day.",
+              "default": "Based on type",
               "value": {
                 "type": "`readonly DatePickerField[]`<br>`DatePickerField: 'month' | 'year' | 'day'`",
                 "kind": "expression"
@@ -3936,7 +4023,7 @@
             },
             {
               "name": "empty-value",
-              "description": "Clear output or synchronous factory, independent of emptyValues recognition",
+              "description": "Value written on clear, or a function returning it. Defaults to `[]` when omitted",
               "default": "undefined",
               "value": {
                 "type": "`(DateValue | undefined)[] | null | (() => (DateValue | undefined)[] | null | undefined)`",
@@ -4053,7 +4140,7 @@
             },
             {
               "name": "show-now-button",
-              "description": "Show the now action according to the actual panel range capabilities",
+              "description": "Show Now to stage the current date or time for the active endpoint",
               "default": "true",
               "value": {
                 "type": "`boolean`",
@@ -4071,8 +4158,8 @@
             },
             {
               "name": "time-fields",
-              "description": "Detailed time columns and their order. The calendar keeps one column of half-hour slots.",
-              "default": "Derived from format",
+              "description": "Time wheel columns in display order when `show-time` is enabled. Both endpoints use the same columns.",
+              "default": "Hour, minute, second",
               "value": {
                 "type": "`readonly TimePickerField[]`<br>`TimePickerField: 'hour' | 'minute' | 'second'`",
                 "kind": "expression"
@@ -4089,7 +4176,7 @@
             },
             {
               "name": "range-grouping",
-              "description": "Date and date-time range grouping. endpoint edits the date and time of each endpoint. part selects both dates on one calendar and both times on one panel. The default is `part`. Only `endpoint` shows the start/end switcher.",
+              "description": "Date and date-time range grouping. endpoint edits the date and time of each endpoint. part selects both dates on one calendar and both times on one panel. The default is `part`. In part mode the time wheels have start/end captions. In endpoint mode the header switches endpoints.",
               "default": "part",
               "value": {
                 "type": "`endpoint | part`",
@@ -4133,11 +4220,44 @@
               }
             }
           ],
-          "events": [],
+          "events": [
+            {
+              "name": "update:modelValue",
+              "description": "Requests a v-model update when a value is committed."
+            },
+            {
+              "name": "change",
+              "description": "The committed value changes."
+            },
+            {
+              "name": "select",
+              "description": "The user selects a candidate and updates the draft."
+            },
+            {
+              "name": "confirm",
+              "description": "A valid selection is confirmed."
+            },
+            {
+              "name": "update:pickerValue",
+              "description": "Calendar navigation requests an updated viewport."
+            },
+            {
+              "name": "picker-value-change",
+              "description": "The visible calendar dates change."
+            },
+            {
+              "name": "select-shortcut",
+              "description": "A shortcut is accepted. The argument is the original shortcut item."
+            }
+          ],
           "slots": [
             {
               "name": "actions",
-              "description": "Custom actions panel"
+              "description": "Replace the footer buttons. Bind the confirm button to `disabled` and `confirm()`, and the Now button to `nowDisabled` and `selectNow()`."
+            },
+            {
+              "name": "extra",
+              "description": "Add content above the footer buttons"
             }
           ]
         },
@@ -4208,11 +4328,11 @@
               }
             },
             {
-              "name": "type",
+              "name": "status",
               "description": "Semantic icon",
               "default": "-",
               "value": {
-                "type": "`'info' | 'success' | 'warning' | 'error'`",
+                "type": "`'info' | 'success' | 'warning' | 'danger'`",
                 "kind": "expression"
               }
             },
@@ -4607,7 +4727,20 @@
               "description": "ESC pressed"
             }
           ],
-          "slots": []
+          "slots": [
+            {
+              "name": "default",
+              "description": "Content"
+            },
+            {
+              "name": "title",
+              "description": "Title"
+            },
+            {
+              "name": "footer",
+              "description": "Show footer"
+            }
+          ]
         },
         {
           "name": "mp-divider",
@@ -4623,7 +4756,7 @@
             },
             {
               "name": "type",
-              "description": "Line style",
+              "description": "Line style. Use at least 3px for a visible double line.",
               "default": "solid",
               "value": {
                 "type": "`solid` | `dashed` | `dotted` | `double`",
@@ -4650,7 +4783,7 @@
             },
             {
               "name": "inset",
-              "description": "Inset along the line: left/right horizontally, top/bottom vertically",
+              "description": "Inset along the line. Pairs follow reading order horizontally and top to bottom vertically.",
               "default": "—",
               "value": {
                 "type": "`DividerSize`",
@@ -4659,7 +4792,7 @@
             },
             {
               "name": "spacing",
-              "description": "Outer spacing across the line: top/bottom horizontally, left/right vertically",
+              "description": "Gap to adjacent content. Pairs run top to bottom for horizontal lines and in reading order for vertical lines.",
               "default": "md",
               "value": {
                 "type": "`DividerSize`",
@@ -4831,8 +4964,22 @@
               }
             }
           ],
-          "events": [],
-          "slots": []
+          "events": [
+            {
+              "name": "update:expand",
+              "description": "the new state requested by user interaction; external updates do not emit it."
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "body text."
+            },
+            {
+              "name": "tooltip-content",
+              "description": "tooltip content. Without it, tooltip.content takes precedence, then body text; content is not concatenated twice."
+            }
+          ]
         },
         {
           "name": "mp-empty",
@@ -5260,15 +5407,6 @@
               }
             },
             {
-              "name": "line",
-              "description": "`boolean`",
-              "default": "",
-              "value": {
-                "type": "`true`; whether to show a border or underline",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "focused",
               "description": "`boolean`",
               "default": "",
@@ -5314,38 +5452,20 @@
               }
             },
             {
+              "name": "status",
+              "description": "`SemanticStatus`",
+              "default": "",
+              "value": {
+                "type": "`undefined`. Semantic status color controlling border, underline, surface and focus ring",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "clearable",
               "description": "`boolean`",
               "default": "",
               "value": {
                 "type": "`false`; whether clearing is allowed",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "text-color",
-              "description": "`string`",
-              "default": "",
-              "value": {
-                "type": "Custom per-instance text color; prefer tokens for static themes",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "focus-color",
-              "description": "`string`",
-              "default": "",
-              "value": {
-                "type": "Custom per-instance focused color; prefer tokens for static themes",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "blur-color",
-              "description": "`string`",
-              "default": "",
-              "value": {
-                "type": "Custom per-instance unfocused color; prefer tokens for static themes",
                 "kind": "expression"
               }
             },
@@ -5359,8 +5479,38 @@
               }
             }
           ],
-          "events": [],
-          "slots": []
+          "events": [
+            {
+              "name": "clear",
+              "description": "Requests that the consumer clear the field."
+            },
+            {
+              "name": "mousedown",
+              "description": "Emitted on mouse down for focus management."
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "Input, tags or display content."
+            },
+            {
+              "name": "prefix",
+              "description": "Field prefix."
+            },
+            {
+              "name": "suffix",
+              "description": "Field suffix."
+            },
+            {
+              "name": "clear-icon",
+              "description": "Call `clear(event?)` from the custom clear button."
+            },
+            {
+              "name": "loading-icon",
+              "description": "Replace the indicator in default loading mode."
+            }
+          ]
         },
         {
           "name": "mp-floating-panel",
@@ -5494,7 +5644,7 @@
               "description": "Label alignment",
               "default": "'end'",
               "value": {
-                "type": "'start' | 'end' | 'left' | 'right'",
+                "type": "'start' | 'end'",
                 "kind": "expression"
               }
             },
@@ -5503,7 +5653,7 @@
               "description": "Content alignment shared by direct fields, editor triggers and readPretty output; independent of label-align",
               "default": "'start'",
               "value": {
-                "type": "`'start' | 'end' | 'left' | 'center' | 'right'`",
+                "type": "`'start' | 'center' | 'end'`",
                 "kind": "expression"
               }
             },
@@ -5639,6 +5789,24 @@
               "default": "0",
               "value": {
                 "type": "number | string",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "empty-values",
+              "description": "Empty values for descendant field presentation and required validation. FormItem and field settings override this list. [Empty-value rules](/en-US/guide/empty-values/)",
+              "default": "Inherited",
+              "value": {
+                "type": "`readonly unknown[]`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "empty-text",
+              "description": "Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid.",
+              "default": "'-'",
+              "value": {
+                "type": "`string`",
                 "kind": "expression"
               }
             }
@@ -6413,15 +6581,6 @@
               }
             },
             {
-              "name": "line",
-              "description": "Show the border or bottom separator",
-              "default": "true",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "max-length",
               "description": "Finite nonnegative length or `{ length, errorOnly? }`; 0 is unlimited; invalid values diagnose and fall back to no limit",
               "default": "0",
@@ -6485,6 +6644,15 @@
               }
             },
             {
+              "name": "status",
+              "description": "Semantic status color; inherits FormItem / Form when omitted and preserves default appearance",
+              "default": "undefined",
+              "value": {
+                "type": "`SemanticStatus`",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "clearable",
               "description": "Show a persistent clear icon while editable and nonempty",
               "default": "false",
@@ -6523,33 +6691,6 @@
             {
               "name": "aria-label",
               "description": "Accessible label",
-              "default": "-",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "text-color",
-              "description": "Text color",
-              "default": "-",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "focus-color",
-              "description": "Focus color",
-              "default": "-",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "blur-color",
-              "description": "Blur color",
               "default": "-",
               "value": {
                 "type": "`string`",
@@ -6621,10 +6762,28 @@
             },
             {
               "name": "loading-mode",
-              "description": "Indicator layout",
+              "description": "Loading indicator style. Use default for the spinner or line for a progress line beneath the field. Loading does not implicitly disable editing or change readonly. Set those states separately.",
               "default": "default",
               "value": {
                 "type": "`default / line`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "empty-values",
+              "description": "Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](/en-US/guide/empty-values/)",
+              "default": "Inherited",
+              "value": {
+                "type": "`readonly unknown[]`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "empty-text",
+              "description": "Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid.",
+              "default": "'-'",
+              "value": {
+                "type": "`string`",
                 "kind": "expression"
               }
             }
@@ -6820,6 +6979,15 @@
               }
             },
             {
+              "name": "status",
+              "description": "Semantic status color; inherits FormItem / Form when omitted and preserves default appearance",
+              "default": "undefined",
+              "value": {
+                "type": "`SemanticStatus`",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "max",
               "description": "Maximum commit bound, allowing positive infinity",
               "default": "Infinity",
@@ -6938,7 +7106,7 @@
             },
             {
               "name": "empty-values",
-              "description": "Empty-value recognition set; an explicit set replaces inherited values",
+              "description": "Empty-value recognition set; an explicit set replaces inherited values. [Empty value rules](/en-US/guide/empty-values/)",
               "default": "Inherited component-family policy",
               "value": {
                 "type": "`readonly unknown[]`",
@@ -7001,7 +7169,7 @@
             },
             {
               "name": "loading-mode",
-              "description": "Indicator layout",
+              "description": "Loading indicator style. Use default for the spinner or line for a progress line beneath the field. Loading does not implicitly disable editing or change readonly. Set those states separately.",
               "default": "default",
               "value": {
                 "type": "`default / line`",
@@ -7202,6 +7370,15 @@
               }
             },
             {
+              "name": "status",
+              "description": "Semantic status color; inherits FormItem / Form when omitted and preserves default appearance",
+              "default": "undefined",
+              "value": {
+                "type": "`SemanticStatus`",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "readonly",
               "description": "Whether it is read-only mode",
               "default": "-",
@@ -7297,6 +7474,105 @@
               "default": "false",
               "value": {
                 "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "loading",
+              "description": "Business-controlled loading state; does not block input",
+              "default": "false",
+              "value": {
+                "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "loading-mode",
+              "description": "Shared field feedback appearance, independent of Loading animation types",
+              "default": "'default'",
+              "value": {
+                "type": "`'default' | 'line'`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "empty-value",
+              "description": "Value emitted when cleared; defaults to [] in multiple mode and null in single mode",
+              "default": "[]",
+              "value": {
+                "type": "`InputTagValue | (() => InputTagValue)`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "empty-values",
+              "description": "Empty-value recognition; field takes precedence over FormItem and Form. [Empty value rules](/en-US/guide/empty-values/)",
+              "default": "-",
+              "value": {
+                "type": "`readonly unknown[]`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "empty-text",
+              "description": "Read empty text; an explicit empty string is valid",
+              "default": "'-'",
+              "value": {
+                "type": "`string`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "edit-mode",
+              "description": "Editing mode; field takes precedence over FormItem and Form",
+              "default": "'direct'",
+              "value": {
+                "type": "`'direct' | 'popup'`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "read-pretty",
+              "description": "Independent read presentation; explicit false overrides the parent",
+              "default": "false",
+              "value": {
+                "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "before-commit",
+              "description": "Guard before saving a deferred edit; return a boolean or Promise, or complete via done",
+              "default": "-",
+              "value": {
+                "type": "`(payload: { value: unknown; previousValue: unknown }, done: (allow?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => void | boolean | Promise<void | boolean>`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "open",
+              "description": "Controlled editor visibility, separate from native input focus",
+              "default": "-",
+              "value": {
+                "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "default-open",
+              "description": "Initial visibility of an uncontrolled editor",
+              "default": "false",
+              "value": {
+                "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "popup-container",
+              "description": "Editor mount container",
+              "default": "-",
+              "value": {
+                "type": "`string | HTMLElement | false`",
                 "kind": "expression"
               }
             }
@@ -7575,8 +7851,34 @@
               }
             }
           ],
-          "events": [],
-          "slots": []
+          "events": [
+            {
+              "name": "scroll",
+              "description": "one notification per real scroll event."
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "List content, taking precedence over data."
+            },
+            {
+              "name": "item",
+              "description": "Render a data item."
+            },
+            {
+              "name": "header",
+              "description": "List header."
+            },
+            {
+              "name": "footer",
+              "description": "List footer."
+            },
+            {
+              "name": "empty",
+              "description": "Shown without default content or data while idle."
+            }
+          ]
         },
         {
           "name": "mp-loading",
@@ -7795,7 +8097,7 @@
             },
             {
               "name": "options",
-              "description": "Candidate array or explicit loader, including nested groups",
+              "description": "Candidate array or explicit loader, including nested groups. Group headings and disabled options cannot be selected. The menu stays closed when no options are available.",
               "default": "undefined",
               "value": {
                 "type": "readonly (string | number | SelectOptionData | SelectOptionGroup)[] | ((query: string, context: { signal: AbortSignal }) => Array | `Promise<Array>`)",
@@ -7831,7 +8133,7 @@
             },
             {
               "name": "prefix",
-              "description": "Trigger prefix; supports multiple characters and multiple prefixes",
+              "description": "Trigger prefix; supports multiple characters and multiple prefixes. Selection replaces the matched prefix and query before the caret, preserving the text after it.",
               "default": "'@'",
               "value": {
                 "type": "string | string[]",
@@ -7849,7 +8151,7 @@
             },
             {
               "name": "type",
-              "description": "Input presentation",
+              "description": "Input presentation. The input uses combobox semantics and the textarea retains its multiline textbox role. Both use aria-autocomplete, aria-controls and aria-activedescendant to associate suggestions and the active option. Closing suggestions or entering read-only mode clears the active reference. Arrow navigation keeps focus in the input.",
               "default": "input",
               "value": {
                 "type": "input | textarea",
@@ -7857,9 +8159,54 @@
               }
             },
             {
+              "name": "placeholder",
+              "description": "Placeholder text",
+              "default": "undefined",
+              "value": {
+                "type": "string",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "size",
+              "description": "Size; inherits FormItem / Form when omitted",
+              "default": "'md'",
+              "value": {
+                "type": "`'xs' | 'sm' | 'md' | 'lg' | 'xl'`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "variant",
+              "description": "Visual variant; inherits InputGroup when omitted, defaults to `'outline'`",
+              "default": "'outline'",
+              "value": {
+                "type": "`'filled' | 'outline' | 'standard'`",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "disabled",
               "description": "Inherit Form when omitted; explicit false overrides it",
               "default": "undefined",
+              "value": {
+                "type": "boolean",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "status",
+              "description": "Semantic status color; inherits FormItem / Form when omitted and preserves default appearance",
+              "default": "undefined",
+              "value": {
+                "type": "`SemanticStatus`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "error",
+              "description": "Whether the field is in an error state; inherits FormItem when omitted",
+              "default": "false",
               "value": {
                 "type": "boolean",
                 "kind": "expression"
@@ -7885,7 +8232,7 @@
             },
             {
               "name": "loading",
-              "description": "Manual waiting feedback; does not implicitly disable text editing",
+              "description": "Manual waiting feedback; does not implicitly disable text editing. Combines with pending option requests. The input announces aria-busy and remains editable.",
               "default": "false",
               "value": {
                 "type": "boolean",
@@ -7894,7 +8241,7 @@
             },
             {
               "name": "edit-mode",
-              "description": "Editing mode, inherited from FormItem and Form",
+              "description": "Editing mode, inherited from FormItem and Form. In deferred editing, Enter or F2 opens the editor. Confirm commits the draft. Escape or Cancel discards it.",
               "default": "'direct'",
               "value": {
                 "type": "`'direct' | 'popup'`",
@@ -7921,7 +8268,7 @@
             },
             {
               "name": "empty-values",
-              "description": "Empty-value recognition; field takes precedence over FormItem and Form",
+              "description": "Empty-value recognition; field takes precedence over FormItem and Form. [Empty value rules](/en-US/guide/empty-values/)",
               "default": "-",
               "value": {
                 "type": "`readonly unknown[]`",
@@ -7985,7 +8332,7 @@
             },
             {
               "name": "search",
-              "description": "query: string, prefix: string"
+              "description": "query: string, prefix: string. Returning a Promise does not trigger loading."
             },
             {
               "name": "select",
@@ -8011,7 +8358,7 @@
           "slots": [
             {
               "name": "option",
-              "description": "Candidates in both input presentations; data: SelectOptionInfo, including key, raw, value and label"
+              "description": "Candidates in both input presentations; data: SelectOptionInfo, including key, raw, value and label. Options with a value of zero or an empty string also use this slot."
             },
             {
               "name": "read",
@@ -8325,8 +8672,42 @@
         {
           "name": "mp-message",
           "attributes": [],
-          "events": [],
-          "slots": []
+          "events": [
+            {
+              "name": "update:open",
+              "description": "The message requests dismissal with false."
+            },
+            {
+              "name": "open",
+              "description": "The enter transition starts."
+            },
+            {
+              "name": "opened",
+              "description": "The enter transition finishes."
+            },
+            {
+              "name": "close",
+              "description": "The leave transition starts."
+            },
+            {
+              "name": "closed",
+              "description": "The leave transition finishes."
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "Message content."
+            },
+            {
+              "name": "icon",
+              "description": "Message icon."
+            },
+            {
+              "name": "action",
+              "description": "Message action."
+            }
+          ]
         },
         {
           "name": "mp-nav-menu",
@@ -8456,20 +8837,29 @@
               }
             },
             {
-              "name": "type",
-              "description": "Type",
-              "default": "warning",
+              "name": "status",
+              "description": "Semantic status",
+              "default": "'warning'",
               "value": {
-                "type": "`info | success | warning | danger`",
+                "type": "`'info' | 'success' | 'warning' | 'danger'`",
                 "kind": "expression"
               }
             },
             {
-              "name": "mode",
-              "description": "`closeable` shows close icon",
-              "default": "-",
+              "name": "variant",
+              "description": "Visual variant",
+              "default": "'tonal'",
               "value": {
-                "type": "`closeable`",
+                "type": "`'default' | 'standard' | 'text' | 'outline' | 'tonal'`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "closable",
+              "description": "Show close icon",
+              "default": "false",
+              "value": {
+                "type": "`boolean`",
                 "kind": "expression"
               }
             },
@@ -9438,6 +9828,24 @@
               }
             },
             {
+              "name": "size",
+              "description": "`'xs' | 'sm' | 'md' | 'lg' | 'xl'`",
+              "default": "Control size; inherits FormItem / Form when omitted.",
+              "value": {
+                "type": "`'md'`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "variant",
+              "description": "`'filled' | 'outline' | 'standard'`",
+              "default": "Visual variant; inherits InputGroup when omitted.",
+              "value": {
+                "type": "`'outline'`",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "name",
               "description": "string",
               "default": "Form name passed to the internal Select.",
@@ -9537,6 +9945,24 @@
               }
             },
             {
+              "name": "status",
+              "description": "`SemanticStatus`",
+              "default": "Semantic status color; inherits FormItem / Form when omitted and preserves default appearance",
+              "value": {
+                "type": "undefined",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "error",
+              "description": "boolean",
+              "default": "Whether the field is in an error state; inherits FormItem when omitted.",
+              "value": {
+                "type": "false",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "readonly",
               "description": "boolean",
               "default": "Inherited from the form when omitted; retains display reads and blocks editing.",
@@ -9610,7 +10036,7 @@
             },
             {
               "name": "empty-values",
-              "description": "readonly unknown[]",
+              "description": "readonly unknown[]. [Empty value rules](/en-US/guide/empty-values/)",
               "default": "Empty-value recognition, inherited through field, FormItem and Form.",
               "value": {
                 "type": "undefined",
@@ -10151,31 +10577,31 @@
           "events": [
             {
               "name": "update:open",
-              "description": "Requests a controlled open-state change"
+              "description": "Requests an update to v-model:open."
             },
             {
               "name": "open-change",
-              "description": "Requests any open-state change"
+              "description": "Opening or closing is requested."
             },
             {
               "name": "open",
-              "description": "Opening starts"
+              "description": "The enter transition starts."
             },
             {
               "name": "opened",
-              "description": "Enter transition completes"
+              "description": "The enter transition finishes."
             },
             {
               "name": "close",
-              "description": "Closing starts"
+              "description": "The leave transition starts."
             },
             {
               "name": "closed",
-              "description": "Leave transition completes"
+              "description": "The leave transition finishes."
             },
             {
               "name": "click-outside",
-              "description": "Clicked outside the popup"
+              "description": "A click occurs outside the topmost popup."
             }
           ],
           "slots": [
@@ -10881,9 +11307,27 @@
             {
               "name": "variant",
               "description": "Radio variant",
-              "default": "'radio'",
+              "default": "'default'",
               "value": {
-                "type": "`'radio'|'button'`",
+                "type": "`'default'|'capsule'|'enclosed'|'outline'`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "size",
+              "description": "Segment control size; inherits group or form when omitted",
+              "default": "undefined",
+              "value": {
+                "type": "`'xs' | 'sm' | 'md' | 'lg' | 'xl'`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "status",
+              "description": "Semantic status color; inherits group when omitted",
+              "default": "undefined",
+              "value": {
+                "type": "`SemanticStatus`",
                 "kind": "expression"
               }
             },
@@ -10952,7 +11396,7 @@
             },
             {
               "name": "empty-values",
-              "description": "Empty-value recognition; field takes precedence over FormItem and Form",
+              "description": "Empty-value recognition; field takes precedence over FormItem and Form. [Empty value rules](/en-US/guide/empty-values/)",
               "default": "-",
               "value": {
                 "type": "`readonly unknown[]`",
@@ -11024,7 +11468,7 @@
             },
             {
               "name": "icon-size",
-              "description": "Positive length; invalid values diagnose and fall back to the theme",
+              "description": "Positive length; invalid values diagnose and fall back to the theme Numbers are pixels, including positive fractions.",
               "default": "undefined",
               "value": {
                 "type": "number | string",
@@ -11060,7 +11504,7 @@
             },
             {
               "name": "uninject-group-context",
-              "description": "Choose group isolation at mount while retaining Form participation",
+              "description": "Choose group isolation at mount while retaining Form participation Read on mount. Remount the field to change its group membership.",
               "default": "false",
               "value": {
                 "type": "boolean",
@@ -11101,7 +11545,7 @@
           "slots": [
             {
               "name": "radio",
-              "description": "Custom radio control"
+              "description": "Custom radio control Replaces the circular indicator and retains the native input. Button-style radios use the default slot."
             },
             {
               "name": "read",
@@ -11170,6 +11614,15 @@
               }
             },
             {
+              "name": "empty-value",
+              "description": "Value emitted on clear. Defaults to 0 when omitted.",
+              "default": "undefined",
+              "value": {
+                "type": "`number | null | (() => number | null)`",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "grading",
               "description": "Fixed five-face rating; overrides slots and icon props",
               "default": "false",
@@ -11184,6 +11637,15 @@
               "default": "undefined",
               "value": {
                 "type": "boolean",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "status",
+              "description": "Semantic status color; inherits FormItem / Form when omitted and preserves default appearance",
+              "default": "undefined",
+              "value": {
+                "type": "`SemanticStatus`",
                 "kind": "expression"
               }
             },
@@ -11283,6 +11745,24 @@
               "default": "true",
               "value": {
                 "type": "boolean",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "empty-values",
+              "description": "Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](/en-US/guide/empty-values/)",
+              "default": "Inherited",
+              "value": {
+                "type": "`readonly unknown[]`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "empty-text",
+              "description": "Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid.",
+              "default": "'-'",
+              "value": {
+                "type": "`string`",
                 "kind": "expression"
               }
             }
@@ -11443,7 +11923,7 @@
           "events": [
             {
               "name": "click",
-              "description": "Native MouseEvent, emitted once per click"
+              "description": "The root element is clicked."
             }
           ],
           "slots": [
@@ -11690,10 +12170,10 @@
             },
             {
               "name": "shape",
-              "description": "Inner field shape: `round` or `square`",
-              "default": "round",
+              "description": "Inner field shape; `default` follows theme `--mp-search-field-radius`, or explicitly set `rounded` / `pill`",
+              "default": "'default'",
               "value": {
-                "type": "string",
+                "type": "`'default' | 'rounded' | 'pill'`",
                 "kind": "expression"
               }
             },
@@ -11780,7 +12260,7 @@
             },
             {
               "name": "loading-mode",
-              "description": "Editing indicator or bottom loading line; reading mode uses shared waiting feedback",
+              "description": "Loading indicator style. Use default for the spinner or line for a progress line beneath the field.",
               "default": "default",
               "value": {
                 "type": "`default / line`",
@@ -11824,33 +12304,6 @@
               }
             },
             {
-              "name": "text-color",
-              "description": "Keyword text color",
-              "default": "undefined",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "focus-color",
-              "description": "Focused hint and supported border color",
-              "default": "undefined",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "blur-color",
-              "description": "Unfocused hint color",
-              "default": "undefined",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "error",
               "description": "Error state; inherits FormItem",
               "default": "undefined",
@@ -11860,11 +12313,38 @@
               }
             },
             {
+              "name": "status",
+              "description": "Semantic status color; inherits FormItem / Form when omitted and preserves default appearance",
+              "default": "undefined",
+              "value": {
+                "type": "`SemanticStatus`",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "empty-value",
               "description": "Clear output; omission uses an empty string, null or a factory is supported",
               "default": "undefined",
               "value": {
                 "type": "`string | null | (() => string | null)`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "empty-values",
+              "description": "Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](/en-US/guide/empty-values/)",
+              "default": "Inherited",
+              "value": {
+                "type": "`readonly unknown[]`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "empty-text",
+              "description": "Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid.",
+              "default": "'-'",
+              "value": {
+                "type": "`string`",
                 "kind": "expression"
               }
             }
@@ -12181,6 +12661,15 @@
               }
             },
             {
+              "name": "status",
+              "description": "Semantic status color; inherits FormItem / Form when omitted and preserves default appearance",
+              "default": "undefined",
+              "value": {
+                "type": "`SemanticStatus`",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "placeholder",
               "description": "Placeholder",
               "default": "—",
@@ -12199,42 +12688,6 @@
               }
             },
             {
-              "name": "line",
-              "description": "Show the underline in the standard variant",
-              "default": "true",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "text-color",
-              "description": "Custom per-instance text color; prefer tokens for static themes",
-              "default": "—",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "focus-color",
-              "description": "Custom per-instance focused color; prefer tokens for static themes",
-              "default": "—",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "blur-color",
-              "description": "Custom per-instance unfocused color; prefer tokens for static themes",
-              "default": "—",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "loading",
               "description": "Loading pauses selection, clearing, tag removal and confirmation; retains values while search and closing remain available.",
               "default": "false",
@@ -12245,7 +12698,7 @@
             },
             {
               "name": "loading-mode",
-              "description": "Loading layout: default indicator or bottom line",
+              "description": "Use default for an indicator or line for a progress line. While loading, users can search; selection and confirmation are paused.",
               "default": "default",
               "value": {
                 "type": "`default / line`",
@@ -12512,82 +12965,152 @@
                 "type": "`BeforeFieldCommit`",
                 "kind": "expression"
               }
+            },
+            {
+              "name": "empty-values",
+              "description": "Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](/en-US/guide/empty-values/)",
+              "default": "Inherited",
+              "value": {
+                "type": "`readonly unknown[]`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "empty-text",
+              "description": "Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid.",
+              "default": "'-'",
+              "value": {
+                "type": "`string`",
+                "kind": "expression"
+              }
             }
           ],
           "events": [
             {
               "name": "update:model-value",
-              "description": "Request a model value update"
+              "description": "Requests a model update on commit."
             },
             {
               "name": "change",
-              "description": "Option"
+              "description": "Emitted when the selection is committed. Editing a draft does not trigger it."
             },
             {
               "name": "update:open",
-              "description": "Request popup visibility"
+              "description": "Requests a change to popup visibility."
             },
             {
               "name": "open-change",
-              "description": "Popup visibility changes"
+              "description": "Reports a change to popup visibility."
             },
             {
               "name": "update:input-value",
-              "description": "Request search text update"
+              "description": "Requests a search text update."
             },
             {
               "name": "input-value-change",
-              "description": "Search text changes"
+              "description": "Emitted when the search text changes."
             },
             {
               "name": "search",
-              "description": "Triggered when the user searches"
+              "description": "Emitted when the user searches."
             },
             {
               "name": "focus",
-              "description": "Field gains focus"
+              "description": "The field gains focus."
             },
             {
               "name": "blur",
-              "description": "Field loses focus"
+              "description": "The field loses focus."
             },
             {
               "name": "keydown",
-              "description": "Field or editor search key; `preventDefault()` suppresses internal keyboard handling"
+              "description": "Call `preventDefault()` to suppress built-in keyboard handling."
             },
             {
               "name": "clear",
-              "description": "Triggered when the value of the input changes"
+              "description": "Emitted when the user clears the selection."
+            },
+            {
+              "name": "load-error",
+              "description": "Loading options failed."
             },
             {
               "name": "remove",
-              "description": "Triggered when the delete button of the label is clicked"
+              "description": "A selected option was removed."
             },
             {
               "name": "exceed-limit",
-              "description": "Selection would exceed the multiple-selection limit"
+              "description": "The attempted selection exceeds the limit."
             },
             {
               "name": "dropdown-scroll",
-              "description": "Menu scrolls"
+              "description": "The menu scrolled."
             },
             {
               "name": "dropdown-reach-bottom",
-              "description": "Menu reaches its bottom"
+              "description": "The menu reached the bottom."
             }
           ],
           "slots": [
             {
               "name": "default",
-              "description": "Custom option content"
+              "description": "Supply Option or Optgroup children."
             },
             {
-              "name": "icon",
-              "description": "Option icon"
+              "name": "header",
+              "description": "Menu header."
+            },
+            {
+              "name": "footer",
+              "description": "Menu footer."
+            },
+            {
+              "name": "trigger",
+              "description": "Customize the trigger."
+            },
+            {
+              "name": "option",
+              "description": "Customize an option."
+            },
+            {
+              "name": "label",
+              "description": "Customize an individual selected label."
+            },
+            {
+              "name": "selected",
+              "description": "Replace the entire selection area."
+            },
+            {
+              "name": "prefix",
+              "description": "Field prefix."
             },
             {
               "name": "suffix",
-              "description": "Option suffix"
+              "description": "Field suffix."
+            },
+            {
+              "name": "clear-icon",
+              "description": "Clear control. Call `clear(event?)` to clear the selection."
+            },
+            {
+              "name": "arrow-icon",
+              "description": "Dropdown arrow."
+            },
+            {
+              "name": "loading-icon",
+              "description": "Loading indicator."
+            },
+            {
+              "name": "search-icon",
+              "description": "Search icon."
+            },
+            {
+              "name": "empty",
+              "description": "Content for an empty option list."
+            },
+            {
+              "name": "read",
+              "description": "Content in read mode."
             }
           ]
         },
@@ -12600,6 +13123,15 @@
               "default": "currentColor",
               "value": {
                 "type": "string",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "status",
+              "description": "Semantic status color; inherits FormItem / Form when omitted and preserves default appearance",
+              "default": "undefined",
+              "value": {
+                "type": "`SemanticStatus`",
                 "kind": "expression"
               }
             },
@@ -12856,6 +13388,15 @@
               }
             },
             {
+              "name": "status",
+              "description": "`SemanticStatus`",
+              "default": "Semantic status color; inherits FormItem / Form when omitted and preserves default appearance",
+              "value": {
+                "type": "undefined",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "marks",
               "description": "Record<number, string>",
               "default": "Text marks at positions within the range.",
@@ -13046,7 +13587,7 @@
             },
             {
               "name": "empty-values",
-              "description": "readonly unknown[]",
+              "description": "readonly unknown[]. [Empty value rules](/en-US/guide/empty-values/)",
               "default": "Empty-value recognition inherited through field, FormItem and Form.",
               "value": {
                 "type": "undefined",
@@ -13081,14 +13622,23 @@
               "description": "`SliderValue`"
             }
           ],
-          "slots": []
+          "slots": [
+            {
+              "name": "button",
+              "description": "Customize the thumb while keeping keyboard controls, accessibility semantics and tooltips."
+            },
+            {
+              "name": "read",
+              "description": "Read view. value retains the model value and text is the formatted label."
+            }
+          ]
         },
         {
           "name": "mp-space",
           "attributes": [
             {
               "name": "direction",
-              "description": "Row/column order of children, default row; column stacks them vertically. Does not use horizontal/vertical values",
+              "description": "Lay items out in a row or column",
               "default": "row",
               "value": {
                 "type": "string",
@@ -13115,7 +13665,7 @@
             },
             {
               "name": "size",
-              "description": "Gap: `xs`/`sm`/`md`/`lg`/`xl` or [rowGap, columnGap], supporting CSS lengths",
+              "description": "Preset, length or `[rowGap, columnGap]`. Numbers are pixels. Each array entry is a length.",
               "default": "md",
               "value": {
                 "type": "string | number | [string | number, string | number]",
@@ -13124,7 +13674,7 @@
             },
             {
               "name": "wrap",
-              "description": "Whether to exceed the line break",
+              "description": "Wrap items when space runs out",
               "default": "false",
               "value": {
                 "type": "boolean",
@@ -13133,7 +13683,7 @@
             },
             {
               "name": "block",
-              "description": "Use flex instead of inline-flex",
+              "description": "Fill the available width. Set to false for inline layout.",
               "default": "true",
               "value": {
                 "type": "boolean",
@@ -13772,7 +14322,7 @@
             },
             {
               "name": "empty-values",
-              "description": "Empty-value recognition list; fully replaces inherited configuration",
+              "description": "Empty-value recognition list; fully replaces inherited configuration. [Empty value rules](/en-US/guide/empty-values/)",
               "default": "Inherits the field empty-value policy",
               "value": {
                 "type": "readonly unknown[]",
@@ -13862,16 +14412,25 @@
             },
             {
               "name": "variant",
-              "description": "Appearance",
-              "default": "circle",
+              "description": "Visual variant",
+              "default": "'default'",
               "value": {
-                "type": "circle / round / line / tonal",
+                "type": "`'default' | 'outline' | 'tonal' | 'line'`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "shape",
+              "description": "Geometric shape; follows theme `--mp-switch-border-radius` by default",
+              "default": "'default'",
+              "value": {
+                "type": "`'default' | 'rounded' | 'pill'`",
                 "kind": "expression"
               }
             },
             {
               "name": "size",
-              "description": "Size; omitted value follows platform rules below",
+              "description": "Switch size. Cedar inherits the form or global size, mapping xs/sm to sm and lg/xl to lg. Maple defaults to md.",
               "default": "undefined",
               "value": {
                 "type": "sm / md / lg",
@@ -13879,8 +14438,17 @@
               }
             },
             {
+              "name": "status",
+              "description": "Semantic status color when checked; preserves default look when omitted",
+              "default": "undefined",
+              "value": {
+                "type": "SemanticStatus",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "disabled",
-              "description": "Disable interaction, including inherited form disabled state",
+              "description": "Disable interaction, including inherited form disabled state The local field overrides FormItem and Form, including explicit false.",
               "default": "undefined",
               "value": {
                 "type": "boolean",
@@ -13889,7 +14457,7 @@
             },
             {
               "name": "readonly",
-              "description": "Read only; focus and click remain available without toggling",
+              "description": "Read only; focus and click remain available without toggling The local field overrides FormItem and Form, including explicit false.",
               "default": "undefined",
               "value": {
                 "type": "boolean",
@@ -14995,28 +15563,28 @@
             },
             {
               "name": "variant",
-              "description": "Variant: `default` (filled) / `outline`",
-              "default": "default",
+              "description": "Variant (SurfaceVariant)",
+              "default": "'tonal'",
               "value": {
-                "type": "string",
+                "type": "`'default' | 'standard' | 'text' | 'outline' | 'tonal'`",
                 "kind": "expression"
               }
             },
             {
               "name": "size",
               "description": "Size: `xs` `sm` `md` `lg` `xl`",
-              "default": "md",
+              "default": "'md'",
               "value": {
-                "type": "string",
+                "type": "`'xs' | 'sm' | 'md' | 'lg' | 'xl'`",
                 "kind": "expression"
               }
             },
             {
-              "name": "round",
-              "description": "Whether to use a pill shape",
-              "default": "false",
+              "name": "shape",
+              "description": "Geometric shape; follows theme `--mp-tag-border-radius` by default",
+              "default": "'default'",
               "value": {
-                "type": "boolean",
+                "type": "`'default' | 'rounded' | 'pill'`",
                 "kind": "expression"
               }
             },
@@ -15247,6 +15815,15 @@
               }
             },
             {
+              "name": "status",
+              "description": "Semantic status color; inherits FormItem / Form when omitted and preserves default appearance",
+              "default": "undefined",
+              "value": {
+                "type": "`SemanticStatus`",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "max-length",
               "description": "Finite nonnegative length or `{ length, errorOnly? }`; 0 is unlimited; invalid values diagnose and fall back to no limit",
               "default": "0",
@@ -15328,42 +15905,6 @@
               }
             },
             {
-              "name": "line",
-              "description": "Show the border or bottom separator",
-              "default": "true",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "text-color",
-              "description": "Text color",
-              "default": "-",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "focus-color",
-              "description": "Focus color",
-              "default": "-",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "blur-color",
-              "description": "Blur color",
-              "default": "-",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "rows",
               "description": "Positive integer native rows, including numeric strings; invalid values diagnose and restore native default rows. Theme constraints still affect visual height",
               "default": "Native default 2",
@@ -15410,7 +15951,7 @@
             },
             {
               "name": "empty-values",
-              "description": "Empty-value recognition set; an explicit value replaces the inherited set",
+              "description": "Empty-value recognition set; an explicit value replaces the inherited set. [Empty value rules](/en-US/guide/empty-values/)",
               "default": "Inherited component-family policy",
               "value": {
                 "type": "`readonly unknown[]`",
@@ -15473,7 +16014,7 @@
             },
             {
               "name": "loading-mode",
-              "description": "Indicator layout",
+              "description": "Loading indicator style. Use default for the spinner or line for a progress line beneath the field. Loading does not implicitly disable editing or change readonly. Set those states separately.",
               "default": "default",
               "value": {
                 "type": "`default / line`",
@@ -15591,15 +16132,6 @@
               }
             },
             {
-              "name": "blur-color",
-              "description": "Color while unfocused",
-              "default": "Theme default",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "clearable",
               "description": "Allow clearing with disabled, readonly and pending guards",
               "default": "false",
@@ -15700,7 +16232,7 @@
             },
             {
               "name": "empty-values",
-              "description": "Empty-value recognition list, replaced rather than merged",
+              "description": "Empty-value recognition list, replaced rather than merged. [Empty value rules](/en-US/guide/empty-values/)",
               "default": "Inherited/family default",
               "value": {
                 "type": "`readonly unknown[]`",
@@ -15717,11 +16249,11 @@
               }
             },
             {
-              "name": "focus-color",
-              "description": "Color while focused",
-              "default": "Theme default",
+              "name": "status",
+              "description": "Semantic status color; inherits FormItem / Form when omitted and preserves default appearance",
+              "default": "undefined",
               "value": {
-                "type": "`string`",
+                "type": "`SemanticStatus`",
                 "kind": "expression"
               }
             },
@@ -15762,15 +16294,6 @@
               }
             },
             {
-              "name": "line",
-              "description": "Show the field border or underline",
-              "default": "true",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "loading",
               "description": "Manual loading feedback, independent of event return values",
               "default": "false",
@@ -15781,7 +16304,7 @@
             },
             {
               "name": "loading-mode",
-              "description": "Field loading presentation mode",
+              "description": "Loading indicator style. Use default for the spinner or line for a progress line beneath the field. Loading does not implicitly disable editing or change readonly. Set those states separately.",
               "default": "default",
               "value": {
                 "type": "`default | line`",
@@ -15915,15 +16438,6 @@
               }
             },
             {
-              "name": "text-color",
-              "description": "Content text color",
-              "default": "Theme default",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "time-fields",
               "description": "Wheel columns and order; an explicit list controls visibility without changing format or model",
               "default": "Derived from format",
@@ -15960,11 +16474,52 @@
               }
             }
           ],
-          "events": [],
+          "events": [
+            {
+              "name": "update:modelValue",
+              "description": "Requests a v-model update when a value is committed."
+            },
+            {
+              "name": "change",
+              "description": "The committed value changes."
+            },
+            {
+              "name": "select",
+              "description": "The user selects a candidate and updates the draft."
+            },
+            {
+              "name": "clear",
+              "description": "The user clears the field."
+            },
+            {
+              "name": "click",
+              "description": "The user clicks the field trigger."
+            },
+            {
+              "name": "focus",
+              "description": "Focus enters the field."
+            },
+            {
+              "name": "blur",
+              "description": "Focus leaves the field."
+            },
+            {
+              "name": "update:open",
+              "description": "Requests an update to v-model:open."
+            },
+            {
+              "name": "open-change",
+              "description": "Opening or closing is requested."
+            }
+          ],
           "slots": [
             {
               "name": "actions",
-              "description": "Replace panel actions"
+              "description": "Customize panel actions. value is the draft. Use canConfirm to enable the confirm button."
+            },
+            {
+              "name": "extra",
+              "description": "Additional panel content."
             }
           ]
         },
@@ -15986,15 +16541,6 @@
               "default": "undefined",
               "value": {
                 "type": "`BeforeFieldCommit`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "blur-color",
-              "description": "Color while unfocused",
-              "default": "Theme default",
-              "value": {
-                "type": "`string`",
                 "kind": "expression"
               }
             },
@@ -16099,7 +16645,7 @@
             },
             {
               "name": "empty-values",
-              "description": "Empty-value recognition list, replaced rather than merged",
+              "description": "Empty-value recognition list, replaced rather than merged. [Empty value rules](/en-US/guide/empty-values/)",
               "default": "Inherited/family default",
               "value": {
                 "type": "`readonly unknown[]`",
@@ -16116,11 +16662,11 @@
               }
             },
             {
-              "name": "focus-color",
-              "description": "Color while focused",
-              "default": "Theme default",
+              "name": "status",
+              "description": "Semantic status color; inherits FormItem / Form when omitted and preserves default appearance",
+              "default": "undefined",
               "value": {
-                "type": "`string`",
+                "type": "`SemanticStatus`",
                 "kind": "expression"
               }
             },
@@ -16159,13 +16705,261 @@
                 "type": "`boolean`",
                 "kind": "expression"
               }
+            },
+            {
+              "name": "loading",
+              "description": "Manual loading feedback, independent of event return values",
+              "default": "false",
+              "value": {
+                "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "loading-mode",
+              "description": "Loading indicator style. Use default for the spinner or line for a progress line beneath the field. Loading does not implicitly disable editing or change readonly. Set those states separately.",
+              "default": "default",
+              "value": {
+                "type": "`default | line`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "max",
+              "description": "Maximum inclusive clock time in HH:mm or HH:mm:ss",
+              "default": "undefined",
+              "value": {
+                "type": "`string`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "min",
+              "description": "Minimum inclusive clock time in HH:mm or HH:mm:ss",
+              "default": "undefined",
+              "value": {
+                "type": "`string`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "model-value",
+              "description": "External value; numbers and Dates retain their input kind, while normal commits output formatted strings",
+              "default": "undefined",
+              "value": {
+                "type": "`TimeRangeModelValue`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "open",
+              "description": "Controlled field editor opening",
+              "default": "undefined",
+              "value": {
+                "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "open-trigger-target",
+              "description": "Open by field or icon click, without restricting keyboard opening",
+              "default": "field",
+              "value": {
+                "type": "`field | icon`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "panel-type",
+              "description": "Panel presentation of the mobile range field",
+              "default": "picker",
+              "value": {
+                "type": "`picker`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "picker-props",
+              "description": "Wheel presentation options, excluding owner model and rules",
+              "default": "{}",
+              "value": {
+                "type": "`TimeWheelPresentationProps`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "placeholder",
+              "description": "Placeholder text; ranges also accept start/end arrays",
+              "default": "undefined",
+              "value": {
+                "type": "`string | string[]`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "popup-container",
+              "description": "Editor container; false renders in place",
+              "default": "Shared container default",
+              "value": {
+                "type": "`PopupContainer`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "popup-props",
+              "description": "Popup presentation options, excluding model, state and owned events",
+              "default": "{}",
+              "value": {
+                "type": "`TimePopupPresentationProps`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "read-pretty",
+              "description": "Read-pretty presentation without an editor, independent of readonly",
+              "default": "Inherited, finally false",
+              "value": {
+                "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "readonly",
+              "description": "Readonly; fields allow focus/copy without value changes or opening editing",
+              "default": "Inherited, finally false",
+              "value": {
+                "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "separator",
+              "description": "Range separator text, including an empty string",
+              "default": " ~ ",
+              "value": {
+                "type": "`string`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "show-next-day",
+              "description": "Ranges only: allow an earlier end time as next day without swapping endpoints",
+              "default": "false",
+              "value": {
+                "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "show-now-button",
+              "description": "Show the now action, changing only draft and requiring confirmation",
+              "default": "true",
+              "value": {
+                "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "size",
+              "description": "Five sizes, following field Form inheritance",
+              "default": "Inherited, finally md",
+              "value": {
+                "type": "`ComponentSize`<br>`'xs' | 'sm' | 'md' | 'lg' | 'xl'`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "step",
+              "description": "Hour/minute/second steps from midnight; invalid steps fall back to 1",
+              "default": "Effective steps are all 1",
+              "value": {
+                "type": "`TimeStep`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "time-fields",
+              "description": "Wheel columns and order; an explicit list controls visibility without changing format or model",
+              "default": "Derived from format",
+              "value": {
+                "type": "`readonly TimePickerField[]`<br>`TimePickerField: 'hour' | 'minute' | 'second'`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "time-range-picker-props",
+              "description": "Range-panel presentation options; model, rules and state remain owned by the field",
+              "default": "{}",
+              "value": {
+                "type": "`TimePanelPresentationProps`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "use12-hours",
+              "description": "12-hour panel; disabled-hour callbacks still use 0–23",
+              "default": "false",
+              "value": {
+                "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "variant",
+              "description": "Field appearance",
+              "default": "outline",
+              "value": {
+                "type": "`filled | outline | standard`",
+                "kind": "expression"
+              }
             }
           ],
-          "events": [],
+          "events": [
+            {
+              "name": "update:modelValue",
+              "description": "Requests a v-model update when a value is committed."
+            },
+            {
+              "name": "change",
+              "description": "The committed value changes."
+            },
+            {
+              "name": "select",
+              "description": "The user selects a candidate and updates the draft."
+            },
+            {
+              "name": "clear",
+              "description": "The user clears the field."
+            },
+            {
+              "name": "click",
+              "description": "The user clicks the field trigger."
+            },
+            {
+              "name": "focus",
+              "description": "Focus enters the field."
+            },
+            {
+              "name": "blur",
+              "description": "Focus leaves the field."
+            },
+            {
+              "name": "update:open",
+              "description": "Requests an update to v-model:open."
+            },
+            {
+              "name": "open-change",
+              "description": "Opening or closing is requested."
+            }
+          ],
           "slots": [
             {
               "name": "actions",
-              "description": "Replace panel confirmation action"
+              "description": "Customize panel actions. value is the draft. Use canConfirm to enable the confirm button."
+            },
+            {
+              "name": "extra",
+              "description": "Additional panel content."
             }
           ]
         },
@@ -16385,31 +17179,31 @@
           "events": [
             {
               "name": "update:open",
-              "description": "Requests a controlled open-state change"
+              "description": "Requests an update to v-model:open."
             },
             {
               "name": "open-change",
-              "description": "Requests any open-state change"
+              "description": "Opening or closing is requested."
             },
             {
               "name": "open",
-              "description": "Opening starts"
+              "description": "The enter transition starts."
             },
             {
               "name": "opened",
-              "description": "Enter transition completes"
+              "description": "The enter transition finishes."
             },
             {
               "name": "close",
-              "description": "Closing starts"
+              "description": "The leave transition starts."
             },
             {
               "name": "closed",
-              "description": "Leave transition completes"
+              "description": "The leave transition finishes."
             },
             {
               "name": "click-outside",
-              "description": "Clicked outside the popup"
+              "description": "A click occurs outside the topmost popup."
             }
           ],
           "slots": [
@@ -16724,8 +17518,54 @@
               }
             }
           ],
-          "events": [],
-          "slots": []
+          "events": [
+            {
+              "name": "update:open",
+              "description": "Requests an update to v-model:open."
+            },
+            {
+              "name": "open-change",
+              "description": "Opening or closing is requested."
+            },
+            {
+              "name": "open",
+              "description": "The enter transition starts."
+            },
+            {
+              "name": "opened",
+              "description": "The enter transition finishes."
+            },
+            {
+              "name": "close",
+              "description": "The leave transition starts."
+            },
+            {
+              "name": "closed",
+              "description": "The leave transition finishes."
+            },
+            {
+              "name": "click-outside",
+              "description": "A click occurs outside the topmost popup."
+            },
+            {
+              "name": "resize",
+              "description": "The reference element changes size."
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "The reference element that triggers the popup."
+            },
+            {
+              "name": "reference",
+              "description": "Bind trigger attributes to a specific element."
+            },
+            {
+              "name": "content",
+              "description": "Popup content."
+            }
+          ]
         },
         {
           "name": "mp-typography",
@@ -16814,6 +17654,15 @@
               "default": "Disable interaction; inherits Form, explicit false overrides",
               "value": {
                 "type": "`undefined`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "status",
+              "description": "`SemanticStatus`",
+              "default": "Semantic status color; inherits FormItem / Form when omitted and preserves default appearance",
+              "value": {
+                "type": "undefined",
                 "kind": "expression"
               }
             },
@@ -17131,10 +17980,90 @@
                 "type": "`true`",
                 "kind": "expression"
               }
+            },
+            {
+              "name": "empty-values",
+              "description": "`readonly unknown[]`",
+              "default": "Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](/en-US/guide/empty-values/)",
+              "value": {
+                "type": "Inherited",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "empty-text",
+              "description": "`string`",
+              "default": "Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid.",
+              "value": {
+                "type": "`'-'`",
+                "kind": "expression"
+              }
             }
           ],
-          "events": [],
-          "slots": []
+          "events": [
+            {
+              "name": "update:modelValue",
+              "description": "Requests an updated file list."
+            },
+            {
+              "name": "change",
+              "description": "The queue or file state changes. The second argument identifies the affected file when available."
+            },
+            {
+              "name": "read",
+              "description": "A local file has been read."
+            },
+            {
+              "name": "rejected",
+              "description": "Files fail filtering, reading, count or size checks."
+            },
+            {
+              "name": "exceed",
+              "description": "The selection exceeds the file count limit."
+            },
+            {
+              "name": "progress",
+              "description": "The active upload request reports progress."
+            },
+            {
+              "name": "success",
+              "description": "The active upload request succeeds."
+            },
+            {
+              "name": "error",
+              "description": "The active upload request fails."
+            },
+            {
+              "name": "replace",
+              "description": "A new file replaces an existing file."
+            },
+            {
+              "name": "remove",
+              "description": "Removal is requested after the removal guard accepts the file."
+            },
+            {
+              "name": "preview",
+              "description": "Preview is requested. Call event.preventDefault() to cancel the built-in preview."
+            }
+          ],
+          "slots": [
+            {
+              "name": "trigger",
+              "description": "custom selection entry."
+            },
+            {
+              "name": "item",
+              "description": "customize a whole file item."
+            },
+            {
+              "name": "remove-button",
+              "description": "customize removal actions."
+            },
+            {
+              "name": "read",
+              "description": "field reading content; value is the nullable file model and text is formatted content. This differs from the file-read completion event."
+            }
+          ]
         },
         {
           "name": "mp-utilities",
@@ -17223,6 +18152,15 @@
               "default": "undefined",
               "value": {
                 "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "status",
+              "description": "Semantic status color; inherits FormItem / Form when omitted and preserves default appearance",
+              "default": "undefined",
+              "value": {
+                "type": "`SemanticStatus`",
                 "kind": "expression"
               }
             },
@@ -17317,29 +18255,92 @@
               }
             },
             {
-              "name": "text-color",
-              "description": "Custom per-instance text color; prefer tokens for static themes",
-              "default": "undefined",
+              "name": "empty-value",
+              "description": "Presentation clear output; defaults to an empty string and accepts explicit null",
+              "default": "''",
+              "value": {
+                "type": "`string | null | (() => string | null)`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "clearable",
+              "description": "Deferred editor clearing; does not change individual input cells",
+              "default": "false",
+              "value": {
+                "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "empty-values",
+              "description": "Empty-value recognition; field takes precedence over FormItem and Form. [Empty value rules](/en-US/guide/empty-values/)",
+              "default": "-",
+              "value": {
+                "type": "`readonly unknown[]`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "empty-text",
+              "description": "Read empty text; an explicit empty string is valid",
+              "default": "'-'",
               "value": {
                 "type": "`string`",
                 "kind": "expression"
               }
             },
             {
-              "name": "focus-color",
-              "description": "Custom per-instance focused color; prefer tokens for static themes",
-              "default": "undefined",
+              "name": "edit-mode",
+              "description": "Editing mode, inherited from FormItem and Form",
+              "default": "'direct'",
               "value": {
-                "type": "`string`",
+                "type": "`'direct' | 'popup'`",
                 "kind": "expression"
               }
             },
             {
-              "name": "blur-color",
-              "description": "Custom per-instance unfocused color; prefer tokens for static themes",
-              "default": "undefined",
+              "name": "read-pretty",
+              "description": "Independent read presentation; explicit false overrides the parent",
+              "default": "false",
               "value": {
-                "type": "`string`",
+                "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "before-commit",
+              "description": "Guard before saving a deferred edit; return a boolean or Promise, or complete via done",
+              "default": "-",
+              "value": {
+                "type": "`(payload: { value: unknown; previousValue: unknown }, done: (allow?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => void | boolean | Promise<void | boolean>`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "open",
+              "description": "Controlled editor visibility, separate from native input focus",
+              "default": "-",
+              "value": {
+                "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "default-open",
+              "description": "Initial visibility of an uncontrolled editor",
+              "default": "false",
+              "value": {
+                "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "popup-container",
+              "description": "Editor mount container",
+              "default": "-",
+              "value": {
+                "type": "`string | HTMLElement | false`",
                 "kind": "expression"
               }
             }

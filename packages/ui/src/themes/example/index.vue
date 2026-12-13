@@ -36,14 +36,6 @@ function setTheme(theme) {
       <mp-button status="primary" block @click="setTheme('darkTheme')">{{
         english ? 'Default Dark' : '默认暗色'
       }}</mp-button>
-      <mp-button status="primary" block @click="setTheme('mapleLightTheme')">{{
-        english ? 'Maple Light' : '枫叶亮色'
-      }}</mp-button>
-      <mp-button status="primary" block @click="setTheme('mapleDarkTheme')">{{
-        english ? 'Maple Dark' : '枫叶暗色'
-      }}</mp-button>
-      <mp-button block @click="setTheme('alpsLightTheme')">Alps 乐道</mp-button>
-      <mp-button block @click="setTheme('alpsDarkTheme')">Alps 乐道暗色</mp-button>
       <mp-button block @click="setTheme('fireflyLightTheme')">Firefly 萤火虫</mp-button>
       <mp-button block @click="setTheme('fireflyDarkTheme')">Firefly 萤火虫暗色</mp-button>
     </div>

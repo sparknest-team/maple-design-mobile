@@ -30,7 +30,7 @@
     },
     {
       "name": "orientation",
-      "description": "显示方向",
+      "description": "步骤流程的横纵轴向，默认 horizontal；arrow 和 navigation 类型固定横向",
       "type": "Orientation",
       "defaultValue": "'horizontal' as Orientation",
       "kind": "enum",
@@ -42,7 +42,7 @@
     },
     {
       "name": "content-placement",
-      "description": "内容相对节点的位置",
+      "description": "正文相对步骤节点的方位，可选 right 或 bottom，默认 right；dot 类型按横纵轴推导，navigation 固定 right",
       "type": "\"right\" | \"bottom\"",
       "defaultValue": "'right' as StepsContentPlacement",
       "kind": "enum",
@@ -101,7 +101,10 @@
     {
       "name": "default",
       "kind": "slot",
-      "demos": []
+      "demos": [
+        "types.en-US.vue",
+        "types.vue"
+      ]
     },
     {
       "name": "finish-icon",
@@ -112,15 +115,47 @@
       "name": "error-icon",
       "kind": "slot",
       "demos": []
+    },
+    {
+      "name": "title",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "node",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "icon",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "description",
+      "kind": "slot",
+      "demos": [
+        "changeable.en-US.vue",
+        "changeable.vue",
+        "types.en-US.vue",
+        "types.vue"
+      ]
     }
   ],
   "slotNames": [
     "finish-icon",
-    "error-icon"
+    "error-icon",
+    "title",
+    "node",
+    "icon",
+    "description"
   ],
   "slotDefaults": {
     "finish-icon": false,
-    "error-icon": false
-  },
-  "methodNames": []
+    "error-icon": false,
+    "title": false,
+    "node": false,
+    "icon": false,
+    "description": false
+  }
 }

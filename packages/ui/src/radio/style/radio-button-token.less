@@ -1,11 +1,23 @@
 @import '../../style/theme/local-scope.less';
 :root {
   --mp-internal-radio-segment-height: var(--mp-sys-control-height-md);
-  --mp-internal-radio-segment-padding: 12px;
+  --mp-internal-radio-segment-font-size: var(--mp-sys-font-size-md);
+  --mp-internal-radio-segment-padding: var(--mp-sys-space-6);
   --mp-internal-radio-segment-gap: 3px;
-  --mp-internal-radio-segment-radius: var(--mp-sys-radius-md);
+  --mp-internal-radio-segment-min-width-ratio: 1.5;
+  --mp-internal-radio-segment-radius: ~'min(12px, var(--mp-sys-radius-md))';
+  --mp-internal-radio-segment-capsule-radius: var(--mp-sys-radius-pill);
   --mp-internal-radio-segment-group-bg: var(--mp-sys-color-surface-muted);
   --mp-internal-radio-segment-bg: var(--mp-sys-color-surface-default);
   --mp-internal-radio-segment-hover: var(--mp-sys-color-state-hover);
+  --mp-internal-radio-segment-active-weight: var(--mp-sys-font-weight-medium);
   --mp-internal-radio-focus-width: 2px;
+  --mp-internal-radio-outline-border-width: 1px;
+  --mp-internal-radio-outline-radius: var(--mp-sys-radius-md);
+  --mp-internal-radio-outline-bg: transparent;
+  --mp-internal-radio-outline-checked-bg: color-mix(in srgb, var(--mp-radio-control-color-checked) 10%, transparent);
+  --mp-internal-radio-outline-border-color: var(--mp-radio-control-color);
+  --mp-internal-radio-outline-border-color-hover: var(--mp-radio-control-color-checked);
+  --mp-internal-radio-outline-border-color-checked: var(--mp-radio-control-color-checked);
+  --mp-internal-radio-outline-border-color-disabled: var(--mp-sys-color-border-subtle);
 }

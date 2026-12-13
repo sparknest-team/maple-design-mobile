@@ -26,20 +26,30 @@ Use the title and description slots for the section header. `show-marker` adds a
 ../example/demos/en-US/outline.vue
 ```
 
-### Section size, heading and content
-
-Toggle the heading, description and body independently. Try each style and status. Without a heading, an enabled marker spans the section. Size controls spacing. Choose a heading level from `h1` to `h6`. Section defaults to `h4`. The preview shows the active combination, font sizes and gaps above the title and description. Turn off “Show description” to hide the description and its spacing. Turn off “Show content” to leave only a comment in the default slot. The body container and its spacing disappear. The heading-to-marker gap is 12px at every size. Override `--mp-section-marker-gap` on the section to customize it. The centered marker is one font size tall for a single line and grows by one line height for each additional line. The description appears below the title.
-
-```demo
-../example/demos/en-US/sizes.vue
-```
-
 ### Grouping inline form fields
 
 Inside Form, Section defaults to heading-line. Pass `show-marker` to display a heading marker. The fields follow the inline layout and wrap when space is limited. Use Divider between sections when needed.
 
 ```demo
 ../example/demos/en-US/inline-form.vue
+```
+
+## Appearance and states
+
+### Appearance configuration comparison
+
+Choose a dimension to compare all its values side by side while keeping other settings and content identical.
+
+```demo
+../example/demos/appearance-lab.en-US.vue
+```
+
+### Section size, heading and content
+
+Toggle the heading, description and body independently. Try each style and status. Without a heading, an enabled marker spans the section. Size controls spacing. Choose a heading level from `h1` to `h6`. Section defaults to `h4`. The preview shows the active combination, font sizes and gaps above the title and description. Turn off “Show description” to hide the description and its spacing. Turn off “Show content” to leave only a comment in the default slot. The body container and its spacing disappear. The heading-to-marker gap is 12px at every size. Override `--mp-section-marker-gap` on the section to customize it. The centered marker is one font size tall for a single line and grows by one line height for each additional line. The description appears below the title.
+
+```demo
+../example/demos/en-US/sizes.vue
 ```
 
 ## API

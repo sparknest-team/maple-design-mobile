@@ -121,12 +121,12 @@ function createDialogMethod(defaultMethodConfig: Partial<DialogConfig> = {}) {
 
 export const dialogMethods: DialogMethod = {
   open: createDialogMethod(),
-  confirm: createDialogMethod({ type: 'warning' }),
+  confirm: createDialogMethod({ status: 'warning' }),
   alert: createDialogMethod({ cancelButton: false, overlayClosable: false, escToClose: false }),
-  info: createDialogMethod({ type: 'info', cancelButton: false }),
-  success: createDialogMethod({ type: 'success', cancelButton: false }),
-  warning: createDialogMethod({ type: 'warning', cancelButton: false }),
-  error: createDialogMethod({ type: 'error', cancelButton: false }),
+  info: createDialogMethod({ status: 'info', cancelButton: false }),
+  success: createDialogMethod({ status: 'success', cancelButton: false }),
+  warning: createDialogMethod({ status: 'warning', cancelButton: false }),
+  error: createDialogMethod({ status: 'danger', cancelButton: false }),
 }
 
 export function closeLatestDialog() {

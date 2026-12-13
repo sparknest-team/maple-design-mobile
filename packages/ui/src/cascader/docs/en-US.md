@@ -2,7 +2,7 @@
 
 Choose from a hierarchy such as regions or departments.
 
-## Select a region
+## Basic examples
 
 ### Save the full path
 
@@ -10,6 +10,24 @@ Select West Lake District to see the province, city and district codes in the bo
 
 ```demo
 ../example/demos/en-US/placeholder.vue
+```
+
+## Appearance and states
+
+### Field appearance
+
+```demo
+../example/demos/en-US/appearance-lab.vue
+```
+
+## Selection modes and paths
+
+### Multiple selection and confirmation
+
+Use the checkbox to select an item and its label to open the next level. In a multiple-selection popup, confirm to save or cancel to keep the previous value.
+
+```demo
+../example/demos/en-US/placeholder-multiple.vue
 ```
 
 ### Save the leaf value
@@ -20,15 +38,7 @@ The bound value holds the final code. Enable `path-mode` if different branches c
 ../example/demos/en-US/placeholder-path-mode.vue
 ```
 
-### Multiple selection and confirmation
-
-Use the checkbox to select an item and its label to open the next level. In a multiple-selection popup, confirm to save or cancel to keep the previous value.
-
-```demo
-../example/demos/en-US/placeholder-multiple.vue
-```
-
-## Search and editing
+## Search and presentation
 
 ### Search along a path
 
@@ -36,6 +46,32 @@ Search matches labels along each path. Set `:search-fields="['label', 'value']"`
 
 ```demo
 ../example/demos/en-US/case-sensitive.vue
+```
+
+### Standalone selection panel
+
+Embed the options directly in the page. Switch the selection and path modes to compare the bound values.
+
+```demo
+../example/demos/en-US/panel-review.vue
+```
+
+## Interaction and control
+
+### Disabled, read-only and error states
+
+```demo
+../example/demos/en-US/state-lab.vue
+```
+
+## Configuration and composition
+
+### Position the popup
+
+Use `trigger-props` for placement and offset, and `v-model:open` to control visibility.
+
+```demo
+../example/demos/en-US/passthrough-options.vue
 ```
 
 ### Open from the icon
@@ -50,21 +86,7 @@ When using search in Shadow DOM, set `:popup-container="false"` to render the po
 ../example/demos/en-US/open-trigger-target.vue
 ```
 
-### Disabled, read-only and error states
-
-```demo
-../example/demos/en-US/state-lab.vue
-```
-
-### Position the popup
-
-Use `trigger-props` for placement and offset, and `v-model:open` to control visibility.
-
-```demo
-../example/demos/en-US/passthrough-options.vue
-```
-
-## Async data and standalone panels
+## Async loading and value resolution
 
 ### Load children on demand
 
@@ -80,20 +102,6 @@ Load the options after setting the saved path. Map the label, ID and children fr
 
 ```demo
 ../example/demos/en-US/async-devices.vue
-```
-
-### Standalone selection panel
-
-Embed the options directly in the page. Switch the selection and path modes to compare the bound values.
-
-```demo
-../example/demos/en-US/panel-review.vue
-```
-
-### Field appearance
-
-```demo
-../example/demos/en-US/appearance-lab.vue
 ```
 
 ## API
@@ -116,12 +124,9 @@ Embed the options directly in the page. Switch the selection and path modes to c
 | `disabled` | Disabled state; explicit values override inherited Form / Group state | `boolean` | `undefined` |
 | `readonly` | Read-only state; explicit values override inherited Form / Group state | `boolean` | `undefined` |
 | `error` | Error state; explicit values override inherited Form / Group state | `boolean` | `undefined` |
+| `status` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | `undefined` |
 | `placeholder` | Placeholder | `string` | `—` |
 | `hint` | Enable the floating hint | `boolean` | `false` |
-| `line` | Show the underline in the standard variant | `boolean` | `true` |
-| `text-color` | Custom per-instance text color; prefer tokens for static themes | `string` | `—` |
-| `focus-color` | Custom per-instance focused color; prefer tokens for static themes | `string` | `—` |
-| `blur-color` | Custom per-instance unfocused color; prefer tokens for static themes | `string` | `—` |
 | `loading` | Loading pauses selection, clearing, tag removal and confirmation; retains values while search and closing remain available. | `boolean` | `false` |
 | `loading-mode` | Field loading presentation: default indicator or bottom indeterminate line. | `default / line` | `default` |
 | `search-fields` | Fields used by built-in path search; defaults to label; custom filtering callbacks take precedence. | `readonly OptionSearchField[]`<br>`OptionSearchField: 'label' \| 'value'` | `['label']` |

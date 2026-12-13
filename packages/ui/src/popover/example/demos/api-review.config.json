@@ -31,26 +31,29 @@
     {
       "name": "trigger",
       "description": "触发方式",
-      "type": "TriggerEvent | TriggerEvent[]",
+      "type": "TriggerEvent | TriggerEvent[] TriggerEvent: 'manual' | 'focus' | 'hover' | 'click' | 'contextMenu'",
       "defaultValue": "'click'",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "placement",
-      "description": "首选方位",
-      "type": "TriggerPlacement",
+      "description": "浮层相对触发元素的首选方位，默认 bottom；启用默认的 auto-fit-position 时，空间不足会自动翻转并约束到可视区域，不保证最终停在该侧",
+      "type": "TriggerPlacement 'left' | 'right' | 'bottom' | 'top' | 'top-start' | 'top-end' | 'bottom-start' | 'bottom-end' | 'left-start' | 'left-end' | 'right-start' | 'right-end'",
       "defaultValue": "'bottom'",
       "kind": "enum",
       "options": [
-        "top",
-        "bottom",
         "left",
         "right",
+        "bottom",
+        "top",
         "top-start",
         "top-end",
         "bottom-start",
-        "bottom-end"
+        "bottom-end",
+        "left-start",
+        "left-end",
+        "right-start",
+        "right-end"
       ],
       "initial": "bottom"
     },
@@ -73,8 +76,7 @@
       "description": "屏幕轴附加平移",
       "type": "[number, number] | Record",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "popup-container",
@@ -89,8 +91,7 @@
       "description": "外部触发元素",
       "type": "string | HTMLElement | SVGElement",
       "defaultValue": "undefined",
-      "kind": "string",
-      "initial": "body"
+      "kind": "scenario"
     },
     {
       "name": "disabled",
@@ -112,6 +113,13 @@
       "type": "boolean",
       "defaultValue": "true",
       "kind": "boolean"
+    },
+    {
+      "name": "dir",
+      "type": "ReadingDirection",
+      "defaultValue": "undefined",
+      "description": "阅读方向，省略时从触发元素所在作用域继承。",
+      "kind": "scenario"
     },
     {
       "name": "mouse-enter-delay",
@@ -174,8 +182,7 @@
       "type": "[String, Array, Object]",
       "defaultValue": "undefined",
       "description": "源码公开属性 / Public source prop",
-      "kind": "string",
-      "initial": "review-class"
+      "kind": "scenario"
     },
     {
       "name": "popup-style",
@@ -190,8 +197,7 @@
       "type": "[String, Array, Object]",
       "defaultValue": "undefined",
       "description": "源码公开属性 / Public source prop",
-      "kind": "string",
-      "initial": "review-class"
+      "kind": "scenario"
     },
     {
       "name": "content-style",
@@ -206,8 +212,7 @@
       "type": "[String, Array, Object]",
       "defaultValue": "undefined",
       "description": "源码公开属性 / Public source prop",
-      "kind": "string",
-      "initial": "review-class"
+      "kind": "scenario"
     },
     {
       "name": "arrow-style",
@@ -222,8 +227,7 @@
       "type": "number | { enter: number; leave: number }",
       "defaultValue": "undefined",
       "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "strategy",
@@ -276,7 +280,7 @@
       "name": "auto-fix-position",
       "type": "boolean",
       "defaultValue": "true",
-      "description": "触发元素或浮层尺寸变化时是否自动重新定位。",
+      "description": "是否观察触发元素尺寸变化，以及触屏设备上的元素位移；浮层、定位父级和窗口仍会触发位置更新。",
       "kind": "boolean"
     },
     {
@@ -305,8 +309,7 @@
       "type": "[String, Array, Object]",
       "defaultValue": "undefined",
       "description": "打开时附加到首个触发节点的类名。",
-      "kind": "string",
-      "initial": "review-class"
+      "kind": "scenario"
     },
     {
       "name": "auto-fit-position",
@@ -351,25 +354,16 @@
       "name": "trigger",
       "kind": "prop",
       "demos": [
+        "positioning-comparison.en-US.vue",
+        "trigger.en-US.vue",
         "trigger.vue"
-      ]
-    },
-    {
-      "name": "placement",
-      "kind": "prop",
-      "demos": [
-        "basic-usage.vue",
-        "positioning-comparison.vue",
-        "disabled.vue",
-        "events.vue",
-        "trigger.vue",
-        "two-way-binding.vue"
       ]
     },
     {
       "name": "popup-translate",
       "kind": "prop",
       "demos": [
+        "positioning-comparison.en-US.vue",
         "positioning-comparison.vue"
       ]
     },
@@ -377,6 +371,14 @@
       "name": "reference",
       "kind": "prop",
       "demos": []
+    },
+    {
+      "name": "dir",
+      "kind": "prop",
+      "demos": [
+        "interactive.en-US.vue",
+        "interactive.vue"
+      ]
     },
     {
       "name": "popup-class",
@@ -413,6 +415,8 @@
       "kind": "slot",
       "demos": [
         "basic-usage.vue",
+        "basic-usage.en-US.vue",
+        "interactive.en-US.vue",
         "interactive.vue"
       ]
     },
@@ -421,11 +425,18 @@
       "kind": "slot",
       "demos": [
         "basic-usage.vue",
-        "positioning-comparison.vue",
+        "basic-usage.en-US.vue",
+        "disabled.en-US.vue",
         "disabled.vue",
+        "events.en-US.vue",
         "events.vue",
+        "interactive.en-US.vue",
         "interactive.vue",
+        "positioning-comparison.en-US.vue",
+        "positioning-comparison.vue",
+        "trigger.en-US.vue",
         "trigger.vue",
+        "two-way-binding.en-US.vue",
         "two-way-binding.vue"
       ]
     }
@@ -437,6 +448,5 @@
   "slotDefaults": {
     "content": true,
     "title": false
-  },
-  "methodNames": []
+  }
 }

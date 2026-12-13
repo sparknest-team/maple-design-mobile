@@ -21,7 +21,7 @@
     {
       "name": "variant",
       "description": "外观；省略时继承按钮组，否则 outline",
-      "type": "'default' | 'standard' | 'text' | 'outline' | 'tonal'",
+      "type": "default / standard / text / outline / tonal",
       "defaultValue": "undefined",
       "kind": "enum",
       "options": [
@@ -74,11 +74,18 @@
       "initial": "button"
     },
     {
-      "name": "round",
-      "description": "圆形按钮",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean"
+      "name": "shape",
+      "description": "几何形状；省略时继承按钮组，默认跟随主题 --mp-button-border-radius",
+      "type": "\"default\" | \"rounded\" | \"pill\" | \"circle\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "default",
+        "rounded",
+        "pill",
+        "circle"
+      ],
+      "initial": "default"
     },
     {
       "name": "block",
@@ -111,7 +118,7 @@
     },
     {
       "name": "loading-mode",
-      "description": "行内、覆盖或底部进度线",
+      "description": "行内、覆盖或底部进度线；line 只使用 loading-color",
       "type": "\"default\" | \"fill\" | \"line\"",
       "defaultValue": "'default'",
       "kind": "enum",
@@ -124,10 +131,11 @@
     },
     {
       "name": "loading-size",
-      "description": "指示器尺寸：xs/sm/md/lg/xl 为 12/14/16/18/20px，数字为 px；省略时跟随按钮尺寸，line 模式不适用",
-      "type": "ComponentSize / number",
+      "description": "指示器尺寸；xs/sm/md/lg/xl 对应 12/14/16/18/20px，数字为 px；省略时跟随按钮尺寸，line 模式不适用",
+      "type": "ComponentSize / number ComponentSize: 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
       "defaultValue": "undefined",
-      "kind": "scalar"
+      "kind": "scalar",
+      "initial": "md"
     },
     {
       "name": "loading-color",
@@ -186,7 +194,7 @@
       "type": "boolean / number",
       "defaultValue": "false",
       "kind": "json",
-      "initial": "true"
+      "initial": "false"
     },
     {
       "name": "stacked",
@@ -205,9 +213,13 @@
       "kind": "slot",
       "demos": [
         "basic.vue",
-        "button-group.vue",
-        "loading.vue",
+        "button-group-layout.vue",
+        "feedback.vue",
+        "icons.en-US.vue",
         "icons.vue",
+        "loading.en-US.vue",
+        "loading.vue",
+        "variants.en-US.vue",
         "variants.vue"
       ]
     },
@@ -215,10 +227,18 @@
       "name": "icon",
       "kind": "slot",
       "demos": [
-        "button-group.vue",
+        "button-group-content.vue",
+        "icons.en-US.vue",
         "icons.vue",
-        "variants.vue"
+        "loading.en-US.vue",
+        "loading.vue",
+        "size.vue"
       ]
+    },
+    {
+      "name": "button-group-provider",
+      "kind": "method",
+      "demos": []
     }
   ],
   "slotNames": [
@@ -226,6 +246,5 @@
   ],
   "slotDefaults": {
     "icon": false
-  },
-  "methodNames": []
+  }
 }

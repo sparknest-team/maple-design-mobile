@@ -2,7 +2,7 @@ import type { PropType } from 'vue'
 import { beforeFieldCommitProp, fieldEditModeProp, readPrettyProp } from '../_components/field-presentation/context'
 import type { CompatiblePublicProps as ExtractPublicPropTypes } from '../_utils/public-props'
 import { fieldLoadingProps, fieldVariants, type FieldDecoratorVariant } from '../field-decorator/props'
-import { componentSizes, type ComponentSize } from '../utils/constants'
+import { componentSizes, semanticStatuses, type ComponentSize, type SemanticStatus } from '../utils/constants'
 import { emptyTextProp, emptyValueProp, emptyValuesProp } from '../utils/empty-value'
 import { popupContainerProp } from '../utils/popup-container'
 import { isValidTextInputMaxLength, type TextInputMaxLength } from '../utils/text-input-value'
@@ -52,6 +52,11 @@ export const inputProps = {
     type: String as PropType<InputVariant>,
     validator: (value: InputVariant) => inputVariants.includes(value),
   },
+  /** 语义状态，可继承 Group、FormItem 与 Form。 */
+  status: {
+    type: String as PropType<SemanticStatus>,
+    validator: (value: SemanticStatus) => semanticStatuses.includes(value),
+  },
   /** 允许清除可编辑的非空输入。 */
   clearable: { type: Boolean, default: false },
   /** 禁用；未设置时继承。 */
@@ -64,14 +69,6 @@ export const inputProps = {
   placeholder: String,
   /** 启用浮动提示；未设置时继承 Group 和库默认值。 */
   hint: { type: Boolean, default: undefined },
-  /** 显示边框或底线。 */
-  line: { type: Boolean, default: true },
-  /** 输入文字颜色。 */
-  textColor: String,
-  /** 聚焦颜色。 */
-  focusColor: String,
-  /** 失焦提示颜色。 */
-  blurColor: String,
   /** 原生输入的可访问名称。 */
   ariaLabel: String,
   /** 初始自动聚焦。 */
@@ -93,6 +90,8 @@ export const inputGroupProps = {
   size: inputProps.size,
   /** 组内默认变体，默认 outline。 */
   variant: inputProps.variant,
+  /** 组内默认语义状态。 */
+  status: inputProps.status,
   /** 组内默认禁用状态。 */
   disabled: inputProps.disabled,
   /** 组内默认只读状态。 */

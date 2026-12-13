@@ -18,6 +18,14 @@ Search is used to enter keywords and trigger queries in lists, result pages, or 
 
 ## Appearance and states
 
+### Appearance configuration comparison
+
+Choose a dimension to compare all its values side by side while keeping other settings and content identical.
+
+```demo
+../example/demos/appearance-lab.en-US.vue
+```
+
 ### Search Shape
 
 
@@ -122,7 +130,7 @@ Popup input immediately updates v-model. cancel ends the history interface; busi
 | `disabled` | Inherits FormItem/Form when omitted; explicit false overrides | _boolean_ | `undefined` |
 | `readonly` | Inherits FormItem/Form when omitted; explicit false overrides | _boolean_ | `undefined` |
 | `label` | Keyword label; supplies a name fallback in field-selector mode | _string_ | `-` |
-| `shape` | Inner field shape: `round` or `square` | _string_ | `round` |
+| `shape` | Inner field shape; `default` follows theme `--mp-search-field-radius`, or explicitly set `rounded` / `pill` | `'default' \| 'rounded' \| 'pill'` | `'default'` |
 | `background` | Outer background color | _string_ | `-` |
 | `input-background` | Inner field background color | _string_ | `-` |
 | `show-action` | Whether to show the mobile action | _boolean_ | `false` |
@@ -137,10 +145,8 @@ Popup input immediately updates v-model. cancel ends the history interface; busi
 | `type` | Keyword input type; follows Input type constraints | `InputType`<br>`'number' \| 'text' \| 'email' \| 'tel' \| 'password'` | `text` |
 | `aria-label` | Accessible keyword name; takes precedence over label | `string` | `undefined` |
 | `autofocus` | Initially focus the input | `boolean` | `false` |
-| `text-color` | Keyword text color | `string` | `undefined` |
-| `focus-color` | Focused hint and supported border color | `string` | `undefined` |
-| `blur-color` | Unfocused hint color | `string` | `undefined` |
 | `error` | Error state; inherits FormItem | `boolean` | `undefined` |
+| `status` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | `undefined` |
 | `empty-value` | Clear output; omission uses an empty string, null or a factory is supported | `string \| null \| (() => string \| null)` | `undefined` |
 | `empty-values` | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](/en-US/guide/empty-values/) | `readonly unknown[]` | Inherited |
 | `empty-text` | Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid. | `string` | `'-'` |
@@ -183,7 +189,7 @@ Popup input immediately updates v-model. cancel ends the history interface; busi
 ## Types
 
 ```ts
-import { Search, type SearchProps, type SearchInstance } from '@maple-design/ui-vue'
+import { Search, type SearchProps, type SearchShape, type SearchInstance } from '@maple-design/ui-vue'
 ```
 
 ### SearchField
@@ -219,7 +225,7 @@ Editing emits `input → update:modelValue`; changed commits emit `change`. Clea
 
 ### Platform differences
 
-Both platforms default to edit-mode=direct. Cedar defaults to shape=square, while Maple defaults to shape=round. Cedar retains an outer InputGroup; Maple uses a mobile search-bar layout and touch spacing. Input supports five sizes, and Search CSS variables control the outer density.
+Both platforms default to edit-mode=direct and `shape='default'`, with platform default geometry driven by tokens (Cedar `--c-search-field-radius` defaults to `var(--c-sys-radius-md)`, while Maple `--mp-search-field-radius` defaults to `var(--mp-sys-radius-pill)`). Cedar retains an outer InputGroup; Maple uses a mobile search-bar layout and touch spacing. Input supports five sizes, and Search CSS variables control the outer density.
 
 ### Forwarded Input props
 
@@ -241,8 +247,8 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-search-color-bg` | `var(--mp-sys-color-surface-default)` | `background` |
 | `--mp-search-color-icon` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-search-field-color-bg` | `var(--mp-sys-color-surface-muted)` | `background` |
-| `--mp-search-field-radius` | `4px` | `border-radius` |
-| `--mp-search-field-size-min-height` | `36px` | `border-radius`, `line-height`, `min-height` |
+| `--mp-search-field-radius` | `var(--mp-sys-radius-pill)` | `border-radius` |
+| `--mp-search-field-size-min-height` | `36px` | `line-height`, `min-height` |
 | `--mp-search-field-spacing-padding` | `0 12px` | `padding` |
 | `--mp-search-history-item-color-border` | `var(--mp-sys-color-border-default)` | `border-bottom` |
 | `--mp-search-history-item-color-text` | `var(--mp-sys-color-content-primary)` | `color` |

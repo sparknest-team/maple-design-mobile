@@ -20,8 +20,8 @@ import type { RadioGroupEmits as SubRadioGroupEmits } from '@maple-design/ui-vue
 type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends <T>() => T extends B ? 1 : 2 ? true : false
 const checkbox: CheckboxProps = { modelValue: null, iconSize: 0.5, emptyValue: null }
 const group: CheckboxGroupProps = { modelValue: null, max: 0, orientation: 'vertical', emptyValue: null }
-const radio: RadioProps = { modelValue: false, iconSize: '1rem', emptyValue: null }
-const radios: RadioGroupProps = { modelValue: null, orientation: 'horizontal', size: 'xl' }
+const radio: RadioProps = { modelValue: false, size: 'xl', iconSize: '1rem', emptyValue: null }
+const radios: RadioGroupProps = { modelValue: null, orientation: 'horizontal', size: 'xl', block: true }
 const sameCheckbox: Equal<CheckboxSlots, SubCheckboxSlots> = true
 const sameRadio: Equal<RadioGroupEmits, SubRadioGroupEmits> = true
 const loadError: Equal<RadioGroupEmits['load-error'], [error: unknown]> = true
@@ -46,8 +46,8 @@ const badMax: CheckboxGroupProps = { max: '2' }
 const badOrientation: RadioGroupProps = { orientation: 'row' }
 // @ts-expect-error loading is not a choice control API
 const badLoading: CheckboxProps = { loading: true }
-// @ts-expect-error ordinary circle Radio has no size prop
-const badCircleSize: RadioProps = { size: 'xl' }
+// @ts-expect-error invalid radio size
+const badRadioSize: RadioProps = { size: 'wide' }
 void [
   checkbox,
   group,
@@ -64,5 +64,5 @@ void [
   badMax,
   badOrientation,
   badLoading,
-  badCircleSize,
+  badRadioSize,
 ]

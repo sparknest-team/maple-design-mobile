@@ -162,13 +162,10 @@ AutoCompleteTriggerOptions is an opt-in configuration subset that excludes inter
 | `disabled` | Disabled; inherited when unset, explicit false overrides | `boolean` | `undefined` |
 | `readonly` | Readonly; focus/copy allowed, suggestions stay closed | `boolean` | `undefined` |
 | `error` | Error state; inherits FormItem when unset | `boolean` | `undefined` |
+| `status` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | `undefined` |
 | `clearable` | Allow clearing a nonempty editable value | `boolean` | `false` |
 | `placeholder` | Placeholder or floating hint text | `string` | `—` |
 | `hint` | Enable Input floating hint | `boolean` | `undefined` |
-| `line` | Show border or underline | `boolean` | `true` |
-| `text-color` | Instance text color | `string` | `—` |
-| `focus-color` | Instance focus color | `string` | `—` |
-| `blur-color` | Instance unfocused hint color | `string` | `—` |
 | `enterkeyhint` | Virtual keyboard action hint | `InputHTMLAttributes['enterKeyHint']` | `—` |
 | `aria-label` | Accessible input name | `string` | `—` |
 | `max-length` | Finite nonnegative length or `{ length, errorOnly? }`; 0 is unlimited; invalid values diagnose and fall back to no limit | `number \| { length: number; errorOnly?: boolean }` | `0` |

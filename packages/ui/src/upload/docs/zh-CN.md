@@ -28,6 +28,16 @@
 ../example/demos/trigger-position.vue
 ```
 
+## 外观与状态
+
+### 外观配置对比
+
+选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。
+
+```demo
+../example/demos/appearance-lab.vue
+```
+
 ## 选择与校验
 
 ### 拖拽上传
@@ -199,6 +209,7 @@ before-* 等待期间显示加载反馈并标记 aria-busy；拒绝或失败后�
 | directory | `boolean` | `false` | 选择文件夹；不支持的设备可使用 multiple 作为回退 |
 | draggable | `boolean` | `false` | 启用拖拽上传 |
 | disabled | `boolean` | `undefined` | 禁用交互；继承 Form，显式 false 优先 |
+| status | `SemanticStatus` | undefined | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | readonly | `boolean` | `undefined` | 只读；继承 Form，显式 false 优先 |
 | read-pretty | `boolean` | `undefined` | 纯阅读模式：隐藏上传编辑器并展示字段值；继承 FormItem / Form，显式 false 覆盖父级，未配置时最终为 false |
 | action | `string` | `undefined` | 上传请求地址 |
@@ -310,7 +321,7 @@ import { Upload, type UploadProps, type UploadInstance } from '@maple-design/ui-
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
 | `--mp-upload-action-size` | `var(--mp-sys-control-touch-target)` | `height`, `width` |
-| `--mp-upload-active-color` | `var(--mp-sys-color-action-primary)` | `accent-color`, `border-color`, `outline` |
+| `--mp-upload-active-color` | `var(--mp-sys-color-action-primary)` | `accent-color`, `border-color` |
 | `--mp-upload-background` | `var(--mp-sys-color-surface-default)` | `background` |
 | `--mp-upload-border-color` | `var(--mp-sys-color-border-default)` | `border` |
 | `--mp-upload-border-radius` | `var(--mp-sys-radius-md)` | `border-radius` |
@@ -321,7 +332,7 @@ import { Upload, type UploadProps, type UploadInstance } from '@maple-design/ui-
 | `--mp-upload-duration-font-size` | `var(--mp-sys-font-size-sm)` | `font-size` |
 | `--mp-upload-duration-padding` | `var(--mp-sys-space-1) var(--mp-sys-space-2)` | `padding` |
 | `--mp-upload-duration-radius` | `var(--mp-sys-radius-sm)` | `border-radius` |
-| `--mp-upload-error-color` | `var(--mp-sys-color-content-danger)` | `color` |
+| `--mp-upload-error-color` | `var(--mp-sys-color-content-danger)` | `border-color`, `color` |
 | `--mp-upload-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |
 | `--mp-upload-gap` | `var(--mp-sys-space-4)` | `gap` |
 | `--mp-upload-hover-background` | `var(--mp-sys-color-state-hover)` | `background` |
@@ -329,6 +340,13 @@ import { Upload, type UploadProps, type UploadInstance } from '@maple-design/ui-
 | `--mp-upload-item-padding` | `var(--mp-sys-space-4)` | `padding` |
 | `--mp-upload-progress-height` | `var(--mp-sys-space-2)` | `height` |
 | `--mp-upload-secondary-text-color` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-upload-status-danger-color` | `var(--mp-sys-color-status-danger)` | `background`, `border-color` |
+| `--mp-upload-status-info-color` | `var(--mp-sys-color-status-info)` | `background`, `border-color` |
+| `--mp-upload-status-primary-color` | `var(--mp-sys-color-action-primary)` | `background`, `border-color` |
+| `--mp-upload-status-secondary-color` | `var(--mp-sys-color-content-secondary)` | `background`, `border-color` |
+| `--mp-upload-status-success-color` | `var(--mp-sys-color-status-success)` | `background`, `border-color` |
+| `--mp-upload-status-tertiary-color` | `var(--mp-sys-color-content-tertiary)` | `background`, `border-color` |
+| `--mp-upload-status-warning-color` | `var(--mp-sys-color-status-warning)` | `background`, `border-color` |
 | `--mp-upload-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-upload-thumb-size` | `var(--mp-sys-control-height-lg)` | `height`, `width` |
 | `--mp-upload-trigger-draggable-min-height` | `calc(var(--mp-sys-control-height-md) * 2)` | `min-height` |

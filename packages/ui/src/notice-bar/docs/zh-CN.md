@@ -14,7 +14,7 @@
 
 通过 `paused` 和操作区按钮提供持续暂停或继续；系统设置为减少动画时，内容会静态换行显示。
 
-`speed` 表示每秒移动的 CSS 像素。容器、文字或插槽内容尺寸变化后会重新计算周期；调整周期时保留动画进度，视觉位置可能随尺寸变化。需要读者控制持续滚动时，可像下例一样在 `action` 中提供暂停按钮，或使用 `closeable` 提供关闭入口。
+`speed` 表示每秒移动的 CSS 像素。容器、文字或插槽内容尺寸变化后会重新计算周期；调整周期时保留动画进度，视觉位置可能随尺寸变化。需要读者控制持续滚动时，可像下例一样在 `action` 中提供暂停按钮，或使用 `closable` 提供关闭入口。
 
 ```demo
 ../example/demos/pausable.vue
@@ -35,8 +35,9 @@
 | 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
 | `text` | 通知文本 | `string` | `-` |
-| `type` | 类型 | `info \| success \| warning \| danger` | `warning` |
-| `mode` | `closeable` 时显示关闭按钮 | `closeable` | `-` |
+| `status` | 语义状态 | `'info' \| 'success' \| 'warning' \| 'danger'` | `'warning'` |
+| `variant` | 视觉变体 | `'default' \| 'standard' \| 'text' \| 'outline' \| 'tonal'` | `'tonal'` |
+| `closable` | 是否显示关闭按钮 | `boolean` | `false` |
 | `icon` | 左侧图标名，空字符串隐藏 | `string` | `info-circle` |
 | `color` | 文字颜色 | `string` | `-` |
 | `background` | 背景色 | `string` | `-` |
@@ -76,22 +77,31 @@ import { NoticeBar, type NoticeBarProps, type NoticeBarInstance } from '@maple-d
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
+| `--mp-notice-bar-accent-danger-color` | `var(--mp-sys-color-content-danger)` | `border-color`, `color` |
+| `--mp-notice-bar-accent-info-color` | `var(--mp-sys-color-content-info)` | `border-color`, `color` |
+| `--mp-notice-bar-accent-success-color` | `var(--mp-sys-color-content-success)` | `border-color`, `color` |
+| `--mp-notice-bar-accent-warning-color` | `var(--mp-sys-color-content-warning)` | `border-color`, `color` |
+| `--mp-notice-bar-border-width` | `1px` | `border` |
 | `--mp-notice-bar-close-margin` | `0 0 0 8px` | `margin` |
 | `--mp-notice-bar-close-margin-rtl` | `0 8px 0 0` | `margin` |
-| `--mp-notice-bar-danger-background` | `var(--mp-color-danger)` | `background` |
-| `--mp-notice-bar-danger-color` | `var(--mp-color-white)` | `color` |
+| `--mp-notice-bar-danger-background` | `var(--mp-sys-color-status-danger)` | `background` |
+| `--mp-notice-bar-danger-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
 | `--mp-notice-bar-font-size` | `var(--mp-font-size-md)` | `font-size` |
 | `--mp-notice-bar-height` | `40px` | `min-height` |
 | `--mp-notice-bar-icon-margin` | `0 8px 0 0` | `margin` |
 | `--mp-notice-bar-icon-margin-rtl` | `0 0 0 8px` | `margin` |
 | `--mp-notice-bar-icon-size` | `18px` | `font-size` |
-| `--mp-notice-bar-info-background` | `var(--mp-color-info)` | `background` |
-| `--mp-notice-bar-info-color` | `var(--mp-color-white)` | `color` |
+| `--mp-notice-bar-info-background` | `var(--mp-sys-color-status-info)` | `background` |
+| `--mp-notice-bar-info-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
 | `--mp-notice-bar-padding` | `0 12px` | `padding` |
-| `--mp-notice-bar-success-background` | `var(--mp-color-success)` | `background` |
-| `--mp-notice-bar-success-color` | `var(--mp-color-white)` | `color` |
-| `--mp-notice-bar-warning-background` | `var(--mp-color-warning)` | `background` |
-| `--mp-notice-bar-warning-color` | `var(--mp-color-white)` | `color` |
+| `--mp-notice-bar-success-background` | `var(--mp-sys-color-status-success)` | `background` |
+| `--mp-notice-bar-success-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-notice-bar-tonal-danger-background` | `color-mix(in srgb, var(--mp-sys-color-status-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-danger) 18%, transparent)` (`:root[maple-theme='dark']`) | `background` |
+| `--mp-notice-bar-tonal-info-background` | `color-mix(in srgb, var(--mp-sys-color-status-info) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-info) 18%, transparent)` (`:root[maple-theme='dark']`) | `background` |
+| `--mp-notice-bar-tonal-success-background` | `color-mix(in srgb, var(--mp-sys-color-status-success) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-success) 18%, transparent)` (`:root[maple-theme='dark']`) | `background` |
+| `--mp-notice-bar-tonal-warning-background` | `color-mix(in srgb, var(--mp-sys-color-status-warning) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-warning) 18%, transparent)` (`:root[maple-theme='dark']`) | `background` |
+| `--mp-notice-bar-warning-background` | `var(--mp-sys-color-status-warning)` | `background` |
+| `--mp-notice-bar-warning-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
 
 </div>
 
@@ -99,7 +109,7 @@ import { NoticeBar, type NoticeBarProps, type NoticeBarInstance } from '@maple-d
 
 ```css
 .component-theme {
-  --mp-notice-bar-danger-background: var(--mp-color-danger);
+  --mp-notice-bar-accent-danger-color: var(--mp-sys-color-content-danger);
 }
 ```
 

@@ -12,7 +12,7 @@ const types = ['circle', 'wave', 'cube', 'rect', 'disappear']
   <mp-space direction="column" :size="16">
     <mp-form layout="vertical" size="sm">
       <mp-form-item label="Layout" field="mode">
-        <mp-radio-group v-model="mode" :options="modes" aria-label="Loading mode" variant="button" />
+        <mp-radio-group v-model="mode" :options="modes" aria-label="Loading mode" variant="enclosed" />
       </mp-form-item>
       <mp-form-item label="Size" field="size">
         <mp-radio-group
@@ -20,7 +20,7 @@ const types = ['circle', 'wave', 'cube', 'rect', 'disappear']
           :disabled="mode === 'line'"
           :options="sizes"
           aria-label="Loading size"
-          variant="button"
+          variant="enclosed"
         />
       </mp-form-item>
     </mp-form>

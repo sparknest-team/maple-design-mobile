@@ -28,7 +28,9 @@
       "name": "highlighter",
       "kind": "prop",
       "demos": [
-        "../review-fixture.vue"
+        "../review-fixture.vue",
+        "basic.vue",
+        "basic.en-US.vue"
       ]
     },
     {
@@ -38,6 +40,5 @@
     }
   ],
   "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": []
+  "slotDefaults": {}
 }

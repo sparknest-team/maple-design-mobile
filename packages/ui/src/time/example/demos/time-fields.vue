@@ -21,7 +21,7 @@ const times = ref(['09:30:17', '18:00:23'])
           { label: '分 / 时', value: 'minute-hour' },
           { label: '仅秒', value: 'second' },
         ]"
-        variant="button"
+        variant="enclosed"
         size="sm"
       />
     </mp-form-item>

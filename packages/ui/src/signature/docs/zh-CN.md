@@ -12,6 +12,16 @@
 ../example/demos/basic-usage.vue
 ```
 
+## 外观与状态
+
+### 外观配置对比
+
+选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。
+
+```demo
+../example/demos/appearance-lab.vue
+```
+
 ## 自定义与插槽
 
 ### 自定义样式
@@ -49,6 +59,7 @@ PNG 保留透明背景；JPEG 使用白色背景，因此白色笔迹在 JPEG �
 | 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
 | `stroke-style` | 画笔颜色 | _string_ | `currentColor` |
+| `status` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | `undefined` |
 | `line-width` | 画笔粗细 | _string \| number_ | `2` |
 | `data-url-type` | 生成图片的格式 | _'png' \| 'jpg'_ | `'png'` |
 
@@ -86,8 +97,17 @@ import { Signature, type SignatureProps, type SignatureInstance } from '@maple-d
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
 | `--mp-signature-background-color` | `var(--mp-color-fill-3)` | `background` |
+| `--mp-signature-border-color` | `transparent` | `border` |
 | `--mp-signature-border-radius` | `4px` | `border-radius` |
+| `--mp-signature-error-color` | `var(--mp-sys-color-status-danger)` | `border-color` |
 | `--mp-signature-height` | `200px` | `height` |
+| `--mp-signature-status-danger-color` | `var(--mp-sys-color-status-danger)` | `background`, `border-color` |
+| `--mp-signature-status-info-color` | `var(--mp-sys-color-status-info)` | `background`, `border-color` |
+| `--mp-signature-status-primary-color` | `var(--mp-sys-color-action-primary)` | `background`, `border-color` |
+| `--mp-signature-status-secondary-color` | `var(--mp-sys-color-content-secondary)` | `background`, `border-color` |
+| `--mp-signature-status-success-color` | `var(--mp-sys-color-status-success)` | `background`, `border-color` |
+| `--mp-signature-status-tertiary-color` | `var(--mp-sys-color-content-tertiary)` | `background`, `border-color` |
+| `--mp-signature-status-warning-color` | `var(--mp-sys-color-status-warning)` | `background`, `border-color` |
 | `--mp-signature-stroke-color` | `#333` | `color` |
 
 </div>

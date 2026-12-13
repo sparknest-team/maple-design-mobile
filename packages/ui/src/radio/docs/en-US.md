@@ -14,6 +14,14 @@ Single selection among multiple options.
 
 ## Appearance and states
 
+### Appearance configuration comparison
+
+Choose a dimension to compare all its values side by side while keeping other settings and content identical.
+
+```demo
+../example/demos/appearance-lab.en-US.vue
+```
+
 ### Disabled
 
 
@@ -66,9 +74,9 @@ Group inherits `disabled`, `readonly` and `error` from the form when omitted. An
 ../example/demos/en-US/group-state.vue
 ```
 
-### Button sizes
+### Segment sizes
 
-Both libraries support `variant="button"`. RadioGroup supports `xs / sm / md / lg / xl`; size changes button height, not circular icons. Unset size inherits the form/global setting and finally defaults to md. The group variant takes precedence over its children.
+Both libraries support `variant="capsule"`, `variant="enclosed"`, and `variant="outline"`. RadioGroup supports `xs / sm / md / lg / xl`; size scales segment height, font size, padding, and proportional minimum width, not circular icons. Unset size inherits the form/global setting and finally defaults to md. The group variant takes precedence over its children.
 
 ```demo
 ../example/demos/en-US/button-sizes.vue
@@ -180,7 +188,6 @@ Native `id`, `form`, `required`, constraints, aria/data attributes and keyboard 
 
 Once / Capture / Passive native listener modifiers stay on the input rather than firing from interactive slot children. Native preventDefault can veto Enter / Space activation and RadioGroup arrow navigation; canceled Space leaves no delayed release action. Checked, disabled, input type and group Tab navigation remain component-managed.
 
-
 ## Native attributes and appearance
 
 | Component | Prop | Description | Type | Default |
@@ -197,7 +204,9 @@ Once / Capture / Passive native listener modifiers stay on the input rather than
 | model-value (v-model) | Controlled value | string \| number \| boolean \| null | undefined |
 | default-value | Initial uncontrolled value | string \| number \| boolean \| null | null |
 | value | Option `value` | `string\|number\|boolean` | `true` |
-| variant | Radio variant | `'radio'\|'button'` | `'radio'` |
+| variant | Radio variant | `'default'\|'capsule'\|'enclosed'\|'outline'` | `'default'` |
+| size | Segment control size; inherits group or form when omitted | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | undefined |
+| status | Semantic status color; inherits group when omitted | `SemanticStatus` | undefined |
 | disabled | Disabled state; inherits from the form/group when omitted | boolean | undefined |
 | readonly | Readonly state; inherits from the form/group when omitted | boolean | undefined |
 | error | Error state; inherits from the form/group when omitted | boolean | undefined |
@@ -227,10 +236,12 @@ During an explicit options request both group roots announce aria-busy and emit 
 | --------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | -------------- |
 | model-value (v-model) | Controlled value | string \| number \| boolean \| null | undefined |
 | default-value | Initial uncontrolled value | string \| number \| boolean \| null | null |
-| variant | Radio-group variant | `'radio'\|'button'` | `'radio'` |
+| variant | Radio-group variant | `'default'\|'capsule'\|'enclosed'\|'outline'` | `'default'` |
 | size | Radio-group size | `'xs'\|'sm'\|'md'\|'lg'\|'xl'` | `-` |
+| status | Semantic status color for checked items | `SemanticStatus` | undefined |
 | options | Options; replaces default slot when supplied | Array<string \| number \| boolean \| RadioOption \| Record<string, unknown>> / `(query, { signal }) => Array / Promise` | `undefined` |
 | orientation | Horizontal/vertical arrangement of radio-group options, default horizontal; not text reading direction | `'horizontal'\|'vertical'` | `'horizontal'` |
+| block | Whether to stretch to the parent width; equal-width items in horizontal segmented variants | boolean | false |
 | disabled | Disabled state; inherits from the form/group when omitted | boolean | undefined |
 | readonly | Readonly state; inherits from the form/group when omitted | boolean | undefined |
 | error | Error state; inherits from the form/group when omitted | boolean | undefined |
@@ -347,6 +358,30 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-radio-label-gap` | `0` | `margin-inline-start` |
 | `--mp-radio-label-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-radio-label-text-color-disabled` | `var(--mp-sys-color-content-disabled)` | `color` |
+| `--mp-radio-status-danger-bg-color` | `var(--mp-radio-status-danger-color)` | `background` |
+| `--mp-radio-status-danger-color` | `var(--mp-sys-color-status-danger)` | `background`, `color` |
+| `--mp-radio-status-danger-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-radio-status-default-bg-color` | `var(--mp-radio-status-default-color)` | `background` |
+| `--mp-radio-status-default-color` | `var(--mp-color-black)`<br>`rgb(var(--mp-gray-9))` (`:root[maple-theme='dark']`) | `background`, `color` |
+| `--mp-radio-status-default-text-color` | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | `color` |
+| `--mp-radio-status-info-bg-color` | `var(--mp-radio-status-info-color)` | `background` |
+| `--mp-radio-status-info-color` | `var(--mp-sys-color-status-info)` | `background`, `color` |
+| `--mp-radio-status-info-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-radio-status-primary-bg-color` | `var(--mp-radio-status-primary-color)` | `background` |
+| `--mp-radio-status-primary-color` | `var(--mp-sys-color-action-primary)` | `background`, `color` |
+| `--mp-radio-status-primary-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-radio-status-secondary-bg-color` | `var(--mp-radio-status-secondary-color)` | `background` |
+| `--mp-radio-status-secondary-color` | `rgb(var(--mp-gray-7))`<br>`rgb(var(--mp-gray-4))` (`:root[maple-theme='dark']`) | `background`, `color` |
+| `--mp-radio-status-secondary-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-radio-status-success-bg-color` | `var(--mp-radio-status-success-color)` | `background` |
+| `--mp-radio-status-success-color` | `var(--mp-sys-color-status-success)` | `background`, `color` |
+| `--mp-radio-status-success-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-radio-status-tertiary-bg-color` | `var(--mp-radio-status-tertiary-color)` | `background` |
+| `--mp-radio-status-tertiary-color` | `rgb(var(--mp-gray-6))`<br>`rgb(var(--mp-gray-2))` (`:root[maple-theme='dark']`) | `background`, `color` |
+| `--mp-radio-status-tertiary-text-color` | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-primary)` (`:root[maple-theme='dark']`) | `color` |
+| `--mp-radio-status-warning-bg-color` | `var(--mp-radio-status-warning-color)` | `background` |
+| `--mp-radio-status-warning-color` | `var(--mp-sys-color-status-warning)` | `background`, `color` |
+| `--mp-radio-status-warning-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
 
 </div>
 

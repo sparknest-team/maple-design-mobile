@@ -40,7 +40,7 @@ const demoComparedOptions = demoComputed(
             { label: 'lg', value: 'lg' },
             { label: 'xl', value: 'xl' },
           ]"
-          variant="button"
+          variant="enclosed"
           size="sm"
         />
       </mp-form-item>

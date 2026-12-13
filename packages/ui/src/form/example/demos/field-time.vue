@@ -18,7 +18,7 @@ const model = ref({
         v-model="editMode"
         aria-label="字段展示方式"
         :options="presentations"
-        variant="button"
+        variant="enclosed"
         size="sm"
       />
     </mp-form-item>

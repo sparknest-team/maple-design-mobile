@@ -27,7 +27,7 @@
     a,
     &__content:is(button) {
       display: inline-block;
-      margin: calc(0 - var(~'--mp-breadcrumb-padding-text-horizontal'));
+      margin: 0 calc(0px - var(~'--mp-breadcrumb-padding-text-horizontal'));
       padding: 0 var(~'--mp-breadcrumb-padding-text-horizontal');
       border: 0;
       font: inherit;
@@ -88,6 +88,10 @@
     &--split-dropdown {
       display: inline-flex;
       align-items: center;
+
+      > a {
+        margin-inline-end: 0;
+      }
     }
 
     &__dropdown-trigger {
@@ -95,6 +99,7 @@
       align-items: center;
       justify-content: center;
       border: 0;
+      margin-inline-end: calc(0px - var(~'--mp-breadcrumb-padding-text-horizontal'));
       padding: 0 var(~'--mp-breadcrumb-padding-text-horizontal');
       color: inherit;
       font: inherit;

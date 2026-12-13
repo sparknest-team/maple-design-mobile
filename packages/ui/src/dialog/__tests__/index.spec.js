@@ -91,11 +91,16 @@ test.each(['open', 'confirm', 'alert', 'info', 'success', 'warning', 'error'])(
   },
 )
 
-test('semantic methods apply their type', async () => {
-  for (const type of ['info', 'success', 'warning', 'error']) {
-    const result = Dialog[type]('message')
+test('semantic methods apply their status (with .error mapping to status=danger)', async () => {
+  for (const [method, status] of [
+    ['info', 'info'],
+    ['success', 'success'],
+    ['warning', 'warning'],
+    ['error', 'danger'],
+  ]) {
+    const result = Dialog[method]('message')
     await nextTick()
-    expect(document.querySelector(`.mp-dialog--type-${type}`)).toBeTruthy()
+    expect(document.querySelector(`.mp-dialog--status-${status}`)).toBeTruthy()
     result.close()
     await finishServiceTransitions()
   }

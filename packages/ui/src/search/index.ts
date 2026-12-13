@@ -1,11 +1,11 @@
 import type { WithNativeFieldAttributes } from '../input/native-attrs'
 import { withInstall } from '../utils/components'
-import { searchProps } from './props'
+import { searchProps, searchShapes } from './props'
 import SearchSource from './Search.vue'
 
 const Search = withInstall(SearchSource as WithNativeFieldAttributes<typeof SearchSource>)
 
-export { Search, searchProps }
+export { Search, searchProps, searchShapes }
 export type { SearchEditMode, SearchActionType, SearchField, SearchProps, SearchShape } from './props'
 export type { SearchResult } from './result'
 

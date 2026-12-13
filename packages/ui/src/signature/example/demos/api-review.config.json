@@ -8,6 +8,24 @@
       "kind": "string"
     },
     {
+      "name": "status",
+      "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "default",
+        "primary",
+        "secondary",
+        "tertiary",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "initial": "default"
+    },
+    {
       "name": "line-width",
       "description": "画笔粗细",
       "type": "string | number",
@@ -38,7 +56,9 @@
       "kind": "method",
       "demos": [
         "basic-usage.vue",
-        "custom-style.vue"
+        "custom-style.vue",
+        "session-lifecycle.en-US.vue",
+        "session-lifecycle.vue"
       ]
     },
     {
@@ -51,9 +71,5 @@
     }
   ],
   "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": [
-    "reset",
-    "confirm"
-  ]
+  "slotDefaults": {}
 }

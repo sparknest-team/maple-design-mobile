@@ -175,14 +175,10 @@ export interface MapleConfig {
   alias?: Record<string, string>
   lightTheme?: Record<string, string>
   darkTheme?: Record<string, string>
-  mapleLightTheme?: Record<string, string>
-  mapleDarkTheme?: Record<string, string>
-  alpsLightTheme?: Record<string, string>
   fireflyLightTheme?: Record<string, string>
-  alpsDarkTheme?: Record<string, string>
   fireflyDarkTheme?: Record<string, string>
-  defaultLightTheme?: 'lightTheme' | 'mapleLightTheme' | 'alpsLightTheme' | 'fireflyLightTheme'
-  defaultDarkTheme?: 'darkTheme' | 'mapleDarkTheme' | 'alpsDarkTheme' | 'fireflyDarkTheme'
+  defaultLightTheme?: 'lightTheme' | 'fireflyLightTheme'
+  defaultDarkTheme?: 'darkTheme' | 'fireflyDarkTheme'
   highlight?: { style: string }
   analysis?: { baidu: string }
   pc?: MapleConfigPc

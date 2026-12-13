@@ -166,13 +166,20 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-alert-border-width` | `1px` | `border` |
 | `--mp-alert-close-duration` | `var(--mp-sys-motion-duration-slow)` | `transition` |
 | `--mp-alert-close-margin-left` | `var(--mp-sys-space-4)` | `margin-inline-start` |
+| `--mp-alert-default-danger-bg` | `var(--mp-sys-color-status-danger)` | `background-color` |
+| `--mp-alert-default-default-bg` | `var(--mp-color-black)`<br>`rgb(var(--mp-gray-9))` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-alert-default-default-color` | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | `color` |
+| `--mp-alert-default-info-bg` | `var(--mp-sys-color-status-info)` | `background-color` |
+| `--mp-alert-default-solid-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-alert-default-success-bg` | `var(--mp-sys-color-status-success)` | `background-color` |
+| `--mp-alert-default-warning-bg` | `var(--mp-sys-color-status-warning)` | `background-color` |
 | `--mp-alert-font-size-content` | `var(--mp-sys-font-size-md)` | `font-size` |
-| `--mp-alert-font-size-title` | `var(--mp-sys-font-size-lg)` | `font-size` |
+| `--mp-alert-font-size-title` | `var(--mp-sys-font-size-lg)` | `font-size`, `min-height` |
 | `--mp-alert-font-weight-title` | `var(--mp-sys-font-weight-medium)` | `font-weight` |
 | `--mp-alert-icon-margin-right` | `var(--mp-sys-space-4)` | `margin-inline-end` |
 | `--mp-alert-icon-size` | `16px` | `font-size` |
 | `--mp-alert-line-height` | `1.5715` | `line-height` |
-| `--mp-alert-line-height-title` | `1.5` | `line-height` |
+| `--mp-alert-line-height-title` | `1.5` | `line-height`, `min-height` |
 | `--mp-alert-outline-danger-border` | `var(--mp-sys-color-status-danger)` | `border-color` |
 | `--mp-alert-outline-danger-content` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-outline-danger-icon` | `var(--mp-sys-color-status-danger)` | `color` |
@@ -202,13 +209,13 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-alert-standard-danger-content` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-standard-danger-icon` | `var(--mp-sys-color-status-danger)` | `color` |
 | `--mp-alert-standard-danger-title` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-alert-standard-default-bg` | `color-mix(in srgb, var(--mp-sys-color-surface-muted) 60%, var(--mp-sys-color-surface-default))` | `background-color` |
+| `--mp-alert-standard-default-bg` | `color-mix(in srgb, rgb(var(--mp-gray-2)) 60%, var(--mp-sys-color-surface-default))` | `background-color` |
 | `--mp-alert-standard-default-border` | `var(--mp-sys-color-border-default)` | `border-color` |
 | `--mp-alert-standard-default-content` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-standard-default-icon` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-standard-default-title` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-alert-standard-info-bg` | `color-mix(in srgb, rgb(var(--mp-blue-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
-| `--mp-alert-standard-info-border` | `rgb(var(--mp-blue-3))` | `border-color` |
+| `--mp-alert-standard-info-bg` | `color-mix(in srgb, rgb(var(--mp-info-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
+| `--mp-alert-standard-info-border` | `rgb(var(--mp-info-3))` | `border-color` |
 | `--mp-alert-standard-info-content` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-standard-info-icon` | `var(--mp-sys-color-status-info)` | `color` |
 | `--mp-alert-standard-info-title` | `var(--mp-sys-color-content-primary)` | `color` |
@@ -223,23 +230,23 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-alert-standard-warning-icon` | `var(--mp-sys-color-status-warning)` | `color` |
 | `--mp-alert-standard-warning-title` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-alert-title-margin-bottom` | `var(--mp-sys-space-2)` | `margin-top` |
-| `--mp-alert-tonal-danger-bg` | `color-mix(in srgb, rgb(var(--mp-danger-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
+| `--mp-alert-tonal-danger-bg` | `color-mix(in srgb, var(--mp-sys-color-status-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-danger) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-alert-tonal-danger-content` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-tonal-danger-icon` | `var(--mp-sys-color-status-danger)` | `color` |
 | `--mp-alert-tonal-danger-title` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-alert-tonal-default-bg` | `color-mix(in srgb, var(--mp-sys-color-surface-muted) 60%, var(--mp-sys-color-surface-default))` | `background-color` |
+| `--mp-alert-tonal-default-bg` | `color-mix(in srgb, var(--mp-sys-color-content-primary) 8%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 12%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-alert-tonal-default-content` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-tonal-default-icon` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-tonal-default-title` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-alert-tonal-info-bg` | `color-mix(in srgb, rgb(var(--mp-blue-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
+| `--mp-alert-tonal-info-bg` | `color-mix(in srgb, var(--mp-sys-color-status-info) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-info) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-alert-tonal-info-content` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-tonal-info-icon` | `var(--mp-sys-color-status-info)` | `color` |
 | `--mp-alert-tonal-info-title` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-alert-tonal-success-bg` | `color-mix(in srgb, rgb(var(--mp-success-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
+| `--mp-alert-tonal-success-bg` | `color-mix(in srgb, var(--mp-sys-color-status-success) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-success) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-alert-tonal-success-content` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-tonal-success-icon` | `var(--mp-sys-color-status-success)` | `color` |
 | `--mp-alert-tonal-success-title` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-alert-tonal-warning-bg` | `color-mix(in srgb, rgb(var(--mp-warning-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
+| `--mp-alert-tonal-warning-bg` | `color-mix(in srgb, var(--mp-sys-color-status-warning) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-warning) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-alert-tonal-warning-content` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-tonal-warning-icon` | `var(--mp-sys-color-status-warning)` | `color` |
 | `--mp-alert-tonal-warning-title` | `var(--mp-sys-color-content-primary)` | `color` |

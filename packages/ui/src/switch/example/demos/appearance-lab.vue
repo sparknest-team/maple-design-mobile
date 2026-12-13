@@ -1,11 +1,13 @@
 <script setup>
-import { reactive as __demoReactive, computed as demoComputed, ref as demoRef, ref } from 'vue'
+import { computed as demoComputed, reactive as __demoReactive, ref as demoRef, ref } from 'vue'
 
-const value = ref(false)
-const __demoAppearance = __demoReactive({ variant: 'circle', size: 'md' })
+const value = ref(true)
+const __demoAppearance = __demoReactive({ variant: 'default', shape: 'default', size: 'md', status: 'primary' })
 const demoCompareFields = [
-  { name: 'variant', values: ['circle', 'round', 'line', 'tonal'] },
+  { name: 'variant', values: ['default', 'outline', 'tonal', 'line'] },
+  { name: 'shape', values: ['default', 'rounded', 'pill'] },
   { name: 'size', values: ['sm', 'md', 'lg'] },
+  { name: 'status', values: ['default', 'primary', 'secondary', 'tertiary', 'info', 'success', 'warning', 'danger'] },
 ]
 const demoCompareAxis = demoRef('variant')
 const demoComparedOptions = demoComputed(
@@ -20,12 +22,25 @@ const demoComparedOptions = demoComputed(
           v-model="__demoAppearance['variant']"
           aria-label="variant"
           :options="[
-            { label: 'circle', value: 'circle' },
-            { label: 'round', value: 'round' },
-            { label: 'line', value: 'line' },
+            { label: 'default', value: 'default' },
+            { label: 'outline', value: 'outline' },
             { label: 'tonal', value: 'tonal' },
+            { label: 'line', value: 'line' },
           ]"
-          variant="button"
+          variant="enclosed"
+          size="sm"
+        />
+      </mp-form-item>
+      <mp-form-item layout="vertical" size="sm" label="shape">
+        <mp-radio-group
+          v-model="__demoAppearance['shape']"
+          aria-label="shape"
+          :options="[
+            { label: 'default', value: 'default' },
+            { label: 'rounded', value: 'rounded' },
+            { label: 'pill', value: 'pill' },
+          ]"
+          variant="enclosed"
           size="sm"
         />
       </mp-form-item>
@@ -38,21 +53,35 @@ const demoComparedOptions = demoComputed(
             { label: 'md', value: 'md' },
             { label: 'lg', value: 'lg' },
           ]"
-          variant="button"
+          variant="enclosed"
+          size="sm"
+        />
+      </mp-form-item>
+      <mp-form-item layout="vertical" size="sm" label="status">
+        <mp-radio-group
+          v-model="__demoAppearance['status']"
+          aria-label="status"
+          :options="[
+            { label: 'default', value: 'default' },
+            { label: 'primary', value: 'primary' },
+            { label: 'secondary', value: 'secondary' },
+            { label: 'tertiary', value: 'tertiary' },
+            { label: 'info', value: 'info' },
+            { label: 'success', value: 'success' },
+            { label: 'warning', value: 'warning' },
+            { label: 'danger', value: 'danger' },
+          ]"
+          variant="enclosed"
           size="sm"
         />
       </mp-form-item>
     </mp-form>
     <p class="demo-config-comparison-hint">
-      <span lang="zh-CN">选择一个对比维度；其他配置和内容保持一致。输入类示例共享同一个值，便于比较外观。</span
-      ><span lang="en-US"
-        >Compare one dimension while keeping the other settings and content identical. Input specimens share the same
-        value.</span
-      >
+      选择一个对比维度；其他配置和内容保持一致。输入类示例共享同一个值，便于比较外观。
     </p>
     <mp-radio-group
       v-model="demoCompareAxis"
-      aria-label="Compare configuration"
+      aria-label="对比配置"
       :options="demoCompareFields.map((field) => ({ label: field.name, value: field.name }))"
     />
     <div class="demo-config-comparison">
@@ -60,7 +89,11 @@ const demoComparedOptions = demoComputed(
         <p>
           <code>{{ demoCompareAxis }}={{ sample }}</code>
         </p>
-        <mp-switch v-model="value" v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"></mp-switch>
+        <mp-switch
+          v-model="value"
+          :aria-label="`${demoCompareAxis}=${sample}`"
+          v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
+        />
       </section>
     </div>
   </mp-space>
@@ -79,9 +112,5 @@ const demoComparedOptions = demoComputed(
 }
 .demo-config-comparison p {
   margin: 0 0 8px;
-}
-html:not([lang='en-US']) .demo-config-comparison-hint > [lang='en-US'],
-html[lang='en-US'] .demo-config-comparison-hint > [lang='zh-CN'] {
-  display: none;
 }
 </style>

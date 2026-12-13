@@ -81,6 +81,7 @@ unmount-on-close=true 时关闭途中保留内容，完成回调后卸载；关�
 ```
 
 Maple 字段编辑弹层默认从标题空白处下拉取消草稿；异步确认 pending 时禁用手势。ActionSheet 可以显式设置 swipe-to-close / swipe-threshold，默认标题已标记；自定义 title 插槽需自行标记拖动区域。
+
 ## 异步关闭拦截
 
 关闭原因包括 `overlay`、`escape`、`route`、`swipe`、`close`、`api`、`model`。默认插槽提供 `{ close, pending }`，关闭按钮应调用 `close('close', event)`；实例 `close()` 使用 `api`，`requestClose(reason, event)` 可指定原因并返回 `Promise<boolean>`。外部将 `open` 设为 `false` 使用 `model`，拒绝后会发送 `update:open(true)`，受控父组件应正常接收该事件。只有启用对应关闭能力的入口会发起请求。

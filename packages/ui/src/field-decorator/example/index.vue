@@ -1,5 +1,7 @@
 <script setup>
 import { demoEnglish } from '@maple-design/cli-vue/demo-language'
+import OrganizedAppearanceLab from './demos/appearance-lab.vue'
+import OrganizedAppearanceLabEnglish from './demos/appearance-lab.en-US.vue'
 import ControlSizes from './demos/control-sizes.vue'
 import ControlSizesEnglish from './demos/control-sizes.en-US.vue'
 import SharedLoadingDemo from './demos/loading.vue'
@@ -14,6 +16,18 @@ import SharedLoadingDemoEnglish from './demos/loading.en-US.vue'
   <section data-demo="control-sizes">
     <h3>Form controls / 表单控件尺寸对照</h3>
     <component :is="demoEnglish ? ControlSizesEnglish : ControlSizes" />
+  </section>
+
+  <h2 class="mobile-demo-group-heading" data-demo-group="appearance-and-states">
+    <span lang="zh-CN">外观与状态</span>
+    <span lang="en-US">Appearance and states</span>
+  </h2>
+
+  <section data-demo="appearance-lab">
+    <h3 class="mobile-demo-case-heading">
+      <span lang="zh-CN">外观配置对比</span><span lang="en-US">Appearance configuration comparison</span>
+    </h3>
+    <component :is="demoEnglish ? OrganizedAppearanceLabEnglish : OrganizedAppearanceLab" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="loading-and-waiting">

@@ -30,4 +30,6 @@ export type { ChoiceFieldNames } from './choice-options'
 
 export type { CheckboxGroupMethods } from './use-checkbox-group-methods'
 
+export type { CheckboxVariant } from './variant'
+
 export type { CheckboxSlots, CheckboxGroupSlots } from './types'

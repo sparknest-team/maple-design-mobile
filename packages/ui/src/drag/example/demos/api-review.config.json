@@ -2,7 +2,7 @@
   "fields": [
     {
       "name": "axis",
-      "description": "拖拽方向，可选值 x, y, xy",
+      "description": "允许拖动的坐标轴，默认 xy；x 仅横向、y 仅纵向、xy 为双轴；不是展开侧别",
       "type": "'x' | 'y' | 'xy'",
       "defaultValue": "'xy'",
       "kind": "enum",
@@ -28,18 +28,17 @@
     },
     {
       "name": "disabled",
-      "description": "是否禁用",
+      "description": "仅禁用拖动，普通 click 仍通知；拖动中禁用会取消手势并保留当前位置",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
     },
     {
       "name": "boundary",
-      "description": "拖拽范围",
+      "description": "四个物理边界；替换或原地更新均自动夹取已拖动位置",
       "type": "{ top?: number | string, bottom?: number | string, left?: number | string, right?: number | string }",
       "defaultValue": "() => ({\n      top: 0,\n      bottom: 0,\n      left: 0,\n      right: 0,\n    })",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "z-index",
@@ -51,7 +50,7 @@
     {
       "name": "popup-container",
       "description": "拖拽元素挂载的位置",
-      "type": "TeleportProps['to'] | false",
+      "type": "PopupContainer",
       "defaultValue": "undefined",
       "kind": "json",
       "initial": "\"body\""
@@ -65,11 +64,17 @@
       "name": "boundary",
       "kind": "prop",
       "demos": [
+        "attraction.en-US.vue",
         "attraction.vue",
+        "basic-use.en-US.vue",
         "basic-use.vue",
+        "boundary.en-US.vue",
         "boundary.vue",
+        "direction.en-US.vue",
         "direction.vue",
+        "disabled.en-US.vue",
         "disabled.vue",
+        "reset.en-US.vue",
         "reset.vue"
       ]
     },
@@ -87,14 +92,11 @@
       "name": "reset",
       "kind": "method",
       "demos": [
+        "reset.en-US.vue",
         "reset.vue"
       ]
     }
   ],
   "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": [
-    "resize",
-    "reset"
-  ]
+  "slotDefaults": {}
 }

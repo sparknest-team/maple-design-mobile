@@ -44,9 +44,9 @@ const app = createApp({render:()=>h(ThemeProvider,{theme:themeVars.value},()=>h(
 ;[Collapse, Button, Cascader, Checkbox, DateField, DateRange, Form, Input, InputNumber, Radio, Select, Space, Switch, Textarea, TimeField, Upload, SafeArea, Popup].forEach(component => app.use(component))
 app.mount('#app')
 document.querySelector('.brand-form-options [aria-expanded]').click()
-const setTheme=(brand, mode='light')=>{themeVars.value=Themes[brand][mode];document.getElementById('brand-name').textContent=brand==='alps'?'ALPS 乐道':'firefly 萤火虫'}
+const setTheme=(brand, mode='light')=>{themeVars.value=Themes[brand][mode];document.getElementById('brand-name').textContent='firefly 萤火虫'}
 SafeArea.setInsets({bottom:34})
-setTheme(new URLSearchParams(location.search).get('brand')||'alps', new URLSearchParams(location.search).get('mode')||'light')
+setTheme(new URLSearchParams(location.search).get('brand')||'firefly', new URLSearchParams(location.search).get('mode')||'light')
 window.brandTest={form,setTheme,nextTick,Themes,ThemeProvider}
 </script></body></html>`
 
@@ -83,7 +83,7 @@ after(async () => {
   await server?.close()
 })
 
-for (const brand of ['alps', 'firefly']) {
+for (const brand of ['firefly']) {
   test(
     `${brand}: source colors, complete form, validation, files, draft transactions and safe areas`,
     async (t) => {
@@ -131,10 +131,7 @@ for (const brand of ['alps', 'firefly']) {
       )
       assert.equal(samples.caret, m['--mp-field-caret-color'].value)
       assert.equal(samples.fieldRadius, m['--mp-field-border-radius'].value)
-      assert.equal(
-        samples.fieldBackground,
-        brand === 'alps' ? 'rgba(0, 0, 0, 0)' : m['--mp-field-variant-outline-background'].value,
-      )
+      assert.equal(samples.fieldBackground, m['--mp-field-variant-outline-background'].value)
       assert.equal(samples.checkboxRadius, m['--mp-checkbox-control-border-radius'].value)
       assert.equal(
         samples.switchColor,
@@ -194,7 +191,7 @@ for (const brand of ['alps', 'firefly']) {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false)
       await page.evaluate(() => {
         const { setTheme } = window.brandTest
-        setTheme('maple', 'dark')
+        setTheme('default', 'dark')
       })
       assert.equal(await page.locator('#app > .mp-theme-provider').getAttribute('data-mp-theme'), 'dark')
       assert.equal(await page.locator('html').getAttribute('maple-theme'), null)
@@ -230,7 +227,7 @@ function contrast(a, b) {
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05)
 }
 
-for (const brand of ['alps', 'firefly']) {
+for (const brand of ['firefly']) {
   for (const mode of ['light', 'dark']) {
     test(
       `${brand} ${mode}: four-edge controls, landscape portals, zero overrides and contrast`,
@@ -334,7 +331,7 @@ for (const brand of ['alps', 'firefly']) {
   }
 }
 
-for (const brand of ['alps', 'firefly']) {
+for (const brand of ['firefly']) {
   for (const mode of ['light', 'dark']) {
     test(
       `${brand} ${mode}: calendar and time drafts, disabled options, upload retry/cancel/limits`,
@@ -417,13 +414,7 @@ for (const brand of ['alps', 'firefly']) {
         const active = panel.locator('.mp-picker__option[aria-selected="true"] .mp-picker__text').first()
         assert.equal(
           await active.evaluate((el) => getComputedStyle(el).color),
-          mode === 'light'
-            ? brand === 'alps'
-              ? 'rgb(9, 12, 26)'
-              : 'rgb(23, 34, 75)'
-            : brand === 'alps'
-              ? 'rgb(241, 242, 246)'
-              : 'rgb(235, 238, 255)',
+          mode === 'light' ? 'rgb(23, 34, 75)' : 'rgb(235, 238, 255)',
         )
         await panel.getByRole('button', { name: '确认', exact: true }).click()
         await page.waitForFunction(() => window.brandTest.form.value.model.time !== '10:30:00')
@@ -457,7 +448,7 @@ for (const brand of ['alps', 'firefly']) {
   }
 }
 
-for (const brand of ['alps', 'firefly']) {
+for (const brand of ['firefly']) {
   for (const mode of ['light', 'dark']) {
     test(
       `${brand} ${mode}: replacement, real video metadata and header swipe cancellation in the full form`,
@@ -566,7 +557,7 @@ for (const brand of ['alps', 'firefly']) {
   }
 }
 
-for (const brand of ['alps', 'firefly']) {
+for (const brand of ['firefly']) {
   for (const mode of ['light', 'dark']) {
     test(
       `${brand} ${mode}: zoned calendar, virtual months, line drafts and every async popup close source`,
@@ -693,7 +684,7 @@ for (const brand of ['alps', 'firefly']) {
   }
 }
 
-for (const brand of ['alps', 'firefly']) {
+for (const brand of ['firefly']) {
   for (const mode of ['light', 'dark']) {
     test(`${brand} ${mode}: datetime range DST and endpoint locks`, async (t) => {
       const page = await browser.newPage({
@@ -849,7 +840,7 @@ test('Duo presets update viewport, inset consumption and popup constraints toget
   const pageErrors = []
   page.on('pageerror', (error) => pageErrors.push(error.message))
   try {
-    await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/__brand-form?brand=alps`)
+    await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/__brand-form?brand=firefly`)
     const presets = [
       ['Duo 外屏竖屏', 'duo-outer-portrait', 382, 580, 618, 12, 72, 34],
       ['Duo 外屏横屏', 'duo-outer-landscape', 594, 368, 406, 72, 12, 21],

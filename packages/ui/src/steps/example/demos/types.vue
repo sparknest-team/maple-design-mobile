@@ -19,7 +19,7 @@ const types: StepsType[] = ['default', 'arrow', 'dot', 'navigation']
           { label: '2', value: 2 },
           { label: '3', value: 3 },
         ]"
-        variant="button"
+        variant="enclosed"
         size="sm"
       />
     </mp-form-item>

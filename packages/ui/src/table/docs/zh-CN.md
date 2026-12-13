@@ -36,6 +36,18 @@
 ../example/demos/fixed-column-and-header.vue
 ```
 
+### 表头吸顶
+
+```demo
+../example/demos/sticky-header.vue
+```
+
+### 分页吸底
+
+```demo
+../example/demos/sticky-pagination.vue
+```
+
 ### 千行虚拟滚动
 
 ```demo

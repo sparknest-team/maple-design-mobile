@@ -1,5 +1,5 @@
 import type { InjectionKey, Slots } from 'vue'
-import type { ComponentSize } from '../utils/constants'
+import type { ComponentSize, SemanticStatus } from '../utils/constants'
 import type { RadioNavigation } from './use-radio-navigation'
 import type { RadioVariant } from './variant'
 
@@ -8,6 +8,7 @@ export interface RadioGroupContext {
   value: string | number | boolean | null
   size: ComponentSize
   variant: RadioVariant
+  status?: SemanticStatus
   disabled: boolean
   readonly: boolean
   error: boolean

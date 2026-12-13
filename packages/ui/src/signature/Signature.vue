@@ -1,23 +1,37 @@
 <template>
-  <div ref="root" :class="n()">
+  <div
+    ref="root"
+    :class="
+      classes(
+        n(),
+        [mergedStatus, n(`--status-${mergedStatus}`)],
+        [mergedError, n('--error')],
+        [mergedDisabled, n('--disabled')],
+      )
+    "
+  >
     <canvas ref="canvas" width="0" height="0"></canvas>
   </div>
 </template>
 
 <script lang="ts">
-import { defineComponent, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref } from 'vue'
+import { computed, defineComponent, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref } from 'vue'
 import { getRect, getStyle, toNumber } from '@maple-design/shared-vue'
 import { onWindowResize, useEventListener } from '@maple-design/use-vue'
+import { useFormItem } from '../form/item-provide'
 import { createNamespace } from '../utils/components'
 import { props } from './props'
 
-const { name, n } = createNamespace('signature')
+const { name, n, classes } = createNamespace('signature')
 
 export default defineComponent({
   name,
   props,
   emits: ['start', 'signing', 'end'],
   setup(props, { emit }) {
+    const { mergedStatus, mergedError, mergedDisabled } = useFormItem({
+      status: computed(() => props.status),
+    })
     const root = ref<HTMLElement>()
     const canvas = ref<HTMLCanvasElement>()
     const canvasWidth = ref(0)
@@ -282,6 +296,10 @@ export default defineComponent({
       canvasWidth,
       canvasHeight,
       n,
+      classes,
+      mergedStatus,
+      mergedError,
+      mergedDisabled,
       confirm,
       reset,
     }

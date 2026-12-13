@@ -12,6 +12,14 @@ Used to rate things.
 
 ## Appearance and states
 
+### Appearance configuration comparison
+
+Choose a dimension to compare all its values side by side while keeping other settings and content identical.
+
+```demo
+../example/demos/appearance-lab.en-US.vue
+```
+
 ### Disabled And Readonly
 
 
@@ -134,6 +142,7 @@ Inside FormItem, when `for` matches Rate's `id`, the rating control uses the for
 | empty-value | Value emitted on clear. Defaults to 0 when omitted. | `number \| null \| (() => number \| null)` | `undefined` |
 | grading | Fixed five-face rating; overrides slots and icon props | boolean | false |
 | disabled | Disable interaction; inherits Form when omitted | boolean | undefined |
+| status | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | undefined |
 | readonly | Focusable but not editable; inherits Form when omitted | boolean | undefined |
 | aria-label | Accessible business label | string | undefined |
 | size | Icon dimension: number/numeric string in px, otherwise CSS length | number \| string | Style default |
@@ -212,6 +221,14 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-rate-min-height` | `0px` | `min-height` |
 | `--mp-rate-scale-duration` | `250ms` | `animation` |
 | `--mp-rate-size` | `24px` | `font-size` |
+| `--mp-rate-status-danger-color` | `var(--mp-sys-color-status-danger)` | `color` |
+| `--mp-rate-status-default-color` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-rate-status-info-color` | `var(--mp-sys-color-status-info)` | `color` |
+| `--mp-rate-status-primary-color` | `var(--mp-sys-color-action-primary)` | `color` |
+| `--mp-rate-status-secondary-color` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-rate-status-success-color` | `var(--mp-sys-color-status-success)` | `color` |
+| `--mp-rate-status-tertiary-color` | `var(--mp-sys-color-content-tertiary)` | `color` |
+| `--mp-rate-status-warning-color` | `var(--mp-sys-color-status-warning)` | `color` |
 | `--mp-rate-transition-duration` | `250ms` | `transition` |
 | `--mp-rate-transition-timing-function` | `ease` | `animation`, `transition` |
 

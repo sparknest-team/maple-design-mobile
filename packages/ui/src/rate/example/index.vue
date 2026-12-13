@@ -1,6 +1,8 @@
 <script setup>
 import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
+import OrganizedAppearanceLab from './demos/appearance-lab.vue'
+import OrganizedAppearanceLabEnglish from './demos/appearance-lab.en-US.vue'
 import BasicUsageDemo from './demos/basic-usage.vue'
 import CustomRatingIconSizeAndGapDemo from './demos/custom-rating-icon-size-and-gap.vue'
 import CustomRatingIconStyleDemo from './demos/custom-rating-icon-style.vue'
@@ -33,6 +35,13 @@ onThemeChange()
     <span lang="zh-CN">外观与状态</span>
     <span lang="en-US">Appearance and states</span>
   </h2>
+
+  <section data-demo="appearance-lab">
+    <h3 class="mobile-demo-case-heading">
+      <span lang="zh-CN">外观配置对比</span><span lang="en-US">Appearance configuration comparison</span>
+    </h3>
+    <component :is="english ? OrganizedAppearanceLabEnglish : OrganizedAppearanceLab" />
+  </section>
 
   <section data-demo="disabled-and-readonly">
     <app-type>{{ english ? 'Disabled And Readonly' : '禁用与只读' }}</app-type>

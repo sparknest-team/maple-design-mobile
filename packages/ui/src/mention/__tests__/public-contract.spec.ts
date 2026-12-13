@@ -87,3 +87,25 @@ test('API lists every declared Prop and all public notifications', () => {
   }
   expect(keys(section('Methods'))).toContain('refresh')
 })
+for (const type of ['input', 'textarea'] as const) {
+  test(`${type} forwards variant, size, status, error, and placeholder to the field decorator`, () => {
+    const owner = mount(Mention, {
+      props: {
+        type,
+        editMode: 'direct',
+        variant: 'standard',
+        size: 'lg',
+        status: 'warning',
+        error: true,
+        placeholder: 'Mention someone',
+      },
+    })
+    owners.push(owner)
+    const decorator = owner.get('.mp-field-decorator')
+    expect(decorator.classes()).toContain('mp-field-decorator--variant-standard')
+    expect(decorator.classes()).toContain('mp-field-decorator--size-lg')
+    expect(decorator.classes()).toContain('mp-field-decorator--status-warning')
+    expect(decorator.classes()).toContain('mp-field-decorator--error')
+    expect(owner.get(type).attributes('placeholder')).toBe('Mention someone')
+  })
+}

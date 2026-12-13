@@ -27,7 +27,7 @@ function handleChange(value) {
             :index="item"
             class="index-bar-example-anchor"
             :style="{
-              background: 'var(--mp-tag-status-primary-color)',
+              background: 'var(--mp-tag-status-primary-bg-color)',
               color: 'var(--mp-tag-status-primary-text-color)',
             }"
           >

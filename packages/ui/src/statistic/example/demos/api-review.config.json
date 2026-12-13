@@ -121,9 +121,14 @@
       "kind": "prop",
       "demos": [
         "basic-usage.vue",
+        "animation.en-US.vue",
         "animation.vue",
+        "basic-usage.en-US.vue",
+        "extra.en-US.vue",
         "extra.vue",
+        "prefix-suffix.en-US.vue",
         "prefix-suffix.vue",
+        "tabular-nums.en-US.vue",
         "tabular-nums.vue"
       ]
     },
@@ -137,11 +142,18 @@
       "kind": "slot",
       "demos": [
         "basic-usage.vue",
+        "animation.en-US.vue",
         "animation.vue",
+        "basic-usage.en-US.vue",
+        "countdown.en-US.vue",
         "countdown.vue",
+        "custom-value.en-US.vue",
         "custom-value.vue",
+        "extra.en-US.vue",
         "extra.vue",
+        "prefix-suffix.en-US.vue",
         "prefix-suffix.vue",
+        "tabular-nums.en-US.vue",
         "tabular-nums.vue"
       ]
     },
@@ -149,8 +161,11 @@
       "name": "prefix",
       "kind": "slot",
       "demos": [
+        "animation.en-US.vue",
         "animation.vue",
+        "extra.en-US.vue",
         "extra.vue",
+        "prefix-suffix.en-US.vue",
         "prefix-suffix.vue"
       ]
     },
@@ -158,9 +173,13 @@
       "name": "suffix",
       "kind": "slot",
       "demos": [
+        "animation.en-US.vue",
         "animation.vue",
+        "custom-value.en-US.vue",
         "custom-value.vue",
+        "prefix-suffix.en-US.vue",
         "prefix-suffix.vue",
+        "tabular-nums.en-US.vue",
         "tabular-nums.vue"
       ]
     },
@@ -169,6 +188,8 @@
       "kind": "slot",
       "demos": [
         "basic-usage.vue",
+        "basic-usage.en-US.vue",
+        "extra.en-US.vue",
         "extra.vue"
       ]
     }
@@ -184,6 +205,5 @@
     "prefix": false,
     "suffix": false,
     "extra": false
-  },
-  "methodNames": []
+  }
 }

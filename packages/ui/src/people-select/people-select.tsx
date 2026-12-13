@@ -22,7 +22,8 @@ export default defineComponent({
     const localValue = ref<PeopleSelectValue>(props.defaultValue)
     const value = computed(() => (props.modelValue !== undefined ? props.modelValue : localValue.value))
     const editor = inject(selectionEditorSurface, undefined)
-    const { mergedDisabled, mergedReadonly } = useFormItem({
+    const { mergedStatus, mergedDisabled, mergedReadonly } = useFormItem({
+      status: computed(() => props.status),
       disabled: computed(() => props.disabled),
       readonly: computed(() => props.readonly),
     })
@@ -68,6 +69,10 @@ export default defineComponent({
           searchDelay={props.searchDelay}
           disabled={mergedDisabled.value}
           readonly={mergedReadonly.value}
+          error={props.error}
+          size={props.size}
+          variant={props.variant}
+          status={mergedStatus.value}
           open={editor && !mergedDisabled.value && !mergedReadonly.value ? true : undefined}
           modelValue={value.value}
           options={options.value}

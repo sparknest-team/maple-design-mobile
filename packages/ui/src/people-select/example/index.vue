@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
+import OrganizedAppearanceLab from './demos/appearance-lab.vue'
+import OrganizedAppearanceLabEnglish from './demos/appearance-lab.en-US.vue'
 import EnPopupSearch from './demos/en-US/popup-search.vue'
 import InjectedServices from './demos/injected-services.vue'
 import Multiple from './demos/multiple.vue'
@@ -13,6 +15,18 @@ import PopupSearch from './demos/popup-search.vue'
   </h2>
 
   <section data-demo="multiple"><Multiple /></section>
+
+  <h2 class="mobile-demo-group-heading" data-demo-group="appearance-and-states">
+    <span lang="zh-CN">外观与状态</span>
+    <span lang="en-US">Appearance and states</span>
+  </h2>
+
+  <section data-demo="appearance-lab">
+    <h3 class="mobile-demo-case-heading">
+      <span lang="zh-CN">外观配置对比</span><span lang="en-US">Appearance configuration comparison</span>
+    </h3>
+    <component :is="english ? OrganizedAppearanceLabEnglish : OrganizedAppearanceLab" />
+  </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="async-data">
     <span lang="zh-CN">异步数据</span>

@@ -101,7 +101,7 @@ async function geometry(page) {
     }
   })
 }
-for (const brand of ['default', 'maple', 'alps', 'firefly']) {
+for (const brand of ['default', 'firefly']) {
   for (const mode of ['light', 'dark']) {
     test(`${brand}/${mode}: full month fits; small viewport keeps actions reachable`, async () => {
       const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' })
@@ -140,11 +140,11 @@ test('brand switching restores every computed token of default and Maple', async
           [...root].filter((k) => k.startsWith('--mp-')).map((k) => [k, root.getPropertyValue(k)]),
         )
       })
-    for (const old of ['default', 'maple']) {
+    for (const old of ['default']) {
       for (const mode of ['light', 'dark']) {
         await page.evaluate(([b, m]) => window.panelTest.setTheme(b, m), [old, mode])
         const baseline = await snapshot()
-        for (const brand of ['alps', 'firefly']) {
+        for (const brand of ['firefly']) {
           for (const next of ['light', 'dark']) {
             await page.evaluate(([b, m]) => window.panelTest.setTheme(b, m), [brand, next])
             await page.evaluate(([b, m]) => window.panelTest.setTheme(b, m), [old, mode])
@@ -203,7 +203,7 @@ test('independent demos mount, expose presets and preserve the second repeated i
   }
 })
 
-for (const brand of ['alps', 'firefly']) {
+for (const brand of ['firefly']) {
   for (const theme of ['light', 'dark']) {
     test(`${brand}/${theme}: opening either endpoint retains both summaries and edits the active endpoint`, async () => {
       const page = await browser.newPage({ viewport: { width: 430, height: 900 }, reducedMotion: 'reduce' })
@@ -344,7 +344,7 @@ for (const touch of [false, true]) {
   }
 }
 
-for (const brand of ['alps', 'firefly']) {
+for (const brand of ['firefly']) {
   for (const theme of ['light', 'dark']) {
     test(`${brand}/${theme}: scroll navigation updates the range viewport in both directions`, async () => {
       const page = await browser.newPage({ viewport: { width: 430, height: 900 }, reducedMotion: 'reduce' })
@@ -379,7 +379,7 @@ for (const brand of ['alps', 'firefly']) {
             await page.waitForFunction(() => window.panelTest.navigations.value.at(-1)?.[0]?.startsWith('2026-11-01'))
             await page.waitForTimeout(150)
             assert.ok((await scroller.evaluate((el) => el.scrollTop)) > top)
-            if (brand === 'alps' && theme === 'light' && surface === 'direct' && !showTime) {
+            if (brand === 'firefly' && theme === 'light' && surface === 'direct' && !showTime) {
               await scroller.evaluate((el, height) => {
                 el.scrollTop = Math.floor(el.scrollTop / height) * height
               }, monthHeight)
@@ -401,7 +401,7 @@ for (const brand of ['alps', 'firefly']) {
   }
 }
 
-for (const brand of ['default', 'maple', 'alps', 'firefly']) {
+for (const brand of ['default', 'firefly']) {
   for (const theme of ['light', 'dark']) {
     test(`${brand}/${theme}: compact week strip matches calendar cells`, async () => {
       const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' })

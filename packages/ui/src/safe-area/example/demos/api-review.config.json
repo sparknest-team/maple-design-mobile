@@ -1,0 +1,57 @@
+{
+  "fields": [
+    {
+      "name": "edges",
+      "description": "需要留白的物理边；[] 不补偿，不表示位置或展开方向",
+      "type": "SafeAreaEdge[] SafeAreaEdge: 'left' | 'right' | 'bottom' | 'top'",
+      "defaultValue": "() => [...safeAreaEdges]",
+      "kind": "scenario"
+    },
+    {
+      "name": "insets",
+      "description": "局部 CSS px 覆盖，0 有效，省略边继承",
+      "type": "SafeAreaInsets",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "consume",
+      "description": "对后代清除已消费的边",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
+      "name": "tag",
+      "description": "容器标签",
+      "type": "string",
+      "defaultValue": "'div'",
+      "kind": "string"
+    }
+  ],
+  "events": [],
+  "scenarios": [
+    {
+      "name": "edges",
+      "kind": "prop",
+      "demos": [
+        "basic.vue",
+        "affected-components.vue",
+        "app-form.en-US.vue",
+        "app-form.vue"
+      ]
+    },
+    {
+      "name": "insets",
+      "kind": "prop",
+      "demos": [
+        "basic.vue",
+        "affected-components.vue",
+        "app-form.en-US.vue",
+        "app-form.vue"
+      ]
+    }
+  ],
+  "slotNames": [],
+  "slotDefaults": {}
+}

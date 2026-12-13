@@ -146,6 +146,7 @@ Native methods: `focus(options?: FocusOptions)`, `blur()`, `select()`; `textarea
 | variant | `filled`, `outline`, or `standard` | `string` | `outline` |
 | size | `xs`, `sm`, `md`, `lg`, or `xl` | `ComponentSize`<br>`'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `md` |
 | error | Show the error state | `boolean` | `false` |
+| status | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | undefined |
 | max-length | Finite nonnegative length or `{ length, errorOnly? }`; 0 is unlimited; invalid values diagnose and fall back to no limit | `number \| object` | `0` |
 | show-word-limit | Show the character counter | `boolean` | `false` |
 | clearable | Show a persistent clear icon while editable and nonempty | `boolean` | `false` |
@@ -155,10 +156,6 @@ Native methods: `focus(options?: FocusOptions)`, `blur()`, `select()`; `textarea
 | autofocus | Focus automatically after mount | `boolean` | `false` |
 | enterkeyhint | Mobile enter-key hint | `string` | `-` |
 | hint | Use the placeholder as a floating hint | `boolean` | `false` |
-| line | Show the border or bottom separator | `boolean` | `true` |
-| text-color | Text color | `string` | `-` |
-| focus-color | Focus color | `string` | `-` |
-| blur-color | Blur color | `string` | `-` |
 | rows | Positive integer native rows, including numeric strings; invalid values diagnose and restore native default rows. Theme constraints still affect visual height | `string \| number` | Native default `2` |
 | resize | Allow vertical resizing; ignored while a valid automatic-height policy is active | `boolean` | `false` |
 | auto-size | Automatic height; row budgets must be positive and finite, with minRows no greater than maxRows. Invalid configurations diagnose and disable measurement | `boolean \| { minRows?: number; maxRows?: number }` | `false` |
