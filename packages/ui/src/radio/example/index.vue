@@ -1,6 +1,8 @@
 <script setup>
 import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
+import OrganizedAppearanceLab from './demos/appearance-lab.vue'
+import OrganizedAppearanceLabEnglish from './demos/appearance-lab.en-US.vue'
 import AsyncOptionsDemo from './demos/async-options.vue'
 import BasicUsageDemo from './demos/basic-usage.vue'
 import ButtonSizesDemo from './demos/button-sizes.vue'
@@ -53,6 +55,13 @@ onThemeChange()
     <span lang="en-US">Appearance and states</span>
   </h2>
 
+  <section data-demo="appearance-lab">
+    <h3 class="mobile-demo-case-heading">
+      <span lang="zh-CN">外观配置对比</span><span lang="en-US">Appearance configuration comparison</span>
+    </h3>
+    <component :is="english ? OrganizedAppearanceLabEnglish : OrganizedAppearanceLab" />
+  </section>
+
   <section data-demo="disabled">
     <app-type>{{ english ? 'Disabled' : '禁用' }}</app-type>
     <component :is="english ? DisabledDemoEn : DisabledDemo" />
@@ -86,7 +95,7 @@ onThemeChange()
   </section>
 
   <section data-demo="button-sizes">
-    <app-type>{{ english ? 'Button sizes' : '按钮尺寸' }}</app-type>
+    <app-type>{{ english ? 'Segment sizes' : '分段尺寸' }}</app-type>
     <EnglishButtonSizesDemo v-if="english" /><ButtonSizesDemo v-else />
   </section>
 

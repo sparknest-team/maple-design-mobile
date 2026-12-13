@@ -64,8 +64,7 @@
       "description": "进度颜色或渐变 stop 映射，优先于 status",
       "type": "string | Record<string, string>",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "track-color",
@@ -149,14 +148,16 @@
       "demos": [
         "basic-usage.vue",
         "advanced.vue",
-        "circle.vue",
-        "appearance-comparison.vue"
+        "appearance-comparison.en-US.vue",
+        "appearance-comparison.vue",
+        "circle.vue"
       ]
     },
     {
       "name": "default",
       "kind": "slot",
       "demos": [
+        "appearance-comparison.en-US.vue",
         "appearance-comparison.vue"
       ]
     }
@@ -166,6 +167,5 @@
   ],
   "slotDefaults": {
     "text": false
-  },
-  "methodNames": []
+  }
 }

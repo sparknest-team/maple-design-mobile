@@ -5,7 +5,7 @@ function createAlert() {
   Dialog.alert({
     title: '兰亭序',
     message: '兰亭临帖 行书如行云流水',
-    type: 'info',
+    status: 'info',
   })
 }
 </script>

@@ -131,7 +131,7 @@ const cls = computed(() => {
     [props.checkable, n('--checkable')],
     [computedChecked.value, n('--checked')],
     [props.nowrap, n('--nowrap')],
-    [props.round, n('--round')],
+    [props.shape !== 'default', n(`--shape-${props.shape}`)],
     [isCustomColor.value, n('--custom-color')],
   )
 })
@@ -143,6 +143,21 @@ const style = computed(() => {
         color: props.textColor || props.color,
         borderColor: props.color,
         backgroundColor: 'transparent',
+      } as CSSProperties
+    }
+    if (props.variant === 'text') {
+      return {
+        color: props.textColor || props.color,
+        borderColor: 'transparent',
+        backgroundColor: 'transparent',
+      } as CSSProperties
+    }
+    if (props.variant === 'tonal' || props.variant === 'standard') {
+      return {
+        background: `color-mix(in srgb, ${props.color} 16%, transparent)`,
+        color: props.textColor || props.color,
+        borderColor:
+          props.variant === 'standard' ? `color-mix(in srgb, ${props.color} 40%, transparent)` : 'transparent',
       } as CSSProperties
     }
     return {

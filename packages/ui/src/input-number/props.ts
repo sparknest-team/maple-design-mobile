@@ -71,6 +71,8 @@ export const inputNumberProps = {
   placeholder: inputProps.placeholder,
   /** 五档尺寸，未设置时继承。 */
   size: inputProps.size,
+  /** 语义状态，未设置时继承 Group / FormItem / Form。 */
+  status: inputProps.status,
   /** 字段外观，未设置时继承 Group，默认 outline。 */
   variant: inputProps.variant,
   /** 浮动提示，未设置时继承 Group 和 FieldDecorator 默认值。 */

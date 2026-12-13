@@ -58,7 +58,7 @@ module.exports = {
 ```js
 import { Themes } from '@maple-design/ui-vue'
 
-const viewportTheme = Themes.toViewport(Themes.maple.dark)
+const viewportTheme = Themes.toViewport(Themes.default.dark)
 ```
 
 也可以对转换规则进行更改
@@ -66,7 +66,7 @@ const viewportTheme = Themes.toViewport(Themes.maple.dark)
 ```js
 import { Themes } from '@maple-design/ui-vue'
 
-const viewportTheme = Themes.toViewport(Themes.maple.dark, {
+const viewportTheme = Themes.toViewport(Themes.default.dark, {
   // 默认值为 375
   viewportWidth: 750,
   // 默认值为 'vmin'
@@ -83,7 +83,7 @@ const viewportTheme = Themes.toViewport(Themes.maple.dark, {
 ```js
 import { Themes } from '@maple-design/ui-vue'
 
-const remTheme = Themes.toRem(Themes.maple.dark)
+const remTheme = Themes.toRem(Themes.default.dark)
 ```
 
 也支持自定义
@@ -91,7 +91,7 @@ const remTheme = Themes.toRem(Themes.maple.dark)
 ```js
 import { Themes } from '@maple-design/ui-vue'
 
-const viewportTheme = Themes.toRem(Themes.maple.dark, {
+const viewportTheme = Themes.toRem(Themes.default.dark, {
   // 默认值为 16
   rootFontSize: 32,
   // 默认值为 6

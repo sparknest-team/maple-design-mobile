@@ -75,6 +75,9 @@
   &--active {
     color: var(--mp-nav-menu-active-color);
   }
+  &__option&--active {
+    background: var(--mp-sys-color-state-selected);
+  }
   &__overlay {
     align-items: flex-start;
     .mp-overlay__content {
@@ -140,6 +143,12 @@
   &__panel-leave-to {
     opacity: 0;
     transform: translateY(-8px);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .mp-nav-menu__item:not(:disabled):hover,
+  .mp-nav-menu__option:not(:disabled):not(.mp-nav-menu--active):hover {
+    background: var(--mp-sys-color-state-hover);
   }
 }
 @media (prefers-reduced-motion: reduce) {

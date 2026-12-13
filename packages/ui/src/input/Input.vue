@@ -49,18 +49,15 @@
         :value="composition.isComposing.value ? inputRef?.value : value"
         :variant="mergedVariant"
         :size="mergedSize"
+        :status="mergedStatus"
         :disabled="mergedDisabled || inputSession.pending.value"
         :readonly="mergedReadonly"
         :error="mergedError"
         :focused="focused"
         :placeholder="placeholder"
         :hint="mergedHint"
-        :line="line"
         :clearable="clearable"
         :composing="composition.isComposing.value"
-        :text-color="textColor"
-        :focus-color="focusColor"
-        :blur-color="blurColor"
         @clear="handleClear"
       >
         <template v-if="$slots.prefix" #prefix><slot name="prefix" /></template>
@@ -137,6 +134,7 @@ const inputId = computed(() => String(nativeAttrs.value.id ?? generatedId))
 const {
   group,
   mergedSize,
+  mergedStatus,
   mergedDisabled,
   mergedReadonly,
   mergedError: formError,

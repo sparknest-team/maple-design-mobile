@@ -19,14 +19,7 @@
       "description": "主题",
       "type": "string",
       "defaultValue": "undefined",
-      "kind": "enum",
-      "options": [
-        "github-light",
-        "github-dark",
-        "vitesse-light",
-        "vitesse-dark"
-      ],
-      "initial": "github-light"
+      "kind": "string"
     },
     {
       "name": "word-wrap",
@@ -46,6 +39,5 @@
   "events": [],
   "scenarios": [],
   "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": []
+  "slotDefaults": {}
 }

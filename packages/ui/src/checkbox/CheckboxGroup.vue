@@ -2,7 +2,16 @@
   <div
     v-bind="$attrs"
     :aria-describedby="describeError($attrs['aria-describedby'])"
-    :class="classes(n(), n(`--${resolvedOrientation}`))"
+    :class="
+      classes(
+        n(),
+        n(`--${resolvedOrientation}`),
+        [isButton, n(`--size-${mergedSize}`)],
+        [isSegment, n('--segment')],
+        [isButton, n(`--variant-${props.variant}`)],
+        [props.block, n('--block')],
+      )
+    "
     :aria-busy="source.loading.value || undefined"
     role="group"
     :aria-label="ariaLabel"
@@ -51,6 +60,9 @@ const { n, classes } = createNamespace('checkbox-group')
 const props = defineProps(checkboxGroupProps)
 const { errorId, describe: describeError } = useFormErrorDescription()
 const resolvedOrientation = computed(() => (props.orientation === 'vertical' ? 'vertical' : 'horizontal'))
+const isSegment = computed(() => props.variant === 'capsule' || props.variant === 'enclosed')
+const isOutline = computed(() => props.variant === 'outline')
+const isButton = computed(() => isSegment.value || isOutline.value)
 const slots = useSlots()
 defineSlots<CheckboxGroupSlots>()
 const emit = defineEmits<{
@@ -60,7 +72,7 @@ const emit = defineEmits<{
   'update:modelValue': [value: (string | number | boolean)[] | null]
   change: [value: (string | number | boolean)[] | null, event?: Event]
 }>()
-const { mergedDisabled, mergedReadonly, mergedError, eventHandlers } = useChoiceForm(props)
+const { mergedDisabled, mergedReadonly, mergedError, mergedSize, mergedStatus, eventHandlers } = useChoiceForm(props)
 const source = useOptionRequest(
   () => props.options,
   () => mergedDisabled.value || mergedReadonly.value || !!props.readPretty,
@@ -91,6 +103,9 @@ provide(
   reactive({
     registerChoice,
     computedValue,
+    size: mergedSize,
+    variant: computed(() => props.variant),
+    status: mergedStatus,
     disabled: mergedDisabled,
     readonly: mergedReadonly,
     error: mergedError,

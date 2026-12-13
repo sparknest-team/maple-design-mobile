@@ -2,6 +2,12 @@
 .mp-picker-field {
   width: 100%;
   min-width: 0;
+  &--text-reference {
+    > .mp-field-decorator__border,
+    > .mp-field-decorator__border-state {
+      display: none;
+    }
+  }
   &__controls {
     display: flex;
     align-items: center;

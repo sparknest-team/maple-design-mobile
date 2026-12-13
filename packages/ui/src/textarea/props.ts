@@ -32,6 +32,8 @@ export const textareaProps = {
   variant: inputProps.variant,
   /** 与 Input 保持一致的 size 契约。 */
   size: inputProps.size,
+  /** 与 Input 保持一致的 status 契约。 */
+  status: inputProps.status,
   /** 与 Input 保持一致的 error 契约。 */
   error: inputProps.error,
   /** 与 Input 保持一致的 maxLength 契约。 */
@@ -52,14 +54,6 @@ export const textareaProps = {
   enterkeyhint: inputProps.enterkeyhint,
   /** 与 Input 保持一致的 hint 契约。 */
   hint: inputProps.hint,
-  /** 与 Input 保持一致的 line 契约。 */
-  line: inputProps.line,
-  /** 与 Input 保持一致的 textColor 契约。 */
-  textColor: inputProps.textColor,
-  /** 与 Input 保持一致的 focusColor 契约。 */
-  focusColor: inputProps.focusColor,
-  /** 与 Input 保持一致的 blurColor 契约。 */
-  blurColor: inputProps.blurColor,
   /** 原生文本域行数。 */
   rows: { type: [String, Number], validator: isValidTextareaRows },
   /** 允许垂直调整高度；autoSize 开启时忽略。 */

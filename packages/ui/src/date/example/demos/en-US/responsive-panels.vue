@@ -16,7 +16,7 @@ const presentations = ['calendar', 'calendarPicker', 'picker'].map((value) => ({
         v-model="presentation"
         aria-label="Time presentation"
         :options="presentations"
-        variant="button"
+        variant="enclosed"
         size="sm"
       />
     </mp-form-item>

@@ -16,7 +16,7 @@
     },
     {
       "name": "count",
-      "description": "正有限数向下取整；非法值回退 5",
+      "description": "0 < count <= 1000；向下取整且至少 1；非法或超范围回退 5",
       "type": "number | string",
       "defaultValue": "5",
       "kind": "scalar"
@@ -36,6 +36,13 @@
       "kind": "boolean"
     },
     {
+      "name": "empty-value",
+      "description": "清空时写入的值，省略时返回 0",
+      "type": "number | null | (() => number | null)",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
       "name": "grading",
       "description": "固定五级表情评分，优先于插槽和图标",
       "type": "boolean",
@@ -48,6 +55,24 @@
       "type": "boolean",
       "defaultValue": "undefined",
       "kind": "boolean"
+    },
+    {
+      "name": "status",
+      "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "default",
+        "primary",
+        "secondary",
+        "tertiary",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "initial": "default"
     },
     {
       "name": "readonly",
@@ -82,8 +107,7 @@
       "description": "选中颜色，或按每个图标分值的递增阈值映射",
       "type": "string | Record<string, string>",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "empty-color",
@@ -106,42 +130,21 @@
       "description": "选中图标",
       "type": "string | Component",
       "defaultValue": "undefined",
-      "kind": "component",
-      "options": [
-        "Button",
-        "Input",
-        "Tag",
-        "Checkbox"
-      ],
-      "initial": "Input"
+      "kind": "scenario"
     },
     {
       "name": "half-icon",
       "description": "半选图标",
       "type": "string | Component",
       "defaultValue": "undefined",
-      "kind": "component",
-      "options": [
-        "Button",
-        "Input",
-        "Tag",
-        "Checkbox"
-      ],
-      "initial": "Input"
+      "kind": "scenario"
     },
     {
       "name": "empty-icon",
       "description": "未选中图标",
       "type": "string | Component",
       "defaultValue": "undefined",
-      "kind": "component",
-      "options": [
-        "Button",
-        "Input",
-        "Tag",
-        "Checkbox"
-      ],
-      "initial": "Input"
+      "kind": "scenario"
     },
     {
       "name": "ripple",
@@ -151,10 +154,24 @@
       "kind": "boolean"
     },
     {
+      "name": "empty-values",
+      "description": "判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/zh-CN/guide/empty-values/)",
+      "type": "readonly unknown[]",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "empty-text",
+      "description": "纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
       "name": "edit-mode",
       "type": "'direct' | 'popup'",
       "defaultValue": "undefined",
-      "description": "字段编辑方式，字段 > FormItem > Form 继承；默认 direct。",
+      "description": "编辑模式，未设置时继承 FormItem / Form。",
       "kind": "enum",
       "options": [
         "direct",
@@ -166,7 +183,7 @@
       "name": "read-pretty",
       "type": "boolean",
       "defaultValue": "undefined",
-      "description": "纯阅读展示；字段 > FormItem > Form 继承，显式 false 覆盖父级。",
+      "description": "源码公开属性 / Public source prop",
       "kind": "boolean"
     },
     {
@@ -174,7 +191,7 @@
       "type": "BeforeFieldCommit",
       "defaultValue": "undefined",
       "description": "源码公开属性 / Public source prop",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "open",
@@ -206,6 +223,11 @@
     "update:open"
   ],
   "scenarios": [
+    {
+      "name": "empty-value",
+      "kind": "prop",
+      "demos": []
+    },
     {
       "name": "color",
       "kind": "prop",
@@ -240,6 +262,11 @@
       ]
     },
     {
+      "name": "empty-values",
+      "kind": "prop",
+      "demos": []
+    },
+    {
       "name": "before-commit",
       "kind": "prop",
       "demos": []
@@ -251,13 +278,24 @@
         "sizes-and-symbols.en-US.vue",
         "sizes-and-symbols.vue"
       ]
+    },
+    {
+      "name": "read",
+      "kind": "slot",
+      "demos": [
+        "disabled-and-readonly.vue",
+        "keyboard.en-US.vue",
+        "keyboard.vue",
+        "state-lab.vue"
+      ]
     }
   ],
   "slotNames": [
-    "character"
+    "character",
+    "read"
   ],
   "slotDefaults": {
-    "character": false
-  },
-  "methodNames": []
+    "character": false,
+    "read": false
+  }
 }

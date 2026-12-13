@@ -57,8 +57,6 @@ Configure documentation Vite plugins and proxies in `docs/.vuepress/config.ts`. 
 | `themeKey`          | The key of the theme in local storage                                          | _string_                                                                                                                            | `MAPLE_THEME` |
 | `lightTheme`        | Default brand light document theme                                             | _Record<string, any>_                                                                                                               | `-`           |
 | `darkTheme`         | Default brand dark document theme                                              | _Record<string, any>_                                                                                                               | `-`           |
-| `mapleLightTheme`   | Maple brand light document theme                                               | _Record<string, any>_                                                                                                               | `-`           |
-| `mapleDarkTheme`    | Maple brand dark document theme                                                | _Record<string, any>_                                                                                                               | `-`           |
 | `pc`                | PC side document structure configuration                                       | _[MapleConfigPc](https://github.com/sparknest-team/maple-design-mobile/blob/main/packages/cli/src/node/config/maple.config.ts)_     | `-`           |
 | `mobile`            | Mobile document structure configuration                                        | _[MapleConfigMobile](https://github.com/sparknest-team/maple-design-mobile/blob/main/packages/cli/src/node/config/maple.config.ts)_ | `-`           |
 | `directives`        | Component library directive folder name                                        | _string[]_                                                                                                                          | `[]`          |
@@ -95,8 +93,6 @@ VuePress serves the Markdown pages and resolves components and styles from `src`
 Markdown supports standalone `<demo src="../example/demos/basic.vue"></demo>` tags (including self-closing tags) and `demo` fences. Each referenced Vue file renders in its own live card with a source toolbar. Tags inside code samples remain static. Editing a Vue demo updates both the rendered example and its source automatically. The mobile iframe opens the current VuePress page.
 
 Site component resolution follows the public export map directly to source modules, preventing circular barrel imports during documentation chunking. Authored function imports such as `import { Message } from '@maple-design/ui-vue'` retain automatic style injection. This is site-only resolution, not a change to published package entry points or a shared Cedar/Maple runtime.
-
-The standalone Playground still consumes a built component package: run `pnpm build:lib` at the repository root before `pnpm dev:play`. It reads the published entry/CSS and writes browser assets to its own `public` directory; it does not need documentation development stubs.
 
 ```shell
 # playground-ignore

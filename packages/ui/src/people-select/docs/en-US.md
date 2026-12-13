@@ -47,6 +47,16 @@ Single selection uses `string | null`. Set `multiple` for an ordered `string[]`;
 
 <demo src="../example/demos/en-US/multiple.vue"></demo>
 
+## Appearance and states
+
+### Appearance configuration comparison
+
+Choose a dimension to compare all its values side by side while keeping other settings and content identical.
+
+```demo
+../example/demos/appearance-lab.en-US.vue
+```
+
 ## Async data
 
 ### Load candidates through options
@@ -82,6 +92,8 @@ Type “Test” in the bottom popup to load 20 sample people. With the keyboard 
 | label | string | '' | Reactive display name when the candidate is absent. |
 | default-text | string | '-' | Default name text when person information is unavailable. |
 | placeholder | string | undefined | Placeholder for the editable field. |
+| size | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Control size; inherits FormItem / Form when omitted. |
+| variant | `'filled' \| 'outline' \| 'standard'` | `'outline'` | Visual variant; inherits InputGroup when omitted. |
 | name | string | undefined | Form name passed to the internal Select. |
 | show-avatar | boolean | true | Show the person avatar; retain the name if the image fails. |
 | show-phone | boolean | false | Show the phone button in person reading content; disabled without call. |
@@ -93,6 +105,8 @@ Type “Test” in the bottom popup to load 20 sample people. With the keyboard 
 | read-pretty | boolean | undefined | Common field reading state, inherited from the form when omitted; does not fetch function candidates. |
 | edit-mode | FieldEditMode<br>`'direct' \| 'popup'` | undefined | Field editing entry, inherited from FormItem / Form when omitted, otherwise direct. |
 | disabled | boolean | undefined | Inherited from the form when omitted; allows name reads but blocks opening, selection and clearing. |
+| status | `SemanticStatus` | undefined | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
+| error | boolean | false | Whether the field is in an error state; inherits FormItem when omitted. |
 | readonly | boolean | undefined | Inherited from the form when omitted; retains display reads and blocks editing. |
 | filterable | boolean | true | Show the candidate search input. |
 | filter-option | FilterOption | undefined | Local filtering policy; function candidates are not filtered again by default; arrays are filtered. |

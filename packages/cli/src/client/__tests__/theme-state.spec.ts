@@ -18,7 +18,7 @@ describe('documentation theme observers', () => {
     })
 
     expect(callback).toHaveBeenLastCalledWith('darkTheme')
-    for (const theme of ['lightTheme', 'mapleDarkTheme', 'mapleLightTheme'] as const) {
+    for (const theme of ['lightTheme', 'fireflyDarkTheme', 'fireflyLightTheme'] as const) {
       currentTheme.value = theme
       expect(callback).toHaveBeenLastCalledWith(theme)
     }

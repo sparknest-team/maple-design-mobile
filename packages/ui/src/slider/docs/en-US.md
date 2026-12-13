@@ -14,6 +14,16 @@ A horizontal slider follows the reading direction of its assigned slot in an ope
 ../example/demos/basic-usage.vue
 ```
 
+## Appearance and states
+
+### Appearance configuration comparison
+
+Choose a dimension to compare all its values side by side while keeping other settings and content identical.
+
+```demo
+../example/demos/appearance-lab.en-US.vue
+```
+
 ## Layout and arrangement
 
 ### Vertical
@@ -144,6 +154,7 @@ Steps align to a decimal grid anchored at min, retaining exact endpoints and ran
 | disabled | boolean | undefined | Disable interaction; inherited from the form when omitted. |
 | readonly | boolean | undefined | Readonly retains focus and tooltips while blocking value changes. |
 | error | boolean | undefined | Error appearance, inherited from the form when omitted. |
+| status | `SemanticStatus` | undefined | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | marks | Record<number, string> | undefined | Text marks at positions within the range. |
 | show-ticks | boolean | false | Display step ticks, capped at 1000. |
 | show-input | boolean | false | Show an accompanying InputNumber, or two in range mode. The slider’s aria-describedby also applies to the number inputs and is combined with form error descriptions. An explicit aria-description is forwarded to both the slider and number inputs. Browsers prioritize a resolvable aria-describedby, so the two descriptions are not necessarily combined. |
@@ -214,7 +225,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
-| `--mp-slider-active-color` | `var(--mp-sys-color-action-primary)` | `background`, `outline` |
+| `--mp-slider-active-color` | `var(--mp-sys-color-action-primary)` | `background` |
 | `--mp-slider-control-height` | `var(--mp-sys-control-height-md)` | `height`, `min-height`, `padding-bottom`, `padding-inline-end`, `width` |
 | `--mp-slider-disabled-color` | `var(--mp-sys-color-content-disabled)` | `background`, `border-color` |
 | `--mp-slider-error-color` | `var(--mp-sys-color-content-danger)` | `background`, `border-color` |
@@ -222,6 +233,14 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-slider-gap` | `var(--mp-sys-space-4)` | `bottom`, `gap`, `left`, `padding` |
 | `--mp-slider-input-width` | `80px` | `width` |
 | `--mp-slider-radius` | `var(--mp-sys-radius-md)` | `border-radius` |
+| `--mp-slider-status-danger-color` | `var(--mp-sys-color-status-danger)` | `background`, `border-color` |
+| `--mp-slider-status-default-color` | `var(--mp-sys-color-content-primary)` | `background`, `border-color` |
+| `--mp-slider-status-info-color` | `var(--mp-sys-color-status-info)` | `background`, `border-color` |
+| `--mp-slider-status-primary-color` | `var(--mp-sys-color-action-primary)` | `background`, `border-color` |
+| `--mp-slider-status-secondary-color` | `var(--mp-sys-color-content-secondary)` | `background`, `border-color` |
+| `--mp-slider-status-success-color` | `var(--mp-sys-color-status-success)` | `background`, `border-color` |
+| `--mp-slider-status-tertiary-color` | `var(--mp-sys-color-content-tertiary)` | `background`, `border-color` |
+| `--mp-slider-status-warning-color` | `var(--mp-sys-color-status-warning)` | `background`, `border-color` |
 | `--mp-slider-text-color` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-slider-thumb-border-color` | `var(--mp-sys-color-action-primary)` | `border` |
 | `--mp-slider-thumb-color` | `var(--mp-sys-color-surface-default)` | `background` |

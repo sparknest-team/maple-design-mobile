@@ -407,7 +407,6 @@ direct 日期字段默认使用日历面板，也可通过 `panel-type="picker"`
 | 参数 | 说明 | 类型 | 缺省说明 |
 | --- | --- | --- | --- |
 | `before-commit` | 显式字段保存守卫，使用 payload、done、context | `BeforeFieldCommit` | `undefined` |
-| `blur-color` | 失焦时的颜色 | `string` | 主题缺省 |
 | `clearable` | 允许清除；不会绕过禁用、只读或等待状态 | `boolean` | `true` |
 | `date-fields` | 按数组顺序显示日期滚轮列，例如 `['month', 'day']` 显示月、日。 | `readonly DatePickerField[]`<br>`DatePickerField: 'month' \| 'year' \| 'day'` | 由 `type` 决定 |
 | `date-picker-props` | 范围内部日历展示白名单，不覆盖根所有权 | `DateRangeCalendarOptions` | `{}` |
@@ -430,12 +429,11 @@ direct 日期字段默认使用日历面板，也可通过 `panel-type="picker"`
 | `empty-value` | 清空后写入的值，可用函数返回。省略时写入 `[]` | `(DateValue \| undefined)[] \| null \| (() => (DateValue \| undefined)[] \| null \| undefined)` | `undefined` |
 | `empty-values` | 空值识别列表，覆盖而不合并。[空值规则](/zh-CN/guide/empty-values/) | `readonly unknown[]` | 继承/组件族默认 |
 | `error` | 字段错误展示；未设时继承 | `boolean` | 继承，最终 false |
-| `focus-color` | 聚焦时的颜色 | `string` | 主题缺省 |
+| `status` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | `undefined` |
 | `format` | 显示与手输格式；函数只展示，无反向手输解析 | `string \| ((date: Date) => string)` | 按精度/时间配置 |
 | `hint` | 浮动占位提示；存在 Form 外置标签时不浮动 | `boolean` | `false` |
 | `input-editable` | 允许手输；不影响面板选择入口 | `boolean` | `true` |
 | `interactive-mode` | Maple 日历视口模式；不是字段编辑模式 | `page \| scroll \| line` | `page` |
-| `line` | 显示外壳边框或底线 | `boolean` | `true` |
 | `loading` | 手动加载反馈，不从事件返回值推导 | `boolean` | `false` |
 | `loading-mode` | 加载指示器样式。default 显示指示器，line 在底部显示进度线。 需要禁止编辑时单独设置。 | `default \| line` | default |
 | `max` | 包含上界，非法的已提供边界不会被静默忽略 | `DateValue` | `undefined` |
@@ -454,7 +452,6 @@ direct 日期字段默认使用日历面板，也可通过 `panel-type="picker"`
 | `show-now-button` | 显示“此刻”，将当前日期或时间暂存到正在编辑的一端 | `boolean` | `true` |
 | `show-time` | 启用时刻精度和时间选择，可见精度由格式决定 | `boolean` | `false` |
 | `size` | 五档尺寸；字段遵循表单继承 | `ComponentSize`<br>`'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | 继承，最终 md |
-| `text-color` | 内容文字颜色 | `string` | 主题缺省 |
 | `time-fields` | 开启 `show-time` 后，按数组顺序显示起止两端的详细时间滚轮列。 | `readonly TimePickerField[]`<br>`TimePickerField: 'hour' \| 'minute' \| 'second'` | 时、分、秒 |
 | `time-zone` | IANA 时区；无效时区不会回退成有效可选值 | `string` | 系统本地时区 |
 | `range-grouping` | 日期和日期时间范围分组。endpoint 按开始和结束分别编辑日期与时间。part 在同一日历依次选起止日期，在同一时间面板编辑两端。默认使用 `part`，日历视图在 `endpoint` 模式下显示起止切换栏，双组时间滚轮上方展示起止时间，操作滚轮可选择当前端。 | `endpoint \| part` | `part` |

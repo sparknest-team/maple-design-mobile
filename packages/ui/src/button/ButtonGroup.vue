@@ -6,6 +6,7 @@
         n(),
         n('$--box'),
         n(`--variant-${variant}`),
+        [shape !== 'default', n(`--shape-${shape}`)],
         [vertical, n('--vertical'), n('--horizontal')],
         [variant === 'default' && !disabled, formatElevation(elevation, 1)],
       )
@@ -38,6 +39,7 @@ const buttonGroupProvider: ButtonGroupProvider = {
   status: computed(() => props.status),
   size: computed(() => props.size ?? defaultSize.value),
   variant: computed(() => props.variant),
+  shape: computed(() => props.shape),
   color: computed(() => props.color),
   textColor: computed(() => props.textColor),
   disabled: computed(() => props.disabled),

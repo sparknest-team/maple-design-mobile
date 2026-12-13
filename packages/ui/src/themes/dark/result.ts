@@ -1,26 +1,2 @@
-export default {
-  '--mp-result-background': '#303030',
-  '--mp-result-title-color': '#ffffff',
-  '--mp-result-subtitle-color': '#aaaaaa',
-  '--mp-result-question-color': '#7f8e96',
-  '--mp-result-question-border-color': 'rgba(151,194,216,0.3)',
-  '--mp-result-empty-color': '#adadad',
-  '--mp-result-empty-border-color': 'rgba(232,229,229,0.3)',
-  '--mp-result-padding': '24px',
-  '--mp-result-border-radius': '3px',
-  '--mp-result-title-font-size': '32px',
-  '--mp-result-title-margin': '15px 0 0 0',
-  '--mp-result-image-size': '80px',
-  '--mp-result-title-font-weight': '500',
-  '--mp-result-subtitle-margin': '10px 0 0 0',
-  '--mp-result-subtitle-font-size': '14px',
-  '--mp-result-subtitle-line-height': '1.6',
-  '--mp-result-info-color': 'var(--mp-color-info)',
-  '--mp-result-info-border-color': 'rgba(0, 175, 239, 0.3)',
-  '--mp-result-success-color': 'var(--mp-color-success)',
-  '--mp-result-success-border-color': 'rgba(0, 196, 143, 0.3)',
-  '--mp-result-danger-color': 'var(--mp-color-danger)',
-  '--mp-result-danger-border-color': 'rgba(244, 67, 54, 0.3)',
-  '--mp-result-warning-color': 'var(--mp-color-warning)',
-  '--mp-result-warning-border-color': 'rgba(255, 159, 0, 0.3)',
-}
+// Inherit semantic surface, content, and status roles in every color mode.
+export default {}

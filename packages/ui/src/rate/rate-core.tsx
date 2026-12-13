@@ -75,7 +75,7 @@ export default defineComponent({
     const count = computed(() => (props.grading ? 5 : normalizeRateCount(props.count)))
     const value = computed(() => normalize((props.modelValue !== undefined ? props.modelValue : innerValue.value) ?? 0))
     const displayValue = computed(() => normalize(hoverValue.value || value.value))
-    const { mergedDisabled, mergedReadonly, mergedError, eventHandlers } = useRateForm(props)
+    const { mergedDisabled, mergedReadonly, mergedError, mergedStatus, eventHandlers } = useRateForm(props)
     const interactionDisabled = computed(() => mergedDisabled.value || mergedReadonly.value)
 
     watch(interactionDisabled, (disabled) => {
@@ -230,6 +230,7 @@ export default defineComponent({
             ref: root,
             class: classes(
               n(),
+              [mergedStatus.value, n(`--status-${mergedStatus.value}`)],
               [mergedReadonly.value, n('--readonly')],
               [mergedDisabled.value, n('--disabled')],
               [mergedError.value, n('--error')],

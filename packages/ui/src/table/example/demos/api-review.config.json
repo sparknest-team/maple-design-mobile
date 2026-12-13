@@ -1,21 +1,797 @@
 {
   "fields": [
     {
-      "name": "stripe",
+      "name": "columns",
+      "description": "表格的列描述信息",
+      "type": "TableColumnData[]",
+      "defaultValue": "() => []",
+      "kind": "scenario"
+    },
+    {
+      "name": "data",
+      "description": "表格的数据",
+      "type": "TableData[]",
+      "defaultValue": "() => []",
+      "kind": "scenario"
+    },
+    {
+      "name": "bordered",
+      "description": "是否显示边框",
+      "type": "boolean | TableBorder",
+      "defaultValue": "true",
+      "kind": "scenario"
+    },
+    {
+      "name": "hoverable",
+      "description": "是否显示选中效果",
       "type": "boolean",
-      "kind": "boolean",
-      "defaultValue": "false"
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
+      "name": "stripe",
+      "description": "是否开启斑马纹效果",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "size",
+      "description": "表格的大小",
+      "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+      "defaultValue": "'md'",
+      "kind": "enum",
+      "options": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "initial": "md"
+    },
+    {
+      "name": "table-layout",
+      "description": "表格布局算法，同 CSS table-layout。默认 fixed，列宽由计算决定不被内容撑开",
+      "type": "'fixed' | 'auto'",
+      "defaultValue": "'fixed'",
+      "kind": "enum",
+      "options": [
+        "fixed",
+        "auto"
+      ],
+      "initial": "fixed"
+    },
+    {
+      "name": "loading",
+      "description": "是否为加载中状态",
+      "type": "boolean|object",
+      "defaultValue": "false",
+      "kind": "scenario"
+    },
+    {
+      "name": "row-selection",
+      "description": "表格的行选择器配置",
+      "type": "TableRowSelection",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "expandable",
+      "description": "表格的展开行配置",
+      "type": "TableExpandable",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "height",
+      "description": "表格高度。设置后表头固定，表体滚动。数字单位为 px",
+      "type": "number | string",
+      "defaultValue": "undefined",
+      "kind": "scalar"
+    },
+    {
+      "name": "max-height",
+      "description": "表格最大高度。内容不足时收缩，超出后表体滚动。数字单位为 px",
+      "type": "number | string",
+      "defaultValue": "undefined",
+      "kind": "scalar"
+    },
+    {
+      "name": "fit",
+      "description": "剩余空间的分配方式（表格始终至少铺满父容器）。true：全给未设 width 的弹性列；false：按各列基础宽度比例放大分摊",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
+      "name": "pagination",
+      "description": "分页的属性配置",
+      "type": "boolean | TablePaginationConfig",
+      "defaultValue": "true",
+      "kind": "scenario"
+    },
+    {
+      "name": "indent-size",
+      "description": "树形表格的缩进距离",
+      "type": "number",
+      "defaultValue": "16",
+      "kind": "number"
+    },
+    {
+      "name": "row-key",
+      "description": "表格行 key 的取值字段",
+      "type": "string",
+      "defaultValue": "'key'",
+      "kind": "string"
     },
     {
       "name": "show-header",
+      "description": "是否显示表头",
       "type": "boolean",
-      "kind": "boolean",
-      "defaultValue": "true"
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
+      "name": "virtual-list-props",
+      "description": "传递虚拟列表属性，传入此参数以开启虚拟滚动 [VirtualListProps](#virtuallistprops)",
+      "type": "VirtualListProps",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "span-method",
+      "description": "单元格合并方法（索引从数据项开始计数）",
+      "type": "(data: {  record: TableData;  column: TableColumnData | TableOperationColumn;  rowIndex: number;  columnIndex: number;}) => { rowspan?: number; colspan?: number } | void",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "span-all",
+      "description": "是否让合并方法的索引包含所有",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "components",
+      "description": "配置操作列，详见 TableComponents",
+      "type": "TableComponents",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "row-number",
+      "description": "保留属性；当前不生成行号",
+      "type": "boolean | object",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "load-more",
+      "description": "数据懒加载函数，传入时开启懒加载功能",
+      "type": "(record: TableData, done: (children?: TableData[]) => void) => void",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "hide-expand-button-on-empty",
+      "description": "是否在子树为空时隐藏展开按钮",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "row-class",
+      "description": "表格行元素的类名。",
+      "type": "string| any[]| Record<string, any>| ((record: TableData, rowIndex: number) => any)",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "draggable",
+      "description": "表格拖拽排序的配置",
+      "type": "TableDraggable",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "column-resizable",
+      "description": "是否允许调整列宽（仅 table-layout: fixed 下渲染拖拽把手）",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "summary",
+      "description": "显示表尾总结行",
+      "type": "boolean| ((params: {    columns: TableColumnData[];    data: TableData[];  }) => TableData[])",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "summary-text",
+      "description": "总结行的首列文字",
+      "type": "string",
+      "defaultValue": "'Summary'",
+      "kind": "string"
+    },
+    {
+      "name": "summary-span-method",
+      "description": "总结行的单元格合并方法",
+      "type": "(data: {  record: TableData;  column: TableColumnData | TableOperationColumn;  rowIndex: number;  columnIndex: number;}) => { rowspan?: number; colspan?: number } | void",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "selected-keys",
+      "description": "已选择的行（受控模式）优先于 rowSelection",
+      "type": "(string | number)[]",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "default-selected-keys",
+      "description": "默认已选择的行（非受控模式）优先于 rowSelection",
+      "type": "(string | number)[]",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "expanded-keys",
+      "description": "显示的展开行、子树（受控模式）优先于 expandable",
+      "type": "(string | number)[]",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "default-expanded-keys",
+      "description": "默认显示的展开行、子树（非受控模式）优先于 expandable",
+      "type": "(string | number)[]",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "default-expand-all-rows",
+      "description": "是否默认展开所有的行",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "sticky-header",
+      "description": "表头相对页面/外层滚动容器吸顶；数字为距顶部偏移（px）",
+      "type": "boolean | number",
+      "defaultValue": "false",
+      "kind": "json",
+      "initial": "false"
+    },
+    {
+      "name": "sticky-pagination",
+      "description": "分页相对页面/外层滚动容器吸底；数字为距底部偏移（px）",
+      "type": "boolean | number",
+      "defaultValue": "false",
+      "kind": "json",
+      "initial": "false"
+    },
+    {
+      "name": "scrollbar",
+      "description": "是否开启虚拟滚动条",
+      "type": "boolean | ScrollbarProps",
+      "defaultValue": "false",
+      "kind": "scenario"
+    },
+    {
+      "name": "show-empty-tree",
+      "description": "是否展示空子树",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "extra-column",
+      "description": "在表格末尾插入扩展列（如设置按钮）；内容由插槽提供",
+      "type": "boolean | TableExtraColumnConfig",
+      "defaultValue": "false",
+      "kind": "scenario"
+    },
+    {
+      "name": "filter-icon-align-left",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "@zh 筛选图标是否左对齐\n@en Whether the filter icon is aligned to the left\n/",
+      "kind": "boolean"
     }
   ],
-  "events": [],
-  "scenarios": [],
-  "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": []
+  "events": [
+    "expand",
+    "expanded-change",
+    "select",
+    "select-all",
+    "selection-change",
+    "sorter-change",
+    "filter-change",
+    "page-change",
+    "page-size-change",
+    "change",
+    "update:columns",
+    "cell-mouse-enter",
+    "cell-mouse-leave",
+    "cell-click",
+    "row-click",
+    "header-click",
+    "column-resize",
+    "row-dblclick",
+    "cell-dblclick",
+    "row-contextmenu",
+    "cell-contextmenu",
+    "row-touchstart",
+    "row-touchend",
+    "row-touchcancel",
+    "update:expandedKeys"
+  ],
+  "scenarios": [
+    {
+      "name": "columns",
+      "kind": "prop",
+      "demos": [
+        "basic.vue",
+        "column-sizing.vue",
+        "columns-children.vue",
+        "empty-state.en-US.vue",
+        "empty-state.vue",
+        "fixed-column-and-header.en-US.vue",
+        "fixed-column-and-header.vue",
+        "loading.vue",
+        "order-summary.vue",
+        "paged-selection.vue",
+        "sort-pagination.vue",
+        "sticky-header.en-US.vue",
+        "sticky-header.vue",
+        "sticky-pagination.en-US.vue",
+        "sticky-pagination.vue",
+        "tabs-frozen.vue",
+        "virtual-details.vue",
+        "virtual-list-props.vue"
+      ]
+    },
+    {
+      "name": "data",
+      "kind": "prop",
+      "demos": [
+        "basic.vue",
+        "column-sizing.vue",
+        "columns-children.vue",
+        "empty-state.en-US.vue",
+        "empty-state.vue",
+        "fixed-column-and-header.en-US.vue",
+        "fixed-column-and-header.vue",
+        "loading.vue",
+        "order-summary.vue",
+        "paged-selection.vue",
+        "sort-pagination.vue",
+        "sticky-header.en-US.vue",
+        "sticky-header.vue",
+        "sticky-pagination.en-US.vue",
+        "sticky-pagination.vue",
+        "tabs-frozen.vue",
+        "virtual-details.vue",
+        "virtual-list-props.vue"
+      ]
+    },
+    {
+      "name": "bordered",
+      "kind": "prop",
+      "demos": [
+        "columns-children.vue"
+      ]
+    },
+    {
+      "name": "loading",
+      "kind": "prop",
+      "demos": [
+        "loading.vue"
+      ]
+    },
+    {
+      "name": "row-selection",
+      "kind": "prop",
+      "demos": [
+        "paged-selection.vue"
+      ]
+    },
+    {
+      "name": "expandable",
+      "kind": "prop",
+      "demos": [
+        "virtual-details.vue"
+      ]
+    },
+    {
+      "name": "pagination",
+      "kind": "prop",
+      "demos": [
+        "basic.vue",
+        "column-sizing.vue",
+        "empty-state.en-US.vue",
+        "empty-state.vue",
+        "fixed-column-and-header.en-US.vue",
+        "fixed-column-and-header.vue",
+        "loading.vue",
+        "order-summary.vue",
+        "paged-selection.vue",
+        "sort-pagination.vue",
+        "sticky-header.en-US.vue",
+        "sticky-header.vue",
+        "sticky-pagination.en-US.vue",
+        "sticky-pagination.vue",
+        "tabs-frozen.vue",
+        "virtual-details.vue",
+        "virtual-list-props.vue"
+      ]
+    },
+    {
+      "name": "virtual-list-props",
+      "kind": "prop",
+      "demos": [
+        "virtual-details.vue",
+        "virtual-list-props.vue"
+      ]
+    },
+    {
+      "name": "span-method",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "components",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "row-number",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "load-more",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "row-class",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "draggable",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "summary",
+      "kind": "prop",
+      "demos": [
+        "order-summary.vue"
+      ]
+    },
+    {
+      "name": "summary-span-method",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "selected-keys",
+      "kind": "prop",
+      "demos": [
+        "paged-selection.vue"
+      ]
+    },
+    {
+      "name": "default-selected-keys",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "expanded-keys",
+      "kind": "prop",
+      "demos": [
+        "virtual-details.vue"
+      ]
+    },
+    {
+      "name": "default-expanded-keys",
+      "kind": "prop",
+      "demos": [
+        "virtual-details.vue"
+      ]
+    },
+    {
+      "name": "scrollbar",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "extra-column",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "th",
+      "kind": "slot",
+      "demos": [
+        "column-sizing.vue",
+        "columns-children.vue",
+        "fixed-column-and-header.en-US.vue",
+        "fixed-column-and-header.vue",
+        "loading.vue",
+        "paged-selection.vue",
+        "sort-pagination.vue",
+        "sticky-header.en-US.vue",
+        "sticky-header.vue",
+        "sticky-pagination.en-US.vue",
+        "sticky-pagination.vue",
+        "tabs-frozen.vue",
+        "virtual-details.vue",
+        "virtual-list-props.vue"
+      ]
+    },
+    {
+      "name": "thead",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "empty",
+      "kind": "slot",
+      "demos": [
+        "empty-state.en-US.vue",
+        "empty-state.vue"
+      ]
+    },
+    {
+      "name": "summary-cell",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "pagination-right",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "pagination-left",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "td",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "tr",
+      "kind": "slot",
+      "demos": [
+        "columns-children.vue",
+        "empty-state.en-US.vue",
+        "fixed-column-and-header.en-US.vue",
+        "fixed-column-and-header.vue",
+        "order-summary.vue",
+        "paged-selection.vue",
+        "sticky-header.en-US.vue",
+        "sticky-header.vue",
+        "sticky-pagination.en-US.vue",
+        "sticky-pagination.vue",
+        "virtual-details.vue",
+        "virtual-list-props.vue"
+      ]
+    },
+    {
+      "name": "tbody",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "drag-handle-icon",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "footer",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "expand-row",
+      "kind": "slot",
+      "demos": [
+        "virtual-details.vue"
+      ]
+    },
+    {
+      "name": "expand-icon",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "columns",
+      "kind": "slot",
+      "demos": [
+        "basic.vue",
+        "column-sizing.vue",
+        "columns-children.vue",
+        "empty-state.en-US.vue",
+        "empty-state.vue",
+        "fixed-column-and-header.en-US.vue",
+        "fixed-column-and-header.vue",
+        "loading.vue",
+        "order-summary.vue",
+        "paged-selection.vue",
+        "sort-pagination.vue",
+        "sticky-header.en-US.vue",
+        "sticky-header.vue",
+        "sticky-pagination.en-US.vue",
+        "sticky-pagination.vue",
+        "tabs-frozen.vue",
+        "virtual-details.vue",
+        "virtual-list-props.vue"
+      ]
+    },
+    {
+      "name": "extra-column-header",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "extra-column-cell",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "header-cell-actions",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "filter-icon",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "filter-content",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "default",
+      "kind": "slot",
+      "demos": [
+        "paged-selection.vue",
+        "sort-pagination.vue",
+        "tabs-frozen.vue",
+        "virtual-details.vue"
+      ]
+    },
+    {
+      "name": "title",
+      "kind": "slot",
+      "demos": [
+        "basic.vue",
+        "column-sizing.vue",
+        "columns-children.vue",
+        "empty-state.en-US.vue",
+        "empty-state.vue",
+        "fixed-column-and-header.en-US.vue",
+        "fixed-column-and-header.vue",
+        "loading.vue",
+        "order-summary.vue",
+        "paged-selection.vue",
+        "sort-pagination.vue",
+        "sticky-header.en-US.vue",
+        "sticky-header.vue",
+        "sticky-pagination.en-US.vue",
+        "sticky-pagination.vue",
+        "tabs-frozen.vue",
+        "virtual-details.vue",
+        "virtual-list-props.vue"
+      ]
+    },
+    {
+      "name": "cell",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "select-all",
+      "kind": "method",
+      "demos": []
+    },
+    {
+      "name": "select",
+      "kind": "method",
+      "demos": [
+        "paged-selection.vue",
+        "tabs-frozen.vue"
+      ]
+    },
+    {
+      "name": "expand-all",
+      "kind": "method",
+      "demos": []
+    },
+    {
+      "name": "expand",
+      "kind": "method",
+      "demos": [
+        "virtual-details.vue"
+      ]
+    },
+    {
+      "name": "reset-filters",
+      "kind": "method",
+      "demos": []
+    },
+    {
+      "name": "clear-filters",
+      "kind": "method",
+      "demos": []
+    },
+    {
+      "name": "reset-sorters",
+      "kind": "method",
+      "demos": []
+    },
+    {
+      "name": "clear-sorters",
+      "kind": "method",
+      "demos": []
+    }
+  ],
+  "slotNames": [
+    "th",
+    "thead",
+    "empty",
+    "summary-cell",
+    "pagination-right",
+    "pagination-left",
+    "td",
+    "tr",
+    "tbody",
+    "drag-handle-icon",
+    "footer",
+    "expand-row",
+    "expand-icon",
+    "columns",
+    "extra-column-header",
+    "extra-column-cell",
+    "header-cell-actions",
+    "filter-icon",
+    "filter-content",
+    "title",
+    "cell"
+  ],
+  "slotDefaults": {
+    "th": false,
+    "thead": false,
+    "empty": false,
+    "summary-cell": false,
+    "pagination-right": false,
+    "pagination-left": false,
+    "td": false,
+    "tr": false,
+    "tbody": false,
+    "drag-handle-icon": false,
+    "footer": false,
+    "expand-row": false,
+    "expand-icon": false,
+    "columns": false,
+    "extra-column-header": false,
+    "extra-column-cell": false,
+    "header-cell-actions": false,
+    "filter-icon": false,
+    "filter-content": false,
+    "title": false,
+    "cell": false
+  }
 }

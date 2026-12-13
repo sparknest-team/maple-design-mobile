@@ -1,8 +1,8 @@
 <template>
   <div class="notice-bar-example">
     <mp-notice-bar text="This is a notification." />
-    <mp-notice-bar style="margin-top: 12px" type="info" text="Information" />
-    <mp-notice-bar style="margin-top: 12px" mode="closeable" text="Dismissible notification" />
+    <mp-notice-bar style="margin-top: 12px" status="info" text="Information" />
+    <mp-notice-bar style="margin-top: 12px" closable text="Dismissible notification" />
     <mp-notice-bar
       style="margin-top: 12px"
       scrollable

@@ -21,6 +21,36 @@
     > .mp-collapse-item--active:not(:first-child) {
       margin-top: var(~'--mp-collapse-item-margin-top');
     }
+
+    &:not(.mp-collapse--borderless) {
+      overflow: visible;
+      border: 0;
+      border-radius: 0;
+
+      > .mp-collapse-item {
+        overflow: hidden;
+        border: var(~'--mp-collapse-border-width') solid var(~'--mp-collapse-border-color');
+      }
+      > .mp-collapse-item:not(.mp-collapse-item--active) + .mp-collapse-item:not(.mp-collapse-item--active) {
+        margin-top: calc(-1 * var(~'--mp-collapse-border-width'));
+      }
+      > .mp-collapse-item:first-of-type,
+      > .mp-collapse-item--active,
+      > .mp-collapse-item--active + .mp-collapse-item {
+        border-top-left-radius: var(~'--mp-collapse-border-radius');
+        border-top-right-radius: var(~'--mp-collapse-border-radius');
+      }
+      > .mp-collapse-item:last-of-type,
+      > .mp-collapse-item--active,
+      > .mp-collapse-item:has(+ .mp-collapse-item--active) {
+        border-bottom-left-radius: var(~'--mp-collapse-border-radius');
+        border-bottom-right-radius: var(~'--mp-collapse-border-radius');
+      }
+      > .mp-collapse-item:focus-within {
+        position: relative;
+        z-index: 1;
+      }
+    }
   }
 }
 

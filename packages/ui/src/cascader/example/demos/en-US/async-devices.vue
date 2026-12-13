@@ -35,7 +35,7 @@ async function load() {
           { label: 'Direct', value: 'direct' },
           { label: 'Popup', value: 'popup' },
         ]"
-        variant="button"
+        variant="enclosed"
         size="sm"
       />
     </mp-form-item>

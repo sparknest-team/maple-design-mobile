@@ -18,9 +18,8 @@ const options = ['Cedar', 'Maple']
     <mp-auto-complete
       v-model="value"
       :options="options"
-      placeholder="Custom colors"
-      focus-color="#6750a4"
-      text-color="#386a20"
+      placeholder="Semantic status"
+      status="primary"
       enterkeyhint="search"
     >
       <template #prefix>@</template><template #suffix>.com</template>

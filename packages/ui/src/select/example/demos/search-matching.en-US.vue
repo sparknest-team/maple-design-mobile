@@ -17,7 +17,7 @@ const searchFields = computed<('label' | 'value')[]>(() => (mode.value === 'both
 <template>
   <mp-space direction="column" align="stretch" fill>
     <mp-form-item layout="vertical" size="sm" label="Match field">
-      <mp-radio-group v-model="mode" aria-label="Match field" :options="modes" variant="button" size="sm" />
+      <mp-radio-group v-model="mode" aria-label="Match field" :options="modes" variant="enclosed" size="sm" />
     </mp-form-item>
     <mp-space><mp-switch v-model="caseSensitive" /><span>Match case</span></mp-space>
     <mp-select

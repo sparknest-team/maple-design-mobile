@@ -13,7 +13,7 @@ const type = ref('info')
   <DemoApiReviewPanel v-slot="__apiReview" v-bind="defineReviewConfig(__apiReviewRawConfig)">
     <mp-space direction="column" align="stretch" size="lg">
       <mp-form-item layout="vertical" size="sm" label="type">
-        <mp-radio-group v-model="type" aria-label="type" :options="options" variant="button" size="sm" />
+        <mp-radio-group v-model="type" aria-label="type" :options="options" variant="enclosed" size="sm" />
       </mp-form-item>
       <mp-alert
         closable

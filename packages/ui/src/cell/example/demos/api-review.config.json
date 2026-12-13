@@ -5,15 +5,18 @@
       "description": "单元格标题，默认插槽优先",
       "type": "string",
       "defaultValue": "undefined",
-      "kind": "string",
-      "initial": "这是单元格"
+      "kind": "string"
     },
     {
       "name": "icon",
       "description": "已注册的左侧图标名称",
-      "type": "string",
+      "type": "pickProps(iconProps, 'name')",
       "defaultValue": "undefined",
-      "kind": "string"
+      "kind": "enum",
+      "options": [
+        "name"
+      ],
+      "initial": "name"
     },
     {
       "name": "description",
@@ -38,7 +41,7 @@
     },
     {
       "name": "icon-class",
-      "description": "图标额外类名",
+      "description": "左侧图标容器额外类名，对 icon 属性和插槽均生效",
       "type": "string",
       "defaultValue": "undefined",
       "kind": "string"
@@ -70,6 +73,20 @@
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
+    },
+    {
+      "name": "clickable",
+      "description": "是否启用主操作；未传时跟随 ripple",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "action-aria-label",
+      "description": "主操作的可访问名称",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
     }
   ],
   "events": [
@@ -85,14 +102,17 @@
       "name": "icon",
       "kind": "slot",
       "demos": [
-        "list.vue",
-        "content-comparison.vue"
+        "content-comparison.en-US.vue",
+        "content-comparison.vue",
+        "list.en-US.vue",
+        "list.vue"
       ]
     },
     {
       "name": "description",
       "kind": "slot",
       "demos": [
+        "content-comparison.en-US.vue",
         "content-comparison.vue"
       ]
     },
@@ -100,8 +120,10 @@
       "name": "extra",
       "kind": "slot",
       "demos": [
-        "list.vue",
-        "content-comparison.vue"
+        "content-comparison.en-US.vue",
+        "content-comparison.vue",
+        "list.en-US.vue",
+        "list.vue"
       ]
     }
   ],
@@ -114,6 +136,5 @@
     "icon": false,
     "description": false,
     "extra": false
-  },
-  "methodNames": []
+  }
 }

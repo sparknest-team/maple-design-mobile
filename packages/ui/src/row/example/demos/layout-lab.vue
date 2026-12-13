@@ -16,7 +16,7 @@ const __demoLayout = __demoReactive({ align: 'start', justify: 'start' })
             { label: 'end', value: 'end' },
             { label: 'stretch', value: 'stretch' },
           ]"
-          variant="button"
+          variant="enclosed"
           size="sm"
         />
       </mp-form-item>
@@ -31,7 +31,7 @@ const __demoLayout = __demoReactive({ align: 'start', justify: 'start' })
             { label: 'space-around', value: 'space-around' },
             { label: 'space-between', value: 'space-between' },
           ]"
-          variant="button"
+          variant="enclosed"
           size="sm"
         />
       </mp-form-item>

@@ -23,7 +23,7 @@
             >
               <mp-button
                 mp-day-picker-cover
-                round
+                shape="circle"
                 :ripple="false"
                 :elevation="componentProps.buttonElevation"
                 v-bind="{

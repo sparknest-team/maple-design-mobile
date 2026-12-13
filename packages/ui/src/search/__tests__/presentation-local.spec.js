@@ -12,7 +12,7 @@ test.each(['outline', 'filled', 'standard'])(
     owners.push(wrapper)
     expect(wrapper.find('.mp-input .mp-field-decorator--variant-' + variant).exists()).toBe(true)
     const child = wrapper.findComponent(Input)
-    expect(child.props('line')).toBe(false)
+    expect(child.props('variant')).toBe(variant)
     expect(child.props('size')).toBe('xl')
   },
 )

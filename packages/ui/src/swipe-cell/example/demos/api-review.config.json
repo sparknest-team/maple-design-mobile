@@ -2,11 +2,10 @@
   "fields": [
     {
       "name": "name",
-      "description": "业务标识，通过事件和关闭回调返回，不显示为内容",
+      "description": "业务标识，通过 open、close 和 before-close 返回，不显示为内容",
       "type": "string | number",
       "defaultValue": "''",
-      "kind": "scalar",
-      "initial": "order-1001"
+      "kind": "scalar"
     },
     {
       "name": "left-width",
@@ -25,9 +24,9 @@
     {
       "name": "before-close",
       "description": "关闭前钩子，返回 false 阻止关闭",
-      "type": "(args) => boolean | Promise<boolean>",
+      "type": "(args) => boolean | void | Promise<boolean | void>",
       "defaultValue": "undefined",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "disabled",
@@ -42,19 +41,30 @@
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "外部加载状态；等待期间暂停滑动与关闭。",
+      "kind": "boolean"
     }
   ],
   "events": [
     "click",
     "open",
-    "close"
+    "close",
+    "guard-error"
   ],
   "scenarios": [
     {
       "name": "before-close",
       "kind": "prop",
       "demos": [
-        "before-close.vue"
+        "before-close.en-US.vue",
+        "before-close.vue",
+        "loading.en-US.vue",
+        "loading.vue"
       ]
     },
     {
@@ -66,7 +76,11 @@
       "name": "left",
       "kind": "slot",
       "demos": [
-        "both-sides.vue"
+        "basic.en-US.vue",
+        "both-sides.en-US.vue",
+        "both-sides.vue",
+        "loading.en-US.vue",
+        "loading.vue"
       ]
     },
     {
@@ -74,20 +88,33 @@
       "kind": "slot",
       "demos": [
         "basic.vue",
+        "basic.en-US.vue",
+        "before-close.en-US.vue",
         "before-close.vue",
-        "both-sides.vue"
+        "both-sides.en-US.vue",
+        "both-sides.vue",
+        "loading.en-US.vue",
+        "loading.vue"
       ]
     },
     {
       "name": "open",
       "kind": "method",
-      "demos": []
+      "demos": [
+        "basic.vue",
+        "basic.en-US.vue"
+      ]
     },
     {
       "name": "close",
       "kind": "method",
       "demos": [
-        "before-close.vue"
+        "basic.vue",
+        "basic.en-US.vue",
+        "before-close.en-US.vue",
+        "before-close.vue",
+        "loading.en-US.vue",
+        "loading.vue"
       ]
     }
   ],
@@ -98,9 +125,5 @@
   "slotDefaults": {
     "right": true,
     "left": false
-  },
-  "methodNames": [
-    "open",
-    "close"
-  ]
+  }
 }

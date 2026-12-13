@@ -7,7 +7,7 @@ describe('DateRange native reference contract', () => {
   test('popup uses a borderless range reference with a chevron and keeps clearing inside the editor', async () => {
     const w = mount(DateRange, { props: { editMode: 'popup', modelValue: initial, clearable: true } })
     try {
-      expect(w.find('.mp-field-decorator__border').exists()).toBe(false)
+      expect(w.find('.mp-picker-field--text-reference').exists()).toBe(true)
       expect(w.find('.mp-field-decorator__clear-btn').exists()).toBe(false)
       expect(w.findComponent({ name: 'MIconRight' }).exists()).toBe(true)
       expect(w.findAll('input')).toHaveLength(0)
@@ -15,6 +15,7 @@ describe('DateRange native reference contract', () => {
       await w.find('.mp-picker-field__reference-text').trigger('click')
       expect(w.emitted('update:open')).toEqual([[true]])
       await w.setProps({ editMode: 'direct' })
+      expect(w.find('.mp-picker-field--text-reference').exists()).toBe(false)
       expect(w.find('.mp-field-decorator__border').exists()).toBe(true)
     } finally {
       w.unmount()

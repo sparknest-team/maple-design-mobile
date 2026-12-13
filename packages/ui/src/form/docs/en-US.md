@@ -37,7 +37,7 @@ A function rule returns true to pass, or an error string/false for business vali
 
 ### Compact account form
 
-Form and FormItem accept start/end/left/center/right for content-align and start/end/left/right for label-align. Content defaults to start and labels to end: default LTR placement stays the same while RTL follows reading order. Explicit left/right remain physical. Item overrides and explicit label-column styles retain precedence. Direction changes preserve values, validation and disabled/readonly state.
+Form and FormItem accept start/center/end for content-align and start/end for label-align. Content defaults to start and labels to end: default LTR placement stays the same while RTL follows reading order. Item overrides and explicit label-column styles retain precedence. Direction changes preserve values, validation and disabled/readonly state.
 
 Inside a Form bound to `model`, use `compact` to switch the outer FormItem’s `layout` and `hide-label`. Keep the inner field mounted and give its input an accessible name that also works when the outer label is hidden.
 
@@ -49,11 +49,11 @@ Inside a Form bound to `model`, use `compact` to switch the outer FormItem’s `
 
 ### Layout switching and item overrides
 
-`edit-mode` describes editing behavior: `direct` always shows the control; `popup` opens the mobile editor. `readPretty` is an independent boolean. FormItem and fields inherit the mode when omitted. 
+`edit-mode` describes editing behavior: `direct` always shows the control; `popup` opens the mobile editor. `readPretty` is an independent boolean. FormItem and fields inherit the mode when omitted.
 
 Combine `vertical`, `horizontal` and `inline` layouts with `direct / popup` editing and the independent `readPretty` boolean to compare label, control, value and wrapped-text alignment while retaining the same data. Notes can override the layout or inherit it. In `popup`, click a value to edit and confirm to save; `readPretty` uses `read-pretty` to display plain text.
 
-`content-align` switches values between left, center and right in every field mode. FormItem inherits Form unless overridden. It positions compact controls and aligns field values; label alignment and help/error text stay independent. A field's explicit `text-align` overrides the inherited alignment.
+`content-align` switches values between start, center and end in every field mode. FormItem inherits Form unless overridden. It positions compact controls and aligns field values; label alignment and help/error text stay independent. A field's explicit `text-align` overrides the inherited alignment.
 
 ```demo
 ../example/demos/en-US/layout-comparison.vue
@@ -422,8 +422,8 @@ Use edit-mode for editing presentation and read-pretty for reading state. The in
 | `id` | Native form id; an explicit value prefixes normalized field container ids | _string_ | `-` |
 | `model` | The form data object, `FormItem` reads and writes to it using `field` | _Record<string, any>_ | `-` |
 | `layout` | Form-item layout: `vertical`/`horizontal`/`inline`; overridable by `FormItem.layout` | _'vertical' \| 'horizontal' \| 'inline'_ | `'vertical'` |
-| `label-align` | Label alignment | _'start' \| 'end' \| 'left' \| 'right'_ | `'end'` |
-| `content-align` | Content alignment shared by direct fields, editor triggers and readPretty output; independent of label-align | `'start' \| 'end' \| 'left' \| 'center' \| 'right'` | `'start'` |
+| `label-align` | Label alignment | _'start' \| 'end'_ | `'end'` |
+| `content-align` | Content alignment shared by direct fields, editor triggers and readPretty output; independent of label-align | `'start' \| 'center' \| 'end'` | `'start'` |
 | `read-pretty` | Independent reading toggle. When true, displays the saved value; when false, restores the current edit-mode. FormItem inherits Form when unset | `boolean` | `-` |
 | `item-divider` | Show a divider between adjacent sibling form items within each group | `boolean` | `false` |
 | `edit-mode` | Shared editing mode for form fields; when unset, preserves each field default | `'direct' \| 'popup'` | `-` |
@@ -514,8 +514,8 @@ The section API is documented in [Section](/en-US/components/section/).
 | `content-class` | Content container class | _string \| array \| object_ | `-` |
 | `content-flex` | Enable flex layout; disable for custom Grid | _boolean_ | `true` |
 | `layout` | Layout: `vertical`/`horizontal`/`inline`; inherits `Form.layout` when omitted | _'vertical' \| 'horizontal' \| 'inline'_ | `-` |
-| `label-align` | Label alignment | _'start' \| 'end' \| 'left' \| 'right'_ | `-` |
-| `content-align` | Content alignment shared by direct fields, editor triggers and readPretty output; independent of label-align | `'start' \| 'end' \| 'left' \| 'center' \| 'right'` | `-` (inherits Form) |
+| `label-align` | Label alignment | _'start' \| 'end'_ | `-` |
+| `content-align` | Content alignment shared by direct fields, editor triggers and readPretty output; independent of label-align | `'start' \| 'center' \| 'end'` | `-` (inherits Form) |
 | `read-pretty` | Independent reading toggle. When true, displays the saved value; when false, restores the current edit-mode. FormItem inherits Form when unset | `boolean` | `-` |
 | `edit-mode` | Editing mode; inherits Form when unset and may be overridden by individual fields | `'direct' \| 'popup'` | `-` |
 | `label-col-props` | Horizontal label Col options, including breakpoints | _FormColProps_ | `-` |

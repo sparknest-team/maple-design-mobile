@@ -26,7 +26,7 @@ demoCompareFields.push({ name: 'elevation', values: [0, 2, 6] })
             { label: 'outline', value: 'outline' },
             { label: 'tonal', value: 'tonal' },
           ]"
-          variant="button"
+          variant="enclosed"
           size="sm"
         />
       </mp-form-item>
@@ -41,7 +41,7 @@ demoCompareFields.push({ name: 'elevation', values: [0, 2, 6] })
             { label: 'lg', value: 'lg' },
             { label: 'xl', value: 'xl' },
           ]"
-          variant="button"
+          variant="enclosed"
           size="sm"
         />
       </mp-form-item>

@@ -1,0 +1,462 @@
+{
+  "fields": [
+    {
+      "name": "need-confirm",
+      "description": "仅弹出编辑模式生效。单选默认点选即提交并关闭，设为 true 时先编辑草稿、再点确认；多选默认保留确认。提交仍执行表单校验和 before-commit，拒绝时不关闭。",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "multiple",
+      "description": "启用人员多选，使用 string[] 模型。",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "model-value",
+      "description": "单选为人员 ID，多选为 ID 数组；显式 null 保持为空。 支持 v-model。",
+      "type": "PeopleSelectValue",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "default-value",
+      "description": "仅创建时读取的非受控初始标识。",
+      "type": "string / string[]",
+      "defaultValue": "(props: { multiple?: boolean }) => (props.multiple ? [] : '')",
+      "kind": "scenario"
+    },
+    {
+      "name": "options",
+      "description": "候选数组或 (query, { signal }) 加载函数；显式数组优先。",
+      "type": "readonly PeopleSelectOption[] / PeopleSelectOptionsLoader",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "fallback-option",
+      "description": "同步回显回退；可返回人员对象，false 关闭未匹配回显。",
+      "type": "PeopleSelectFallbackOption",
+      "defaultValue": "true",
+      "kind": "scenario"
+    },
+    {
+      "name": "label",
+      "description": "候选缺失时的响应式回显姓名。",
+      "type": "string",
+      "defaultValue": "''",
+      "kind": "string"
+    },
+    {
+      "name": "default-text",
+      "description": "人员信息不可用时的默认姓名文本。",
+      "type": "string",
+      "defaultValue": "'-'",
+      "kind": "string"
+    },
+    {
+      "name": "placeholder",
+      "description": "可编辑字段的占位内容。",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "size",
+      "description": "控件尺寸；未设置时继承 FormItem / Form。",
+      "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "initial": "xs"
+    },
+    {
+      "name": "variant",
+      "description": "外观变体；未设置时继承 InputGroup。",
+      "type": "\"filled\" | \"outline\" | \"standard\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "filled",
+        "outline",
+        "standard"
+      ],
+      "initial": "filled"
+    },
+    {
+      "name": "name",
+      "description": "传给内部 Select 的表单名称。",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "show-avatar",
+      "description": "显示人员头像；头像失败时保留姓名。",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
+      "name": "show-phone",
+      "description": "人员阅读内容显示电话按钮；未提供 call 时禁用。",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "show-chat",
+      "description": "人员阅读内容显示聊天按钮；未提供 chat 时禁用。",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "call",
+      "description": "显式电话任务；返回 Promise 时仅对应按钮等待，失败发送 action-error。",
+      "type": "PeopleSelectAction",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "chat",
+      "description": "显式聊天任务；返回 Promise 时仅对应按钮等待，失败发送 action-error。",
+      "type": "PeopleSelectAction",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "render-actions",
+      "description": "阅读操作区域渲染函数；actions 插槽优先。",
+      "type": "PeopleSelectRenderActions",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "is-label",
+      "description": "人员阅读入口，不创建编辑字段；read 插槽与 read-pretty 使用同一参数。",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "read-pretty",
+      "description": "统一字段纯阅读状态，省略时继承表单；不请求函数候选。",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "edit-mode",
+      "description": "字段编辑入口，省略时继承 FormItem / Form，否则 direct。",
+      "type": "'direct' | 'popup'",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "direct",
+        "popup"
+      ],
+      "initial": "direct"
+    },
+    {
+      "name": "disabled",
+      "description": "省略时继承表单；允许读取姓名，禁止打开、选择和清空。",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "status",
+      "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "default",
+        "primary",
+        "secondary",
+        "tertiary",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "initial": "default"
+    },
+    {
+      "name": "error",
+      "description": "是否为错误状态；未设置时继承 FormItem",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "readonly",
+      "description": "省略时继承表单；保留回显读取，禁止编辑。",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "filterable",
+      "description": "显示候选搜索输入。",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
+      "name": "filter-option",
+      "description": "本地过滤策略；函数候选默认不重复过滤，数组默认过滤。",
+      "type": "FilterOption",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "case-sensitive",
+      "description": "内置本地搜索区分大小写。",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "search-fields",
+      "description": "内置本地搜索使用的候选字段，默认 label。",
+      "type": "readonly OptionSearchField[] OptionSearchField: 'label' | 'value'",
+      "defaultValue": "() => ['label']",
+      "kind": "scenario"
+    },
+    {
+      "name": "search-delay",
+      "description": "搜索通知与请求的防抖毫秒数。",
+      "type": "number",
+      "defaultValue": "500",
+      "kind": "number"
+    },
+    {
+      "name": "clearable",
+      "description": "允许可编辑字段清空；确认模式先清草稿再提交；无需确认时清空直接提交。",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "empty-value",
+      "description": "清空提交值；单选默认 ''，多选默认 []，显式 null 原样保留。",
+      "type": "string / string[] / null / function",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "empty-values",
+      "description": "空值识别策略；字段、FormItem、Form 逐级继承。",
+      "type": "readonly unknown[]。[空值规则](/zh-CN/guide/empty-values/)",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "empty-text",
+      "description": "纯阅读空文案，继承后缺省为短横线。",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "loading",
+      "description": "编辑字段的手动等待展示，暂停选择与清空；不覆盖人员阅读内容。",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "loading-mode",
+      "description": "编辑字段加载指示形式；不改写 disabled 或 readonly。",
+      "type": "\"default\" | \"line\"",
+      "defaultValue": "'default'",
+      "kind": "enum",
+      "options": [
+        "default",
+        "line"
+      ],
+      "initial": "default"
+    },
+    {
+      "name": "before-commit",
+      "description": "延迟确认协议 ({ value, previousValue }, done, { signal })；支持布尔返回、Promise 或 done，同步 undefined 等待 done。",
+      "type": "BeforeFieldCommit",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "open",
+      "description": "受控延迟编辑层打开状态。",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "default-open",
+      "description": "非受控延迟编辑层初始打开状态。",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "popup-container",
+      "description": "编辑弹层挂载目标；选择器、HTMLElement 或 false。",
+      "type": "PopupContainer",
+      "defaultValue": "undefined",
+      "kind": "json",
+      "initial": "\"body\""
+    }
+  ],
+  "events": [
+    "update:modelValue",
+    "change",
+    "clear",
+    "search",
+    "load-error",
+    "action-error",
+    "update:open"
+  ],
+  "scenarios": [
+    {
+      "name": "model-value",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "default-value",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "options",
+      "kind": "prop",
+      "demos": [
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "injected-services.vue",
+        "multiple.vue",
+        "options-loader.vue",
+        "popup-search.vue"
+      ]
+    },
+    {
+      "name": "fallback-option",
+      "kind": "prop",
+      "demos": [
+        "injected-services.vue"
+      ]
+    },
+    {
+      "name": "call",
+      "kind": "prop",
+      "demos": [
+        "injected-services.vue"
+      ]
+    },
+    {
+      "name": "chat",
+      "kind": "prop",
+      "demos": [
+        "injected-services.vue"
+      ]
+    },
+    {
+      "name": "render-actions",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "filter-option",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "search-fields",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "empty-value",
+      "kind": "prop",
+      "demos": [
+        "injected-services.vue",
+        "multiple.vue",
+        "options-loader.vue"
+      ]
+    },
+    {
+      "name": "empty-values",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "before-commit",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "default",
+      "kind": "slot",
+      "demos": [
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue"
+      ]
+    },
+    {
+      "name": "read",
+      "kind": "slot",
+      "demos": [
+        "injected-services.vue",
+        "multiple.vue",
+        "options-loader.vue"
+      ]
+    },
+    {
+      "name": "actions",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "arrow-icon",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "clear-icon",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "refresh",
+      "kind": "method",
+      "demos": []
+    },
+    {
+      "name": "focus",
+      "kind": "method",
+      "demos": []
+    }
+  ],
+  "slotNames": [
+    "read",
+    "actions",
+    "arrow-icon",
+    "clear-icon"
+  ],
+  "slotDefaults": {
+    "read": false,
+    "actions": false,
+    "arrow-icon": false,
+    "clear-icon": false
+  }
+}

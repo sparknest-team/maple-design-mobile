@@ -21,7 +21,7 @@ Source: `src/_components/field-presentation/token.less`
 | `--mp-field-presentation-gap` | Internal | `var(--mp-sys-space-3)` | Local CSS<br>`gap`, `margin-bottom`, `margin-top`, `padding-bottom`, `padding-top` |
 | `--mp-field-presentation-max-height` | Internal | `60vh` | Local CSS<br>`max-height` |
 | `--mp-field-presentation-min-width` | Internal | `280px` | Local CSS<br>`min-width` |
-| `--mp-field-presentation-padding` | Internal | `var(--mp-sys-space-4)` | Local CSS<br>`margin-inline`, `max-width`, `padding`, `padding-block`, `padding-bottom`, `padding-left`, `padding-right` |
+| `--mp-field-presentation-padding` | Internal | `var(--mp-sys-space-4)` | Local CSS<br>`margin-inline`, `margin-inline-end`, `max-width`, `padding`, `padding-block`, `padding-bottom`, `padding-left`, `padding-right`, `width` |
 | `--mp-field-presentation-radius` | Internal | `8px` | Local CSS<br>`border-radius` |
 | `--mp-field-presentation-read-text-align` | Internal | `end` | Local CSS<br>`text-align` |
 | `--mp-field-presentation-shadow` | Internal | `0 8px 28px rgba(0, 0, 0, 0.12)` | Local CSS<br>`box-shadow` |
@@ -54,7 +54,7 @@ Source: `src/_components/selected-options/style/token.less`
 | --- | --- | --- | --- |
 | `--mp-selected-options-background` | Internal | `var(--mp-sys-color-surface-overlay)` | Local CSS<br>`background` |
 | `--mp-selected-options-border` | Internal | `var(--mp-color-border-2)` | Local CSS<br>`border-bottom` |
-| `--mp-selected-options-clear-color` | Internal | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
+| `--mp-selected-options-clear-color` | Internal | `var(--mp-sys-color-content-primary)` | Needs review; do not depend on it |
 | `--mp-selected-options-details-max-height` | Internal | `50dvh` | Local CSS<br>`max-height` |
 | `--mp-selected-options-disabled-opacity` | Internal | `0.5` | Local CSS<br>`opacity` |
 | `--mp-selected-options-gap` | Internal | `8px` | Local CSS<br>`gap` |
@@ -124,8 +124,8 @@ Source: `src/_components/selection-scrollbar/style/token.less`
 
 | Variable | Layer | Declaration / condition | Consumer / CSS properties |
 | --- | --- | --- | --- |
-| `--mp-scrollbar-thumb-bar-bg-color` | Internal | `var(--mp-sys-color-border-default)` | Local CSS<br>`background-color` |
-| `--mp-scrollbar-thumb-bar-bg-color-hover` | Internal | `var(--mp-sys-color-border-strong)` | Local CSS<br>`background-color` |
+| `--mp-scrollbar-thumb-bar-bg-color` | Internal | `var(--mp-sys-color-border-subtle)` | Local CSS<br>`background-color`, `scrollbar-color` |
+| `--mp-scrollbar-thumb-bar-bg-color-hover` | Internal | `var(--mp-sys-color-border-default)` | Local CSS<br>`background-color` |
 | `--mp-scrollbar-thumb-bar-border-radius` | Internal | `6px` | Local CSS<br>`border-radius` |
 | `--mp-scrollbar-thumb-bar-size` | Internal | `9px` | Local CSS<br>`height`, `margin`, `width` |
 | `--mp-scrollbar-track-bg-color` | Internal | `var(--mp-sys-color-surface-muted)` | Local CSS<br>`background-color` |
@@ -143,21 +143,21 @@ Source: `src/_components/temporal-panel/style/token.less`
 
 | Variable | Layer | Declaration / condition | Consumer / CSS properties |
 | --- | --- | --- | --- |
-| `--mp-internal-temporal-panel-active-background` | Internal | `color-mix(in srgb, var(--mp-sys-color-action-primary) 8%, transparent)` | Local CSS<br>`background` |
+| `--mp-internal-temporal-panel-active-background` | Internal | `color-mix(in srgb, var(--mp-sys-color-action-primary) 8%, transparent)` | Needs review; do not depend on it |
 | `--mp-internal-temporal-panel-column-label-font-size` | Internal | `13px` | Cross-component CSS<br>`font-size` |
 | `--mp-internal-temporal-panel-column-label-height` | Internal | `36px` | Cross-component CSS<br>`height` |
-| `--mp-internal-temporal-panel-group-gap` | Internal | `24px` | Cross-component CSS<br>`margin-inline-end`, `width` |
-| `--mp-internal-temporal-panel-inset` | Internal | `12px` | Local CSS<br>`flex`, `margin`, `margin-inline`, `margin-inline-end`, `padding`, `padding-inline`, `width` |
+| `--mp-internal-temporal-panel-group-gap` | Internal | `24px` | Cross-component CSS<br>`gap`, `margin-inline-end`, `width` |
+| `--mp-internal-temporal-panel-inset` | Internal | `12px` | Local CSS<br>`margin`, `margin-inline`, `margin-inline-end`, `padding`, `padding-inline`, `width` |
 | `--mp-internal-temporal-panel-quick-time-width` | Internal | `84px` | Cross-component CSS<br>`flex`, `width` |
 | `--mp-internal-temporal-panel-radius` | Internal | `12px` | Local CSS<br>`border-radius` |
 | `--mp-internal-temporal-panel-selection-background` | Internal | `var(--mp-color-fill-2)` | Cross-component CSS<br>`background` |
-| `--mp-internal-temporal-panel-summary-active-background` | Internal | `var(--mp-sys-color-surface-overlay)` | Cross-component CSS<br>`background` |
-| `--mp-internal-temporal-panel-summary-active-color` | Internal | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
-| `--mp-internal-temporal-panel-summary-background` | Internal | `var(--mp-color-fill-1)` | Cross-component CSS<br>`background` |
-| `--mp-internal-temporal-panel-summary-height` | Internal | `56px` | Cross-component CSS<br>`min-height` |
-| `--mp-internal-temporal-panel-summary-separator-stroke` | Internal | `1px` | Local CSS<br>`border-block-start`, `outline` |
-| `--mp-internal-temporal-panel-summary-separator-width` | Internal | `4px` | Cross-component CSS<br>`gap` |
-| `--mp-internal-temporal-panel-touch-height` | Internal | `44px` | Local CSS<br>`height`, `min-height`, `width` |
+| `--mp-internal-temporal-panel-summary-active-background` | Internal | `var(--mp-sys-color-surface-overlay)` | Needs review; do not depend on it |
+| `--mp-internal-temporal-panel-summary-active-color` | Internal | `var(--mp-sys-color-content-primary)` | Needs review; do not depend on it |
+| `--mp-internal-temporal-panel-summary-background` | Internal | `var(--mp-color-fill-1)` | Needs review; do not depend on it |
+| `--mp-internal-temporal-panel-summary-height` | Internal | `56px` | Needs review; do not depend on it |
+| `--mp-internal-temporal-panel-summary-separator-stroke` | Internal | `1px` | Local CSS<br>`border-block-start` |
+| `--mp-internal-temporal-panel-summary-separator-width` | Internal | `4px` | Needs review; do not depend on it |
+| `--mp-internal-temporal-panel-touch-height` | Internal | `44px` | Local CSS<br>`height`, `min-height`, `min-width`, `width` |
 
 </div>
 
@@ -169,16 +169,16 @@ Source: `src/action-sheet/style/token.less`
 
 | Variable | Layer | Declaration / condition | Consumer / CSS properties |
 | --- | --- | --- | --- |
-| `--mp-action-sheet-action-item-color` | Public | `#333` | Local CSS<br>`color` |
+| `--mp-action-sheet-action-item-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
 | `--mp-action-sheet-action-item-disabled-color` | Public | `var(--mp-color-text-disabled)` | Local CSS<br>`color` |
 | `--mp-action-sheet-action-item-height` | Public | `48px` | Local CSS<br>`height`, `max-height` |
 | `--mp-action-sheet-action-item-padding` | Public | `0 18px` | Local CSS<br>`padding` |
-| `--mp-action-sheet-background` | Public | `#fff` | Local CSS<br>`background` |
+| `--mp-action-sheet-background` | Public | `var(--mp-sys-color-surface-overlay)` | Local CSS<br>`background` |
 | `--mp-action-sheet-border-radius` | Public | `2px` | Local CSS<br>`border-radius` |
 | `--mp-action-sheet-border-top` | Public | `none` | Local CSS<br>`border-top` |
 | `--mp-action-sheet-icon-margin` | Public | `0 20px 0 0` | Local CSS<br>`margin` |
 | `--mp-action-sheet-icon-size` | Public | `24px` | Local CSS<br>`font-size`, `height`, `width` |
-| `--mp-action-sheet-title-color` | Public | `#888` | Local CSS<br>`color` |
+| `--mp-action-sheet-title-color` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
 | `--mp-action-sheet-title-font-size` | Public | `14px` | Local CSS<br>`font-size` |
 | `--mp-action-sheet-title-padding` | Public | `10px 16px` | Local CSS<br>`padding` |
 
@@ -197,13 +197,20 @@ Source: `src/alert/style/token.less`
 | `--mp-alert-border-width` | Public | `1px` | Local CSS<br>`border` |
 | `--mp-alert-close-duration` | Public | `var(--mp-sys-motion-duration-slow)` | Local CSS<br>`transition` |
 | `--mp-alert-close-margin-left` | Public | `var(--mp-sys-space-4)` | Local CSS<br>`margin-inline-start` |
+| `--mp-alert-default-danger-bg` | Public | `var(--mp-sys-color-status-danger)` | Local CSS<br>`background-color` |
+| `--mp-alert-default-default-bg` | Public | `var(--mp-color-black)`<br>`rgb(var(--mp-gray-9))` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
+| `--mp-alert-default-default-color` | Public | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | Local CSS<br>`color` |
+| `--mp-alert-default-info-bg` | Public | `var(--mp-sys-color-status-info)` | Local CSS<br>`background-color` |
+| `--mp-alert-default-solid-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
+| `--mp-alert-default-success-bg` | Public | `var(--mp-sys-color-status-success)` | Local CSS<br>`background-color` |
+| `--mp-alert-default-warning-bg` | Public | `var(--mp-sys-color-status-warning)` | Local CSS<br>`background-color` |
 | `--mp-alert-font-size-content` | Public | `var(--mp-sys-font-size-md)` | Local CSS<br>`font-size` |
-| `--mp-alert-font-size-title` | Public | `var(--mp-sys-font-size-lg)` | Local CSS<br>`font-size`、`min-height` |
+| `--mp-alert-font-size-title` | Public | `var(--mp-sys-font-size-lg)` | Local CSS<br>`font-size`, `min-height` |
 | `--mp-alert-font-weight-title` | Public | `var(--mp-sys-font-weight-medium)` | Local CSS<br>`font-weight` |
 | `--mp-alert-icon-margin-right` | Public | `var(--mp-sys-space-4)` | Local CSS<br>`margin-inline-end` |
 | `--mp-alert-icon-size` | Public | `16px` | Local CSS<br>`font-size` |
 | `--mp-alert-line-height` | Public | `1.5715` | Local CSS<br>`line-height` |
-| `--mp-alert-line-height-title` | Public | `1.5` | Local CSS<br>`line-height`、`min-height` |
+| `--mp-alert-line-height-title` | Public | `1.5` | Local CSS<br>`line-height`, `min-height` |
 | `--mp-alert-outline-danger-border` | Public | `var(--mp-sys-color-status-danger)` | Local CSS<br>`border-color` |
 | `--mp-alert-outline-danger-content` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
 | `--mp-alert-outline-danger-icon` | Public | `var(--mp-sys-color-status-danger)` | Local CSS<br>`color` |
@@ -233,13 +240,13 @@ Source: `src/alert/style/token.less`
 | `--mp-alert-standard-danger-content` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
 | `--mp-alert-standard-danger-icon` | Public | `var(--mp-sys-color-status-danger)` | Local CSS<br>`color` |
 | `--mp-alert-standard-danger-title` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
-| `--mp-alert-standard-default-bg` | Public | `color-mix(in srgb, var(--mp-sys-color-surface-muted) 60%, var(--mp-sys-color-surface-default))` | Local CSS<br>`background-color` |
+| `--mp-alert-standard-default-bg` | Public | `color-mix(in srgb, rgb(var(--mp-gray-2)) 60%, var(--mp-sys-color-surface-default))` | Local CSS<br>`background-color` |
 | `--mp-alert-standard-default-border` | Public | `var(--mp-sys-color-border-default)` | Local CSS<br>`border-color` |
 | `--mp-alert-standard-default-content` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
 | `--mp-alert-standard-default-icon` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
 | `--mp-alert-standard-default-title` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
-| `--mp-alert-standard-info-bg` | Public | `color-mix(in srgb, rgb(var(--mp-blue-1)) 45%, var(--mp-sys-color-surface-default))` | Local CSS<br>`background-color` |
-| `--mp-alert-standard-info-border` | Public | `rgb(var(--mp-blue-3))` | Local CSS<br>`border-color` |
+| `--mp-alert-standard-info-bg` | Public | `color-mix(in srgb, rgb(var(--mp-info-1)) 45%, var(--mp-sys-color-surface-default))` | Local CSS<br>`background-color` |
+| `--mp-alert-standard-info-border` | Public | `rgb(var(--mp-info-3))` | Local CSS<br>`border-color` |
 | `--mp-alert-standard-info-content` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
 | `--mp-alert-standard-info-icon` | Public | `var(--mp-sys-color-status-info)` | Local CSS<br>`color` |
 | `--mp-alert-standard-info-title` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
@@ -254,23 +261,23 @@ Source: `src/alert/style/token.less`
 | `--mp-alert-standard-warning-icon` | Public | `var(--mp-sys-color-status-warning)` | Local CSS<br>`color` |
 | `--mp-alert-standard-warning-title` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
 | `--mp-alert-title-margin-bottom` | Public | `var(--mp-sys-space-2)` | Local CSS<br>`margin-top` |
-| `--mp-alert-tonal-danger-bg` | Public | `color-mix(in srgb, rgb(var(--mp-danger-1)) 45%, var(--mp-sys-color-surface-default))` | Local CSS<br>`background-color` |
+| `--mp-alert-tonal-danger-bg` | Public | `color-mix(in srgb, var(--mp-sys-color-status-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-danger) 18%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
 | `--mp-alert-tonal-danger-content` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
 | `--mp-alert-tonal-danger-icon` | Public | `var(--mp-sys-color-status-danger)` | Local CSS<br>`color` |
 | `--mp-alert-tonal-danger-title` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
-| `--mp-alert-tonal-default-bg` | Public | `color-mix(in srgb, var(--mp-sys-color-surface-muted) 60%, var(--mp-sys-color-surface-default))` | Local CSS<br>`background-color` |
+| `--mp-alert-tonal-default-bg` | Public | `color-mix(in srgb, var(--mp-sys-color-content-primary) 8%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 12%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
 | `--mp-alert-tonal-default-content` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
 | `--mp-alert-tonal-default-icon` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
 | `--mp-alert-tonal-default-title` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
-| `--mp-alert-tonal-info-bg` | Public | `color-mix(in srgb, rgb(var(--mp-blue-1)) 45%, var(--mp-sys-color-surface-default))` | Local CSS<br>`background-color` |
+| `--mp-alert-tonal-info-bg` | Public | `color-mix(in srgb, var(--mp-sys-color-status-info) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-info) 18%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
 | `--mp-alert-tonal-info-content` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
 | `--mp-alert-tonal-info-icon` | Public | `var(--mp-sys-color-status-info)` | Local CSS<br>`color` |
 | `--mp-alert-tonal-info-title` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
-| `--mp-alert-tonal-success-bg` | Public | `color-mix(in srgb, rgb(var(--mp-success-1)) 45%, var(--mp-sys-color-surface-default))` | Local CSS<br>`background-color` |
+| `--mp-alert-tonal-success-bg` | Public | `color-mix(in srgb, var(--mp-sys-color-status-success) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-success) 18%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
 | `--mp-alert-tonal-success-content` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
 | `--mp-alert-tonal-success-icon` | Public | `var(--mp-sys-color-status-success)` | Local CSS<br>`color` |
 | `--mp-alert-tonal-success-title` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
-| `--mp-alert-tonal-warning-bg` | Public | `color-mix(in srgb, rgb(var(--mp-warning-1)) 45%, var(--mp-sys-color-surface-default))` | Local CSS<br>`background-color` |
+| `--mp-alert-tonal-warning-bg` | Public | `color-mix(in srgb, var(--mp-sys-color-status-warning) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-warning) 18%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
 | `--mp-alert-tonal-warning-content` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
 | `--mp-alert-tonal-warning-icon` | Public | `var(--mp-sys-color-status-warning)` | Local CSS<br>`color` |
 | `--mp-alert-tonal-warning-title` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
@@ -361,9 +368,9 @@ Source: `src/back-top/style/token.less`
 | `--mp-back-top-bottom` | Public | `40px` | Local CSS<br>`bottom` |
 | `--mp-back-top-button-border-radius` | Public | `50%` | Local CSS<br>`border-radius` |
 | `--mp-back-top-button-size` | Public | `var(--mp-sys-control-touch-target)` | Local CSS<br>`height`, `width` |
-| `--mp-back-top-focus-color` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`outline` |
-| `--mp-back-top-focus-offset` | Public | `2px` | Local CSS<br>`outline-offset` |
-| `--mp-back-top-focus-width` | Public | `2px` | Local CSS<br>`outline` |
+| `--mp-back-top-focus-color` | Public | `var(--mp-sys-color-action-primary)` | Needs review; do not depend on it |
+| `--mp-back-top-focus-offset` | Public | `2px` | Needs review; do not depend on it |
+| `--mp-back-top-focus-width` | Public | `2px` | Needs review; do not depend on it |
 | `--mp-back-top-font-size` | Public | `var(--mp-sys-font-size-md)` | Local CSS<br>`font-size` |
 | `--mp-back-top-hover-background` | Public | `var(--mp-sys-color-state-hover)` | Local CSS<br>`background` |
 | `--mp-back-top-icon-size` | Public | `20px` | Local CSS<br>`height`, `width` |
@@ -432,20 +439,20 @@ Source: `src/badge/style/token.less`
 | `--mp-badge-size-xs-padding` | Public | `0 var(--mp-sys-space-3)` | Local CSS<br>`padding` |
 | `--mp-badge-size-xs-scale` | Public | `0.6667` | Local CSS<br>`transform` |
 | `--mp-badge-size-xs-space` | Public | `0px` | Local CSS<br>`margin-inline` |
-| `--mp-badge-status-danger-bg-color` | Public | `rgb(var(--mp-danger-7))` | Local CSS<br>`background-color` |
+| `--mp-badge-status-danger-bg-color` | Public | `rgb(var(--mp-danger-7))`<br>`var(--mp-sys-color-status-danger)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
 | `--mp-badge-status-danger-text-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
-| `--mp-badge-status-default-bg-color` | Public | `#e0e0e0` | Local CSS<br>`background-color` |
-| `--mp-badge-status-default-text-color` | Public | `var(--mp-sys-color-content-on-bright)` | Local CSS<br>`color` |
+| `--mp-badge-status-default-bg-color` | Public | `var(--mp-color-black)`<br>`rgb(var(--mp-gray-9))` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
+| `--mp-badge-status-default-text-color` | Public | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | Local CSS<br>`color` |
 | `--mp-badge-status-info-bg-color` | Public | `var(--mp-sys-color-status-info)` | Local CSS<br>`background-color` |
 | `--mp-badge-status-info-text-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
 | `--mp-badge-status-primary-bg-color` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`background-color` |
 | `--mp-badge-status-primary-text-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
-| `--mp-badge-status-secondary-bg-color` | Public | `rgb(var(--mp-gray-6))` | Local CSS<br>`background-color` |
+| `--mp-badge-status-secondary-bg-color` | Public | `rgb(var(--mp-gray-7))`<br>`rgb(var(--mp-gray-4))` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
 | `--mp-badge-status-secondary-text-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
 | `--mp-badge-status-success-bg-color` | Public | `var(--mp-sys-color-status-success)` | Local CSS<br>`background-color` |
 | `--mp-badge-status-success-text-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
-| `--mp-badge-status-tertiary-bg-color` | Public | `rgb(var(--mp-gray-7))` | Local CSS<br>`background-color` |
-| `--mp-badge-status-tertiary-text-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
+| `--mp-badge-status-tertiary-bg-color` | Public | `rgb(var(--mp-gray-6))`<br>`rgb(var(--mp-gray-2))` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
+| `--mp-badge-status-tertiary-text-color` | Public | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-primary)` (`:root[maple-theme='dark']`) | Local CSS<br>`color` |
 | `--mp-badge-status-warning-bg-color` | Public | `var(--mp-sys-color-status-warning)` | Local CSS<br>`background-color` |
 | `--mp-badge-status-warning-text-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
 | `--mp-badge-text-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
@@ -456,9 +463,27 @@ Source: `src/badge/style/token.less`
 | `--mp-badge-variant-outline-status-primary-text-color` | Public | `var(--mp-sys-color-content-brand)` | Local CSS<br>`border`, `color` |
 | `--mp-badge-variant-outline-status-secondary-text-color` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`border`, `color` |
 | `--mp-badge-variant-outline-status-success-text-color` | Public | `var(--mp-sys-color-content-success)` | Local CSS<br>`border`, `color` |
-| `--mp-badge-variant-outline-status-tertiary-text-color` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`border`, `color` |
+| `--mp-badge-variant-outline-status-tertiary-text-color` | Public | `var(--mp-sys-color-content-tertiary)` | Local CSS<br>`border`, `color` |
 | `--mp-badge-variant-outline-status-warning-text-color` | Public | `var(--mp-sys-color-content-warning)` | Local CSS<br>`border`, `color` |
 | `--mp-badge-variant-outline-text-color` | Public | `var(--mp-sys-color-content-danger)` | Local CSS<br>`border`, `color` |
+| `--mp-badge-variant-tonal-bg-color` | Public | `color-mix(in srgb, var(--mp-sys-color-content-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-danger) 18%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
+| `--mp-badge-variant-tonal-status-danger-bg-color` | Public | `color-mix(in srgb, var(--mp-sys-color-content-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-danger) 18%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
+| `--mp-badge-variant-tonal-status-danger-text-color` | Public | `var(--mp-sys-color-content-danger)` | Local CSS<br>`color` |
+| `--mp-badge-variant-tonal-status-default-bg-color` | Public | `color-mix(in srgb, var(--mp-sys-color-content-primary) 8%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 12%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
+| `--mp-badge-variant-tonal-status-default-text-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
+| `--mp-badge-variant-tonal-status-info-bg-color` | Public | `color-mix(in srgb, var(--mp-sys-color-content-info) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-info) 18%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
+| `--mp-badge-variant-tonal-status-info-text-color` | Public | `var(--mp-sys-color-content-info)` | Local CSS<br>`color` |
+| `--mp-badge-variant-tonal-status-primary-bg-color` | Public | `color-mix(in srgb, var(--mp-sys-color-content-brand) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-brand) 18%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
+| `--mp-badge-variant-tonal-status-primary-text-color` | Public | `var(--mp-sys-color-content-brand)` | Local CSS<br>`color` |
+| `--mp-badge-variant-tonal-status-secondary-bg-color` | Public | `color-mix(in srgb, var(--mp-sys-color-content-secondary) 7%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 8%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
+| `--mp-badge-variant-tonal-status-secondary-text-color` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
+| `--mp-badge-variant-tonal-status-success-bg-color` | Public | `color-mix(in srgb, var(--mp-sys-color-content-success) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-success) 18%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
+| `--mp-badge-variant-tonal-status-success-text-color` | Public | `var(--mp-sys-color-content-success)` | Local CSS<br>`color` |
+| `--mp-badge-variant-tonal-status-tertiary-bg-color` | Public | `color-mix(in srgb, var(--mp-sys-color-content-tertiary) 5%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 4%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
+| `--mp-badge-variant-tonal-status-tertiary-text-color` | Public | `var(--mp-sys-color-content-tertiary)` | Local CSS<br>`color` |
+| `--mp-badge-variant-tonal-status-warning-bg-color` | Public | `color-mix(in srgb, var(--mp-sys-color-content-warning) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-warning) 18%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
+| `--mp-badge-variant-tonal-status-warning-text-color` | Public | `var(--mp-sys-color-content-warning)` | Local CSS<br>`color` |
+| `--mp-badge-variant-tonal-text-color` | Public | `var(--mp-sys-color-content-danger)` | Local CSS<br>`color` |
 
 </div>
 
@@ -482,8 +507,8 @@ Source: `src/breadcrumb/style/token.less`
 | `--mp-breadcrumb-link-text-color` | Public | `var(--mp-breadcrumb-item-active-color)` | Local CSS<br>`color` |
 | `--mp-breadcrumb-link-text-color-hover` | Public | `var(--mp-sys-color-content-brand)` | Local CSS<br>`color` |
 | `--mp-breadcrumb-margin-dropdown-icon-left` | Public | `4px` | Local CSS<br>`margin-inline-start` |
-| `--mp-breadcrumb-margin-separator-horizontal` | Public | `10px` | Local CSS<br>`margin` |
-| `--mp-breadcrumb-padding-text-horizontal` | Public | `0px` | Local CSS<br>`margin`, `padding` |
+| `--mp-breadcrumb-margin-separator-horizontal` | Public | `4px` | Local CSS<br>`margin` |
+| `--mp-breadcrumb-padding-text-horizontal` | Public | `8px` | Local CSS<br>`margin`, `margin-inline-end`, `padding` |
 | `--mp-breadcrumb-separator-color` | Public | `var(--mp-breadcrumb-item-inactive-color)` | Local CSS<br>`color` |
 | `--mp-breadcrumb-separator-font-size` | Public | `var(--mp-breadcrumb-item-separator-font-size)` | Local CSS<br>`font-size` |
 | `--mp-breadcrumb-separator-margin` | Public | `var(--mp-breadcrumb-item-separator-margin)` | Local CSS<br>`margin` |
@@ -509,19 +534,26 @@ Source: `src/button/style/token.less`
 | `--mp-button-content-gap` | Public | `var(--mp-sys-space-3)` | Local CSS<br>`gap` |
 | `--mp-button-danger-color` | Public | `var(--mp-sys-color-status-danger)` | Local CSS<br>`background-color`, `color` |
 | `--mp-button-danger-disabled-color` | Public | `rgb(var(--mp-danger-3))`<br>`rgba(var(--mp-danger-6), 0.5)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color`, `color` |
-| `--mp-button-danger-foreground-color` | Public | `var(--mp-button-danger-color)` | Local CSS<br>`color` |
-| `--mp-button-danger-tonal-color` | Public | `rgb(var(--mp-danger-1))` | Local CSS<br>`background-color` |
-| `--mp-button-default-color` | Public | `var(--mp-sys-color-surface-default)` | Local CSS<br>`background-color` |
-| `--mp-button-default-foreground-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`background`, `background-color`, `color` |
-| `--mp-button-default-tonal-color` | Public | `var(--mp-sys-color-surface-muted)` | Local CSS<br>`background-color` |
+| `--mp-button-danger-foreground-color` | Public | `var(--mp-button-danger-color)`<br>`var(--mp-sys-color-status-danger)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color`, `color` |
+| `--mp-button-danger-standard-text-color` | Public | `var(--mp-button-danger-foreground-color)` | Local CSS<br>`color` |
+| `--mp-button-danger-tonal-color` | Public | `color-mix(in srgb, var(--mp-button-danger-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-button-danger-foreground-color) 18%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
+| `--mp-button-default-color` | Public | `var(--mp-color-black)`<br>`rgb(var(--mp-gray-9))` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
+| `--mp-button-default-foreground-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`background-color`, `color` |
+| `--mp-button-default-standard-text-color` | Public | `var(--mp-button-default-foreground-color)` | Local CSS<br>`color` |
+| `--mp-button-default-state-layer-color` | Public | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
+| `--mp-button-default-text-color` | Public | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | Local CSS<br>`color` |
+| `--mp-button-default-tonal-color` | Public | `color-mix(in srgb, var(--mp-button-default-foreground-color) 8%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 12%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
 | `--mp-button-disabled-color` | Public | `var(--mp-color-fill-2)` | Local CSS<br>`background-color` |
 | `--mp-button-disabled-solid-text-color` | Public | `var(--mp-sys-color-content-on-dark)`<br>`rgba(255, 255, 255, 0.3)` (`:root[maple-theme='dark']`) | Local CSS<br>`color` |
 | `--mp-button-disabled-text-color` | Public | `var(--mp-sys-color-content-disabled)` | Local CSS<br>`color` |
 | `--mp-button-focus-color` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`outline` |
+| `--mp-button-focus-ring-offset` | Public | `2px` | Local CSS<br>`outline-offset` |
+| `--mp-button-focus-ring-width` | Public | `2px` | Local CSS<br>`outline` |
 | `--mp-button-info-color` | Public | `var(--mp-sys-color-status-info)` | Local CSS<br>`background-color`, `color` |
-| `--mp-button-info-disabled-color` | Public | `rgb(var(--mp-blue-3))`<br>`rgba(var(--mp-blue-6), 0.5)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color`, `color` |
-| `--mp-button-info-foreground-color` | Public | `var(--mp-button-info-color)` | Local CSS<br>`color` |
-| `--mp-button-info-tonal-color` | Public | `rgb(var(--mp-blue-1))` | Local CSS<br>`background-color` |
+| `--mp-button-info-disabled-color` | Public | `rgb(var(--mp-info-3))`<br>`rgba(var(--mp-info-6), 0.5)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color`, `color` |
+| `--mp-button-info-foreground-color` | Public | `var(--mp-button-info-color)`<br>`var(--mp-sys-color-status-info)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color`, `color` |
+| `--mp-button-info-standard-text-color` | Public | `var(--mp-button-info-foreground-color)` | Local CSS<br>`color` |
+| `--mp-button-info-tonal-color` | Public | `color-mix(in srgb, var(--mp-button-info-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-button-info-foreground-color) 18%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
 | `--mp-button-lg-height` | Public | `56px` | Local CSS<br>`height`, `min-width`, `width` |
 | `--mp-button-lg-padding` | Public | `0 var(--mp-sys-space-7)` | Local CSS<br>`padding` |
 | `--mp-button-loading-duration` | Public | `1s` | Local CSS<br>`animation` |
@@ -532,12 +564,14 @@ Source: `src/button/style/token.less`
 | `--mp-button-plain-state-opacity-hover` | Public | `0.5` | Local CSS<br>`opacity` |
 | `--mp-button-primary-color` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`background-color`, `color` |
 | `--mp-button-primary-disabled-color` | Public | `rgb(var(--mp-primary-3))`<br>`rgba(var(--mp-primary-6), 0.5)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color`, `color` |
-| `--mp-button-primary-foreground-color` | Public | `var(--mp-button-primary-color)` | Local CSS<br>`color` |
+| `--mp-button-primary-foreground-color` | Public | `var(--mp-button-primary-color)`<br>`var(--mp-sys-color-action-primary)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color`, `color` |
+| `--mp-button-primary-standard-text-color` | Public | `var(--mp-button-primary-foreground-color)` | Local CSS<br>`color` |
 | `--mp-button-primary-state-layer-color` | Public | `var(--mp-button-solid-state-layer-color)` | Local CSS<br>`background-color` |
-| `--mp-button-primary-tonal-color` | Public | `rgb(var(--mp-primary-1))` | Local CSS<br>`background-color` |
-| `--mp-button-secondary-color` | Public | `rgb(var(--mp-gray-6))` | Local CSS<br>`background-color` |
-| `--mp-button-secondary-foreground-color` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
-| `--mp-button-secondary-tonal-color` | Public | `rgb(var(--mp-gray-2))` | Local CSS<br>`background-color` |
+| `--mp-button-primary-tonal-color` | Public | `color-mix(in srgb, var(--mp-button-primary-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-button-primary-foreground-color) 18%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
+| `--mp-button-secondary-color` | Public | `rgb(var(--mp-gray-7))`<br>`rgb(var(--mp-gray-4))` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
+| `--mp-button-secondary-foreground-color` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`background-color`, `color` |
+| `--mp-button-secondary-standard-text-color` | Public | `var(--mp-button-secondary-foreground-color)` | Local CSS<br>`color` |
+| `--mp-button-secondary-tonal-color` | Public | `color-mix(in srgb, var(--mp-button-secondary-foreground-color) 7%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 8%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
 | `--mp-button-sm-height` | Public | `40px` | Local CSS<br>`height`, `min-width`, `width` |
 | `--mp-button-sm-padding` | Public | `0 var(--mp-sys-space-5)` | Local CSS<br>`padding` |
 | `--mp-button-solid-state-layer-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`background-color` |
@@ -548,17 +582,20 @@ Source: `src/button/style/token.less`
 | `--mp-button-state-opacity-hover` | Public | `0.08` | Local CSS<br>`opacity` |
 | `--mp-button-success-color` | Public | `var(--mp-sys-color-status-success)` | Local CSS<br>`background-color`, `color` |
 | `--mp-button-success-disabled-color` | Public | `rgb(var(--mp-success-3))`<br>`rgba(var(--mp-success-6), 0.5)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color`, `color` |
-| `--mp-button-success-foreground-color` | Public | `var(--mp-button-success-color)` | Local CSS<br>`color` |
-| `--mp-button-success-tonal-color` | Public | `rgb(var(--mp-success-1))` | Local CSS<br>`background-color` |
-| `--mp-button-tertiary-color` | Public | `rgb(var(--mp-gray-7))` | Local CSS<br>`background-color` |
-| `--mp-button-tertiary-foreground-color` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
+| `--mp-button-success-foreground-color` | Public | `var(--mp-button-success-color)`<br>`var(--mp-sys-color-status-success)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color`, `color` |
+| `--mp-button-success-standard-text-color` | Public | `var(--mp-button-success-foreground-color)` | Local CSS<br>`color` |
+| `--mp-button-success-tonal-color` | Public | `color-mix(in srgb, var(--mp-button-success-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-button-success-foreground-color) 18%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
+| `--mp-button-tertiary-color` | Public | `rgb(var(--mp-gray-6))`<br>`rgb(var(--mp-gray-2))` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
+| `--mp-button-tertiary-foreground-color` | Public | `var(--mp-sys-color-content-tertiary)` | Local CSS<br>`background-color`, `color` |
+| `--mp-button-tertiary-standard-text-color` | Public | `var(--mp-button-tertiary-foreground-color)` | Local CSS<br>`color` |
 | `--mp-button-tertiary-state-layer-color` | Public | `var(--mp-sys-color-content-on-bright)`<br>`var(--mp-sys-color-content-on-dark)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
-| `--mp-button-tertiary-text-color` | Public | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | Local CSS<br>`color` |
-| `--mp-button-tertiary-tonal-color` | Public | `rgb(var(--mp-gray-1))` | Local CSS<br>`background-color` |
+| `--mp-button-tertiary-text-color` | Public | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-primary)` (`:root[maple-theme='dark']`) | Local CSS<br>`color` |
+| `--mp-button-tertiary-tonal-color` | Public | `color-mix(in srgb, var(--mp-button-tertiary-foreground-color) 5%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 4%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
 | `--mp-button-warning-color` | Public | `var(--mp-sys-color-status-warning)` | Local CSS<br>`background-color`, `color` |
 | `--mp-button-warning-disabled-color` | Public | `rgb(var(--mp-warning-3))`<br>`rgba(var(--mp-warning-6), 0.5)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color`, `color` |
-| `--mp-button-warning-foreground-color` | Public | `var(--mp-button-warning-color)` | Local CSS<br>`color` |
-| `--mp-button-warning-tonal-color` | Public | `rgb(var(--mp-warning-1))` | Local CSS<br>`background-color` |
+| `--mp-button-warning-foreground-color` | Public | `var(--mp-button-warning-color)`<br>`var(--mp-sys-color-status-warning)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color`, `color` |
+| `--mp-button-warning-standard-text-color` | Public | `var(--mp-button-warning-foreground-color)` | Local CSS<br>`color` |
+| `--mp-button-warning-tonal-color` | Public | `color-mix(in srgb, var(--mp-button-warning-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-button-warning-foreground-color) 18%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
 | `--mp-button-xl-height` | Public | `64px` | Local CSS<br>`height`, `min-width`, `width` |
 | `--mp-button-xl-padding` | Public | `0 var(--mp-sys-space-8)` | Local CSS<br>`padding` |
 | `--mp-button-xs-height` | Public | `32px` | Local CSS<br>`height`, `min-width`, `width` |
@@ -654,9 +691,9 @@ Source: `src/carousel/style/token.less`
 | `--mp-carousel-card-opacity` | Public | `0.6` | Local CSS<br>`opacity` |
 | `--mp-carousel-card-scale` | Public | `0.85` | Local CSS<br>`transform` |
 | `--mp-carousel-fade-duration` | Public | `var(--mp-sys-motion-duration-standard)` | Local CSS<br>`transition` |
-| `--mp-carousel-focus-color` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`outline` |
-| `--mp-carousel-focus-offset` | Public | `2px` | Local CSS<br>`outline-offset` |
-| `--mp-carousel-focus-width` | Public | `2px` | Local CSS<br>`outline` |
+| `--mp-carousel-focus-color` | Public | `var(--mp-sys-color-action-primary)` | Needs review; do not depend on it |
+| `--mp-carousel-focus-offset` | Public | `2px` | Needs review; do not depend on it |
+| `--mp-carousel-focus-width` | Public | `2px` | Needs review; do not depend on it |
 | `--mp-carousel-indicator-color-active` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`background` |
 | `--mp-carousel-indicator-color-default` | Public | `rgb(255 255 255 / 35%)` | Local CSS<br>`background` |
 | `--mp-carousel-indicator-dot-size` | Public | `8px` | Local CSS<br>`height`, `width` |
@@ -747,26 +784,53 @@ Source: `src/checkbox/style/token.less`
 | `--mp-checkbox-animation-duration` | Public | `var(--mp-sys-motion-duration-standard)` | Local CSS<br>`transition` |
 | `--mp-checkbox-control-border-radius` | Public | `2px` | Local CSS<br>`border-radius` |
 | `--mp-checkbox-control-color` | Public | `var(--mp-sys-color-border-default)` | Local CSS<br>`color` |
-| `--mp-checkbox-control-color-checked` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`color` |
+| `--mp-checkbox-control-color-checked` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`background`, `border-color`, `color` |
 | `--mp-checkbox-control-color-disabled` | Public | `var(--mp-sys-color-content-disabled)` | Local CSS<br>`color` |
-| `--mp-checkbox-control-color-error` | Public | `var(--mp-sys-color-content-danger)` | Local CSS<br>`color` |
+| `--mp-checkbox-control-color-error` | Public | `var(--mp-sys-color-content-danger)` | Local CSS<br>`box-shadow`, `color` |
 | `--mp-checkbox-control-size` | Public | `24px` | Local CSS<br>`height`, `width` |
 | `--mp-checkbox-group-gap` | Public | `0` | Local CSS<br>`gap` |
 | `--mp-checkbox-label-font-size` | Public | `var(--mp-font-size-md)` | Local CSS<br>`font-size` |
 | `--mp-checkbox-label-gap` | Public | `0` | Local CSS<br>`margin-inline-start` |
 | `--mp-checkbox-label-text-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
 | `--mp-checkbox-label-text-color-disabled` | Public | `var(--mp-sys-color-content-disabled)` | Local CSS<br>`color` |
-| `--mp-checkbox-mark-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`background-color`, `border-color`, `color` |
+| `--mp-checkbox-mark-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`background-color`, `color` |
+| `--mp-checkbox-status-danger-color` | Public | `var(--mp-sys-color-status-danger)` | Local CSS<br>`background`, `color` |
+| `--mp-checkbox-status-danger-text-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`background-color`, `color` |
+| `--mp-checkbox-status-default-color` | Public | `var(--mp-color-black)`<br>`rgb(var(--mp-gray-9))` (`:root[maple-theme='dark']`) | Local CSS<br>`background`, `color` |
+| `--mp-checkbox-status-default-text-color` | Public | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color`, `color` |
+| `--mp-checkbox-status-info-color` | Public | `var(--mp-sys-color-status-info)` | Local CSS<br>`background`, `color` |
+| `--mp-checkbox-status-info-text-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`background-color`, `color` |
+| `--mp-checkbox-status-primary-color` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`background`, `color` |
+| `--mp-checkbox-status-primary-text-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`background-color`, `color` |
+| `--mp-checkbox-status-secondary-color` | Public | `rgb(var(--mp-gray-7))`<br>`rgb(var(--mp-gray-4))` (`:root[maple-theme='dark']`) | Local CSS<br>`background`, `color` |
+| `--mp-checkbox-status-secondary-text-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`background-color`, `color` |
+| `--mp-checkbox-status-success-color` | Public | `var(--mp-sys-color-status-success)` | Local CSS<br>`background`, `color` |
+| `--mp-checkbox-status-success-text-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`background-color`, `color` |
+| `--mp-checkbox-status-tertiary-color` | Public | `rgb(var(--mp-gray-6))`<br>`rgb(var(--mp-gray-2))` (`:root[maple-theme='dark']`) | Local CSS<br>`background`, `color` |
+| `--mp-checkbox-status-tertiary-text-color` | Public | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-primary)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color`, `color` |
+| `--mp-checkbox-status-warning-color` | Public | `var(--mp-sys-color-status-warning)` | Local CSS<br>`background`, `color` |
+| `--mp-checkbox-status-warning-text-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`background-color`, `color` |
 | `--mp-internal-checkbox-action-radius` | Internal | `50%` | Local CSS<br>`border-radius` |
 | `--mp-internal-checkbox-background` | Internal | `var(--mp-sys-color-surface-default)` | Local CSS<br>`background-color` |
 | `--mp-internal-checkbox-background-disabled` | Internal | `color-mix(in srgb, var(--mp-sys-color-surface-muted) 82%, var(--mp-sys-color-content-disabled))` | Local CSS<br>`background-color` |
 | `--mp-internal-checkbox-border-radius` | Internal | `var(--mp-checkbox-control-border-radius)` | Local CSS<br>`border-radius` |
 | `--mp-internal-checkbox-border-width` | Internal | `1px` | Local CSS<br>`border` |
-| `--mp-internal-checkbox-focus-width` | Internal | `2px` | Local CSS<br>`box-shadow`, `outline` |
-| `--mp-internal-checkbox-mark-color` | Internal | `var(--mp-checkbox-mark-color)` | Local CSS<br>`background-color`, `border-color`, `color` |
+| `--mp-internal-checkbox-focus-width` | Internal | `2px` | Local CSS<br>`box-shadow` |
+| `--mp-internal-checkbox-mark-color` | Internal | `var(--mp-checkbox-mark-color)` | Local CSS<br>`background-color`, `color` |
 | `--mp-internal-checkbox-mark-height` | Internal | `2px` | Local CSS<br>`height` |
 | `--mp-internal-checkbox-mark-radius` | Internal | `1px` | Local CSS<br>`border-radius` |
 | `--mp-internal-checkbox-mark-size` | Internal | `75%` | Local CSS<br>`height`, `width` |
+| `--mp-internal-checkbox-segment-active-weight` | Internal | `var(--mp-sys-font-weight-medium)` | Local CSS<br>`font-weight` |
+| `--mp-internal-checkbox-segment-bg` | Internal | `var(--mp-sys-color-surface-default)` | Local CSS<br>`background` |
+| `--mp-internal-checkbox-segment-capsule-radius` | Internal | `var(--mp-sys-radius-pill)` | Local CSS<br>`border-radius` |
+| `--mp-internal-checkbox-segment-font-size` | Internal | `var(--mp-sys-font-size-md)` | Local CSS<br>`font-size` |
+| `--mp-internal-checkbox-segment-gap` | Internal | `3px` | Local CSS<br>`border-radius`, `gap`, `min-height`, `min-width`, `padding` |
+| `--mp-internal-checkbox-segment-group-bg` | Internal | `var(--mp-sys-color-surface-muted)` | Local CSS<br>`background` |
+| `--mp-internal-checkbox-segment-height` | Internal | `var(--mp-sys-control-height-md)` | Local CSS<br>`min-height`, `min-width` |
+| `--mp-internal-checkbox-segment-hover` | Internal | `var(--mp-sys-color-state-hover)` | Local CSS<br>`background` |
+| `--mp-internal-checkbox-segment-min-width-ratio` | Internal | `1.5` | Local CSS<br>`min-width` |
+| `--mp-internal-checkbox-segment-padding` | Internal | `var(--mp-sys-space-6)` | Local CSS<br>`padding-inline` |
+| `--mp-internal-checkbox-segment-radius` | Internal | `min(12px, var(--mp-sys-radius-md))` | Local CSS<br>`border-radius` |
 
 </div>
 
@@ -806,9 +870,9 @@ Source: `src/collapse/style/token.less`
 | `--mp-collapse-expand-icon-size` | Public | `16px` | Local CSS<br>`font-size` |
 | `--mp-collapse-expand-icon-spacing-text` | Public | `8px` | Local CSS<br>`gap` |
 | `--mp-collapse-expand-icon-transform` | Public | `rotate(0deg)` | Local CSS<br>`transform` |
-| `--mp-collapse-focus-color` | Public | `currentColor` | Local CSS<br>`outline` |
-| `--mp-collapse-focus-offset` | Public | `-2px` | Local CSS<br>`outline-offset` |
-| `--mp-collapse-focus-width` | Public | `2px` | Local CSS<br>`outline` |
+| `--mp-collapse-focus-color` | Public | `currentColor` | Needs review; do not depend on it |
+| `--mp-collapse-focus-offset` | Public | `-2px` | Needs review; do not depend on it |
+| `--mp-collapse-focus-width` | Public | `2px` | Needs review; do not depend on it |
 | `--mp-collapse-item-border-color` | Public | `var(--mp-sys-color-border-default)` | Local CSS<br>`border-bottom` |
 | `--mp-collapse-item-border-width` | Public | `1px` | Local CSS<br>`border-bottom` |
 | `--mp-collapse-item-margin-top` | Public | `16px` | Local CSS<br>`margin-top` |
@@ -869,10 +933,10 @@ Source: `src/date/style/token.less`
 | `--mp-date-calendar-scroll-height` | Public | `320px` | Local CSS<br>`height` |
 | `--mp-date-calendar-selected-background` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`background` |
 | `--mp-date-calendar-selected-color` | Public | `var(--mp-button-solid-text-color)` | Local CSS<br>`color` |
-| `--mp-date-calendar-today-color` | Public | `var(--mp-button-default-foreground-color)` | Local CSS<br>`background`, `color` |
-| `--mp-date-input-trigger-outline-color` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`outline` |
-| `--mp-date-input-trigger-outline-offset` | Public | `var(--mp-sys-space-1)` | Local CSS<br>`outline-offset` |
-| `--mp-date-input-trigger-outline-width` | Public | `var(--mp-sys-space-1)` | Local CSS<br>`outline` |
+| `--mp-date-calendar-today-color` | Public | `var(--mp-sys-color-content-brand)` | Local CSS<br>`background` |
+| `--mp-date-input-trigger-outline-color` | Public | `var(--mp-sys-color-action-primary)` | Needs review; do not depend on it |
+| `--mp-date-input-trigger-outline-offset` | Public | `var(--mp-sys-space-1)` | Needs review; do not depend on it |
+| `--mp-date-input-trigger-outline-width` | Public | `var(--mp-sys-space-1)` | Needs review; do not depend on it |
 | `--mp-date-input-trigger-padding` | Public | `0` | Local CSS<br>`padding` |
 | `--mp-date-picker-actions-padding` | Public | `0 8px 12px 8px` | Local CSS<br>`padding` |
 | `--mp-date-picker-body-background-color` | Public | `#fff` | Local CSS<br>`background`, `background-color` |
@@ -884,20 +948,19 @@ Source: `src/date/style/token.less`
 | `--mp-date-picker-header-color` | Public | `#555` | Local CSS<br>`color` |
 | `--mp-date-picker-header-padding` | Public | `4px 16px` | Local CSS<br>`padding` |
 | `--mp-date-picker-main-color` | Public | `rgba(0, 0, 0, 0.87)` | Local CSS<br>`color` |
-| `--mp-date-picker-min-width` | Public | `290px` | Local CSS<br>`flex`, `min-width` |
-| `--mp-date-picker-panel-background` | Public | `var(--mp-sys-color-surface-overlay)` | Local CSS<br>`background` |
+| `--mp-date-picker-min-width` | Public | `290px` | Local CSS<br>`min-width` |
+| `--mp-date-picker-panel-background` | Public | `var(--mp-sys-color-surface-overlay)` | Local CSS<br>`background`, `box-shadow` |
 | `--mp-date-picker-panel-border` | Public | `var(--mp-color-border-2)` | Local CSS<br>`border` |
 | `--mp-date-picker-panel-date-width` | Public | `265px` | Local CSS<br>`flex`, `min-width`, `width` |
-| `--mp-date-picker-panel-preferred-width` | Public | `var(--mp-date-picker-popover-width)` | Local CSS<br>`flex`, `width` |
+| `--mp-date-picker-panel-preferred-width` | Public | `var(--mp-date-picker-popover-width)` | Local CSS<br>`width` |
 | `--mp-date-picker-panel-radius` | Public | `8px` | Local CSS<br>`border-radius` |
 | `--mp-date-picker-popover-gap` | Public | `32px` | Local CSS<br>`max-height`, `max-width` |
 | `--mp-date-picker-popover-max-height` | Public | `calc(100dvh - var(--mp-date-picker-popover-gap))` | Local CSS<br>`max-height` |
-| `--mp-date-picker-popover-width` | Public | `calc(var(--mp-date-picker-panel-date-width) + 2px)` | Local CSS<br>`flex`, `width` |
+| `--mp-date-picker-popover-width` | Public | `calc(var(--mp-date-picker-panel-date-width) + 2px)` | Local CSS<br>`width` |
 | `--mp-date-picker-range-background` | Public | `var(--mp-color-primary-light-1)` | Local CSS<br>`background` |
 | `--mp-date-picker-range-disabled-background` | Public | `var(--mp-color-fill-1)` | Local CSS<br>`background` |
 | `--mp-date-picker-range-preview-background` | Public | `var(--mp-color-fill-2)` | Local CSS<br>`background` |
 | `--mp-date-picker-range-preview-outline` | Public | `1px dashed var(--mp-sys-color-action-primary)` | Local CSS<br>`outline` |
-| `--mp-date-picker-shortcuts-column-width` | Public | `128px` | Local CSS<br>`flex`, `width` |
 | `--mp-date-picker-title-background` | Public | `var(--mp-date-picker-body-background-color)` | Local CSS<br>`background` |
 | `--mp-date-picker-title-color` | Public | `var(--mp-color-text-1)` | Local CSS<br>`color` |
 | `--mp-date-picker-title-date-font-size` | Public | `34px` | Local CSS<br>`font-size` |
@@ -919,7 +982,7 @@ Source: `src/date/style/token.less`
 | `--mp-date-toolbar-height` | Public | `var(--mp-picker-toolbar-height, 44px)` | Local CSS<br>`height` |
 | `--mp-date-toolbar-padding` | Public | `var(--mp-picker-toolbar-padding, 0 4px)` | Local CSS<br>`padding` |
 | `--mp-day-picker-content-item-button-font-size` | Public | `var(--mp-font-size-sm)` | Local CSS<br>`font-size` |
-| `--mp-day-picker-content-item-button-height` | Public | `32px` | Local CSS<br>`height` |
+| `--mp-day-picker-content-item-button-height` | Public | `32px` | Local CSS<br>`height`, `inset-inline-end`, `inset-inline-start`, `top`, `width` |
 | `--mp-day-picker-content-item-button-width` | Public | `32px` | Local CSS<br>`width` |
 | `--mp-day-picker-content-item-font-size` | Public | `var(--mp-font-size-sm)` | Local CSS<br>`font-size` |
 | `--mp-day-picker-content-item-min-height` | Public | `21px` | Local CSS<br>`min-height` |
@@ -952,13 +1015,13 @@ Source: `src/date-range/style/token.less`
 | `--mp-date-range-picker-column-label-color` | Public | `var(--mp-color-text-3)` | Local CSS<br>`color` |
 | `--mp-date-range-picker-column-label-font-size` | Public | `var(--mp-internal-temporal-panel-column-label-font-size)` | Local CSS<br>`font-size` |
 | `--mp-date-range-picker-column-label-height` | Public | `var(--mp-internal-temporal-panel-column-label-height)` | Local CSS<br>`height` |
-| `--mp-date-range-picker-quick-time-width` | Public | `var(--mp-internal-temporal-panel-quick-time-width)` | Local CSS<br>`flex`, `width` |
-| `--mp-date-range-picker-summary-active-background` | Public | `var(--mp-internal-temporal-panel-summary-active-background)` | Local CSS<br>`background` |
-| `--mp-date-range-picker-summary-background` | Public | `var(--mp-internal-temporal-panel-summary-background)` | Local CSS<br>`background` |
-| `--mp-date-range-picker-summary-touch-height` | Public | `var(--mp-internal-temporal-panel-touch-height)` | Local CSS<br>`min-height` |
-| `--mp-date-range-picker-value-active-color` | Public | `var(--mp-internal-temporal-panel-summary-active-color)` | Local CSS<br>`color` |
-| `--mp-date-range-picker-value-date-font-size` | Public | `var(--mp-sys-font-size-md)` | Local CSS<br>`font-size` |
-| `--mp-date-range-picker-values-font-weight` | Public | `500` | Local CSS<br>`font-weight` |
+| `--mp-date-range-picker-quick-time-width` | Public | `calc(var(--mp-internal-temporal-panel-quick-time-width) - 20px)` | Local CSS<br>`flex`, `width` |
+| `--mp-date-range-picker-summary-active-background` | Public | `var(--mp-sys-color-state-selected)` | Needs review; do not depend on it |
+| `--mp-date-range-picker-summary-background` | Public | `var(--mp-internal-temporal-panel-summary-background)` | Needs review; do not depend on it |
+| `--mp-date-range-picker-summary-touch-height` | Public | `var(--mp-internal-temporal-panel-touch-height)` | Needs review; do not depend on it |
+| `--mp-date-range-picker-value-active-color` | Public | `var(--mp-sys-color-content-brand)` | Local CSS<br>`background`, `color` |
+| `--mp-date-range-picker-value-date-font-size` | Public | `var(--mp-sys-font-size-md)` | Needs review; do not depend on it |
+| `--mp-date-range-picker-values-font-weight` | Public | `500` | Needs review; do not depend on it |
 | `--mp-date-range-title-font-size` | Public | `var(--mp-picker-title-font-size, 16px)` | Local CSS<br>`font-size` |
 | `--mp-date-range-title-text-color` | Public | `var(--mp-picker-title-text-color, #555)` | Local CSS<br>`color` |
 | `--mp-date-range-toolbar-height` | Public | `var(--mp-picker-toolbar-height, 44px)` | Local CSS<br>`height` |
@@ -1062,9 +1125,9 @@ Source: `src/ellipsis/style/token.less`
 
 | Variable | Layer | Declaration / condition | Consumer / CSS properties |
 | --- | --- | --- | --- |
-| `--mp-ellipsis-focus-color` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`outline` |
-| `--mp-ellipsis-focus-offset` | Public | `2px` | Local CSS<br>`outline-offset` |
-| `--mp-ellipsis-focus-width` | Public | `2px` | Local CSS<br>`outline` |
+| `--mp-ellipsis-focus-color` | Public | `var(--mp-sys-color-action-primary)` | Needs review; do not depend on it |
+| `--mp-ellipsis-focus-offset` | Public | `2px` | Needs review; do not depend on it |
+| `--mp-ellipsis-focus-width` | Public | `2px` | Needs review; do not depend on it |
 
 </div>
 
@@ -1125,7 +1188,7 @@ Source: `src/field-decorator/style/token.less`
 | --- | --- | --- | --- |
 | `--mp-field-blur-color` | Public | `var(--mp-sys-color-content-tertiary)` | Local CSS<br>`border-bottom`, `color` |
 | `--mp-field-border-radius` | Public | `var(--mp-sys-radius-md)` | Local CSS<br>`border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius` |
-| `--mp-field-border-width` | Public | `1px` | Local CSS<br>`border`, `border-bottom`, `margin-inline-start`, `min-height`, `outline`, `outline-offset`, `padding-inline-start` |
+| `--mp-field-border-width` | Public | `1px` | Local CSS<br>`border`, `border-bottom`, `margin-inline-start`, `min-height`, `padding-inline-start` |
 | `--mp-field-caret-color` | Public | `currentColor` | Cross-component CSS<br>`caret-color` |
 | `--mp-field-clear-icon-color` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
 | `--mp-field-clear-icon-size` | Public | `var(--mp-field-icon-size)` | Local CSS<br>`font-size` |
@@ -1137,7 +1200,7 @@ Source: `src/field-decorator/style/token.less`
 | `--mp-field-control-text-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
 | `--mp-field-control-text-color-disabled` | Public | `var(--mp-sys-color-content-disabled)` | Local CSS<br>`-webkit-text-fill-color`, `color` |
 | `--mp-field-error-color` | Public | `var(--mp-sys-color-status-danger)` | Local CSS<br>`border-bottom-color`, `border-color`, `color` |
-| `--mp-field-focus-color` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`border-bottom-color`, `color`, `outline` |
+| `--mp-field-focus-color` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`border-bottom-color`, `color` |
 | `--mp-field-hint-duration` | Public | `0.2s` | Local CSS<br>`transition` |
 | `--mp-field-hint-scale` | Public | `0.75` | Local CSS<br>`font-size`, `top`, `transform` |
 | `--mp-field-hint-space` | Public | `4px` | Local CSS<br>`padding`, `padding-inline-start` |
@@ -1159,17 +1222,31 @@ Source: `src/field-decorator/style/token.less`
 | `--mp-field-size-xl-height` | Public | `64px` | Local CSS<br>`flex`, `height`, `min-height` |
 | `--mp-field-size-xs-font-size` | Public | `12px` | Local CSS<br>`font-size` |
 | `--mp-field-size-xs-height` | Public | `32px` | Local CSS<br>`flex`, `height`, `min-height` |
+| `--mp-field-status-danger-background` | Public | `var(--mp-field-variant-filled-background-error)` | Local CSS<br>`background` |
+| `--mp-field-status-danger-color` | Public | `var(--mp-sys-color-status-danger)` | Local CSS<br>`border-bottom-color`, `border-color`, `color` |
+| `--mp-field-status-info-background` | Public | `color-mix(in srgb, var(--mp-field-status-info-color) 12%, var(--mp-field-variant-filled-background))` | Local CSS<br>`background` |
+| `--mp-field-status-info-color` | Public | `var(--mp-sys-color-status-info)` | Local CSS<br>`background`, `border-bottom-color`, `border-color`, `color` |
+| `--mp-field-status-primary-background` | Public | `color-mix(in srgb, var(--mp-field-status-primary-color) 12%, var(--mp-field-variant-filled-background))` | Local CSS<br>`background` |
+| `--mp-field-status-primary-color` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`background`, `border-bottom-color`, `border-color`, `color` |
+| `--mp-field-status-secondary-background` | Public | `color-mix(in srgb, var(--mp-field-status-secondary-color) 10%, var(--mp-field-variant-filled-background))` | Local CSS<br>`background` |
+| `--mp-field-status-secondary-color` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`background`, `border-bottom-color`, `border-color`, `color` |
+| `--mp-field-status-success-background` | Public | `color-mix(in srgb, var(--mp-field-status-success-color) 12%, var(--mp-field-variant-filled-background))` | Local CSS<br>`background` |
+| `--mp-field-status-success-color` | Public | `var(--mp-sys-color-status-success)` | Local CSS<br>`background`, `border-bottom-color`, `border-color`, `color` |
+| `--mp-field-status-tertiary-background` | Public | `color-mix(in srgb, var(--mp-field-status-tertiary-color) 10%, var(--mp-field-variant-filled-background))` | Local CSS<br>`background` |
+| `--mp-field-status-tertiary-color` | Public | `var(--mp-sys-color-content-tertiary)` | Local CSS<br>`background`, `border-bottom-color`, `border-color`, `color` |
+| `--mp-field-status-warning-background` | Public | `color-mix(in srgb, var(--mp-field-status-warning-color) 12%, var(--mp-field-variant-filled-background))` | Local CSS<br>`background` |
+| `--mp-field-status-warning-color` | Public | `var(--mp-sys-color-status-warning)` | Local CSS<br>`background`, `border-bottom-color`, `border-color`, `color` |
 | `--mp-field-suffix-text-color` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
 | `--mp-field-variant-filled-background` | Public | `var(--mp-sys-color-surface-muted)` | Local CSS<br>`background` |
 | `--mp-field-variant-filled-background-disabled` | Public | `var(--mp-color-fill-2)` | Local CSS<br>`background` |
 | `--mp-field-variant-filled-background-error` | Public | `var(--mp-color-danger-light-1)` | Local CSS<br>`background` |
-| `--mp-field-variant-filled-background-focus` | Public | `var(--mp-color-fill-3)` | Local CSS<br>`background` |
+| `--mp-field-variant-filled-background-focus` | Public | `var(--mp-color-fill-3)` | Needs review; do not depend on it |
 | `--mp-field-variant-filled-background-hover` | Public | `var(--mp-sys-color-state-hover)` | Local CSS<br>`background` |
 | `--mp-field-variant-outline-background` | Public | `transparent` | Local CSS<br>`background` |
 | `--mp-field-variant-outline-border-color` | Public | `var(--mp-sys-color-border-default)` | Local CSS<br>`border`, `border-color` |
 | `--mp-field-variant-outline-border-color-disabled` | Public | `var(--mp-sys-color-border-subtle)` | Local CSS<br>`border-color` |
 | `--mp-field-variant-outline-border-color-error` | Public | `var(--mp-sys-color-status-danger)` | Local CSS<br>`border-color` |
-| `--mp-field-variant-outline-border-color-focus` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`border-color` |
+| `--mp-field-variant-outline-border-color-focus` | Public | `var(--mp-sys-color-action-primary)` | Needs review; do not depend on it |
 | `--mp-field-variant-outline-border-color-hover` | Public | `color-mix(in srgb, var(--mp-field-variant-outline-border-color) 80%, var(--mp-sys-color-border-strong))` | Local CSS<br>`border-color` |
 | `--mp-field-variant-standard-line-color` | Public | `var(--mp-field-blur-color)` | Local CSS<br>`border-bottom` |
 | `--mp-field-variant-standard-line-color-disabled` | Public | `var(--mp-sys-color-border-subtle)` | Local CSS<br>`border-bottom-color` |
@@ -1363,7 +1440,7 @@ Source: `src/input-number/style/token.less`
 | `--mp-input-number-addon-border-color` | Public | `var(--mp-sys-color-border-default)` | Local CSS<br>`border` |
 | `--mp-input-number-addon-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
 | `--mp-input-number-border-radius` | Public | `var(--mp-field-border-radius)` | Local CSS<br>`border-end-end-radius`, `border-end-start-radius`, `border-start-end-radius`, `border-start-start-radius` |
-| `--mp-input-number-border-width` | Public | `1px` | Local CSS<br>`border`, `border-inline-end`, `border-inline-start`, `border-top`, `outline`, `outline-offset` |
+| `--mp-input-number-border-width` | Public | `1px` | Local CSS<br>`border`, `border-inline-end`, `border-inline-start`, `border-top` |
 | `--mp-input-number-caret-color` | Public | `var(--mp-field-caret-color)` | Local CSS<br>`caret-color` |
 | `--mp-input-number-size-lg-step-button-width` | Public | `var(--mp-sys-control-height-lg)` | Local CSS<br>`width` |
 | `--mp-input-number-size-md-step-button-width` | Public | `var(--mp-sys-control-height-md)` | Local CSS<br>`width` |
@@ -1410,10 +1487,10 @@ Source: `src/input-tag/style/token.less`
 | `--mp-input-tag-size-xs-tag-height` | Public | `20px` | Local CSS<br>`line-height`, `max-height`, `min-height` |
 | `--mp-input-tag-tag-color-bg` | Public | `var(--mp-sys-color-surface-default)` | Local CSS<br>`background-color` |
 | `--mp-input-tag-tag-color-bg-disabled` | Public | `var(--mp-sys-color-state-hover)` | Local CSS<br>`background-color` |
-| `--mp-input-tag-tag-color-bg-focus` | Public | `var(--mp-sys-color-state-hover)` | Local CSS<br>`background-color` |
+| `--mp-input-tag-tag-color-bg-focus` | Public | `var(--mp-sys-color-state-hover)` | Needs review; do not depend on it |
 | `--mp-input-tag-tag-color-border` | Public | `var(--mp-color-fill-3)` | Local CSS<br>`border-color` |
 | `--mp-input-tag-tag-color-border-disabled` | Public | `var(--mp-color-fill-3)` | Local CSS<br>`border-color` |
-| `--mp-input-tag-tag-color-border-focus` | Public | `var(--mp-sys-color-state-hover)` | Local CSS<br>`border-color` |
+| `--mp-input-tag-tag-color-border-focus` | Public | `var(--mp-sys-color-state-hover)` | Needs review; do not depend on it |
 | `--mp-input-tag-tag-font-size` | Public | `12px` | Local CSS<br>`font-size` |
 | `--mp-input-tag-tag-margin-right` | Public | `4px` | Local CSS<br>`margin-inline-end` |
 | `--mp-input-tag-tag-margin-y` | Public | `2px` | Local CSS<br>`margin-bottom`, `margin-top`, `max-height` |
@@ -1434,10 +1511,10 @@ Source: `src/link/style/token.less`
 | `--mp-link-danger-color` | Public | `var(--mp-sys-color-content-danger)` | Local CSS<br>`color` |
 | `--mp-link-default-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
 | `--mp-link-disabled-color` | Public | `var(--mp-sys-color-content-disabled)` | Local CSS<br>`color` |
-| `--mp-link-focus-color` | Public | `currentColor` | Local CSS<br>`outline` |
-| `--mp-link-focus-offset` | Public | `2px` | Local CSS<br>`outline-offset` |
-| `--mp-link-focus-opacity` | Public | `0.8` | Local CSS<br>`opacity` |
-| `--mp-link-focus-width` | Public | `2px` | Local CSS<br>`outline` |
+| `--mp-link-focus-color` | Public | `currentColor` | Needs review; do not depend on it |
+| `--mp-link-focus-offset` | Public | `2px` | Needs review; do not depend on it |
+| `--mp-link-focus-opacity` | Public | `0.8` | Needs review; do not depend on it |
+| `--mp-link-focus-width` | Public | `2px` | Needs review; do not depend on it |
 | `--mp-link-font-size` | Public | `var(--mp-sys-font-size-md)` | Local CSS<br>`font-size` |
 | `--mp-link-icon-size` | Public | `1em` | Local CSS<br>`font-size` |
 | `--mp-link-info-color` | Public | `var(--mp-sys-color-content-info)` | Local CSS<br>`color` |
@@ -1635,98 +1712,98 @@ Source: `src/message/style/token.less`
 | `--mp-message-close-margin-right` | Public | `4px` | Local CSS<br>`margin-inline-end` |
 | `--mp-message-close-size` | Public | `32px` | Local CSS<br>`height`, `width` |
 | `--mp-message-content-padding` | Public | `14px 16px` | Local CSS<br>`padding` |
-| `--mp-message-focus-outline-offset` | Public | `-4px` | Local CSS<br>`outline-offset` |
-| `--mp-message-focus-outline-width` | Public | `2px` | Local CSS<br>`outline` |
+| `--mp-message-default-danger-bg` | Public | `var(--mp-sys-color-status-danger)` | Local CSS<br>`background-color` |
+| `--mp-message-default-danger-border-color` | Public | `transparent` | Local CSS<br>`border-color` |
+| `--mp-message-default-danger-close-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
+| `--mp-message-default-danger-content-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
+| `--mp-message-default-danger-icon-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
+| `--mp-message-default-default-bg` | Public | `var(--mp-color-black)`<br>`rgb(var(--mp-gray-9))` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
+| `--mp-message-default-default-border-color` | Public | `transparent` | Local CSS<br>`border-color` |
+| `--mp-message-default-default-close-color` | Public | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | Local CSS<br>`color` |
+| `--mp-message-default-default-content-color` | Public | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | Local CSS<br>`color` |
+| `--mp-message-default-default-icon-color` | Public | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | Local CSS<br>`color` |
+| `--mp-message-default-info-bg` | Public | `var(--mp-sys-color-status-info)` | Local CSS<br>`background-color` |
+| `--mp-message-default-info-border-color` | Public | `transparent` | Local CSS<br>`border-color` |
+| `--mp-message-default-info-close-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
+| `--mp-message-default-info-content-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
+| `--mp-message-default-info-icon-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
+| `--mp-message-default-primary-bg` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`background-color` |
+| `--mp-message-default-primary-border-color` | Public | `transparent` | Local CSS<br>`border-color` |
+| `--mp-message-default-primary-close-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
+| `--mp-message-default-primary-content-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
+| `--mp-message-default-primary-icon-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
+| `--mp-message-default-success-bg` | Public | `var(--mp-sys-color-status-success)` | Local CSS<br>`background-color` |
+| `--mp-message-default-success-border-color` | Public | `transparent` | Local CSS<br>`border-color` |
+| `--mp-message-default-success-close-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
+| `--mp-message-default-success-content-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
+| `--mp-message-default-success-icon-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
+| `--mp-message-default-warning-bg` | Public | `var(--mp-sys-color-status-warning)` | Local CSS<br>`background-color` |
+| `--mp-message-default-warning-border-color` | Public | `transparent` | Local CSS<br>`border-color` |
+| `--mp-message-default-warning-close-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
+| `--mp-message-default-warning-content-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
+| `--mp-message-default-warning-icon-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
+| `--mp-message-focus-outline-offset` | Public | `-4px` | Needs review; do not depend on it |
+| `--mp-message-focus-outline-width` | Public | `2px` | Needs review; do not depend on it |
 | `--mp-message-font-size` | Public | `var(--mp-font-size-md)` | Local CSS<br>`font-size` |
 | `--mp-message-icon-font-size` | Public | `20px` | Local CSS<br>`font-size` |
 | `--mp-message-icon-margin` | Public | `0 8px` | Local CSS<br>`margin` |
 | `--mp-message-margin` | Public | `6px 24px` | Local CSS<br>`margin` |
-| `--mp-message-neutral-danger-bg` | Public | `var(--mp-sys-color-surface-overlay)` | Local CSS<br>`background-color` |
-| `--mp-message-neutral-danger-border-color` | Public | `var(--mp-sys-color-border-default)` | Local CSS<br>`border-color` |
-| `--mp-message-neutral-danger-close-color` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
-| `--mp-message-neutral-danger-content-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
-| `--mp-message-neutral-danger-icon-color` | Public | `var(--mp-sys-color-content-danger)` | Local CSS<br>`color` |
-| `--mp-message-neutral-default-bg` | Public | `var(--mp-sys-color-surface-overlay)` | Local CSS<br>`background-color` |
-| `--mp-message-neutral-default-border-color` | Public | `var(--mp-sys-color-border-default)` | Local CSS<br>`border-color` |
-| `--mp-message-neutral-default-close-color` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
-| `--mp-message-neutral-default-content-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
-| `--mp-message-neutral-default-icon-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
-| `--mp-message-neutral-info-bg` | Public | `var(--mp-sys-color-surface-overlay)` | Local CSS<br>`background-color` |
-| `--mp-message-neutral-info-border-color` | Public | `var(--mp-sys-color-border-default)` | Local CSS<br>`border-color` |
-| `--mp-message-neutral-info-close-color` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
-| `--mp-message-neutral-info-content-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
-| `--mp-message-neutral-info-icon-color` | Public | `var(--mp-sys-color-content-info)` | Local CSS<br>`color` |
-| `--mp-message-neutral-loading-bg` | Public | `var(--mp-sys-color-surface-overlay)` | Local CSS<br>`background-color` |
-| `--mp-message-neutral-loading-border-color` | Public | `var(--mp-sys-color-border-default)` | Local CSS<br>`border-color` |
-| `--mp-message-neutral-loading-close-color` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
-| `--mp-message-neutral-loading-content-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
-| `--mp-message-neutral-loading-icon-color` | Public | `var(--mp-sys-color-content-brand)` | Local CSS<br>`color` |
-| `--mp-message-neutral-success-bg` | Public | `var(--mp-sys-color-surface-overlay)` | Local CSS<br>`background-color` |
-| `--mp-message-neutral-success-border-color` | Public | `var(--mp-sys-color-border-default)` | Local CSS<br>`border-color` |
-| `--mp-message-neutral-success-close-color` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
-| `--mp-message-neutral-success-content-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
-| `--mp-message-neutral-success-icon-color` | Public | `var(--mp-sys-color-content-success)` | Local CSS<br>`color` |
-| `--mp-message-neutral-warning-bg` | Public | `var(--mp-sys-color-surface-overlay)` | Local CSS<br>`background-color` |
-| `--mp-message-neutral-warning-border-color` | Public | `var(--mp-sys-color-border-default)` | Local CSS<br>`border-color` |
-| `--mp-message-neutral-warning-close-color` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
-| `--mp-message-neutral-warning-content-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
-| `--mp-message-neutral-warning-icon-color` | Public | `var(--mp-sys-color-content-warning)` | Local CSS<br>`color` |
-| `--mp-message-solid-danger-bg` | Public | `var(--mp-sys-color-status-danger)` | Local CSS<br>`background-color` |
-| `--mp-message-solid-danger-border-color` | Public | `transparent` | Local CSS<br>`border-color` |
-| `--mp-message-solid-danger-close-color` | Public | `var(--mp-sys-color-content-on-bright)` | Local CSS<br>`color` |
-| `--mp-message-solid-danger-content-color` | Public | `var(--mp-sys-color-content-on-bright)` | Local CSS<br>`color` |
-| `--mp-message-solid-danger-icon-color` | Public | `var(--mp-sys-color-content-on-bright)` | Local CSS<br>`color` |
-| `--mp-message-solid-default-bg` | Public | `#333` | Local CSS<br>`background-color` |
-| `--mp-message-solid-default-border-color` | Public | `transparent` | Local CSS<br>`border-color` |
-| `--mp-message-solid-default-close-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
-| `--mp-message-solid-default-content-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
-| `--mp-message-solid-default-icon-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
-| `--mp-message-solid-info-bg` | Public | `var(--mp-sys-color-status-info)` | Local CSS<br>`background-color` |
-| `--mp-message-solid-info-border-color` | Public | `transparent` | Local CSS<br>`border-color` |
-| `--mp-message-solid-info-close-color` | Public | `var(--mp-sys-color-content-on-bright)` | Local CSS<br>`color` |
-| `--mp-message-solid-info-content-color` | Public | `var(--mp-sys-color-content-on-bright)` | Local CSS<br>`color` |
-| `--mp-message-solid-info-icon-color` | Public | `var(--mp-sys-color-content-on-bright)` | Local CSS<br>`color` |
-| `--mp-message-solid-loading-bg` | Public | `#333` | Local CSS<br>`background-color` |
-| `--mp-message-solid-loading-border-color` | Public | `transparent` | Local CSS<br>`border-color` |
-| `--mp-message-solid-loading-close-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
-| `--mp-message-solid-loading-content-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
-| `--mp-message-solid-loading-icon-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
-| `--mp-message-solid-success-bg` | Public | `var(--mp-sys-color-status-success)` | Local CSS<br>`background-color` |
-| `--mp-message-solid-success-border-color` | Public | `transparent` | Local CSS<br>`border-color` |
-| `--mp-message-solid-success-close-color` | Public | `var(--mp-sys-color-content-on-bright)` | Local CSS<br>`color` |
-| `--mp-message-solid-success-content-color` | Public | `var(--mp-sys-color-content-on-bright)` | Local CSS<br>`color` |
-| `--mp-message-solid-success-icon-color` | Public | `var(--mp-sys-color-content-on-bright)` | Local CSS<br>`color` |
-| `--mp-message-solid-warning-bg` | Public | `var(--mp-sys-color-status-warning)` | Local CSS<br>`background-color` |
-| `--mp-message-solid-warning-border-color` | Public | `transparent` | Local CSS<br>`border-color` |
-| `--mp-message-solid-warning-close-color` | Public | `var(--mp-sys-color-content-on-bright)` | Local CSS<br>`color` |
-| `--mp-message-solid-warning-content-color` | Public | `var(--mp-sys-color-content-on-bright)` | Local CSS<br>`color` |
-| `--mp-message-solid-warning-icon-color` | Public | `var(--mp-sys-color-content-on-bright)` | Local CSS<br>`color` |
-| `--mp-message-tonal-danger-bg` | Public | `var(--mp-color-danger-light-1)` | Local CSS<br>`background-color` |
+| `--mp-message-text-danger-bg` | Public | `var(--mp-sys-color-surface-overlay)` | Local CSS<br>`background-color` |
+| `--mp-message-text-danger-border-color` | Public | `transparent` | Local CSS<br>`border-color` |
+| `--mp-message-text-danger-close-color` | Public | `var(--mp-sys-color-content-danger)` | Local CSS<br>`color` |
+| `--mp-message-text-danger-content-color` | Public | `var(--mp-sys-color-content-danger)` | Local CSS<br>`color` |
+| `--mp-message-text-danger-icon-color` | Public | `var(--mp-sys-color-content-danger)` | Local CSS<br>`color` |
+| `--mp-message-text-default-bg` | Public | `var(--mp-sys-color-surface-overlay)` | Local CSS<br>`background-color` |
+| `--mp-message-text-default-border-color` | Public | `transparent` | Local CSS<br>`border-color` |
+| `--mp-message-text-default-close-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
+| `--mp-message-text-default-content-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
+| `--mp-message-text-default-icon-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
+| `--mp-message-text-info-bg` | Public | `var(--mp-sys-color-surface-overlay)` | Local CSS<br>`background-color` |
+| `--mp-message-text-info-border-color` | Public | `transparent` | Local CSS<br>`border-color` |
+| `--mp-message-text-info-close-color` | Public | `var(--mp-sys-color-content-info)` | Local CSS<br>`color` |
+| `--mp-message-text-info-content-color` | Public | `var(--mp-sys-color-content-info)` | Local CSS<br>`color` |
+| `--mp-message-text-info-icon-color` | Public | `var(--mp-sys-color-content-info)` | Local CSS<br>`color` |
+| `--mp-message-text-primary-bg` | Public | `var(--mp-sys-color-surface-overlay)` | Local CSS<br>`background-color` |
+| `--mp-message-text-primary-border-color` | Public | `transparent` | Local CSS<br>`border-color` |
+| `--mp-message-text-primary-close-color` | Public | `var(--mp-sys-color-content-brand)` | Local CSS<br>`color` |
+| `--mp-message-text-primary-content-color` | Public | `var(--mp-sys-color-content-brand)` | Local CSS<br>`color` |
+| `--mp-message-text-primary-icon-color` | Public | `var(--mp-sys-color-content-brand)` | Local CSS<br>`color` |
+| `--mp-message-text-success-bg` | Public | `var(--mp-sys-color-surface-overlay)` | Local CSS<br>`background-color` |
+| `--mp-message-text-success-border-color` | Public | `transparent` | Local CSS<br>`border-color` |
+| `--mp-message-text-success-close-color` | Public | `var(--mp-sys-color-content-success)` | Local CSS<br>`color` |
+| `--mp-message-text-success-content-color` | Public | `var(--mp-sys-color-content-success)` | Local CSS<br>`color` |
+| `--mp-message-text-success-icon-color` | Public | `var(--mp-sys-color-content-success)` | Local CSS<br>`color` |
+| `--mp-message-text-warning-bg` | Public | `var(--mp-sys-color-surface-overlay)` | Local CSS<br>`background-color` |
+| `--mp-message-text-warning-border-color` | Public | `transparent` | Local CSS<br>`border-color` |
+| `--mp-message-text-warning-close-color` | Public | `var(--mp-sys-color-content-warning)` | Local CSS<br>`color` |
+| `--mp-message-text-warning-content-color` | Public | `var(--mp-sys-color-content-warning)` | Local CSS<br>`color` |
+| `--mp-message-text-warning-icon-color` | Public | `var(--mp-sys-color-content-warning)` | Local CSS<br>`color` |
+| `--mp-message-tonal-danger-bg` | Public | `color-mix(in srgb, var(--mp-sys-color-status-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-danger) 18%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
 | `--mp-message-tonal-danger-border-color` | Public | `transparent` | Local CSS<br>`border-color` |
 | `--mp-message-tonal-danger-close-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
 | `--mp-message-tonal-danger-content-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
 | `--mp-message-tonal-danger-icon-color` | Public | `var(--mp-sys-color-content-danger)` | Local CSS<br>`color` |
-| `--mp-message-tonal-default-bg` | Public | `var(--mp-sys-color-surface-muted)` | Local CSS<br>`background-color` |
+| `--mp-message-tonal-default-bg` | Public | `color-mix(in srgb, var(--mp-sys-color-content-primary) 8%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 12%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
 | `--mp-message-tonal-default-border-color` | Public | `transparent` | Local CSS<br>`border-color` |
 | `--mp-message-tonal-default-close-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
 | `--mp-message-tonal-default-content-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
 | `--mp-message-tonal-default-icon-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
-| `--mp-message-tonal-info-bg` | Public | `rgba(var(--mp-blue-6), 0.12)` | Local CSS<br>`background-color` |
+| `--mp-message-tonal-info-bg` | Public | `color-mix(in srgb, var(--mp-sys-color-status-info) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-info) 18%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
 | `--mp-message-tonal-info-border-color` | Public | `transparent` | Local CSS<br>`border-color` |
 | `--mp-message-tonal-info-close-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
 | `--mp-message-tonal-info-content-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
 | `--mp-message-tonal-info-icon-color` | Public | `var(--mp-sys-color-content-info)` | Local CSS<br>`color` |
-| `--mp-message-tonal-loading-bg` | Public | `var(--mp-color-primary-light-1)` | Local CSS<br>`background-color` |
-| `--mp-message-tonal-loading-border-color` | Public | `transparent` | Local CSS<br>`border-color` |
-| `--mp-message-tonal-loading-close-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
-| `--mp-message-tonal-loading-content-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
-| `--mp-message-tonal-loading-icon-color` | Public | `var(--mp-sys-color-content-brand)` | Local CSS<br>`color` |
-| `--mp-message-tonal-success-bg` | Public | `var(--mp-color-success-light-1)` | Local CSS<br>`background-color` |
+| `--mp-message-tonal-primary-bg` | Public | `color-mix(in srgb, var(--mp-sys-color-action-primary) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-action-primary) 18%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
+| `--mp-message-tonal-primary-border-color` | Public | `transparent` | Local CSS<br>`border-color` |
+| `--mp-message-tonal-primary-close-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
+| `--mp-message-tonal-primary-content-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
+| `--mp-message-tonal-primary-icon-color` | Public | `var(--mp-sys-color-content-brand)` | Local CSS<br>`color` |
+| `--mp-message-tonal-success-bg` | Public | `color-mix(in srgb, var(--mp-sys-color-status-success) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-success) 18%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
 | `--mp-message-tonal-success-border-color` | Public | `transparent` | Local CSS<br>`border-color` |
 | `--mp-message-tonal-success-close-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
 | `--mp-message-tonal-success-content-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
 | `--mp-message-tonal-success-icon-color` | Public | `var(--mp-sys-color-content-success)` | Local CSS<br>`color` |
-| `--mp-message-tonal-warning-bg` | Public | `var(--mp-color-warning-light-1)` | Local CSS<br>`background-color` |
+| `--mp-message-tonal-warning-bg` | Public | `color-mix(in srgb, var(--mp-sys-color-status-warning) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-warning) 18%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
 | `--mp-message-tonal-warning-border-color` | Public | `transparent` | Local CSS<br>`border-color` |
 | `--mp-message-tonal-warning-close-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
 | `--mp-message-tonal-warning-content-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
@@ -1750,7 +1827,7 @@ Source: `src/nav-menu/style/token.less`
 
 | Variable | Layer | Declaration / condition | Consumer / CSS properties |
 | --- | --- | --- | --- |
-| `--mp-nav-menu-active-color` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`color`, `outline` |
+| `--mp-nav-menu-active-color` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`color` |
 | `--mp-nav-menu-arrow-size` | Public | `6px` | Local CSS<br>`height`, `width` |
 | `--mp-nav-menu-background` | Public | `var(--mp-sys-color-surface-overlay)` | Local CSS<br>`background` |
 | `--mp-nav-menu-border-color` | Public | `var(--mp-sys-color-border-default)` | Local CSS<br>`border-top` |
@@ -1779,20 +1856,20 @@ Source: `src/notice-bar/style/token.less`
 | --- | --- | --- | --- |
 | `--mp-notice-bar-close-margin` | Public | `0 0 0 8px` | Local CSS<br>`margin` |
 | `--mp-notice-bar-close-margin-rtl` | Public | `0 8px 0 0` | Local CSS<br>`margin` |
-| `--mp-notice-bar-danger-background` | Public | `var(--mp-color-danger)` | Local CSS<br>`background` |
-| `--mp-notice-bar-danger-color` | Public | `var(--mp-color-white)` | Local CSS<br>`color` |
+| `--mp-notice-bar-danger-background` | Public | `var(--mp-sys-color-status-danger)` | Local CSS<br>`background` |
+| `--mp-notice-bar-danger-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
 | `--mp-notice-bar-font-size` | Public | `var(--mp-font-size-md)` | Local CSS<br>`font-size` |
 | `--mp-notice-bar-height` | Public | `40px` | Local CSS<br>`min-height` |
 | `--mp-notice-bar-icon-margin` | Public | `0 8px 0 0` | Local CSS<br>`margin` |
 | `--mp-notice-bar-icon-margin-rtl` | Public | `0 0 0 8px` | Local CSS<br>`margin` |
 | `--mp-notice-bar-icon-size` | Public | `18px` | Local CSS<br>`font-size` |
-| `--mp-notice-bar-info-background` | Public | `var(--mp-color-info)` | Local CSS<br>`background` |
-| `--mp-notice-bar-info-color` | Public | `var(--mp-color-white)` | Local CSS<br>`color` |
+| `--mp-notice-bar-info-background` | Public | `var(--mp-sys-color-status-info)` | Local CSS<br>`background` |
+| `--mp-notice-bar-info-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
 | `--mp-notice-bar-padding` | Public | `0 12px` | Local CSS<br>`padding` |
-| `--mp-notice-bar-success-background` | Public | `var(--mp-color-success)` | Local CSS<br>`background` |
-| `--mp-notice-bar-success-color` | Public | `var(--mp-color-white)` | Local CSS<br>`color` |
-| `--mp-notice-bar-warning-background` | Public | `var(--mp-color-warning)` | Local CSS<br>`background` |
-| `--mp-notice-bar-warning-color` | Public | `var(--mp-color-white)` | Local CSS<br>`color` |
+| `--mp-notice-bar-success-background` | Public | `var(--mp-sys-color-status-success)` | Local CSS<br>`background` |
+| `--mp-notice-bar-success-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
+| `--mp-notice-bar-warning-background` | Public | `var(--mp-sys-color-status-warning)` | Local CSS<br>`background` |
+| `--mp-notice-bar-warning-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
 
 </div>
 
@@ -1872,10 +1949,10 @@ Source: `src/pagination/style/token.less`
 | `--mp-pagination-active-color` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`color` |
 | `--mp-pagination-disabled-background` | Public | `var(--mp-color-fill-1)` | Local CSS<br>`background` |
 | `--mp-pagination-disabled-color` | Public | `var(--mp-color-text-disabled)` | Local CSS<br>`color` |
-| `--mp-pagination-focus-color` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`outline` |
-| `--mp-pagination-focus-offset` | Public | `1px` | Local CSS<br>`outline-offset` |
+| `--mp-pagination-focus-color` | Public | `var(--mp-sys-color-action-primary)` | Needs review; do not depend on it |
+| `--mp-pagination-focus-offset` | Public | `1px` | Needs review; do not depend on it |
 | `--mp-pagination-focus-space` | Public | `3px` | Local CSS<br>`padding` |
-| `--mp-pagination-focus-width` | Public | `2px` | Local CSS<br>`outline` |
+| `--mp-pagination-focus-width` | Public | `2px` | Needs review; do not depend on it |
 | `--mp-pagination-font-size` | Public | `var(--mp-sys-font-size-md)` | Local CSS<br>`font-size` |
 | `--mp-pagination-gap` | Public | `var(--mp-sys-space-5)` | Local CSS<br>`gap` |
 | `--mp-pagination-hover-background` | Public | `var(--mp-color-fill-1)` | Local CSS<br>`background` |
@@ -2085,14 +2162,18 @@ Source: `src/radio/style/token.less`
 
 | Variable | Layer | Declaration / condition | Consumer / CSS properties |
 | --- | --- | --- | --- |
-| `--mp-internal-radio-focus-width` | Internal | `2px` | Local CSS<br>`box-shadow`, `text-decoration-thickness` |
+| `--mp-internal-radio-focus-width` | Internal | `2px` | Local CSS<br>`box-shadow` |
+| `--mp-internal-radio-segment-active-weight` | Internal | `var(--mp-sys-font-weight-medium)` | Local CSS<br>`font-weight` |
 | `--mp-internal-radio-segment-bg` | Internal | `var(--mp-sys-color-surface-default)` | Local CSS<br>`background` |
-| `--mp-internal-radio-segment-gap` | Internal | `3px` | Local CSS<br>`gap`, `padding` |
+| `--mp-internal-radio-segment-capsule-radius` | Internal | `var(--mp-sys-radius-pill)` | Local CSS<br>`border-radius` |
+| `--mp-internal-radio-segment-font-size` | Internal | `var(--mp-sys-font-size-md)` | Local CSS<br>`font-size` |
+| `--mp-internal-radio-segment-gap` | Internal | `3px` | Local CSS<br>`border-radius`, `gap`, `min-height`, `min-width`, `padding` |
 | `--mp-internal-radio-segment-group-bg` | Internal | `var(--mp-sys-color-surface-muted)` | Local CSS<br>`background` |
-| `--mp-internal-radio-segment-height` | Internal | `var(--mp-sys-control-height-md)` | Local CSS<br>`line-height`, `min-height` |
+| `--mp-internal-radio-segment-height` | Internal | `var(--mp-sys-control-height-md)` | Local CSS<br>`min-height`, `min-width` |
 | `--mp-internal-radio-segment-hover` | Internal | `var(--mp-sys-color-state-hover)` | Local CSS<br>`background` |
-| `--mp-internal-radio-segment-padding` | Internal | `12px` | Local CSS<br>`padding-inline` |
-| `--mp-internal-radio-segment-radius` | Internal | `var(--mp-sys-radius-md)` | Local CSS<br>`border-radius` |
+| `--mp-internal-radio-segment-min-width-ratio` | Internal | `1.5` | Local CSS<br>`min-width` |
+| `--mp-internal-radio-segment-padding` | Internal | `var(--mp-sys-space-6)` | Local CSS<br>`padding-inline` |
+| `--mp-internal-radio-segment-radius` | Internal | `min(12px, var(--mp-sys-radius-md))` | Local CSS<br>`border-radius` |
 | `--mp-radio-action-padding` | Public | `6px` | Local CSS<br>`padding` |
 | `--mp-radio-animation-duration` | Public | `var(--mp-sys-motion-duration-standard)` | Local CSS<br>`transition` |
 | `--mp-radio-control-color` | Public | `var(--mp-sys-color-border-default)` | Local CSS<br>`color` |
@@ -2105,6 +2186,30 @@ Source: `src/radio/style/token.less`
 | `--mp-radio-label-gap` | Public | `0` | Local CSS<br>`margin-inline-start` |
 | `--mp-radio-label-text-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
 | `--mp-radio-label-text-color-disabled` | Public | `var(--mp-sys-color-content-disabled)` | Local CSS<br>`color` |
+| `--mp-radio-status-danger-bg-color` | Public | `var(--mp-radio-status-danger-color)` | Local CSS<br>`background` |
+| `--mp-radio-status-danger-color` | Public | `var(--mp-sys-color-status-danger)` | Local CSS<br>`background`, `color` |
+| `--mp-radio-status-danger-text-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
+| `--mp-radio-status-default-bg-color` | Public | `var(--mp-radio-status-default-color)` | Local CSS<br>`background` |
+| `--mp-radio-status-default-color` | Public | `var(--mp-color-black)`<br>`rgb(var(--mp-gray-9))` (`:root[maple-theme='dark']`) | Local CSS<br>`background`, `color` |
+| `--mp-radio-status-default-text-color` | Public | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | Local CSS<br>`color` |
+| `--mp-radio-status-info-bg-color` | Public | `var(--mp-radio-status-info-color)` | Local CSS<br>`background` |
+| `--mp-radio-status-info-color` | Public | `var(--mp-sys-color-status-info)` | Local CSS<br>`background`, `color` |
+| `--mp-radio-status-info-text-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
+| `--mp-radio-status-primary-bg-color` | Public | `var(--mp-radio-status-primary-color)` | Local CSS<br>`background` |
+| `--mp-radio-status-primary-color` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`background`, `color` |
+| `--mp-radio-status-primary-text-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
+| `--mp-radio-status-secondary-bg-color` | Public | `var(--mp-radio-status-secondary-color)` | Local CSS<br>`background` |
+| `--mp-radio-status-secondary-color` | Public | `rgb(var(--mp-gray-7))`<br>`rgb(var(--mp-gray-4))` (`:root[maple-theme='dark']`) | Local CSS<br>`background`, `color` |
+| `--mp-radio-status-secondary-text-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
+| `--mp-radio-status-success-bg-color` | Public | `var(--mp-radio-status-success-color)` | Local CSS<br>`background` |
+| `--mp-radio-status-success-color` | Public | `var(--mp-sys-color-status-success)` | Local CSS<br>`background`, `color` |
+| `--mp-radio-status-success-text-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
+| `--mp-radio-status-tertiary-bg-color` | Public | `var(--mp-radio-status-tertiary-color)` | Local CSS<br>`background` |
+| `--mp-radio-status-tertiary-color` | Public | `rgb(var(--mp-gray-6))`<br>`rgb(var(--mp-gray-2))` (`:root[maple-theme='dark']`) | Local CSS<br>`background`, `color` |
+| `--mp-radio-status-tertiary-text-color` | Public | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-primary)` (`:root[maple-theme='dark']`) | Local CSS<br>`color` |
+| `--mp-radio-status-warning-bg-color` | Public | `var(--mp-radio-status-warning-color)` | Local CSS<br>`background` |
+| `--mp-radio-status-warning-color` | Public | `var(--mp-sys-color-status-warning)` | Local CSS<br>`background`, `color` |
+| `--mp-radio-status-warning-text-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
 
 </div>
 
@@ -2122,13 +2227,21 @@ Source: `src/rate/style/token.less`
 | `--mp-rate-disabled-color` | Public | `var(--mp-sys-color-content-disabled)` | Local CSS<br>`color` |
 | `--mp-rate-empty-color` | Public | `var(--mp-color-text)` | Local CSS<br>`color` |
 | `--mp-rate-error-color` | Public | `var(--mp-sys-color-content-danger)` | Local CSS<br>`color` |
-| `--mp-rate-focus-color` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`outline` |
-| `--mp-rate-focus-offset` | Public | `2px` | Local CSS<br>`outline-offset` |
-| `--mp-rate-focus-width` | Public | `2px` | Local CSS<br>`outline` |
+| `--mp-rate-focus-color` | Public | `var(--mp-sys-color-action-primary)` | Needs review; do not depend on it |
+| `--mp-rate-focus-offset` | Public | `2px` | Needs review; do not depend on it |
+| `--mp-rate-focus-width` | Public | `2px` | Needs review; do not depend on it |
 | `--mp-rate-gap` | Public | `0px` | Local CSS<br>`margin-inline-end` |
 | `--mp-rate-min-height` | Public | `0px` | Local CSS<br>`min-height` |
 | `--mp-rate-scale-duration` | Public | `250ms` | Local CSS<br>`animation` |
 | `--mp-rate-size` | Public | `24px` | Local CSS<br>`font-size` |
+| `--mp-rate-status-danger-color` | Public | `var(--mp-sys-color-status-danger)` | Local CSS<br>`color` |
+| `--mp-rate-status-default-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
+| `--mp-rate-status-info-color` | Public | `var(--mp-sys-color-status-info)` | Local CSS<br>`color` |
+| `--mp-rate-status-primary-color` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`color` |
+| `--mp-rate-status-secondary-color` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
+| `--mp-rate-status-success-color` | Public | `var(--mp-sys-color-status-success)` | Local CSS<br>`color` |
+| `--mp-rate-status-tertiary-color` | Public | `var(--mp-sys-color-content-tertiary)` | Local CSS<br>`color` |
+| `--mp-rate-status-warning-color` | Public | `var(--mp-sys-color-status-warning)` | Local CSS<br>`color` |
 | `--mp-rate-transition-duration` | Public | `250ms` | Local CSS<br>`transition` |
 | `--mp-rate-transition-timing-function` | Public | `ease` | Local CSS<br>`animation`, `transition` |
 
@@ -2142,31 +2255,31 @@ Source: `src/result/style/token.less`
 
 | Variable | Layer | Declaration / condition | Consumer / CSS properties |
 | --- | --- | --- | --- |
-| `--mp-result-background` | Public | `var(--mp-color-bg-white)` | Local CSS<br>`background-color` |
+| `--mp-result-background` | Public | `var(--mp-sys-color-surface-default)` | Local CSS<br>`background-color` |
 | `--mp-result-border-radius` | Public | `3px` | Local CSS<br>`border-radius` |
 | `--mp-result-content-margin` | Public | `20px 0 0` | Local CSS<br>`margin` |
-| `--mp-result-danger-border-color` | Public | `rgba(244, 67, 54, 0.3)` | Local CSS<br>`border-color` |
+| `--mp-result-danger-border-color` | Public | `color-mix(in srgb, var(--mp-sys-color-status-danger) 30%, transparent)` | Local CSS<br>`border-color` |
 | `--mp-result-danger-color` | Public | `var(--mp-sys-color-content-danger)` | Local CSS<br>`fill` |
-| `--mp-result-empty-border-color` | Public | `rgba(158, 158, 158, 0.3)` | Local CSS<br>`border-color` |
-| `--mp-result-empty-color` | Public | `#9e9e9e` | Local CSS<br>`fill` |
+| `--mp-result-empty-border-color` | Public | `color-mix(in srgb, var(--mp-sys-color-content-tertiary) 24%, transparent)` | Local CSS<br>`border-color` |
+| `--mp-result-empty-color` | Public | `var(--mp-sys-color-content-tertiary)` | Local CSS<br>`fill` |
 | `--mp-result-extra-margin` | Public | `20px 0 0` | Local CSS<br>`margin` |
 | `--mp-result-image-size` | Public | `80px` | Local CSS<br>`border`, `height`, `width` |
-| `--mp-result-info-border-color` | Public | `rgba(0, 175, 239, 0.3)` | Local CSS<br>`border-color` |
+| `--mp-result-info-border-color` | Public | `color-mix(in srgb, var(--mp-sys-color-status-info) 30%, transparent)` | Local CSS<br>`border-color` |
 | `--mp-result-info-color` | Public | `var(--mp-sys-color-content-info)` | Local CSS<br>`fill` |
 | `--mp-result-padding` | Public | `24px` | Local CSS<br>`padding` |
-| `--mp-result-question-border-color` | Public | `rgba(96, 125, 139, 0.3)` | Local CSS<br>`border-color` |
-| `--mp-result-question-color` | Public | `#607d8b` | Local CSS<br>`fill` |
-| `--mp-result-subtitle-color` | Public | `rgba(0, 0, 0, 0.6)` | Local CSS<br>`color` |
+| `--mp-result-question-border-color` | Public | `color-mix(in srgb, var(--mp-sys-color-content-secondary) 24%, transparent)` | Local CSS<br>`border-color` |
+| `--mp-result-question-color` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`fill` |
+| `--mp-result-subtitle-color` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
 | `--mp-result-subtitle-font-size` | Public | `14px` | Local CSS<br>`font-size` |
 | `--mp-result-subtitle-line-height` | Public | `1.6` | Local CSS<br>`line-height` |
 | `--mp-result-subtitle-margin` | Public | `10px 0 0` | Local CSS<br>`margin` |
-| `--mp-result-success-border-color` | Public | `rgba(0, 196, 143, 0.3)` | Local CSS<br>`border-color` |
+| `--mp-result-success-border-color` | Public | `color-mix(in srgb, var(--mp-sys-color-status-success) 30%, transparent)` | Local CSS<br>`border-color` |
 | `--mp-result-success-color` | Public | `var(--mp-sys-color-content-success)` | Local CSS<br>`fill` |
-| `--mp-result-title-color` | Public | `#444` | Local CSS<br>`color` |
+| `--mp-result-title-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
 | `--mp-result-title-font-size` | Public | `32px` | Local CSS<br>`font-size` |
 | `--mp-result-title-font-weight` | Public | `500` | Local CSS<br>`font-weight` |
 | `--mp-result-title-margin` | Public | `15px 0 0` | Local CSS<br>`margin` |
-| `--mp-result-warning-border-color` | Public | `rgba(255, 159, 0, 0.3)` | Local CSS<br>`border-color` |
+| `--mp-result-warning-border-color` | Public | `color-mix(in srgb, var(--mp-sys-color-status-warning) 30%, transparent)` | Local CSS<br>`border-color` |
 | `--mp-result-warning-color` | Public | `var(--mp-sys-color-content-warning)` | Local CSS<br>`fill` |
 
 </div>
@@ -2217,8 +2330,8 @@ Source: `src/search/style/token.less`
 | `--mp-search-color-bg` | Public | `var(--mp-sys-color-surface-default)` | Local CSS<br>`background` |
 | `--mp-search-color-icon` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
 | `--mp-search-field-color-bg` | Public | `var(--mp-sys-color-surface-muted)` | Local CSS<br>`background` |
-| `--mp-search-field-radius` | Public | `4px` | Local CSS<br>`border-radius` |
-| `--mp-search-field-size-min-height` | Public | `36px` | Local CSS<br>`border-radius`, `line-height`, `min-height` |
+| `--mp-search-field-radius` | Public | `var(--mp-sys-radius-pill)` | Local CSS<br>`border-radius` |
+| `--mp-search-field-size-min-height` | Public | `36px` | Local CSS<br>`line-height`, `min-height` |
 | `--mp-search-field-spacing-padding` | Public | `0 12px` | Local CSS<br>`padding` |
 | `--mp-search-history-item-color-border` | Public | `var(--mp-sys-color-border-default)` | Local CSS<br>`border-bottom` |
 | `--mp-search-history-item-color-text` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
@@ -2292,7 +2405,7 @@ Source: `src/section/style/token.less`
 | `--mp-section-title-line-height` | Public | `24px` | Local CSS<br>`line-height` |
 | `--mp-section-title-size` | Public | `16px` | Local CSS<br>`font-size` |
 | `--mp-section-title-weight` | Public | `600` | Local CSS<br>`font-weight` |
-| `--mp-section-tonal-background` | Public | `var(--mp-sys-color-surface-muted)` | Local CSS<br>`background-color` |
+| `--mp-section-tonal-background` | Public | `color-mix(in srgb, var(--mp-sys-color-surface-muted) 60%, var(--mp-section-card-background))` | Local CSS<br>`background-color` |
 
 </div>
 
@@ -2348,8 +2461,17 @@ Source: `src/signature/style/token.less`
 | Variable | Layer | Declaration / condition | Consumer / CSS properties |
 | --- | --- | --- | --- |
 | `--mp-signature-background-color` | Public | `var(--mp-color-fill-3)` | Local CSS<br>`background` |
+| `--mp-signature-border-color` | Public | `transparent` | Local CSS<br>`border` |
 | `--mp-signature-border-radius` | Public | `4px` | Local CSS<br>`border-radius` |
+| `--mp-signature-error-color` | Public | `var(--mp-sys-color-status-danger)` | Local CSS<br>`border-color` |
 | `--mp-signature-height` | Public | `200px` | Local CSS<br>`height` |
+| `--mp-signature-status-danger-color` | Public | `var(--mp-sys-color-status-danger)` | Local CSS<br>`background`, `border-color` |
+| `--mp-signature-status-info-color` | Public | `var(--mp-sys-color-status-info)` | Local CSS<br>`background`, `border-color` |
+| `--mp-signature-status-primary-color` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`background`, `border-color` |
+| `--mp-signature-status-secondary-color` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`background`, `border-color` |
+| `--mp-signature-status-success-color` | Public | `var(--mp-sys-color-status-success)` | Local CSS<br>`background`, `border-color` |
+| `--mp-signature-status-tertiary-color` | Public | `var(--mp-sys-color-content-tertiary)` | Local CSS<br>`background`, `border-color` |
+| `--mp-signature-status-warning-color` | Public | `var(--mp-sys-color-status-warning)` | Local CSS<br>`background`, `border-color` |
 | `--mp-signature-stroke-color` | Public | `#333` | Local CSS<br>`color` |
 
 </div>
@@ -2395,10 +2517,10 @@ Source: `src/slider/style/token.less`
 
 | Variable | Layer | Declaration / condition | Consumer / CSS properties |
 | --- | --- | --- | --- |
-| `--mp-internal-slider-border-width` | Internal | `2px` | Local CSS<br>`border`, `outline` |
-| `--mp-internal-slider-focus-offset` | Internal | `3px` | Local CSS<br>`outline-offset` |
+| `--mp-internal-slider-border-width` | Internal | `2px` | Local CSS<br>`border` |
+| `--mp-internal-slider-focus-offset` | Internal | `3px` | Needs review; do not depend on it |
 | `--mp-internal-slider-mark-offset` | Internal | `8px` | Local CSS<br>`left`, `top` |
-| `--mp-slider-active-color` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`background`, `outline` |
+| `--mp-slider-active-color` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`background` |
 | `--mp-slider-control-height` | Public | `var(--mp-sys-control-height-md)` | Local CSS<br>`height`, `min-height`, `padding-bottom`, `padding-inline-end`, `width` |
 | `--mp-slider-disabled-color` | Public | `var(--mp-sys-color-content-disabled)` | Local CSS<br>`background`, `border-color` |
 | `--mp-slider-error-color` | Public | `var(--mp-sys-color-content-danger)` | Local CSS<br>`background`, `border-color` |
@@ -2406,6 +2528,14 @@ Source: `src/slider/style/token.less`
 | `--mp-slider-gap` | Public | `var(--mp-sys-space-4)` | Local CSS<br>`bottom`, `gap`, `left`, `padding` |
 | `--mp-slider-input-width` | Public | `80px` | Local CSS<br>`width` |
 | `--mp-slider-radius` | Public | `var(--mp-sys-radius-md)` | Local CSS<br>`border-radius` |
+| `--mp-slider-status-danger-color` | Public | `var(--mp-sys-color-status-danger)` | Local CSS<br>`background`, `border-color` |
+| `--mp-slider-status-default-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`background`, `border-color` |
+| `--mp-slider-status-info-color` | Public | `var(--mp-sys-color-status-info)` | Local CSS<br>`background`, `border-color` |
+| `--mp-slider-status-primary-color` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`background`, `border-color` |
+| `--mp-slider-status-secondary-color` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`background`, `border-color` |
+| `--mp-slider-status-success-color` | Public | `var(--mp-sys-color-status-success)` | Local CSS<br>`background`, `border-color` |
+| `--mp-slider-status-tertiary-color` | Public | `var(--mp-sys-color-content-tertiary)` | Local CSS<br>`background`, `border-color` |
+| `--mp-slider-status-warning-color` | Public | `var(--mp-sys-color-status-warning)` | Local CSS<br>`background`, `border-color` |
 | `--mp-slider-text-color` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
 | `--mp-slider-thumb-border-color` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`border` |
 | `--mp-slider-thumb-color` | Public | `var(--mp-sys-color-surface-default)` | Local CSS<br>`background` |
@@ -2617,7 +2747,7 @@ Source: `src/switch/style/token.less`
 | `--mp-switch-checked-text-color` | Public | `var(--mp-switch-text-color)` | Local CSS<br>`color` |
 | `--mp-switch-disabled-opacity` | Public | `0.5` | Local CSS<br>`opacity` |
 | `--mp-switch-duration` | Public | `var(--mp-sys-motion-duration-standard)` | Local CSS<br>`transition` |
-| `--mp-switch-focus-width` | Public | `2px` | Local CSS<br>`box-shadow` |
+| `--mp-switch-focus-width` | Public | `2px` | Needs review; do not depend on it |
 | `--mp-switch-font-size` | Public | `var(--mp-sys-font-size-xs)` | Local CSS<br>`font-size` |
 | `--mp-switch-gap` | Public | `var(--mp-sys-space-2)` | Local CSS<br>`inset-inline-start`, `padding-inline` |
 | `--mp-switch-handle-background` | Public | `var(--mp-sys-color-surface-default)` | Local CSS<br>`background` |
@@ -2635,6 +2765,38 @@ Source: `src/switch/style/token.less`
 | `--mp-switch-shadow-color` | Public | `#0003` | Runtime reference (not visibility proof)<br>`switch/Switch.vue` |
 | `--mp-switch-size-lg-scale` | Public | `1.2` | Local CSS<br>`font-size`, `height`, `inset-inline-start`, `min-width`, `padding-inline`, `width` |
 | `--mp-switch-size-sm-scale` | Public | `0.8` | Local CSS<br>`font-size`, `height`, `inset-inline-start`, `min-width`, `padding-inline`, `width` |
+| `--mp-switch-status-danger-color` | Public | `var(--mp-sys-color-status-danger)` | Local CSS<br>`background`, `color` |
+| `--mp-switch-status-danger-handle-background` | Public | `var(--mp-switch-handle-background)` | Local CSS<br>`background` |
+| `--mp-switch-status-danger-handle-color` | Public | `var(--mp-switch-status-danger-color)` | Local CSS<br>`color` |
+| `--mp-switch-status-danger-text-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
+| `--mp-switch-status-default-color` | Public | `var(--mp-color-black)`<br>`rgb(var(--mp-gray-9))` (`:root[maple-theme='dark']`) | Local CSS<br>`background`, `color` |
+| `--mp-switch-status-default-handle-background` | Public | `var(--mp-switch-handle-background)`<br>`var(--mp-sys-color-surface-default)` (`:root[maple-theme='dark']`) | Local CSS<br>`background` |
+| `--mp-switch-status-default-handle-color` | Public | `var(--mp-switch-status-default-color)`<br>`var(--mp-sys-color-content-primary)` (`:root[maple-theme='dark']`) | Local CSS<br>`color` |
+| `--mp-switch-status-default-text-color` | Public | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | Local CSS<br>`color` |
+| `--mp-switch-status-info-color` | Public | `var(--mp-sys-color-status-info)` | Local CSS<br>`background`, `color` |
+| `--mp-switch-status-info-handle-background` | Public | `var(--mp-switch-handle-background)` | Local CSS<br>`background` |
+| `--mp-switch-status-info-handle-color` | Public | `var(--mp-switch-status-info-color)` | Local CSS<br>`color` |
+| `--mp-switch-status-info-text-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
+| `--mp-switch-status-primary-color` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`background`, `color` |
+| `--mp-switch-status-primary-handle-background` | Public | `var(--mp-switch-handle-background)` | Local CSS<br>`background` |
+| `--mp-switch-status-primary-handle-color` | Public | `var(--mp-switch-status-primary-color)` | Local CSS<br>`color` |
+| `--mp-switch-status-primary-text-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
+| `--mp-switch-status-secondary-color` | Public | `rgb(var(--mp-gray-7))`<br>`rgb(var(--mp-gray-4))` (`:root[maple-theme='dark']`) | Local CSS<br>`background`, `color` |
+| `--mp-switch-status-secondary-handle-background` | Public | `var(--mp-switch-handle-background)` | Local CSS<br>`background` |
+| `--mp-switch-status-secondary-handle-color` | Public | `var(--mp-switch-status-secondary-color)` | Local CSS<br>`color` |
+| `--mp-switch-status-secondary-text-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
+| `--mp-switch-status-success-color` | Public | `var(--mp-sys-color-status-success)` | Local CSS<br>`background`, `color` |
+| `--mp-switch-status-success-handle-background` | Public | `var(--mp-switch-handle-background)` | Local CSS<br>`background` |
+| `--mp-switch-status-success-handle-color` | Public | `var(--mp-switch-status-success-color)` | Local CSS<br>`color` |
+| `--mp-switch-status-success-text-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
+| `--mp-switch-status-tertiary-color` | Public | `rgb(var(--mp-gray-6))`<br>`rgb(var(--mp-gray-2))` (`:root[maple-theme='dark']`) | Local CSS<br>`background`, `color` |
+| `--mp-switch-status-tertiary-handle-background` | Public | `var(--mp-switch-handle-background)` | Local CSS<br>`background` |
+| `--mp-switch-status-tertiary-handle-color` | Public | `var(--mp-switch-status-tertiary-color)`<br>`var(--mp-sys-color-content-secondary)` (`:root[maple-theme='dark']`) | Local CSS<br>`color` |
+| `--mp-switch-status-tertiary-text-color` | Public | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-primary)` (`:root[maple-theme='dark']`) | Local CSS<br>`color` |
+| `--mp-switch-status-warning-color` | Public | `var(--mp-sys-color-status-warning)` | Local CSS<br>`background`, `color` |
+| `--mp-switch-status-warning-handle-background` | Public | `var(--mp-switch-handle-background)` | Local CSS<br>`background` |
+| `--mp-switch-status-warning-handle-color` | Public | `var(--mp-switch-status-warning-color)` | Local CSS<br>`color` |
+| `--mp-switch-status-warning-text-color` | Public | `var(--mp-sys-color-content-on-dark)` | Local CSS<br>`color` |
 | `--mp-switch-text-color` | Public | `var(--mp-sys-color-surface-default)` | Local CSS<br>`color` |
 | `--mp-switch-tonal-border-color` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`background`, `border` |
 | `--mp-switch-tonal-border-width` | Public | `2px` | Local CSS<br>`border` |
@@ -2666,9 +2828,9 @@ Source: `src/tab-bar/style/token.less`
 | `--mp-tab-bar-height` | Public | `50px` | Local CSS<br>`height`, `inset-inline-end`, `margin-inline-end`, `margin-inline-start`, `width` |
 | `--mp-tab-bar-item-active-background-color` | Public | `transparent` | Local CSS<br>`background-color` |
 | `--mp-tab-bar-item-active-color` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`color` |
-| `--mp-tab-bar-item-focus-color` | Public | `currentColor` | Local CSS<br>`outline` |
-| `--mp-tab-bar-item-focus-offset` | Public | `-2px` | Local CSS<br>`outline-offset` |
-| `--mp-tab-bar-item-focus-width` | Public | `2px` | Local CSS<br>`outline` |
+| `--mp-tab-bar-item-focus-color` | Public | `currentColor` | Needs review; do not depend on it |
+| `--mp-tab-bar-item-focus-offset` | Public | `-2px` | Needs review; do not depend on it |
+| `--mp-tab-bar-item-focus-width` | Public | `2px` | Needs review; do not depend on it |
 | `--mp-tab-bar-item-font-size` | Public | `var(--mp-font-size-sm)` | Local CSS<br>`font-size` |
 | `--mp-tab-bar-item-icon-margin-bottom` | Public | `5px` | Local CSS<br>`margin-top` |
 | `--mp-tab-bar-item-icon-size` | Public | `22px` | Local CSS<br>`font-size` |
@@ -2822,8 +2984,8 @@ Source: `src/tabs/style/token.less`
 | `--mp-tabs-capsule-radius` | Public | `12px` | Local CSS<br>`border-radius` |
 | `--mp-tabs-content-padding` | Public | `var(--mp-sys-space-5)` | Local CSS<br>`padding-block`, `padding-inline-start` |
 | `--mp-tabs-control-height` | Public | `var(--mp-sys-control-height-xs)` | Local CSS<br>`min-height`, `min-width` |
-| `--mp-tabs-focus-offset` | Public | `-3px` | Local CSS<br>`outline-offset` |
-| `--mp-tabs-focus-width` | Public | `2px` | Local CSS<br>`outline` |
+| `--mp-tabs-focus-offset` | Public | `-3px` | Needs review; do not depend on it |
+| `--mp-tabs-focus-width` | Public | `2px` | Needs review; do not depend on it |
 | `--mp-tabs-group-padding` | Public | `var(--mp-sys-space-2)` | Local CSS<br>`padding` |
 | `--mp-tabs-header-padding` | Public | `var(--mp-sys-space-4)` | Local CSS<br>`padding-inline` |
 | `--mp-tabs-hover-background` | Public | `var(--mp-sys-color-state-hover)` | Local CSS<br>`background` |
@@ -2850,7 +3012,7 @@ Source: `src/tabs/style/token.less`
 | `--mp-tabs-size-xs-tab-padding` | Public | `var(--mp-sys-space-2) var(--mp-sys-space-4)` | Local CSS<br>`padding` |
 | `--mp-tabs-tab-gap` | Public | `var(--mp-sys-space-2)` | Local CSS<br>`gap` |
 | `--mp-tabs-title-text-color` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
-| `--mp-tabs-title-text-color-active` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`background`, `color`, `outline` |
+| `--mp-tabs-title-text-color-active` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`background`, `border-bottom-color`, `color` |
 | `--mp-tabs-title-text-color-disabled` | Public | `var(--mp-sys-color-content-disabled)` | Local CSS<br>`color` |
 | `--mp-tabs-touch-target` | Public | `var(--mp-sys-control-touch-target)` | Local CSS<br>`min-height`, `min-width` |
 
@@ -2889,7 +3051,7 @@ Source: `src/tag/style/token.less`
 | `--mp-tag-cyan-border-color-hover` | Public | `transparent` | Local CSS<br>`border-color` |
 | `--mp-tag-cyan-icon-color` | Public | `rgb(var(--mp-cyan-6))` | Local CSS<br>`color` |
 | `--mp-tag-cyan-text-color` | Public | `rgb(var(--mp-cyan-6))` | Local CSS<br>`border-color`, `color` |
-| `--mp-tag-default-bg` | Public | `var(--mp-sys-color-state-hover)` | Local CSS<br>`background-color` |
+| `--mp-tag-default-bg` | Public | `color-mix(in srgb, var(--mp-sys-color-content-primary) 8%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 12%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
 | `--mp-tag-default-bg-hover` | Public | `var(--mp-color-fill-3)` | Local CSS<br>`background-color` |
 | `--mp-tag-default-border-color` | Public | `transparent` | Local CSS<br>`border-color` |
 | `--mp-tag-default-border-color-hover` | Public | `transparent` | Local CSS<br>`border-color` |
@@ -2959,7 +3121,6 @@ Source: `src/tag/style/token.less`
 | `--mp-tag-red-border-color-hover` | Public | `transparent` | Local CSS<br>`border-color` |
 | `--mp-tag-red-icon-color` | Public | `rgb(var(--mp-red-6))` | Local CSS<br>`color` |
 | `--mp-tag-red-text-color` | Public | `rgb(var(--mp-red-6))` | Local CSS<br>`border-color`, `color` |
-| `--mp-tag-round-radius` | Public | `100px` | Local CSS<br>`border-radius` |
 | `--mp-tag-size-lg` | Public | `30px` | Local CSS<br>`height`, `line-height` |
 | `--mp-tag-size-lg-font-size` | Public | `var(--mp-sys-font-size-md)` | Local CSS<br>`font-size` |
 | `--mp-tag-size-md` | Public | `26px` | Local CSS<br>`height`, `line-height` |
@@ -2970,19 +3131,19 @@ Source: `src/tag/style/token.less`
 | `--mp-tag-size-xl-font-size` | Public | `var(--mp-sys-font-size-lg)` | Local CSS<br>`font-size` |
 | `--mp-tag-size-xs` | Public | `18px` | Local CSS<br>`height`, `line-height` |
 | `--mp-tag-size-xs-font-size` | Public | `var(--mp-sys-font-size-xs)` | Local CSS<br>`font-size` |
-| `--mp-tag-status-danger-bg-color` | Public | `rgb(var(--mp-danger-1))` | Local CSS<br>`background-color` |
+| `--mp-tag-status-danger-bg-color` | Public | `color-mix(in srgb, var(--mp-sys-color-content-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-danger) 18%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
 | `--mp-tag-status-danger-text-color` | Public | `var(--mp-sys-color-content-danger)` | Local CSS<br>`color` |
-| `--mp-tag-status-info-bg-color` | Public | `rgb(var(--mp-blue-1))` | Local CSS<br>`background-color` |
+| `--mp-tag-status-info-bg-color` | Public | `color-mix(in srgb, var(--mp-sys-color-content-info) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-info) 18%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
 | `--mp-tag-status-info-text-color` | Public | `var(--mp-sys-color-content-info)` | Local CSS<br>`color` |
-| `--mp-tag-status-primary-bg-color` | Public | `rgb(var(--mp-primary-1))` | Local CSS<br>`background-color` |
+| `--mp-tag-status-primary-bg-color` | Public | `color-mix(in srgb, var(--mp-sys-color-content-brand) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-brand) 18%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
 | `--mp-tag-status-primary-text-color` | Public | `var(--mp-sys-color-content-brand)` | Local CSS<br>`color` |
-| `--mp-tag-status-secondary-bg-color` | Public | `rgb(var(--mp-gray-2))` | Local CSS<br>`background-color` |
+| `--mp-tag-status-secondary-bg-color` | Public | `color-mix(in srgb, var(--mp-sys-color-content-secondary) 7%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 8%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
 | `--mp-tag-status-secondary-text-color` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
-| `--mp-tag-status-success-bg-color` | Public | `rgb(var(--mp-success-1))` | Local CSS<br>`background-color` |
+| `--mp-tag-status-success-bg-color` | Public | `color-mix(in srgb, var(--mp-sys-color-content-success) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-success) 18%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
 | `--mp-tag-status-success-text-color` | Public | `var(--mp-sys-color-content-success)` | Local CSS<br>`color` |
-| `--mp-tag-status-tertiary-bg-color` | Public | `rgb(var(--mp-gray-1))` | Local CSS<br>`background-color` |
-| `--mp-tag-status-tertiary-text-color` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
-| `--mp-tag-status-warning-bg-color` | Public | `rgb(var(--mp-warning-1))` | Local CSS<br>`background-color` |
+| `--mp-tag-status-tertiary-bg-color` | Public | `color-mix(in srgb, var(--mp-sys-color-content-tertiary) 5%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 4%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
+| `--mp-tag-status-tertiary-text-color` | Public | `var(--mp-sys-color-content-tertiary)` | Local CSS<br>`color` |
+| `--mp-tag-status-warning-bg-color` | Public | `color-mix(in srgb, var(--mp-sys-color-content-warning) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-warning) 18%, transparent)` (`:root[maple-theme='dark']`) | Local CSS<br>`background-color` |
 | `--mp-tag-status-warning-text-color` | Public | `var(--mp-sys-color-content-warning)` | Local CSS<br>`color` |
 | `--mp-tag-text-font-weight` | Public | `var(--mp-sys-font-weight-medium)` | Local CSS<br>`font-weight` |
 | `--mp-tag-variant-outline-default-border-color` | Public | `var(--mp-sys-color-border-default)` | Local CSS<br>`border` |
@@ -2992,7 +3153,7 @@ Source: `src/tag/style/token.less`
 | `--mp-tag-variant-outline-status-primary-color` | Public | `var(--mp-sys-color-content-brand)` | Local CSS<br>`border`, `color` |
 | `--mp-tag-variant-outline-status-secondary-color` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`border`, `color` |
 | `--mp-tag-variant-outline-status-success-color` | Public | `var(--mp-sys-color-content-success)` | Local CSS<br>`border`, `color` |
-| `--mp-tag-variant-outline-status-tertiary-color` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`border`, `color` |
+| `--mp-tag-variant-outline-status-tertiary-color` | Public | `var(--mp-sys-color-content-tertiary)` | Local CSS<br>`border`, `color` |
 | `--mp-tag-variant-outline-status-warning-color` | Public | `var(--mp-sys-color-content-warning)` | Local CSS<br>`border`, `color` |
 
 </div>
@@ -3161,7 +3322,7 @@ Source: `src/upload/style/token.less`
 | --- | --- | --- | --- |
 | `--mp-internal-upload-caption-background` | Internal | `rgba(0, 0, 0, 0.72)` | Local CSS<br>`background` |
 | `--mp-upload-action-size` | Public | `var(--mp-sys-control-touch-target)` | Local CSS<br>`height`, `width` |
-| `--mp-upload-active-color` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`accent-color`, `border-color`, `outline` |
+| `--mp-upload-active-color` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`accent-color`, `border-color` |
 | `--mp-upload-background` | Public | `var(--mp-sys-color-surface-default)` | Local CSS<br>`background` |
 | `--mp-upload-border-color` | Public | `var(--mp-sys-color-border-default)` | Local CSS<br>`border` |
 | `--mp-upload-border-radius` | Public | `var(--mp-sys-radius-md)` | Local CSS<br>`border-radius` |
@@ -3172,7 +3333,7 @@ Source: `src/upload/style/token.less`
 | `--mp-upload-duration-font-size` | Public | `var(--mp-sys-font-size-sm)` | Local CSS<br>`font-size` |
 | `--mp-upload-duration-padding` | Public | `var(--mp-sys-space-1) var(--mp-sys-space-2)` | Local CSS<br>`padding` |
 | `--mp-upload-duration-radius` | Public | `var(--mp-sys-radius-sm)` | Local CSS<br>`border-radius` |
-| `--mp-upload-error-color` | Public | `var(--mp-sys-color-content-danger)` | Local CSS<br>`color` |
+| `--mp-upload-error-color` | Public | `var(--mp-sys-color-content-danger)` | Local CSS<br>`border-color`, `color` |
 | `--mp-upload-font-size` | Public | `var(--mp-sys-font-size-md)` | Local CSS<br>`font-size` |
 | `--mp-upload-gap` | Public | `var(--mp-sys-space-4)` | Local CSS<br>`gap` |
 | `--mp-upload-hover-background` | Public | `var(--mp-sys-color-state-hover)` | Local CSS<br>`background` |
@@ -3180,6 +3341,13 @@ Source: `src/upload/style/token.less`
 | `--mp-upload-item-padding` | Public | `var(--mp-sys-space-4)` | Local CSS<br>`padding` |
 | `--mp-upload-progress-height` | Public | `var(--mp-sys-space-2)` | Local CSS<br>`height` |
 | `--mp-upload-secondary-text-color` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`color` |
+| `--mp-upload-status-danger-color` | Public | `var(--mp-sys-color-status-danger)` | Local CSS<br>`background`, `border-color` |
+| `--mp-upload-status-info-color` | Public | `var(--mp-sys-color-status-info)` | Local CSS<br>`background`, `border-color` |
+| `--mp-upload-status-primary-color` | Public | `var(--mp-sys-color-action-primary)` | Local CSS<br>`background`, `border-color` |
+| `--mp-upload-status-secondary-color` | Public | `var(--mp-sys-color-content-secondary)` | Local CSS<br>`background`, `border-color` |
+| `--mp-upload-status-success-color` | Public | `var(--mp-sys-color-status-success)` | Local CSS<br>`background`, `border-color` |
+| `--mp-upload-status-tertiary-color` | Public | `var(--mp-sys-color-content-tertiary)` | Local CSS<br>`background`, `border-color` |
+| `--mp-upload-status-warning-color` | Public | `var(--mp-sys-color-status-warning)` | Local CSS<br>`background`, `border-color` |
 | `--mp-upload-text-color` | Public | `var(--mp-sys-color-content-primary)` | Local CSS<br>`color` |
 | `--mp-upload-thumb-size` | Public | `var(--mp-sys-control-height-lg)` | Local CSS<br>`height`, `width` |
 | `--mp-upload-trigger-draggable-min-height` | Public | `calc(var(--mp-sys-control-height-md) * 2)` | Local CSS<br>`min-height` |

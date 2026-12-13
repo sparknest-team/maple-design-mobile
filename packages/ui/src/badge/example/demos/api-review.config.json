@@ -9,7 +9,7 @@
     },
     {
       "name": "content",
-      "description": "徽标显示的内容",
+      "description": "徽标内容。省略时显示圆点。",
       "type": "number | string",
       "defaultValue": "undefined",
       "kind": "scalar"
@@ -60,7 +60,7 @@
     },
     {
       "name": "mode",
-      "description": "徽标的类型",
+      "description": "徽标的类型 没有默认插槽且 description 为空时，自动使用行内展示。",
       "type": "\"floating\" | \"inline\"",
       "defaultValue": "'floating'",
       "kind": "enum",
@@ -72,7 +72,7 @@
     },
     {
       "name": "position",
-      "description": "徽标物理位置（RTL 下不翻转），mode 为 floating 时有效",
+      "description": "浮动徽标在宿主盒子中的物理角落或左右中点，默认 top-right；只在 floating 模式生效，RTL 不反转",
       "type": "\"top-right\" | \"top-left\" | \"bottom-right\" | \"bottom-left\" | \"left\" | \"right\"",
       "defaultValue": "'top-right'",
       "kind": "enum",
@@ -88,7 +88,7 @@
     },
     {
       "name": "inline-position",
-      "description": "徽标的位置，mode 为 inline 时有效",
+      "description": "内联徽标位于宿主内容的逻辑 start 或 end，默认 end；仅 inline 模式生效",
       "type": "\"start\" | \"end\"",
       "defaultValue": "'end'",
       "kind": "enum",
@@ -148,12 +148,13 @@
     {
       "name": "variant",
       "description": "徽标的变体",
-      "type": "\"default\" | \"outline\"",
+      "type": "\"default\" | \"outline\" | \"tonal\"",
       "defaultValue": "'default'",
       "kind": "enum",
       "options": [
         "default",
-        "outline"
+        "outline",
+        "tonal"
       ],
       "initial": "default"
     }
@@ -166,8 +167,9 @@
       "name": "default",
       "kind": "slot",
       "demos": [
-        "color.vue",
-        "appearance-lab.vue"
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "color.vue"
       ]
     },
     {
@@ -175,14 +177,15 @@
       "kind": "slot",
       "demos": [
         "basic.vue",
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
         "color.vue",
         "content.vue",
         "dot.vue",
         "inline.vue",
         "max.vue",
         "position.vue",
-        "show.vue",
-        "appearance-lab.vue"
+        "show.vue"
       ]
     }
   ],
@@ -191,6 +194,5 @@
   ],
   "slotDefaults": {
     "content": true
-  },
-  "methodNames": []
+  }
 }

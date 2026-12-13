@@ -53,10 +53,6 @@ export const selectProps = {
   beforeCommit: beforeFieldCommitProp,
   readonly: { type: Boolean, default: undefined },
   hint: fieldDecoratorProps.hint,
-  line: fieldDecoratorProps.line,
-  textColor: fieldDecoratorProps.textColor,
-  focusColor: fieldDecoratorProps.focusColor,
-  blurColor: fieldDecoratorProps.blurColor,
   /** 下拉菜单是否与触发框等宽；false 时按内容自适应。 */
   autoFitPopupWidth: { type: Boolean, default: true },
   /**
@@ -72,7 +68,9 @@ export const selectProps = {
    * @en Value
    */
   modelValue: {
-    type: [String, Number, Boolean, Object, Array] as PropType<SelectOptionValue | SelectOptionValue[] | null | undefined>,
+    type: [String, Number, Boolean, Object, Array] as PropType<
+      SelectOptionValue | SelectOptionValue[] | null | undefined
+    >,
     default: undefined,
   },
   /**
@@ -81,7 +79,9 @@ export const selectProps = {
    * @default-value '' \| []
    */
   defaultValue: {
-    type: [String, Number, Boolean, Object, Array] as PropType<SelectOptionValue | SelectOptionValue[] | null | undefined>,
+    type: [String, Number, Boolean, Object, Array] as PropType<
+      SelectOptionValue | SelectOptionValue[] | null | undefined
+    >,
     default: (props: { multiple?: boolean }) => (props.multiple ? [] : ''),
   },
   /**
@@ -121,6 +121,7 @@ export const selectProps = {
     validator: (value: unknown): value is FieldDecoratorVariant =>
       fieldVariants.includes(value as FieldDecoratorVariant),
   },
+  status: fieldDecoratorProps.status,
   /**
    * @zh 占位符
    * @en Placeholder

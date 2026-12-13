@@ -1,26 +1,68 @@
 @import '../../style/theme/local-scope.less';
 :root {
   --mp-tag-fade-duration: var(--mp-sys-motion-duration-fast);
-  // default(filled): palette-1 surface + readable system content; border transparent
-  --mp-tag-status-primary-bg-color: rgb(var(--mp-primary-1));
-  --mp-tag-status-primary-text-color: var(--mp-sys-color-content-brand);
-  --mp-tag-status-secondary-bg-color: rgb(var(--mp-gray-2));
-  --mp-tag-status-secondary-text-color: var(--mp-sys-color-content-secondary);
-  --mp-tag-status-tertiary-bg-color: rgb(var(--mp-gray-1));
-  --mp-tag-status-tertiary-text-color: var(--mp-sys-color-content-secondary);
-  --mp-tag-status-info-bg-color: rgb(var(--mp-blue-1));
-  --mp-tag-status-info-text-color: var(--mp-sys-color-content-info);
-  --mp-tag-status-success-bg-color: rgb(var(--mp-success-1));
-  --mp-tag-status-success-text-color: var(--mp-sys-color-content-success);
-  --mp-tag-status-warning-bg-color: rgb(var(--mp-warning-1));
-  --mp-tag-status-warning-text-color: var(--mp-sys-color-content-warning);
-  --mp-tag-status-danger-bg-color: rgb(var(--mp-danger-1));
-  --mp-tag-status-danger-text-color: var(--mp-sys-color-content-danger);
+  // variant=default (solid filled)
+  --mp-tag-variant-default-default-bg-color: var(--mp-color-black);
+  --mp-tag-variant-default-default-text-color: var(--mp-sys-color-content-on-dark);
+  --mp-tag-status-primary-bg-color: var(--mp-sys-color-action-primary);
+  --mp-tag-status-primary-text-color: var(--mp-sys-color-content-on-dark);
+  --mp-tag-status-secondary-bg-color: rgb(var(--mp-gray-7));
+  --mp-tag-status-secondary-text-color: var(--mp-sys-color-content-on-dark);
+  --mp-tag-status-tertiary-bg-color: rgb(var(--mp-gray-6));
+  --mp-tag-status-tertiary-text-color: var(--mp-sys-color-content-on-dark);
+  --mp-tag-status-info-bg-color: var(--mp-sys-color-status-info);
+  --mp-tag-status-info-text-color: var(--mp-sys-color-content-on-dark);
+  --mp-tag-status-success-bg-color: var(--mp-sys-color-status-success);
+  --mp-tag-status-success-text-color: var(--mp-sys-color-content-on-dark);
+  --mp-tag-status-warning-bg-color: var(--mp-sys-color-status-warning);
+  --mp-tag-status-warning-text-color: var(--mp-sys-color-content-on-dark);
+  --mp-tag-status-danger-bg-color: var(--mp-sys-color-status-danger);
+  --mp-tag-status-danger-text-color: var(--mp-sys-color-content-on-dark);
+
+  // variant=tonal (translucent tonal surface + readable system content)
+  --mp-tag-variant-tonal-status-primary-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-brand) 12%,
+    transparent
+  );
+  --mp-tag-variant-tonal-status-primary-text-color: var(--mp-sys-color-content-brand);
+  --mp-tag-variant-tonal-status-secondary-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-secondary) 7%,
+    transparent
+  );
+  --mp-tag-variant-tonal-status-secondary-text-color: var(--mp-sys-color-content-secondary);
+  --mp-tag-variant-tonal-status-tertiary-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-tertiary) 5%,
+    transparent
+  );
+  --mp-tag-variant-tonal-status-tertiary-text-color: var(--mp-sys-color-content-tertiary);
+  --mp-tag-variant-tonal-status-info-bg-color: color-mix(in srgb, var(--mp-sys-color-content-info) 12%, transparent);
+  --mp-tag-variant-tonal-status-info-text-color: var(--mp-sys-color-content-info);
+  --mp-tag-variant-tonal-status-success-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-success) 12%,
+    transparent
+  );
+  --mp-tag-variant-tonal-status-success-text-color: var(--mp-sys-color-content-success);
+  --mp-tag-variant-tonal-status-warning-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-warning) 12%,
+    transparent
+  );
+  --mp-tag-variant-tonal-status-warning-text-color: var(--mp-sys-color-content-warning);
+  --mp-tag-variant-tonal-status-danger-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-danger) 12%,
+    transparent
+  );
+  --mp-tag-variant-tonal-status-danger-text-color: var(--mp-sys-color-content-danger);
 
   // outline: 透明背景 + 同色文字与描边
   --mp-tag-variant-outline-status-primary-color: var(--mp-sys-color-content-brand);
   --mp-tag-variant-outline-status-secondary-color: var(--mp-sys-color-content-secondary);
-  --mp-tag-variant-outline-status-tertiary-color: var(--mp-sys-color-content-secondary);
+  --mp-tag-variant-outline-status-tertiary-color: var(--mp-sys-color-content-tertiary);
   --mp-tag-variant-outline-status-info-color: var(--mp-sys-color-content-info);
   --mp-tag-variant-outline-status-success-color: var(--mp-sys-color-content-success);
   --mp-tag-variant-outline-status-warning-color: var(--mp-sys-color-content-warning);
@@ -35,7 +77,6 @@
   --mp-tag-icon-margin-right: var(--mp-sys-space-3);
   --mp-tag-text-font-weight: var(--mp-sys-font-weight-medium);
   --mp-tag-border-radius: var(--mp-sys-radius-md);
-  --mp-tag-round-radius: 100px;
   --mp-tag-size-xs: 18px;
   --mp-tag-size-sm: 22px;
   --mp-tag-size-md: 26px;
@@ -48,7 +89,7 @@
   --mp-tag-size-xl-font-size: var(--mp-sys-font-size-lg);
   --mp-tag-bg-not-checked-hover: var(--mp-sys-color-state-hover);
   --mp-tag-custom-text-color: var(--mp-sys-color-content-on-dark);
-  --mp-tag-default-bg: var(--mp-sys-color-state-hover);
+  --mp-tag-default-bg: color-mix(in srgb, var(--mp-sys-color-content-primary) 8%, transparent);
   --mp-tag-default-bg-hover: var(~'--mp-color-fill-3');
   --mp-tag-default-icon-color: var(--mp-sys-color-content-secondary);
   --mp-tag-default-text-color: var(--mp-sys-color-content-primary);
@@ -137,6 +178,43 @@
 }
 
 :root[maple-theme='dark'] {
+  --mp-tag-default-bg: color-mix(in srgb, var(--mp-sys-color-content-on-dark) 12%, transparent);
+  --mp-tag-variant-default-default-bg-color: rgb(var(--mp-gray-9));
+  --mp-tag-variant-default-default-text-color: var(--mp-sys-color-content-on-bright);
+  --mp-tag-status-secondary-bg-color: rgb(var(--mp-gray-4));
+  --mp-tag-status-tertiary-bg-color: rgb(var(--mp-gray-2));
+  --mp-tag-status-tertiary-text-color: var(--mp-sys-color-content-primary);
+  --mp-tag-variant-tonal-status-primary-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-brand) 18%,
+    transparent
+  );
+  --mp-tag-variant-tonal-status-secondary-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-on-dark) 8%,
+    transparent
+  );
+  --mp-tag-variant-tonal-status-tertiary-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-on-dark) 4%,
+    transparent
+  );
+  --mp-tag-variant-tonal-status-info-bg-color: color-mix(in srgb, var(--mp-sys-color-content-info) 18%, transparent);
+  --mp-tag-variant-tonal-status-success-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-success) 18%,
+    transparent
+  );
+  --mp-tag-variant-tonal-status-warning-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-warning) 18%,
+    transparent
+  );
+  --mp-tag-variant-tonal-status-danger-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-danger) 18%,
+    transparent
+  );
   @preset-colors: red, orangered, orange, gold, lime, green, cyan, blue, brand, purple, pinkpurple, magenta, gray;
   each(@preset-colors, {
     --mp-tag-@{value}-bg: ~'rgba(var(--mp-@{value}-6), 0.2)';

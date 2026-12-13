@@ -9,7 +9,7 @@ import {
   setDialogAppContext,
   setDialogDefaultOptions,
 } from './service'
-import type { DialogConfig, DialogMethod, DialogService } from './types'
+import { dialogStatuses, type DialogConfig, type DialogMethod, type DialogService } from './types'
 
 const Dialog: typeof MpDialog &
   typeof dialogMethods & {
@@ -50,7 +50,7 @@ const InstalledDialog = withInstall(MpDialog, Dialog, {
   },
 })
 
-export { dialogProps }
+export { dialogProps, dialogStatuses }
 export type {
   DialogAction,
   DialogConfig,
@@ -60,7 +60,7 @@ export type {
   DialogReturn,
   DialogService,
   DialogTitleAlign,
-  DialogType,
+  DialogStatus,
   DialogUpdateConfig,
 } from './types'
 export type { DialogProps } from './props'

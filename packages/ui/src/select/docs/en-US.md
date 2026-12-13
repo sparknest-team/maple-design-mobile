@@ -265,7 +265,7 @@ Both entries export `SelectEmptyValue`.
 
 Each primary-button start owns a session: generation, track/thumb nodes, immutable axis/start and thumb.ownerDocument.defaultView. Register mousemove/mouseup/contextmenu/blur on that original window. Release the full set and dragging/mouseOffset on normal end, context cancellation, blur, effective geometry/direction change, deactivation or disposal. This repairs leaked contextmenu, missing suspension/disposal cleanup and global-window iframe binding. Old move cannot drive a new gesture; old end cannot release one. Activation allows only fresh starts.
 
-Changing direction/max/thumbSize/ratio cancels the gesture; replacing data with equal primitive geometry does not. Parent measurement/setOffset still settles final position. Recheck ownership after geometry/reactive writes to reject reentrant disposal. Inactive/disposed retained start/track/setOffset are inert without preventDefault; nonprimary clicks do not drag/page. Active setOffset clamping, drag-time suppression and one-thumb track paging remain. 
+Changing direction/max/thumbSize/ratio cancels the gesture; replacing data with equal primitive geometry does not. Parent measurement/setOffset still settles final position. Recheck ownership after geometry/reactive writes to reject reentrant disposal. Inactive/disposed retained start/track/setOffset are inert without preventDefault; nonprimary clicks do not drag/page. Active setOffset clamping, drag-time suppression and one-thumb track paging remain.
 
 ```demo
 ../example/demos/en-US/thumb-lifecycle.vue
@@ -327,12 +327,9 @@ Use `v-model`, `v-model:open` and `v-model:input-value` for controlled state. Cl
 | `disabled` | Disabled state; explicit values override inherited Form / Group state | `boolean` | `undefined` |
 | `readonly` | Read-only state; explicit values override inherited Form / Group state | `boolean` | `undefined` |
 | `error` | Error state; explicit values override inherited Form / Group state | `boolean` | `undefined` |
+| `status` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | `undefined` |
 | `placeholder` | Placeholder | `string` | `—` |
 | `hint` | Enable the floating hint | `boolean` | `false` |
-| `line` | Show the underline in the standard variant | `boolean` | `true` |
-| `text-color` | Custom per-instance text color; prefer tokens for static themes | `string` | `—` |
-| `focus-color` | Custom per-instance focused color; prefer tokens for static themes | `string` | `—` |
-| `blur-color` | Custom per-instance unfocused color; prefer tokens for static themes | `string` | `—` |
 | `loading` | Loading pauses selection, clearing, tag removal and confirmation; retains values while search and closing remain available. | `boolean` | `false` |
 | `loading-mode` | Use default for an indicator or line for a progress line. While loading, users can search; selection and confirmation are paused. | `default / line` | `default` |
 | `show-tags` | Show tags; false displays separated text | `boolean` | `true` |

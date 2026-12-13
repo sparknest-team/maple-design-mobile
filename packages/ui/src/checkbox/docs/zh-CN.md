@@ -16,6 +16,16 @@
 ../example/demos/basic-usage.vue
 ```
 
+## 外观与状态
+
+### 外观配置对比
+
+选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。
+
+```demo
+../example/demos/appearance-lab.vue
+```
+
 ## 分组与布局
 
 ### 选项声明方式对比
@@ -209,6 +219,9 @@ Checkbox 的 null 模型仍表示空状态；default / checkbox 插槽中的 che
 | model-value (v-model) | 受控值 | boolean \| (string \| number \| boolean)[] \| null | undefined |
 | default-value | 非受控初始值 | boolean \| (string \| number \| boolean)[] \| null | false |
 | value                  | 数组/分组模式的选项标识            | string\|number\|boolean  | true      |
+| variant | 复选框外观变体；分组设置优先 | `'default' \| 'capsule' \| 'enclosed' \| 'outline'` | `'default'` |
+| size | 分段控件尺寸；未设置时继承分组或表单 | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | undefined |
+| status | 语义色彩状态；未设置时继承分组，省略保持默认外观 | `SemanticStatus` | undefined |
 | disabled               | 是否禁用；未设置时继承表单/分组    | boolean                  | undefined |
 | readonly               | 是否只读；未设置时继承表单/分组    | boolean                  | undefined |
 | error                  | 错误态；未设置时继承表单/分组      | boolean                  | undefined |
@@ -240,8 +253,12 @@ Checkbox 的 null 模型仍表示空状态；default / checkbox 插槽中的 che
 | model-value (v-model) | 受控值 | (string \| number \| boolean)[] \| null | undefined |
 | default-value         | 非受控初始值                                                | (string \| number \| boolean)[]                                                                                              | []           |
 | max                   | 最多可选数量 设为 0 时不可新增选择，已有选择会保留。 | number                                                                                                     | undefined    |
+| variant | 复选框组外观变体 | `'default' \| 'capsule' \| 'enclosed' \| 'outline'` | `'default'` |
+| size | 复选框组尺寸；未设置时继承表单 | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | undefined |
+| status | 组内选中项的语义色彩状态；省略保持默认外观 | `SemanticStatus` | undefined |
 | options               | 选项；传入时替代默认插槽                                    | Array<string \| number \| boolean \| CheckboxOption \| Record<string, unknown>> / `(query, { signal }) => Array / Promise` | `undefined`  |
 | orientation           | 复选组内选项的横纵排列，默认 horizontal；不表示文字阅读方向 | Orientation<br>`'horizontal' \| 'vertical'` | 'horizontal' |
+| block                 | 是否撑满父容器宽度；分段外观水平排列时各选项等宽分布 | boolean | false |
 | disabled              | 是否禁用；未设置时继承表单/分组                             | boolean                                                                                                    | undefined    |
 | readonly              | 是否只读；未设置时继承表单/分组                             | boolean                                                                                                    | undefined    |
 | error                 | 错误态；未设置时继承表单/分组                               | boolean                                                                                                    | undefined    |
@@ -361,16 +378,32 @@ import {
 | `--mp-checkbox-animation-duration` | `var(--mp-sys-motion-duration-standard)` | `transition` |
 | `--mp-checkbox-control-border-radius` | `2px` | `border-radius` |
 | `--mp-checkbox-control-color` | `var(--mp-sys-color-border-default)` | `color` |
-| `--mp-checkbox-control-color-checked` | `var(--mp-sys-color-action-primary)` | `color` |
+| `--mp-checkbox-control-color-checked` | `var(--mp-sys-color-action-primary)` | `background`, `border-color`, `color` |
 | `--mp-checkbox-control-color-disabled` | `var(--mp-sys-color-content-disabled)` | `color` |
-| `--mp-checkbox-control-color-error` | `var(--mp-sys-color-content-danger)` | `color` |
+| `--mp-checkbox-control-color-error` | `var(--mp-sys-color-content-danger)` | `box-shadow`, `color` |
 | `--mp-checkbox-control-size` | `24px` | `height`, `width` |
 | `--mp-checkbox-group-gap` | `0` | `gap` |
 | `--mp-checkbox-label-font-size` | `var(--mp-font-size-md)` | `font-size` |
 | `--mp-checkbox-label-gap` | `0` | `margin-inline-start` |
 | `--mp-checkbox-label-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-checkbox-label-text-color-disabled` | `var(--mp-sys-color-content-disabled)` | `color` |
-| `--mp-checkbox-mark-color` | `var(--mp-sys-color-content-on-dark)` | `background-color`, `border-color`, `color` |
+| `--mp-checkbox-mark-color` | `var(--mp-sys-color-content-on-dark)` | `background-color`, `color` |
+| `--mp-checkbox-status-danger-color` | `var(--mp-sys-color-status-danger)` | `background`, `color` |
+| `--mp-checkbox-status-danger-text-color` | `var(--mp-sys-color-content-on-dark)` | `background-color`, `color` |
+| `--mp-checkbox-status-default-color` | `var(--mp-color-black)`<br>`rgb(var(--mp-gray-9))` (`:root[maple-theme='dark']`) | `background`, `color` |
+| `--mp-checkbox-status-default-text-color` | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | `background-color`, `color` |
+| `--mp-checkbox-status-info-color` | `var(--mp-sys-color-status-info)` | `background`, `color` |
+| `--mp-checkbox-status-info-text-color` | `var(--mp-sys-color-content-on-dark)` | `background-color`, `color` |
+| `--mp-checkbox-status-primary-color` | `var(--mp-sys-color-action-primary)` | `background`, `color` |
+| `--mp-checkbox-status-primary-text-color` | `var(--mp-sys-color-content-on-dark)` | `background-color`, `color` |
+| `--mp-checkbox-status-secondary-color` | `rgb(var(--mp-gray-7))`<br>`rgb(var(--mp-gray-4))` (`:root[maple-theme='dark']`) | `background`, `color` |
+| `--mp-checkbox-status-secondary-text-color` | `var(--mp-sys-color-content-on-dark)` | `background-color`, `color` |
+| `--mp-checkbox-status-success-color` | `var(--mp-sys-color-status-success)` | `background`, `color` |
+| `--mp-checkbox-status-success-text-color` | `var(--mp-sys-color-content-on-dark)` | `background-color`, `color` |
+| `--mp-checkbox-status-tertiary-color` | `rgb(var(--mp-gray-6))`<br>`rgb(var(--mp-gray-2))` (`:root[maple-theme='dark']`) | `background`, `color` |
+| `--mp-checkbox-status-tertiary-text-color` | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-primary)` (`:root[maple-theme='dark']`) | `background-color`, `color` |
+| `--mp-checkbox-status-warning-color` | `var(--mp-sys-color-status-warning)` | `background`, `color` |
+| `--mp-checkbox-status-warning-text-color` | `var(--mp-sys-color-content-on-dark)` | `background-color`, `color` |
 
 </div>
 
@@ -385,6 +418,9 @@ import {
 显式行内样式及直接写入同一 CSS 属性的 Props 优先于样式表默认值。Teleport 后，普通 CSS 变量按实际挂载位置继承；使用 ThemeProvider 时，请遵循其局部主题与弹层配置规则。局部定制请直接覆盖组件变量；仅修改后代的 system 变量不会重新计算从根继承的组件别名。内部变量不属于公共 API。
 
 <!-- component-css-variables:end -->
+
+
+
 
 ### 减少动态效果
 

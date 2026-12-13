@@ -12,7 +12,7 @@ const disabled = ref(false)
           v-model="size"
           aria-label="Button group size"
           :options="['xs', 'sm', 'md', 'lg', 'xl']"
-          variant="button"
+          variant="enclosed"
         />
       </mp-form-item>
       <mp-form-item label="State" field="disabled"

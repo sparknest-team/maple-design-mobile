@@ -12,8 +12,7 @@
       "description": "分段数据",
       "type": "ProgressGroupItem[]",
       "defaultValue": "() => []",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "mode",
@@ -87,8 +86,8 @@
     },
     {
       "name": "orientation",
-      "description": "排列方向",
-      "type": "'horizontal' | 'vertical'",
+      "description": "线形进度轨的横纵朝向，默认 horizontal；仅 mode=line 生效",
+      "type": "\"horizontal\" | \"vertical\"",
       "defaultValue": "'horizontal'",
       "kind": "enum",
       "options": [
@@ -105,8 +104,10 @@
       "kind": "prop",
       "demos": [
         "basic.vue",
-        "circle.vue",
+        "appearance-comparison.en-US.vue",
         "appearance-comparison.vue",
+        "circle.vue",
+        "custom.en-US.vue",
         "custom.vue",
         "orientation.vue",
         "overflow-keyboard.vue"
@@ -117,8 +118,10 @@
       "kind": "slot",
       "demos": [
         "basic.vue",
-        "circle.vue",
+        "appearance-comparison.en-US.vue",
         "appearance-comparison.vue",
+        "circle.vue",
+        "custom.en-US.vue",
         "custom.vue",
         "orientation.vue",
         "overflow-keyboard.vue"
@@ -128,6 +131,7 @@
       "name": "tooltip",
       "kind": "slot",
       "demos": [
+        "custom.en-US.vue",
         "custom.vue",
         "overflow-keyboard.vue"
       ]
@@ -135,19 +139,10 @@
   ],
   "slotNames": [
     "text",
-    "tooltip",
-    "item",
-    "item-leading",
-    "item-label",
-    "item-trailing"
+    "tooltip"
   ],
   "slotDefaults": {
     "text": false,
-    "tooltip": false,
-    "item": false,
-    "item-leading": false,
-    "item-label": false,
-    "item-trailing": false
-  },
-  "methodNames": []
+    "tooltip": false
+  }
 }

@@ -10,11 +10,11 @@ test('notice-bar plugin', () => {
 })
 
 describe('notice-bar', () => {
-  test('renders text and type', () => {
+  test('renders text and status', () => {
     const wrapper = mount(VarNoticeBar, {
       props: {
         text: 'hello',
-        type: 'success',
+        status: 'success',
       },
     })
 
@@ -24,15 +24,17 @@ describe('notice-bar', () => {
     wrapper.unmount()
   })
 
-  test('closeable mode emits close', async () => {
+  test('closable emits close and supports surface variants', async () => {
     const wrapper = mount(VarNoticeBar, {
       attachTo: document.body,
       props: {
         text: 'close me',
-        mode: 'closeable',
+        closable: true,
+        variant: 'standard',
       },
     })
 
+    expect(wrapper.classes()).toContain('mp-notice-bar--variant-standard')
     await wrapper.find('.mp-notice-bar__close').trigger('click')
     expect(wrapper.emitted('close')).toBeTruthy()
     expect(wrapper.isVisible()).toBe(false)

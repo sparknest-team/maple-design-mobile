@@ -70,3 +70,14 @@
     cursor: pointer;
   }
 }
+
+// 带描边容器内的末尾 Cell 自动收口底部分割线，避免与宿主容器下边框叠出双线
+:is(
+    .mp-card--variant-outline .mp-card__body,
+    .mp-list--bordered .mp-list__content,
+    .mp-collapse:not(.mp-collapse--borderless) .mp-collapse-item__content-box,
+    .mp-section--outline .mp-section__body
+  )
+  > .mp-cell--border:last-child::after {
+  display: none;
+}

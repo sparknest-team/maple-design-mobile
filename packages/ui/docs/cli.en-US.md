@@ -55,8 +55,6 @@ Configure documentation Vite plugins and proxies in `docs/.vuepress/config.ts`. 
 | `themeKey` | The key of the theme in local storage | _string_ | `MAPLE_THEME` |
 | `lightTheme` | Default brand light document theme | _Record<string, any>_ | `-` |
 | `darkTheme` | Default brand dark document theme | _Record<string, any>_ | `-` |
-| `mapleLightTheme` | Maple brand light document theme | _Record<string, any>_ | `-` |
-| `mapleDarkTheme` | Maple brand dark document theme | _Record<string, any>_ | `-` |
 | `pc` | PC side document structure configuration | _[MapleConfigPc](https://github.com/sparknest-team/maple-design-mobile/blob/main/packages/cli/src/node/config/maple.config.ts)_ | `-` |
 | `mobile` | Mobile document structure configuration | _[MapleConfigMobile](https://github.com/sparknest-team/maple-design-mobile/blob/main/packages/cli/src/node/config/maple.config.ts)_ | `-` |
 | `directives` | Component library directive folder name | _string[]_ | `[]` |

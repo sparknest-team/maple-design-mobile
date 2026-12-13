@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils'
 import { expect, test } from 'vitest'
 import Radio from '../index'
 
-for (const variant of ['radio', 'button']) {
+for (const variant of ['default', 'capsule', 'enclosed']) {
   test(`${variant}: live direction changes reverse only horizontal navigation and skip disabled options`, async () => {
     const owner = mount(Radio.Group, {
       attachTo: document.body,

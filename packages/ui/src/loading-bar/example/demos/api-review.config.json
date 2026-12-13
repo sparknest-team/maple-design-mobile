@@ -88,12 +88,5 @@
     }
   ],
   "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": [
-    "loading-bar.start",
-    "loading-bar.finish",
-    "loading-bar.error",
-    "loading-bar.set-default-options",
-    "loading-bar.reset-default-options"
-  ]
+  "slotDefaults": {}
 }

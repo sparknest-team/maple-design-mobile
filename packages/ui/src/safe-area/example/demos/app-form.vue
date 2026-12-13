@@ -329,7 +329,7 @@ defineExpose({
           { label: '工具栏展开（小视口）', value: 'small' },
           { label: '工具栏收起（大视口）', value: 'large' },
         ]"
-        variant="button"
+        variant="enclosed"
         size="sm"
       />
       <p>
@@ -381,7 +381,7 @@ defineExpose({
               { label: 'filled 填充', value: 'filled' },
               { label: 'standard 下划线', value: 'standard' },
             ]"
-            variant="button"
+            variant="enclosed"
             size="sm"
           />
         </mp-form-item>
@@ -390,7 +390,7 @@ defineExpose({
             v-model="fieldSize"
             aria-label="表单控件尺寸"
             :options="['xs', 'sm', 'md', 'lg', 'xl'].map((value) => ({ label: value, value }))"
-            variant="button"
+            variant="enclosed"
             size="sm"
           />
         </mp-form-item>
@@ -402,7 +402,7 @@ defineExpose({
               { label: '直接编辑', value: 'direct' },
               { label: '弹层确认后保存', value: 'popup' },
             ]"
-            variant="button"
+            variant="enclosed"
             size="sm"
           />
         </mp-form-item>
@@ -416,7 +416,7 @@ defineExpose({
               { label: '多月虚拟滚动（十年）', value: 'scroll' },
               { label: '单行周日历', value: 'line' },
             ]"
-            variant="button"
+            variant="enclosed"
             size="sm"
           />
         </mp-form-item>
@@ -430,7 +430,7 @@ defineExpose({
               { label: 'UTC', value: 'UTC' },
               { label: '豪勋爵岛（半小时夏令时）', value: 'Australia/Lord_Howe' },
             ]"
-            variant="button"
+            variant="enclosed"
             size="sm"
           />
         </mp-form-item>
@@ -447,7 +447,7 @@ defineExpose({
               { label: '纽约秋季第二次 01:30', value: 'dst-fold-late' },
               { label: '半小时夏令时', value: 'dst-half-hour' },
             ]"
-            variant="button"
+            variant="enclosed"
             size="sm"
           />
         </mp-form-item>
@@ -461,7 +461,7 @@ defineExpose({
               { label: '锁定结束', value: 'end' },
               { label: '两端锁定', value: 'both' },
             ]"
-            variant="button"
+            variant="enclosed"
             size="sm"
           />
         </mp-form-item>
@@ -474,7 +474,7 @@ defineExpose({
               { label: '延迟后拒绝', value: 'reject' },
               { label: '检查报错', value: 'error' },
             ]"
-            variant="button"
+            variant="enclosed"
             size="sm"
           />
         </mp-form-item>
@@ -516,7 +516,7 @@ defineExpose({
               { label: '首次失败，重试成功', value: 'retry' },
               { label: '慢速进度，可取消', value: 'slow' },
             ]"
-            variant="button"
+            variant="enclosed"
             size="sm"
           />
         </mp-form-item>
@@ -529,7 +529,7 @@ defineExpose({
               { label: '图文列表', value: 'picture' },
               { label: '文件列表', value: 'text' },
             ]"
-            variant="button"
+            variant="enclosed"
             size="sm"
           />
         </mp-form-item>

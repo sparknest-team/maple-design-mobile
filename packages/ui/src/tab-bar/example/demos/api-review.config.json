@@ -8,6 +8,13 @@
       "kind": "scalar"
     },
     {
+      "name": "loading",
+      "description": "业务显式控制的加载状态，期间禁止切换",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
       "name": "default-value",
       "description": "非受控初始选中值，仅初始化时读取",
       "type": "number | string",
@@ -17,9 +24,9 @@
     {
       "name": "before-change",
       "description": "切换前校验；返回真值允许，假值、抛错或 Promise 拒绝取消；仅最后一次请求可生效",
-      "type": "(active: number | string) => boolean | Promise&lt;boolean&gt;",
+      "type": "TabBarBeforeChange：(active: number | string) => unknown，可返回 Promise，支持函数数组",
       "defaultValue": "undefined",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "fixed",
@@ -37,7 +44,7 @@
     },
     {
       "name": "safe-area",
-      "description": "是否开启底部安全区适配",
+      "description": "是否开启底部及左右安全区适配",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
@@ -70,14 +77,13 @@
       "description": "悬浮按钮属性",
       "type": "ButtonProps",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "variant",
-      "type": "\"standard\" | \"pill\"",
-      "defaultValue": "standard",
-      "description": "外观样式 / Appearance",
+      "description": "外观样式",
+      "type": "'standard' | 'pill'",
+      "defaultValue": "'standard'",
       "kind": "enum",
       "options": [
         "standard",
@@ -94,7 +100,10 @@
     }
   ],
   "events": [
+    "click",
+    "update:modelValue",
     "change",
+    "guard-error",
     "fab-click"
   ],
   "scenarios": [
@@ -102,13 +111,17 @@
       "name": "before-change",
       "kind": "prop",
       "demos": [
-        "async-change.vue"
+        "async-change.en-US.vue",
+        "async-change.vue",
+        "loading.en-US.vue",
+        "loading.vue"
       ]
     },
     {
       "name": "fab-props",
       "kind": "prop",
       "demos": [
+        "fab.en-US.vue",
         "fab.vue"
       ]
     },
@@ -116,25 +129,49 @@
       "name": "default",
       "kind": "slot",
       "demos": [
+        "custom-label.en-US.vue",
         "custom-label.vue",
+        "fab.en-US.vue",
         "fab.vue",
+        "uncontrolled.en-US.vue",
         "uncontrolled.vue"
+      ]
+    },
+    {
+      "name": "icon",
+      "kind": "slot",
+      "demos": [
+        "basic-usage.vue",
+        "basic-usage.en-US.vue",
+        "custom-color.en-US.vue",
+        "custom-color.vue",
+        "event-comparison.en-US.vue",
+        "event-comparison.vue",
+        "fab.en-US.vue",
+        "fab.vue",
+        "match-by-name.en-US.vue",
+        "match-by-name.vue",
+        "show-badge.en-US.vue",
+        "show-badge.vue",
+        "variant.en-US.vue",
+        "variant.vue"
       ]
     },
     {
       "name": "fab",
       "kind": "slot",
       "demos": [
-        "custom-label.vue",
+        "fab.en-US.vue",
         "fab.vue"
       ]
     }
   ],
   "slotNames": [
+    "icon",
     "fab"
   ],
   "slotDefaults": {
+    "icon": false,
     "fab": false
-  },
-  "methodNames": []
+  }
 }

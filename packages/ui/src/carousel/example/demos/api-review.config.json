@@ -2,14 +2,14 @@
   "fields": [
     {
       "name": "model-value",
-      "description": "当前页序号，从 1 开始",
+      "description": "受控页序号，从 1 开始",
       "type": "number",
       "defaultValue": "undefined",
       "kind": "number"
     },
     {
       "name": "default-value",
-      "description": "非受控初始页序号，从 1 开始",
+      "description": "非受控初始页序号（从 1 开始）",
       "type": "number",
       "defaultValue": "1",
       "kind": "number"
@@ -26,8 +26,7 @@
       "description": "自动播放及间隔",
       "type": "boolean | number | CarouselAutoPlayConfig",
       "defaultValue": "false",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "move-speed",
@@ -50,7 +49,7 @@
     },
     {
       "name": "orientation",
-      "description": "内部滑动方向",
+      "description": "轮播内容滑动的横纵轴向，默认 horizontal；不决定指示器所在位置",
       "type": "horizontal | vertical",
       "defaultValue": "'horizontal'",
       "kind": "enum",
@@ -102,7 +101,7 @@
     },
     {
       "name": "indicator-position",
-      "description": "指示器位置",
+      "description": "指示器在轮播容器中的边缘或 outer 外部区域，默认 bottom；不是浮层相对触发器的方位",
       "type": "'bottom' | 'top' | 'left' | 'right' | 'outer'",
       "defaultValue": "'bottom'",
       "kind": "enum",
@@ -246,8 +245,10 @@
       "name": "slides-per-view",
       "kind": "prop",
       "demos": [
+        "auto-sized.en-US.vue",
         "auto-sized.vue",
         "centered-slides.vue",
+        "multi-slides.en-US.vue",
         "multi-slides.vue"
       ]
     },
@@ -255,6 +256,7 @@
       "name": "default",
       "kind": "slot",
       "demos": [
+        "custom-indicator.en-US.vue",
         "custom-indicator.vue"
       ]
     },
@@ -263,18 +265,24 @@
       "kind": "method",
       "demos": [
         "basic-usage.vue",
+        "auto-sized.en-US.vue",
         "auto-sized.vue",
         "autoplay-hover-pause.vue",
         "autoplay.vue",
         "centered-slides.vue",
+        "custom-indicator.en-US.vue",
         "custom-indicator.vue",
+        "effect-comparison.en-US.vue",
         "effect-comparison.vue",
         "forbid-loop.vue",
         "handle-change.vue",
+        "indicator-comparison.en-US.vue",
         "indicator-comparison.vue",
+        "interactive-content.en-US.vue",
         "interactive-content.vue",
         "keyboard.vue",
         "mousewheel.vue",
+        "multi-slides.en-US.vue",
         "multi-slides.vue",
         "navigation.vue",
         "scheduler-lifecycle.vue",
@@ -288,20 +296,6 @@
       "demos": []
     }
   ],
-  "slotNames": [
-    "prev",
-    "next",
-    "indicator"
-  ],
-  "slotDefaults": {
-    "prev": false,
-    "next": false,
-    "indicator": false
-  },
-  "methodNames": [
-    "prev",
-    "next",
-    "to",
-    "resize"
-  ]
+  "slotNames": [],
+  "slotDefaults": {}
 }

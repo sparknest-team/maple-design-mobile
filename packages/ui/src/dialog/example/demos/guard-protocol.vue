@@ -34,7 +34,7 @@ const check: DialogBeforeClose = (payload, done, { signal }) => {
           { value: 'promise', label: 'Promise' },
           { value: 'done', label: 'done 回调' },
         ]"
-        variant="button"
+        variant="enclosed"
         size="sm"
       />
     </mp-form-item>

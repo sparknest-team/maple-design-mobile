@@ -77,16 +77,10 @@ export const autoCompleteProps = {
   variant: inputProps.variant,
   /** 五档尺寸；未设置时继承 Group / Form / 全局配置。 */
   size: inputProps.size,
+  /** 语义状态；未设置时继承 Group / FormItem / Form。 */
+  status: inputProps.status,
   /** 启用 Input 的浮动提示。 */
   hint: inputProps.hint,
-  /** 显示边框或底线。 */
-  line: inputProps.line,
-  /** 实例文字颜色。 */
-  textColor: inputProps.textColor,
-  /** 实例聚焦颜色。 */
-  focusColor: inputProps.focusColor,
-  /** 实例失焦提示颜色。 */
-  blurColor: inputProps.blurColor,
   /** 移动虚拟键盘回车提示。 */
   enterkeyhint: inputProps.enterkeyhint,
   /** 输入框可访问名称。 */

@@ -17,6 +17,10 @@ import LoadingDemo from './demos/loading.vue'
 import OrderSummaryDemo from './demos/order-summary.vue'
 import PagedSelectionDemo from './demos/paged-selection.vue'
 import SortPaginationDemo from './demos/sort-pagination.vue'
+import StickyHeaderDemo from './demos/sticky-header.vue'
+import StickyHeaderDemoEnglish from './demos/sticky-header.en-US.vue'
+import StickyPaginationDemo from './demos/sticky-pagination.vue'
+import StickyPaginationDemoEnglish from './demos/sticky-pagination.en-US.vue'
 import TabsFrozenDemo from './demos/tabs-frozen.vue'
 import VirtualDetailsDemo from './demos/virtual-details.vue'
 import VirtualListPropsDemo from './demos/virtual-list-props.vue'
@@ -58,6 +62,18 @@ onThemeChange()
   <section data-demo="fixed-column-and-header">
     <app-type>{{ english ? 'Fixed columns and header' : '固定列和表头' }}</app-type><component
       :is="english ? FixedColumnAndHeaderDemoEnglish : FixedColumnAndHeaderDemo"
+    />
+  </section>
+
+  <section data-demo="sticky-header">
+    <app-type>{{ english ? 'Sticky header' : '表头吸顶' }}</app-type><component
+      :is="english ? StickyHeaderDemoEnglish : StickyHeaderDemo"
+    />
+  </section>
+
+  <section data-demo="sticky-pagination">
+    <app-type>{{ english ? 'Sticky pagination' : '分页吸底' }}</app-type><component
+      :is="english ? StickyPaginationDemoEnglish : StickyPaginationDemo"
     />
   </section>
 

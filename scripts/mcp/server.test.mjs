@@ -7,6 +7,7 @@ import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
+import { buildSnapshot } from './snapshots.mjs'
 
 async function connect(t, ...args) {
   const client = new Client({ name: 'maple-local-check', version: '1.0.0' })
@@ -100,7 +101,28 @@ test('English scenario search and detail return the English page and its standal
     assert.ok(content[0].text.includes(markdown))
     assert.ok(markdown.includes('./' + path))
     assert.ok(content[1].text.includes(`/en-US/practices/${id}/ → ${path}`))
-    assert.deepEqual(content.slice(2).map((block) => block.text), [path + '\n\n' + source])
+    assert.deepEqual(
+      content.slice(2).map((block) => block.text),
+      [path + '\n\n' + source],
+    )
     assert.doesNotMatch(source, /from\s+['"]\.|\p{Script=Han}/u)
   }
+})
+
+test('surface themes and utilities corner-radius/shape layering in Chinese and English over MCP', async (t) => {
+  const client = await connect(t)
+  for (const locale of ['zh-CN', 'en-US']) {
+    const query = locale === 'zh-CN' ? '圆角与几何形状分层' : 'Corner Radius and Shape Hierarchy'
+    const hits = await client.callTool({ name: 'search_components', arguments: { query, locale } })
+    assert.match(hits.content[0].text, /^themes —/m)
+    const themes = await client.callTool({ name: 'get_component', arguments: { component: 'themes', locale } })
+    assert.ok(themes.content[0].text.includes('--mp-button-border-radius'))
+    assert.ok(themes.content[0].text.includes('Themes.firefly'))
+    const utilities = await client.callTool({ name: 'get_component', arguments: { component: 'utilities', locale } })
+    assert.ok(utilities.content[0].text.includes('--mp-sys-radius-'))
+    const button = await client.callTool({ name: 'get_component', arguments: { component: 'button', locale } })
+    assert.match(button.content[0].text, /\bshape\b/)
+  }
+  const snapshot = await buildSnapshot(fileURLToPath(new URL('../../packages/ui/src', import.meta.url)), '1.0.0')
+  assert.ok(snapshot.byteLength > 0)
 })

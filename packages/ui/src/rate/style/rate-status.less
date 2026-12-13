@@ -1,0 +1,17 @@
+.mp-rate {
+  .rate-status(@status) {
+    &--status-@{status}:not(&--disabled):not(&--error) {
+      --mp-internal-rate-active-color: var(~'--mp-rate-status-@{status}-color');
+      --mp-internal-rate-focus-color: var(~'--mp-rate-status-@{status}-color');
+    }
+  }
+
+  .rate-status(default);
+  .rate-status(primary);
+  .rate-status(secondary);
+  .rate-status(tertiary);
+  .rate-status(info);
+  .rate-status(success);
+  .rate-status(warning);
+  .rate-status(danger);
+}

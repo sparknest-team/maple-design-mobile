@@ -74,11 +74,18 @@
       "initial": "button"
     },
     {
-      "name": "round",
-      "description": "圆形按钮",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean"
+      "name": "shape",
+      "description": "几何形状；省略时继承按钮组，否则 default（跟随主题圆角）",
+      "type": "'default' | 'rounded' | 'pill' | 'circle'",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "default",
+        "rounded",
+        "pill",
+        "circle"
+      ],
+      "initial": "default"
     },
     {
       "name": "block",

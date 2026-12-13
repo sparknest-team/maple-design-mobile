@@ -3,89 +3,154 @@
     {
       "name": "model-value",
       "description": "受控值",
-      "type": "(string | number | boolean)[]",
+      "type": "boolean | (string | number | boolean)[] | null",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "default-value",
       "description": "非受控初始值",
-      "type": "(string | number | boolean)[]",
+      "type": "boolean | (string | number | boolean)[] | null",
       "defaultValue": "false",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
+    },
+    {
+      "name": "value",
+      "description": "数组/分组模式的选项标识",
+      "type": "string|number|boolean",
+      "defaultValue": "true",
+      "kind": "scenario"
+    },
+    {
+      "name": "variant",
+      "description": "复选框外观变体；分组设置优先",
+      "type": "\"default\" | \"capsule\" | \"enclosed\"",
+      "defaultValue": "'default' as CheckboxVariant",
+      "kind": "enum",
+      "options": [
+        "default",
+        "capsule",
+        "enclosed"
+      ],
+      "initial": "default"
+    },
+    {
+      "name": "size",
+      "description": "分段控件尺寸；未设置时继承分组或表单",
+      "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "initial": "xs"
+    },
+    {
+      "name": "status",
+      "description": "语义色彩状态；未设置时继承分组，省略保持默认外观",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "default",
+        "primary",
+        "secondary",
+        "tertiary",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "initial": "default"
     },
     {
       "name": "disabled",
-      "description": "禁用，未设置时继承表单",
+      "description": "是否禁用；未设置时继承表单/分组",
       "type": "boolean",
       "defaultValue": "undefined",
       "kind": "boolean"
     },
     {
       "name": "readonly",
-      "description": "只读，未设置时继承表单",
+      "description": "是否只读；未设置时继承表单/分组",
       "type": "boolean",
       "defaultValue": "undefined",
       "kind": "boolean"
     },
     {
       "name": "error",
-      "description": "错误态，未设置时继承表单",
+      "description": "错误态；未设置时继承表单/分组",
       "type": "boolean",
       "defaultValue": "undefined",
       "kind": "boolean"
     },
     {
-      "name": "max",
-      "description": "最多可选数量",
-      "type": "number",
-      "defaultValue": "undefined",
-      "kind": "number"
+      "name": "indeterminate",
+      "description": "是否为半选状态",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
     },
     {
-      "name": "orientation",
-      "description": "布局方向，可选值为 horizontal vertical",
+      "name": "checked-color",
+      "description": "实例选中颜色；错误/禁用优先",
       "type": "string",
-      "defaultValue": "horizontal",
-      "kind": "string"
+      "defaultValue": "undefined",
+      "kind": "string",
+      "initial": "#5268cc"
     },
     {
-      "name": "options",
-      "description": "选项；传入时替代默认插槽",
-      "type": "Array<string | number | boolean | CheckboxOption | Record<string, unknown>>",
+      "name": "unchecked-color",
+      "description": "实例未选中颜色；错误/禁用优先",
+      "type": "string",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "string",
+      "initial": "#5268cc"
     },
     {
-      "name": "field-names",
-      "description": "选项字段映射",
-      "type": "ChoiceFieldNames",
+      "name": "icon-size",
+      "description": "正长度；非法值诊断并回退主题 数值按 px，可用正小数。",
+      "type": "number | string",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scalar"
+    },
+    {
+      "name": "ripple",
+      "description": "是否启用波纹",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
+      "name": "uninject-group-context",
+      "description": "脱离外层 CheckboxGroup，仍参与表单 此设置在挂载时生效；运行中切换需重新挂载。",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
     },
     {
       "name": "name",
-      "description": "组内原生输入字段名",
+      "description": "原生字段名，未设置时继承 Group",
       "type": "string",
       "defaultValue": "undefined",
       "kind": "string"
     },
     {
       "name": "aria-label",
-      "description": "分组无障碍名称",
+      "description": "无可见标签时的无障碍名称",
       "type": "string",
       "defaultValue": "undefined",
       "kind": "string"
     },
     {
       "name": "edit-mode",
+      "description": "编辑模式，继承 FormItem 和 Form",
       "type": "'direct' | 'popup'",
       "defaultValue": "undefined",
-      "description": "字段编辑方式，字段 > FormItem > Form 继承；默认 direct。",
       "kind": "enum",
       "options": [
         "direct",
@@ -95,100 +160,78 @@
     },
     {
       "name": "read-pretty",
+      "description": "独立阅读状态，显式 false 覆盖父级",
       "type": "boolean",
       "defaultValue": "undefined",
-      "description": "纯阅读展示；字段 > FormItem > Form 继承，显式 false 覆盖父级。",
       "kind": "boolean"
     },
     {
-      "name": "before-commit",
-      "type": "BeforeFieldCommit",
+      "name": "clearable",
+      "description": "延迟编辑层清空操作，不改变原生取消选择",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "empty-value",
+      "description": "展示层显式清空输出，不控制原生取消勾选",
+      "type": "boolean | (string | number | boolean)[] | null | (() => boolean | (string | number | boolean)[] | null)",
       "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "callback"
+      "kind": "scenario"
+    },
+    {
+      "name": "empty-values",
+      "description": "空值识别策略，字段优先于 FormItem 和 Form。[空值规则](/zh-CN/guide/empty-values/)",
+      "type": "readonly unknown[]",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "empty-text",
+      "description": "阅读空文案，显式空字符串有效",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "before-commit",
+      "description": "延迟编辑保存前守卫；返回布尔值、Promise 或通过 done 完成",
+      "type": "(payload: { value: unknown; previousValue: unknown }, done: (allow?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => void | boolean | Promise<void | boolean>",
+      "defaultValue": "undefined",
+      "kind": "scenario"
     },
     {
       "name": "open",
+      "description": "受控编辑层开关，不是内部原生输入焦点",
       "type": "boolean",
       "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
       "kind": "boolean"
     },
     {
       "name": "default-open",
+      "description": "非受控编辑层初始开关",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "源码公开属性 / Public source prop",
       "kind": "boolean"
     },
     {
       "name": "popup-container",
+      "description": "编辑层挂载容器",
       "type": "string | HTMLElement | false",
       "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
       "kind": "json",
       "initial": "\"body\""
-    },
-    {
-      "name": "value",
-      "type": "string | number | boolean",
-      "defaultValue": "true",
-      "description": "数组/分组模式的选项标识；布尔模式不改变值类型",
-      "kind": "json",
-      "initial": "false"
-    },
-    {
-      "name": "indeterminate",
-      "type": "boolean",
-      "defaultValue": "false",
-      "description": "是否半选",
-      "kind": "boolean"
-    },
-    {
-      "name": "uninject-group-context",
-      "type": "boolean",
-      "defaultValue": "false",
-      "description": "是否脱离外层 CheckboxGroup",
-      "kind": "boolean"
-    },
-    {
-      "name": "checked-color",
-      "type": "string",
-      "defaultValue": "undefined",
-      "description": "实例选中颜色，错误和禁用状态优先",
-      "kind": "string",
-      "initial": "#5268cc"
-    },
-    {
-      "name": "unchecked-color",
-      "type": "string",
-      "defaultValue": "undefined",
-      "description": "实例未选中颜色，错误和禁用状态优先",
-      "kind": "string",
-      "initial": "#5268cc"
-    },
-    {
-      "name": "icon-size",
-      "type": "string | number",
-      "defaultValue": "undefined",
-      "description": "图标尺寸；数字为 px，字符串为 CSS 长度",
-      "kind": "scalar"
-    },
-    {
-      "name": "ripple",
-      "type": "boolean",
-      "defaultValue": "true",
-      "description": "是否启用点击波纹",
-      "kind": "boolean"
     }
   ],
   "events": [
-    "click",
     "update:modelValue",
     "change",
+    "click",
     "focus",
     "blur",
-    "update:open"
+    "update:open",
+    "open-change",
+    "load-error"
   ],
   "scenarios": [
     {
@@ -209,49 +252,17 @@
       ]
     },
     {
-      "name": "options",
-      "kind": "prop",
-      "demos": [
-        "basic-usage.vue",
-        "async-options.vue",
-        "group-declaration-comparison.vue",
-        "custom-control.vue",
-        "custom-fields.vue",
-        "state-lab.vue",
-        "group-methods.vue",
-        "group-state.vue",
-        "indeterminate.vue",
-        "max.vue",
-        "native-control.vue",
-        "option-data.vue",
-        "set-style.vue",
-        "vertical.vue"
-      ]
-    },
-    {
-      "name": "field-names",
-      "kind": "prop",
-      "demos": [
-        "custom-fields.vue",
-        "option-data.vue"
-      ]
-    },
-    {
-      "name": "before-commit",
-      "kind": "prop",
-      "demos": []
-    },
-    {
       "name": "value",
       "kind": "prop",
       "demos": [
         "basic-usage.vue",
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
         "async-options.vue",
-        "group-declaration-comparison.vue",
         "control-value.vue",
         "custom-control.vue",
         "custom-fields.vue",
-        "state-lab.vue",
+        "group-declaration-comparison.vue",
         "group-methods.vue",
         "group-state.vue",
         "indeterminate.vue",
@@ -260,18 +271,49 @@
         "option-data.vue",
         "set-state.vue",
         "set-style.vue",
+        "state-lab.en-US.vue",
+        "state-lab.vue",
         "vertical.vue"
       ]
     },
     {
-      "name": "default",
+      "name": "empty-value",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "empty-values",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "before-commit",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "checkbox",
       "kind": "slot",
       "demos": [
+        "basic-usage.vue",
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "async-options.vue",
         "control-value.vue",
         "custom-control.vue",
+        "custom-fields.vue",
+        "group-declaration-comparison.vue",
+        "group-methods.vue",
         "group-state.vue",
+        "indeterminate.vue",
+        "max.vue",
         "native-control.vue",
-        "set-style.vue"
+        "option-data.vue",
+        "set-state.vue",
+        "set-style.vue",
+        "state-lab.en-US.vue",
+        "state-lab.vue",
+        "vertical.vue"
       ]
     },
     {
@@ -296,19 +338,46 @@
       "demos": []
     },
     {
-      "name": "check-all",
-      "kind": "method",
+      "name": "default",
+      "kind": "slot",
       "demos": [
-        "group-declaration-comparison.vue",
-        "group-methods.vue"
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "control-value.vue",
+        "custom-control.vue",
+        "group-state.vue",
+        "native-control.vue",
+        "set-style.vue"
       ]
     },
     {
-      "name": "inverse-all",
-      "kind": "method",
+      "name": "read",
+      "kind": "slot",
       "demos": [
+        "control-value.vue",
+        "group-methods.vue",
+        "group-state.vue",
+        "native-control.vue",
+        "option-data.vue",
+        "state-lab.en-US.vue",
+        "state-lab.vue"
+      ]
+    },
+    {
+      "name": "label",
+      "kind": "slot",
+      "demos": [
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "async-options.vue",
+        "custom-control.vue",
+        "custom-fields.vue",
         "group-declaration-comparison.vue",
-        "group-methods.vue"
+        "group-methods.vue",
+        "group-state.vue",
+        "indeterminate.vue",
+        "native-control.vue",
+        "option-data.vue"
       ]
     },
     {
@@ -329,21 +398,38 @@
       "name": "blur",
       "kind": "method",
       "demos": []
+    },
+    {
+      "name": "check-all",
+      "kind": "method",
+      "demos": [
+        "group-declaration-comparison.vue",
+        "group-methods.vue"
+      ]
+    },
+    {
+      "name": "inverse-all",
+      "kind": "method",
+      "demos": [
+        "group-declaration-comparison.vue",
+        "group-methods.vue"
+      ]
     }
   ],
   "slotNames": [
+    "checkbox",
     "checked-icon",
     "unchecked-icon",
-    "indeterminate-icon"
+    "indeterminate-icon",
+    "read",
+    "label"
   ],
   "slotDefaults": {
+    "checkbox": false,
     "checked-icon": false,
     "unchecked-icon": false,
-    "indeterminate-icon": false
-  },
-  "methodNames": [
-    "toggle",
-    "focus",
-    "blur"
-  ]
+    "indeterminate-icon": false,
+    "read": false,
+    "label": false
+  }
 }

@@ -37,7 +37,7 @@ const description = computed(() => {
         v-model="zone"
         aria-label="示例时区"
         :options="['Asia/Shanghai', 'America/New_York', 'UTC', 'Australia/Lord_Howe']"
-        variant="button"
+        variant="enclosed"
         size="sm"
       />
     </mp-form-item>
@@ -50,7 +50,7 @@ const description = computed(() => {
           { label: '多月虚拟滚动', value: 'scroll' },
           { label: '单行周日历', value: 'line' },
         ]"
-        variant="button"
+        variant="enclosed"
         size="sm"
       />
     </mp-form-item>

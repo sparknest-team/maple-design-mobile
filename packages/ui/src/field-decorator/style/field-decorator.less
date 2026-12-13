@@ -10,7 +10,7 @@
   min-height: var(--mp-internal-field-height);
   width: 100%;
   padding: 0 var(--mp-field-padding-horizontal);
-  color: var(--mp-field-custom-text, var(--mp-field-control-text-color));
+  color: var(--mp-field-control-text-color);
   font-size: var(--mp-internal-field-font-size);
   line-height: var(--mp-field-line-height);
   border: 0;
@@ -88,7 +88,7 @@
     max-width: var(--mp-internal-field-content-width, calc(100% - var(--mp-field-padding-horizontal) * 2));
     margin: 0;
     overflow: hidden;
-    color: var(--mp-field-custom-blur, var(--mp-field-placeholder-text-color));
+    color: var(--mp-field-placeholder-text-color);
     font-size: inherit;
     line-height: var(--mp-field-line-height);
     white-space: nowrap;
@@ -168,12 +168,27 @@
     opacity: 1;
     border-color: var(--mp-field-variant-outline-border-color-hover);
   }
+  &&--variant-outline&--focus > &__border-state,
+  &&--variant-outline:focus-within > &__border-state {
+    opacity: 1;
+    border-color: var(--mp-field-variant-outline-border-color-focus);
+  }
 
   &--variant-filled {
     background: var(--mp-field-variant-filled-background);
   }
   &--variant-filled:where(:hover):not(&--disabled) {
     background: var(--mp-field-variant-filled-background-hover);
+  }
+  &&--variant-filled&--focus,
+  &&--variant-filled:focus-within {
+    background: var(--mp-field-variant-filled-background-focus);
+  }
+  &&--variant-filled&--focus:where(:not(&--disabled)) > &__border-state,
+  &&--variant-filled:focus-within:where(:not(&--disabled)) > &__border-state {
+    opacity: 1;
+    border-bottom-color: var(--mp-field-variant-standard-line-color-focus);
+    border-bottom-width: var(--mp-field-variant-standard-line-size-focus);
   }
 
   &--variant-standard {
@@ -183,16 +198,23 @@
     .mp-field-decorator__border,
     .mp-field-decorator__border-state {
       border: 0;
-      border-bottom: var(--mp-field-variant-standard-line-size) solid
-        var(--mp-field-custom-blur, var(--mp-field-variant-standard-line-color));
+      border-bottom: var(--mp-field-variant-standard-line-size) solid var(--mp-field-variant-standard-line-color);
     }
     .mp-field-decorator__border-state {
       border-bottom-width: var(--mp-field-variant-standard-line-size-focus);
-      border-bottom-color: var(--mp-field-custom-focus, var(--mp-field-variant-standard-line-color-focus));
+      border-bottom-color: var(--mp-field-variant-standard-line-color-focus);
       transform: scaleX(0);
       transition: transform var(--mp-field-hint-duration);
       opacity: 1;
     }
+  }
+  &&--variant-standard&--focus > &__border-state,
+  &&--variant-standard:focus-within > &__border-state {
+    transform: scaleX(1);
+  }
+
+  &&--focus &__placeholder {
+    color: var(--mp-field-focus-color);
   }
 
   &&--error {
@@ -218,6 +240,10 @@
   }
   &--variant-filled&--error {
     background: var(--mp-field-variant-filled-background-error);
+  }
+  &&--variant-filled&--error .mp-field-decorator__border-state {
+    border-color: transparent;
+    border-bottom-color: var(--mp-field-error-color);
   }
   &&--disabled {
     color: var(--mp-field-control-text-color-disabled);
@@ -297,4 +323,8 @@
     width: 100%;
     opacity: 0.5;
   }
+}
+
+.mp-field-decorator :is(input, textarea, select, [contenteditable='true']):focus-visible {
+  outline: none;
 }

@@ -4,6 +4,10 @@
     :class="
       classes(
         n(),
+        [isSegment, n('--segment')],
+        [isButton, n(`--variant-${variant}`)],
+        [isButton && !group, n(`--size-${mergedSize}`)],
+        [mergedStatus, n(`--status-${mergedStatus}`)],
         [checked, n('--checked')],
         [indeterminate, n('--indeterminate')],
         [mergedDisabled, n('--disabled')],
@@ -15,7 +19,7 @@
     :aria-disabled="mergedDisabled || undefined"
     @click="handleClick"
   >
-    <span v-ripple="{ disabled: mergedDisabled || mergedReadonly || !ripple }" :class="n('control')">
+    <template v-if="isButton">
       <input
         ref="input"
         v-bind="nativeAttrs"
@@ -42,27 +46,62 @@
         @focus="handleFocus"
         @blur="handleBlur"
       />
-      <span :class="n('visual')" :aria-hidden="customControl ? undefined : true">
-        <choice-label
-          v-if="customControl"
-          :content="customControl({ checked, disabled: mergedDisabled, indeterminate })"
+      <span :class="n('button-label')"><slot :checked="checked" /></span>
+      <template v-if="isOutline">
+        <span :class="n('border')" aria-hidden="true" />
+        <span :class="n('border-state')" aria-hidden="true" />
+      </template>
+    </template>
+    <template v-else>
+      <span v-ripple="{ disabled: mergedDisabled || mergedReadonly || !ripple }" :class="n('control')">
+        <input
+          ref="input"
+          v-bind="nativeAttrs"
+          :class="n('input')"
+          type="checkbox"
+          autocomplete="off"
+          :name="name ?? group?.name"
+          :value="value"
+          :checked="checked"
+          :indeterminate="indeterminate"
+          :disabled="mergedDisabled"
+          :aria-label="ariaLabel ?? nativeAttrs['aria-label']"
+          :aria-checked="undefined"
+          :aria-readonly="mergedReadonly || undefined"
+          :aria-describedby="
+            group?.formErrorId === errorId
+              ? nativeAttrs['aria-describedby']
+              : describeError(nativeAttrs['aria-describedby'])
+          "
+          :aria-invalid="mergedError ? true : nativeAttrs['aria-invalid']"
+          @change="handleChange"
+          @keydown="keyboard.keydown"
+          @keyup="keyboard.keyup"
+          @focus="handleFocus"
+          @blur="handleBlur"
         />
-        <template v-else>
-          <slot v-if="indeterminate" name="indeterminate-icon">
-            <span :class="n('icon')"><span :class="n('mark')" /></span>
-          </slot>
-          <slot v-else-if="checked" name="checked-icon">
-            <span :class="n('icon')">
-              <svg :class="n('check')" viewBox="0 0 12 12" focusable="false">
-                <path d="M2 6l2.5 2.5L10 3" fill="none" stroke="currentColor" stroke-width="2" />
-              </svg>
-            </span>
-          </slot>
-          <slot v-else name="unchecked-icon"><span :class="n('icon')" /></slot>
-        </template>
+        <span :class="n('visual')" :aria-hidden="customControl ? undefined : true">
+          <choice-label
+            v-if="customControl"
+            :content="customControl({ checked, disabled: mergedDisabled, indeterminate })"
+          />
+          <template v-else>
+            <slot v-if="indeterminate" name="indeterminate-icon">
+              <span :class="n('icon')"><span :class="n('mark')" /></span>
+            </slot>
+            <slot v-else-if="checked" name="checked-icon">
+              <span :class="n('icon')">
+                <svg :class="n('check')" viewBox="0 0 12 12" focusable="false">
+                  <path d="M2 6l2.5 2.5L10 3" fill="none" stroke="currentColor" stroke-width="2" />
+                </svg>
+              </span>
+            </slot>
+            <slot v-else name="unchecked-icon"><span :class="n('icon')" /></slot>
+          </template>
+        </span>
       </span>
-    </span>
-    <span v-if="$slots.default" :class="n('label')"><slot :checked="checked" /></span>
+      <span v-if="$slots.default" :class="n('label')"><slot :checked="checked" /></span>
+    </template>
   </label>
 </template>
 
@@ -101,6 +140,12 @@ const { errorId, describe: describeError } = useFormErrorDescription()
 const input = ref<HTMLInputElement>()
 const { nativeAttrs, rootAttrs } = useChoiceNativeAttrs()
 const state = useChoiceForm({
+  get size() {
+    return props.size ?? group?.size
+  },
+  get status() {
+    return props.status ?? group?.status
+  },
   get disabled() {
     return props.disabled ?? group?.disabled
   },
@@ -116,6 +161,12 @@ const mergedDisabled = computed(() =>
 )
 const mergedReadonly = computed(() => Boolean(group?.readonly || state.mergedReadonly.value))
 const mergedError = computed(() => Boolean(group?.error || state.mergedError.value))
+const variant = computed(() => group?.variant ?? props.variant)
+const mergedSize = computed(() => group?.size ?? state.mergedSize.value)
+const mergedStatus = computed(() => props.status ?? group?.status ?? state.mergedStatus.value)
+const isSegment = computed(() => variant.value === 'capsule' || variant.value === 'enclosed')
+const isOutline = computed(() => variant.value === 'outline')
+const isButton = computed(() => isSegment.value || isOutline.value)
 const { checked, toggle } = useCheckboxControl(
   props,
   (value, event) => {

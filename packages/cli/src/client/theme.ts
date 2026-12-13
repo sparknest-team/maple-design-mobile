@@ -3,26 +3,9 @@ import config from '@config'
 import { Themes } from '@maple-design/ui-vue'
 import { currentTheme, observeTheme } from './theme-state.js'
 
-export type Theme =
-  | 'lightTheme'
-  | 'darkTheme'
-  | 'mapleLightTheme'
-  | 'mapleDarkTheme'
-  | 'alpsLightTheme'
-  | 'fireflyLightTheme'
-  | 'alpsDarkTheme'
-  | 'fireflyDarkTheme'
+export type Theme = 'lightTheme' | 'darkTheme' | 'fireflyLightTheme' | 'fireflyDarkTheme'
 
-const themes: readonly Theme[] = [
-  'lightTheme',
-  'darkTheme',
-  'mapleLightTheme',
-  'mapleDarkTheme',
-  'alpsLightTheme',
-  'fireflyLightTheme',
-  'alpsDarkTheme',
-  'fireflyDarkTheme',
-]
+const themes: readonly Theme[] = ['lightTheme', 'darkTheme', 'fireflyLightTheme', 'fireflyDarkTheme']
 
 function isTheme(value: string | null): value is Theme {
   return value !== null && themes.includes(value as Theme)
@@ -84,6 +67,22 @@ export function withSiteConfigNamespace(styleVars: Record<string, any>) {
   }, {} as StyleVars)
 }
 
+export type ThemeBrand = 'default' | 'firefly'
+
+export function isDarkTheme(theme: Theme | undefined): boolean {
+  return Boolean(theme?.toLowerCase().includes('dark'))
+}
+
+export function getThemeBrand(theme: Theme | undefined): ThemeBrand {
+  if (!theme) {
+    return 'default'
+  }
+  if (theme.startsWith('firefly')) {
+    return 'firefly'
+  }
+  return 'default'
+}
+
 export const currentThemePreset = shallowRef<StyleVars>(Themes.default.light)
 export const currentStyleVars = shallowRef<Record<string, string>>({})
 export { currentTheme }
@@ -91,18 +90,38 @@ export { currentTheme }
 const themeMap = {
   lightTheme: Themes.default.light,
   darkTheme: Themes.default.dark,
-  mapleLightTheme: Themes.maple.light,
-  mapleDarkTheme: Themes.maple.dark,
-  alpsLightTheme: Themes.alps.light,
   fireflyLightTheme: Themes.firefly.light,
-  alpsDarkTheme: Themes.alps.dark,
   fireflyDarkTheme: Themes.firefly.dark,
 }
 
+let appliedRootVars: string[] = []
+
+function syncDocumentTheme(theme: Theme, preset: StyleVars) {
+  if (typeof document === 'undefined') {
+    return
+  }
+  const root = document.documentElement
+  const mode = isDarkTheme(theme) ? 'dark' : 'light'
+  const brand = getThemeBrand(theme)
+  root.setAttribute('maple-theme', mode)
+  root.dataset.theme = mode
+  root.dataset.docsBrand = brand
+  root.style.setProperty('color-scheme', mode)
+  for (const key of appliedRootVars) {
+    root.style.removeProperty(key)
+  }
+  const entries = Object.entries(preset)
+  for (const [key, value] of entries) {
+    root.style.setProperty(key, value)
+  }
+  appliedRootVars = entries.map(([key]) => key)
+}
+
 export function setTheme(theme: Theme) {
-  currentThemePreset.value = themeMap[theme] ?? Themes.default.light
+  const preset = themeMap[theme] ?? Themes.default.light
+  currentThemePreset.value = preset
   currentStyleVars.value = getSiteStyleVars(theme)
-  setColorScheme(theme)
+  syncDocumentTheme(theme, preset)
   currentTheme.value = theme
 }
 
@@ -117,11 +136,7 @@ export function onThemeChange(cb?: (theme: Theme) => void, scope: ThemeScope = '
 export function getSiteStyleVars(theme: Theme) {
   return withSiteConfigNamespace(
     config[theme] ||
-      (theme === 'alpsLightTheme' || theme === 'fireflyLightTheme'
-        ? config.lightTheme
-        : theme === 'alpsDarkTheme' || theme === 'fireflyDarkTheme'
-          ? config.darkTheme
-          : {}) ||
+      (theme === 'fireflyLightTheme' ? config.lightTheme : theme === 'fireflyDarkTheme' ? config.darkTheme : {}) ||
       {},
   )
 }

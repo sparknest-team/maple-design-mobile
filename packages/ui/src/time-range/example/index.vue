@@ -1,6 +1,8 @@
 <script setup>
 import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
+import OrganizedAppearanceLab from './demos/appearance-lab.vue'
+import OrganizedAppearanceLabEnglish from './demos/appearance-lab.en-US.vue'
 import PickerFieldsDemo from '../../time/example/demos/time-fields.vue'
 import BasicUsageDemo from './demos/basic-usage.vue'
 import BasicUsageDemoEnglish from './demos/basic-usage.en-US.vue'
@@ -63,6 +65,13 @@ onThemeChange()
     <span lang="zh-CN">外观与展示</span>
     <span lang="en-US">Appearance and presentation</span>
   </h2>
+
+  <section data-demo="appearance-lab">
+    <h3 class="mobile-demo-case-heading">
+      <span lang="zh-CN">外观配置对比</span><span lang="en-US">Appearance configuration comparison</span>
+    </h3>
+    <component :is="english ? OrganizedAppearanceLabEnglish : OrganizedAppearanceLab" />
+  </section>
 
   <section data-demo="field-appearance">
     <app-type>{{ english ? 'Field appearance and nested options' : '字段外壳与配置边界' }}</app-type>

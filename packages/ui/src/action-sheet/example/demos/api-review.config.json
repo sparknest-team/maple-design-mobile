@@ -2,18 +2,45 @@
   "fields": [
     {
       "name": "open",
-      "description": "是否显示动作面板",
+      "description": "受控显示状态",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "default-open",
+      "description": "非受控初始开合状态",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
+    },
+    {
+      "name": "before-close",
+      "description": "关闭守卫",
+      "type": "PopupBeforeClose",
+      "defaultValue": "-",
+      "kind": "scenario"
+    },
+    {
+      "name": "swipe-to-close",
+      "description": "启用标题区域下滑关闭",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "swipe-threshold",
+      "description": "下滑关闭阈值（CSS px）",
+      "type": "number",
+      "defaultValue": "40",
+      "kind": "number"
     },
     {
       "name": "actions",
       "description": "选项列表",
       "type": "Actions",
       "defaultValue": "() => []",
-      "kind": "json",
-      "initial": "[{\"name\":\"Review action\",\"icon\":\"check\",\"disabled\":false}]"
+      "kind": "scenario"
     },
     {
       "name": "title",
@@ -41,8 +68,7 @@
       "description": "自定义背景层的 style",
       "type": "object",
       "defaultValue": "-",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "lock-scroll",
@@ -74,7 +100,7 @@
     },
     {
       "name": "safe-area",
-      "description": "是否开启底部安全区适配",
+      "description": "是否开启底部及左右安全区适配",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
@@ -86,104 +112,25 @@
       "defaultValue": "body",
       "kind": "json",
       "initial": "\"body\""
-    },
-    {
-      "name": "ActionSheetAction.name",
-      "description": "actions.0 · 选项名称",
-      "type": "string",
-      "defaultValue": "-",
-      "kind": "string",
-      "path": [
-        "actions",
-        0,
-        "name"
-      ]
-    },
-    {
-      "name": "ActionSheetAction.color",
-      "description": "actions.0 · 选项文字颜色",
-      "type": "string",
-      "defaultValue": "-",
-      "kind": "string",
-      "initial": "#5268cc",
-      "path": [
-        "actions",
-        0,
-        "color"
-      ]
-    },
-    {
-      "name": "ActionSheetAction.icon",
-      "description": "actions.0 · icon 图标，支持网络图片地址",
-      "type": "string",
-      "defaultValue": "-",
-      "kind": "string",
-      "path": [
-        "actions",
-        0,
-        "icon"
-      ]
-    },
-    {
-      "name": "ActionSheetAction.icon-size",
-      "description": "actions.0 · 图标尺寸",
-      "type": "string",
-      "defaultValue": "-",
-      "kind": "string",
-      "path": [
-        "actions",
-        0,
-        "iconSize"
-      ]
-    },
-    {
-      "name": "ActionSheetAction.namespace",
-      "description": "actions.0 · 图标命名空间",
-      "type": "string",
-      "defaultValue": "-",
-      "kind": "string",
-      "path": [
-        "actions",
-        0,
-        "namespace"
-      ]
-    },
-    {
-      "name": "ActionSheetAction.class-name",
-      "description": "actions.0 · 选项附加类名",
-      "type": "string",
-      "defaultValue": "-",
-      "kind": "string",
-      "path": [
-        "actions",
-        0,
-        "className"
-      ]
-    },
-    {
-      "name": "ActionSheetAction.disabled",
-      "description": "actions.0 · 是否禁用选项",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean",
-      "path": [
-        "actions",
-        0,
-        "disabled"
-      ]
     }
   ],
   "events": [
+    "update:open",
+    "close-error",
     "select",
     "open",
     "opened",
     "close",
     "closed",
     "click-overlay",
-    "key-escape",
-    "update:open"
+    "key-escape"
   ],
   "scenarios": [
+    {
+      "name": "before-close",
+      "kind": "prop",
+      "demos": []
+    },
     {
       "name": "actions",
       "kind": "prop",
@@ -214,6 +161,16 @@
       ]
     },
     {
+      "name": "aria-label",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "aria-labelledby",
+      "kind": "slot",
+      "demos": []
+    },
+    {
       "name": "action-sheet",
       "kind": "method",
       "demos": [
@@ -238,16 +195,14 @@
   ],
   "slotNames": [
     "actions",
-    "title"
+    "title",
+    "aria-label",
+    "aria-labelledby"
   ],
   "slotDefaults": {
     "actions": false,
-    "title": false
-  },
-  "methodNames": [
-    "action-sheet",
-    "action-sheet.close",
-    "action-sheet.set-default-options",
-    "action-sheet.reset-default-options"
-  ]
+    "title": false,
+    "aria-label": false,
+    "aria-labelledby": false
+  }
 }

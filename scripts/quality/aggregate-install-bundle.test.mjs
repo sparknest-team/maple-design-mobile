@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url'
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const require = createRequire(resolve(root, 'packages/cli/package.json'))
 const esbuild = require('esbuild')
-const consumerDir = process.env.MAPLE_INSTALL_TEST_CONSUMER || resolve(root, 'packages/ui-playground')
+const consumerDir = process.env.MAPLE_INSTALL_TEST_CONSUMER || resolve(root, 'packages/cli')
 
 const registrySource = `import { createApp } from 'vue'
 import Library from '@maple-design/ui-vue'

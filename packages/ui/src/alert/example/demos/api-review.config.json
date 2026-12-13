@@ -18,7 +18,7 @@
     {
       "name": "variant",
       "description": "视觉变体",
-      "type": "'default' | 'standard' | 'text' | 'outline' | 'tonal'",
+      "type": "\"default\" | \"standard\" | \"text\" | \"outline\" | \"tonal\"",
       "defaultValue": "'standard'",
       "kind": "enum",
       "options": [
@@ -98,6 +98,7 @@
       "name": "default",
       "kind": "slot",
       "demos": [
+        "appearance-lab.en-US.vue",
         "appearance-lab.vue"
       ]
     },
@@ -105,20 +106,29 @@
       "name": "title",
       "kind": "slot",
       "demos": [
+        "action.en-US.vue",
         "action.vue",
-        "dismiss-comparison.vue",
-        "custom-icon.vue",
-        "show-icon.vue",
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "content-comparison.en-US.vue",
         "content-comparison.vue",
-        "appearance-lab.vue"
+        "custom-icon.en-US.vue",
+        "custom-icon.vue",
+        "dismiss-comparison.en-US.vue",
+        "dismiss-comparison.vue",
+        "show-icon.en-US.vue",
+        "show-icon.vue"
       ]
     },
     {
       "name": "icon",
       "kind": "slot",
       "demos": [
-        "dismiss-comparison.vue",
+        "custom-icon.en-US.vue",
         "custom-icon.vue",
+        "dismiss-comparison.en-US.vue",
+        "dismiss-comparison.vue",
+        "show-icon.en-US.vue",
         "show-icon.vue"
       ]
     },
@@ -126,6 +136,7 @@
       "name": "action",
       "kind": "slot",
       "demos": [
+        "action.en-US.vue",
         "action.vue"
       ]
     },
@@ -133,23 +144,23 @@
       "name": "close-icon",
       "kind": "slot",
       "demos": [
+        "dismiss-comparison.en-US.vue",
         "dismiss-comparison.vue"
       ]
     }
   ],
   "slotNames": [
-    "action",
     "default",
     "title",
     "icon",
+    "action",
     "close-icon"
   ],
   "slotDefaults": {
-    "action": true,
     "default": false,
     "title": false,
     "icon": false,
+    "action": false,
     "close-icon": false
-  },
-  "methodNames": []
+  }
 }

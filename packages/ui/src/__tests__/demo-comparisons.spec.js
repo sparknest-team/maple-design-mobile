@@ -78,7 +78,10 @@ describe('live configuration models', () => {
         try {
           await flushPromises()
           expect(owner.findAll('.demo-config-comparison > section').length).toBeGreaterThan(1)
-          const axis = owner.findAllComponents({ name: 'MpRadioGroup' }).at(-1)
+          const axis = owner
+            .findAllComponents({ name: 'MpRadioGroup' })
+            .filter((group) => !group.element.closest('.demo-config-comparison'))
+            .at(-1)
           const choices = axis.props('options')
           if (choices.length > 1) {
             axis.vm.$emit('update:modelValue', choices[1].value)

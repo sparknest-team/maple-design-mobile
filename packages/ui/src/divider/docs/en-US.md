@@ -2,7 +2,6 @@
 
 Separate content sections in lists and layouts.
 
-
 ## Basic examples
 
 ### Basic Usage

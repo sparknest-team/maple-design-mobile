@@ -152,7 +152,7 @@ SafeAreaEdge 是 top/right/bottom/left 的联合类型，SafeAreaInsets 是这�
 
 ## CSS Variables
 
-这些是运行环境值，不要把它们写入 Alps/Firefly 品牌主题。品牌切换使用 ThemeProvider；App 适配使用 SafeArea，两者不互相清空。
+这些是运行环境值，不要把它们写入 Firefly 品牌主题。品牌切换使用 ThemeProvider；App 适配使用 SafeArea，两者不互相清空。
 
 <!-- component-css-variables:start -->
 

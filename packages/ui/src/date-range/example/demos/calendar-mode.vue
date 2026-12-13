@@ -29,7 +29,7 @@ const range = computed({
           { label: '日历选择', value: 'calendar' },
           { label: '列式选择', value: 'picker' },
         ]"
-        variant="button"
+        variant="enclosed"
         size="sm"
       />
     </mp-form-item>

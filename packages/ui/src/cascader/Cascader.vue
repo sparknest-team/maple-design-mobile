@@ -10,10 +10,6 @@
         :separator="separator"
         :text-align="textAlign"
         :hint="mergedHint"
-        :line="line"
-        :text-color="textColor"
-        :focus-color="focusColor"
-        :blur-color="blurColor"
         :items="fieldItems"
         :input-value="computedInputValue"
         :disabled="mergedDisabled"
@@ -23,6 +19,7 @@
         :clearable="clearable && !loading"
         :searchable="filterable"
         :size="mergedSize"
+        :status="mergedStatus"
         :variant="mergedVariant"
         :open="computedOpen"
         :placeholder="placeholder"
@@ -114,6 +111,7 @@ const {
   mergedReadonly,
   mergedError,
   mergedSize,
+  mergedStatus,
   mergedVariant,
   mergedHint,
   computedOpen,

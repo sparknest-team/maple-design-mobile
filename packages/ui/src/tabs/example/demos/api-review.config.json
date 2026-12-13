@@ -46,6 +46,13 @@
       "initial": "xs"
     },
     {
+      "name": "tab-list-aria-label",
+      "description": "标签列表的无障碍名称；TabsNavs 的显式 aria-label 或 aria-labelledby 优先",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
       "name": "orientation",
       "description": "导航方向",
       "type": "\"horizontal\" | \"vertical\"",
@@ -123,8 +130,7 @@
       "description": "每页内容内层类名，合并内置类名",
       "type": "string / object / array",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "item-style",
@@ -139,8 +145,7 @@
       "description": "每页内容外层容器类名，合并内置类名",
       "type": "string / object / array",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "item-wrapper-style",
@@ -155,8 +160,7 @@
       "description": "导航标签外层（含标题与关闭按钮）类名，合并内置类名",
       "type": "string / object / array",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "tab-style",
@@ -188,18 +192,16 @@
     {
       "name": "scroll-position",
       "description": "选中标签滚动位置，数字为起点偏移",
-      "type": "start / end / center / auto / number",
+      "type": "TabsScrollPosition 'start' | 'end' | 'center' | 'auto' | number",
       "defaultValue": "'auto'",
-      "kind": "scalar",
-      "initial": "center"
+      "kind": "scenario"
     },
     {
       "name": "scroll-buttons",
       "description": "溢出时显示箭头，auto 在触摸设备隐藏",
       "type": "boolean / auto",
       "defaultValue": "'auto'",
-      "kind": "json",
-      "initial": "\"auto\""
+      "kind": "scenario"
     },
     {
       "name": "activation-mode",
@@ -233,6 +235,7 @@
       "name": "item-class",
       "kind": "prop",
       "demos": [
+        "custom-style.en-US.vue",
         "custom-style.vue"
       ]
     },
@@ -240,6 +243,7 @@
       "name": "item-wrapper-class",
       "kind": "prop",
       "demos": [
+        "custom-style.en-US.vue",
         "custom-style.vue"
       ]
     },
@@ -247,6 +251,7 @@
       "name": "tab-class",
       "kind": "prop",
       "demos": [
+        "custom-style.en-US.vue",
         "custom-style.vue"
       ]
     },
@@ -254,6 +259,7 @@
       "name": "scroll-position",
       "kind": "prop",
       "demos": [
+        "scrollable.en-US.vue",
         "scrollable.vue"
       ]
     },
@@ -261,9 +267,164 @@
       "name": "scroll-buttons",
       "kind": "prop",
       "demos": []
+    },
+    {
+      "name": "tabs",
+      "kind": "slot",
+      "demos": [
+        "basic.vue",
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "basic.en-US.vue",
+        "controlled.en-US.vue",
+        "controlled.vue",
+        "custom-style.en-US.vue",
+        "custom-style.vue",
+        "editable.en-US.vue",
+        "editable.vue",
+        "icons-and-slots.en-US.vue",
+        "icons-and-slots.vue",
+        "lazy-load.en-US.vue",
+        "lazy-load.vue",
+        "nav-content.en-US.vue",
+        "nav-content.vue",
+        "navs-review.en-US.vue",
+        "navs-review.vue",
+        "position.en-US.vue",
+        "position.vue",
+        "scrollable.en-US.vue",
+        "scrollable.vue",
+        "variants.en-US.vue",
+        "variants.vue"
+      ]
+    },
+    {
+      "name": "tab-pane",
+      "kind": "slot",
+      "demos": [
+        "basic.vue",
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "basic.en-US.vue",
+        "custom-style.en-US.vue",
+        "custom-style.vue"
+      ]
+    },
+    {
+      "name": "tabs-navs",
+      "kind": "slot",
+      "demos": [
+        "controlled.en-US.vue",
+        "controlled.vue",
+        "custom-style.en-US.vue",
+        "custom-style.vue",
+        "editable.en-US.vue",
+        "editable.vue",
+        "icons-and-slots.en-US.vue",
+        "icons-and-slots.vue",
+        "lazy-load.en-US.vue",
+        "lazy-load.vue",
+        "nav-content.en-US.vue",
+        "nav-content.vue",
+        "navs-review.en-US.vue",
+        "navs-review.vue",
+        "position.en-US.vue",
+        "position.vue",
+        "scrollable.en-US.vue",
+        "scrollable.vue",
+        "variants.en-US.vue",
+        "variants.vue"
+      ]
+    },
+    {
+      "name": "tab-nav",
+      "kind": "slot",
+      "demos": [
+        "controlled.en-US.vue",
+        "controlled.vue",
+        "custom-style.en-US.vue",
+        "custom-style.vue",
+        "editable.en-US.vue",
+        "editable.vue",
+        "icons-and-slots.en-US.vue",
+        "icons-and-slots.vue",
+        "lazy-load.en-US.vue",
+        "lazy-load.vue",
+        "nav-content.en-US.vue",
+        "nav-content.vue",
+        "navs-review.en-US.vue",
+        "navs-review.vue",
+        "position.en-US.vue",
+        "position.vue",
+        "scrollable.en-US.vue",
+        "scrollable.vue",
+        "variants.en-US.vue",
+        "variants.vue"
+      ]
+    },
+    {
+      "name": "tabs-items",
+      "kind": "slot",
+      "demos": [
+        "controlled.en-US.vue",
+        "controlled.vue",
+        "custom-style.en-US.vue",
+        "custom-style.vue",
+        "editable.en-US.vue",
+        "editable.vue",
+        "icons-and-slots.en-US.vue",
+        "icons-and-slots.vue",
+        "lazy-load.en-US.vue",
+        "lazy-load.vue",
+        "navs-review.en-US.vue",
+        "navs-review.vue",
+        "position.en-US.vue",
+        "position.vue",
+        "scrollable.en-US.vue",
+        "scrollable.vue",
+        "variants.en-US.vue",
+        "variants.vue"
+      ]
+    },
+    {
+      "name": "tab-item",
+      "kind": "slot",
+      "demos": [
+        "controlled.en-US.vue",
+        "controlled.vue",
+        "custom-style.en-US.vue",
+        "custom-style.vue",
+        "editable.en-US.vue",
+        "editable.vue",
+        "icons-and-slots.en-US.vue",
+        "icons-and-slots.vue",
+        "lazy-load.en-US.vue",
+        "lazy-load.vue",
+        "navs-review.en-US.vue",
+        "navs-review.vue",
+        "position.en-US.vue",
+        "position.vue",
+        "scrollable.en-US.vue",
+        "scrollable.vue",
+        "variants.en-US.vue",
+        "variants.vue"
+      ]
     }
   ],
-  "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": []
+  "slotNames": [
+    "tabs",
+    "tab-pane",
+    "tabs-navs",
+    "tab-nav",
+    "tabs-items",
+    "tab-item"
+  ],
+  "slotDefaults": {
+    "tabs": false,
+    "tab-pane": false,
+    "tabs-navs": false,
+    "tab-nav": false,
+    "tabs-items": false,
+    "tab-item": false
+  }
 }

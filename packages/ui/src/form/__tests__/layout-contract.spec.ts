@@ -90,9 +90,9 @@ describe('Form layout contract', () => {
   })
 
   it('applies inherited alignment to content while preserving item overrides and content-flex=false', async () => {
-    const state = reactive<{ contentAlign?: 'left' | 'center' | 'right' }>({ contentAlign: 'center' })
+    const state = reactive<{ contentAlign?: 'start' | 'center' | 'end' }>({ contentAlign: 'center' })
     const wrapper = mount(Form, {
-      props: { contentAlign: 'right', editMode: 'direct' },
+      props: { contentAlign: 'end', editMode: 'direct' },
       slots: {
         default: () => [
           h(FormItem, { label: 'Inherited' }, () => h('span', 'Value')),
@@ -103,38 +103,38 @@ describe('Form layout contract', () => {
     })
     try {
       const content = () => wrapper.findAll('[style*="text-align"]')
-      expect(content().map((node) => (node.element as HTMLElement).style.textAlign)).toEqual([
-        'right',
-        'center',
-        'right',
-      ])
-      expect((content()[0].element as HTMLElement).style.justifyContent).toBe('right')
+      expect(content().map((node) => (node.element as HTMLElement).style.textAlign)).toEqual(['end', 'center', 'end'])
+      expect((content()[0].element as HTMLElement).style.justifyContent).toBe('flex-end')
       expect((content()[2].element as HTMLElement).style.justifyContent).toBe('')
       state.contentAlign = undefined
       await nextTick()
-      expect((content()[1].element as HTMLElement).style.textAlign).toBe('right')
-      await wrapper.setProps({ contentAlign: 'left' })
-      expect(content().map((node) => (node.element as HTMLElement).style.textAlign)).toEqual(['left', 'left', 'left'])
+      expect((content()[1].element as HTMLElement).style.textAlign).toBe('end')
+      await wrapper.setProps({ contentAlign: 'start' })
+      expect(content().map((node) => (node.element as HTMLElement).style.textAlign)).toEqual([
+        'start',
+        'start',
+        'start',
+      ])
     } finally {
       wrapper.unmount()
     }
   })
 
-  it('inherits content alignment, supports item overrides and defaults to left', () => {
-    const parent = reactive<{ contentAlign?: 'left' | 'center' | 'right' }>({ contentAlign: 'right' })
-    const item = reactive<{ contentAlign?: 'left' | 'center' | 'right' }>({})
+  it('inherits content alignment, supports item overrides and defaults to start', () => {
+    const parent = reactive<{ contentAlign?: 'start' | 'center' | 'end' }>({ contentAlign: 'end' })
+    const item = reactive<{ contentAlign?: 'start' | 'center' | 'end' }>({})
     const layout = useFormItemLayout(
       () => item,
       () => parent,
     )
-    expect(layout.contentAlign.value).toBe('right')
-    expect(layout.contentJustify.value).toBe('right')
+    expect(layout.contentAlign.value).toBe('end')
+    expect(layout.contentJustify.value).toBe('flex-end')
     item.contentAlign = 'center'
     expect(layout.contentJustify.value).toBe('center')
-    parent.contentAlign = 'left'
+    parent.contentAlign = 'start'
     expect(layout.contentAlign.value).toBe('center')
     item.contentAlign = undefined
-    expect(layout.contentAlign.value).toBe('left')
+    expect(layout.contentAlign.value).toBe('start')
     parent.contentAlign = undefined
     expect(layout.contentJustify.value).toBe('flex-start')
   })
@@ -147,7 +147,7 @@ describe('Form layout contract', () => {
       labelColProps: { span: 6, md: 8 },
       wrapperColProps: { span: 18 },
       labelColStyle: { color: 'red' },
-      labelAlign: 'left' as const,
+      labelAlign: 'start' as const,
     })
     const item = reactive<{ labelColFlex?: number; layout?: 'vertical'; hideLabel?: boolean }>({})
     const layout = useFormItemLayout(
@@ -198,7 +198,7 @@ describe('Form layout contract', () => {
         layout: 'horizontal',
         labelColProps: { span: 6, xs: 24, md: 8 },
         wrapperColProps: { span: 18, xs: 24, md: 16 },
-        labelAlign: 'left',
+        labelAlign: 'start',
         labelColStyle: { color: 'red' },
       },
       slots: { default: () => h(FormItem, { editMode: 'direct', label: 'Name', ...item }, () => h('input')) },

@@ -15,9 +15,14 @@ test('renders the common contract', () => {
   expect(wrapper.attributes('aria-checked')).toBe('false')
   wrapper.unmount()
 })
-test.each(['circle', 'round', 'line', 'tonal'])('variant %s', (variant) => {
+test.each(['default', 'outline', 'tonal', 'line'])('variant %s', (variant) => {
   const wrapper = mount(Switch, { props: { editMode: 'direct', variant } })
   expect(wrapper.classes()).toContain('mp-switch--variant-' + variant)
+  wrapper.unmount()
+})
+test.each(['rounded', 'pill'])('shape %s', (shape) => {
+  const wrapper = mount(Switch, { props: { editMode: 'direct', shape } })
+  expect(wrapper.classes()).toContain('mp-switch--shape-' + shape)
   wrapper.unmount()
 })
 test.each(['sm', 'md', 'lg'])('size %s', (size) => {
@@ -26,6 +31,8 @@ test.each(['sm', 'md', 'lg'])('size %s', (size) => {
   wrapper.unmount()
 })
 test('validators reject removed presets', () => {
+  expect(switchProps.variant.validator('circle')).toBe(false)
+  expect(switchProps.variant.validator('round')).toBe(false)
   expect(switchProps.variant.validator('standard')).toBe(false)
   expect(switchProps.size.validator('xl')).toBe(false)
 })

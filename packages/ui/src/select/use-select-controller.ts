@@ -106,8 +106,17 @@ export function useSelectController(
     fieldNames,
     defaultActiveFirstOption,
   } = toRefs(props)
-  const { mergedSize, mergedDisabled, mergedReadonly, mergedError, feedback, eventHandlers, group, hasOuterLabel } =
-    useInputForm(props)
+  const {
+    mergedSize,
+    mergedStatus,
+    mergedDisabled,
+    mergedReadonly,
+    mergedError,
+    feedback,
+    eventHandlers,
+    group,
+    hasOuterLabel,
+  } = useInputForm(props)
   const source =
     nativeOwner?.source ??
     useOptionRequest<SelectOption>(
@@ -154,7 +163,9 @@ export function useSelectController(
     ...fieldNames?.value,
   }))
 
-  const committedValue = computed<typeof props.modelValue>(() => (props.modelValue !== undefined ? props.modelValue : _value.value))
+  const committedValue = computed<typeof props.modelValue>(() =>
+    props.modelValue !== undefined ? props.modelValue : _value.value,
+  )
   const deferred = computed(() => editMode.value !== 'direct')
   const needConfirm = computed(() => props.needConfirm ?? props.multiple)
   const publish = (value: typeof props.modelValue) => {
@@ -650,6 +661,7 @@ export function useSelectController(
     },
     committedValue,
     mergedSize,
+    mergedStatus,
     mergedDisabled,
     mergedReadonly,
     mergedError,

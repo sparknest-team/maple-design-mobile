@@ -2,7 +2,7 @@
 
 逐级选择地区、部门等树形数据。
 
-## 选择地区
+## 基础示例
 
 ### 保存完整路径
 
@@ -10,6 +10,24 @@
 
 ```demo
 ../example/demos/placeholder.vue
+```
+
+## 外观与状态
+
+### 字段外观
+
+```demo
+../example/demos/appearance-lab.vue
+```
+
+## 选择模式与路径
+
+### 多选与确认
+
+点复选框选择或取消，点文字进入下一级。弹窗多选默认在确认后提交；取消会保留上次提交的值。
+
+```demo
+../example/demos/placeholder-multiple.vue
 ```
 
 ### 只保存末级值
@@ -20,15 +38,7 @@
 ../example/demos/placeholder-path-mode.vue
 ```
 
-### 多选与确认
-
-点复选框选择或取消，点文字进入下一级。弹窗多选默认在确认后提交；取消会保留上次提交的值。
-
-```demo
-../example/demos/placeholder-multiple.vue
-```
-
-## 搜索与编辑
+## 搜索与展示
 
 ### 按路径搜索
 
@@ -36,6 +46,32 @@
 
 ```demo
 ../example/demos/case-sensitive.vue
+```
+
+### 独立选择面板
+
+直接在页面中展示选项。切换多选和路径模式，观察下方绑定值。
+
+```demo
+../example/demos/panel-review.vue
+```
+
+## 交互与控制
+
+### 禁用、只读与错误状态
+
+```demo
+../example/demos/state-lab.vue
+```
+
+## 配置与组合
+
+### 控制弹层的位置
+
+用 `trigger-props` 设置位置和偏移，用 `v-model:open` 控制展开。
+
+```demo
+../example/demos/passthrough-options.vue
 ```
 
 ### 只从图标展开
@@ -50,21 +86,7 @@
 ../example/demos/open-trigger-target.vue
 ```
 
-### 禁用、只读与错误状态
-
-```demo
-../example/demos/state-lab.vue
-```
-
-### 控制弹层的位置
-
-用 `trigger-props` 设置位置和偏移，用 `v-model:open` 控制展开。
-
-```demo
-../example/demos/passthrough-options.vue
-```
-
-## 异步数据与独立面板
+## 异步加载与回显
 
 ### 按需加载下一级
 
@@ -80,20 +102,6 @@
 
 ```demo
 ../example/demos/async-devices.vue
-```
-
-### 独立选择面板
-
-直接在页面中展示选项。切换多选和路径模式，观察下方绑定值。
-
-```demo
-../example/demos/panel-review.vue
-```
-
-### 字段外观
-
-```demo
-../example/demos/appearance-lab.vue
 ```
 
 ## API
@@ -116,12 +124,9 @@
 | `disabled` | 禁用状态；显式值优先于继承的 Form / Group 状态 | `boolean` | `undefined` |
 | `readonly` | 只读状态；显式值优先于继承的 Form / Group 状态 | `boolean` | `undefined` |
 | `error` | 错误状态；显式值优先于继承的 Form / Group 状态 | `boolean` | `undefined` |
+| `status` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | `undefined` |
 | `placeholder` | 占位文本 | `string` | `—` |
 | `hint` | 是否启用浮动提示 | `boolean` | `false` |
-| `line` | 是否显示 standard 变体的下划线 | `boolean` | `true` |
-| `text-color` | 逐实例自定义文字颜色；静态主题优先使用 token | `string` | `—` |
-| `focus-color` | 逐实例自定义聚焦颜色；静态主题优先使用 token | `string` | `—` |
-| `blur-color` | 逐实例自定义未聚焦颜色；静态主题优先使用 token | `string` | `—` |
 | `loading` | 加载时暂停选择、清空、标签移除与确认；保留已有值，搜索和关闭仍可用。 | `boolean` | `false` |
 | `loading-mode` | 字段加载展示：默认指示器或底部不定进度线。 | `default / line` | `default` |
 | `search-fields` | 内置路径搜索字段，默认 label；自定义过滤回调优先。 | `readonly OptionSearchField[]`<br>`OptionSearchField: 'label' \| 'value'` | `['label']` |

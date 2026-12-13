@@ -13,7 +13,7 @@ const size = ref('md')
           v-model="variant"
           aria-label="Button group variant"
           :options="['default', 'text', 'outline', 'tonal']"
-          variant="button"
+          variant="enclosed"
         />
       </mp-form-item>
       <mp-form-item label="Size" field="size">
@@ -21,7 +21,7 @@ const size = ref('md')
           v-model="size"
           aria-label="Button group size"
           :options="['xs', 'sm', 'md', 'lg', 'xl']"
-          variant="button"
+          variant="enclosed"
         />
       </mp-form-item>
       <mp-form-item label="Mixed variants"

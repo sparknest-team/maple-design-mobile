@@ -49,10 +49,10 @@
             @pointerdown="drag.handlePointerDown"
           >
             <div v-if="$slots.title || title" :class="n('title-content')">
-              <mp-icon v-if="type" :class="n('title-icon')" :size="20">
-                <MIconInfoCircleFill v-if="type === 'info'" />
-                <MIconCheckboxMarkedCircleFill v-else-if="type === 'success'" />
-                <MIconWarning v-else-if="type === 'warning'" />
+              <mp-icon v-if="status" :class="n('title-icon')" :size="20">
+                <MIconInfoCircleFill v-if="status === 'info'" />
+                <MIconCheckboxMarkedCircleFill v-else-if="status === 'success'" />
+                <MIconWarning v-else-if="status === 'warning'" />
                 <MIconError v-else />
               </mp-icon>
               <slot name="title">{{ title }}</slot>
@@ -234,7 +234,7 @@ const dialogClasses = computed(() =>
     n('$--box'),
     n(),
     props.dialogClass as any,
-    [props.type, n(`--type-${props.type}`)],
+    [props.status, n(`--status-${props.status}`)],
     [props.simple, n('--simple')],
     [props.alignCenter, n('--align-center')],
     [draggable.value, n('--draggable')],

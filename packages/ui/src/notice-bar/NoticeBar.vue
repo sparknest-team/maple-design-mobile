@@ -1,7 +1,7 @@
 <template>
   <div
     v-show="visible"
-    :class="classes(n(), n(`--${type}`), n('$--box'))"
+    :class="classes(n(), n(`--${status}`), n(`--variant-${variant}`), n('$--box'))"
     :style="rootStyle"
     role="status"
     :aria-live="scrollable ? 'off' : 'polite'"
@@ -23,10 +23,10 @@
       </div>
     </div>
 
-    <div v-if="mode === 'closeable' || $slots.action" :class="n('right')">
+    <div v-if="closable || $slots.action" :class="n('right')">
       <slot name="action">
         <mp-icon
-          v-if="mode === 'closeable'"
+          v-if="closable"
           role="button"
           tabindex="0"
           :class="n('close')"

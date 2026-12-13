@@ -1,9 +1,12 @@
-import type { ExtractPropTypes, PropType } from 'vue'
+import type { PropType } from 'vue'
 import type { CompatiblePublicProps } from '../_utils/public-props'
-import type { ComponentSize, SemanticStatus } from '../utils/constants'
+import { controlShapes, type ComponentSize, type ControlShape, type SemanticStatus } from '../utils/constants'
+import { surfaceVariants } from '../utils/surface-variants'
 import type { TagColor, TagVariant } from './types'
 
-export const tagVariants = ['default', 'outline'] as const
+export const tagVariants = surfaceVariants
+export const tagShapes = controlShapes
+export type TagShape = ControlShape
 
 export const tagProps = {
   color: String as PropType<TagColor | string>,
@@ -11,8 +14,13 @@ export const tagProps = {
   status: { type: String as PropType<SemanticStatus>, default: 'default' },
   variant: {
     type: String as PropType<TagVariant>,
-    default: 'default',
+    default: 'tonal',
     validator: (value: unknown): value is TagVariant => tagVariants.includes(value as TagVariant),
+  },
+  shape: {
+    type: String as PropType<TagShape>,
+    default: 'default',
+    validator: (value: unknown): value is TagShape => tagShapes.includes(value as TagShape),
   },
   show: { type: Boolean, default: undefined },
   defaultShow: { type: Boolean, default: true },
@@ -23,7 +31,6 @@ export const tagProps = {
   modelValue: { type: Boolean, default: undefined },
   defaultValue: { type: Boolean, default: true },
   nowrap: { type: Boolean, default: false },
-  round: { type: Boolean, default: false },
   textColor: String,
 }
 

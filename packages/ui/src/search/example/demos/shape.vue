@@ -5,5 +5,5 @@ const squareValue = ref('')
 </script>
 
 <template>
-  <mp-search v-model="squareValue" placeholder="搜索" shape="square" />
+  <mp-search v-model="squareValue" placeholder="搜索" shape="rounded" />
 </template>

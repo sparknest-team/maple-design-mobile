@@ -1,6 +1,67 @@
 {
   "fields": [
     {
+      "name": "need-confirm",
+      "description": "仅弹出编辑模式生效。单选默认点选即提交并关闭，设为 true 时先编辑草稿、再点确认；多选默认保留确认。提交仍执行表单校验和 before-commit，拒绝时不关闭。",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "model-value",
+      "description": "受控选中值，支持 v-model",
+      "type": "Value | null",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "default-value",
+      "description": "非受控初始选中值，仅初始化时读取",
+      "type": "Value",
+      "defaultValue": "(props: { multiple?: boolean }) => (props.multiple ? [] : '')",
+      "kind": "scenario"
+    },
+    {
+      "name": "open",
+      "description": "受控展开状态，支持 v-model:open",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "default-open",
+      "description": "非受控初始展开状态，仅初始化时读取",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "open-trigger-target",
+      "description": "打开面板的点击区域：field 为整个字段，icon 仅右侧选择按钮。清除、移除等独立操作除外；不影响键盘展开和受控 open。",
+      "type": "'field' | 'icon'",
+      "defaultValue": "'field' as const",
+      "kind": "enum",
+      "options": [
+        "field",
+        "icon"
+      ],
+      "initial": "field"
+    },
+    {
+      "name": "input-value",
+      "description": "受控搜索文本，独立于选中值，支持 v-model:input-value",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "default-input-value",
+      "description": "非受控初始搜索文本，独立于选中值，仅初始化时读取",
+      "type": "string",
+      "defaultValue": "''",
+      "kind": "string"
+    },
+    {
       "name": "multiple",
       "description": "多选；默认启用搜索",
       "type": "boolean",
@@ -36,6 +97,45 @@
       "initial": "filled"
     },
     {
+      "name": "disabled",
+      "description": "禁用状态；显式值优先于继承的 Form / Group 状态",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "readonly",
+      "description": "只读状态；显式值优先于继承的 Form / Group 状态",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "error",
+      "description": "错误状态；显式值优先于继承的 Form / Group 状态",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "status",
+      "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "default",
+        "primary",
+        "secondary",
+        "tertiary",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "initial": "default"
+    },
+    {
       "name": "placeholder",
       "description": "占位文本",
       "type": "string",
@@ -43,11 +143,30 @@
       "kind": "string"
     },
     {
-      "name": "loading",
-      "description": "加载状态；禁止选择和确认",
+      "name": "hint",
+      "description": "是否启用浮动提示",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
+    },
+    {
+      "name": "loading",
+      "description": "加载时暂停选择、清空、标签移除与确认；保留已有值，搜索和关闭仍可用。",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "loading-mode",
+      "description": "加载指示器样式。default 显示指示器，line 在底部显示进度线。 Select 原有 loading 语义仍会暂停选择和确认，允许搜索。",
+      "type": "\"default\" | \"line\"",
+      "defaultValue": "'default'",
+      "kind": "enum",
+      "options": [
+        "default",
+        "line"
+      ],
+      "initial": "default"
     },
     {
       "name": "show-tags",
@@ -65,9 +184,9 @@
     },
     {
       "name": "text-align",
-      "description": "left、center、right",
+      "description": "文字对齐 left / center / right；未设置时继承 FormItem 的 content-align，独立使用默认阅读起点 start",
       "type": "'left' | 'right' | 'center'",
-      "defaultValue": "'left'",
+      "defaultValue": "undefined",
       "kind": "enum",
       "options": [
         "left",
@@ -78,14 +197,14 @@
     },
     {
       "name": "max-tag-count",
-      "description": "标签数量上限，0 不限制",
+      "description": "有限非负整数；0 不限制标签展示数量。",
       "type": "number",
       "defaultValue": "0",
       "kind": "number"
     },
     {
       "name": "tag-nowrap",
-      "description": "标签内容不换行",
+      "description": "标签单行显示；长文字省略、删除图标保留，标签行可横向滚动；悬停、聚焦或点按省略正文查看全文",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
@@ -100,23 +219,21 @@
     },
     {
       "name": "trigger-props",
-      "description": "Menu 的 Trigger 属性；展开状态由字段控制",
+      "description": "可选的下拉浮层 Trigger 配置；placement 默认 bottom-start，空间不足时自动调整；字段拥有展开状态，不提供顶层 placement",
       "type": "TriggerProps",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "virtual-list-props",
       "description": "选项面板 的虚拟列表参数",
       "type": "VirtualListProps",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "search-delay",
-      "description": "search 事件防抖时长（毫秒）",
+      "description": "有限非负搜索防抖毫秒数。",
       "type": "number",
       "defaultValue": "500",
       "kind": "number"
@@ -126,7 +243,7 @@
       "description": "格式化已选标签；VNode 使用 label 插槽",
       "type": "function",
       "defaultValue": "undefined",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "clearable",
@@ -136,35 +253,46 @@
       "kind": "boolean"
     },
     {
+      "name": "empty-value",
+      "description": "清空覆盖值；多选接受数组或已识别空值，非法标量回退为空数组；优先保留禁用选中项。",
+      "type": "SelectEmptyValue",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
       "name": "options",
       "description": "原始值、对象、分组均支持；三种展示使用同一数据源",
-      "type": "SelectOption[]",
-      "defaultValue": "() => []",
-      "kind": "json",
-      "initial": "[]"
+      "type": "SelectOption[] / (query, { signal }) => Array / Promise",
+      "defaultValue": "undefined",
+      "kind": "scenario"
     },
     {
       "name": "field-names",
       "description": "value、label、disabled、tagProps、render 字段映射；对象值须有唯一标识字段",
       "type": "SelectFieldNames",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "filterable",
       "description": "开启搜索，可设置 retainInputValue",
       "type": "boolean 或 { retainInputValue?: boolean }",
       "defaultValue": "(props: { multiple?: boolean }) => Boolean(props.multiple)",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
+    },
+    {
+      "name": "case-sensitive",
+      "description": "内置本地过滤是否区分大小写，自定义过滤函数优先",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
     },
     {
       "name": "filter-option",
       "description": "false 关闭本地过滤；函数接收搜索词和原始选项",
       "type": "boolean 或 (input, option) => boolean",
-      "defaultValue": "true",
-      "kind": "callback"
+      "defaultValue": "undefined",
+      "kind": "scenario"
     },
     {
       "name": "creatable",
@@ -178,7 +306,7 @@
       "description": "异步选项未到达时反显值，或返回完整回退选项",
       "type": "boolean 或 (value) => SelectOptionData",
       "defaultValue": "true",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "show-extra-options",
@@ -189,7 +317,7 @@
     },
     {
       "name": "limit",
-      "description": "多选数量上限，0 不限制",
+      "description": "有限非负整数；0 不限制多选数量。",
       "type": "number",
       "defaultValue": "0",
       "kind": "number"
@@ -203,7 +331,7 @@
     },
     {
       "name": "default-active-first-option",
-      "description": "默认激活首个可用选项（不会自动提交）",
+      "description": "打开选项列表时，无有效选中项则默认激活首个可用候选；仅高亮，不更新 modelValue 或触发 change。已有有效选中项优先激活该项",
       "type": "boolean",
       "defaultValue": "true",
       "kind": "boolean"
@@ -220,12 +348,25 @@
       "description": "选项面板 滚动条配置",
       "type": "boolean 或 ScrollbarProps",
       "defaultValue": "true",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
+    },
+    {
+      "name": "show-header-on-empty",
+      "description": "空状态下仍显示 header",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "show-footer-on-empty",
+      "description": "空状态下仍显示 footer",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
     },
     {
       "name": "edit-mode",
-      "description": "字段编辑方式，字段 > FormItem > Form 继承；默认 direct。",
+      "description": "字段展示；未指定时继承 FormItem/Form",
       "type": "'direct' | 'popup'",
       "defaultValue": "undefined",
       "kind": "enum",
@@ -237,149 +378,38 @@
     },
     {
       "name": "before-commit",
-      "description": "确认校验后可等待的保存拦截钩子",
-      "type": "(value, context) => void / false / Promise",
+      "description": "确认前调用 ({ value, previousValue }, done, { signal })；布尔、Promise 或 done 完成，同步 undefined 等待 done。",
+      "type": "BeforeFieldCommit",
       "defaultValue": "undefined",
-      "kind": "callback"
+      "kind": "scenario"
+    },
+    {
+      "name": "empty-values",
+      "description": "判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/zh-CN/guide/empty-values/)",
+      "type": "readonly unknown[]",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "empty-text",
+      "description": "纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "search-fields",
+      "type": "readonly OptionSearchField[]",
+      "defaultValue": "() => ['label']",
+      "description": "内置搜索字段；语义字段通过 fieldNames 映射。",
+      "kind": "scenario"
     },
     {
       "name": "read-pretty",
       "type": "boolean",
       "defaultValue": "undefined",
-      "description": "纯阅读展示；字段 > FormItem > Form 继承，显式 false 覆盖父级。",
-      "kind": "boolean"
-    },
-    {
-      "name": "readonly",
-      "type": "boolean",
-      "defaultValue": "undefined",
       "description": "源码公开属性 / Public source prop",
       "kind": "boolean"
-    },
-    {
-      "name": "hint",
-      "type": "boolean",
-      "defaultValue": "false",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "boolean"
-    },
-    {
-      "name": "line",
-      "type": "boolean",
-      "defaultValue": "true",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "boolean"
-    },
-    {
-      "name": "text-color",
-      "type": "string",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "string",
-      "initial": "#5268cc"
-    },
-    {
-      "name": "focus-color",
-      "type": "string",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "string",
-      "initial": "#5268cc"
-    },
-    {
-      "name": "blur-color",
-      "type": "string",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "string",
-      "initial": "#5268cc"
-    },
-    {
-      "name": "model-value",
-      "type": "string | number | boolean | Record<string, unknown> | (string | number | boolean | Record<string, unknown>)[]",
-      "defaultValue": "undefined",
-      "description": "@zh 绑定值\n@en Value\n/",
-      "kind": "json",
-      "initial": "[]"
-    },
-    {
-      "name": "default-value",
-      "type": "string | number | boolean | Record<string, unknown> | (string | number | boolean | Record<string, unknown>)[]",
-      "defaultValue": "(props: { multiple?: boolean }) => (props.multiple ? [] : '')",
-      "description": "@zh 默认值（非受控模式）\n@en Default value (uncontrolled mode)\n@default-value '' \\| []\n/",
-      "kind": "json",
-      "initial": "[]"
-    },
-    {
-      "name": "input-value",
-      "type": "string",
-      "defaultValue": "undefined",
-      "description": "@zh 输入框的值\n@en The value of the input\n@v-model\n/",
-      "kind": "string"
-    },
-    {
-      "name": "default-input-value",
-      "type": "string",
-      "defaultValue": "''",
-      "description": "@zh 输入框的默认值（非受控模式）\n@en The default value of the input (uncontrolled mode)\n/",
-      "kind": "string"
-    },
-    {
-      "name": "disabled",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "description": "@zh 是否禁用\n@en Whether to disable\n/",
-      "kind": "boolean"
-    },
-    {
-      "name": "error",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "description": "@zh 是否为错误状态\n@en Whether it is an error state\n/",
-      "kind": "boolean"
-    },
-    {
-      "name": "open",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "description": "@zh 是否显示下拉菜单\n@en Whether to show the dropdown\n@v-model\n/",
-      "kind": "boolean"
-    },
-    {
-      "name": "default-open",
-      "type": "boolean",
-      "defaultValue": "false",
-      "description": "@zh 弹出框默认是否可见（非受控模式）\n@en Whether the popup is visible by default (uncontrolled mode)\n/",
-      "kind": "boolean"
-    },
-    {
-      "name": "show-header-on-empty",
-      "type": "boolean",
-      "defaultValue": "false",
-      "description": "@zh 空状态时是否显示header\n@en Whether to display the header in the empty state\n/",
-      "kind": "boolean"
-    },
-    {
-      "name": "show-footer-on-empty",
-      "type": "boolean",
-      "defaultValue": "false",
-      "description": "@zh 空状态时是否显示footer\n@en Whether to display the footer in the empty state\n/",
-      "kind": "boolean"
-    },
-    {
-      "name": "case-sensitive",
-      "description": "内置本地过滤是否区分大小写；自定义过滤函数优先",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean"
-    },
-    {
-      "name": "search-fields",
-      "type": "readonly ('label' | 'value')[]",
-      "defaultValue": "['label']",
-      "description": "内置匹配字段，多字段 OR；默认 label",
-      "kind": "json",
-      "initial": "[\"label\"]"
     }
   ],
   "events": [
@@ -392,7 +422,9 @@
     "search",
     "focus",
     "blur",
+    "keydown",
     "clear",
+    "load-error",
     "remove",
     "exceed-limit",
     "dropdown-scroll",
@@ -400,9 +432,24 @@
   ],
   "scenarios": [
     {
-      "name": "trigger-props",
+      "name": "model-value",
+      "kind": "prop",
+      "demos": [
+        "selection-data-flow.vue"
+      ]
+    },
+    {
+      "name": "default-value",
       "kind": "prop",
       "demos": []
+    },
+    {
+      "name": "trigger-props",
+      "kind": "prop",
+      "demos": [
+        "passthrough-options.en-US.vue",
+        "passthrough-options.vue"
+      ]
     },
     {
       "name": "virtual-list-props",
@@ -417,18 +464,51 @@
       "demos": []
     },
     {
+      "name": "empty-value",
+      "kind": "prop",
+      "demos": [
+        "empty-value.vue"
+      ]
+    },
+    {
       "name": "options",
       "kind": "prop",
       "demos": [
-        "async-devices.vue",
-        "dialog.vue",
-        "group-spacing.vue",
+        "appearance-lab.en-US.vue",
         "appearance-lab.vue",
+        "async-data.vue",
+        "async-devices.vue",
+        "async-source.en-US.vue",
+        "async-source.vue",
+        "confirmation.vue",
+        "dialog.en-US.vue",
+        "dialog.vue",
+        "empty-value.vue",
+        "field-names.en-US.vue",
+        "field-names.vue",
+        "group-spacing.en-US.vue",
+        "group-spacing.vue",
+        "loading.en-US.vue",
+        "loading.vue",
+        "open-trigger-target.en-US.vue",
+        "open-trigger-target.vue",
+        "options-review.en-US.vue",
+        "options.en-US.vue",
+        "options.vue",
+        "passthrough-options.en-US.vue",
+        "passthrough-options.vue",
+        "popup.en-US.vue",
         "popup.vue",
         "same-label.vue",
         "scheduler-lifecycle.vue",
         "scrollbar-lifecycle.vue",
-        "standard.vue",
+        "search-matching.en-US.vue",
+        "search-matching.vue",
+        "selection-data-flow.vue",
+        "slots-review.en-US.vue",
+        "slots-review.vue",
+        "state-lab.en-US.vue",
+        "state-lab.vue",
         "thumb-lifecycle.vue"
       ]
     },
@@ -437,16 +517,30 @@
       "kind": "prop",
       "demos": [
         "async-devices.vue",
+        "dialog.en-US.vue",
         "dialog.vue",
-        "appearance-lab.vue",
-        "standard.vue"
+        "field-names.en-US.vue",
+        "field-names.vue"
       ]
     },
     {
       "name": "filterable",
       "kind": "prop",
       "demos": [
-        "async-devices.vue"
+        "async-data.vue",
+        "async-devices.vue",
+        "async-source.en-US.vue",
+        "async-source.vue",
+        "loading.en-US.vue",
+        "loading.vue",
+        "open-trigger-target.en-US.vue",
+        "open-trigger-target.vue",
+        "options-review.en-US.vue",
+        "options-review.vue",
+        "search-matching.en-US.vue",
+        "search-matching.vue",
+        "slots-review.en-US.vue",
+        "slots-review.vue"
       ]
     },
     {
@@ -473,50 +567,351 @@
       "demos": []
     },
     {
-      "name": "model-value",
+      "name": "empty-values",
       "kind": "prop",
-      "demos": []
+      "demos": [
+        "empty-value.vue"
+      ]
     },
     {
-      "name": "default-value",
+      "name": "search-fields",
       "kind": "prop",
-      "demos": []
+      "demos": [
+        "search-matching.en-US.vue",
+        "search-matching.vue"
+      ]
+    },
+    {
+      "name": "default",
+      "kind": "slot",
+      "demos": [
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "custom-icons.en-US.vue",
+        "custom-icons.vue",
+        "loading.en-US.vue",
+        "loading.vue",
+        "options-review.en-US.vue",
+        "options-review.vue",
+        "selection-data-flow.vue"
+      ]
+    },
+    {
+      "name": "header",
+      "kind": "slot",
+      "demos": [
+        "slots-review.en-US.vue",
+        "slots-review.vue"
+      ]
+    },
+    {
+      "name": "footer",
+      "kind": "slot",
+      "demos": [
+        "selection-data-flow.vue",
+        "slots-review.en-US.vue",
+        "slots-review.vue",
+        "thumb-lifecycle.vue"
+      ]
+    },
+    {
+      "name": "trigger",
+      "kind": "slot",
+      "demos": [
+        "open-trigger-target.en-US.vue",
+        "open-trigger-target.vue",
+        "passthrough-options.en-US.vue",
+        "passthrough-options.vue",
+        "slots-review.en-US.vue",
+        "slots-review.vue"
+      ]
+    },
+    {
+      "name": "option",
+      "kind": "slot",
+      "demos": [
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "async-data.vue",
+        "async-devices.vue",
+        "async-source.en-US.vue",
+        "async-source.vue",
+        "clearable.en-US.vue",
+        "clearable.vue",
+        "confirmation.vue",
+        "custom-icons.en-US.vue",
+        "custom-icons.vue",
+        "dialog.en-US.vue",
+        "dialog.vue",
+        "empty-value.vue",
+        "field-names.en-US.vue",
+        "field-names.vue",
+        "group-spacing.en-US.vue",
+        "group-spacing.vue",
+        "loading.en-US.vue",
+        "loading.vue",
+        "multiple.en-US.vue",
+        "multiple.vue",
+        "open-trigger-target.en-US.vue",
+        "open-trigger-target.vue",
+        "options-review.en-US.vue",
+        "options-review.vue",
+        "options.en-US.vue",
+        "options.vue",
+        "passthrough-options.en-US.vue",
+        "passthrough-options.vue",
+        "popup.en-US.vue",
+        "popup.vue",
+        "same-label.vue",
+        "scheduler-lifecycle.vue",
+        "scrollbar-lifecycle.vue",
+        "search-matching.en-US.vue",
+        "search-matching.vue",
+        "selection-data-flow.vue",
+        "slots-review.en-US.vue",
+        "slots-review.vue",
+        "standard.en-US.vue",
+        "standard.vue",
+        "state-lab.en-US.vue",
+        "state-lab.vue",
+        "thumb-lifecycle.vue",
+        "value-mapping.en-US.vue",
+        "value-mapping.vue"
+      ]
+    },
+    {
+      "name": "label",
+      "kind": "slot",
+      "demos": [
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "async-data.vue",
+        "async-devices.vue",
+        "async-source.en-US.vue",
+        "async-source.vue",
+        "clearable.en-US.vue",
+        "clearable.vue",
+        "confirmation.vue",
+        "custom-icons.en-US.vue",
+        "custom-icons.vue",
+        "dialog.en-US.vue",
+        "dialog.vue",
+        "empty-value.vue",
+        "field-names.en-US.vue",
+        "field-names.vue",
+        "group-spacing.en-US.vue",
+        "group-spacing.vue",
+        "loading.en-US.vue",
+        "loading.vue",
+        "multiple.en-US.vue",
+        "multiple.vue",
+        "open-trigger-target.en-US.vue",
+        "open-trigger-target.vue",
+        "options-review.en-US.vue",
+        "options-review.vue",
+        "options.en-US.vue",
+        "options.vue",
+        "passthrough-options.en-US.vue",
+        "passthrough-options.vue",
+        "popup.en-US.vue",
+        "popup.vue",
+        "same-label.vue",
+        "search-matching.en-US.vue",
+        "search-matching.vue",
+        "selection-data-flow.vue",
+        "slots-review.en-US.vue",
+        "slots-review.vue",
+        "standard.en-US.vue",
+        "standard.vue",
+        "state-lab.en-US.vue",
+        "state-lab.vue",
+        "value-mapping.en-US.vue",
+        "value-mapping.vue"
+      ]
+    },
+    {
+      "name": "selected",
+      "kind": "slot",
+      "demos": [
+        "custom-icons.en-US.vue",
+        "custom-icons.vue",
+        "dialog.en-US.vue",
+        "dialog.vue",
+        "loading.en-US.vue",
+        "loading.vue",
+        "options-review.en-US.vue",
+        "options-review.vue",
+        "popup.en-US.vue",
+        "popup.vue",
+        "slots-review.en-US.vue",
+        "slots-review.vue"
+      ]
+    },
+    {
+      "name": "prefix",
+      "kind": "slot",
+      "demos": [
+        "custom-icons.en-US.vue",
+        "custom-icons.vue",
+        "dialog.en-US.vue",
+        "dialog.vue",
+        "popup.en-US.vue",
+        "popup.vue",
+        "slots-review.en-US.vue",
+        "slots-review.vue"
+      ]
+    },
+    {
+      "name": "suffix",
+      "kind": "slot",
+      "demos": [
+        "custom-icons.en-US.vue",
+        "custom-icons.vue",
+        "dialog.en-US.vue",
+        "dialog.vue",
+        "options-review.en-US.vue",
+        "options-review.vue",
+        "popup.en-US.vue",
+        "popup.vue",
+        "slots-review.en-US.vue",
+        "slots-review.vue"
+      ]
+    },
+    {
+      "name": "clear-icon",
+      "kind": "slot",
+      "demos": [
+        "clearable.en-US.vue",
+        "clearable.vue",
+        "slots-review.en-US.vue",
+        "slots-review.vue"
+      ]
+    },
+    {
+      "name": "arrow-icon",
+      "kind": "slot",
+      "demos": [
+        "custom-icons.en-US.vue",
+        "custom-icons.vue",
+        "dialog.en-US.vue",
+        "dialog.vue",
+        "popup.en-US.vue",
+        "popup.vue",
+        "slots-review.en-US.vue",
+        "slots-review.vue"
+      ]
+    },
+    {
+      "name": "loading-icon",
+      "kind": "slot",
+      "demos": [
+        "slots-review.en-US.vue",
+        "slots-review.vue"
+      ]
+    },
+    {
+      "name": "search-icon",
+      "kind": "slot",
+      "demos": [
+        "slots-review.en-US.vue",
+        "slots-review.vue"
+      ]
+    },
+    {
+      "name": "empty",
+      "kind": "slot",
+      "demos": [
+        "empty-value.vue",
+        "slots-review.en-US.vue",
+        "slots-review.vue"
+      ]
+    },
+    {
+      "name": "read",
+      "kind": "slot",
+      "demos": [
+        "slots-review.en-US.vue",
+        "slots-review.vue",
+        "state-lab.en-US.vue",
+        "state-lab.vue"
+      ]
+    },
+    {
+      "name": "icon",
+      "kind": "slot",
+      "demos": [
+        "clearable.en-US.vue",
+        "clearable.vue",
+        "custom-icons.en-US.vue",
+        "custom-icons.vue",
+        "dialog.en-US.vue",
+        "dialog.vue",
+        "open-trigger-target.en-US.vue",
+        "open-trigger-target.vue",
+        "options-review.en-US.vue",
+        "options-review.vue",
+        "popup.en-US.vue",
+        "popup.vue",
+        "slots-review.en-US.vue",
+        "slots-review.vue"
+      ]
+    },
+    {
+      "name": "focus",
+      "kind": "method",
+      "demos": [
+        "custom-icons.en-US.vue",
+        "custom-icons.vue"
+      ]
+    },
+    {
+      "name": "blur",
+      "kind": "method",
+      "demos": [
+        "thumb-lifecycle.vue"
+      ]
+    },
+    {
+      "name": "refresh",
+      "kind": "method",
+      "demos": [
+        "async-source.en-US.vue",
+        "async-source.vue"
+      ]
     }
   ],
   "slotNames": [
-    "option",
-    "label",
-    "selected",
     "header",
     "footer",
     "trigger",
+    "option",
+    "label",
+    "selected",
     "prefix",
     "suffix",
     "clear-icon",
     "arrow-icon",
-    "search-icon",
     "loading-icon",
+    "search-icon",
     "empty",
-    "read"
+    "read",
+    "icon"
   ],
   "slotDefaults": {
-    "option": false,
-    "label": false,
-    "selected": false,
     "header": false,
     "footer": false,
     "trigger": false,
+    "option": false,
+    "label": false,
+    "selected": false,
     "prefix": false,
     "suffix": false,
     "clear-icon": false,
     "arrow-icon": false,
-    "search-icon": false,
     "loading-icon": false,
+    "search-icon": false,
     "empty": false,
-    "read": false
-  },
-  "methodNames": [
-    "focus",
-    "blur"
-  ]
+    "read": false,
+    "icon": false
+  }
 }

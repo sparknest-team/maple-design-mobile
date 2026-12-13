@@ -15,6 +15,22 @@
   --mp-checkbox-group-gap: 0;
   --mp-checkbox-animation-duration: var(--mp-sys-motion-duration-standard);
   --mp-checkbox-mark-color: var(--mp-sys-color-content-on-dark);
+  --mp-checkbox-status-default-color: var(--mp-color-black);
+  --mp-checkbox-status-default-text-color: var(--mp-sys-color-content-on-dark);
+  --mp-checkbox-status-primary-color: var(--mp-sys-color-action-primary);
+  --mp-checkbox-status-primary-text-color: var(--mp-sys-color-content-on-dark);
+  --mp-checkbox-status-secondary-color: rgb(var(--mp-gray-7));
+  --mp-checkbox-status-secondary-text-color: var(--mp-sys-color-content-on-dark);
+  --mp-checkbox-status-tertiary-color: rgb(var(--mp-gray-6));
+  --mp-checkbox-status-tertiary-text-color: var(--mp-sys-color-content-on-dark);
+  --mp-checkbox-status-info-color: var(--mp-sys-color-status-info);
+  --mp-checkbox-status-info-text-color: var(--mp-sys-color-content-on-dark);
+  --mp-checkbox-status-success-color: var(--mp-sys-color-status-success);
+  --mp-checkbox-status-success-text-color: var(--mp-sys-color-content-on-dark);
+  --mp-checkbox-status-warning-color: var(--mp-sys-color-status-warning);
+  --mp-checkbox-status-warning-text-color: var(--mp-sys-color-content-on-dark);
+  --mp-checkbox-status-danger-color: var(--mp-sys-color-status-danger);
+  --mp-checkbox-status-danger-text-color: var(--mp-sys-color-content-on-dark);
   // Independent copies of rendering details; platform defaults live above.
   --mp-internal-checkbox-border-width: 1px;
   --mp-internal-checkbox-border-radius: var(--mp-checkbox-control-border-radius);
@@ -31,3 +47,13 @@
   --mp-internal-checkbox-mark-radius: 1px;
   --mp-internal-checkbox-mark-color: var(--mp-checkbox-mark-color);
 }
+
+:root[maple-theme='dark'] {
+  --mp-checkbox-status-default-color: rgb(var(--mp-gray-9));
+  --mp-checkbox-status-default-text-color: var(--mp-sys-color-content-on-bright);
+  --mp-checkbox-status-secondary-color: rgb(var(--mp-gray-4));
+  --mp-checkbox-status-tertiary-color: rgb(var(--mp-gray-2));
+  --mp-checkbox-status-tertiary-text-color: var(--mp-sys-color-content-primary);
+}
+
+@import './checkbox-segment-token.less';

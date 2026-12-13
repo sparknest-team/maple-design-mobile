@@ -58,7 +58,7 @@ import __apiReviewRawConfig from './api-review.config.json'
       ></mp-notice-bar>
       <mp-notice-bar
         style="margin-top: 12px"
-        mode="closeable"
+        closable
         text="可关闭通知"
         v-bind="__apiReview.bindings"
         v-on="__apiReview.listeners"

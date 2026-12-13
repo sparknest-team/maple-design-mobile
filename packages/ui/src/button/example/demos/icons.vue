@@ -19,10 +19,10 @@ const items = [
   <mp-space direction="column" :size="16">
     <mp-form layout="vertical" size="sm">
       <mp-form-item label="Variant" field="variant">
-        <mp-radio-group v-model="variant" :options="variants" aria-label="Icon button variant" variant="button" />
+        <mp-radio-group v-model="variant" :options="variants" aria-label="Icon button variant" variant="enclosed" />
       </mp-form-item>
       <mp-form-item label="Size" field="size">
-        <mp-radio-group v-model="size" :options="sizes" aria-label="Icon button size" variant="button" />
+        <mp-radio-group v-model="size" :options="sizes" aria-label="Icon button size" variant="enclosed" />
       </mp-form-item>
     </mp-form>
     <mp-space v-for="layout in layouts" :key="layout" direction="column" :size="8">
@@ -41,7 +41,7 @@ const items = [
           :variant="variant"
           :size="size"
           :stacked="layout === 'stacked'"
-          :round="layout === 'icon'"
+          :shape="layout === 'icon' ? 'circle' : undefined"
           :aria-label="item.label"
         >
           <template #icon>

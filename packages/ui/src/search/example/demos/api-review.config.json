@@ -3,7 +3,7 @@
     {
       "name": "model-value",
       "description": "搜索关键词",
-      "type": "string",
+      "type": "string | null",
       "defaultValue": "undefined",
       "kind": "string"
     },
@@ -33,16 +33,14 @@
       "description": "字段搜索模式下按字段写入的对象",
       "type": "Record<string, unknown>",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "fields",
       "description": "搜索字段可选项",
       "type": "SearchField[]",
       "defaultValue": "() => []",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "select-style",
@@ -69,7 +67,7 @@
     },
     {
       "name": "edit-mode",
-      "description": "搜索展示方式：direct 行内历史菜单，popup 全屏搜索",
+      "description": "搜索编辑方式：direct 为直接搜索，popup 为弹层搜索",
       "type": "'direct' | 'popup'",
       "defaultValue": "'direct'",
       "kind": "enum",
@@ -98,12 +96,11 @@
       "description": "公共搜索按钮属性",
       "type": "ButtonProps",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "loading",
-      "description": "是否处于加载状态；加载时禁止提交",
+      "description": "手动等待展示；保持编辑，阻止重复搜索",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
@@ -118,14 +115,20 @@
     {
       "name": "variant",
       "description": "输入框风格，可选 filled outline standard",
-      "type": "string",
+      "type": "\"filled\" | \"outline\" | \"standard\"",
       "defaultValue": "'outline'",
-      "kind": "string"
+      "kind": "enum",
+      "options": [
+        "filled",
+        "outline",
+        "standard"
+      ],
+      "initial": "outline"
     },
     {
       "name": "size",
       "description": "输入尺寸，继承 Form / ConfigProvider",
-      "type": "xs / sm / md / lg / xl",
+      "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
       "defaultValue": "undefined",
       "kind": "enum",
       "options": [
@@ -146,36 +149,37 @@
     },
     {
       "name": "disabled",
-      "description": "是否禁用",
+      "description": "未设置时继承 FormItem/Form；显式 false 可覆盖",
       "type": "boolean",
       "defaultValue": "undefined",
       "kind": "boolean"
     },
     {
       "name": "readonly",
-      "description": "是否只读",
+      "description": "未设置时继承 FormItem/Form；显式 false 可覆盖",
       "type": "boolean",
       "defaultValue": "undefined",
       "kind": "boolean"
     },
     {
       "name": "label",
-      "description": "搜索框左侧文本",
+      "description": "关键词标签；字段选择器模式下提供名称回退",
       "type": "string",
       "defaultValue": "undefined",
       "kind": "string"
     },
     {
       "name": "shape",
-      "description": "内层搜索框形状，可选 round square",
-      "type": "'square' | 'round'",
-      "defaultValue": "'round'",
+      "description": "内层搜索框形状；default 跟随主题 --mp-search-field-radius，可显式指定 rounded 或 pill",
+      "type": "\"default\" | \"rounded\" | \"pill\"",
+      "defaultValue": "'default'",
       "kind": "enum",
       "options": [
-        "square",
-        "round"
+        "default",
+        "rounded",
+        "pill"
       ],
-      "initial": "round"
+      "initial": "default"
     },
     {
       "name": "background",
@@ -226,117 +230,128 @@
     },
     {
       "name": "max-length",
-      "description": "最大长度",
-      "type": "string | number",
-      "defaultValue": "undefined",
-      "kind": "scalar"
+      "description": "有限非负长度或 { length, errorOnly? }；0 不限；非法值提示并回退不限",
+      "type": "InputMaxLength",
+      "defaultValue": "0",
+      "kind": "scenario"
     },
     {
       "name": "enterkeyhint",
       "description": "虚拟键盘回车键提示",
+      "type": "'enter' | 'done' | 'go' | 'next' | 'previous' | 'search' | 'send'",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "enter",
+        "done",
+        "go",
+        "next",
+        "previous",
+        "search",
+        "send"
+      ],
+      "initial": "enter"
+    },
+    {
+      "name": "read-pretty",
+      "description": "纯阅读展示；继承 FormItem/Form",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "loading-mode",
+      "description": "加载指示器样式。default 显示指示器，line 在底部显示进度线。 默认模式保留本组件已有的加载展示。加载状态本身不隐式设置 disabled 或 readonly。",
+      "type": "\"default\" | \"line\"",
+      "defaultValue": "'default'",
+      "kind": "enum",
+      "options": [
+        "default",
+        "line"
+      ],
+      "initial": "default"
+    },
+    {
+      "name": "model-modifiers",
+      "description": "模型修饰符；沿用 Input 的 trim 行为",
+      "type": "{ trim?: boolean }",
+      "defaultValue": "() => ({})",
+      "kind": "scenario"
+    },
+    {
+      "name": "type",
+      "description": "关键词输入类型；继承 Input 类型约束",
+      "type": "\"text\" | \"password\" | \"number\" | \"tel\" | \"email\"",
+      "defaultValue": "'text'",
+      "kind": "enum",
+      "options": [
+        "text",
+        "password",
+        "number",
+        "tel",
+        "email"
+      ],
+      "initial": "text"
+    },
+    {
+      "name": "aria-label",
+      "description": "关键词输入的可访问名称，优先于 label",
       "type": "string",
       "defaultValue": "undefined",
       "kind": "string"
     },
     {
-      "name": "model-modifiers",
-      "type": "inputProps.modelModifiers",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
-      "name": "type",
-      "type": "inputProps.type",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
-      "name": "aria-label",
-      "type": "inputProps.ariaLabel",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
       "name": "autofocus",
-      "type": "inputProps.autofocus",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
-      "name": "text-color",
-      "type": "inputProps.textColor",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
-      "name": "focus-color",
-      "type": "inputProps.focusColor",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
-      "name": "blur-color",
-      "type": "inputProps.blurColor",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "{}"
+      "description": "初始自动聚焦",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
     },
     {
       "name": "error",
-      "type": "inputProps.error",
+      "description": "错误状态；继承 FormItem",
+      "type": "boolean",
       "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "boolean"
     },
     {
-      "name": "SearchField.label",
-      "description": "fields.0 · 字段文案",
-      "type": "string",
-      "defaultValue": "",
-      "kind": "string",
-      "path": [
-        "fields",
-        0,
-        "label"
-      ]
+      "name": "status",
+      "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "default",
+        "primary",
+        "secondary",
+        "tertiary",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "initial": "default"
     },
     {
-      "name": "SearchField.value",
-      "description": "fields.0 · 字段值",
-      "type": "string",
-      "defaultValue": "",
-      "kind": "string",
-      "path": [
-        "fields",
-        0,
-        "value"
-      ]
+      "name": "empty-value",
+      "description": "清空输出；省略为空字符串，支持 null 或工厂",
+      "type": "string | null | (() => string | null)",
+      "defaultValue": "undefined",
+      "kind": "scenario"
     },
     {
-      "name": "SearchField.placeholder",
-      "description": "fields.0 · 字段占位符，优先于 Search 的 placeholder",
+      "name": "empty-values",
+      "description": "判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/zh-CN/guide/empty-values/)",
+      "type": "readonly unknown[]",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "empty-text",
+      "description": "纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。",
       "type": "string",
-      "defaultValue": "",
-      "kind": "string",
-      "path": [
-        "fields",
-        0,
-        "placeholder"
-      ]
+      "defaultValue": "undefined",
+      "kind": "string"
     }
   ],
   "events": [
@@ -358,11 +373,16 @@
       "demos": [
         "basic.vue",
         "action.vue",
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
         "fields.vue",
         "history.vue",
+        "native-form.vue",
         "presentation.vue",
         "search-button.vue",
         "shape.vue",
+        "state-lab.en-US.vue",
+        "state-lab.vue",
         "state.vue"
       ]
     },
@@ -381,47 +401,22 @@
       ]
     },
     {
+      "name": "max-length",
+      "kind": "prop",
+      "demos": []
+    },
+    {
       "name": "model-modifiers",
       "kind": "prop",
       "demos": []
     },
     {
-      "name": "type",
-      "kind": "prop",
-      "demos": [
-        "fields.vue",
-        "history.vue",
-        "presentation.vue",
-        "search-button.vue"
-      ]
-    },
-    {
-      "name": "aria-label",
+      "name": "empty-value",
       "kind": "prop",
       "demos": []
     },
     {
-      "name": "autofocus",
-      "kind": "prop",
-      "demos": []
-    },
-    {
-      "name": "text-color",
-      "kind": "prop",
-      "demos": []
-    },
-    {
-      "name": "focus-color",
-      "kind": "prop",
-      "demos": []
-    },
-    {
-      "name": "blur-color",
-      "kind": "prop",
-      "demos": []
-    },
-    {
-      "name": "error",
+      "name": "empty-values",
       "kind": "prop",
       "demos": []
     },
@@ -459,7 +454,10 @@
       "kind": "slot",
       "demos": [
         "basic.vue",
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
         "fields.vue",
+        "native-form.vue",
         "presentation.vue"
       ]
     },
@@ -471,6 +469,15 @@
         "history.vue",
         "presentation.vue",
         "search-button.vue"
+      ]
+    },
+    {
+      "name": "read",
+      "kind": "slot",
+      "demos": [
+        "native-form.vue",
+        "state-lab.en-US.vue",
+        "state-lab.vue"
       ]
     },
     {
@@ -491,7 +498,8 @@
     "button-default",
     "button-icon",
     "label",
-    "action"
+    "action",
+    "read"
   ],
   "slotDefaults": {
     "prefix": false,
@@ -500,10 +508,7 @@
     "button-default": false,
     "button-icon": false,
     "label": false,
-    "action": false
-  },
-  "methodNames": [
-    "focus",
-    "blur"
-  ]
+    "action": false,
+    "read": false
+  }
 }

@@ -4,30 +4,62 @@
       "name": "variant",
       "description": "卡片外观",
       "type": "\"default\" | \"outline\" | \"tonal\"",
-      "defaultValue": "'default'",
+      "defaultValue": "'outline'",
       "kind": "enum",
       "options": [
         "default",
         "outline",
         "tonal"
       ],
-      "initial": "default"
+      "initial": "outline"
     },
     {
       "name": "size",
-      "description": "内容密度；省略时按平台规则回退，见下方说明",
-      "type": "sm / md",
+      "description": "内容密度。省略时 Cedar 继承全局尺寸（xs/sm 使用 sm，其余使用 md），Maple 使用 md。",
+      "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
       "defaultValue": "undefined",
       "kind": "enum",
       "options": [
+        "xs",
         "sm",
-        "md"
+        "md",
+        "lg",
+        "xl"
       ],
-      "initial": "sm"
+      "initial": "xs"
+    },
+    {
+      "name": "heading-level",
+      "description": "标题语义层级，同时调整标题字号",
+      "type": "1 | 2 | 3 | 4 | 5 | 6",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "initial": "1"
+    },
+    {
+      "name": "footer-align",
+      "description": "页脚内容对齐，start 和 end 随阅读方向",
+      "type": "\"start\" | \"center\" | \"end\"",
+      "defaultValue": "'end'",
+      "kind": "enum",
+      "options": [
+        "start",
+        "center",
+        "end"
+      ],
+      "initial": "end"
     },
     {
       "name": "direction",
-      "description": "封面与正文排列",
+      "description": "封面与正文的排列顺序，默认 column；支持 row、column、row-reverse，不表示卡片自身位置",
       "type": "\"row\" | \"column\" | \"row-reverse\"",
       "defaultValue": "'column'",
       "kind": "enum",
@@ -76,27 +108,27 @@
     },
     {
       "name": "top-divider",
-      "description": "上分割线",
+      "description": "上分割线，左右与内容区对齐",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
     },
     {
       "name": "bottom-divider",
-      "description": "下分割线",
+      "description": "下分割线，左右与内容区对齐",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
     },
     {
-      "name": "imageSrc",
+      "name": "image-src",
       "description": "封面图片地址；cover 插槽优先",
       "type": "string",
       "defaultValue": "undefined",
       "kind": "string"
     },
     {
-      "name": "imageFit",
+      "name": "image-fit",
       "description": "封面图片填充方式",
       "type": "'fill' | 'contain' | 'cover' | 'none' | 'scale-down'",
       "defaultValue": "'cover'",
@@ -125,7 +157,7 @@
       "kind": "scalar"
     },
     {
-      "name": "imageAlt",
+      "name": "image-alt",
       "description": "封面图片替代文本",
       "type": "string",
       "defaultValue": "undefined",
@@ -135,9 +167,9 @@
       "name": "elevation",
       "description": "default 变体阴影；true 为等级 1，false 为无阴影，数字范围 0～24",
       "type": "boolean / number",
-      "defaultValue": "true",
+      "defaultValue": "0",
       "kind": "json",
-      "initial": "true"
+      "initial": "0"
     },
     {
       "name": "ripple",
@@ -159,6 +191,27 @@
       "type": "number",
       "defaultValue": "250",
       "kind": "number"
+    },
+    {
+      "name": "aria-label",
+      "description": "展开面板的可访问名称，默认使用普通文本标题",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "aria-labelledby",
+      "description": "自定义标题或头部插槽中可见标题元素的 ID",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "close-button-aria-label",
+      "description": "默认关闭按钮的可访问名称",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
     }
   ],
   "events": [
@@ -170,7 +223,11 @@
       "name": "default",
       "kind": "slot",
       "demos": [
-        "appearance-lab.vue"
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "nested-tabs.en-US.vue",
+        "nested-tabs.vue",
+        "sizes-and-headings.vue"
       ]
     },
     {
@@ -193,13 +250,17 @@
       "kind": "slot",
       "demos": [
         "basic.vue",
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
         "floating.vue",
         "hoverable.vue",
         "image.vue",
+        "nested-tabs.en-US.vue",
+        "nested-tabs.vue",
         "no-padding.vue",
         "ripple.vue",
         "scheduler-lifecycle.vue",
-        "appearance-lab.vue",
+        "sizes-and-headings.vue",
         "slots.vue",
         "tooltip.vue"
       ]
@@ -209,6 +270,8 @@
       "kind": "slot",
       "demos": [
         "basic.vue",
+        "nested-tabs.en-US.vue",
+        "nested-tabs.vue",
         "slots.vue"
       ]
     },
@@ -218,7 +281,6 @@
       "demos": [
         "basic.vue",
         "no-padding.vue",
-        "appearance-lab.vue",
         "slots.vue"
       ]
     },
@@ -227,6 +289,9 @@
       "kind": "slot",
       "demos": [
         "basic.vue",
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "sizes-and-headings.vue",
         "slots.vue",
         "tooltip.vue"
       ]
@@ -277,6 +342,5 @@
     "footer": true,
     "floating-content": false,
     "close-button": false
-  },
-  "methodNames": []
+  }
 }

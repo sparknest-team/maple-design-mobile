@@ -2,7 +2,7 @@
   "fields": [
     {
       "name": "name",
-      "description": "已注册图标名称（本例提供六个可切换图标）",
+      "description": "已注册图标名称；默认插槽优先",
       "type": "string",
       "defaultValue": "undefined",
       "kind": "enum",
@@ -18,7 +18,7 @@
     },
     {
       "name": "size",
-      "description": "图标尺寸（默认继承字号）",
+      "description": "inherit",
       "type": "string | number",
       "defaultValue": "undefined",
       "kind": "scalar"
@@ -63,8 +63,13 @@
   "events": [
     "click"
   ],
-  "scenarios": [],
+  "scenarios": [
+    {
+      "name": "default",
+      "kind": "slot",
+      "demos": []
+    }
+  ],
   "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": []
+  "slotDefaults": {}
 }

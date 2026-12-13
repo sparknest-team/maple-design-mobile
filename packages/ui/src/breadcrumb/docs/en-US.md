@@ -173,8 +173,8 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-breadcrumb-link-text-color` | `var(--mp-breadcrumb-item-active-color)` | `color` |
 | `--mp-breadcrumb-link-text-color-hover` | `var(--mp-sys-color-content-brand)` | `color` |
 | `--mp-breadcrumb-margin-dropdown-icon-left` | `4px` | `margin-inline-start` |
-| `--mp-breadcrumb-margin-separator-horizontal` | `10px` | `margin` |
-| `--mp-breadcrumb-padding-text-horizontal` | `0px` | `margin`, `padding` |
+| `--mp-breadcrumb-margin-separator-horizontal` | `4px` | `margin` |
+| `--mp-breadcrumb-padding-text-horizontal` | `8px` | `margin`, `margin-inline-end`, `padding` |
 | `--mp-breadcrumb-separator-color` | `var(--mp-breadcrumb-item-inactive-color)` | `color` |
 | `--mp-breadcrumb-separator-font-size` | `var(--mp-breadcrumb-item-separator-font-size)` | `font-size` |
 | `--mp-breadcrumb-separator-margin` | `var(--mp-breadcrumb-item-separator-margin)` | `margin` |

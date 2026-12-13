@@ -1,5 +1,7 @@
 <script setup>
 import { demoEnglish } from '@maple-design/cli-vue/demo-language'
+import OrganizedAppearanceLab from './demos/appearance-lab.vue'
+import OrganizedAppearanceLabEnglish from './demos/appearance-lab.en-US.vue'
 import { AppType } from '@maple-design/cli-vue/client'
 import DemoAppearance from './demos/appearance-state-comparison.vue'
 import DemoAppearanceEnglish from './demos/appearance-state-comparison.en-US.vue'
@@ -33,6 +35,13 @@ import DemoSearchEnglish from './demos/search-options.en-US.vue'
     <span lang="zh-CN">外观与状态</span>
     <span lang="en-US">Appearance and states</span>
   </h2>
+
+  <section data-demo="appearance-lab">
+    <h3 class="mobile-demo-case-heading">
+      <span lang="zh-CN">外观配置对比</span><span lang="en-US">Appearance configuration comparison</span>
+    </h3>
+    <component :is="demoEnglish ? OrganizedAppearanceLabEnglish : OrganizedAppearanceLab" />
+  </section>
 
   <section data-demo="appearance-state-comparison">
     <app-type>标签输入尺寸与状态 / Tag input size and state</app-type>

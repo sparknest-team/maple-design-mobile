@@ -228,7 +228,6 @@ InputPassword forwards all Input props, events and slots. `open` controls only t
 | `size` | `xs`, `sm`, `md`, `lg`, or `xl` | `ComponentSize`<br>`'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `md` |
 | `variant` | `filled`, `outline`, or `standard` | `string` | `outline` |
 | `hint` | Use the placeholder as a floating hint | `boolean` | `false` |
-| `line` | Show the border or bottom separator | `boolean` | `true` |
 | `max-length` | Finite nonnegative length or `{ length, errorOnly? }`; 0 is unlimited; invalid values diagnose and fall back to no limit | `number \| object` | `0` |
 | `show-word-limit` | Show the character counter | `boolean` | `false` |
 | `word-length` | Custom length calculator | `function` | `-` |
@@ -236,14 +235,12 @@ InputPassword forwards all Input props, events and slots. `open` controls only t
 | `readonly` | Whether readonly | `boolean` | `false` |
 | `disabled` | Whether disabled | `boolean` | `false` |
 | `error` | Show the error state | `boolean` | `false` |
+| `status` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | `undefined` |
 | `clearable` | Show a persistent clear icon while editable and nonempty | `boolean` | `false` |
 | empty-value | Clear output; omission clears to an empty string and manual deletion is unchanged | `string \| null \| (() => string \| null)` | `undefined` |
 | `autofocus` | Focus automatically after mount | `boolean` | `false` |
 | `enterkeyhint` | Mobile enter-key hint | `string` | `-` |
 | `aria-label` | Accessible label | `string` | `-` |
-| `text-color` | Text color | `string` | `-` |
-| `focus-color` | Focus color | `string` | `-` |
-| `blur-color` | Blur color | `string` | `-` |
 | `edit-mode` | Editor mode; inherits FormItem/Form | `direct / popup` | `undefined` |
 | `read-pretty` | Reading presentation; inherits FormItem/Form | `boolean` | `undefined` |
 | `open` | Controlled editor visibility in deferred modes | `boolean` | `undefined` |

@@ -78,6 +78,21 @@
   &--indeterminate {
     color: var(--mp-internal-checkbox-instance-checked-color, var(--mp-checkbox-control-color-checked));
   }
+  .status(@status) {
+    &--status-@{status}.mp-checkbox--checked:not(.mp-checkbox--error):not(.mp-checkbox--disabled),
+    &--status-@{status}.mp-checkbox--indeterminate:not(.mp-checkbox--error):not(.mp-checkbox--disabled) {
+      color: var(--mp-internal-checkbox-instance-checked-color, var(~'--mp-checkbox-status-@{status}-color'));
+      --mp-internal-checkbox-mark-color: var(~'--mp-checkbox-status-@{status}-text-color');
+    }
+  }
+  .status(default);
+  .status(primary);
+  .status(secondary);
+  .status(tertiary);
+  .status(info);
+  .status(success);
+  .status(warning);
+  .status(danger);
   &--checked &__icon,
   &--indeterminate &__icon {
     background-color: currentColor;
@@ -116,6 +131,7 @@
 }
 .mp-checkbox-group {
   display: flex;
+  box-sizing: border-box;
   flex-wrap: wrap;
   gap: var(--mp-checkbox-group-gap);
   &--horizontal {
@@ -125,4 +141,10 @@
     flex-direction: column;
     align-items: flex-start;
   }
+  &--block {
+    display: flex;
+    width: 100%;
+  }
 }
+
+@import './checkbox-segment.less';

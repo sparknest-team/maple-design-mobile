@@ -57,6 +57,7 @@
       "name": "image",
       "kind": "slot",
       "demos": [
+        "content-comparison.en-US.vue",
         "content-comparison.vue",
         "image-size.vue"
       ]
@@ -65,6 +66,7 @@
       "name": "extra",
       "kind": "slot",
       "demos": [
+        "content-comparison.en-US.vue",
         "content-comparison.vue"
       ]
     }
@@ -76,6 +78,5 @@
   "slotDefaults": {
     "image": false,
     "extra": false
-  },
-  "methodNames": []
+  }
 }

@@ -16,7 +16,7 @@
     },
     {
       "name": "attempt",
-      "description": "加载失败时尝试重新加载的次数",
+      "description": "总尝试次数，包含首次请求",
       "type": "number",
       "defaultValue": "3",
       "kind": "number"
@@ -39,9 +39,9 @@
     {
       "name": "filter",
       "description": "属性拦截函数",
-      "type": "(lazy: Lazy) => void",
+      "type": "(lazy: LazyContext) => void",
       "defaultValue": "() => void",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "src",
@@ -85,6 +85,5 @@
     }
   ],
   "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": []
+  "slotDefaults": {}
 }

@@ -67,34 +67,35 @@ const demoText = {
 }
 
 const typeOpen = ref(false)
-const dialogType = ref('info')
-const dialogTypes = ['info', 'success', 'warning', 'error']
-function typeText(prefix, type) {
-  const key = `${prefix}${type.charAt(0).toUpperCase()}${type.slice(1)}`
+const dialogStatus = ref('info')
+const dialogMethods = ['info', 'success', 'warning', 'error']
+function typeText(prefix, methodOrStatus) {
+  const normalized = methodOrStatus === 'danger' ? 'error' : methodOrStatus
+  const key = `${prefix}${normalized.charAt(0).toUpperCase()}${normalized.slice(1)}`
   return demoText[key] ?? String(key)
 }
-function openType(type) {
-  Dialog[type]({
-    title: typeText('typeTitle', type),
-    message: typeText('typeMessage', type),
+function openType(method) {
+  Dialog[method]({
+    title: typeText('typeTitle', method),
+    message: typeText('typeMessage', method),
   })
 }
-function openComponentType(type) {
-  dialogType.value = type
+function openComponentStatus(status) {
+  dialogStatus.value = status
   typeOpen.value = true
 }
 </script>
 
 <template>
-  <mp-button v-for="type in dialogTypes" :key="type" status="primary" block @click="openType(type)">
-    {{ typeText('typeLabel', type) }}
+  <mp-button v-for="method in dialogMethods" :key="method" status="primary" block @click="openType(method)">
+    {{ typeText('typeLabel', method) }}
   </mp-button>
-  <mp-button status="warning" block @click="openComponentType('warning')"> Component invocation </mp-button>
+  <mp-button status="warning" block @click="openComponentStatus('warning')"> Component invocation </mp-button>
   <mp-dialog
     v-model:open="typeOpen"
-    :type="dialogType"
-    :title="typeText('typeTitle', dialogType)"
-    :message="typeText('typeMessage', dialogType)"
+    :status="dialogStatus"
+    :title="typeText('typeTitle', dialogStatus)"
+    :message="typeText('typeMessage', dialogStatus)"
     @click-overlay="Message.info('click-overlay')"
   />
 </template>

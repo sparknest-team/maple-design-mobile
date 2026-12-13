@@ -20,13 +20,24 @@ describe('Search', () => {
     expect(app.component(Search.name)).toBeTruthy()
   })
 
-  test('renders the shared defaults', () => {
+  test('renders the shared defaults and shape overrides', async () => {
     const wrapper = mount(MpSearch)
 
     expect(wrapper.find('.mp-search').exists()).toBe(true)
+    expect(
+      wrapper
+        .find('.mp-search')
+        .classes()
+        .some((c) => c.includes('--shape-')),
+    ).toBe(false)
     expect(wrapper.find('.mp-field-decorator--variant-outline').exists()).toBe(true)
     expect(wrapper.find('.mp-field-decorator__clear-btn').exists()).toBe(false)
     expect(wrapper.html()).toMatchSnapshot()
+
+    await wrapper.setProps({ shape: 'rounded' })
+    expect(wrapper.find('.mp-search--shape-rounded').exists()).toBe(true)
+    await wrapper.setProps({ shape: 'pill' })
+    expect(wrapper.find('.mp-search--shape-pill').exists()).toBe(true)
   })
 
   test('separates live input from committed change', async () => {

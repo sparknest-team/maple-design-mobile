@@ -51,21 +51,21 @@
     },
     {
       "name": "title-width",
-      "description": "50%",
+      "description": "标题占位宽度；省略时使用主题变量，默认 50%",
       "type": "string | number",
       "defaultValue": "-",
       "kind": "scalar"
     },
     {
       "name": "card-height",
-      "description": "160px",
+      "description": "卡片占位高度；省略时使用主题变量，默认 160px",
       "type": "string | number",
       "defaultValue": "-",
       "kind": "scalar"
     },
     {
       "name": "avatar-size",
-      "description": "34px",
+      "description": "头像占位尺寸；省略时使用主题变量，默认 34px",
       "type": "string | number",
       "defaultValue": "-",
       "kind": "scalar"
@@ -80,10 +80,9 @@
     {
       "name": "rows-width",
       "description": "段落每一行的宽度",
-      "type": "number[] | string[]",
+      "type": "Array<number | string>",
       "defaultValue": "[]",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     }
   ],
   "events": [],
@@ -92,7 +91,9 @@
       "name": "rows-width",
       "kind": "prop",
       "demos": [
-        "../TitleAndRows.vue"
+        "../TitleAndRows.vue",
+        "content-comparison.en-US.vue",
+        "content-comparison.vue"
       ]
     },
     {
@@ -111,10 +112,14 @@
         "../CustomTemplate.vue",
         "../Fullscreen.vue",
         "../TitleAndRows.vue",
+        "animation.en-US.vue",
         "animation.vue",
-        "custom-rows-width.vue",
+        "basic-usage.en-US.vue",
+        "content-comparison.en-US.vue",
+        "content-comparison.vue",
+        "custom-template.en-US.vue",
         "custom-template.vue",
-        "display-card.vue",
+        "fullscreen-mode.en-US.vue",
         "fullscreen-mode.vue"
       ]
     }
@@ -124,6 +129,5 @@
   ],
   "slotDefaults": {
     "template": false
-  },
-  "methodNames": []
+  }
 }

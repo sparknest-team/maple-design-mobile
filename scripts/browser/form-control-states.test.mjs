@@ -3,16 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { test } from 'node:test'
 import { chromium } from 'playwright'
 
-const themes = [
-  'lightTheme',
-  'darkTheme',
-  'mapleLightTheme',
-  'mapleDarkTheme',
-  'alpsLightTheme',
-  'alpsDarkTheme',
-  'fireflyLightTheme',
-  'fireflyDarkTheme',
-]
+const themes = ['lightTheme', 'darkTheme', 'fireflyLightTheme', 'fireflyDarkTheme']
 const output = new URL('../../artifacts/form-control-states/', import.meta.url).pathname
 async function contrast(foreground, background = foreground) {
   const fg = await foreground.evaluate((el) => getComputedStyle(el).color)
@@ -120,11 +111,11 @@ test('eight themes: selection, temporal, choice, switch and upload variants/stat
         }
         evidence.variants.push(variant)
       }
-      const selectedRadio = demo.locator('.mp-radio-group--button .mp-radio--checked .mp-radio__button-label')
+      const selectedRadio = demo.locator('.mp-radio-group--segment .mp-radio--checked .mp-radio__button-label')
       evidence.colors.radioButton = await contrast(selectedRadio)
       evidence.colors.radioCircle = await contrast(
         demo.locator(
-          '.mp-radio-group:not(.mp-radio-group--button)[aria-label="状态单选组"] .mp-radio--checked .mp-radio__control',
+          '.mp-radio-group:not(.mp-radio-group--segment)[aria-label="状态单选组"] .mp-radio--checked .mp-radio__control',
         ),
       )
       evidence.colors.checkbox = await contrast(

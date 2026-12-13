@@ -1,5 +1,6 @@
 import type { Component, PropType, VNodeChild } from 'vue'
 import { fieldPresentationProps } from '../_components/field-presentation/props'
+import { semanticStatuses, type SemanticStatus } from '../utils/constants'
 import { emptyValueProp } from '../utils/empty-value'
 import { validRateCount } from './count'
 
@@ -43,6 +44,11 @@ export const rateProps = {
   disabledColor: String,
   /** 只读且可聚焦；未指定时继承表单。 */
   readonly: { type: Boolean, default: undefined },
+  /** 语义状态；未指定时继承表单。 */
+  status: {
+    type: String as PropType<SemanticStatus>,
+    validator: (value: SemanticStatus) => semanticStatuses.includes(value),
+  },
   /** 启用点击水波纹。 */
   ripple: { type: Boolean, default: true },
   /** 重复点击当前评分时清空；不影响键盘边界行为。 */

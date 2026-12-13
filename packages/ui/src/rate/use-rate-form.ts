@@ -6,6 +6,7 @@ import type { RateProps } from './props'
 export function useRateForm(props: RateProps) {
   const { form } = useForm()
   return useFormItem({
+    status: computed(() => props.status),
     disabled: computed(() => props.disabled),
     readonly: computed(() => props.readonly),
     formDisabled: form?.disabled,

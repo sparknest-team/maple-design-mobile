@@ -114,16 +114,25 @@ describe('test button component props', () => {
     wrapper.unmount()
   })
 
-  test('button round', async () => {
+  test('button shape', async () => {
     const wrapper = mount(VarButton, {
       props: {
-        round: true,
+        shape: 'circle',
       },
     })
 
-    expect(wrapper.find('button').classes()).toContain('mp-button--round')
-    await wrapper.setProps({ round: false })
-    expect(wrapper.find('button').classes()).not.toContain('mp-button--round')
+    expect(wrapper.find('button').classes()).toContain('mp-button--shape-circle')
+    await wrapper.setProps({ shape: 'pill' })
+    expect(wrapper.find('button').classes()).toContain('mp-button--shape-pill')
+    await wrapper.setProps({ shape: 'rounded' })
+    expect(wrapper.find('button').classes()).toContain('mp-button--shape-rounded')
+    await wrapper.setProps({ shape: 'default' })
+    expect(
+      wrapper
+        .find('button')
+        .classes()
+        .some((c) => c.includes('--shape-')),
+    ).toBe(false)
     wrapper.unmount()
   })
 

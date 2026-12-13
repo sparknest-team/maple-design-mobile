@@ -9,7 +9,7 @@ const { n } = createNamespace('tag')
 
 describe('tag copied implementation contract', () => {
   it('keeps text-color independent of preset backgrounds and outline borders', () => {
-    for (const variant of ['default', 'outline']) {
+    for (const variant of ['default', 'standard', 'text', 'outline', 'tonal']) {
       const w = mount(Component, { props: { color: 'gold', textColor: '#123456', variant } })
       const tag = w.find('.' + n())
       expect(tag.classes()).toContain(n('--gold'))

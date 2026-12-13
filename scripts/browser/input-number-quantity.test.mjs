@@ -5,16 +5,7 @@ import { chromium } from 'playwright'
 import { MapleResolver } from '../../packages/resolver/lib/index.js'
 
 const output = new URL('../../artifacts/input-number-quantity/', import.meta.url).pathname
-const themes = [
-  'lightTheme',
-  'darkTheme',
-  'mapleLightTheme',
-  'mapleDarkTheme',
-  'alpsLightTheme',
-  'alpsDarkTheme',
-  'fireflyLightTheme',
-  'fireflyDarkTheme',
-]
+const themes = ['lightTheme', 'darkTheme', 'fireflyLightTheme', 'fireflyDarkTheme']
 test('Counter has no source export or resolver compatibility alias', async () => {
   const resolver = MapleResolver().find((item) => item.type === 'component')
   assert.equal(resolver.resolve('MpCounter'), undefined)

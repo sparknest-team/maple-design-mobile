@@ -32,15 +32,15 @@
       "name": "variant",
       "description": "",
       "type": "\"circle\" | \"round\" | \"line\" | \"tonal\"",
-      "defaultValue": "'circle'",
+      "defaultValue": "'default'",
       "kind": "enum",
       "options": [
-        "circle",
-        "round",
-        "line",
-        "tonal"
+        "default",
+        "outline",
+        "tonal",
+        "line"
       ],
-      "initial": "circle"
+      "initial": "default"
     },
     {
       "name": "size",

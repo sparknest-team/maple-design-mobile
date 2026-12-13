@@ -1,0 +1,374 @@
+{
+  "fields": [
+    {
+      "name": "model-value",
+      "description": "受控文本；null 显示为空",
+      "type": "string | null",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "atomic",
+      "description": "启用编码存储和整体编辑的提及项",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "fallback-option",
+      "description": "同步返回未匹配 ID 的展示选项",
+      "type": "(value: string | number | boolean) => SelectOptionData | null | undefined",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "default-value",
+      "description": "非受控初始文本",
+      "type": "string",
+      "defaultValue": "''",
+      "kind": "string"
+    },
+    {
+      "name": "options",
+      "description": "候选数组或显式加载函数，支持嵌套分组。分组标题不可选，禁用项无法提交；没有可用项时菜单关闭。",
+      "type": "readonly (string | number | SelectOptionData | SelectOptionGroup)[] | ((query: string, context: { signal: AbortSignal }) => Array | Promise<Array>)",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "min-search-length",
+      "description": "开始搜索所需的最少字符数",
+      "type": "number",
+      "defaultValue": "0",
+      "kind": "number"
+    },
+    {
+      "name": "search-delay",
+      "description": "远程搜索防抖时间（毫秒）",
+      "type": "number",
+      "defaultValue": "0",
+      "kind": "number"
+    },
+    {
+      "name": "auto-commit-single",
+      "description": "自动提交唯一可选结果",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "prefix",
+      "description": "触发前缀；支持多字符和多个前缀。选择后只替换光标前匹配的前缀和关键词，保留光标后的文本。",
+      "type": "string | string[]",
+      "defaultValue": "'@'",
+      "kind": "scenario"
+    },
+    {
+      "name": "split",
+      "description": "提及前后的分隔符",
+      "type": "string",
+      "defaultValue": "' '",
+      "kind": "string"
+    },
+    {
+      "name": "type",
+      "description": "输入形态。input 使用 combobox，textarea 保留多行 textbox。两者通过 aria-autocomplete、aria-controls 和 aria-activedescendant 关联候选列表与活动项。关闭列表或进入只读态会解除活动关联，方向键移动候选时焦点保留在输入框。",
+      "type": "'input' | 'textarea'",
+      "defaultValue": "'input'",
+      "kind": "enum",
+      "options": [
+        "input",
+        "textarea"
+      ],
+      "initial": "input"
+    },
+    {
+      "name": "placeholder",
+      "description": "提示文字",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "size",
+      "description": "尺寸；未设置时继承 FormItem / Form",
+      "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "initial": "xs"
+    },
+    {
+      "name": "variant",
+      "description": "外观变体；未设置时继承 InputGroup，缺省为 'outline'",
+      "type": "\"filled\" | \"outline\" | \"standard\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "filled",
+        "outline",
+        "standard"
+      ],
+      "initial": "filled"
+    },
+    {
+      "name": "disabled",
+      "description": "未设置时继承 Form，显式 false 覆盖",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "status",
+      "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "default",
+        "primary",
+        "secondary",
+        "tertiary",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "initial": "default"
+    },
+    {
+      "name": "error",
+      "description": "是否为错误状态；未设置时继承 FormItem",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "readonly",
+      "description": "未设置时继承 Form，显式 false 覆盖",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "clearable",
+      "description": "允许清空文本或编辑草稿",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "loading",
+      "description": "手动等待反馈，不隐式禁用文本编辑。与候选请求的加载状态合并，等待期间输入框设置 aria-busy，仍可编辑。",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "edit-mode",
+      "description": "编辑模式，继承 FormItem 和 Form。延迟编辑时 Enter 或 F2 打开编辑器；确认提交，Escape 或取消丢弃草稿。",
+      "type": "'direct' | 'popup'",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "direct",
+        "popup"
+      ],
+      "initial": "direct"
+    },
+    {
+      "name": "read-pretty",
+      "description": "独立阅读状态，显式 false 覆盖父级",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "empty-value",
+      "description": "清空输出；显式 null 原样提交",
+      "type": "string | null | (() => string | null)",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "empty-values",
+      "description": "空值识别策略，字段优先于 FormItem 和 Form。[空值规则](/zh-CN/guide/empty-values/)",
+      "type": "readonly unknown[]",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "empty-text",
+      "description": "阅读空文案，显式空字符串有效",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "before-commit",
+      "description": "延迟编辑保存前守卫；返回布尔值、Promise 或通过 done 完成",
+      "type": "(payload: { value: unknown; previousValue: unknown }, done: (allow?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => void | boolean | Promise<void | boolean>",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "open",
+      "description": "受控编辑层开关，不是内部原生输入焦点",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "default-open",
+      "description": "非受控编辑层初始开关",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "popup-container",
+      "description": "编辑层挂载容器",
+      "type": "string | HTMLElement | false",
+      "defaultValue": "undefined",
+      "kind": "json",
+      "initial": "\"body\""
+    }
+  ],
+  "events": [
+    "update:modelValue",
+    "change",
+    "search",
+    "select",
+    "clear",
+    "load-error",
+    "update:open"
+  ],
+  "scenarios": [
+    {
+      "name": "fallback-option",
+      "kind": "prop",
+      "demos": [
+        "async-fallback-restore.en-US.vue",
+        "async-fallback-restore.vue",
+        "async-read-pretty.en-US.vue",
+        "async-read-pretty.vue",
+        "atomic-mention.en-US.vue",
+        "atomic-mention.vue"
+      ]
+    },
+    {
+      "name": "options",
+      "kind": "prop",
+      "demos": [
+        "basic.vue",
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "async-fallback-restore.en-US.vue",
+        "async-fallback-restore.vue",
+        "async-read-pretty.en-US.vue",
+        "async-read-pretty.vue",
+        "atomic-mention.en-US.vue",
+        "atomic-mention.vue",
+        "loading.en-US.vue",
+        "loading.vue",
+        "mirror-lifecycle.en-US.vue",
+        "mirror-lifecycle.vue",
+        "prefix.vue",
+        "search-options.en-US.vue",
+        "search-options.vue"
+      ]
+    },
+    {
+      "name": "prefix",
+      "kind": "prop",
+      "demos": [
+        "prefix.vue"
+      ]
+    },
+    {
+      "name": "empty-value",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "empty-values",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "before-commit",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "option",
+      "kind": "slot",
+      "demos": [
+        "basic.vue",
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "async-fallback-restore.en-US.vue",
+        "async-fallback-restore.vue",
+        "async-read-pretty.en-US.vue",
+        "async-read-pretty.vue",
+        "atomic-mention.en-US.vue",
+        "atomic-mention.vue",
+        "loading.en-US.vue",
+        "loading.vue",
+        "mirror-lifecycle.en-US.vue",
+        "mirror-lifecycle.vue",
+        "prefix.vue",
+        "search-options.en-US.vue",
+        "search-options.vue"
+      ]
+    },
+    {
+      "name": "read",
+      "kind": "slot",
+      "demos": [
+        "async-fallback-restore.en-US.vue",
+        "async-fallback-restore.vue",
+        "async-read-pretty.en-US.vue",
+        "async-read-pretty.vue",
+        "loading.en-US.vue",
+        "search-options.en-US.vue"
+      ]
+    },
+    {
+      "name": "clear-icon",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "focus",
+      "kind": "method",
+      "demos": []
+    },
+    {
+      "name": "blur",
+      "kind": "method",
+      "demos": []
+    },
+    {
+      "name": "refresh",
+      "kind": "method",
+      "demos": []
+    }
+  ],
+  "slotNames": [
+    "option",
+    "read",
+    "clear-icon"
+  ],
+  "slotDefaults": {
+    "option": false,
+    "read": false,
+    "clear-icon": false
+  }
+}

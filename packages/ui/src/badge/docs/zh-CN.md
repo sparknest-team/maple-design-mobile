@@ -103,7 +103,7 @@ bg-color 兜底和 danger 填充均使用红色背景与白色文字：浅色主
 | status          | 徽标的状态                                                                         | `SemanticStatus`<br>`'default' \| 'primary' \| 'secondary' \| 'tertiary' \| 'info' \| 'success' \| 'warning' \| 'danger'` |  `danger`   |
 | show            | 是否显示徽标                                                                       | `boolean`                                                      |   `true`    |
 | show-zero       | 徽标为0时是否显示                                                                  | `boolean`                                                      |   `false`   |
-| variant         | 徽标的变体                                                                         | `'outline' \| 'default'`                                       |  `default`  |
+| variant         | 徽标的变体                                                                         | `'default' \| 'outline' \| 'tonal'`                            |  `default`  |
 
 ### Badge Events
 
@@ -130,7 +130,7 @@ import { Badge, type BadgeProps, type BadgeInstance } from '@maple-design/ui-vue
 
 ```ts
 type SemanticStatus = 'default' | 'success' | 'warning' | 'danger' | 'info' | 'primary' | 'secondary' | 'tertiary'
-type BadgeVariant = 'default' | 'outline'
+type BadgeVariant = 'default' | 'outline' | 'tonal'
 type BadgeMode = 'floating' | 'inline'
 type BadgePosition = 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left' | 'left' | 'right'
 type BadgeInlinePosition = 'start' | 'end'
@@ -139,7 +139,7 @@ type BadgeSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
 ## CSS Variables
 
-填充徽标的文字配色以 Button 为准：primary、info、success、warning、danger、secondary 使用 `content-on-dark`；tertiary 在亮色使用 `content-on-dark`，暗色使用 `content-on-bright`。默认通知徽标使用红底白字，中性背景 `#e0e0e0` 为固定浅灰色。
+填充徽标的配色以 Button 为准：primary、info、success、warning、danger、secondary 使用 `content-on-dark`；default 在亮色为黑底白字、暗色为浅灰底深字；tertiary 在亮色使用 `content-on-dark`，暗色使用 `content-primary`。默认通知徽标使用红底白字。
 
 彩色轮廓文字和描边与 Button 一致，使用对应的 `content-brand` / `content-info` / `content-success` / `content-warning` / `content-danger` 语义色；secondary 与 tertiary 轮廓均使用 `content-secondary` 保持可读性。`variant-outline-bg-color` 对所有状态均生效，默认透明。`color` 属性覆盖轮廓文字和描边，`text-color` 进一步覆盖文字；二者均保留背景变量的控制权。自定义前景或背景后须重新验证对比度。
 
@@ -202,20 +202,20 @@ type BadgeSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 | `--mp-badge-size-xs-padding` | `0 var(--mp-sys-space-3)` | `padding` |
 | `--mp-badge-size-xs-scale` | `0.6667` | `transform` |
 | `--mp-badge-size-xs-space` | `0px` | `margin-inline` |
-| `--mp-badge-status-danger-bg-color` | `rgb(var(--mp-danger-7))` | `background-color` |
+| `--mp-badge-status-danger-bg-color` | `rgb(var(--mp-danger-7))`<br>`var(--mp-sys-color-status-danger)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-badge-status-danger-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
-| `--mp-badge-status-default-bg-color` | `#e0e0e0` | `background-color` |
-| `--mp-badge-status-default-text-color` | `var(--mp-sys-color-content-on-bright)` | `color` |
+| `--mp-badge-status-default-bg-color` | `var(--mp-color-black)`<br>`rgb(var(--mp-gray-9))` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-badge-status-default-text-color` | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | `color` |
 | `--mp-badge-status-info-bg-color` | `var(--mp-sys-color-status-info)` | `background-color` |
 | `--mp-badge-status-info-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
 | `--mp-badge-status-primary-bg-color` | `var(--mp-sys-color-action-primary)` | `background-color` |
 | `--mp-badge-status-primary-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
-| `--mp-badge-status-secondary-bg-color` | `rgb(var(--mp-gray-6))` | `background-color` |
+| `--mp-badge-status-secondary-bg-color` | `rgb(var(--mp-gray-7))`<br>`rgb(var(--mp-gray-4))` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-badge-status-secondary-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
 | `--mp-badge-status-success-bg-color` | `var(--mp-sys-color-status-success)` | `background-color` |
 | `--mp-badge-status-success-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
-| `--mp-badge-status-tertiary-bg-color` | `rgb(var(--mp-gray-7))` | `background-color` |
-| `--mp-badge-status-tertiary-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-badge-status-tertiary-bg-color` | `rgb(var(--mp-gray-6))`<br>`rgb(var(--mp-gray-2))` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-badge-status-tertiary-text-color` | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-primary)` (`:root[maple-theme='dark']`) | `color` |
 | `--mp-badge-status-warning-bg-color` | `var(--mp-sys-color-status-warning)` | `background-color` |
 | `--mp-badge-status-warning-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
 | `--mp-badge-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
@@ -226,9 +226,27 @@ type BadgeSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 | `--mp-badge-variant-outline-status-primary-text-color` | `var(--mp-sys-color-content-brand)` | `border`, `color` |
 | `--mp-badge-variant-outline-status-secondary-text-color` | `var(--mp-sys-color-content-secondary)` | `border`, `color` |
 | `--mp-badge-variant-outline-status-success-text-color` | `var(--mp-sys-color-content-success)` | `border`, `color` |
-| `--mp-badge-variant-outline-status-tertiary-text-color` | `var(--mp-sys-color-content-secondary)` | `border`, `color` |
+| `--mp-badge-variant-outline-status-tertiary-text-color` | `var(--mp-sys-color-content-tertiary)` | `border`, `color` |
 | `--mp-badge-variant-outline-status-warning-text-color` | `var(--mp-sys-color-content-warning)` | `border`, `color` |
 | `--mp-badge-variant-outline-text-color` | `var(--mp-sys-color-content-danger)` | `border`, `color` |
+| `--mp-badge-variant-tonal-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-danger) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-badge-variant-tonal-status-danger-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-danger) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-badge-variant-tonal-status-danger-text-color` | `var(--mp-sys-color-content-danger)` | `color` |
+| `--mp-badge-variant-tonal-status-default-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-primary) 8%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 12%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-badge-variant-tonal-status-default-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-badge-variant-tonal-status-info-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-info) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-info) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-badge-variant-tonal-status-info-text-color` | `var(--mp-sys-color-content-info)` | `color` |
+| `--mp-badge-variant-tonal-status-primary-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-brand) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-brand) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-badge-variant-tonal-status-primary-text-color` | `var(--mp-sys-color-content-brand)` | `color` |
+| `--mp-badge-variant-tonal-status-secondary-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-secondary) 7%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 8%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-badge-variant-tonal-status-secondary-text-color` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-badge-variant-tonal-status-success-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-success) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-success) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-badge-variant-tonal-status-success-text-color` | `var(--mp-sys-color-content-success)` | `color` |
+| `--mp-badge-variant-tonal-status-tertiary-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-tertiary) 5%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 4%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-badge-variant-tonal-status-tertiary-text-color` | `var(--mp-sys-color-content-tertiary)` | `color` |
+| `--mp-badge-variant-tonal-status-warning-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-warning) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-warning) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-badge-variant-tonal-status-warning-text-color` | `var(--mp-sys-color-content-warning)` | `color` |
+| `--mp-badge-variant-tonal-text-color` | `var(--mp-sys-color-content-danger)` | `color` |
 
 </div>
 

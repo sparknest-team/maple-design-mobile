@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/JetBrains/web-types/master/schema/web-types.json",
   "framework": "vue",
-  "version": "1.6.0",
+  "version": "1.9.0",
   "name": "Maple Design Mobile",
   "contributions": {
     "html": {
@@ -570,6 +570,15 @@
               }
             },
             {
+              "name": "status",
+              "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+              "default": "undefined",
+              "value": {
+                "type": "`SemanticStatus`",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "clearable",
               "description": "允许清除可编辑的非空值",
               "default": "false",
@@ -593,42 +602,6 @@
               "default": "undefined",
               "value": {
                 "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "line",
-              "description": "显示边框或底线",
-              "default": "true",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "text-color",
-              "description": "实例文字颜色",
-              "default": "—",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "focus-color",
-              "description": "实例聚焦颜色",
-              "default": "—",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "blur-color",
-              "description": "实例失焦提示颜色",
-              "default": "—",
-              "value": {
-                "type": "`string`",
                 "kind": "expression"
               }
             },
@@ -715,7 +688,7 @@
             },
             {
               "name": "empty-values",
-              "description": "空值识别策略，字段优先于 FormItem 和 Form",
+              "description": "空值识别策略，字段优先于 FormItem 和 Form。[空值规则](/zh-CN/guide/empty-values/)",
               "default": "-",
               "value": {
                 "type": "`readonly unknown[]`",
@@ -787,7 +760,7 @@
             },
             {
               "name": "loading-mode",
-              "description": "字段等待反馈样式",
+              "description": "加载指示器样式。default 显示指示器，line 在底部显示进度线。 需要禁止编辑时单独设置。",
               "default": "default",
               "value": {
                 "type": "default | line",
@@ -1130,8 +1103,18 @@
               }
             }
           ],
-          "events": [],
-          "slots": []
+          "events": [
+            {
+              "name": "click",
+              "description": "每次激活通知一次。"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "文字、图标等非交互内容；根节点已是原生 button，不再嵌套 Button 或链接。"
+            }
+          ]
         },
         {
           "name": "mp-badge",
@@ -1147,7 +1130,7 @@
             },
             {
               "name": "content",
-              "description": "徽标显示的内容",
+              "description": "徽标内容。省略时显示圆点。",
               "default": "-",
               "value": {
                 "type": "`number | string`",
@@ -1210,7 +1193,7 @@
             },
             {
               "name": "mode",
-              "description": "徽标的类型",
+              "description": "徽标的类型 没有默认插槽且 description 为空时，自动使用行内展示。",
               "default": "floating",
               "value": {
                 "type": "`'floating' | 'inline'`",
@@ -1276,7 +1259,7 @@
               "description": "徽标的变体",
               "default": "default",
               "value": {
-                "type": "`'outline' | 'default'`",
+                "type": "`'default' | 'outline' | 'tonal'`",
                 "kind": "expression"
               }
             }
@@ -1394,11 +1377,11 @@
               }
             },
             {
-              "name": "round",
-              "description": "圆形按钮",
-              "default": "false",
+              "name": "shape",
+              "description": "几何形状；省略时继承按钮组，默认跟随主题 `--mp-button-border-radius`",
+              "default": "undefined",
               "value": {
-                "type": "`boolean`",
+                "type": "`default / rounded / pill / circle`",
                 "kind": "expression"
               }
             },
@@ -1560,7 +1543,7 @@
             },
             {
               "name": "size",
-              "description": "内容密度；省略时按平台规则回退，见下方说明",
+              "description": "内容密度。省略时 Cedar 继承全局尺寸（xs/sm 使用 sm，其余使用 md），Maple 使用 md。",
               "default": "undefined",
               "value": {
                 "type": "`xs / sm / md / lg / xl`",
@@ -2217,6 +2200,15 @@
               }
             },
             {
+              "name": "status",
+              "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+              "default": "undefined",
+              "value": {
+                "type": "`SemanticStatus`",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "placeholder",
               "description": "占位文本",
               "default": "—",
@@ -2231,42 +2223,6 @@
               "default": "false",
               "value": {
                 "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "line",
-              "description": "是否显示 standard 变体的下划线",
-              "default": "true",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "text-color",
-              "description": "逐实例自定义文字颜色；静态主题优先使用 token",
-              "default": "—",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "focus-color",
-              "description": "逐实例自定义聚焦颜色；静态主题优先使用 token",
-              "default": "—",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "blur-color",
-              "description": "逐实例自定义未聚焦颜色；静态主题优先使用 token",
-              "default": "—",
-              "value": {
-                "type": "`string`",
                 "kind": "expression"
               }
             },
@@ -2557,18 +2513,96 @@
                 "type": "`PopupProps`",
                 "kind": "expression"
               }
+            },
+            {
+              "name": "empty-values",
+              "description": "用于识别空值的列表",
+              "default": "继承表单",
+              "value": {
+                "type": "`readonly unknown[]`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "empty-text",
+              "description": "纯阅读时的空值文案",
+              "default": "'-'",
+              "value": {
+                "type": "`string`",
+                "kind": "expression"
+              }
             }
           ],
           "events": [
             {
-              "name": "change",
-              "description": "选中值改变时触发"
+              "name": "update:modelValue / change",
+              "description": "提交选中值"
+            },
+            {
+              "name": "update:open / open-change",
+              "description": "请求展开或关闭"
+            },
+            {
+              "name": "update:inputValue / input-value-change",
+              "description": "搜索文字变化"
+            },
+            {
+              "name": "search",
+              "description": "执行搜索"
+            },
+            {
+              "name": "clear",
+              "description": "清空选择"
+            },
+            {
+              "name": "focus / blur",
+              "description": "字段获得或失去焦点"
+            },
+            {
+              "name": "keydown",
+              "description": "按键；可调用 preventDefault() 阻止默认处理"
+            },
+            {
+              "name": "load-error",
+              "description": "加载根选项失败"
             }
           ],
           "slots": [
             {
+              "name": "option",
+              "description": "自定义候选项，data.raw 为原始数据"
+            },
+            {
+              "name": "label",
+              "description": "自定义已选标签"
+            },
+            {
+              "name": "selected",
+              "description": "替换已选内容"
+            },
+            {
+              "name": "read",
+              "description": "纯阅读内容"
+            },
+            {
+              "name": "prefix / suffix",
+              "description": "字段前后内容"
+            },
+            {
               "name": "empty",
-              "description": "选项为空时的显示内容"
+              "description": "无候选项时显示"
+            },
+            {
+              "name": "clear-icon",
+              "description": "清空图标"
+            },
+            {
+              "name": "arrow-icon",
+              "description": "展开图标"
+            },
+            {
+              "name": "loading-icon / search-icon",
+              "description": "加载或搜索图标"
             }
           ]
         },
@@ -2740,6 +2774,33 @@
               }
             },
             {
+              "name": "variant",
+              "description": "复选框外观变体；分组设置优先",
+              "default": "'default'",
+              "value": {
+                "type": "`'default' | 'capsule' | 'enclosed' | 'outline'`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "size",
+              "description": "分段控件尺寸；未设置时继承分组或表单",
+              "default": "undefined",
+              "value": {
+                "type": "`'xs' | 'sm' | 'md' | 'lg' | 'xl'`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "status",
+              "description": "语义色彩状态；未设置时继承分组，省略保持默认外观",
+              "default": "undefined",
+              "value": {
+                "type": "`SemanticStatus`",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "disabled",
               "description": "是否禁用；未设置时继承表单/分组",
               "default": "undefined",
@@ -2795,7 +2856,7 @@
             },
             {
               "name": "icon-size",
-              "description": "正长度；非法值诊断并回退主题",
+              "description": "正长度；非法值诊断并回退主题 数值按 px，可用正小数。",
               "default": "undefined",
               "value": {
                 "type": "number | string",
@@ -2813,7 +2874,7 @@
             },
             {
               "name": "uninject-group-context",
-              "description": "脱离外层 CheckboxGroup，仍参与表单",
+              "description": "脱离外层 CheckboxGroup，仍参与表单 此设置在挂载时生效；运行中切换需重新挂载。",
               "default": "false",
               "value": {
                 "type": "boolean",
@@ -2876,7 +2937,7 @@
             },
             {
               "name": "empty-values",
-              "description": "空值识别策略，字段优先于 FormItem 和 Form",
+              "description": "空值识别策略，字段优先于 FormItem 和 Form。[空值规则](/zh-CN/guide/empty-values/)",
               "default": "-",
               "value": {
                 "type": "`readonly unknown[]`",
@@ -3135,7 +3196,7 @@
           "events": [
             {
               "name": "click",
-              "description": "原生 MouseEvent，每次点击一次"
+              "description": "点击根元素时触发。"
             }
           ],
           "slots": [
@@ -3385,15 +3446,6 @@
               }
             },
             {
-              "name": "blur-color",
-              "description": "失焦时的颜色",
-              "default": "主题缺省",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "clearable",
               "description": "允许清除；不会绕过禁用、只读或等待状态",
               "default": "true",
@@ -3404,8 +3456,8 @@
             },
             {
               "name": "date-fields",
-              "description": "日期滚轮列及顺序；显式列表决定可见列",
-              "default": "按精度推导",
+              "description": "按数组顺序显示日期滚轮列，例如 `['month', 'day']` 显示月、日。",
+              "default": "由 type 决定",
               "value": {
                 "type": "`readonly DatePickerField[]`<br>`DatePickerField: 'month' | 'year' | 'day'`",
                 "kind": "expression"
@@ -3512,7 +3564,7 @@
             },
             {
               "name": "empty-values",
-              "description": "空值识别列表，覆盖而不合并",
+              "description": "空值识别列表，覆盖而不合并。[空值规则](/zh-CN/guide/empty-values/)",
               "default": "继承/组件族默认",
               "value": {
                 "type": "`readonly unknown[]`",
@@ -3529,11 +3581,11 @@
               }
             },
             {
-              "name": "focus-color",
-              "description": "聚焦时的颜色",
-              "default": "主题缺省",
+              "name": "status",
+              "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+              "default": "undefined",
               "value": {
-                "type": "`string`",
+                "type": "`SemanticStatus`",
                 "kind": "expression"
               }
             },
@@ -3574,15 +3626,6 @@
               }
             },
             {
-              "name": "line",
-              "description": "显示外壳边框或底线",
-              "default": "true",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "loading",
               "description": "手动加载反馈，不从事件返回值推导",
               "default": "false",
@@ -3593,7 +3636,7 @@
             },
             {
               "name": "loading-mode",
-              "description": "字段加载展示模式",
+              "description": "加载指示器样式。default 显示指示器，line 在底部显示进度线。 需要禁止编辑时单独设置。",
               "default": "default",
               "value": {
                 "type": "`default | line`",
@@ -3745,18 +3788,9 @@
               }
             },
             {
-              "name": "text-color",
-              "description": "内容文字颜色",
-              "default": "主题缺省",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "time-fields",
-              "description": "滚轮列及顺序；显式列表决定可见列，不改格式或模型",
-              "default": "按格式推导",
+              "description": "开启 `show-time` 后，按数组顺序显示时间滚轮列。",
+              "default": "时、分、秒",
               "value": {
                 "type": "`readonly TimePickerField[]`<br>`TimePickerField: 'hour' | 'minute' | 'second'`",
                 "kind": "expression"
@@ -3808,11 +3842,64 @@
               }
             }
           ],
-          "events": [],
+          "events": [
+            {
+              "name": "update:modelValue",
+              "description": "提交值时请求同步 v-model。"
+            },
+            {
+              "name": "change",
+              "description": "提交值发生变化。"
+            },
+            {
+              "name": "select",
+              "description": "用户选择候选值，更新草稿。"
+            },
+            {
+              "name": "update:pickerValue",
+              "description": "导航时请求更新可见日期。"
+            },
+            {
+              "name": "picker-value-change",
+              "description": "日历视口发生变化。"
+            },
+            {
+              "name": "select-shortcut",
+              "description": "快捷项被成功选用，传入原配置项。"
+            },
+            {
+              "name": "clear",
+              "description": "用户执行清空操作。"
+            },
+            {
+              "name": "click",
+              "description": "用户点击字段触发区。"
+            },
+            {
+              "name": "focus",
+              "description": "焦点进入字段。"
+            },
+            {
+              "name": "blur",
+              "description": "焦点离开字段。"
+            },
+            {
+              "name": "update:open",
+              "description": "请求同步打开状态，供 v-model:open 使用。"
+            },
+            {
+              "name": "open-change",
+              "description": "请求展开或收起。"
+            }
+          ],
           "slots": [
             {
               "name": "selected",
               "description": "选择区域内容"
+            },
+            {
+              "name": "read",
+              "description": "自定义纯阅读内容"
             },
             {
               "name": "prefix",
@@ -3846,8 +3933,8 @@
             },
             {
               "name": "date-fields",
-              "description": "日期滚轮列及顺序；显式列表决定可见列",
-              "default": "按精度推导",
+              "description": "按数组顺序显示日期滚轮列，例如 `['month', 'day']` 显示月、日。",
+              "default": "由 type 决定",
               "value": {
                 "type": "`readonly DatePickerField[]`<br>`DatePickerField: 'month' | 'year' | 'day'`",
                 "kind": "expression"
@@ -3936,7 +4023,7 @@
             },
             {
               "name": "empty-value",
-              "description": "清空输出或同步工厂，不改变 emptyValues 识别",
+              "description": "清空后写入的值，可用函数返回。省略时写入 `[]`",
               "default": "undefined",
               "value": {
                 "type": "`(DateValue | undefined)[] | null | (() => (DateValue | undefined)[] | null | undefined)`",
@@ -4053,7 +4140,7 @@
             },
             {
               "name": "show-now-button",
-              "description": "显示此刻操作；范围能力按各端实际面板定义",
+              "description": "显示“此刻”，将当前日期或时间暂存到正在编辑的一端",
               "default": "true",
               "value": {
                 "type": "`boolean`",
@@ -4071,8 +4158,8 @@
             },
             {
               "name": "time-fields",
-              "description": "详细时间滚轮的列及顺序，日历右侧仍为单列半小时时刻",
-              "default": "按格式推导",
+              "description": "开启 `show-time` 后，按数组顺序显示起止两端的详细时间滚轮列。",
+              "default": "时、分、秒",
               "value": {
                 "type": "`readonly TimePickerField[]`<br>`TimePickerField: 'hour' | 'minute' | 'second'`",
                 "kind": "expression"
@@ -4089,7 +4176,7 @@
             },
             {
               "name": "range-grouping",
-              "description": "日期和日期时间范围分组。endpoint 按开始和结束分别编辑日期与时间。part 在同一日历依次选起止日期，在同一时间面板编辑两端。默认使用 `part`，只有 `endpoint` 显示顶部起止切换栏。",
+              "description": "日期和日期时间范围分组。endpoint 按开始和结束分别编辑日期与时间。part 在同一日历依次选起止日期，在同一时间面板编辑两端。默认使用 `part`，日历视图在 `endpoint` 模式下显示起止切换栏，双组时间滚轮上方展示起止时间，操作滚轮可选择当前端。",
               "default": "part",
               "value": {
                 "type": "`endpoint | part`",
@@ -4133,11 +4220,44 @@
               }
             }
           ],
-          "events": [],
+          "events": [
+            {
+              "name": "update:modelValue",
+              "description": "提交值时请求同步 v-model。"
+            },
+            {
+              "name": "change",
+              "description": "提交值发生变化。"
+            },
+            {
+              "name": "select",
+              "description": "用户选择候选值，更新草稿。"
+            },
+            {
+              "name": "confirm",
+              "description": "用户确认有效选择。"
+            },
+            {
+              "name": "update:pickerValue",
+              "description": "导航时请求更新可见日期。"
+            },
+            {
+              "name": "picker-value-change",
+              "description": "日历视口发生变化。"
+            },
+            {
+              "name": "select-shortcut",
+              "description": "快捷项被成功选用，传入原配置项。"
+            }
+          ],
           "slots": [
             {
               "name": "actions",
-              "description": "自定义操作面板"
+              "description": "替换面板底部按钮。确认按钮绑定 `disabled` 并调用 `confirm()`；“此刻”按钮绑定 `nowDisabled` 并调用 `selectNow()`。"
+            },
+            {
+              "name": "extra",
+              "description": "在面板和底部按钮之间添加内容"
             }
           ]
         },
@@ -4208,11 +4328,11 @@
               }
             },
             {
-              "name": "type",
-              "description": "类型图标",
+              "name": "status",
+              "description": "状态图标",
               "default": "-",
               "value": {
-                "type": "`'info' | 'success' | 'warning' | 'error'`",
+                "type": "`'info' | 'success' | 'warning' | 'danger'`",
                 "kind": "expression"
               }
             },
@@ -4607,7 +4727,20 @@
               "description": "按下 ESC"
             }
           ],
-          "slots": []
+          "slots": [
+            {
+              "name": "default",
+              "description": "内容"
+            },
+            {
+              "name": "title",
+              "description": "标题"
+            },
+            {
+              "name": "footer",
+              "description": "底部操作区"
+            }
+          ]
         },
         {
           "name": "mp-divider",
@@ -4623,7 +4756,7 @@
             },
             {
               "name": "type",
-              "description": "线型",
+              "description": "线型。双线建议搭配至少 3px 的线宽。",
               "default": "solid",
               "value": {
                 "type": "`solid` | `dashed` | `dotted` | `double`",
@@ -4650,7 +4783,7 @@
             },
             {
               "name": "inset",
-              "description": "沿线两端缩进：水平时左右，竖直时上下",
+              "description": "沿线缩进。横线按阅读方向的起点、终点取值，竖线按上、下取值。",
               "default": "—",
               "value": {
                 "type": "`DividerSize`",
@@ -4659,7 +4792,7 @@
             },
             {
               "name": "spacing",
-              "description": "线条两侧外间距：水平时上下，竖直时左右",
+              "description": "与相邻内容的外间距。横线按上、下取值，竖线按阅读方向的起点、终点取值。",
               "default": "md",
               "value": {
                 "type": "`DividerSize`",
@@ -4831,8 +4964,22 @@
               }
             }
           ],
-          "events": [],
-          "slots": []
+          "events": [
+            {
+              "name": "update:expand",
+              "description": "用户操作请求的新状态；外部更新不触发。"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "正文。"
+            },
+            {
+              "name": "tooltip-content",
+              "description": "提示内容；未提供时优先 tooltip.content，否则使用正文，不重复拼接。"
+            }
+          ]
         },
         {
           "name": "mp-empty",
@@ -5260,15 +5407,6 @@
               }
             },
             {
-              "name": "line",
-              "description": "`boolean`",
-              "default": "",
-              "value": {
-                "type": "`true`，是否显示边框或底线",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "focused",
               "description": "`boolean`",
               "default": "",
@@ -5314,38 +5452,20 @@
               }
             },
             {
+              "name": "status",
+              "description": "`SemanticStatus`",
+              "default": "",
+              "value": {
+                "type": "`undefined`。语义色彩状态；控制外框、底线、填充与聚焦光环色",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "clearable",
               "description": "`boolean`",
               "default": "",
               "value": {
                 "type": "`false`，是否允许清除",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "text-color",
-              "description": "`string`",
-              "default": "",
-              "value": {
-                "type": "逐实例自定义文字颜色；静态主题优先使用 token",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "focus-color",
-              "description": "`string`",
-              "default": "",
-              "value": {
-                "type": "逐实例自定义聚焦颜色；静态主题优先使用 token",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "blur-color",
-              "description": "`string`",
-              "default": "",
-              "value": {
-                "type": "逐实例自定义未聚焦颜色；静态主题优先使用 token",
                 "kind": "expression"
               }
             },
@@ -5359,8 +5479,38 @@
               }
             }
           ],
-          "events": [],
-          "slots": []
+          "events": [
+            {
+              "name": "clear",
+              "description": "请求清空字段值。"
+            },
+            {
+              "name": "mousedown",
+              "description": "按下鼠标时触发，用于管理焦点。"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "输入控件、标签或展示内容。"
+            },
+            {
+              "name": "prefix",
+              "description": "字段前缀。"
+            },
+            {
+              "name": "suffix",
+              "description": "字段后缀。"
+            },
+            {
+              "name": "clear-icon",
+              "description": "自定义按钮调用 `clear(event?)` 清空字段。"
+            },
+            {
+              "name": "loading-icon",
+              "description": "替换默认加载模式下的图标。"
+            }
+          ]
         },
         {
           "name": "mp-floating-panel",
@@ -5494,7 +5644,7 @@
               "description": "标签对齐",
               "default": "'end'",
               "value": {
-                "type": "'start' | 'end' | 'left' | 'right'",
+                "type": "'start' | 'end'",
                 "kind": "expression"
               }
             },
@@ -5503,7 +5653,7 @@
               "description": "内容对齐，统一控制 direct 字段、弹出入口及 readPretty；与 label-align 独立",
               "default": "'start'",
               "value": {
-                "type": "`'start' | 'end' | 'left' | 'center' | 'right'`",
+                "type": "`'start' | 'center' | 'end'`",
                 "kind": "expression"
               }
             },
@@ -5639,6 +5789,24 @@
               "default": "0",
               "value": {
                 "type": "number | string",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "empty-values",
+              "description": "后代字段用于展示和必填校验的空值列表，可由 FormItem 或字段覆盖。 [空值规则](/zh-CN/guide/empty-values/)",
+              "default": "继承",
+              "value": {
+                "type": "`readonly unknown[]`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "empty-text",
+              "description": "纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。",
+              "default": "'-'",
+              "value": {
+                "type": "`string`",
                 "kind": "expression"
               }
             }
@@ -6413,15 +6581,6 @@
               }
             },
             {
-              "name": "line",
-              "description": "是否显示边框或底线",
-              "default": "true",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "max-length",
               "description": "有限非负长度或 `{ length, errorOnly? }`；0 不限；非法值提示并回退不限",
               "default": "0",
@@ -6485,6 +6644,15 @@
               }
             },
             {
+              "name": "status",
+              "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+              "default": "undefined",
+              "value": {
+                "type": "`SemanticStatus`",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "clearable",
               "description": "是否可清除；有值且可编辑时清除图标常驻显示",
               "default": "false",
@@ -6523,33 +6691,6 @@
             {
               "name": "aria-label",
               "description": "输入框无障碍标签",
-              "default": "-",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "text-color",
-              "description": "文字颜色",
-              "default": "-",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "focus-color",
-              "description": "聚焦颜色",
-              "default": "-",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "blur-color",
-              "description": "失焦颜色",
               "default": "-",
               "value": {
                 "type": "`string`",
@@ -6621,10 +6762,28 @@
             },
             {
               "name": "loading-mode",
-              "description": "加载呈现布局",
+              "description": "加载指示器样式。default 显示指示器，line 在底部显示进度线。 需要禁止编辑时单独设置。",
               "default": "default",
               "value": {
                 "type": "`default / line`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "empty-values",
+              "description": "判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/zh-CN/guide/empty-values/)",
+              "default": "继承",
+              "value": {
+                "type": "`readonly unknown[]`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "empty-text",
+              "description": "纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。",
+              "default": "'-'",
+              "value": {
+                "type": "`string`",
                 "kind": "expression"
               }
             }
@@ -6820,6 +6979,15 @@
               }
             },
             {
+              "name": "status",
+              "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+              "default": "undefined",
+              "value": {
+                "type": "`SemanticStatus`",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "max",
               "description": "最大提交边界，允许正无穷",
               "default": "Infinity",
@@ -6938,7 +7106,7 @@
             },
             {
               "name": "empty-values",
-              "description": "空值识别集合，显式配置完整替换继承值",
+              "description": "空值识别集合，显式配置完整替换继承值。[空值规则](/zh-CN/guide/empty-values/)",
               "default": "继承组件族策略",
               "value": {
                 "type": "`readonly unknown[]`",
@@ -7001,7 +7169,7 @@
             },
             {
               "name": "loading-mode",
-              "description": "加载呈现布局",
+              "description": "加载指示器样式。default 显示指示器，line 在底部显示进度线。 需要禁止编辑时单独设置。",
               "default": "default",
               "value": {
                 "type": "`default / line`",
@@ -7202,6 +7370,15 @@
               }
             },
             {
+              "name": "status",
+              "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+              "default": "undefined",
+              "value": {
+                "type": "`SemanticStatus`",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "readonly",
               "description": "是否为只读模式",
               "default": "-",
@@ -7297,6 +7474,105 @@
               "default": "false",
               "value": {
                 "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "loading",
+              "description": "业务控制的加载状态，不禁止输入",
+              "default": "false",
+              "value": {
+                "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "loading-mode",
+              "description": "共享字段反馈形态，不是 Loading 动画类型",
+              "default": "'default'",
+              "value": {
+                "type": "`'default' | 'line'`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "empty-value",
+              "description": "清空输出；多值默认 []，单值默认 null",
+              "default": "[]",
+              "value": {
+                "type": "`InputTagValue | (() => InputTagValue)`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "empty-values",
+              "description": "空值识别策略，字段优先于 FormItem 和 Form。[空值规则](/zh-CN/guide/empty-values/)",
+              "default": "-",
+              "value": {
+                "type": "`readonly unknown[]`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "empty-text",
+              "description": "阅读空文案，显式空字符串有效",
+              "default": "'-'",
+              "value": {
+                "type": "`string`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "edit-mode",
+              "description": "编辑模式；字段优先于 FormItem 和 Form",
+              "default": "'direct'",
+              "value": {
+                "type": "`'direct' | 'popup'`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "read-pretty",
+              "description": "独立阅读状态，显式 false 覆盖父级",
+              "default": "false",
+              "value": {
+                "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "before-commit",
+              "description": "延迟编辑保存前守卫；返回布尔值、Promise 或通过 done 完成",
+              "default": "-",
+              "value": {
+                "type": "`(payload: { value: unknown; previousValue: unknown }, done: (allow?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => void | boolean | Promise<void | boolean>`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "open",
+              "description": "受控编辑层开关，不是内部原生输入焦点",
+              "default": "-",
+              "value": {
+                "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "default-open",
+              "description": "非受控编辑层初始开关",
+              "default": "false",
+              "value": {
+                "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "popup-container",
+              "description": "编辑层挂载容器",
+              "default": "-",
+              "value": {
+                "type": "`string | HTMLElement | false`",
                 "kind": "expression"
               }
             }
@@ -7575,8 +7851,34 @@
               }
             }
           ],
-          "events": [],
-          "slots": []
+          "events": [
+            {
+              "name": "scroll",
+              "description": "真实滚动事件，一次滚动通知一次。"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "列表正文，优先于 data。"
+            },
+            {
+              "name": "item",
+              "description": "渲染一条数据。"
+            },
+            {
+              "name": "header",
+              "description": "列表页头。"
+            },
+            {
+              "name": "footer",
+              "description": "列表页脚。"
+            },
+            {
+              "name": "empty",
+              "description": "没有默认插槽、没有数据且未加载时展示。"
+            }
+          ]
         },
         {
           "name": "mp-loading",
@@ -7795,7 +8097,7 @@
             },
             {
               "name": "options",
-              "description": "候选数组或显式加载函数，支持嵌套分组",
+              "description": "候选数组或显式加载函数，支持嵌套分组。分组标题不可选，禁用项无法提交；没有可用项时菜单关闭。",
               "default": "undefined",
               "value": {
                 "type": "readonly (string | number | SelectOptionData | SelectOptionGroup)[] | ((query: string, context: { signal: AbortSignal }) => Array | `Promise<Array>`)",
@@ -7831,7 +8133,7 @@
             },
             {
               "name": "prefix",
-              "description": "触发前缀；支持多字符和多个前缀",
+              "description": "触发前缀；支持多字符和多个前缀。选择后只替换光标前匹配的前缀和关键词，保留光标后的文本。",
               "default": "'@'",
               "value": {
                 "type": "string | string[]",
@@ -7849,7 +8151,7 @@
             },
             {
               "name": "type",
-              "description": "输入形态",
+              "description": "输入形态。input 使用 combobox，textarea 保留多行 textbox。两者通过 aria-autocomplete、aria-controls 和 aria-activedescendant 关联候选列表与活动项。关闭列表或进入只读态会解除活动关联，方向键移动候选时焦点保留在输入框。",
               "default": "input",
               "value": {
                 "type": "input | textarea",
@@ -7857,9 +8159,54 @@
               }
             },
             {
+              "name": "placeholder",
+              "description": "提示文字",
+              "default": "undefined",
+              "value": {
+                "type": "string",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "size",
+              "description": "尺寸；未设置时继承 FormItem / Form",
+              "default": "'md'",
+              "value": {
+                "type": "`'xs' | 'sm' | 'md' | 'lg' | 'xl'`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "variant",
+              "description": "外观变体；未设置时继承 InputGroup，缺省为 `'outline'`",
+              "default": "'outline'",
+              "value": {
+                "type": "`'filled' | 'outline' | 'standard'`",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "disabled",
               "description": "未设置时继承 Form，显式 false 覆盖",
               "default": "undefined",
+              "value": {
+                "type": "boolean",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "status",
+              "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+              "default": "undefined",
+              "value": {
+                "type": "`SemanticStatus`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "error",
+              "description": "是否为错误状态；未设置时继承 FormItem",
+              "default": "false",
               "value": {
                 "type": "boolean",
                 "kind": "expression"
@@ -7885,7 +8232,7 @@
             },
             {
               "name": "loading",
-              "description": "手动等待反馈，不隐式禁用文本编辑",
+              "description": "手动等待反馈，不隐式禁用文本编辑。与候选请求的加载状态合并，等待期间输入框设置 aria-busy，仍可编辑。",
               "default": "false",
               "value": {
                 "type": "boolean",
@@ -7894,7 +8241,7 @@
             },
             {
               "name": "edit-mode",
-              "description": "编辑模式，继承 FormItem 和 Form",
+              "description": "编辑模式，继承 FormItem 和 Form。延迟编辑时 Enter 或 F2 打开编辑器；确认提交，Escape 或取消丢弃草稿。",
               "default": "'direct'",
               "value": {
                 "type": "`'direct' | 'popup'`",
@@ -7921,7 +8268,7 @@
             },
             {
               "name": "empty-values",
-              "description": "空值识别策略，字段优先于 FormItem 和 Form",
+              "description": "空值识别策略，字段优先于 FormItem 和 Form。[空值规则](/zh-CN/guide/empty-values/)",
               "default": "-",
               "value": {
                 "type": "`readonly unknown[]`",
@@ -7985,7 +8332,7 @@
             },
             {
               "name": "search",
-              "description": "query: string, prefix: string"
+              "description": "query: string, prefix: string。监听器返回 Promise 不会触发加载状态。"
             },
             {
               "name": "select",
@@ -8011,7 +8358,7 @@
           "slots": [
             {
               "name": "option",
-              "description": "两种输入形态的候选内容；data: SelectOptionInfo，含 key、raw、value、label"
+              "description": "两种输入形态的候选内容；data: SelectOptionInfo，含 key、raw、value、label。支持值为 0 或空字符串的候选。"
             },
             {
               "name": "read",
@@ -8325,8 +8672,42 @@
         {
           "name": "mp-message",
           "attributes": [],
-          "events": [],
-          "slots": []
+          "events": [
+            {
+              "name": "update:open",
+              "description": "消息请求关闭，传入 false。"
+            },
+            {
+              "name": "open",
+              "description": "开始进入。"
+            },
+            {
+              "name": "opened",
+              "description": "进入动画结束。"
+            },
+            {
+              "name": "close",
+              "description": "开始离开。"
+            },
+            {
+              "name": "closed",
+              "description": "离开动画结束。"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "消息正文。"
+            },
+            {
+              "name": "icon",
+              "description": "消息图标。"
+            },
+            {
+              "name": "action",
+              "description": "消息操作。"
+            }
+          ]
         },
         {
           "name": "mp-nav-menu",
@@ -8456,20 +8837,29 @@
               }
             },
             {
-              "name": "type",
-              "description": "类型",
-              "default": "warning",
+              "name": "status",
+              "description": "语义状态",
+              "default": "'warning'",
               "value": {
-                "type": "`info | success | warning | danger`",
+                "type": "`'info' | 'success' | 'warning' | 'danger'`",
                 "kind": "expression"
               }
             },
             {
-              "name": "mode",
-              "description": "`closeable` 时显示关闭按钮",
-              "default": "-",
+              "name": "variant",
+              "description": "视觉变体",
+              "default": "'tonal'",
               "value": {
-                "type": "`closeable`",
+                "type": "`'default' | 'standard' | 'text' | 'outline' | 'tonal'`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "closable",
+              "description": "是否显示关闭按钮",
+              "default": "false",
+              "value": {
+                "type": "`boolean`",
                 "kind": "expression"
               }
             },
@@ -9438,6 +9828,24 @@
               }
             },
             {
+              "name": "size",
+              "description": "`'xs' | 'sm' | 'md' | 'lg' | 'xl'`",
+              "default": "控件尺寸；未设置时继承 FormItem / Form。",
+              "value": {
+                "type": "`'md'`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "variant",
+              "description": "`'filled' | 'outline' | 'standard'`",
+              "default": "外观变体；未设置时继承 InputGroup。",
+              "value": {
+                "type": "`'outline'`",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "name",
               "description": "string",
               "default": "传给内部 Select 的表单名称。",
@@ -9537,6 +9945,24 @@
               }
             },
             {
+              "name": "status",
+              "description": "`SemanticStatus`",
+              "default": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+              "value": {
+                "type": "undefined",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "error",
+              "description": "boolean",
+              "default": "是否为错误状态；未设置时继承 FormItem",
+              "value": {
+                "type": "false",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "readonly",
               "description": "boolean",
               "default": "省略时继承表单；保留回显读取，禁止编辑。",
@@ -9610,7 +10036,7 @@
             },
             {
               "name": "empty-values",
-              "description": "readonly unknown[]",
+              "description": "readonly unknown[]。[空值规则](/zh-CN/guide/empty-values/)",
               "default": "空值识别策略；字段、FormItem、Form 逐级继承。",
               "value": {
                 "type": "undefined",
@@ -10151,31 +10577,31 @@
           "events": [
             {
               "name": "update:open",
-              "description": "请求修改受控打开状态"
+              "description": "请求同步打开状态，供 v-model:open 使用。"
             },
             {
               "name": "open-change",
-              "description": "请求修改打开状态"
+              "description": "请求展开或收起。"
             },
             {
               "name": "open",
-              "description": "开始打开"
+              "description": "开始进入。"
             },
             {
               "name": "opened",
-              "description": "入场动画完成"
+              "description": "进入动画结束。"
             },
             {
               "name": "close",
-              "description": "开始关闭"
+              "description": "开始离开。"
             },
             {
               "name": "closed",
-              "description": "离场动画完成"
+              "description": "离开动画结束。"
             },
             {
               "name": "click-outside",
-              "description": "点击浮层外部"
+              "description": "最上层浮层收到外部点击。"
             }
           ],
           "slots": [
@@ -10880,10 +11306,28 @@
             },
             {
               "name": "variant",
-              "description": "单选的类型",
-              "default": "'radio'",
+              "description": "单选外观变体",
+              "default": "'default'",
               "value": {
-                "type": "`'radio'|'button'`",
+                "type": "`'default'|'capsule'|'enclosed'|'outline'`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "size",
+              "description": "分段控件尺寸；未设置时继承分组或表单",
+              "default": "undefined",
+              "value": {
+                "type": "`'xs' | 'sm' | 'md' | 'lg' | 'xl'`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "status",
+              "description": "语义色彩状态；未设置时继承分组，省略保持默认外观",
+              "default": "undefined",
+              "value": {
+                "type": "`SemanticStatus`",
                 "kind": "expression"
               }
             },
@@ -10952,7 +11396,7 @@
             },
             {
               "name": "empty-values",
-              "description": "空值识别策略，字段优先于 FormItem 和 Form",
+              "description": "空值识别策略，字段优先于 FormItem 和 Form。[空值规则](/zh-CN/guide/empty-values/)",
               "default": "-",
               "value": {
                 "type": "`readonly unknown[]`",
@@ -11024,7 +11468,7 @@
             },
             {
               "name": "icon-size",
-              "description": "正长度；非法值诊断并回退主题",
+              "description": "正长度；非法值诊断并回退主题 数值按 px，可用正小数。",
               "default": "undefined",
               "value": {
                 "type": "number | string",
@@ -11060,7 +11504,7 @@
             },
             {
               "name": "uninject-group-context",
-              "description": "挂载时决定是否脱离分组，仍参与 Form",
+              "description": "挂载时决定是否脱离分组，仍参与 Form 此设置在挂载时生效；运行中切换需重新挂载。",
               "default": "false",
               "value": {
                 "type": "boolean",
@@ -11101,7 +11545,7 @@
           "slots": [
             {
               "name": "radio",
-              "description": "自定义单选框"
+              "description": "自定义单选框 替换圆形图标，保留原生输入框。按钮外观使用 default 插槽。"
             },
             {
               "name": "read",
@@ -11170,6 +11614,15 @@
               }
             },
             {
+              "name": "empty-value",
+              "description": "清空时写入的值，省略时返回 0",
+              "default": "undefined",
+              "value": {
+                "type": "`number | null | (() => number | null)`",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "grading",
               "description": "固定五级表情评分，优先于插槽和图标",
               "default": "false",
@@ -11184,6 +11637,15 @@
               "default": "undefined",
               "value": {
                 "type": "boolean",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "status",
+              "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+              "default": "undefined",
+              "value": {
+                "type": "`SemanticStatus`",
                 "kind": "expression"
               }
             },
@@ -11283,6 +11745,24 @@
               "default": "true",
               "value": {
                 "type": "boolean",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "empty-values",
+              "description": "判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/zh-CN/guide/empty-values/)",
+              "default": "继承",
+              "value": {
+                "type": "`readonly unknown[]`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "empty-text",
+              "description": "纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。",
+              "default": "'-'",
+              "value": {
+                "type": "`string`",
                 "kind": "expression"
               }
             }
@@ -11443,7 +11923,7 @@
           "events": [
             {
               "name": "click",
-              "description": "原生 MouseEvent，每次点击一次"
+              "description": "点击根元素时触发。"
             }
           ],
           "slots": [
@@ -11690,10 +12170,10 @@
             },
             {
               "name": "shape",
-              "description": "内层搜索框形状，可选 `round` `square`",
-              "default": "round",
+              "description": "内层搜索框形状；`default` 跟随主题 `--mp-search-field-radius`，可显式指定 `rounded` 或 `pill`",
+              "default": "'default'",
               "value": {
-                "type": "string",
+                "type": "`'default' | 'rounded' | 'pill'`",
                 "kind": "expression"
               }
             },
@@ -11780,7 +12260,7 @@
             },
             {
               "name": "loading-mode",
-              "description": "编辑态加载布局：默认指示器或底部加载线；阅读态使用统一等待指示",
+              "description": "加载指示器样式。default 显示指示器，line 在底部显示进度线。 默认模式保留本组件已有的加载展示。加载状态本身不隐式设置 disabled 或 readonly。",
               "default": "default",
               "value": {
                 "type": "`default / line`",
@@ -11824,33 +12304,6 @@
               }
             },
             {
-              "name": "text-color",
-              "description": "关键词文字颜色",
-              "default": "undefined",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "focus-color",
-              "description": "聚焦提示和支持的边框颜色",
-              "default": "undefined",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "blur-color",
-              "description": "未聚焦提示颜色",
-              "default": "undefined",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "error",
               "description": "错误状态；继承 FormItem",
               "default": "undefined",
@@ -11860,11 +12313,38 @@
               }
             },
             {
+              "name": "status",
+              "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+              "default": "undefined",
+              "value": {
+                "type": "`SemanticStatus`",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "empty-value",
               "description": "清空输出；省略为空字符串，支持 null 或工厂",
               "default": "undefined",
               "value": {
                 "type": "`string | null | (() => string | null)`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "empty-values",
+              "description": "判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/zh-CN/guide/empty-values/)",
+              "default": "继承",
+              "value": {
+                "type": "`readonly unknown[]`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "empty-text",
+              "description": "纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。",
+              "default": "'-'",
+              "value": {
+                "type": "`string`",
                 "kind": "expression"
               }
             }
@@ -12181,6 +12661,15 @@
               }
             },
             {
+              "name": "status",
+              "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+              "default": "undefined",
+              "value": {
+                "type": "`SemanticStatus`",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "placeholder",
               "description": "占位文本",
               "default": "—",
@@ -12199,42 +12688,6 @@
               }
             },
             {
-              "name": "line",
-              "description": "是否显示 standard 变体的下划线",
-              "default": "true",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "text-color",
-              "description": "逐实例自定义文字颜色；静态主题优先使用 token",
-              "default": "—",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "focus-color",
-              "description": "逐实例自定义聚焦颜色；静态主题优先使用 token",
-              "default": "—",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "blur-color",
-              "description": "逐实例自定义未聚焦颜色；静态主题优先使用 token",
-              "default": "—",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "loading",
               "description": "加载时暂停选择、清空、标签移除与确认；保留已有值，搜索和关闭仍可用。",
               "default": "false",
@@ -12245,7 +12698,7 @@
             },
             {
               "name": "loading-mode",
-              "description": "加载布局：默认指示器或底部加载线",
+              "description": "加载指示器样式。default 显示指示器，line 在底部显示进度线。 Select 原有 loading 语义仍会暂停选择和确认，允许搜索。",
               "default": "default",
               "value": {
                 "type": "`default / line`",
@@ -12512,82 +12965,152 @@
                 "type": "`BeforeFieldCommit`",
                 "kind": "expression"
               }
+            },
+            {
+              "name": "empty-values",
+              "description": "判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/zh-CN/guide/empty-values/)",
+              "default": "继承",
+              "value": {
+                "type": "`readonly unknown[]`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "empty-text",
+              "description": "纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。",
+              "default": "'-'",
+              "value": {
+                "type": "`string`",
+                "kind": "expression"
+              }
             }
           ],
           "events": [
             {
               "name": "update:model-value",
-              "description": "更新绑定值"
+              "description": "请求更新绑定值。"
             },
             {
               "name": "change",
-              "description": "提交选择"
+              "description": "提交选中值时触发。编辑草稿时不触发。"
             },
             {
               "name": "update:open",
-              "description": "请求展开状态"
+              "description": "请求更新展开状态。"
             },
             {
               "name": "open-change",
-              "description": "展开状态改变"
+              "description": "通知展开状态变化。"
             },
             {
               "name": "update:input-value",
-              "description": "更新搜索文本"
+              "description": "请求更新搜索文本。"
             },
             {
               "name": "input-value-change",
-              "description": "搜索文本改变"
+              "description": "搜索文本变化时触发。"
             },
             {
               "name": "search",
-              "description": "搜索通知"
+              "description": "用户搜索时触发。"
             },
             {
               "name": "focus",
-              "description": "字段获得焦点"
+              "description": "字段获得焦点。"
             },
             {
               "name": "blur",
-              "description": "字段失去焦点"
+              "description": "字段失去焦点。"
             },
             {
               "name": "keydown",
-              "description": "字段或编辑器搜索按键；`preventDefault()` 阻止内部键盘处理"
+              "description": "按键时触发，可调用 `preventDefault()` 阻止内置键盘操作。"
             },
             {
               "name": "clear",
-              "description": "清空选择"
+              "description": "用户清空选择时触发。"
+            },
+            {
+              "name": "load-error",
+              "description": "加载选项失败。"
             },
             {
               "name": "remove",
-              "description": "移除已选项"
+              "description": "移除已选项。"
             },
             {
               "name": "exceed-limit",
-              "description": "超过多选上限"
+              "description": "本次选择将超过多选上限。"
             },
             {
               "name": "dropdown-scroll",
-              "description": "菜单滚动"
+              "description": "菜单滚动。"
             },
             {
               "name": "dropdown-reach-bottom",
-              "description": "菜单滚到底部"
+              "description": "菜单滚动到底部。"
             }
           ],
           "slots": [
             {
               "name": "default",
-              "description": "自定义选项内容"
+              "description": "放置 Option 或 Optgroup 子组件。"
             },
             {
-              "name": "icon",
-              "description": "选项图标"
+              "name": "header",
+              "description": "菜单页头。"
+            },
+            {
+              "name": "footer",
+              "description": "菜单页脚。"
+            },
+            {
+              "name": "trigger",
+              "description": "自定义触发器。"
+            },
+            {
+              "name": "option",
+              "description": "自定义候选项内容。"
+            },
+            {
+              "name": "label",
+              "description": "自定义单个已选标签。"
+            },
+            {
+              "name": "selected",
+              "description": "替换整个已选区域。"
+            },
+            {
+              "name": "prefix",
+              "description": "字段前缀。"
             },
             {
               "name": "suffix",
-              "description": "选项后缀"
+              "description": "字段后缀。"
+            },
+            {
+              "name": "clear-icon",
+              "description": "清空按钮。调用 `clear(event?)` 清空选择。"
+            },
+            {
+              "name": "arrow-icon",
+              "description": "下拉箭头。"
+            },
+            {
+              "name": "loading-icon",
+              "description": "加载图标。"
+            },
+            {
+              "name": "search-icon",
+              "description": "搜索图标。"
+            },
+            {
+              "name": "empty",
+              "description": "无候选项时的内容。"
+            },
+            {
+              "name": "read",
+              "description": "纯阅读模式的内容。"
             }
           ]
         },
@@ -12600,6 +13123,15 @@
               "default": "currentColor",
               "value": {
                 "type": "string",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "status",
+              "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+              "default": "undefined",
+              "value": {
+                "type": "`SemanticStatus`",
                 "kind": "expression"
               }
             },
@@ -12856,6 +13388,15 @@
               }
             },
             {
+              "name": "status",
+              "description": "`SemanticStatus`",
+              "default": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+              "value": {
+                "type": "undefined",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "marks",
               "description": "Record<number, string>",
               "default": "范围内位置的文字标记。",
@@ -13046,7 +13587,7 @@
             },
             {
               "name": "empty-values",
-              "description": "readonly unknown[]",
+              "description": "readonly unknown[]。[空值规则](/zh-CN/guide/empty-values/)",
               "default": "空值识别策略，按字段、FormItem、Form 继承。",
               "value": {
                 "type": "undefined",
@@ -13081,14 +13622,23 @@
               "description": "`SliderValue`"
             }
           ],
-          "slots": []
+          "slots": [
+            {
+              "name": "button",
+              "description": "自定义滑块内容，保留键盘、ARIA 和提示。"
+            },
+            {
+              "name": "read",
+              "description": "阅读内容。value 为原始值，text 为格式化文字。"
+            }
+          ]
         },
         {
           "name": "mp-space",
           "attributes": [
             {
               "name": "direction",
-              "description": "子元素的行列排列顺序，默认 row；column 表示按列排列，不使用 horizontal/vertical",
+              "description": "子项按行或列排列",
               "default": "row",
               "value": {
                 "type": "string",
@@ -13115,7 +13665,7 @@
             },
             {
               "name": "size",
-              "description": "间距，可选值为 `xs` `sm` `md` `lg` `xl` 或 `[行间距, 列间距]` (支持长度单位)",
+              "description": "间距预设、长度或 `[行距, 列距]`。数字按 px 计算；数组中的值为长度。",
               "default": "md",
               "value": {
                 "type": "string | number | [string | number, string | number]",
@@ -13124,7 +13674,7 @@
             },
             {
               "name": "wrap",
-              "description": "是否超出换行",
+              "description": "空间不足时换行",
               "default": "false",
               "value": {
                 "type": "boolean",
@@ -13133,7 +13683,7 @@
             },
             {
               "name": "block",
-              "description": "是否撑满父容器宽度",
+              "description": "撑满可用宽度。设为 false 时使用行内布局。",
               "default": "true",
               "value": {
                 "type": "boolean",
@@ -13772,7 +14322,7 @@
             },
             {
               "name": "empty-values",
-              "description": "空值识别列表；完整覆盖继承配置",
+              "description": "空值识别列表；完整覆盖继承配置。[空值规则](/zh-CN/guide/empty-values/)",
               "default": "继承字段空值策略",
               "value": {
                 "type": "readonly unknown[]",
@@ -13862,16 +14412,25 @@
             },
             {
               "name": "variant",
-              "description": "造型",
-              "default": "circle",
+              "description": "视觉变体",
+              "default": "'default'",
               "value": {
-                "type": "circle / round / line / tonal",
+                "type": "`'default' | 'outline' | 'tonal' | 'line'`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "shape",
+              "description": "几何形状；默认跟随主题 `--mp-switch-border-radius`",
+              "default": "'default'",
+              "value": {
+                "type": "`'default' | 'rounded' | 'pill'`",
                 "kind": "expression"
               }
             },
             {
               "name": "size",
-              "description": "尺寸档位；省略时见跨端说明",
+              "description": "开关尺寸。Cedar 继承表单或全局尺寸（xs/sm 使用 sm，lg/xl 使用 lg），Maple 使用 md。",
               "default": "undefined",
               "value": {
                 "type": "sm / md / lg",
@@ -13879,8 +14438,17 @@
               }
             },
             {
+              "name": "status",
+              "description": "选中态语义色彩状态；省略保持默认外观",
+              "default": "undefined",
+              "value": {
+                "type": "SemanticStatus",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "disabled",
-              "description": "禁用；表单禁用也阻止交互",
+              "description": "禁用；表单禁用也阻止交互 优先取本字段，其次 FormItem、Form；显式 false 可覆盖继承值。",
               "default": "undefined",
               "value": {
                 "type": "boolean",
@@ -13889,7 +14457,7 @@
             },
             {
               "name": "readonly",
-              "description": "只读；仍可聚焦与通知 click，不切换",
+              "description": "只读；仍可聚焦与通知 click，不切换 优先取本字段，其次 FormItem、Form；显式 false 可覆盖继承值。",
               "default": "undefined",
               "value": {
                 "type": "boolean",
@@ -14995,28 +15563,28 @@
             },
             {
               "name": "variant",
-              "description": "变体，可选 `default`（实心） / `outline`（描边）",
-              "default": "default",
+              "description": "变体（SurfaceVariant）",
+              "default": "'tonal'",
               "value": {
-                "type": "string",
+                "type": "`'default' | 'standard' | 'text' | 'outline' | 'tonal'`",
                 "kind": "expression"
               }
             },
             {
               "name": "size",
               "description": "尺寸，可选值 `xs` `sm` `md` `lg` `xl`",
-              "default": "md",
+              "default": "'md'",
               "value": {
-                "type": "string",
+                "type": "`'xs' | 'sm' | 'md' | 'lg' | 'xl'`",
                 "kind": "expression"
               }
             },
             {
-              "name": "round",
-              "description": "是否为圆角胶囊形",
-              "default": "false",
+              "name": "shape",
+              "description": "几何形状；默认跟随主题 `--mp-tag-border-radius`",
+              "default": "'default'",
               "value": {
-                "type": "boolean",
+                "type": "`'default' | 'rounded' | 'pill'`",
                 "kind": "expression"
               }
             },
@@ -15247,6 +15815,15 @@
               }
             },
             {
+              "name": "status",
+              "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+              "default": "undefined",
+              "value": {
+                "type": "`SemanticStatus`",
+                "kind": "expression"
+              }
+            },
+            {
               "name": "max-length",
               "description": "有限非负长度或 `{ length, errorOnly? }`；0 不限；非法值提示并回退不限",
               "default": "0",
@@ -15328,42 +15905,6 @@
               }
             },
             {
-              "name": "line",
-              "description": "是否显示边框或底线",
-              "default": "true",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "text-color",
-              "description": "文字颜色",
-              "default": "-",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "focus-color",
-              "description": "聚焦颜色",
-              "default": "-",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "blur-color",
-              "description": "失焦颜色",
-              "default": "-",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "rows",
               "description": "原生正整数行数，支持数字字符串；非法值提示并恢复原生默认行数，实际高度仍受主题约束",
               "default": "原生默认 2",
@@ -15410,7 +15951,7 @@
             },
             {
               "name": "empty-values",
-              "description": "空值识别集合；显式配置完整覆盖继承值",
+              "description": "空值识别集合；显式配置完整覆盖继承值。[空值规则](/zh-CN/guide/empty-values/)",
               "default": "继承组件族策略",
               "value": {
                 "type": "`readonly unknown[]`",
@@ -15473,7 +16014,7 @@
             },
             {
               "name": "loading-mode",
-              "description": "加载呈现布局",
+              "description": "加载指示器样式。default 显示指示器，line 在底部显示进度线。 需要禁止编辑时单独设置。",
               "default": "default",
               "value": {
                 "type": "`default / line`",
@@ -15591,15 +16132,6 @@
               }
             },
             {
-              "name": "blur-color",
-              "description": "失焦时的颜色",
-              "default": "主题缺省",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "clearable",
               "description": "允许清除；不会绕过禁用、只读或等待状态",
               "default": "false",
@@ -15700,7 +16232,7 @@
             },
             {
               "name": "empty-values",
-              "description": "空值识别列表，覆盖而不合并",
+              "description": "空值识别列表，覆盖而不合并。[空值规则](/zh-CN/guide/empty-values/)",
               "default": "继承/组件族默认",
               "value": {
                 "type": "`readonly unknown[]`",
@@ -15717,11 +16249,11 @@
               }
             },
             {
-              "name": "focus-color",
-              "description": "聚焦时的颜色",
-              "default": "主题缺省",
+              "name": "status",
+              "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+              "default": "undefined",
               "value": {
-                "type": "`string`",
+                "type": "`SemanticStatus`",
                 "kind": "expression"
               }
             },
@@ -15762,15 +16294,6 @@
               }
             },
             {
-              "name": "line",
-              "description": "显示外壳边框或底线",
-              "default": "true",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "loading",
               "description": "手动加载反馈，不从事件返回值推导",
               "default": "false",
@@ -15781,7 +16304,7 @@
             },
             {
               "name": "loading-mode",
-              "description": "字段加载展示模式",
+              "description": "加载指示器样式。default 显示指示器，line 在底部显示进度线。 需要禁止编辑时单独设置。",
               "default": "default",
               "value": {
                 "type": "`default | line`",
@@ -15915,15 +16438,6 @@
               }
             },
             {
-              "name": "text-color",
-              "description": "内容文字颜色",
-              "default": "主题缺省",
-              "value": {
-                "type": "`string`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "time-fields",
               "description": "滚轮列及顺序；显式列表决定可见列，不改格式或模型",
               "default": "按格式推导",
@@ -15960,11 +16474,52 @@
               }
             }
           ],
-          "events": [],
+          "events": [
+            {
+              "name": "update:modelValue",
+              "description": "提交值时请求同步 v-model。"
+            },
+            {
+              "name": "change",
+              "description": "提交值发生变化。"
+            },
+            {
+              "name": "select",
+              "description": "用户选择候选值，更新草稿。"
+            },
+            {
+              "name": "clear",
+              "description": "用户执行清空操作。"
+            },
+            {
+              "name": "click",
+              "description": "用户点击字段触发区。"
+            },
+            {
+              "name": "focus",
+              "description": "焦点进入字段。"
+            },
+            {
+              "name": "blur",
+              "description": "焦点离开字段。"
+            },
+            {
+              "name": "update:open",
+              "description": "请求同步打开状态，供 v-model:open 使用。"
+            },
+            {
+              "name": "open-change",
+              "description": "请求展开或收起。"
+            }
+          ],
           "slots": [
             {
               "name": "actions",
-              "description": "替换面板操作栏"
+              "description": "自定义操作区。value 是草稿值，可根据 canConfirm 禁用确认按钮。"
+            },
+            {
+              "name": "extra",
+              "description": "面板的附加内容。"
             }
           ]
         },
@@ -15986,15 +16541,6 @@
               "default": "undefined",
               "value": {
                 "type": "`BeforeFieldCommit`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "blur-color",
-              "description": "失焦时的颜色",
-              "default": "主题缺省",
-              "value": {
-                "type": "`string`",
                 "kind": "expression"
               }
             },
@@ -16099,7 +16645,7 @@
             },
             {
               "name": "empty-values",
-              "description": "空值识别列表，覆盖而不合并",
+              "description": "空值识别列表，覆盖而不合并。[空值规则](/zh-CN/guide/empty-values/)",
               "default": "继承/组件族默认",
               "value": {
                 "type": "`readonly unknown[]`",
@@ -16116,11 +16662,11 @@
               }
             },
             {
-              "name": "focus-color",
-              "description": "聚焦时的颜色",
-              "default": "主题缺省",
+              "name": "status",
+              "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+              "default": "undefined",
               "value": {
-                "type": "`string`",
+                "type": "`SemanticStatus`",
                 "kind": "expression"
               }
             },
@@ -16159,13 +16705,261 @@
                 "type": "`boolean`",
                 "kind": "expression"
               }
+            },
+            {
+              "name": "loading",
+              "description": "手动加载反馈，不从事件返回值推导",
+              "default": "false",
+              "value": {
+                "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "loading-mode",
+              "description": "加载指示器样式。default 显示指示器，line 在底部显示进度线。 需要禁止编辑时单独设置。",
+              "default": "default",
+              "value": {
+                "type": "`default | line`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "max",
+              "description": "最大可选钟点，HH:mm 或 HH:mm:ss，包含端点",
+              "default": "undefined",
+              "value": {
+                "type": "`string`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "min",
+              "description": "最小可选钟点，HH:mm 或 HH:mm:ss，包含端点",
+              "default": "undefined",
+              "value": {
+                "type": "`string`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "model-value",
+              "description": "外部值；数值和 Date 保留原值，正常提交输出格式化字符串",
+              "default": "undefined",
+              "value": {
+                "type": "`TimeRangeModelValue`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "open",
+              "description": "受控编辑层开关",
+              "default": "undefined",
+              "value": {
+                "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "open-trigger-target",
+              "description": "点击整个字段或仅图标打开；不限制键盘打开",
+              "default": "field",
+              "value": {
+                "type": "`field | icon`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "panel-type",
+              "description": "移动范围字段的面板形态",
+              "default": "picker",
+              "value": {
+                "type": "`picker`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "picker-props",
+              "description": "滚轮展示配置，不能覆盖拥有者模型和规则",
+              "default": "{}",
+              "value": {
+                "type": "`TimeWheelPresentationProps`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "placeholder",
+              "description": "占位文字；范围可使用起止数组",
+              "default": "undefined",
+              "value": {
+                "type": "`string | string[]`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "popup-container",
+              "description": "编辑层挂载容器，false 保持原位",
+              "default": "共享容器缺省",
+              "value": {
+                "type": "`PopupContainer`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "popup-props",
+              "description": "浮层展示配置，不接管模型、状态和事件",
+              "default": "{}",
+              "value": {
+                "type": "`TimePopupPresentationProps`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "read-pretty",
+              "description": "纯阅读展示，不渲染编辑器；独立于 readonly",
+              "default": "继承，最终 false",
+              "value": {
+                "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "readonly",
+              "description": "只读；字段可聚焦复制，不改值或展开编辑",
+              "default": "继承，最终 false",
+              "value": {
+                "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "separator",
+              "description": "范围起止之间的分隔文字，允许空串",
+              "default": " ~ ",
+              "value": {
+                "type": "`string`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "show-next-day",
+              "description": "仅范围：允许结束早于开始并显示次日，不交换起止",
+              "default": "false",
+              "value": {
+                "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "show-now-button",
+              "description": "显示此刻操作，只改草稿并要求确认",
+              "default": "true",
+              "value": {
+                "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "size",
+              "description": "五档尺寸；字段遵循表单继承",
+              "default": "继承，最终 md",
+              "value": {
+                "type": "`ComponentSize`<br>`'xs' | 'sm' | 'md' | 'lg' | 'xl'`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "step",
+              "description": "以 0 点为起点的时分秒步长，无效步长回退为 1",
+              "default": "有效步长均 1",
+              "value": {
+                "type": "`TimeStep`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "time-fields",
+              "description": "滚轮列及顺序；显式列表决定可见列，不改格式或模型",
+              "default": "按格式推导",
+              "value": {
+                "type": "`readonly TimePickerField[]`<br>`TimePickerField: 'hour' | 'minute' | 'second'`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "time-range-picker-props",
+              "description": "范围面板展示配置，根拥有模型、规则和状态",
+              "default": "{}",
+              "value": {
+                "type": "`TimePanelPresentationProps`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "use12-hours",
+              "description": "十二小时面板；小时禁用回调仍用 0–23",
+              "default": "false",
+              "value": {
+                "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "variant",
+              "description": "字段外观",
+              "default": "outline",
+              "value": {
+                "type": "`filled | outline | standard`",
+                "kind": "expression"
+              }
             }
           ],
-          "events": [],
+          "events": [
+            {
+              "name": "update:modelValue",
+              "description": "提交值时请求同步 v-model。"
+            },
+            {
+              "name": "change",
+              "description": "提交值发生变化。"
+            },
+            {
+              "name": "select",
+              "description": "用户选择候选值，更新草稿。"
+            },
+            {
+              "name": "clear",
+              "description": "用户执行清空操作。"
+            },
+            {
+              "name": "click",
+              "description": "用户点击字段触发区。"
+            },
+            {
+              "name": "focus",
+              "description": "焦点进入字段。"
+            },
+            {
+              "name": "blur",
+              "description": "焦点离开字段。"
+            },
+            {
+              "name": "update:open",
+              "description": "请求同步打开状态，供 v-model:open 使用。"
+            },
+            {
+              "name": "open-change",
+              "description": "请求展开或收起。"
+            }
+          ],
           "slots": [
             {
               "name": "actions",
-              "description": "替换面板确认操作"
+              "description": "自定义操作区。value 是草稿值，可根据 canConfirm 禁用确认按钮。"
+            },
+            {
+              "name": "extra",
+              "description": "面板的附加内容。"
             }
           ]
         },
@@ -16385,31 +17179,31 @@
           "events": [
             {
               "name": "update:open",
-              "description": "请求修改受控打开状态"
+              "description": "请求同步打开状态，供 v-model:open 使用。"
             },
             {
               "name": "open-change",
-              "description": "请求修改打开状态"
+              "description": "请求展开或收起。"
             },
             {
               "name": "open",
-              "description": "开始打开"
+              "description": "开始进入。"
             },
             {
               "name": "opened",
-              "description": "入场动画完成"
+              "description": "进入动画结束。"
             },
             {
               "name": "close",
-              "description": "开始关闭"
+              "description": "开始离开。"
             },
             {
               "name": "closed",
-              "description": "离场动画完成"
+              "description": "离开动画结束。"
             },
             {
               "name": "click-outside",
-              "description": "点击浮层外部"
+              "description": "最上层浮层收到外部点击。"
             }
           ],
           "slots": [
@@ -16724,8 +17518,54 @@
               }
             }
           ],
-          "events": [],
-          "slots": []
+          "events": [
+            {
+              "name": "update:open",
+              "description": "请求同步打开状态，供 v-model:open 使用。"
+            },
+            {
+              "name": "open-change",
+              "description": "请求展开或收起。"
+            },
+            {
+              "name": "open",
+              "description": "开始进入。"
+            },
+            {
+              "name": "opened",
+              "description": "进入动画结束。"
+            },
+            {
+              "name": "close",
+              "description": "开始离开。"
+            },
+            {
+              "name": "closed",
+              "description": "离开动画结束。"
+            },
+            {
+              "name": "click-outside",
+              "description": "最上层浮层收到外部点击。"
+            },
+            {
+              "name": "resize",
+              "description": "参考元素尺寸变化。"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "触发浮层的参考元素。"
+            },
+            {
+              "name": "reference",
+              "description": "将触发属性绑定到指定元素。"
+            },
+            {
+              "name": "content",
+              "description": "浮层内容。"
+            }
+          ]
         },
         {
           "name": "mp-typography",
@@ -16814,6 +17654,15 @@
               "default": "禁用交互；继承 Form，显式 false 优先",
               "value": {
                 "type": "`undefined`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "status",
+              "description": "`SemanticStatus`",
+              "default": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+              "value": {
+                "type": "undefined",
                 "kind": "expression"
               }
             },
@@ -17131,10 +17980,90 @@
                 "type": "`true`",
                 "kind": "expression"
               }
+            },
+            {
+              "name": "empty-values",
+              "description": "`readonly unknown[]`",
+              "default": "判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/zh-CN/guide/empty-values/)",
+              "value": {
+                "type": "继承",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "empty-text",
+              "description": "`string`",
+              "default": "纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。",
+              "value": {
+                "type": "`'-'`",
+                "kind": "expression"
+              }
             }
           ],
-          "events": [],
-          "slots": []
+          "events": [
+            {
+              "name": "update:modelValue",
+              "description": "请求更新文件列表。"
+            },
+            {
+              "name": "change",
+              "description": "文件队列或文件状态更新；有对应文件时通过第二个参数传入。"
+            },
+            {
+              "name": "read",
+              "description": "成功读取本地文件。"
+            },
+            {
+              "name": "rejected",
+              "description": "文件未通过筛选、读取或数量、大小限制。"
+            },
+            {
+              "name": "exceed",
+              "description": "选择的文件超过数量限制。"
+            },
+            {
+              "name": "progress",
+              "description": "当前上传请求报告进度。"
+            },
+            {
+              "name": "success",
+              "description": "当前上传请求成功。"
+            },
+            {
+              "name": "error",
+              "description": "当前上传请求失败。"
+            },
+            {
+              "name": "replace",
+              "description": "新文件替换已有文件。"
+            },
+            {
+              "name": "remove",
+              "description": "删除守卫通过，组件请求移除文件。"
+            },
+            {
+              "name": "preview",
+              "description": "请求预览文件，可调用 event.preventDefault() 取消内置预览。"
+            }
+          ],
+          "slots": [
+            {
+              "name": "trigger",
+              "description": "自定义选择入口。"
+            },
+            {
+              "name": "item",
+              "description": "自定义整项。"
+            },
+            {
+              "name": "remove-button",
+              "description": "自定义删除操作。"
+            },
+            {
+              "name": "read",
+              "description": "字段阅读内容；value 为文件模型或 null，text 为格式化文字，与读取完成的 read 事件不同。"
+            }
+          ]
         },
         {
           "name": "mp-utilities",
@@ -17223,6 +18152,15 @@
               "default": "undefined",
               "value": {
                 "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "status",
+              "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+              "default": "undefined",
+              "value": {
+                "type": "`SemanticStatus`",
                 "kind": "expression"
               }
             },
@@ -17317,29 +18255,92 @@
               }
             },
             {
-              "name": "text-color",
-              "description": "逐实例自定义文字颜色；静态主题优先使用 token",
-              "default": "undefined",
+              "name": "empty-value",
+              "description": "展示层清空输出，默认空字符串，可显式配置 null",
+              "default": "''",
+              "value": {
+                "type": "`string | null | (() => string | null)`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "clearable",
+              "description": "延迟编辑层清空操作，不改变每格输入",
+              "default": "false",
+              "value": {
+                "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "empty-values",
+              "description": "空值识别策略，字段优先于 FormItem 和 Form。[空值规则](/zh-CN/guide/empty-values/)",
+              "default": "-",
+              "value": {
+                "type": "`readonly unknown[]`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "empty-text",
+              "description": "阅读空文案，显式空字符串有效",
+              "default": "'-'",
               "value": {
                 "type": "`string`",
                 "kind": "expression"
               }
             },
             {
-              "name": "focus-color",
-              "description": "逐实例自定义聚焦颜色；静态主题优先使用 token",
-              "default": "undefined",
+              "name": "edit-mode",
+              "description": "编辑模式，继承 FormItem 和 Form",
+              "default": "'direct'",
               "value": {
-                "type": "`string`",
+                "type": "`'direct' | 'popup'`",
                 "kind": "expression"
               }
             },
             {
-              "name": "blur-color",
-              "description": "逐实例自定义未聚焦颜色；静态主题优先使用 token",
-              "default": "undefined",
+              "name": "read-pretty",
+              "description": "独立阅读状态，显式 false 覆盖父级",
+              "default": "false",
               "value": {
-                "type": "`string`",
+                "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "before-commit",
+              "description": "延迟编辑保存前守卫；返回布尔值、Promise 或通过 done 完成",
+              "default": "-",
+              "value": {
+                "type": "`(payload: { value: unknown; previousValue: unknown }, done: (allow?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => void | boolean | Promise<void | boolean>`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "open",
+              "description": "受控编辑层开关，不是内部原生输入焦点",
+              "default": "-",
+              "value": {
+                "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "default-open",
+              "description": "非受控编辑层初始开关",
+              "default": "false",
+              "value": {
+                "type": "`boolean`",
+                "kind": "expression"
+              }
+            },
+            {
+              "name": "popup-container",
+              "description": "编辑层挂载容器",
+              "default": "-",
+              "value": {
+                "type": "`string | HTMLElement | false`",
                 "kind": "expression"
               }
             }

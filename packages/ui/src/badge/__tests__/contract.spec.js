@@ -41,8 +41,16 @@ describe('Badge aligned contract', () => {
     expect(style).toContain('color: red')
     // The outline background remains controlled by its public CSS variable.
     expect(outline.get('.mp-badge__content').element.style.backgroundColor).toBe('')
+    const tonal = mount(Badge, { props: { content: 'New', variant: 'tonal', status: 'primary' } })
+    expect(tonal.classes()).toContain('mp-badge--variant-tonal')
+    expect(tonal.classes()).toContain('mp-badge--status-primary')
+    const tonalCustom = mount(Badge, { props: { content: 'Custom', variant: 'tonal', color: '#7816ff' } })
+    expect(tonalCustom.get('.mp-badge__content').attributes('style')).toContain('color-mix')
+    expect(tonalCustom.get('.mp-badge__content').attributes('style')).toContain('color: rgb(120, 22, 255)')
     custom.unmount()
     outline.unmount()
+    tonal.unmount()
+    tonalCustom.unmount()
   })
 })
 

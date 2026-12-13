@@ -1,7 +1,10 @@
 import type { PropType } from 'vue'
+import { surfaceVariants, type SurfaceVariant } from '../utils/surface-variants'
 
-export type NoticeBarMode = 'closeable' | undefined
-export type NoticeBarType = 'info' | 'success' | 'warning' | 'danger'
+export const noticeBarVariants = surfaceVariants
+export type NoticeBarVariant = SurfaceVariant
+export const noticeBarStatuses = ['info', 'success', 'warning', 'danger'] as const
+export type NoticeBarStatus = (typeof noticeBarStatuses)[number]
 
 export const props = {
   text: String,
@@ -11,11 +14,20 @@ export const props = {
     type: String,
     default: 'info-circle',
   },
-  type: {
-    type: String as PropType<NoticeBarType>,
+  status: {
+    type: String as PropType<NoticeBarStatus>,
     default: 'warning',
+    validator: (value: NoticeBarStatus) => noticeBarStatuses.includes(value),
   },
-  mode: String as PropType<NoticeBarMode>,
+  variant: {
+    type: String as PropType<NoticeBarVariant>,
+    default: 'tonal',
+    validator: (value: NoticeBarVariant) => surfaceVariants.includes(value),
+  },
+  closable: {
+    type: Boolean,
+    default: false,
+  },
   scrollable: {
     type: Boolean,
     default: false,

@@ -301,14 +301,7 @@ for (const mode of ['light', 'dark']) {
   )
 }
 test('the local Firefly role example does not change any other page theme', { timeout: 180000 }, async () => {
-  for (const theme of [
-    'lightTheme',
-    'darkTheme',
-    'mapleLightTheme',
-    'mapleDarkTheme',
-    'alpsLightTheme',
-    'alpsDarkTheme',
-  ]) {
+  for (const theme of ['lightTheme', 'darkTheme']) {
     const context = await browser.newContext({ viewport: { width: 1200, height: 1000 } })
     try {
       await context.addInitScript((theme) => {

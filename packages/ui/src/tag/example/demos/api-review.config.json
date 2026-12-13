@@ -20,15 +20,18 @@
     },
     {
       "name": "variant",
-      "description": "变体，可选 default（实心） / outline（描边）",
-      "type": "'default' | 'outline'",
-      "defaultValue": "'default'",
+      "description": "变体（SurfaceVariant）",
+      "type": "\"default\" | \"standard\" | \"text\" | \"outline\" | \"tonal\"",
+      "defaultValue": "'tonal'",
       "kind": "enum",
       "options": [
         "default",
-        "outline"
+        "standard",
+        "text",
+        "outline",
+        "tonal"
       ],
-      "initial": "default"
+      "initial": "tonal"
     },
     {
       "name": "size",
@@ -46,11 +49,17 @@
       "initial": "md"
     },
     {
-      "name": "round",
-      "description": "是否为圆角胶囊形",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean"
+      "name": "shape",
+      "description": "几何形状；默认跟随主题 --mp-tag-border-radius",
+      "type": "\"default\" | \"rounded\" | \"pill\"",
+      "defaultValue": "'default'",
+      "kind": "enum",
+      "options": [
+        "default",
+        "rounded",
+        "pill"
+      ],
+      "initial": "default"
     },
     {
       "name": "show",
@@ -81,6 +90,13 @@
       "kind": "boolean"
     },
     {
+      "name": "close-button-aria-label",
+      "description": "关闭按钮的可访问名称，默认使用当前语言",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
       "name": "checkable",
       "description": "是否可点击选中",
       "type": "boolean",
@@ -103,7 +119,7 @@
     },
     {
       "name": "nowrap",
-      "description": "内容是否不换行（超出省略）",
+      "description": "是否启用内容截断内层；根始终单行",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
@@ -136,6 +152,9 @@
       "name": "default",
       "kind": "slot",
       "demos": [
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "checkable-tag.en-US.vue",
         "checkable-tag.vue"
       ]
     },
@@ -143,6 +162,7 @@
       "name": "icon",
       "kind": "slot",
       "demos": [
+        "icon-tag.en-US.vue",
         "icon-tag.vue"
       ]
     },
@@ -159,6 +179,5 @@
   "slotDefaults": {
     "icon": false,
     "close-icon": false
-  },
-  "methodNames": []
+  }
 }

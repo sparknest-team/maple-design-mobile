@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted } from 'vue'
+import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { DocsNavbarTools, useDocsContext } from '@sparknest/ui-doc-preview-vue'
 import { pages } from 'virtual:docs-site'
 import config from '@config'
-import { currentTheme, getBrowserTheme, persistTheme, setTheme, type Theme } from '@maple-design/cli-vue/docs/theme'
+import { currentTheme, isDarkTheme, persistTheme, setTheme, type Theme } from '@maple-design/cli-vue/docs/theme'
 
 const route = useRoute()
 const router = useRouter()
@@ -30,32 +30,14 @@ function selectLanguage(value: string) {
   })
 }
 
-function apply(theme: Theme) {
-  setTheme(theme)
-  const dark = theme.toLowerCase().includes('dark')
-  setDark(dark)
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-}
-
 function select(value: string) {
   const theme = config.pc.header.themes.find((option) => option.value === value)?.value as Theme | undefined
   if (!theme) {return}
-  apply(theme)
+  setTheme(theme)
+  setDark(isDarkTheme(theme))
   persistTheme(theme, 'site')
   persistTheme(theme, 'demo')
 }
-
-function syncStoredTheme() {
-  const theme = getBrowserTheme('site')
-  if (currentTheme.value !== theme) {apply(theme)}
-}
-
-onMounted(() => {
-  apply(getBrowserTheme('site'))
-  window.addEventListener('storage', syncStoredTheme)
-})
-
-onBeforeUnmount(() => window.removeEventListener('storage', syncStoredTheme))
 </script>
 
 <template>
@@ -72,10 +54,10 @@ onBeforeUnmount(() => window.removeEventListener('storage', syncStoredTheme))
 
 <style scoped>
 .maple-docs-tools {
-  --docs-tools-text: var(--site-text, inherit);
-  --docs-tools-bg: var(--site-bg, #ffffff);
-  --docs-tools-border: var(--site-line, #e5e7eb);
-  --docs-tools-brand: var(--site-accent, #165dff);
-  --docs-tools-hover: var(--site-panel, #f3f4f6);
+  --docs-tools-text: var(--site-text);
+  --docs-tools-bg: var(--site-bg);
+  --docs-tools-border: var(--site-line);
+  --docs-tools-brand: var(--site-accent);
+  --docs-tools-hover: var(--site-panel);
 }
 </style>

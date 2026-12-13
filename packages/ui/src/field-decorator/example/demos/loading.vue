@@ -8,7 +8,7 @@ const text = ref('加载时仍可编辑')
 <template>
   <mp-space direction="column" :size="16">
     <mp-space><mp-switch v-model="busy" />加载状态</mp-space>
-    <mp-radio-group v-model="mode" :options="['default', 'line']" variant="button" aria-label="字段加载布局" />
+    <mp-radio-group v-model="mode" :options="['default', 'line']" variant="enclosed" aria-label="字段加载布局" />
     <mp-form layout="vertical">
       <mp-form-item label="文本"><mp-input v-model="text" :loading="busy" :loading-mode="mode" /></mp-form-item>
       <mp-form-item label="多行文本"><mp-textarea v-model="text" :loading="busy" :loading-mode="mode" /></mp-form-item>

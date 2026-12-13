@@ -15,10 +15,21 @@
     {
       "name": "messages",
       "description": "语言包",
-      "type": "Record<string, Record<string, string>>",
+      "type": "Record<string, Partial<Message>>",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
+    },
+    {
+      "name": "dir",
+      "description": "阅读方向，省略时继承",
+      "type": "'ltr' | 'rtl'",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "ltr",
+        "rtl"
+      ],
+      "initial": "ltr"
     },
     {
       "name": "tag",
@@ -34,7 +45,9 @@
       "name": "messages",
       "kind": "prop",
       "demos": [
-        "../review-fixture.vue"
+        "../review-fixture.vue",
+        "basic.vue",
+        "basic.en-US.vue"
       ]
     },
     {
@@ -44,6 +57,5 @@
     }
   ],
   "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": []
+  "slotDefaults": {}
 }

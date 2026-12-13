@@ -1,15 +1,22 @@
 import { fieldPresentationProps } from '../_components/field-presentation/props'
 import type { CompatiblePublicProps as ExtractPublicPropTypes } from '../_utils/public-props'
 import { emptyValueProp } from '../utils/empty-value'
-import { choiceIconSizeProp, choiceOrientationProp } from './choice-appearance-props'
+import { choiceIconSizeProp, choiceOrientationProp, choiceSizeProp, choiceStatusProp } from './choice-appearance-props'
 import { checkboxGroupValueProps, choiceOptionsProps } from './choice-group-props'
 import { checkboxValueProps } from './choice-value-props'
+import { checkboxVariantProp } from './variant'
 
 export type CheckboxValue = string | number | boolean
 export const checkboxProps = {
   ...fieldPresentationProps,
   emptyValue: emptyValueProp<boolean | (string | number | boolean)[] | null>(),
   ...checkboxValueProps,
+  /** 外观，分组设置优先 */
+  variant: checkboxVariantProp,
+  /** 尺寸，分组或表单优先 */
+  size: choiceSizeProp,
+  /** 语义色彩状态；未设置时继承分组，省略保持默认外观 */
+  status: choiceStatusProp,
   /** 是否禁用；未设置时继承分组或表单 */
   disabled: { type: Boolean, default: undefined },
   /** 是否只读；未设置时继承分组或表单 */
@@ -38,8 +45,16 @@ export const checkboxGroupProps = {
   emptyValue: emptyValueProp<(string | number | boolean)[]>(),
   ...checkboxGroupValueProps,
   ...choiceOptionsProps,
+  /** 外观变体 */
+  variant: checkboxVariantProp,
+  /** 尺寸；未设置时继承表单 */
+  size: choiceSizeProp,
+  /** 语义色彩状态；省略保持默认外观 */
+  status: choiceStatusProp,
   /** 组内排列方向 */
   orientation: choiceOrientationProp,
+  /** 是否撑满父容器宽度 */
+  block: { type: Boolean, default: false },
   /** 是否禁用；未设置时继承表单 */
   disabled: { type: Boolean, default: undefined },
   /** 是否只读；未设置时继承表单 */

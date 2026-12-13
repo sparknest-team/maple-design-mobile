@@ -1,12 +1,28 @@
 <script setup>
-import { markRaw } from 'vue'
-import DemoApiReviewSuite from '../../../../docs/components/ApiReviewSuite.vue'
-import Case0 from './api-review-main.vue'
-import Case1 from './api-review-service.vue'
-
-const cases = [
-  { name: 'main', label: 'mp-loading-bar · 组合属性', component: markRaw(Case0) },
-  { name: 'service', label: 'LoadingBar · 函数调用与返回句柄', component: markRaw(Case1) },
-]
+import DemoApiReviewPanel from '../../../../docs/components/ApiReviewPanel.vue'
+import { onUnmounted } from 'vue'
+import { LoadingBar } from '@maple-design/ui-vue'
+import { defineReviewConfig } from '@sparknest/ui-doc-preview-vue'
+import __apiReviewRawConfig from './api-review.config.json'
+function run(action, bindings) {
+  const options = Object.fromEntries(
+    Object.entries(bindings)
+      .filter(([key]) => !key.startsWith('onVnode'))
+      .map(([key, value]) => [key.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase()), value]),
+  )(LoadingBar.setDefaultOptions(options), LoadingBar[action]())
+}
+onUnmounted(() => {
+  LoadingBar.finish()
+  LoadingBar.resetDefaultOptions()
+})
 </script>
-<template><DemoApiReviewSuite :cases="cases" /></template>
+<template>
+  <DemoApiReviewPanel v-slot="__apiReview" v-bind="defineReviewConfig(__apiReviewRawConfig)">
+    <p>修改选项后重新触发 / Trigger again to apply options.</p>
+    <mp-space wrap :size="12"
+      ><mp-button @click="run('start', __apiReview.bindings)">start</mp-button>
+      <mp-button @click="run('finish', __apiReview.bindings)">finish</mp-button>
+      <mp-button @click="run('error', __apiReview.bindings)">error</mp-button></mp-space
+    >
+  </DemoApiReviewPanel>
+</template>

@@ -26,8 +26,7 @@ export function useFormItemLayout(
   const layout = computed(() => item().layout ?? form().layout ?? defaultLayout)
   const contentAlign = computed(() => item().contentAlign ?? form().contentAlign ?? 'start')
   const contentJustify = computed(
-    () =>
-      ({ start: 'flex-start', end: 'flex-end', left: 'left', center: 'center', right: 'right' })[contentAlign.value],
+    () => ({ start: 'flex-start', center: 'center', end: 'flex-end' })[contentAlign.value],
   )
   const labelAlign = computed(() => item().labelAlign ?? form().labelAlign ?? 'end')
   const labelColFlex = computed(() => item().labelColFlex ?? form().labelColFlex)
@@ -77,9 +76,7 @@ export function useFormItemLayout(
         ({
           ...(layout.value === 'horizontal'
             ? {
-                justifyContent: { start: 'flex-start', end: 'flex-end', left: 'left', right: 'right' }[
-                  labelAlign.value
-                ],
+                justifyContent: { start: 'flex-start', end: 'flex-end' }[labelAlign.value],
               }
             : {}),
           ...(item().labelColStyle ?? form().labelColStyle),

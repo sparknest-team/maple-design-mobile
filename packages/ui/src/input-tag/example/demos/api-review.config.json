@@ -1,0 +1,476 @@
+{
+  "fields": [
+    {
+      "name": "multiple",
+      "description": "是否支持多个标签；false 时新值替换旧值",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
+      "name": "model-value",
+      "description": "多值时为数组，单值时为标量或 null",
+      "type": "InputTagValue",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "default-value",
+      "description": "默认值（非受控状态）",
+      "type": "InputTagValue",
+      "defaultValue": "(props: { multiple?: boolean }) => (props.multiple === false ? null : [])",
+      "kind": "scenario"
+    },
+    {
+      "name": "input-value",
+      "description": "输入框的值",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "default-input-value",
+      "description": "输入框的默认值（非受控状态）",
+      "type": "string",
+      "defaultValue": "''",
+      "kind": "string"
+    },
+    {
+      "name": "options",
+      "description": "候选数组或远程查询函数",
+      "type": "InputTagOption[] | (query, { signal }) => InputTagOption[] | Promise<InputTagOption[]>",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "min-search-length",
+      "description": "开始搜索所需字符数",
+      "type": "number",
+      "defaultValue": "1",
+      "kind": "number"
+    },
+    {
+      "name": "search-delay",
+      "description": "远程搜索防抖时间（毫秒）",
+      "type": "number",
+      "defaultValue": "250",
+      "kind": "number"
+    },
+    {
+      "name": "auto-commit-single",
+      "description": "自动提交唯一可选结果",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "placeholder",
+      "description": "占位符",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "disabled",
+      "description": "是否禁用",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "error",
+      "description": "是否为错误状态",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "status",
+      "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "default",
+        "primary",
+        "secondary",
+        "tertiary",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "initial": "default"
+    },
+    {
+      "name": "readonly",
+      "description": "是否为只读模式",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "clearable",
+      "description": "是否允许清空",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "size",
+      "description": "输入框的大小",
+      "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "initial": "xs"
+    },
+    {
+      "name": "variant",
+      "description": "输入框的变体",
+      "type": "'filled' | 'outline' | 'standard'",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "filled",
+        "outline",
+        "standard"
+      ],
+      "initial": "filled"
+    },
+    {
+      "name": "max-tag-count",
+      "description": "有限非负整数；0 不限，非法值诊断后按不限展示",
+      "type": "number",
+      "defaultValue": "0",
+      "kind": "number"
+    },
+    {
+      "name": "retain-input-value",
+      "description": "是否保留输入框的内容",
+      "type": "boolean | { create?: boolean; blur?: boolean }",
+      "defaultValue": "false",
+      "kind": "scenario"
+    },
+    {
+      "name": "format-label",
+      "description": "格式化标签内容",
+      "type": "(data: TagData) => string",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "fallback-option",
+      "description": "同步解析原始值的展示数据；不返回结果时显示原始值",
+      "type": "(value: string | number) => TagData | null | undefined",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "unique-value",
+      "description": "是否仅创建唯一的值",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "field-names",
+      "description": "自定义 TagData 中的字段",
+      "type": "InputTagFieldNames",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "tag-nowrap",
+      "description": "标签内容不换行",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "loading",
+      "description": "业务控制的加载状态，不禁止输入",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "loading-mode",
+      "description": "共享字段反馈形态，不是 Loading 动画类型",
+      "type": "\"default\" | \"line\"",
+      "defaultValue": "'default'",
+      "kind": "enum",
+      "options": [
+        "default",
+        "line"
+      ],
+      "initial": "default"
+    },
+    {
+      "name": "empty-value",
+      "description": "清空输出；多值默认 []，单值默认 null",
+      "type": "InputTagValue | (() => InputTagValue)",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "empty-values",
+      "description": "空值识别策略，字段优先于 FormItem 和 Form。[空值规则](/zh-CN/guide/empty-values/)",
+      "type": "readonly unknown[]",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "empty-text",
+      "description": "阅读空文案，显式空字符串有效",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "edit-mode",
+      "description": "编辑模式；字段优先于 FormItem 和 Form",
+      "type": "'direct' | 'popup'",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "direct",
+        "popup"
+      ],
+      "initial": "direct"
+    },
+    {
+      "name": "read-pretty",
+      "description": "独立阅读状态，显式 false 覆盖父级",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "before-commit",
+      "description": "延迟编辑保存前守卫；返回布尔值、Promise 或通过 done 完成",
+      "type": "(payload: { value: unknown; previousValue: unknown }, done: (allow?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => void | boolean | Promise<void | boolean>",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "open",
+      "description": "受控编辑层开关，不是内部原生输入焦点",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "default-open",
+      "description": "非受控编辑层初始开关",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "popup-container",
+      "description": "编辑层挂载容器",
+      "type": "string | HTMLElement | false",
+      "defaultValue": "undefined",
+      "kind": "json",
+      "initial": "\"body\""
+    },
+    {
+      "name": "base-cls",
+      "type": "string",
+      "defaultValue": "undefined",
+      "description": "源码公开属性 / Public source prop",
+      "kind": "string"
+    },
+    {
+      "name": "focused",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "// private",
+      "kind": "boolean"
+    },
+    {
+      "name": "disabled-input",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "源码公开属性 / Public source prop",
+      "kind": "boolean"
+    },
+    {
+      "name": "uninject-form-item-context",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "源码公开属性 / Public source prop",
+      "kind": "boolean"
+    }
+  ],
+  "events": [
+    "update:modelValue",
+    "update:inputValue",
+    "update:open",
+    "open-change",
+    "search",
+    "select",
+    "load-error",
+    "change",
+    "input-value-change",
+    "press-enter",
+    "remove",
+    "clear",
+    "focus",
+    "blur"
+  ],
+  "scenarios": [
+    {
+      "name": "model-value",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "default-value",
+      "kind": "prop",
+      "demos": [
+        "basic.vue",
+        "appearance-state-comparison.en-US.vue",
+        "appearance-state-comparison.vue",
+        "format-label.en-US.vue",
+        "format-label.vue",
+        "loading.en-US.vue",
+        "loading.vue",
+        "max.vue"
+      ]
+    },
+    {
+      "name": "options",
+      "kind": "prop",
+      "demos": [
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "format-label.en-US.vue",
+        "format-label.vue",
+        "link-title.en-US.vue",
+        "link-title.vue",
+        "search-options.en-US.vue",
+        "search-options.vue"
+      ]
+    },
+    {
+      "name": "retain-input-value",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "format-label",
+      "kind": "prop",
+      "demos": [
+        "format-label.en-US.vue",
+        "format-label.vue"
+      ]
+    },
+    {
+      "name": "fallback-option",
+      "kind": "prop",
+      "demos": [
+        "async-fallback-restore.en-US.vue",
+        "async-fallback-restore.vue",
+        "fallback-option.en-US.vue",
+        "fallback-option.vue"
+      ]
+    },
+    {
+      "name": "field-names",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "empty-value",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "empty-values",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "before-commit",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "label",
+      "kind": "slot",
+      "demos": [
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "async-fallback-restore.en-US.vue",
+        "async-fallback-restore.vue",
+        "fallback-option.en-US.vue",
+        "fallback-option.vue",
+        "format-label.en-US.vue",
+        "format-label.vue",
+        "link-title.en-US.vue",
+        "link-title.vue",
+        "loading.en-US.vue",
+        "loading.vue",
+        "search-options.en-US.vue",
+        "search-options.vue"
+      ]
+    },
+    {
+      "name": "prefix",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "suffix",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "clear-icon",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "read",
+      "kind": "slot",
+      "demos": [
+        "appearance-state-comparison.en-US.vue",
+        "appearance-state-comparison.vue",
+        "async-fallback-restore.en-US.vue",
+        "async-fallback-restore.vue"
+      ]
+    },
+    {
+      "name": "focus",
+      "kind": "method",
+      "demos": []
+    },
+    {
+      "name": "blur",
+      "kind": "method",
+      "demos": []
+    }
+  ],
+  "slotNames": [
+    "label",
+    "prefix",
+    "suffix",
+    "clear-icon",
+    "read"
+  ],
+  "slotDefaults": {
+    "label": false,
+    "prefix": false,
+    "suffix": false,
+    "clear-icon": false,
+    "read": false
+  }
+}

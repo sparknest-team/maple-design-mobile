@@ -1,6 +1,7 @@
 @import '../../style/standard-surface.less';
 
 .mp-button {
+  --mp-internal-button-border-width: 1px;
   position: relative;
   display: inline-flex;
   box-sizing: border-box;
@@ -8,7 +9,7 @@
   align-items: center;
   gap: var(--mp-button-content-gap);
   outline: none;
-  border: none;
+  border: 0;
   border-radius: var(--mp-button-border-radius);
   user-select: none;
   cursor: pointer;
@@ -39,7 +40,13 @@
   &--block {
     width: 100%;
   }
-  &--round {
+  &--shape-rounded {
+    border-radius: var(--mp-sys-radius-md);
+  }
+  &--shape-pill {
+    border-radius: var(--mp-sys-radius-pill);
+  }
+  &--shape-circle {
     border-radius: 50%;
     flex-shrink: 0;
   }
@@ -61,13 +68,13 @@
       font-size: var(~'--mp-@{font}');
     }
     // Minimum padding stays intact when icons or labels need more height.
-    &--size-@{size}&--stacked:not(&--round):not(&--icon-only) {
+    &--size-@{size}&--stacked:not(&--shape-circle):not(&--icon-only) {
       height: auto;
       padding-block: var(--mp-sys-space-4);
       min-height: ~'max(@{stack-min-height}, calc(2em + var(--mp-button-stacked-gap) + 2 * var(--mp-sys-space-4)))';
       min-width: ~'max(@{stack-min-height}, calc(2em + var(--mp-button-stacked-gap) + 2 * var(--mp-sys-space-4)))';
     }
-    &--size-@{size}&--round,
+    &--size-@{size}&--shape-circle,
     &--size-@{size}&--icon-only {
       width: var(~'--mp-button-@{size}-height');
       min-width: var(~'--mp-button-@{size}-height');
@@ -80,18 +87,44 @@
   .size(lg, @button-font-size-lg, 64px);
   .size(xl, @button-font-size-xl, 72px);
 
+  &__border,
+  &__border-state {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    border: 0 solid transparent;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  &__border-state {
+    opacity: 0;
+    transition:
+      opacity var(--mp-sys-motion-duration-standard),
+      border-color var(--mp-sys-motion-duration-standard);
+  }
+
   &--variant-text,
   &--variant-outline {
     background-color: transparent;
   }
   &--variant-outline {
-    border: thin solid currentColor;
+    border-color: currentColor;
 
-    &.mp-button--status-default:not(.mp-button--disabled),
-    &.mp-button--status-secondary:not(.mp-button--disabled),
-    &.mp-button--status-tertiary:not(.mp-button--disabled) {
+    &.mp-button--status-default,
+    &.mp-button--status-secondary,
+    &.mp-button--status-tertiary {
       border-color: var(--mp-sys-color-border-default);
     }
+  }
+  &--variant-standard {
+    border-color: var(--mp-sys-color-border-default);
+  }
+  &--variant-outline > &__border,
+  &--variant-standard > &__border,
+  &--variant-outline > &__border-state,
+  &--variant-standard > &__border-state {
+    border-width: var(--mp-internal-button-border-width);
+    border-color: inherit;
   }
   .palette(@status, @solid-text, @solid-layer) {
     &--status-@{status} {
@@ -99,6 +132,9 @@
         color: var(~'--mp-button-@{solid-text}');
         background-color: var(~'--mp-button-@{status}-color');
         --mp-internal-button-state-layer-color: var(~'--mp-button-@{solid-layer}');
+      }
+      &.mp-button--variant-standard {
+        color: var(~'--mp-button-@{status}-standard-text-color');
       }
       &.mp-button--variant-text,
       &.mp-button--variant-outline,
@@ -116,22 +152,20 @@
   }
   .standard(@status, @palette) {
     &--status-@{status}.mp-button--variant-standard:not(.mp-button--disabled) {
-      border: thin solid;
       .standard-surface(@palette);
-      color: var(--mp-sys-color-content-primary);
       --mp-internal-button-state-layer-color: currentColor;
     }
   }
   .standard(default, neutral);
   .standard(primary, primary);
-  .standard(info, blue);
+  .standard(info, info);
   .standard(success, success);
   .standard(warning, warning);
   .standard(danger, danger);
   .standard(secondary, gray);
   .standard(tertiary, gray);
 
-  .palette(default, solid-text-color, solid-state-layer-color);
+  .palette(default, default-text-color, default-state-layer-color);
   .palette(primary, solid-text-color, primary-state-layer-color);
   .palette(info, solid-text-color, solid-state-layer-color);
   .palette(success, solid-text-color, solid-state-layer-color);
@@ -156,6 +190,12 @@
   }
   &--hovering:not(&--disabled):not(&--loading) > .mp-hover-overlay {
     opacity: var(--mp-internal-button-state-opacity-hover);
+  }
+  &:is(&--variant-outline, &--variant-standard):is(&--hovering, :hover, :active, :focus-visible):not(&--disabled):not(
+      &--loading
+    )
+    > &__border-state {
+    opacity: 1;
   }
   &:not(&--disabled):not(&--loading):active > .mp-hover-overlay {
     opacity: var(--mp-internal-button-state-opacity-active);
@@ -192,6 +232,10 @@
         &.mp-button--variant-default {
           color: var(--mp-button-disabled-solid-text-color);
           background-color: var(~'--mp-button-@{status}-disabled-color');
+        }
+        &.mp-button--variant-standard {
+          background-color: var(~'--mp-button-@{status}-tonal-color');
+          border-color: var(~'--mp-button-@{status}-disabled-color');
         }
       }
     }

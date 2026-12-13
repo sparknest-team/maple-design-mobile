@@ -10,6 +10,16 @@ See the [Chinese documentation](/en-US/components/field-decorator/) for the full
 ../example/demos/control-sizes.en-US.vue
 ```
 
+## Appearance and states
+
+### Appearance configuration comparison
+
+Choose a dimension to compare all its values side by side while keeping other settings and content identical.
+
+```demo
+../example/demos/appearance-lab.en-US.vue
+```
+
 ## Loading and waiting
 
 ### Shared field loading
@@ -39,16 +49,13 @@ The floating hint leaves a gap in the outline, aligned with the content column. 
 | `placeholder` | `string` | Floating label text |
 | `hint` | `boolean` | `false` |
 | `hint-center` | `boolean` | `true`; use false for multiline controls |
-| `line` | `boolean` | `true`; whether to show a border or underline |
 | `focused` | `boolean` | Consumer-supplied focus state |
 | `composing` | `boolean` | Keep the label floated during IME composition |
 | `disabled` | `boolean` | Consumer-supplied disabled state after merging Form / Group state |
 | `readonly` | `boolean` | Consumer-supplied read-only state after merging Form / Group state |
 | `error` | `boolean` | Consumer-supplied error state after merging Form / Group state |
+| `status` | `SemanticStatus` | `undefined`. Semantic status color controlling border, underline, surface and focus ring |
 | `clearable` | `boolean` | `false`; whether clearing is allowed |
-| `text-color` | `string` | Custom per-instance text color; prefer tokens for static themes |
-| `focus-color` | `string` | Custom per-instance focused color; prefer tokens for static themes |
-| `blur-color` | `string` | Custom per-instance unfocused color; prefer tokens for static themes |
 | `cursor` | `string` | Custom caret |
 
 ### FieldDecorator Slots
@@ -102,7 +109,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | --- | --- | --- |
 | `--mp-field-blur-color` | `var(--mp-sys-color-content-tertiary)` | `border-bottom`, `color` |
 | `--mp-field-border-radius` | `var(--mp-sys-radius-md)` | `border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius` |
-| `--mp-field-border-width` | `1px` | `border`, `border-bottom`, `margin-inline-start`, `min-height`, `outline`, `outline-offset`, `padding-inline-start` |
+| `--mp-field-border-width` | `1px` | `border`, `border-bottom`, `margin-inline-start`, `min-height`, `padding-inline-start` |
 | `--mp-field-caret-color` | `currentColor` | `caret-color` |
 | `--mp-field-clear-icon-color` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-field-clear-icon-size` | `var(--mp-field-icon-size)` | `font-size` |
@@ -114,7 +121,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-field-control-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-field-control-text-color-disabled` | `var(--mp-sys-color-content-disabled)` | `-webkit-text-fill-color`, `color` |
 | `--mp-field-error-color` | `var(--mp-sys-color-status-danger)` | `border-bottom-color`, `border-color`, `color` |
-| `--mp-field-focus-color` | `var(--mp-sys-color-action-primary)` | `border-bottom-color`, `color`, `outline` |
+| `--mp-field-focus-color` | `var(--mp-sys-color-action-primary)` | `border-bottom-color`, `color` |
 | `--mp-field-hint-duration` | `0.2s` | `transition` |
 | `--mp-field-hint-scale` | `0.75` | `font-size`, `top`, `transform` |
 | `--mp-field-hint-space` | `4px` | `padding`, `padding-inline-start` |
@@ -136,6 +143,20 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-field-size-xl-height` | `64px` | `flex`, `height`, `min-height` |
 | `--mp-field-size-xs-font-size` | `12px` | `font-size` |
 | `--mp-field-size-xs-height` | `32px` | `flex`, `height`, `min-height` |
+| `--mp-field-status-danger-background` | `var(--mp-field-variant-filled-background-error)` | `background` |
+| `--mp-field-status-danger-color` | `var(--mp-sys-color-status-danger)` | `border-bottom-color`, `border-color`, `color` |
+| `--mp-field-status-info-background` | `color-mix(in srgb, var(--mp-field-status-info-color) 12%, var(--mp-field-variant-filled-background))` | `background` |
+| `--mp-field-status-info-color` | `var(--mp-sys-color-status-info)` | `background`, `border-bottom-color`, `border-color`, `color` |
+| `--mp-field-status-primary-background` | `color-mix(in srgb, var(--mp-field-status-primary-color) 12%, var(--mp-field-variant-filled-background))` | `background` |
+| `--mp-field-status-primary-color` | `var(--mp-sys-color-action-primary)` | `background`, `border-bottom-color`, `border-color`, `color` |
+| `--mp-field-status-secondary-background` | `color-mix(in srgb, var(--mp-field-status-secondary-color) 10%, var(--mp-field-variant-filled-background))` | `background` |
+| `--mp-field-status-secondary-color` | `var(--mp-sys-color-content-secondary)` | `background`, `border-bottom-color`, `border-color`, `color` |
+| `--mp-field-status-success-background` | `color-mix(in srgb, var(--mp-field-status-success-color) 12%, var(--mp-field-variant-filled-background))` | `background` |
+| `--mp-field-status-success-color` | `var(--mp-sys-color-status-success)` | `background`, `border-bottom-color`, `border-color`, `color` |
+| `--mp-field-status-tertiary-background` | `color-mix(in srgb, var(--mp-field-status-tertiary-color) 10%, var(--mp-field-variant-filled-background))` | `background` |
+| `--mp-field-status-tertiary-color` | `var(--mp-sys-color-content-tertiary)` | `background`, `border-bottom-color`, `border-color`, `color` |
+| `--mp-field-status-warning-background` | `color-mix(in srgb, var(--mp-field-status-warning-color) 12%, var(--mp-field-variant-filled-background))` | `background` |
+| `--mp-field-status-warning-color` | `var(--mp-sys-color-status-warning)` | `background`, `border-bottom-color`, `border-color`, `color` |
 | `--mp-field-suffix-text-color` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-field-variant-filled-background` | `var(--mp-sys-color-surface-muted)` | `background` |
 | `--mp-field-variant-filled-background-disabled` | `var(--mp-color-fill-2)` | `background` |
@@ -168,6 +189,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 Explicit inline styles and props that write the same CSS property take precedence over stylesheet defaults. After Teleport, ordinary CSS variables inherit from the actual mount location. When using ThemeProvider, follow its local-theme and popup configuration rules. Override the component variable directly for local styling; root-level aliases are not recalculated merely because a descendant system variable changes. Internal variables are not public APIs.
 
 <!-- component-css-variables:end -->
+
 
 ### Error and disabled borders
 

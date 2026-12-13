@@ -128,8 +128,10 @@
 | popup-container  | 编辑层挂载容器                                               | PopupContainer                                                       | undefined |
 | checked-value    | 选中值                                                       | string / number / boolean                                            | true      |
 | unchecked-value  | 未选中值                                                     | string / number / boolean                                            | false     |
-| variant          | 造型                                                         | circle / round / line / tonal                                        | circle    |
+| variant          | 视觉变体                                                     | `'default' \| 'outline' \| 'tonal' \| 'line'`                        | `'default'` |
+| shape            | 几何形状；默认跟随主题 `--mp-switch-border-radius`           | `'default' \| 'rounded' \| 'pill'`                                   | `'default'` |
 | size             | 开关尺寸。Cedar 继承表单或全局尺寸（xs/sm 使用 sm，lg/xl 使用 lg），Maple 使用 md。 | sm / md / lg                                                         | undefined |
+| status | 选中态语义色彩状态；省略保持默认外观 | SemanticStatus | undefined |
 | disabled         | 禁用；表单禁用也阻止交互 优先取本字段，其次 FormItem、Form；显式 false 可覆盖继承值。 | boolean                                                              | undefined |
 | readonly         | 只读；仍可聚焦与通知 click，不切换 优先取本字段，其次 FormItem、Form；显式 false 可覆盖继承值。 | boolean                                                              | undefined |
 | loading          | 加载中；禁止 click 和切换                                    | boolean                                                              | false     |
@@ -190,13 +192,14 @@ import { Switch, type SwitchProps, type SwitchInstance } from '@maple-design/ui-
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
+| `--mp-switch-border-radius` | `var(--mp-sys-radius-pill)` | `border-radius` |
 | `--mp-switch-checked-text-color` | `var(--mp-switch-text-color)` | `color` |
 | `--mp-switch-disabled-opacity` | `0.5` | `opacity` |
 | `--mp-switch-duration` | `var(--mp-sys-motion-duration-standard)` | `transition` |
 | `--mp-switch-focus-width` | `2px` | `box-shadow` |
 | `--mp-switch-font-size` | `var(--mp-sys-font-size-xs)` | `font-size` |
 | `--mp-switch-gap` | `var(--mp-sys-space-2)` | `inset-inline-start`, `padding-inline` |
-| `--mp-switch-handle-background` | `var(--mp-sys-color-surface-default)` | `background` |
+| `--mp-switch-handle-background` | `var(--mp-sys-color-surface-default)` | `background`, `color` |
 | `--mp-switch-handle-color` | `var(--mp-sys-color-content-brand)` | `color` |
 | `--mp-switch-handle-size` | `16px` | `height`, `inset-inline-start`, `padding-inline`, `width` |
 | `--mp-switch-height` | `24px` | `height` |
@@ -204,23 +207,51 @@ import { Switch, type SwitchProps, type SwitchInstance } from '@maple-design/ui-
 | `--mp-switch-line-handle-size` | `20px` | `height`, `inset-inline-start`, `padding-inline`, `width` |
 | `--mp-switch-line-height` | `12px` | `height` |
 | `--mp-switch-loading-duration` | `1s` | `animation` |
-| `--mp-switch-radius` | `var(--mp-sys-radius-pill)` | `border-radius` |
+| `--mp-switch-outline-border-color` | `var(--mp-sys-color-content-secondary)` | `background`, `border` |
+| `--mp-switch-outline-border-width` | `2px` | `border` |
 | `--mp-switch-ripple-duration` | `400ms` | `animation` |
 | `--mp-switch-ripple-scale` | `2.4` | `transform` |
-| `--mp-switch-round-radius` | `var(--mp-sys-radius-md)` | `border-radius` |
 | `--mp-switch-shadow-color` | `#0003` | 组件样式 |
 | `--mp-switch-size-lg-scale` | `1.2` | `font-size`, `height`, `inset-inline-start`, `min-width`, `padding-inline`, `width` |
 | `--mp-switch-size-sm-scale` | `0.8` | `font-size`, `height`, `inset-inline-start`, `min-width`, `padding-inline`, `width` |
+| `--mp-switch-status-danger-color` | `var(--mp-sys-color-status-danger)` | `background`, `border-color`, `color` |
+| `--mp-switch-status-danger-handle-background` | `var(--mp-switch-handle-background)` | `background` |
+| `--mp-switch-status-danger-handle-color` | `var(--mp-switch-status-danger-color)` | `color` |
+| `--mp-switch-status-danger-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-switch-status-default-color` | `var(--mp-color-black)`<br>`rgb(var(--mp-gray-9))` (`:root[maple-theme='dark']`) | `background`, `border-color`, `color` |
+| `--mp-switch-status-default-handle-background` | `var(--mp-switch-handle-background)`<br>`var(--mp-sys-color-surface-default)` (`:root[maple-theme='dark']`) | `background` |
+| `--mp-switch-status-default-handle-color` | `var(--mp-switch-status-default-color)`<br>`var(--mp-sys-color-content-primary)` (`:root[maple-theme='dark']`) | `color` |
+| `--mp-switch-status-default-text-color` | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | `color` |
+| `--mp-switch-status-info-color` | `var(--mp-sys-color-status-info)` | `background`, `border-color`, `color` |
+| `--mp-switch-status-info-handle-background` | `var(--mp-switch-handle-background)` | `background` |
+| `--mp-switch-status-info-handle-color` | `var(--mp-switch-status-info-color)` | `color` |
+| `--mp-switch-status-info-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-switch-status-primary-color` | `var(--mp-sys-color-action-primary)` | `background`, `border-color`, `color` |
+| `--mp-switch-status-primary-handle-background` | `var(--mp-switch-handle-background)` | `background` |
+| `--mp-switch-status-primary-handle-color` | `var(--mp-switch-status-primary-color)` | `color` |
+| `--mp-switch-status-primary-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-switch-status-secondary-color` | `rgb(var(--mp-gray-7))`<br>`rgb(var(--mp-gray-4))` (`:root[maple-theme='dark']`) | `background`, `border-color`, `color` |
+| `--mp-switch-status-secondary-handle-background` | `var(--mp-switch-handle-background)` | `background` |
+| `--mp-switch-status-secondary-handle-color` | `var(--mp-switch-status-secondary-color)` | `color` |
+| `--mp-switch-status-secondary-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-switch-status-success-color` | `var(--mp-sys-color-status-success)` | `background`, `border-color`, `color` |
+| `--mp-switch-status-success-handle-background` | `var(--mp-switch-handle-background)` | `background` |
+| `--mp-switch-status-success-handle-color` | `var(--mp-switch-status-success-color)` | `color` |
+| `--mp-switch-status-success-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-switch-status-tertiary-color` | `rgb(var(--mp-gray-6))`<br>`rgb(var(--mp-gray-2))` (`:root[maple-theme='dark']`) | `background`, `border-color`, `color` |
+| `--mp-switch-status-tertiary-handle-background` | `var(--mp-switch-handle-background)` | `background` |
+| `--mp-switch-status-tertiary-handle-color` | `var(--mp-switch-status-tertiary-color)`<br>`var(--mp-sys-color-content-secondary)` (`:root[maple-theme='dark']`) | `color` |
+| `--mp-switch-status-tertiary-text-color` | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-primary)` (`:root[maple-theme='dark']`) | `color` |
+| `--mp-switch-status-warning-color` | `var(--mp-sys-color-status-warning)` | `background`, `border-color`, `color` |
+| `--mp-switch-status-warning-handle-background` | `var(--mp-switch-handle-background)` | `background` |
+| `--mp-switch-status-warning-handle-color` | `var(--mp-switch-status-warning-color)` | `color` |
+| `--mp-switch-status-warning-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
 | `--mp-switch-text-color` | `var(--mp-sys-color-surface-default)` | `color` |
-| `--mp-switch-tonal-border-color` | `var(--mp-sys-color-content-secondary)` | `background`, `border` |
-| `--mp-switch-tonal-border-width` | `2px` | `border` |
 | `--mp-switch-tonal-handle-color` | `var(--mp-sys-color-surface-default)` | `color` |
-| `--mp-switch-tonal-handle-size` | `24px` | `height`, `inset-inline-start`, `padding-inline`, `width` |
-| `--mp-switch-tonal-height` | `32px` | `height` |
 | `--mp-switch-tonal-text-color` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-switch-tonal-track-background` | `var(--mp-sys-color-surface-muted)` | `background` |
-| `--mp-switch-tonal-width` | `52px` | `min-width` |
-| `--mp-switch-track-active-background` | `var(--mp-sys-color-action-primary)` | `background` |
+| `--mp-switch-tonal-unchecked-handle-background` | `var(--mp-sys-color-content-secondary)` | `background` |
+| `--mp-switch-track-active-background` | `var(--mp-sys-color-action-primary)` | `background`, `border-color` |
 | `--mp-switch-track-background` | `var(--mp-sys-color-content-secondary)` | `background` |
 | `--mp-switch-track-error-background` | `var(--mp-sys-color-content-danger)` | `background`, `border-color` |
 | `--mp-switch-width` | `40px` | `min-width` |
@@ -231,7 +262,7 @@ import { Switch, type SwitchProps, type SwitchInstance } from '@maple-design/ui-
 
 ```css
 .component-theme {
-  --mp-switch-checked-text-color: var(--mp-switch-text-color);
+  --mp-switch-border-radius: var(--mp-sys-radius-pill);
 }
 ```
 

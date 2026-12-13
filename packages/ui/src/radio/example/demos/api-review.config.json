@@ -15,42 +15,29 @@
       "kind": "scenario"
     },
     {
-      "name": "disabled",
-      "description": "禁用，未设置时继承表单",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "kind": "boolean"
-    },
-    {
-      "name": "readonly",
-      "description": "只读，未设置时继承表单",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "kind": "boolean"
-    },
-    {
-      "name": "error",
-      "description": "错误态，未设置时继承表单",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "kind": "boolean"
+      "name": "value",
+      "description": "选项的value",
+      "type": "string|number|boolean",
+      "defaultValue": "true",
+      "kind": "scenario"
     },
     {
       "name": "variant",
-      "description": "分组外观",
-      "type": "\"radio\" | \"button\"",
-      "defaultValue": "'radio' as RadioVariant",
+      "description": "单选外观变体",
+      "type": "\"default\" | \"capsule\" | \"enclosed\"",
+      "defaultValue": "'default' as RadioVariant",
       "kind": "enum",
       "options": [
-        "radio",
-        "button"
+        "default",
+        "capsule",
+        "enclosed"
       ],
-      "initial": "radio"
+      "initial": "default"
     },
     {
       "name": "size",
-      "description": "仅调整按钮高度",
-      "type": "ComponentSize",
+      "description": "分段控件尺寸；未设置时继承分组或表单",
+      "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
       "defaultValue": "undefined",
       "kind": "enum",
       "options": [
@@ -63,33 +50,49 @@
       "initial": "xs"
     },
     {
-      "name": "orientation",
-      "description": "布局方向，可选值为 horizontal vertical",
-      "type": "string",
-      "defaultValue": "horizontal",
-      "kind": "string"
+      "name": "status",
+      "description": "语义色彩状态；未设置时继承分组，省略保持默认外观",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "default",
+        "primary",
+        "secondary",
+        "tertiary",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "initial": "default"
     },
     {
-      "name": "options",
-      "description": "选项；传入时替代默认插槽",
-      "type": "Array<string | number | boolean | RadioOption | Record<string, unknown>>",
+      "name": "disabled",
+      "description": "是否禁用；未设置时继承表单/分组",
+      "type": "boolean",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "boolean"
     },
     {
-      "name": "field-names",
-      "description": "选项字段映射",
-      "type": "ChoiceFieldNames",
+      "name": "readonly",
+      "description": "是否只读；未设置时继承表单/分组",
+      "type": "boolean",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "boolean"
+    },
+    {
+      "name": "error",
+      "description": "错误态；未设置时继承表单/分组",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
     },
     {
       "name": "edit-mode",
+      "description": "编辑模式，继承 FormItem 和 Form",
       "type": "'direct' | 'popup'",
       "defaultValue": "undefined",
-      "description": "字段编辑方式，字段 > FormItem > Form 继承；默认 direct。",
       "kind": "enum",
       "options": [
         "direct",
@@ -99,121 +102,129 @@
     },
     {
       "name": "read-pretty",
+      "description": "独立阅读状态，显式 false 覆盖父级",
       "type": "boolean",
       "defaultValue": "undefined",
-      "description": "纯阅读展示；字段 > FormItem > Form 继承，显式 false 覆盖父级。",
       "kind": "boolean"
     },
     {
-      "name": "before-commit",
-      "type": "BeforeFieldCommit",
+      "name": "clearable",
+      "description": "延迟编辑层清空操作，不改变原生取消选择",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "empty-value",
+      "description": "展示层显式清空输出，不控制原生取消勾选",
+      "type": "string | number | boolean | null | (() => string | number | boolean | null)",
       "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "callback"
+      "kind": "scenario"
+    },
+    {
+      "name": "empty-values",
+      "description": "空值识别策略，字段优先于 FormItem 和 Form。[空值规则](/zh-CN/guide/empty-values/)",
+      "type": "readonly unknown[]",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "empty-text",
+      "description": "阅读空文案，显式空字符串有效",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "before-commit",
+      "description": "延迟编辑保存前守卫；返回布尔值、Promise 或通过 done 完成",
+      "type": "(payload: { value: unknown; previousValue: unknown }, done: (allow?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => void | boolean | Promise<void | boolean>",
+      "defaultValue": "undefined",
+      "kind": "scenario"
     },
     {
       "name": "open",
+      "description": "受控编辑层开关，不是内部原生输入焦点",
       "type": "boolean",
       "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
       "kind": "boolean"
     },
     {
       "name": "default-open",
+      "description": "非受控编辑层初始开关",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "源码公开属性 / Public source prop",
       "kind": "boolean"
     },
     {
       "name": "popup-container",
+      "description": "编辑层挂载容器",
       "type": "string | HTMLElement | false",
       "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
       "kind": "json",
       "initial": "\"body\""
     },
     {
-      "name": "value",
-      "type": "string | number | boolean",
-      "defaultValue": "true",
-      "description": "当前选项标识",
-      "kind": "json",
-      "initial": "false"
-    },
-    {
       "name": "checked-color",
+      "description": "实例选中颜色；错误和禁用优先",
       "type": "string",
       "defaultValue": "undefined",
-      "description": "实例颜色及图标长度，number 为 px。",
       "kind": "string",
       "initial": "#5268cc"
     },
     {
       "name": "unchecked-color",
+      "description": "实例未选中颜色",
       "type": "string",
       "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
       "kind": "string",
       "initial": "#5268cc"
     },
     {
       "name": "icon-size",
-      "type": "string | number",
+      "description": "正长度；非法值诊断并回退主题 数值按 px，可用正小数。",
+      "type": "number | string",
       "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
       "kind": "scalar"
     },
     {
       "name": "ripple",
+      "description": "是否启用波纹",
       "type": "boolean",
       "defaultValue": "true",
-      "description": "触控水波纹。",
       "kind": "boolean"
     },
     {
       "name": "name",
+      "description": "原生字段名，未设置时继承 Group",
       "type": "string",
       "defaultValue": "undefined",
-      "description": "原生表单字段名；缺省继承分组。",
       "kind": "string"
     },
     {
       "name": "aria-label",
+      "description": "无可见标签时的无障碍名称",
       "type": "string",
       "defaultValue": "undefined",
-      "description": "无障碍名称。",
       "kind": "string"
     },
     {
       "name": "uninject-group-context",
+      "description": "挂载时决定是否脱离分组，仍参与 Form 此设置在挂载时生效；运行中切换需重新挂载。",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "内部复合控件隔离分组上下文。",
       "kind": "boolean"
-    },
-    {
-      "name": "radio",
-      "description": "原生字段名，子项覆盖分组",
-      "type": "string",
-      "defaultValue": "undefined",
-      "kind": "string"
-    },
-    {
-      "name": "radio-group",
-      "description": "原生字段名，子项覆盖分组",
-      "type": "string",
-      "defaultValue": "undefined",
-      "kind": "string"
     }
   ],
   "events": [
-    "click",
     "update:modelValue",
     "change",
     "focus",
     "blur",
-    "update:open"
+    "update:open",
+    "open-change",
+    "click",
+    "load-error"
   ],
   "scenarios": [
     {
@@ -233,25 +244,39 @@
       ]
     },
     {
-      "name": "options",
+      "name": "value",
       "kind": "prop",
       "demos": [
+        "basic-usage.vue",
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
         "async-options.vue",
         "button-sizes.vue",
+        "control-value.vue",
         "custom-fields.vue",
+        "disabled.vue",
+        "group-declaration-comparison.vue",
         "group-state.vue",
         "keyboard-navigation.vue",
+        "native-control.vue",
         "option-data.vue",
-        "group-declaration-comparison.vue"
+        "readonly.vue",
+        "set-state.vue",
+        "set-style.vue",
+        "state-lab.en-US.vue",
+        "state-lab.vue",
+        "vertical.vue"
       ]
     },
     {
-      "name": "field-names",
+      "name": "empty-value",
       "kind": "prop",
-      "demos": [
-        "custom-fields.vue",
-        "option-data.vue"
-      ]
+      "demos": []
+    },
+    {
+      "name": "empty-values",
+      "kind": "prop",
+      "demos": []
     },
     {
       "name": "before-commit",
@@ -259,30 +284,51 @@
       "demos": []
     },
     {
-      "name": "value",
-      "kind": "prop",
+      "name": "radio",
+      "kind": "slot",
       "demos": [
         "basic-usage.vue",
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
         "async-options.vue",
         "button-sizes.vue",
         "control-value.vue",
         "custom-fields.vue",
         "disabled.vue",
+        "group-declaration-comparison.vue",
         "group-state.vue",
         "keyboard-navigation.vue",
         "native-control.vue",
         "option-data.vue",
-        "group-declaration-comparison.vue",
         "readonly.vue",
         "set-state.vue",
         "set-style.vue",
+        "state-lab.en-US.vue",
+        "state-lab.vue",
         "vertical.vue"
+      ]
+    },
+    {
+      "name": "read",
+      "kind": "slot",
+      "demos": [
+        "button-sizes.vue",
+        "control-value.vue",
+        "group-state.vue",
+        "keyboard-navigation.vue",
+        "native-control.vue",
+        "option-data.vue",
+        "readonly.vue",
+        "state-lab.en-US.vue",
+        "state-lab.vue"
       ]
     },
     {
       "name": "default",
       "kind": "slot",
       "demos": [
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
         "button-sizes.vue",
         "control-value.vue",
         "group-state.vue",
@@ -306,6 +352,22 @@
       ]
     },
     {
+      "name": "label",
+      "kind": "slot",
+      "demos": [
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "async-options.vue",
+        "button-sizes.vue",
+        "custom-fields.vue",
+        "group-declaration-comparison.vue",
+        "group-state.vue",
+        "keyboard-navigation.vue",
+        "native-control.vue",
+        "option-data.vue"
+      ]
+    },
+    {
       "name": "select",
       "kind": "method",
       "demos": [
@@ -326,16 +388,17 @@
     }
   ],
   "slotNames": [
+    "radio",
+    "read",
     "checked-icon",
-    "unchecked-icon"
+    "unchecked-icon",
+    "label"
   ],
   "slotDefaults": {
+    "radio": false,
+    "read": false,
     "checked-icon": false,
-    "unchecked-icon": false
-  },
-  "methodNames": [
-    "select",
-    "focus",
-    "blur"
-  ]
+    "unchecked-icon": false,
+    "label": false
+  }
 }

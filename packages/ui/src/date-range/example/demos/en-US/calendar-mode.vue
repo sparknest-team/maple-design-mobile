@@ -29,7 +29,7 @@ const range = computed({
           { label: 'Calendar selection', value: 'calendar' },
           { label: 'Column selection', value: 'picker' },
         ]"
-        variant="button"
+        variant="enclosed"
         size="sm"
       />
     </mp-form-item>

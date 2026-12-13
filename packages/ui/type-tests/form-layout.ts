@@ -8,7 +8,7 @@ import type {
 } from '@maple-design/ui-vue'
 
 const layout: FormLayout = 'horizontal'
-const align: FormLabelAlign = 'left'
+const align: FormLabelAlign = 'start'
 const columns: FormColProps = { span: 6, xs: 24, md: { span: 8, offset: 0 } }
 const flex: FormLabelFlex = '6rem'
 const form: FormProps = {
@@ -24,12 +24,12 @@ const form: FormProps = {
 const item: FormItemProps = {
   size: 'lg',
   layout: 'vertical',
-  labelAlign: 'right',
+  labelAlign: 'end',
   labelColFlex: 0,
   wrapperColStyle: { minWidth: '0' },
 }
-// @ts-expect-error Label alignment follows the two-position public contract.
-const badAlign: FormProps = { labelAlign: 'center' }
+// @ts-expect-error Label alignment follows the two-position logical contract.
+const badAlign: FormProps = { labelAlign: 'left' }
 // @ts-expect-error Col span is numeric.
 const badCol: FormProps = { labelColProps: { span: '6' } }
 // @ts-expect-error Auto width is boolean.
@@ -60,10 +60,10 @@ const badStatus: FormItemProps = { validateStatus: 'primary' }
 const badContent: FormItemProps = { contentFlex: 'false' }
 void [decoration, badAsterisk, badStatus, badContent]
 
-const contentAlignment: FormProps = { contentAlign: 'right' }
+const contentAlignment: FormProps = { contentAlign: 'end' }
 const itemContentAlignment: FormItemProps = { contentAlign: 'center' }
-// @ts-expect-error Content alignment is a closed enum.
-const invalidContentAlignment: FormItemProps = { contentAlign: 'stretch' }
+// @ts-expect-error Content alignment only accepts logical start/center/end.
+const invalidContentAlignment: FormItemProps = { contentAlign: 'right' }
 void [contentAlignment, itemContentAlignment, invalidContentAlignment]
 
 const contentAlignType: import('@maple-design/ui-vue').FormContentAlign = 'center'

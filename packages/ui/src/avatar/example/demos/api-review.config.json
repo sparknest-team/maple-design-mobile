@@ -53,6 +53,13 @@
       "initial": "button"
     },
     {
+      "name": "trigger-aria-label",
+      "description": "交互入口的可访问名称",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
       "name": "trigger-icon-style",
       "description": "交互图标的自定义样式",
       "type": "CSSProperties",
@@ -142,6 +149,7 @@
       "name": "error",
       "kind": "slot",
       "demos": [
+        "fallback.en-US.vue",
         "fallback.vue"
       ]
     },
@@ -149,6 +157,7 @@
       "name": "trigger-icon",
       "kind": "slot",
       "demos": [
+        "trigger.en-US.vue",
         "trigger.vue"
       ]
     }
@@ -160,6 +169,5 @@
   "slotDefaults": {
     "error": false,
     "trigger-icon": false
-  },
-  "methodNames": []
+  }
 }

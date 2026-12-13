@@ -3,7 +3,7 @@ import { reactive as __demoReactive, computed as demoComputed, ref as demoRef } 
 
 const __demoAppearance = __demoReactive({ variant: 'default', status: 'default', size: 'md' })
 const demoCompareFields = [
-  { name: 'variant', values: ['default', 'outline'] },
+  { name: 'variant', values: ['default', 'outline', 'tonal'] },
   { name: 'status', values: ['default', 'primary', 'secondary', 'tertiary', 'info', 'success', 'warning', 'danger'] },
   { name: 'size', values: ['xs', 'sm', 'md', 'lg', 'xl'] },
 ]
@@ -22,8 +22,9 @@ const demoComparedOptions = demoComputed(
           :options="[
             { label: 'default', value: 'default' },
             { label: 'outline', value: 'outline' },
+            { label: 'tonal', value: 'tonal' },
           ]"
-          variant="button"
+          variant="enclosed"
           size="sm"
         />
       </mp-form-item>
@@ -55,7 +56,7 @@ const demoComparedOptions = demoComputed(
             { label: 'lg', value: 'lg' },
             { label: 'xl', value: 'xl' },
           ]"
-          variant="button"
+          variant="enclosed"
           size="sm"
         />
       </mp-form-item>

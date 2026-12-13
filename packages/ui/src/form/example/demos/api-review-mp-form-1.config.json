@@ -31,14 +31,14 @@
     {
       "name": "label-align",
       "description": "标签对齐",
-      "type": "'left' | 'right'",
-      "defaultValue": "'right'",
+      "type": "'start' | 'end'",
+      "defaultValue": "'end'",
       "kind": "enum",
       "options": [
-        "left",
-        "right"
+        "start",
+        "end"
       ],
-      "initial": "right"
+      "initial": "end"
     },
     {
       "name": "label-col-props",

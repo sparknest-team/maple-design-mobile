@@ -26,6 +26,16 @@
 
 确认提及后会自动添加空格；后面已有空白字符时不会重复添加。空格会保存在 value 中。提及文字使用主色文字色，不显示背景。
 
+## 外观与状态
+
+### 外观配置对比
+
+选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。
+
+```demo
+../example/demos/appearance-lab.vue
+```
+
 ## 数据与选项
 
 ### 候选筛选与异步搜索
@@ -106,7 +116,12 @@
 | prefix | 触发前缀；支持多字符和多个前缀。选择后只替换光标前匹配的前缀和关键词，保留光标后的文本。 | string \| string[] | '@' |
 | split | 提及前后的分隔符 | string | ' ' |
 | type | 输入形态。input 使用 combobox，textarea 保留多行 textbox。两者通过 aria-autocomplete、aria-controls 和 aria-activedescendant 关联候选列表与活动项。关闭列表或进入只读态会解除活动关联，方向键移动候选时焦点保留在输入框。 | input \| textarea | input |
+| placeholder | 提示文字 | string | undefined |
+| size | 尺寸；未设置时继承 FormItem / Form | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` |
+| variant | 外观变体；未设置时继承 InputGroup，缺省为 `'outline'` | `'filled' \| 'outline' \| 'standard'` | `'outline'` |
 | disabled | 未设置时继承 Form，显式 false 覆盖 | boolean | undefined |
+| status | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | undefined |
+| error | 是否为错误状态；未设置时继承 FormItem | boolean | false |
 | readonly | 未设置时继承 Form，显式 false 覆盖 | boolean | undefined |
 | clearable | 允许清空文本或编辑草稿 | boolean | false |
 | loading | 手动等待反馈，不隐式禁用文本编辑。与候选请求的加载状态合并，等待期间输入框设置 aria-busy，仍可编辑。 | boolean | false |

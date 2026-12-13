@@ -92,7 +92,7 @@ it.each([Demo, EnglishDemo])(
             } else {
               expect(form.findAll('.mp-field-presentation__reference')).toHaveLength(3)
             }
-            for (const align of ['left', 'center', 'right']) {
+            for (const align of ['start', 'center', 'end']) {
               await controls[3].get(`input[value="${align}"]`).setValue(true)
               for (const content of form.findAll('.mp-form-item__content')) {
                 expect((content.element as HTMLElement).style.textAlign).toBe(align)

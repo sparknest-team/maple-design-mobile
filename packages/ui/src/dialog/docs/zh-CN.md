@@ -112,7 +112,7 @@ Dialog.open({ message: '对话框内容', confirmButton: false, cancelButton: fa
 ### Alert 对话框
 
 ```ts
-Dialog.alert({ title: '提示', message: '对话框内容', type: 'info' })
+Dialog.alert({ title: '提示', message: '对话框内容', status: 'info' })
 ```
 
 ### 确认框
@@ -126,7 +126,7 @@ await Dialog.confirm({
 })
 ```
 
-组件式确认框使用相同的 `type="warning"`。
+组件式确认框使用相同的 `status="warning"`。
 
 ### 消息提示
 
@@ -295,7 +295,7 @@ Promise 与 done 共用一次完成状态：`false` / `done(false)` 阻止，`tr
 | `default-open`                                       | 非受控默认显示                  | `boolean`                                     | `false`           |
 | `title`                                              | 标题                            | `string`                                      | `-`               |
 | `message`                                            | 内容（也可用 default 插槽）     | `string`                                      | `-`               |
-| `type`                                               | 类型图标                        | `'info' \| 'success' \| 'warning' \| 'error'` | `-`               |
+| `status`                                             | 状态图标                        | `'info' \| 'success' \| 'warning' \| 'danger'` | `-`               |
 | `simple`                                             | 简洁布局                        | `boolean`                                     | `false`           |
 | `width`                                              | 宽度                            | `number \| string`                            | `-`               |
 | `top`                                                | 顶部距离，`align-center` 时无效 | `number \| string`                            | `-`               |
@@ -371,9 +371,9 @@ Promise 与 done 共用一次完成状态：`false` / `done(false)` 阻止，`tr
 | 方法                                        | 默认行为                            |
 | ------------------------------------------- | ----------------------------------- |
 | `Dialog.open(config)`                       | 普通对话框                          |
-| `Dialog.confirm(config)`                    | `type: 'warning'`、简洁布局         |
+| `Dialog.confirm(config)`                    | `status: 'warning'`、简洁布局       |
 | `Dialog.alert(config)`                      | 无取消按钮，不允许背景层或 ESC 关闭 |
-| `Dialog.info/success/warning/error(config)` | 对应类型、无取消按钮、简洁布局      |
+| `Dialog.info/success/warning/error(config)` | 对应状态（`error` 映射为 `status: 'danger'`）、无取消按钮、简洁布局 |
 | `Dialog.close()`                            | 关闭最近打开的函数式对话框          |
 | `Dialog.setDefaultOptions(config)`          | 设置函数式默认配置                  |
 | `Dialog.resetDefaultOptions()`              | 重置函数式默认配置                  |
@@ -384,7 +384,7 @@ Promise 与 done 共用一次完成状态：`false` / `done(false)` 阻止，`tr
 
 ```ts
 type DialogAction = 'confirm' | 'cancel' | 'close'
-type DialogType = 'info' | 'success' | 'warning' | 'error'
+type DialogStatus = 'info' | 'success' | 'warning' | 'danger'
 ```
 
 ## Types

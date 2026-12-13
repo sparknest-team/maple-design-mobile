@@ -11,7 +11,7 @@ const unmountOpen = ref(false)
   <mp-button status="warning" block @click="hideFooterOpen = true">隐藏 Footer</mp-button>
   <mp-dialog
     v-model:open="hideFooterOpen"
-    type="info"
+    status="info"
     :footer="false"
     title="兰亭序"
     message="兰亭临帖 行书如行云流水"
@@ -19,7 +19,7 @@ const unmountOpen = ref(false)
   <mp-button status="warning" block @click="hideTitleOpen = true">隐藏标题</mp-button>
   <mp-dialog
     v-model:open="hideTitleOpen"
-    type="warning"
+    status="warning"
     hide-title
     aria-label="兰亭序"
     message="兰亭临帖 行书如行云流水"
@@ -27,7 +27,7 @@ const unmountOpen = ref(false)
   <mp-button status="warning" block @click="customBodyOpen = true">自定义 body</mp-button>
   <mp-dialog
     v-model:open="customBodyOpen"
-    type="info"
+    status="info"
     title="兰亭序"
     message-align="center"
     body-class="dialog-demo__body--custom"

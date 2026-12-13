@@ -10,6 +10,7 @@ export function useVerificationForm(props: Readonly<VerificationCodeProps>) {
       ...state.formItem,
       eventHandlers: computed(() => ({})),
       feedback: computed(() => undefined),
+      status: computed(() => undefined),
     })
   }
   return state

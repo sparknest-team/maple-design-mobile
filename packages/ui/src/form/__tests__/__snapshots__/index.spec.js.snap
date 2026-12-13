@@ -7,7 +7,7 @@ exports[`form events 1`] = `
     <div class="mp-form-item__wrapper">
       <div style="--mp-form-content-align: start; --mp-form-content-justify: flex-start; text-align: start; justify-content: flex-start;" class="mp-form-item__content mp-form-item__content--flex">
         <div class="mp-input">
-          <div class="mp-field-decorator mp-field-decorator--size-md mp-field-decorator--variant-outline mp-field-decorator--error">
+          <div class="mp-field-decorator mp-field-decorator--size-md mp-field-decorator--variant-outline mp-field-decorator--status-danger mp-field-decorator--error">
             <!--v-if--><span class="mp-field-decorator__middle"><input id="v-1" autocomplete="off" class="mp-input__inner" type="text" value="" aria-describedby="mp-form-error-v-0" aria-invalid="true"></span>
             <!--v-if-->
             <!--v-if-->
@@ -67,7 +67,7 @@ exports[`form with auto-complete 1`] = `
       <div style="--mp-form-content-align: start; --mp-form-content-justify: flex-start; text-align: start; justify-content: flex-start;" class="mp-form-item__content mp-form-item__content--flex">
         <div class="mp-auto-complete">
           <div class="mp-input">
-            <div class="mp-field-decorator mp-field-decorator--size-md mp-field-decorator--variant-outline mp-field-decorator--error">
+            <div class="mp-field-decorator mp-field-decorator--size-md mp-field-decorator--variant-outline mp-field-decorator--status-danger mp-field-decorator--error">
               <!--v-if--><span class="mp-field-decorator__middle"><input role="combobox" aria-autocomplete="list" aria-expanded="false" autocomplete="off" id="v-2" class="mp-input__inner" type="text" value="" aria-describedby="mp-form-error-v-0" aria-invalid="true"></span>
               <!--v-if-->
               <!--v-if-->
@@ -167,7 +167,7 @@ exports[`form with checkbox 3`] = `
   <div class="mp-form-item mp--box mp-form-item--vertical">
     <!--v-if-->
     <div class="mp-form-item__wrapper">
-      <div style="--mp-form-content-align: start; --mp-form-content-justify: flex-start; text-align: start; justify-content: flex-start;" class="mp-form-item__content mp-form-item__content--flex"><label class="mp-checkbox mp-checkbox--readonly mp-checkbox--error"><span class="mp-checkbox__control"><input id="v-1" class="mp-checkbox__input" type="checkbox" autocomplete="off" value="true" aria-readonly="true" aria-describedby="mp-form-error-v-0" aria-invalid="true"><span class="mp-checkbox__visual" aria-hidden="true"><span class="mp-checkbox__icon"></span></span></span>
+      <div style="--mp-form-content-align: start; --mp-form-content-justify: flex-start; text-align: start; justify-content: flex-start;" class="mp-form-item__content mp-form-item__content--flex"><label class="mp-checkbox mp-checkbox--status-danger mp-checkbox--readonly mp-checkbox--error"><span class="mp-checkbox__control"><input id="v-1" class="mp-checkbox__input" type="checkbox" autocomplete="off" value="true" aria-readonly="true" aria-describedby="mp-form-error-v-0" aria-invalid="true"><span class="mp-checkbox__visual" aria-hidden="true"><span class="mp-checkbox__icon"></span></span></span>
           <!--v-if-->
         </label></div>
       <transition-stub name="mp-form-details" appear="false" persisted="false" css="true" data-form-item-feedback="">
@@ -262,7 +262,7 @@ exports[`form with input 3`] = `
     <div class="mp-form-item__wrapper">
       <div style="--mp-form-content-align: start; --mp-form-content-justify: flex-start; text-align: start; justify-content: flex-start;" class="mp-form-item__content mp-form-item__content--flex">
         <div class="mp-input">
-          <div class="mp-field-decorator mp-field-decorator--size-md mp-field-decorator--variant-outline mp-field-decorator--readonly mp-field-decorator--error">
+          <div class="mp-field-decorator mp-field-decorator--size-md mp-field-decorator--variant-outline mp-field-decorator--status-danger mp-field-decorator--readonly mp-field-decorator--error">
             <!--v-if--><span class="mp-field-decorator__middle"><input id="v-1" autocomplete="off" class="mp-input__inner" type="text" value="" readonly="" aria-describedby="mp-form-error-v-0" aria-invalid="true"></span>
             <!--v-if-->
             <!--v-if-->
@@ -372,7 +372,7 @@ exports[`form with input-number 3`] = `
       <div style="--mp-form-content-align: start; --mp-form-content-justify: flex-start; text-align: start; justify-content: flex-start;" class="mp-form-item__content mp-form-item__content--flex">
         <div class="mp-input-number mp-input-number--mode-button mp-input-number--size-md mp-input-number--readonly">
           <!--v-if-->
-          <div class="mp-field-decorator mp-field-decorator--size-md mp-field-decorator--variant-outline mp-field-decorator--readonly mp-field-decorator--error mp-input-number__field">
+          <div class="mp-field-decorator mp-field-decorator--size-md mp-field-decorator--variant-outline mp-field-decorator--status-danger mp-field-decorator--readonly mp-field-decorator--error mp-input-number__field">
             <!--v-if--><span class="mp-field-decorator__middle"><input id="v-1" autocomplete="off" class="mp-input-number__input" type="text" role="spinbutton" aria-valuenow="0" aria-valuetext="0" inputmode="decimal" value="0" readonly="" aria-invalid="true" aria-describedby="mp-form-error-v-0"></span>
             <!--v-if-->
             <!--v-if-->
@@ -466,7 +466,7 @@ exports[`form with radio 3`] = `
   <div class="mp-form-item mp--box mp-form-item--vertical">
     <!--v-if-->
     <div class="mp-form-item__wrapper">
-      <div style="--mp-form-content-align: start; --mp-form-content-justify: flex-start; text-align: start; justify-content: flex-start;" class="mp-form-item__content mp-form-item__content--flex"><label class="mp-radio mp-radio--readonly mp-radio--error"><input id="v-1" class="mp-radio__input" type="radio" autocomplete="off" value="true" tabindex="0" aria-readonly="true" aria-describedby="mp-form-error-v-0" aria-invalid="true"><span class="mp-radio__control" aria-hidden="true"><span class="mp-radio__icon"></span></span>
+      <div style="--mp-form-content-align: start; --mp-form-content-justify: flex-start; text-align: start; justify-content: flex-start;" class="mp-form-item__content mp-form-item__content--flex"><label class="mp-radio mp-radio--status-danger mp-radio--readonly mp-radio--error"><input id="v-1" class="mp-radio__input" type="radio" autocomplete="off" value="true" tabindex="0" aria-readonly="true" aria-describedby="mp-form-error-v-0" aria-invalid="true"><span class="mp-radio__control" aria-hidden="true"><span class="mp-radio__icon"></span></span>
           <!--v-if-->
         </label></div>
       <transition-stub name="mp-form-details" appear="false" persisted="false" css="true" data-form-item-feedback="">
@@ -535,7 +535,7 @@ exports[`form with rate 2`] = `
     <!--v-if-->
     <div class="mp-form-item__wrapper">
       <div style="--mp-form-content-align: start; --mp-form-content-justify: flex-start; text-align: start; justify-content: flex-start;" class="mp-form-item__content mp-form-item__content--flex">
-        <div class="mp-rate mp-rate--readonly mp-rate--error" role="slider" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" tabindex="0" aria-readonly="true" aria-describedby="mp-form-error-v-0" aria-invalid="true">
+        <div class="mp-rate mp-rate--status-danger mp-rate--readonly mp-rate--error" role="slider" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" tabindex="0" aria-readonly="true" aria-describedby="mp-form-error-v-0" aria-invalid="true">
           <div class="mp-rate__content"><span class="mp-icon mp-rate__content-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="mp-svg-icon" style="width: 1em; height: 1em; flex-shrink: 0;" fill="currentColor" aria-hidden="true" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter" role="img"><!--v-if--><path d="m12 15.39-3.76 2.27.99-4.28-3.32-2.88 4.38-.37L12 6.09l1.71 4.04 4.38.37-3.32 2.88.99 4.28M22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.45 4.73L5.82 21 12 17.27 18.18 21l-1.64-7.03z"></path></svg></span></div>
           <div class="mp-rate__content"><span class="mp-icon mp-rate__content-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="mp-svg-icon" style="width: 1em; height: 1em; flex-shrink: 0;" fill="currentColor" aria-hidden="true" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter" role="img"><!--v-if--><path d="m12 15.39-3.76 2.27.99-4.28-3.32-2.88 4.38-.37L12 6.09l1.71 4.04 4.38.37-3.32 2.88.99 4.28M22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.45 4.73L5.82 21 12 17.27 18.18 21l-1.64-7.03z"></path></svg></span></div>
           <div class="mp-rate__content"><span class="mp-icon mp-rate__content-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="mp-svg-icon" style="width: 1em; height: 1em; flex-shrink: 0;" fill="currentColor" aria-hidden="true" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter" role="img"><!--v-if--><path d="m12 15.39-3.76 2.27.99-4.28-3.32-2.88 4.38-.37L12 6.09l1.71 4.04 4.38.37-3.32 2.88.99 4.28M22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.45 4.73L5.82 21 12 17.27 18.18 21l-1.64-7.03z"></path></svg></span></div>
@@ -594,7 +594,7 @@ exports[`form with select 1`] = `
       <div style="--mp-form-content-align: start; --mp-form-content-justify: flex-start; text-align: start; justify-content: flex-start;" class="mp-form-item__content mp-form-item__content--flex">
         <div class="mp-select">
           <div class="mp-field-decorator mp-field-decorator--size-md mp-field-decorator--variant-outline mp-field-decorator--disabled mp-selection-field mp-selection-field--multiple">
-            <!--v-if--><span class="mp-field-decorator__middle"><span class="mp-selection-field__content"><span class="mp-selection-field__selection"><transition-stub name="mp-tag-fade" appear="false" persisted="false" css="true"><span class="mp-selection-field__tag mp-tag mp-tag--size-sm mp-tag--variant-default mp-tag--status-default mp-tag--checked"><!--v-if-->option1<!--v-if--><!--v-if--></span></transition-stub>
+            <!--v-if--><span class="mp-field-decorator__middle"><span class="mp-selection-field__content"><span class="mp-selection-field__selection"><transition-stub name="mp-tag-fade" appear="false" persisted="false" css="true"><span class="mp-selection-field__tag mp-tag mp-tag--size-sm mp-tag--variant-tonal mp-tag--status-default mp-tag--checked"><!--v-if-->option1<!--v-if--><!--v-if--></span></transition-stub>
             <!--v-if--></span><input id="v-2" class="mp-selection-field__input mp-selection-field__input--with-value" disabled="" aria-expanded="false" aria-autocomplete="list" role="combobox" autocomplete="off" value=""></span></span>
             <!--v-if--><span class="mp-field-decorator__suffix"><!--v-if--><!--v-if--><button type="button" data-field-open-trigger="" disabled="" aria-label="请选择" aria-expanded="false" aria-haspopup="listbox" class="mp-selection-field__icon"><svg xmlns="http://www.w3.org/2000/svg" stroke="currentColor" viewBox="0 0 48 48" class="mp-svg-icon" style="width: 1em; height: 1em; flex-shrink: 0;" fill="none" aria-hidden="true" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter" role="img"><!--v-if--><path d="M39.6 17.443 24.043 33 8.487 17.443"></path></svg></button></span>
             <!--v-if--><span class="mp-field-decorator__border" aria-hidden="true"></span><span class="mp-field-decorator__border-state" aria-hidden="true"></span>
@@ -620,7 +620,7 @@ exports[`form with select 2`] = `
       <div style="--mp-form-content-align: start; --mp-form-content-justify: flex-start; text-align: start; justify-content: flex-start;" class="mp-form-item__content mp-form-item__content--flex">
         <div class="mp-select">
           <div class="mp-field-decorator mp-field-decorator--size-md mp-field-decorator--variant-outline mp-field-decorator--readonly mp-selection-field mp-selection-field--multiple">
-            <!--v-if--><span class="mp-field-decorator__middle"><span class="mp-selection-field__content"><span class="mp-selection-field__selection"><transition-stub name="mp-tag-fade" appear="false" persisted="false" css="true"><span class="mp-selection-field__tag mp-tag mp-tag--size-sm mp-tag--variant-default mp-tag--status-default mp-tag--checked"><!--v-if-->option1<!--v-if--><!--v-if--></span></transition-stub>
+            <!--v-if--><span class="mp-field-decorator__middle"><span class="mp-selection-field__content"><span class="mp-selection-field__selection"><transition-stub name="mp-tag-fade" appear="false" persisted="false" css="true"><span class="mp-selection-field__tag mp-tag mp-tag--size-sm mp-tag--variant-tonal mp-tag--status-default mp-tag--checked"><!--v-if-->option1<!--v-if--><!--v-if--></span></transition-stub>
             <!--v-if--></span><input id="v-2" class="mp-selection-field__input mp-selection-field__input--with-value" aria-expanded="false" aria-autocomplete="list" role="combobox" autocomplete="off" value="" readonly=""></span></span>
             <!--v-if--><span class="mp-field-decorator__suffix"><!--v-if--><!--v-if--><button type="button" data-field-open-trigger="" disabled="" aria-label="请选择" aria-expanded="false" aria-haspopup="listbox" class="mp-selection-field__icon"><svg xmlns="http://www.w3.org/2000/svg" stroke="currentColor" viewBox="0 0 48 48" class="mp-svg-icon" style="width: 1em; height: 1em; flex-shrink: 0;" fill="none" aria-hidden="true" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter" role="img"><!--v-if--><path d="M39.6 17.443 24.043 33 8.487 17.443"></path></svg></button></span>
             <!--v-if--><span class="mp-field-decorator__border" aria-hidden="true"></span><span class="mp-field-decorator__border-state" aria-hidden="true"></span>
@@ -645,8 +645,8 @@ exports[`form with select 3`] = `
     <div class="mp-form-item__wrapper">
       <div style="--mp-form-content-align: start; --mp-form-content-justify: flex-start; text-align: start; justify-content: flex-start;" class="mp-form-item__content mp-form-item__content--flex">
         <div class="mp-select">
-          <div class="mp-field-decorator mp-field-decorator--size-md mp-field-decorator--variant-outline mp-field-decorator--readonly mp-field-decorator--error mp-selection-field mp-selection-field--multiple">
-            <!--v-if--><span class="mp-field-decorator__middle"><span class="mp-selection-field__content"><span class="mp-selection-field__selection"><transition-stub name="mp-tag-fade" appear="false" persisted="false" css="true"><span class="mp-selection-field__tag mp-tag mp-tag--size-sm mp-tag--variant-default mp-tag--status-default mp-tag--checked"><!--v-if-->option1<!--v-if--><!--v-if--></span></transition-stub>
+          <div class="mp-field-decorator mp-field-decorator--size-md mp-field-decorator--variant-outline mp-field-decorator--status-danger mp-field-decorator--readonly mp-field-decorator--error mp-selection-field mp-selection-field--multiple">
+            <!--v-if--><span class="mp-field-decorator__middle"><span class="mp-selection-field__content"><span class="mp-selection-field__selection"><transition-stub name="mp-tag-fade" appear="false" persisted="false" css="true"><span class="mp-selection-field__tag mp-tag mp-tag--size-sm mp-tag--variant-tonal mp-tag--status-default mp-tag--checked"><!--v-if-->option1<!--v-if--><!--v-if--></span></transition-stub>
             <!--v-if--></span><input id="v-2" class="mp-selection-field__input mp-selection-field__input--with-value" aria-expanded="false" aria-autocomplete="list" role="combobox" autocomplete="off" value="" readonly="" aria-invalid="true" aria-describedby="mp-form-error-v-0"></span></span>
             <!--v-if--><span class="mp-field-decorator__suffix"><!--v-if--><!--v-if--><button type="button" data-field-open-trigger="" disabled="" aria-label="请选择" aria-expanded="false" aria-haspopup="listbox" class="mp-selection-field__icon"><svg xmlns="http://www.w3.org/2000/svg" stroke="currentColor" viewBox="0 0 48 48" class="mp-svg-icon" style="width: 1em; height: 1em; flex-shrink: 0;" fill="none" aria-hidden="true" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter" role="img"><!--v-if--><path d="M39.6 17.443 24.043 33 8.487 17.443"></path></svg></button></span>
             <!--v-if--><span class="mp-field-decorator__border" aria-hidden="true"></span><span class="mp-field-decorator__border-state" aria-hidden="true"></span>
@@ -683,7 +683,7 @@ exports[`form with select 4`] = `
       <div style="--mp-form-content-align: start; --mp-form-content-justify: flex-start; text-align: start; justify-content: flex-start;" class="mp-form-item__content mp-form-item__content--flex">
         <div class="mp-select">
           <div class="mp-field-decorator mp-field-decorator--size-md mp-field-decorator--variant-outline mp-field-decorator--readonly mp-selection-field mp-selection-field--multiple">
-            <!--v-if--><span class="mp-field-decorator__middle"><span class="mp-selection-field__content"><span class="mp-selection-field__selection"><transition-stub name="mp-tag-fade" appear="false" persisted="false" css="true"><span class="mp-selection-field__tag mp-tag mp-tag--size-sm mp-tag--variant-default mp-tag--status-default mp-tag--checked"><!--v-if-->option1<!--v-if--><!--v-if--></span></transition-stub>
+            <!--v-if--><span class="mp-field-decorator__middle"><span class="mp-selection-field__content"><span class="mp-selection-field__selection"><transition-stub name="mp-tag-fade" appear="false" persisted="false" css="true"><span class="mp-selection-field__tag mp-tag mp-tag--size-sm mp-tag--variant-tonal mp-tag--status-default mp-tag--checked"><!--v-if-->option1<!--v-if--><!--v-if--></span></transition-stub>
             <!--v-if--></span><input id="v-2" class="mp-selection-field__input mp-selection-field__input--with-value" aria-expanded="false" aria-autocomplete="list" role="combobox" autocomplete="off" value="" readonly=""></span></span>
             <!--v-if--><span class="mp-field-decorator__suffix"><!--v-if--><!--v-if--><button type="button" data-field-open-trigger="" disabled="" aria-label="请选择" aria-expanded="false" aria-haspopup="listbox" class="mp-selection-field__icon"><svg xmlns="http://www.w3.org/2000/svg" stroke="currentColor" viewBox="0 0 48 48" class="mp-svg-icon" style="width: 1em; height: 1em; flex-shrink: 0;" fill="none" aria-hidden="true" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter" role="img"><!--v-if--><path d="M39.6 17.443 24.043 33 8.487 17.443"></path></svg></button></span>
             <!--v-if--><span class="mp-field-decorator__border" aria-hidden="true"></span><span class="mp-field-decorator__border-state" aria-hidden="true"></span>
@@ -733,7 +733,7 @@ exports[`form with slider 2`] = `
     <!--v-if-->
     <div class="mp-form-item__wrapper">
       <div style="--mp-form-content-align: start; --mp-form-content-justify: flex-start; text-align: start; justify-content: flex-start;" class="mp-form-item__content mp-form-item__content--flex">
-        <div class="mp-slider mp-slider--horizontal mp-slider--readonly mp-slider--error">
+        <div class="mp-slider mp-slider--horizontal mp-slider--status-danger mp-slider--readonly mp-slider--error">
           <div class="mp-slider__track">
             <div class="mp-slider__rail"></div>
             <div class="mp-slider__fill" style="left: 0%; width: 5%;"></div>
@@ -795,7 +795,7 @@ exports[`form with switch 1`] = `
   <div class="mp-form-item mp--box mp-form-item--vertical">
     <!--v-if-->
     <div class="mp-form-item__wrapper">
-      <div style="--mp-form-content-align: start; --mp-form-content-justify: flex-start; text-align: start; justify-content: flex-start;" class="mp-form-item__content mp-form-item__content--flex"><button type="button" role="switch" class="mp-switch mp-switch--variant-circle mp-switch--size-md mp-switch--disabled" aria-checked="false" aria-disabled="true" disabled=""><span class="mp-switch__track" aria-hidden="true"></span><span class="mp-switch__text"></span><span class="mp-switch__handle" style="box-shadow: 0 1px 3px var(--mp-switch-shadow-color);"><!--v-if--></span></button></div>
+      <div style="--mp-form-content-align: start; --mp-form-content-justify: flex-start; text-align: start; justify-content: flex-start;" class="mp-form-item__content mp-form-item__content--flex"><button type="button" role="switch" class="mp-switch mp-switch--variant-default mp-switch--size-md mp-switch--disabled" aria-checked="false" aria-disabled="true" disabled=""><span class="mp-switch__track" aria-hidden="true"></span><span class="mp-switch__text"></span><span class="mp-switch__handle" style="box-shadow: 0 1px 3px var(--mp-switch-shadow-color);"><!--v-if--></span></button></div>
       <transition-stub name="mp-form-details" appear="false" persisted="false" css="true" data-form-item-feedback="">
         <!--v-if-->
       </transition-stub>
@@ -810,7 +810,7 @@ exports[`form with switch 2`] = `
   <div class="mp-form-item mp--box mp-form-item--vertical">
     <!--v-if-->
     <div class="mp-form-item__wrapper">
-      <div style="--mp-form-content-align: start; --mp-form-content-justify: flex-start; text-align: start; justify-content: flex-start;" class="mp-form-item__content mp-form-item__content--flex"><button type="button" role="switch" class="mp-switch mp-switch--variant-circle mp-switch--size-md mp-switch--error" aria-checked="false" aria-readonly="true" aria-describedby="mp-form-error-v-0" aria-invalid="true"><span class="mp-switch__track" aria-hidden="true"></span><span class="mp-switch__text"></span><span class="mp-switch__handle" style="box-shadow: 0 1px 3px var(--mp-switch-shadow-color);"><!--v-if--></span></button></div>
+      <div style="--mp-form-content-align: start; --mp-form-content-justify: flex-start; text-align: start; justify-content: flex-start;" class="mp-form-item__content mp-form-item__content--flex"><button type="button" role="switch" class="mp-switch mp-switch--variant-default mp-switch--size-md mp-switch--status-danger mp-switch--error" aria-checked="false" aria-readonly="true" aria-describedby="mp-form-error-v-0" aria-invalid="true"><span class="mp-switch__track" aria-hidden="true"></span><span class="mp-switch__text"></span><span class="mp-switch__handle" style="box-shadow: 0 1px 3px var(--mp-switch-shadow-color);"><!--v-if--></span></button></div>
       <transition-stub name="mp-form-details" appear="false" persisted="false" css="true" data-form-item-feedback="">
         <div class="mp-form-details">
           <div id="mp-form-error-v-0" class="mp-form-details__error-message">
@@ -836,7 +836,7 @@ exports[`form with switch 3`] = `
   <div class="mp-form-item mp--box mp-form-item--vertical">
     <!--v-if-->
     <div class="mp-form-item__wrapper">
-      <div style="--mp-form-content-align: start; --mp-form-content-justify: flex-start; text-align: start; justify-content: flex-start;" class="mp-form-item__content mp-form-item__content--flex"><button type="button" role="switch" class="mp-switch mp-switch--variant-circle mp-switch--size-md" aria-checked="false" aria-readonly="true"><span class="mp-switch__track" aria-hidden="true"></span><span class="mp-switch__text"></span><span class="mp-switch__handle" style="box-shadow: 0 1px 3px var(--mp-switch-shadow-color);"><!--v-if--></span></button></div>
+      <div style="--mp-form-content-align: start; --mp-form-content-justify: flex-start; text-align: start; justify-content: flex-start;" class="mp-form-item__content mp-form-item__content--flex"><button type="button" role="switch" class="mp-switch mp-switch--variant-default mp-switch--size-md" aria-checked="false" aria-readonly="true"><span class="mp-switch__track" aria-hidden="true"></span><span class="mp-switch__text"></span><span class="mp-switch__handle" style="box-shadow: 0 1px 3px var(--mp-switch-shadow-color);"><!--v-if--></span></button></div>
       <transition-stub name="mp-form-details" appear="false" persisted="false" css="true" data-form-item-feedback="">
         <!--v-if-->
       </transition-stub>
@@ -908,7 +908,7 @@ exports[`form with upload 3`] = `
     <!--v-if-->
     <div class="mp-form-item__wrapper">
       <div style="--mp-form-content-align: start; --mp-form-content-justify: flex-start; text-align: start; justify-content: flex-start;" class="mp-form-item__content mp-form-item__content--flex">
-        <div class="mp-upload mp-upload--text"><input class="mp-upload__input" type="file" disabled="" aria-describedby="mp-form-error-v-0">
+        <div class="mp-upload mp-upload--text mp-upload--status-danger mp-upload--error"><input class="mp-upload__input" type="file" disabled="" aria-describedby="mp-form-error-v-0">
           <div class="mp-upload__content">
             <!--v-if-->
             <!--v-if-->

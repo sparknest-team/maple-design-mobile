@@ -40,7 +40,7 @@ import __apiReviewRawConfig from './api-review-mp-switch-2.config.json'
             :context="__reviewSlot"
             :controls="__apiReview.controls"
             :record="__apiReview.record" /></template></mp-switch
-      ><mp-switch variant="round" aria-label="Text slots" v-bind="__apiReview.bindings" v-on="__apiReview.listeners"
+      ><mp-switch shape="rounded" aria-label="Text slots" v-bind="__apiReview.bindings" v-on="__apiReview.listeners"
         ><template v-if="__apiReview.slotEnabled['checked'] !== false" #checked>ON</template
         ><template v-if="__apiReview.slotEnabled['unchecked'] !== false" #unchecked>OFF</template
         ><template v-if="__apiReview.slotEnabled['checked-icon']" #checked-icon="__reviewSlot"

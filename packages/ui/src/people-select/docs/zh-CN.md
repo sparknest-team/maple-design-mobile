@@ -49,6 +49,16 @@ setPropsDefaults 在挂载前配置一次，修改组件定义的默认属性；
 
 <demo src="../example/demos/multiple.vue"></demo>
 
+## 外观与状态
+
+### 外观配置对比
+
+选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。
+
+```demo
+../example/demos/appearance-lab.vue
+```
+
 ## 异步数据
 
 ### options 加载函数
@@ -84,6 +94,8 @@ setPropsDefaults 在挂载前配置一次，修改组件定义的默认属性；
 | label | string | '' | 候选缺失时的响应式回显姓名。 |
 | default-text | string | '-' | 人员信息不可用时的默认姓名文本。 |
 | placeholder | string | undefined | 可编辑字段的占位内容。 |
+| size | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 控件尺寸；未设置时继承 FormItem / Form。 |
+| variant | `'filled' \| 'outline' \| 'standard'` | `'outline'` | 外观变体；未设置时继承 InputGroup。 |
 | name | string | undefined | 传给内部 Select 的表单名称。 |
 | show-avatar | boolean | true | 显示人员头像；头像失败时保留姓名。 |
 | show-phone | boolean | false | 人员阅读内容显示电话按钮；未提供 call 时禁用。 |
@@ -95,6 +107,8 @@ setPropsDefaults 在挂载前配置一次，修改组件定义的默认属性；
 | read-pretty | boolean | undefined | 统一字段纯阅读状态，省略时继承表单；不请求函数候选。 |
 | edit-mode | FieldEditMode<br>`'direct' \| 'popup'` | undefined | 字段编辑入口，省略时继承 FormItem / Form，否则 direct。 |
 | disabled | boolean | undefined | 省略时继承表单；允许读取姓名，禁止打开、选择和清空。 |
+| status | `SemanticStatus` | undefined | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
+| error | boolean | false | 是否为错误状态；未设置时继承 FormItem |
 | readonly | boolean | undefined | 省略时继承表单；保留回显读取，禁止编辑。 |
 | filterable | boolean | true | 显示候选搜索输入。 |
 | filter-option | FilterOption | undefined | 本地过滤策略；函数候选默认不重复过滤，数组默认过滤。 |

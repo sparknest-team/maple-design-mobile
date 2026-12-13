@@ -25,7 +25,7 @@ const demoComparedOptions = demoComputed(
             { label: 'outline', value: 'outline' },
             { label: 'standard', value: 'standard' },
           ]"
-          variant="button"
+          variant="enclosed"
           size="sm"
         />
       </mp-form-item>
@@ -40,7 +40,7 @@ const demoComparedOptions = demoComputed(
             { label: 'warning', value: 'warning' },
             { label: 'danger', value: 'danger' },
           ]"
-          variant="button"
+          variant="enclosed"
           size="sm"
         />
       </mp-form-item>

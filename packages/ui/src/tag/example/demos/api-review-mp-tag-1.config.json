@@ -46,11 +46,17 @@
       "initial": "md"
     },
     {
-      "name": "round",
-      "description": "是否为圆角胶囊形",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean"
+      "name": "shape",
+      "description": "几何形状：default 跟随主题圆角，rounded 为圆角矩形，pill 为胶囊形",
+      "type": "'default' | 'rounded' | 'pill'",
+      "defaultValue": "'default'",
+      "kind": "enum",
+      "options": [
+        "default",
+        "rounded",
+        "pill"
+      ],
+      "initial": "default"
     },
     {
       "name": "show",
