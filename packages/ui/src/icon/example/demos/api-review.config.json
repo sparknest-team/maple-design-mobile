@@ -5,7 +5,16 @@
       "description": "已注册图标名称；默认插槽优先",
       "type": "string",
       "defaultValue": "undefined",
-      "kind": "string"
+      "kind": "enum",
+      "options": [
+        "arrow-left",
+        "arrow-right",
+        "check-circle",
+        "info-circle",
+        "refresh",
+        "search"
+      ],
+      "initial": "arrow-left"
     },
     {
       "name": "size",

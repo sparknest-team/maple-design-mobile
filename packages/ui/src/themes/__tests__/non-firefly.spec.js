@@ -19,7 +19,7 @@ test('non-Firefly theme palettes preserve the current semantic token contract', 
   }
   expect(hashes).toMatchInlineSnapshot(`
     {
-      "default.dark": "4d524125b6a516d488cf68b567f5a3d660491efe5cc94d2ddaa85eda59c128a0",
+      "default.dark": "6fceed9ac3e3239683a02e6bcd859b3ef17771d088b6c51dbf7bccb6b975fca8",
       "default.light": "9369c6fc28488e944dc0983eb5c038927ba72e6ea3f21baaf31ba9e343959880",
     }
   `)

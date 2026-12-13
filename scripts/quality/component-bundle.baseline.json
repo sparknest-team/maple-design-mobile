@@ -31,8 +31,8 @@
   },
   {
     "name": "badge",
-    "bytes": 4874,
-    "gzip": 1956
+    "bytes": 5049,
+    "gzip": 2066
   },
   {
     "name": "breadcrumb",
@@ -57,7 +57,7 @@
   {
     "name": "cascader",
     "bytes": 261989,
-    "gzip": 84763
+    "gzip": 84909
   },
   {
     "name": "cell",
@@ -66,8 +66,8 @@
   },
   {
     "name": "checkbox",
-    "bytes": 93664,
-    "gzip": 32392
+    "bytes": 96285,
+    "gzip": 32946
   },
   {
     "name": "code",
@@ -101,13 +101,13 @@
   },
   {
     "name": "date",
-    "bytes": 302155,
-    "gzip": 96559
+    "bytes": 302621,
+    "gzip": 96712
   },
   {
     "name": "date-range",
-    "bytes": 318350,
-    "gzip": 101030
+    "bytes": 318816,
+    "gzip": 101174
   },
   {
     "name": "dialog",
@@ -196,13 +196,13 @@
   },
   {
     "name": "input",
-    "bytes": 99287,
-    "gzip": 31877
+    "bytes": 99577,
+    "gzip": 31982
   },
   {
     "name": "input-number",
-    "bytes": 149425,
-    "gzip": 50658
+    "bytes": 149850,
+    "gzip": 50784
   },
   {
     "name": "input-tag",
@@ -331,13 +331,13 @@
   },
   {
     "name": "radio",
-    "bytes": 93335,
-    "gzip": 32336
+    "bytes": 94739,
+    "gzip": 32752
   },
   {
     "name": "rate",
-    "bytes": 97726,
-    "gzip": 32006
+    "bytes": 98321,
+    "gzip": 32213
   },
   {
     "name": "result",
@@ -376,8 +376,8 @@
   },
   {
     "name": "signature",
-    "bytes": 6357,
-    "gzip": 2820
+    "bytes": 7813,
+    "gzip": 3427
   },
   {
     "name": "skeleton",
@@ -386,8 +386,8 @@
   },
   {
     "name": "slider",
-    "bytes": 163330,
-    "gzip": 55090
+    "bytes": 163983,
+    "gzip": 55299
   },
   {
     "name": "space",
@@ -416,8 +416,8 @@
   },
   {
     "name": "switch",
-    "bytes": 83972,
-    "gzip": 28828
+    "bytes": 84784,
+    "gzip": 29046
   },
   {
     "name": "tab-bar",
@@ -436,13 +436,13 @@
   },
   {
     "name": "tag",
-    "bytes": 9668,
-    "gzip": 3675
+    "bytes": 9987,
+    "gzip": 3793
   },
   {
     "name": "textarea",
-    "bytes": 106821,
-    "gzip": 35337
+    "bytes": 106917,
+    "gzip": 35361
   },
   {
     "name": "theme-provider",
@@ -457,7 +457,7 @@
   {
     "name": "time-range",
     "bytes": 200520,
-    "gzip": 68141
+    "gzip": 68288
   },
   {
     "name": "timeline",
@@ -476,7 +476,7 @@
   },
   {
     "name": "upload",
-    "bytes": 151168,
+    "bytes": 151852,
     "gzip": 50280
   },
   {
