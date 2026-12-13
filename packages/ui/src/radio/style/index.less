@@ -55,6 +55,19 @@
   &--checked &__control {
     color: var(--mp-internal-radio-instance-checked, var(--mp-radio-control-color-checked));
   }
+  .status(@status) {
+    &--status-@{status}.mp-radio--checked:not(.mp-radio--error):not(.mp-radio--disabled) &__control {
+      color: var(--mp-internal-radio-instance-checked, var(~'--mp-radio-status-@{status}-color'));
+    }
+  }
+  .status(default);
+  .status(primary);
+  .status(secondary);
+  .status(tertiary);
+  .status(info);
+  .status(success);
+  .status(warning);
+  .status(danger);
   &--checked &__icon::after {
     transform: scale(1);
   }
@@ -88,6 +101,10 @@
   }
   &--horizontal {
     flex-direction: row;
+  }
+  &--block {
+    display: flex;
+    width: 100%;
   }
 }
 @import './radio-button.less';

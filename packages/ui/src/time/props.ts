@@ -71,20 +71,9 @@ export const props = {
   /** 错误状态；undefined 继承 Form，显式 false 覆盖。 */
   error: { type: Boolean, default: undefined },
   readonly: { type: Boolean, default: undefined },
-  ...pickProps(fieldDecoratorProps, [
-    'size',
-    'variant',
-    'placeholder',
-    'line',
-    'hint',
-    'textColor',
-    'focusColor',
-    'blurColor',
-    'disabled',
-    'clearable',
-  ]),
+  ...pickProps(fieldDecoratorProps, ['size', 'status', 'variant', 'placeholder', 'hint', 'disabled', 'clearable']),
   disabled: { type: Boolean, default: undefined },
-  variant: { ...fieldDecoratorProps.variant, default: 'outline' },
+  variant: { ...fieldDecoratorProps.variant, default: undefined },
 }
 
 export type TimeProps = import('../_utils/public-props').CompatiblePublicProps<typeof props>

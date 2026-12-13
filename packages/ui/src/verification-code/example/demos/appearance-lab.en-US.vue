@@ -1,11 +1,12 @@
 <script setup>
-import { reactive as __demoReactive, computed as demoComputed, ref as demoRef, ref } from 'vue'
+import { computed as demoComputed, reactive as __demoReactive, ref as demoRef, ref } from 'vue'
 
-const value = ref('123456')
-const __demoAppearance = __demoReactive({ variant: 'filled', size: 'md' })
+const value = ref('1234')
+const __demoAppearance = __demoReactive({ variant: 'outline', size: 'sm', status: 'default' })
 const demoCompareFields = [
   { name: 'variant', values: ['filled', 'outline', 'standard'] },
   { name: 'size', values: ['xs', 'sm', 'md', 'lg', 'xl'] },
+  { name: 'status', values: ['default', 'primary', 'secondary', 'tertiary', 'info', 'success', 'warning', 'danger'] },
 ]
 const demoCompareAxis = demoRef('variant')
 const demoComparedOptions = demoComputed(
@@ -24,7 +25,7 @@ const demoComparedOptions = demoComputed(
             { label: 'outline', value: 'outline' },
             { label: 'standard', value: 'standard' },
           ]"
-          variant="button"
+          variant="enclosed"
           size="sm"
         />
       </mp-form-item>
@@ -39,7 +40,25 @@ const demoComparedOptions = demoComputed(
             { label: 'lg', value: 'lg' },
             { label: 'xl', value: 'xl' },
           ]"
-          variant="button"
+          variant="enclosed"
+          size="sm"
+        />
+      </mp-form-item>
+      <mp-form-item layout="vertical" size="sm" label="status">
+        <mp-radio-group
+          v-model="__demoAppearance['status']"
+          aria-label="status"
+          :options="[
+            { label: 'default', value: 'default' },
+            { label: 'primary', value: 'primary' },
+            { label: 'secondary', value: 'secondary' },
+            { label: 'tertiary', value: 'tertiary' },
+            { label: 'info', value: 'info' },
+            { label: 'success', value: 'success' },
+            { label: 'warning', value: 'warning' },
+            { label: 'danger', value: 'danger' },
+          ]"
+          variant="enclosed"
           size="sm"
         />
       </mp-form-item>
@@ -60,9 +79,11 @@ const demoComparedOptions = demoComputed(
         </p>
         <mp-verification-code
           v-model="value"
-          :length="6"
+          :length="4"
+          align="start"
+          :aria-label="`${demoCompareAxis}=${sample}`"
           v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
-        ></mp-verification-code>
+        />
       </section>
     </div>
   </mp-space>

@@ -4,24 +4,17 @@ import { describe, expect, test, vi } from 'vitest'
 import Textarea from '..'
 import MpTextarea from '../Textarea.vue'
 
-test('textarea leaves placeholder tokens inheritable and disabled wins over custom colors', async () => {
+test('textarea leaves placeholder tokens inheritable', async () => {
   const wrapper = mount(MpTextarea, { props: { placeholder: 'Hint', hint: false } })
   const input = wrapper.get('textarea')
   const localPlaceholder = () => input.element.style.getPropertyValue('--mp-textarea-placeholder-color')
   expect(localPlaceholder()).toBe('')
   await input.trigger('focus')
   expect(localPlaceholder()).toBe('')
-  await wrapper.setProps({ focusColor: '#123456', textColor: '#654321' })
-  expect(localPlaceholder()).toBe('#123456')
   await wrapper.setProps({ disabled: true, error: true })
   expect(localPlaceholder()).toBe('')
   expect(input.element.style.color).toBe('')
   expect(input.element.disabled).toBe(true)
-  await wrapper.setProps({ disabled: false })
-  expect(localPlaceholder()).toBe('')
-  await wrapper.setProps({ error: false, blurColor: '#abcdef' })
-  await input.trigger('blur')
-  expect(localPlaceholder()).toBe('#abcdef')
   wrapper.unmount()
 })
 

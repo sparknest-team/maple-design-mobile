@@ -44,12 +44,9 @@ export const props = {
   placeholder: [String, Array] as PropType<string | string[]>,
   separator: { type: String, default: ' ~ ' },
   size: fieldDecoratorProps.size,
-  variant: { ...fieldDecoratorProps.variant, default: 'outline' },
+  status: fieldDecoratorProps.status,
+  variant: { ...fieldDecoratorProps.variant, default: undefined },
   hint: fieldDecoratorProps.hint,
-  line: fieldDecoratorProps.line,
-  textColor: fieldDecoratorProps.textColor,
-  focusColor: fieldDecoratorProps.focusColor,
-  blurColor: fieldDecoratorProps.blurColor,
 }
 export type DateRangeProps = import('../_utils/public-props').CompatiblePublicProps<typeof props>
 export type DateRangeType = NonNullable<DateRangeProps['type']>

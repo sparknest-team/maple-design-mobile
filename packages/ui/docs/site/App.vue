@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import {
   DemoIframeView,
@@ -8,7 +8,14 @@ import {
   provideDocsContext,
   useDocsDirection,
 } from '@sparknest/ui-doc-preview-vue'
-import { currentStyleVars, currentThemePreset } from '@maple-design/cli-vue/docs/theme'
+import {
+  currentStyleVars,
+  currentTheme,
+  currentThemePreset,
+  getBrowserTheme,
+  isDarkTheme,
+  setTheme,
+} from '@maple-design/cli-vue/docs/theme'
 import { pages, searchIndexUrl } from 'virtual:docs-site'
 import { iframeLoaders } from 'virtual:docs-iframes'
 import ThemeProvider from '../../src/theme-provider'
@@ -22,7 +29,55 @@ const siteTitle = __MAPLE_SITE__.title
 const siteLogo = __MAPLE_SITE__.logo.startsWith('/') ? baseUrl + __MAPLE_SITE__.logo.slice(1) : __MAPLE_SITE__.logo
 const isIframeMode = typeof window !== 'undefined' && window.location.pathname.endsWith('-iframe.html')
 const isMobileFrame = typeof window !== 'undefined' && window.frameElement?.id === 'mobile'
+const isPlaygroundMode =
+  typeof window !== 'undefined' &&
+  !isIframeMode &&
+  !isMobileFrame &&
+  (new URLSearchParams(window.location.search).get('mode') === 'edit' ||
+    window.location.hash.slice(1).startsWith('playground='))
+
+const DemoWorkspace = defineAsyncComponent(async () => {
+  const mod = (await import('@sparknest/ui-doc-preview-vue')) as Record<string, unknown>
+  return (mod.DemoWorkspace as never) ?? { template: '<div />' }
+})
+
+async function loadLocalPlaygroundModules() {
+  const [vue, ui, icons] = await Promise.all([
+    import('vue'),
+    import('../../src/index'),
+    import('@maple-design/icons-vue'),
+  ])
+  return {
+    vue,
+    '@maple-design/ui-vue': ui,
+    '@maple-design/icons-vue': icons,
+  }
+}
+
+const loadLocalPlaygroundCompiler = () => import('@vue/compiler-sfc/dist/compiler-sfc.esm-browser.js')
+const themeScope = isMobileFrame ? 'demo' : 'site'
 const dark = ref(false)
+
+function syncStoredTheme() {
+  const theme = getBrowserTheme(themeScope)
+  if (currentTheme.value !== theme) {setTheme(theme)}
+  dark.value = isDarkTheme(theme)
+}
+
+watch(
+  currentTheme,
+  (theme) => {
+    if (theme) {dark.value = isDarkTheme(theme)}
+  },
+  { immediate: true },
+)
+
+onMounted(() => {
+  syncStoredTheme()
+  window.addEventListener('storage', syncStoredTheme)
+})
+
+onBeforeUnmount(() => window.removeEventListener('storage', syncStoredTheme))
 
 const currentPage = computed(() => {
   const normalized = route.path
@@ -35,8 +90,18 @@ const currentPage = computed(() => {
 const lang = computed<'zh-CN' | 'en-US'>(() =>
   route.path.startsWith('/en-US/') || route.query.language === 'en-US' ? 'en-US' : 'zh-CN',
 )
+const typesHeadingPattern = /^(?:types?|类型|类型定义|type\s+definitions?)$/i
 const frontmatter = computed(() => currentPage.value?.frontmatter ?? {})
-const headers = computed(() => currentPage.value?.headers ?? [])
+const headers = computed(() => {
+  let inTypesSection = false
+  return (currentPage.value?.headers ?? []).filter((header) => {
+    if (header.level <= 2) {
+      inTypesSection = header.level === 2 && typesHeadingPattern.test(header.title.trim())
+      return true
+    }
+    return !(header.level === 3 && inTypesSection)
+  })
+})
 const pageRef = computed(() => currentPage.value)
 const pagesRef = computed(() => pages)
 
@@ -81,6 +146,12 @@ watch(
 <template>
   <ThemeProvider :theme="currentThemePreset" :style="{ ...currentStyleVars, display: 'contents' }">
     <DemoIframeView v-if="isIframeMode" :loaders="iframeLoaders" />
+    <DemoWorkspace
+      v-else-if="isPlaygroundMode"
+      default-mobile-viewport
+      :load-local-modules="loadLocalPlaygroundModules"
+      :load-local-compiler="loadLocalPlaygroundCompiler"
+    />
     <main v-else-if="isMobileFrame" class="maple-mobile-screen">
       <router-view />
     </main>
@@ -104,16 +175,19 @@ watch(
         <h1>404</h1>
         <p>{{ lang === 'en-US' ? 'Page not found.' : '页面不存在。' }}</p>
       </div>
-      <template v-if="!isLanding" #aside="{ headers: pageHeaders }">
+      <template v-if="!isLanding" #aside="{ headers: pageHeaders, activeSlug }">
         <MobilePreview :src="mobileFrameUrl" :locale="lang">
-          <aside v-if="pageHeaders.length" class="ds-toc">
+          <aside v-if="(pageHeaders?.length ? pageHeaders : headers).length" class="ds-toc">
             <p class="ds-toc-title">{{ lang === 'en-US' ? 'On this page' : '本页目录' }}</p>
             <a
-              v-for="header in pageHeaders"
+              v-for="header in (pageHeaders?.length ? pageHeaders : headers)"
               :key="header.slug"
               :href="`#${header.slug}`"
               class="ds-toc-link"
-              :class="{ 'ds-toc-link--h3': header.level === 3 }"
+              :class="{
+                'ds-toc-link--h3': header.level === 3,
+                'ds-toc-link--active': activeSlug === header.slug,
+              }"
             >
               {{ header.title }}
             </a>

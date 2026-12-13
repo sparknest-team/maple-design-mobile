@@ -21,7 +21,7 @@ const times = ref(['09:30:17', '18:00:23'])
           { label: 'Minute / hour', value: 'minute-hour' },
           { label: 'Second only', value: 'second' },
         ]"
-        variant="button"
+        variant="enclosed"
         size="sm"
       />
     </mp-form-item>

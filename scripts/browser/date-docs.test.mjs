@@ -13,16 +13,7 @@ after(async () => {
   await browser?.close()
 })
 
-for (const theme of [
-  'lightTheme',
-  'darkTheme',
-  'mapleLightTheme',
-  'mapleDarkTheme',
-  'alpsLightTheme',
-  'alpsDarkTheme',
-  'fireflyLightTheme',
-  'fireflyDarkTheme',
-]) {
+for (const theme of ['lightTheme', 'darkTheme', 'fireflyLightTheme', 'fireflyDarkTheme']) {
   test(`${theme}: built date and range demos are accessible and the month is not clipped`, async () => {
     const context = await browser.newContext({ ...devices['iPhone 13'], reducedMotion: 'reduce' })
     const errors = []
@@ -39,18 +30,7 @@ for (const theme of [
         ['page', '翻页'],
         ['scroll', '多月虚拟滚动'],
         ['line', '单行周日历'],
-      ][
-        [
-          'lightTheme',
-          'darkTheme',
-          'mapleLightTheme',
-          'mapleDarkTheme',
-          'alpsLightTheme',
-          'alpsDarkTheme',
-          'fireflyLightTheme',
-          'fireflyDarkTheme',
-        ].indexOf(theme) % 3
-      ]
+      ][['lightTheme', 'darkTheme', 'fireflyLightTheme', 'fireflyDarkTheme'].indexOf(theme) % 3]
       const chooseMode = async (name) => {
         await chooseDemoOption(page, name, label)
       }

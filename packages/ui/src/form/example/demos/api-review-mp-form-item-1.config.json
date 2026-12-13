@@ -66,14 +66,14 @@
     {
       "name": "label-align",
       "description": "标签对齐",
-      "type": "'left' | 'right'",
+      "type": "'start' | 'end'",
       "defaultValue": "-",
       "kind": "enum",
       "options": [
-        "left",
-        "right"
+        "start",
+        "end"
       ],
-      "initial": "left"
+      "initial": "start"
     },
     {
       "name": "label-col-props",

@@ -50,7 +50,7 @@ Button 的禁用配色按变体区分：彩色实心使用淡化状态背景；t
 
 继承最近的 `dir="ltr|rtl"`，支持运行时切换和局部覆盖。图标与内容按阅读顺序排列，stacked 仍由上到下排列，不整体镜像插槽图形。ButtonGroup 的横向排列、拼接边框与首尾圆角由组方向决定，子按钮可以单独设置文字方向；单个按钮保留完整圆角，纵向组保持上下顺序。使用原生 Tab、Enter、Space 操作，普通按钮组不额外接管左右键；禁用和加载规则保持不变。
 
-使用内置图标，切换四种变体和五档尺寸，对比纯图标、横排图文、上下堆叠。堆叠按钮按内容撑高，上下至少保留 8px 内边距。纯图标只传 icon 插槽；round 控制圆形，stacked 控制上下排列。
+使用内置图标，切换四种变体和五档尺寸，对比纯图标、横排图文、上下堆叠。堆叠按钮按内容撑高，上下至少保留 8px 内边距。纯图标只传 icon 插槽；`shape` 控制几何形状（默认跟随主题 `--mp-button-border-radius`，`pill` 为胶囊形，`circle` 为 `1:1` 正圆形，`rounded` 为常规圆角矩形），stacked 控制上下排列。
 
 ```demo
 ../example/demos/icons.vue
@@ -149,7 +149,7 @@ Button 的禁用配色按变体区分：彩色实心使用淡化状态背景；t
 | size          | 尺寸；省略时继承按钮组，否则 md                                                                  | `xs / sm / md / lg / xl`                  | `undefined`    |
 | html-type     | 原生按钮类型                                                                                     | `button / submit / reset`                 | `button`       |
 | component     | 根标签，链接属性通过 attrs 传入                                                                  | `button / a`                              | `button`       |
-| round         | 圆形按钮                                                                                         | `boolean`                                 | `false`        |
+| shape         | 几何形状；省略时继承按钮组，默认跟随主题 `--mp-button-border-radius`                             | `default / rounded / pill / circle`       | `undefined`    |
 | block         | 占满可用宽度                                                                                     | `boolean`                                 | `false`        |
 | loading       | 加载状态，禁止点击和链接跳转                                                                     | `boolean`                                 | `false`        |
 | loading-type  | 加载动画；与 Loading 的 type 相同，line 模式不适用                                               | `circle / wave / cube / rect / disappear` | `circle`       |
@@ -192,6 +192,7 @@ Button 的禁用配色按变体区分：彩色实心使用淡化状态背景；t
 | status | 子按钮默认语义状态；子按钮可覆盖 | `SemanticStatus`<br>`'default' \| 'primary' \| 'secondary' \| 'tertiary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | default |
 | size | 子按钮默认尺寸；子按钮可覆盖 | xs / sm / md / lg / xl | undefined |
 | variant | 子按钮默认外观；相邻按钮按生效变体拼接，允许混合 | default / standard / text / outline / tonal | outline |
+| shape | 连体按钮组首尾圆角与子按钮默认形状 | default / rounded / pill | default |
 | color | 子按钮默认自定义色；子按钮可覆盖 | string | undefined |
 | text-color | 子按钮默认文字色；子按钮可覆盖 | string | undefined |
 | disabled | 子按钮默认禁用状态；显式 false 可覆盖组 true | boolean | false |
@@ -201,7 +202,7 @@ Button 的禁用配色按变体区分：彩色实心使用淡化状态背景；t
 
 根元素默认 `role="group"`；使用 `aria-label` 或 `aria-labelledby` 为需要命名的操作组提供名称。原生属性可覆盖 role，普通按钮组仍使用 Tab / Enter / Space，不自动接管方向键。
 
-**继承边界：** status、size、variant、color、text-color、disabled、stacked 按子按钮显式值优先。elevation 始终由组管理，子按钮自己的 elevation 不生效。嵌套组使用最近组的配置和默认值，不自动叠加外层禁用。
+**继承边界：** status、size、variant、shape、color、text-color、disabled、stacked 按子按钮显式值优先。elevation 始终由组管理，子按钮自己的 elevation 不生效。嵌套组使用最近组的配置和默认值，不自动叠加外层禁用。
 
 ### ButtonGroup Events
 
@@ -213,7 +214,7 @@ Button 的禁用配色按变体区分：彩色实心使用淡化状态背景；t
 | --- | --- | --- |
 | default | 连体样式支持组根元素下直接相邻的 Button DOM 节点 | — |
 
-**组合边界：** 额外的 DOM 包装层、前后文本和其他控件不属于连体外观契约。包装层内的按钮仍可能继承配置，但不会获得相同拼接效果。组接管首尾圆角，不保留独立 round 按钮的圆形外观。需要分离排列或任意内容混排时组合 Space；较窄区域由业务选择滚动、缩短文案或切换纵向，不自动换行。
+**组合边界：** 额外的 DOM 包装层、前后文本和其他控件不属于连体外观契约。包装层内的按钮仍可能继承配置，但不会获得相同拼接效果。组接管首尾圆角，不保留独立 `shape="circle"` 按钮的正圆外观。需要分离排列或任意内容混排时组合 Space；较窄区域由业务选择滚动、缩短文案或切换纵向，不自动换行。
 
 ### ButtonGroup Methods
 
@@ -230,8 +231,10 @@ import {
   Button,
   ButtonGroup,
   type ButtonProps,
+  type ButtonShape,
   type ButtonInstance,
   type ButtonGroupProps,
+  type ButtonGroupShape,
   type ButtonGroupInstance,
 } from '@maple-design/ui-vue'
 ```
@@ -254,19 +257,26 @@ Button 保留 58 个外观变量。`{status}-color` 控制实心背景，`{statu
 | `--mp-button-content-gap` | `var(--mp-sys-space-3)` | `gap` |
 | `--mp-button-danger-color` | `var(--mp-sys-color-status-danger)` | `background-color`, `color` |
 | `--mp-button-danger-disabled-color` | `rgb(var(--mp-danger-3))`<br>`rgba(var(--mp-danger-6), 0.5)` (`:root[maple-theme='dark']`) | `background-color`, `color` |
-| `--mp-button-danger-foreground-color` | `var(--mp-button-danger-color)` | `color` |
-| `--mp-button-danger-tonal-color` | `rgb(var(--mp-danger-1))` | `background-color` |
-| `--mp-button-default-color` | `var(--mp-color-black)` | `background-color` |
-| `--mp-button-default-foreground-color` | `var(--mp-sys-color-content-primary)` | `background`, `background-color`, `color` |
-| `--mp-button-default-tonal-color` | `var(--mp-sys-color-surface-muted)` | `background-color` |
+| `--mp-button-danger-foreground-color` | `var(--mp-button-danger-color)`<br>`var(--mp-sys-color-status-danger)` (`:root[maple-theme='dark']`) | `background-color`, `color` |
+| `--mp-button-danger-standard-text-color` | `var(--mp-button-danger-foreground-color)` | `color` |
+| `--mp-button-danger-tonal-color` | `color-mix(in srgb, var(--mp-button-danger-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-button-danger-foreground-color) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-button-default-color` | `var(--mp-color-black)`<br>`rgb(var(--mp-gray-9))` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-button-default-foreground-color` | `var(--mp-sys-color-content-primary)` | `background-color`, `color` |
+| `--mp-button-default-standard-text-color` | `var(--mp-button-default-foreground-color)` | `color` |
+| `--mp-button-default-state-layer-color` | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-button-default-text-color` | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | `color` |
+| `--mp-button-default-tonal-color` | `color-mix(in srgb, var(--mp-button-default-foreground-color) 8%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 12%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-button-disabled-color` | `var(--mp-color-fill-2)` | `background-color` |
 | `--mp-button-disabled-solid-text-color` | `var(--mp-sys-color-content-on-dark)`<br>`rgba(255, 255, 255, 0.3)` (`:root[maple-theme='dark']`) | `color` |
 | `--mp-button-disabled-text-color` | `var(--mp-sys-color-content-disabled)` | `color` |
 | `--mp-button-focus-color` | `var(--mp-sys-color-action-primary)` | `outline` |
+| `--mp-button-focus-ring-offset` | `2px` | `outline-offset` |
+| `--mp-button-focus-ring-width` | `2px` | `outline` |
 | `--mp-button-info-color` | `var(--mp-sys-color-status-info)` | `background-color`, `color` |
-| `--mp-button-info-disabled-color` | `rgb(var(--mp-blue-3))`<br>`rgba(var(--mp-blue-6), 0.5)` (`:root[maple-theme='dark']`) | `background-color`, `color` |
-| `--mp-button-info-foreground-color` | `var(--mp-button-info-color)` | `color` |
-| `--mp-button-info-tonal-color` | `rgb(var(--mp-blue-1))` | `background-color` |
+| `--mp-button-info-disabled-color` | `rgb(var(--mp-info-3))`<br>`rgba(var(--mp-info-6), 0.5)` (`:root[maple-theme='dark']`) | `background-color`, `color` |
+| `--mp-button-info-foreground-color` | `var(--mp-button-info-color)`<br>`var(--mp-sys-color-status-info)` (`:root[maple-theme='dark']`) | `background-color`, `color` |
+| `--mp-button-info-standard-text-color` | `var(--mp-button-info-foreground-color)` | `color` |
+| `--mp-button-info-tonal-color` | `color-mix(in srgb, var(--mp-button-info-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-button-info-foreground-color) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-button-lg-height` | `56px` | `height`, `min-width`, `width` |
 | `--mp-button-lg-padding` | `0 var(--mp-sys-space-7)` | `padding` |
 | `--mp-button-loading-duration` | `1s` | `animation` |
@@ -277,12 +287,14 @@ Button 保留 58 个外观变量。`{status}-color` 控制实心背景，`{statu
 | `--mp-button-plain-state-opacity-hover` | `0.5` | `opacity` |
 | `--mp-button-primary-color` | `var(--mp-sys-color-action-primary)` | `background-color`, `color` |
 | `--mp-button-primary-disabled-color` | `rgb(var(--mp-primary-3))`<br>`rgba(var(--mp-primary-6), 0.5)` (`:root[maple-theme='dark']`) | `background-color`, `color` |
-| `--mp-button-primary-foreground-color` | `var(--mp-button-primary-color)` | `color` |
+| `--mp-button-primary-foreground-color` | `var(--mp-button-primary-color)`<br>`var(--mp-sys-color-action-primary)` (`:root[maple-theme='dark']`) | `background-color`, `color` |
+| `--mp-button-primary-standard-text-color` | `var(--mp-button-primary-foreground-color)` | `color` |
 | `--mp-button-primary-state-layer-color` | `var(--mp-button-solid-state-layer-color)` | `background-color` |
-| `--mp-button-primary-tonal-color` | `rgb(var(--mp-primary-1))` | `background-color` |
-| `--mp-button-secondary-color` | `rgb(var(--mp-gray-6))` | `background-color` |
-| `--mp-button-secondary-foreground-color` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-button-secondary-tonal-color` | `rgb(var(--mp-gray-2))` | `background-color` |
+| `--mp-button-primary-tonal-color` | `color-mix(in srgb, var(--mp-button-primary-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-button-primary-foreground-color) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-button-secondary-color` | `rgb(var(--mp-gray-7))`<br>`rgb(var(--mp-gray-4))` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-button-secondary-foreground-color` | `var(--mp-sys-color-content-secondary)` | `background-color`, `color` |
+| `--mp-button-secondary-standard-text-color` | `var(--mp-button-secondary-foreground-color)` | `color` |
+| `--mp-button-secondary-tonal-color` | `color-mix(in srgb, var(--mp-button-secondary-foreground-color) 7%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 8%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-button-sm-height` | `40px` | `height`, `min-width`, `width` |
 | `--mp-button-sm-padding` | `0 var(--mp-sys-space-5)` | `padding` |
 | `--mp-button-solid-state-layer-color` | `var(--mp-sys-color-content-on-dark)` | `background-color` |
@@ -293,17 +305,20 @@ Button 保留 58 个外观变量。`{status}-color` 控制实心背景，`{statu
 | `--mp-button-state-opacity-hover` | `0.08` | `opacity` |
 | `--mp-button-success-color` | `var(--mp-sys-color-status-success)` | `background-color`, `color` |
 | `--mp-button-success-disabled-color` | `rgb(var(--mp-success-3))`<br>`rgba(var(--mp-success-6), 0.5)` (`:root[maple-theme='dark']`) | `background-color`, `color` |
-| `--mp-button-success-foreground-color` | `var(--mp-button-success-color)` | `color` |
-| `--mp-button-success-tonal-color` | `rgb(var(--mp-success-1))` | `background-color` |
-| `--mp-button-tertiary-color` | `rgb(var(--mp-gray-7))` | `background-color` |
-| `--mp-button-tertiary-foreground-color` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-button-success-foreground-color` | `var(--mp-button-success-color)`<br>`var(--mp-sys-color-status-success)` (`:root[maple-theme='dark']`) | `background-color`, `color` |
+| `--mp-button-success-standard-text-color` | `var(--mp-button-success-foreground-color)` | `color` |
+| `--mp-button-success-tonal-color` | `color-mix(in srgb, var(--mp-button-success-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-button-success-foreground-color) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-button-tertiary-color` | `rgb(var(--mp-gray-6))`<br>`rgb(var(--mp-gray-2))` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-button-tertiary-foreground-color` | `var(--mp-sys-color-content-tertiary)` | `background-color`, `color` |
+| `--mp-button-tertiary-standard-text-color` | `var(--mp-button-tertiary-foreground-color)` | `color` |
 | `--mp-button-tertiary-state-layer-color` | `var(--mp-sys-color-content-on-bright)`<br>`var(--mp-sys-color-content-on-dark)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-button-tertiary-text-color` | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | `color` |
-| `--mp-button-tertiary-tonal-color` | `rgb(var(--mp-gray-1))` | `background-color` |
+| `--mp-button-tertiary-text-color` | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-primary)` (`:root[maple-theme='dark']`) | `color` |
+| `--mp-button-tertiary-tonal-color` | `color-mix(in srgb, var(--mp-button-tertiary-foreground-color) 5%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 4%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-button-warning-color` | `var(--mp-sys-color-status-warning)` | `background-color`, `color` |
 | `--mp-button-warning-disabled-color` | `rgb(var(--mp-warning-3))`<br>`rgba(var(--mp-warning-6), 0.5)` (`:root[maple-theme='dark']`) | `background-color`, `color` |
-| `--mp-button-warning-foreground-color` | `var(--mp-button-warning-color)` | `color` |
-| `--mp-button-warning-tonal-color` | `rgb(var(--mp-warning-1))` | `background-color` |
+| `--mp-button-warning-foreground-color` | `var(--mp-button-warning-color)`<br>`var(--mp-sys-color-status-warning)` (`:root[maple-theme='dark']`) | `background-color`, `color` |
+| `--mp-button-warning-standard-text-color` | `var(--mp-button-warning-foreground-color)` | `color` |
+| `--mp-button-warning-tonal-color` | `color-mix(in srgb, var(--mp-button-warning-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-button-warning-foreground-color) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-button-xl-height` | `64px` | `height`, `min-width`, `width` |
 | `--mp-button-xl-padding` | `0 var(--mp-sys-space-8)` | `padding` |
 | `--mp-button-xs-height` | `32px` | `height`, `min-width`, `width` |

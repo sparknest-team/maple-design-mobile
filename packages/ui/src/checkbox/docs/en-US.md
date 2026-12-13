@@ -16,6 +16,16 @@ A group of options for multiple choices.
 ../example/demos/en-US/basic-usage.vue
 ```
 
+## Appearance and states
+
+### Appearance configuration comparison
+
+Choose a dimension to compare all its values side by side while keeping other settings and content identical.
+
+```demo
+../example/demos/appearance-lab.en-US.vue
+```
+
 ## Groups and layout
 
 ### Option declaration comparison
@@ -207,6 +217,9 @@ The nullable Checkbox model is preserved. checked in default / checkbox slots is
 | model-value (v-model) | Controlled value | boolean \| (string \| number \| boolean)[] \| null | undefined |
 | default-value | Initial uncontrolled value | boolean \| (string \| number \| boolean)[] \| null | false |
 | value | Option identifier in array/group mode | string\|number\|boolean | true |
+| variant | Checkbox visual variant; group takes precedence | `'default' \| 'capsule' \| 'enclosed' \| 'outline'` | `'default'` |
+| size | Segment control size; inherits group or form when omitted | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | undefined |
+| status | Semantic status color; inherits group when omitted | `SemanticStatus` | undefined |
 | disabled | Disabled state; inherits from the form/group when omitted | boolean | undefined |
 | readonly | Readonly state; inherits from the form/group when omitted | boolean | undefined |
 | error | Error state; inherits from the form/group when omitted | boolean | undefined |
@@ -238,8 +251,12 @@ During an explicit options request both group roots announce aria-busy and emit 
 | model-value (v-model) | Controlled value | (string \| number \| boolean)[] \| null | undefined |
 | default-value | Initial uncontrolled value | (string \| number \| boolean)[] | [] |
 | max | Maximum selection count Zero prevents new selections and preserves existing checked values. | number | undefined |
+| variant | Group visual variant | `'default' \| 'capsule' \| 'enclosed' \| 'outline'` | `'default'` |
+| size | Group segment size; inherits form when omitted | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | undefined |
+| status | Semantic status color for checked items | `SemanticStatus` | undefined |
 | options | Options; replaces default slot when supplied | Array<string \| number \| boolean \| CheckboxOption \| Record<string, unknown>> / `(query, { signal }) => Array / Promise` | `undefined` |
 | orientation | Horizontal/vertical arrangement of checkbox-group options, default horizontal; not text reading direction | Orientation<br>`'horizontal' \| 'vertical'` | 'horizontal' |
+| block | Whether to stretch to the parent width; equal-width items in horizontal segmented variants | boolean | false |
 | disabled | Disabled state; inherits from the form/group when omitted | boolean | undefined |
 | readonly | Readonly state; inherits from the form/group when omitted | boolean | undefined |
 | error | Error state; inherits from the form/group when omitted | boolean | undefined |
@@ -359,16 +376,32 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-checkbox-animation-duration` | `var(--mp-sys-motion-duration-standard)` | `transition` |
 | `--mp-checkbox-control-border-radius` | `2px` | `border-radius` |
 | `--mp-checkbox-control-color` | `var(--mp-sys-color-border-default)` | `color` |
-| `--mp-checkbox-control-color-checked` | `var(--mp-sys-color-action-primary)` | `color` |
+| `--mp-checkbox-control-color-checked` | `var(--mp-sys-color-action-primary)` | `background`, `border-color`, `color` |
 | `--mp-checkbox-control-color-disabled` | `var(--mp-sys-color-content-disabled)` | `color` |
-| `--mp-checkbox-control-color-error` | `var(--mp-sys-color-content-danger)` | `color` |
+| `--mp-checkbox-control-color-error` | `var(--mp-sys-color-content-danger)` | `box-shadow`, `color` |
 | `--mp-checkbox-control-size` | `24px` | `height`, `width` |
 | `--mp-checkbox-group-gap` | `0` | `gap` |
 | `--mp-checkbox-label-font-size` | `var(--mp-font-size-md)` | `font-size` |
 | `--mp-checkbox-label-gap` | `0` | `margin-inline-start` |
 | `--mp-checkbox-label-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-checkbox-label-text-color-disabled` | `var(--mp-sys-color-content-disabled)` | `color` |
-| `--mp-checkbox-mark-color` | `var(--mp-sys-color-content-on-dark)` | `background-color`, `border-color`, `color` |
+| `--mp-checkbox-mark-color` | `var(--mp-sys-color-content-on-dark)` | `background-color`, `color` |
+| `--mp-checkbox-status-danger-color` | `var(--mp-sys-color-status-danger)` | `background`, `color` |
+| `--mp-checkbox-status-danger-text-color` | `var(--mp-sys-color-content-on-dark)` | `background-color`, `color` |
+| `--mp-checkbox-status-default-color` | `var(--mp-color-black)`<br>`rgb(var(--mp-gray-9))` (`:root[maple-theme='dark']`) | `background`, `color` |
+| `--mp-checkbox-status-default-text-color` | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | `background-color`, `color` |
+| `--mp-checkbox-status-info-color` | `var(--mp-sys-color-status-info)` | `background`, `color` |
+| `--mp-checkbox-status-info-text-color` | `var(--mp-sys-color-content-on-dark)` | `background-color`, `color` |
+| `--mp-checkbox-status-primary-color` | `var(--mp-sys-color-action-primary)` | `background`, `color` |
+| `--mp-checkbox-status-primary-text-color` | `var(--mp-sys-color-content-on-dark)` | `background-color`, `color` |
+| `--mp-checkbox-status-secondary-color` | `rgb(var(--mp-gray-7))`<br>`rgb(var(--mp-gray-4))` (`:root[maple-theme='dark']`) | `background`, `color` |
+| `--mp-checkbox-status-secondary-text-color` | `var(--mp-sys-color-content-on-dark)` | `background-color`, `color` |
+| `--mp-checkbox-status-success-color` | `var(--mp-sys-color-status-success)` | `background`, `color` |
+| `--mp-checkbox-status-success-text-color` | `var(--mp-sys-color-content-on-dark)` | `background-color`, `color` |
+| `--mp-checkbox-status-tertiary-color` | `rgb(var(--mp-gray-6))`<br>`rgb(var(--mp-gray-2))` (`:root[maple-theme='dark']`) | `background`, `color` |
+| `--mp-checkbox-status-tertiary-text-color` | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-primary)` (`:root[maple-theme='dark']`) | `background-color`, `color` |
+| `--mp-checkbox-status-warning-color` | `var(--mp-sys-color-status-warning)` | `background`, `color` |
+| `--mp-checkbox-status-warning-text-color` | `var(--mp-sys-color-content-on-dark)` | `background-color`, `color` |
 
 </div>
 
@@ -383,6 +416,9 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 Explicit inline styles and props that write the same CSS property take precedence over stylesheet defaults. After Teleport, ordinary CSS variables inherit from the actual mount location. When using ThemeProvider, follow its local-theme and popup configuration rules. Override the component variable directly for local styling; root-level aliases are not recalculated merely because a descendant system variable changes. Internal variables are not public APIs.
 
 <!-- component-css-variables:end -->
+
+
+
 
 ### Reduced motion
 

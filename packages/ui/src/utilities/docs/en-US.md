@@ -1,6 +1,6 @@
 # Utilities Overview
 
-Maple / Cedar share utility structure; **class names must use library prefixes** (`mp-` / `c-`), variables `--mp-*` / `--c-*`.  
+Maple / Cedar share utility structure; **class names must use library prefixes** (`mp-` / `c-`), variables `--mp-*` / `--c-*`.
 No unprefixed aliases and no backward-compat shims.
 
 |  | Maple | Cedar |
@@ -30,6 +30,12 @@ Theme CSS variables must be loaded.
 | [Utility Spec](/en-US/practices/utility-spec/) | Shared conventions |
 
 Palette scales: [Palette](/en-US/guide/style/palette/). Phone preview shows a quick overview.
+
+## Corner Radius and Component Shape Boundaries
+
+- **Custom layout containers**: Use atomic radius utilities or System radius tokens (`--mp-sys-radius-sm / md / lg / pill`).
+- **Component defaults & brand skins**: Driven by theme presets (`Themes.default`, `Themes.firefly`) and public component radius tokens (`--mp-button-border-radius`, `--mp-tag-border-radius`, `--mp-search-field-radius`); see [Theme Customization](/en-US/themes/) and [Design Token layers](/en-US/guide/design-tokens/).
+- **Per-instance geometry**: Use the component `shape` prop (`'default' | 'rounded' | 'pill' | 'circle'`) for bidirectional local overrides rather than overriding component shells with utility classes; `variant` controls surface hierarchy only.
 
 ## Basic examples
 

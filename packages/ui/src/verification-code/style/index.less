@@ -38,6 +38,51 @@
   .mp-input {
     height: 100%;
   }
+
+  // 紧凑连体叠边模式（gutter = 0）
+  &--compact {
+    .mp-verification-code__cell {
+      position: relative;
+    }
+    .mp-verification-code__cell + .mp-verification-code__cell {
+      .mp-field-decorator {
+        border-start-start-radius: 0;
+        border-end-start-radius: 0;
+      }
+      &:has(.mp-field-decorator--variant-outline) {
+        margin-left: calc(-1 * var(--mp-field-border-width));
+      }
+    }
+    .mp-verification-code__cell:not(:has(.mp-field-decorator--disabled))
+      + .mp-verification-code__cell
+      .mp-field-decorator--variant-outline
+      > .mp-field-decorator__border:not(fieldset) {
+      border-left-color: transparent;
+    }
+    .mp-verification-code__cell:has(+ .mp-verification-code__cell) .mp-field-decorator {
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
+    }
+    .mp-verification-code__cell:has(
+      .mp-field-decorator--error,
+      .mp-field-decorator--status-primary,
+      .mp-field-decorator--status-secondary,
+      .mp-field-decorator--status-tertiary,
+      .mp-field-decorator--status-info,
+      .mp-field-decorator--status-success,
+      .mp-field-decorator--status-warning,
+      .mp-field-decorator--status-danger
+    ) {
+      z-index: 1;
+    }
+    .mp-verification-code__cell:hover:not(:has(.mp-field-decorator--disabled)) {
+      z-index: 2;
+    }
+    .mp-verification-code__cell:has(.mp-field-decorator--focus, .mp-field-decorator:focus-within) {
+      z-index: 3;
+    }
+  }
+
   .size(@size) {
     &--size-@{size} {
       --mp-internal-verification-code-size: var(~'--mp-field-size-@{size}-height');

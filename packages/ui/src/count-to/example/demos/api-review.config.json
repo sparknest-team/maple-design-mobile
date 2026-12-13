@@ -51,6 +51,9 @@
       "name": "timing-function",
       "kind": "prop",
       "demos": [
+        "easing-replay.en-US.vue",
+        "easing-replay.vue",
+        "number-format-comparison.en-US.vue",
         "number-format-comparison.vue"
       ]
     },
@@ -65,6 +68,9 @@
       "name": "start",
       "kind": "method",
       "demos": [
+        "decimal-floor.en-US.vue",
+        "decimal-floor.vue",
+        "manual-control.en-US.vue",
         "manual-control.vue"
       ]
     },
@@ -72,6 +78,7 @@
       "name": "pause",
       "kind": "method",
       "demos": [
+        "manual-control.en-US.vue",
         "manual-control.vue"
       ]
     },
@@ -79,15 +86,15 @@
       "name": "reset",
       "kind": "method",
       "demos": [
-        "manual-control.vue"
+        "easing-replay.en-US.vue",
+        "easing-replay.vue",
+        "manual-control.en-US.vue",
+        "manual-control.vue",
+        "zero-duration.en-US.vue",
+        "zero-duration.vue"
       ]
     }
   ],
   "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": [
-    "start",
-    "pause",
-    "reset"
-  ]
+  "slotDefaults": {}
 }

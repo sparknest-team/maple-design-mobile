@@ -1,6 +1,6 @@
 # 标签
 
-标签用于标记、分类与筛选。API 与 Cedar Design Web (PC) 的 Tag 对齐，并吸收移动端常见能力（圆角、自定义文字色）。
+标签用于标记、分类与筛选。API 与 Cedar Design Web (PC) 的 Tag 对齐，默认圆角跟随主题 `--mp-tag-border-radius`，可通过 `shape` 局部切换胶囊或常规圆角。
 
 ## 基础示例
 
@@ -14,9 +14,9 @@
 
 ## 外观与状态
 
-### 圆角标签
+### 标签形状
 
-通过 `round` 开启胶囊圆角。
+通过 `shape="pill"` 开启胶囊形，或通过 `shape="rounded"` 指定常规圆角矩形；省略时跟随当前主题的 `--mp-tag-border-radius`。
 
 ```demo
 ../example/demos/round-tag.vue
@@ -111,9 +111,9 @@ show / checked 为受控值时由调用方更新。隐藏时保留淡出效果�
 | 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
 | `status` | 主题色，可选值 `default` `primary` `secondary` `tertiary` `info` `success` `warning` `danger` | _string_ | `default` |
-| `variant` | 变体，可选 `default`（实心） / `outline`（描边） | _string_ | `default` |
-| `size` | 尺寸，可选值 `xs` `sm` `md` `lg` `xl` | _string_ | `md` |
-| `round` | 是否为圆角胶囊形 | _boolean_ | `false` |
+| `variant` | 变体（SurfaceVariant） | `'default' \| 'standard' \| 'text' \| 'outline' \| 'tonal'` | `'tonal'` |
+| `size` | 尺寸，可选值 `xs` `sm` `md` `lg` `xl` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` |
+| `shape` | 几何形状；默认跟随主题 `--mp-tag-border-radius` | `'default' \| 'rounded' \| 'pill'` | `'default'` |
 | `show` | 是否可见（v-model） | _boolean_ | `true` |
 | `default-show` | 默认是否可见 | _boolean_ | `true` |
 | `loading` | 是否为加载中状态 | _boolean_ | `false` |
@@ -146,13 +146,14 @@ show / checked 为受控值时由调用方更新。隐藏时保留淡出效果�
 ## Types
 
 ```ts
-import { Tag, type TagProps, type TagInstance } from '@maple-design/ui-vue'
+import { Tag, type TagProps, type TagShape, type TagInstance } from '@maple-design/ui-vue'
 ```
 
 ```ts
 type TagStatus = 'default' | 'primary' | 'secondary' | 'tertiary' | 'info' | 'success' | 'warning' | 'danger'
 type TagSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 type TagVariant = 'default' | 'outline'
+type TagShape = 'default' | 'rounded' | 'pill'
 ```
 
 ## CSS Variables
@@ -175,7 +176,7 @@ type TagVariant = 'default' | 'outline'
 | `--mp-tag-blue-border-color` | `transparent` | `border` |
 | `--mp-tag-blue-border-color-hover` | `transparent` | `border-color` |
 | `--mp-tag-blue-icon-color` | `rgb(var(--mp-blue-6))` | `color` |
-| `--mp-tag-blue-text-color` | `rgb(var(--mp-blue-6))` | `border-color`, `color` |
+| `--mp-tag-blue-text-color` | `rgb(var(--mp-blue-6))` | `background-color`, `border-color`, `color` |
 | `--mp-tag-border-radius` | `var(--mp-sys-radius-md)` | `border-radius` |
 | `--mp-tag-border-type` | `solid` | `border` |
 | `--mp-tag-border-width` | `1px` | `border`, `line-height` |
@@ -184,7 +185,7 @@ type TagVariant = 'default' | 'outline'
 | `--mp-tag-brand-border-color` | `transparent` | `border` |
 | `--mp-tag-brand-border-color-hover` | `transparent` | `border-color` |
 | `--mp-tag-brand-icon-color` | `rgb(var(--mp-brand-6))` | `color` |
-| `--mp-tag-brand-text-color` | `rgb(var(--mp-brand-6))` | `border-color`, `color` |
+| `--mp-tag-brand-text-color` | `rgb(var(--mp-brand-6))` | `background-color`, `border-color`, `color` |
 | `--mp-tag-close-font-size` | `var(--mp-tag-size-md-font-size)` | `font-size` |
 | `--mp-tag-close-margin-left` | `var(--mp-sys-space-3)` | `margin-left`, `margin-right` |
 | `--mp-tag-custom-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
@@ -193,8 +194,8 @@ type TagVariant = 'default' | 'outline'
 | `--mp-tag-cyan-border-color` | `transparent` | `border` |
 | `--mp-tag-cyan-border-color-hover` | `transparent` | `border-color` |
 | `--mp-tag-cyan-icon-color` | `rgb(var(--mp-cyan-6))` | `color` |
-| `--mp-tag-cyan-text-color` | `rgb(var(--mp-cyan-6))` | `border-color`, `color` |
-| `--mp-tag-default-bg` | `var(--mp-sys-color-state-hover)` | `background-color` |
+| `--mp-tag-cyan-text-color` | `rgb(var(--mp-cyan-6))` | `background-color`, `border-color`, `color` |
+| `--mp-tag-default-bg` | `color-mix(in srgb, var(--mp-sys-color-content-primary) 8%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 12%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-tag-default-bg-hover` | `var(--mp-color-fill-3)` | `background-color` |
 | `--mp-tag-default-border-color` | `transparent` | `border-color` |
 | `--mp-tag-default-border-color-hover` | `transparent` | `border-color` |
@@ -206,44 +207,44 @@ type TagVariant = 'default' | 'outline'
 | `--mp-tag-gold-border-color` | `transparent` | `border` |
 | `--mp-tag-gold-border-color-hover` | `transparent` | `border-color` |
 | `--mp-tag-gold-icon-color` | `rgb(var(--mp-gold-6))` | `color` |
-| `--mp-tag-gold-text-color` | `rgb(var(--mp-gold-6))` | `border-color`, `color` |
+| `--mp-tag-gold-text-color` | `rgb(var(--mp-gold-6))` | `background-color`, `border-color`, `color` |
 | `--mp-tag-gray-bg` | `rgb(var(--mp-gray-2))`<br>`rgba(var(--mp-gray-6), 0.2)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-tag-gray-bg-hover` | `rgb(var(--mp-gray-3))`<br>`rgba(var(--mp-gray-6), 0.35)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-tag-gray-border-color` | `transparent` | `border` |
 | `--mp-tag-gray-border-color-hover` | `transparent` | `border-color` |
 | `--mp-tag-gray-icon-color` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-tag-gray-text-color` | `var(--mp-sys-color-content-secondary)` | `border-color`, `color` |
+| `--mp-tag-gray-text-color` | `var(--mp-sys-color-content-secondary)` | `background-color`, `border-color`, `color` |
 | `--mp-tag-green-bg` | `rgb(var(--mp-green-1))`<br>`rgba(var(--mp-green-6), 0.2)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-tag-green-bg-hover` | `rgb(var(--mp-green-2))`<br>`rgba(var(--mp-green-6), 0.35)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-tag-green-border-color` | `transparent` | `border` |
 | `--mp-tag-green-border-color-hover` | `transparent` | `border-color` |
 | `--mp-tag-green-icon-color` | `rgb(var(--mp-green-6))` | `color` |
-| `--mp-tag-green-text-color` | `rgb(var(--mp-green-6))` | `border-color`, `color` |
+| `--mp-tag-green-text-color` | `rgb(var(--mp-green-6))` | `background-color`, `border-color`, `color` |
 | `--mp-tag-icon-margin-right` | `var(--mp-sys-space-3)` | `margin-left`, `margin-right` |
 | `--mp-tag-lime-bg` | `rgb(var(--mp-lime-1))`<br>`rgba(var(--mp-lime-6), 0.2)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-tag-lime-bg-hover` | `rgb(var(--mp-lime-2))`<br>`rgba(var(--mp-lime-6), 0.35)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-tag-lime-border-color` | `transparent` | `border` |
 | `--mp-tag-lime-border-color-hover` | `transparent` | `border-color` |
 | `--mp-tag-lime-icon-color` | `rgb(var(--mp-lime-6))` | `color` |
-| `--mp-tag-lime-text-color` | `rgb(var(--mp-lime-6))` | `border-color`, `color` |
+| `--mp-tag-lime-text-color` | `rgb(var(--mp-lime-6))` | `background-color`, `border-color`, `color` |
 | `--mp-tag-magenta-bg` | `rgb(var(--mp-magenta-1))`<br>`rgba(var(--mp-magenta-6), 0.2)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-tag-magenta-bg-hover` | `rgb(var(--mp-magenta-2))`<br>`rgba(var(--mp-magenta-6), 0.35)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-tag-magenta-border-color` | `transparent` | `border` |
 | `--mp-tag-magenta-border-color-hover` | `transparent` | `border-color` |
 | `--mp-tag-magenta-icon-color` | `rgb(var(--mp-magenta-6))` | `color` |
-| `--mp-tag-magenta-text-color` | `rgb(var(--mp-magenta-6))` | `border-color`, `color` |
+| `--mp-tag-magenta-text-color` | `rgb(var(--mp-magenta-6))` | `background-color`, `border-color`, `color` |
 | `--mp-tag-orange-bg` | `rgb(var(--mp-orange-1))`<br>`rgba(var(--mp-orange-6), 0.2)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-tag-orange-bg-hover` | `rgb(var(--mp-orange-2))`<br>`rgba(var(--mp-orange-6), 0.35)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-tag-orange-border-color` | `transparent` | `border` |
 | `--mp-tag-orange-border-color-hover` | `transparent` | `border-color` |
 | `--mp-tag-orange-icon-color` | `rgb(var(--mp-orange-6))` | `color` |
-| `--mp-tag-orange-text-color` | `rgb(var(--mp-orange-6))` | `border-color`, `color` |
+| `--mp-tag-orange-text-color` | `rgb(var(--mp-orange-6))` | `background-color`, `border-color`, `color` |
 | `--mp-tag-orangered-bg` | `rgb(var(--mp-orangered-1))`<br>`rgba(var(--mp-orangered-6), 0.2)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-tag-orangered-bg-hover` | `rgb(var(--mp-orangered-2))`<br>`rgba(var(--mp-orangered-6), 0.35)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-tag-orangered-border-color` | `transparent` | `border` |
 | `--mp-tag-orangered-border-color-hover` | `transparent` | `border-color` |
 | `--mp-tag-orangered-icon-color` | `rgb(var(--mp-orangered-6))` | `color` |
-| `--mp-tag-orangered-text-color` | `rgb(var(--mp-orangered-6))` | `border-color`, `color` |
+| `--mp-tag-orangered-text-color` | `rgb(var(--mp-orangered-6))` | `background-color`, `border-color`, `color` |
 | `--mp-tag-padding-horizontal` | `8px` | `padding` |
 | `--mp-tag-padding-vertical` | `0` | `line-height`, `padding` |
 | `--mp-tag-pinkpurple-bg` | `rgb(var(--mp-pinkpurple-1))`<br>`rgba(var(--mp-pinkpurple-6), 0.2)` (`:root[maple-theme='dark']`) | `background-color` |
@@ -251,20 +252,19 @@ type TagVariant = 'default' | 'outline'
 | `--mp-tag-pinkpurple-border-color` | `transparent` | `border` |
 | `--mp-tag-pinkpurple-border-color-hover` | `transparent` | `border-color` |
 | `--mp-tag-pinkpurple-icon-color` | `rgb(var(--mp-pinkpurple-6))` | `color` |
-| `--mp-tag-pinkpurple-text-color` | `rgb(var(--mp-pinkpurple-6))` | `border-color`, `color` |
+| `--mp-tag-pinkpurple-text-color` | `rgb(var(--mp-pinkpurple-6))` | `background-color`, `border-color`, `color` |
 | `--mp-tag-purple-bg` | `rgb(var(--mp-purple-1))`<br>`rgba(var(--mp-purple-6), 0.2)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-tag-purple-bg-hover` | `rgb(var(--mp-purple-2))`<br>`rgba(var(--mp-purple-6), 0.35)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-tag-purple-border-color` | `transparent` | `border` |
 | `--mp-tag-purple-border-color-hover` | `transparent` | `border-color` |
 | `--mp-tag-purple-icon-color` | `rgb(var(--mp-purple-6))` | `color` |
-| `--mp-tag-purple-text-color` | `rgb(var(--mp-purple-6))` | `border-color`, `color` |
+| `--mp-tag-purple-text-color` | `rgb(var(--mp-purple-6))` | `background-color`, `border-color`, `color` |
 | `--mp-tag-red-bg` | `rgb(var(--mp-red-1))`<br>`rgba(var(--mp-red-6), 0.2)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-tag-red-bg-hover` | `rgb(var(--mp-red-2))`<br>`rgba(var(--mp-red-6), 0.35)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-tag-red-border-color` | `transparent` | `border` |
 | `--mp-tag-red-border-color-hover` | `transparent` | `border-color` |
 | `--mp-tag-red-icon-color` | `rgb(var(--mp-red-6))` | `color` |
-| `--mp-tag-red-text-color` | `rgb(var(--mp-red-6))` | `border-color`, `color` |
-| `--mp-tag-round-radius` | `100px` | `border-radius` |
+| `--mp-tag-red-text-color` | `rgb(var(--mp-red-6))` | `background-color`, `border-color`, `color` |
 | `--mp-tag-size-lg` | `30px` | `height`, `line-height` |
 | `--mp-tag-size-lg-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |
 | `--mp-tag-size-md` | `26px` | `height`, `line-height` |
@@ -275,21 +275,23 @@ type TagVariant = 'default' | 'outline'
 | `--mp-tag-size-xl-font-size` | `var(--mp-sys-font-size-lg)` | `font-size` |
 | `--mp-tag-size-xs` | `18px` | `height`, `line-height` |
 | `--mp-tag-size-xs-font-size` | `var(--mp-sys-font-size-xs)` | `font-size` |
-| `--mp-tag-status-danger-bg-color` | `rgb(var(--mp-danger-1))` | `background-color` |
-| `--mp-tag-status-danger-text-color` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-tag-status-info-bg-color` | `rgb(var(--mp-blue-1))` | `background-color` |
-| `--mp-tag-status-info-text-color` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-tag-status-primary-bg-color` | `rgb(var(--mp-primary-1))` | `background-color` |
-| `--mp-tag-status-primary-text-color` | `var(--mp-sys-color-content-brand)` | `color` |
-| `--mp-tag-status-secondary-bg-color` | `rgb(var(--mp-gray-2))` | `background-color` |
-| `--mp-tag-status-secondary-text-color` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-tag-status-success-bg-color` | `rgb(var(--mp-success-1))` | `background-color` |
-| `--mp-tag-status-success-text-color` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-tag-status-tertiary-bg-color` | `rgb(var(--mp-gray-1))` | `background-color` |
-| `--mp-tag-status-tertiary-text-color` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-tag-status-warning-bg-color` | `rgb(var(--mp-warning-1))` | `background-color` |
-| `--mp-tag-status-warning-text-color` | `var(--mp-sys-color-content-warning)` | `color` |
+| `--mp-tag-status-danger-bg-color` | `var(--mp-sys-color-status-danger)` | `background-color` |
+| `--mp-tag-status-danger-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-tag-status-info-bg-color` | `var(--mp-sys-color-status-info)` | `background-color` |
+| `--mp-tag-status-info-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-tag-status-primary-bg-color` | `var(--mp-sys-color-action-primary)` | `background-color` |
+| `--mp-tag-status-primary-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-tag-status-secondary-bg-color` | `rgb(var(--mp-gray-7))`<br>`rgb(var(--mp-gray-4))` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-tag-status-secondary-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-tag-status-success-bg-color` | `var(--mp-sys-color-status-success)` | `background-color` |
+| `--mp-tag-status-success-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-tag-status-tertiary-bg-color` | `rgb(var(--mp-gray-6))`<br>`rgb(var(--mp-gray-2))` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-tag-status-tertiary-text-color` | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-primary)` (`:root[maple-theme='dark']`) | `color` |
+| `--mp-tag-status-warning-bg-color` | `var(--mp-sys-color-status-warning)` | `background-color` |
+| `--mp-tag-status-warning-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
 | `--mp-tag-text-font-weight` | `var(--mp-sys-font-weight-medium)` | `font-weight` |
+| `--mp-tag-variant-default-default-bg-color` | `var(--mp-color-black)`<br>`rgb(var(--mp-gray-9))` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-tag-variant-default-default-text-color` | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | `color` |
 | `--mp-tag-variant-outline-default-border-color` | `var(--mp-sys-color-border-default)` | `border` |
 | `--mp-tag-variant-outline-default-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-tag-variant-outline-status-danger-color` | `var(--mp-sys-color-content-danger)` | `border`, `color` |
@@ -297,8 +299,22 @@ type TagVariant = 'default' | 'outline'
 | `--mp-tag-variant-outline-status-primary-color` | `var(--mp-sys-color-content-brand)` | `border`, `color` |
 | `--mp-tag-variant-outline-status-secondary-color` | `var(--mp-sys-color-content-secondary)` | `border`, `color` |
 | `--mp-tag-variant-outline-status-success-color` | `var(--mp-sys-color-content-success)` | `border`, `color` |
-| `--mp-tag-variant-outline-status-tertiary-color` | `var(--mp-sys-color-content-secondary)` | `border`, `color` |
+| `--mp-tag-variant-outline-status-tertiary-color` | `var(--mp-sys-color-content-tertiary)` | `border`, `color` |
 | `--mp-tag-variant-outline-status-warning-color` | `var(--mp-sys-color-content-warning)` | `border`, `color` |
+| `--mp-tag-variant-tonal-status-danger-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-danger) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-tag-variant-tonal-status-danger-text-color` | `var(--mp-sys-color-content-danger)` | `color` |
+| `--mp-tag-variant-tonal-status-info-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-info) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-info) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-tag-variant-tonal-status-info-text-color` | `var(--mp-sys-color-content-info)` | `color` |
+| `--mp-tag-variant-tonal-status-primary-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-brand) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-brand) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-tag-variant-tonal-status-primary-text-color` | `var(--mp-sys-color-content-brand)` | `color` |
+| `--mp-tag-variant-tonal-status-secondary-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-secondary) 7%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 8%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-tag-variant-tonal-status-secondary-text-color` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-tag-variant-tonal-status-success-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-success) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-success) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-tag-variant-tonal-status-success-text-color` | `var(--mp-sys-color-content-success)` | `color` |
+| `--mp-tag-variant-tonal-status-tertiary-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-tertiary) 5%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 4%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-tag-variant-tonal-status-tertiary-text-color` | `var(--mp-sys-color-content-tertiary)` | `color` |
+| `--mp-tag-variant-tonal-status-warning-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-warning) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-warning) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-tag-variant-tonal-status-warning-text-color` | `var(--mp-sys-color-content-warning)` | `color` |
 
 </div>
 

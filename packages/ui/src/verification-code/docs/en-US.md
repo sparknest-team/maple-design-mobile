@@ -78,6 +78,7 @@ In deferred mode input / paste describe editing, while finish describes the fina
 | `disabled` | Disabled state; explicit values override inherited Form / Group state | `boolean` | `undefined` |
 | `readonly` | Read-only state; explicit values override inherited Form / Group state | `boolean` | `undefined` |
 | `error` | Error state; explicit values override inherited Form / Group state | `boolean` | `undefined` |
+| `status` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | `undefined` |
 | `masked` | Visual character masking only, not encryption | `boolean` | `false` |
 | `mask-symbol` | Use the first Unicode code point | `string` | `•` |
 | `autofocus` | Focus the first empty cell after mounting | `boolean` | `false` |
@@ -88,9 +89,6 @@ In deferred mode input / paste describe editing, while finish describes the fina
 | `formatter` | Per-character formatting: false rejects; true/undefined retains. A returned string contributes its first valid code point | `(character, index, value) => string / boolean` | `undefined` |
 | `separator` | Separator after each nonfinal cell | `(index, character) => VNodeChild` | `undefined` |
 | `aria-label` | Group name and numbered cell labels | `string` | `undefined` |
-| `text-color` | Custom per-instance text color; prefer tokens for static themes | `string` | `undefined` |
-| `focus-color` | Custom per-instance focused color; prefer tokens for static themes | `string` | `undefined` |
-| `blur-color` | Custom per-instance unfocused color; prefer tokens for static themes | `string` | `undefined` |
 | `empty-value` | Presentation clear output; defaults to an empty string and accepts explicit null | `string \| null \| (() => string \| null)` | `''` |
 | `clearable` | Deferred editor clearing; does not change individual input cells | `boolean` | `false` |
 | `empty-values` | Empty-value recognition; field takes precedence over FormItem and Form. [Empty value rules](/en-US/guide/empty-values/) | `readonly unknown[]` | `-` |

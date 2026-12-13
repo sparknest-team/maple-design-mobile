@@ -19,7 +19,7 @@ scheme `touch-emulator` is used for mobile terminal adaptation.
 
 #### CSS Unit Adaptation
 
-The component library design is based on the `375px` width design draft. 
+The component library design is based on the `375px` width design draft.
 It is recommended to use [postcss-px-to-viewport](https://github.com/evrone/postcss-px-to-viewport) to convert `px` units into `vw` units to achieve mobile terminal adaptation.
 Create `postcss.config.js` under the `Webpack/Vite` project root path And do the following configuration `375px -> 100vw`.
 
@@ -59,7 +59,7 @@ Because the theme is mounted at runtime and is not affected by postcss, the comp
 ```js
 import { Themes } from '@maple-design/ui-vue'
 
-const viewportTheme = Themes.toViewport(Themes.maple.dark)
+const viewportTheme = Themes.toViewport(Themes.default.dark)
 ```
 
 You can also make changes to the conversion rules
@@ -67,7 +67,7 @@ You can also make changes to the conversion rules
 ```js
 import { Themes } from '@maple-design/ui-vue'
 
-const viewportTheme = Themes.toViewport(Themes.maple.dark, {
+const viewportTheme = Themes.toViewport(Themes.default.dark, {
   // defaults 375
   viewportWidth: 750,
   // defaults 'vmin'
@@ -84,7 +84,7 @@ Similar to the Viewport solution
 ```js
 import { Themes } from '@maple-design/ui-vue'
 
-const remTheme = Themes.toRem(Themes.maple.dark)
+const remTheme = Themes.toRem(Themes.default.dark)
 ```
 
 Or customize
@@ -92,7 +92,7 @@ Or customize
 ```js
 import { Themes } from '@maple-design/ui-vue'
 
-const viewportTheme = Themes.toRem(Themes.maple.dark, {
+const viewportTheme = Themes.toRem(Themes.default.dark, {
   // defaults 16
   rootFontSize: 32,
   // defaults 6

@@ -1,3 +1,6 @@
+@mp-input-group-item: ~':is(.mp-field-decorator, .mp-input-group-label, .mp-color-picker, .mp-button:not(.mp-button--variant-text), :has(.mp-field-decorator))';
+@mp-input-group-enabled-item: ~':is(.mp-field-decorator:not(.mp-field-decorator--disabled), .mp-input-group-label, .mp-color-picker:not(.mp-color-picker-disabled), .mp-button:not(.mp-button--variant-text):not(.mp-button--disabled), :has(.mp-field-decorator:not(.mp-field-decorator--disabled)))';
+
 .mp-input-group {
   display: inline-flex;
   align-items: stretch;
@@ -7,21 +10,99 @@
   > * {
     min-width: 0;
   }
-  > *:not(:first-child) {
-    margin-inline-start: calc(-1 * var(--mp-field-border-width));
+
+  &:not(&--variant-filled):not(&--variant-standard) {
+    > @{mp-input-group-item} + @{mp-input-group-item} {
+      margin-inline-start: calc(-1 * var(--mp-field-border-width));
+    }
+    // 静态底边层单侧透明避让：消除暗色与品牌主题半透明边框在 -1px 叠边处的双倍叠色，同时保留禁用项相邻时可用项的完整边界
+    &:not(.mp-input-group--disabled) > @{mp-input-group-enabled-item} + @{mp-input-group-item} {
+      &.mp-field-decorator > .mp-field-decorator__border:not(fieldset),
+      .mp-field-decorator > .mp-field-decorator__border:not(fieldset),
+      &.mp-color-picker > .mp-color-picker__border,
+      .mp-color-picker > .mp-color-picker__border,
+      &.mp-button--variant-outline:is(
+          .mp-button--status-default,
+          .mp-button--status-secondary,
+          .mp-button--status-tertiary
+        )
+        > .mp-button__border,
+      .mp-button--variant-outline:is(
+          .mp-button--status-default,
+          .mp-button--status-secondary,
+          .mp-button--status-tertiary
+        )
+        > .mp-button__border {
+        border-inline-start-color: transparent;
+      }
+    }
   }
-  > *:not(:first-child) .mp-field-decorator,
-  > .mp-input-group-label:not(:first-child) {
-    border-start-start-radius: 0;
-    border-end-start-radius: 0;
+
+  > @{mp-input-group-item} + @{mp-input-group-item} {
+    &:is(.mp-field-decorator, .mp-input-group-label, .mp-color-picker, .mp-button),
+    :is(.mp-field-decorator, .mp-color-picker, .mp-button:not(.mp-button--variant-text)) {
+      border-start-start-radius: 0;
+      border-end-start-radius: 0;
+    }
   }
-  > *:not(:last-child) .mp-field-decorator,
-  > .mp-input-group-label:not(:last-child) {
-    border-start-end-radius: 0;
-    border-end-end-radius: 0;
+
+  > @{mp-input-group-item}:has(+ @{mp-input-group-item}) {
+    &:is(.mp-field-decorator, .mp-input-group-label, .mp-color-picker, .mp-button),
+    :is(.mp-field-decorator, .mp-color-picker, .mp-button:not(.mp-button--variant-text)) {
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
+    }
   }
-  .mp-field-decorator:focus-within {
+
+  // 多级状态优先级阶梯：disabled/default (0) < status/error (1) < hover (2) < focus/open (3)
+  > *:is(
+      .mp-field-decorator--error,
+      .mp-field-decorator--status-primary,
+      .mp-field-decorator--status-secondary,
+      .mp-field-decorator--status-tertiary,
+      .mp-field-decorator--status-info,
+      .mp-field-decorator--status-success,
+      .mp-field-decorator--status-warning,
+      .mp-field-decorator--status-danger,
+      .mp-color-picker--error,
+      .mp-color-picker--status-primary,
+      .mp-color-picker--status-secondary,
+      .mp-color-picker--status-tertiary,
+      .mp-color-picker--status-info,
+      .mp-color-picker--status-success,
+      .mp-color-picker--status-warning,
+      .mp-color-picker--status-danger,
+      :has(
+        .mp-field-decorator--error,
+        .mp-field-decorator--status-primary,
+        .mp-field-decorator--status-secondary,
+        .mp-field-decorator--status-tertiary,
+        .mp-field-decorator--status-info,
+        .mp-field-decorator--status-success,
+        .mp-field-decorator--status-warning,
+        .mp-field-decorator--status-danger
+      )
+    ) {
+    position: relative;
     z-index: 1;
+  }
+
+  > *:hover:not(.mp-input-group-label):not(.mp-field-decorator--disabled):not(.mp-button--disabled):not(
+      .mp-color-picker-disabled
+    ):not(:has(.mp-field-decorator--disabled, .mp-button--disabled)) {
+    position: relative;
+    z-index: 2;
+  }
+
+  > *:is(
+      .mp-field-decorator--focus,
+      .mp-color-picker--open,
+      :focus-within,
+      :focus-visible,
+      :has(.mp-field-decorator--focus, .mp-field-decorator:focus-within, :focus-visible)
+    ) {
+    position: relative;
+    z-index: 3;
   }
 
   &-label {
@@ -46,7 +127,15 @@
   }
   &--disabled .mp-input-group-label {
     color: var(--mp-field-control-text-color-disabled);
+    border-color: var(--mp-field-variant-outline-border-color-disabled);
     cursor: not-allowed;
+  }
+  &--disabled&--variant-filled .mp-input-group-label {
+    background: var(--mp-field-variant-filled-background-disabled);
+    border-color: transparent;
+  }
+  &--disabled&--variant-standard .mp-input-group-label {
+    border-bottom-color: var(--mp-field-variant-standard-line-color-disabled);
   }
   .size(@size) {
     &--size-@{size} .mp-input-group-label {

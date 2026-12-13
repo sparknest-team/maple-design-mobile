@@ -10,6 +10,7 @@
       :disabled="disabled"
       :readonly="readonly"
       :error="error"
+      :status="status"
       v-bind="{
         'aria-label': label(0),
         'aria-labelledby': ariaLabelledby,
@@ -30,6 +31,7 @@
       :disabled="disabled"
       :readonly="readonly"
       :error="error"
+      :status="status"
       v-bind="{
         'aria-label': label(1),
         'aria-labelledby': ariaLabelledby,
@@ -47,6 +49,7 @@
 import type { HTMLAttributes, PropType } from 'vue'
 import InputNumber from '../input-number'
 import { createNamespace } from '../utils/components'
+import type { SemanticStatus } from '../utils/constants'
 import { useSliderInputForm } from './use-slider-input-form'
 
 defineOptions({ name: createNamespace('slider-input').name })
@@ -60,6 +63,7 @@ const props = defineProps({
   disabled: Boolean,
   readonly: Boolean,
   error: Boolean,
+  status: String as PropType<SemanticStatus>,
   ariaLabel: [String, Array] as PropType<string | [string, string]>,
   ariaLabelledby: String,
   ariaDescribedby: String,

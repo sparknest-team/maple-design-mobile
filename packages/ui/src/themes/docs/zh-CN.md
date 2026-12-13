@@ -8,7 +8,7 @@
 
 | 需求                     | 推荐方式                                            |
 | ------------------------ | --------------------------------------------------- |
-| 整个应用使用一种品牌风格 | `<mp-theme-provider :theme="Themes.maple[mode]">` |
+| 整个应用使用一种品牌风格 | `<mp-theme-provider :theme="Themes.firefly[mode]">` |
 | 只修改一个区域或组件     | `<mp-theme-provider :style-vars="…">`               |
 | 查找可覆盖的变量         | 本页变量说明及各组件文档的样式变量表                |
 
@@ -86,11 +86,9 @@
 | 主题    | 亮色                   | 暗色                  | 风格                           |
 | ------- | ---------------------- | --------------------- | ------------------------------ |
 | 默认    | `Themes.default.light` | `Themes.default.dark` | 青绿色                         |
-| 枫叶    | `Themes.maple.light`   | `Themes.maple.dark`   | 红橙色                         |
-| Alps    | `Themes.alps.light`    | `Themes.alps.dark`    | 深色主按钮、橙色选择控件       |
 | Firefly | `Themes.firefly.light` | `Themes.firefly.dark` | 黄绿主按钮、深蓝文字、圆角字段 |
 
-Alps / Firefly 亮色基于品牌样式，暗色为 Maple 适配版。品牌字体文件由业务自行加载；未加载时使用系统字体回退。
+Firefly 亮色基于品牌样式，暗色为 Maple 适配版。品牌字体文件由业务自行加载；未加载时使用系统字体回退。
 
 
 #### Firefly 的颜色角色与现有 API
@@ -131,11 +129,21 @@ import { Themes } from '@maple-design/ui-vue'
 const mode = ref('dark')
 </script>
 <template>
-  <mp-theme-provider :theme="Themes.maple[mode]" :style-vars="{ '--mp-button-border-radius': '12px' }">
+  <mp-theme-provider :theme="Themes.firefly[mode]" :style-vars="{ '--mp-button-border-radius': '12px' }">
     <App />
   </mp-theme-provider>
 </template>
 ```
+
+## 圆角与几何形状分层
+
+Maple 将控件圆角拆分为三层正交职责，兼顾品牌皮肤的一键切换与单实例的双向几何控制：
+
+| 层级 | 控制方式 | 设计意图与适用场景 |
+| --- | --- | --- |
+| 皮肤默认圆角 | `--mp-sys-radius-sm / md / lg / pill` 与 `--mp-button-border-radius`、`--mp-tag-border-radius`、`--mp-search-field-radius` | 承载平台与品牌默认圆角（例如移动端 `Search` 默认采用 `sys-radius-pill`，`Themes.firefly` 通过 `--mp-button-border-radius` 默认呈现胶囊按钮），切换皮肤无需改动业务模板。 |
+| 局部几何形态 | 组件 `shape` 属性（`Button` 支持 `'default' \| 'rounded' \| 'pill' \| 'circle'`；`ButtonGroup`、`Tag`、`Search` 支持 `'default' \| 'rounded' \| 'pill'`） | `'default'` 跟随当前主题圆角变量；需要纯图标圆形按钮、局部胶囊标签，或在 `Themes.firefly` 胶囊主题下将紧凑工具栏按钮切回常规圆角矩形时，显式传入 `shape="circle"`、`shape="pill"` 或 `shape="rounded"`。 |
+| 视觉填充层级 | 组件 `variant` 属性（`default`、`outline`、`tonal`、`text` 等） | 仅控制底色、描边与文字对比层级，不承担外轮廓圆角，可与任意 `shape` 和品牌皮肤自由组合。 |
 
 ## 尺寸单位转换
 

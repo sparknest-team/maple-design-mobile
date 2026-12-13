@@ -8,7 +8,7 @@ One theme boundary for the entire application or a subtree. A provider around th
 
 | Goal | Recommended approach |
 | ------------------------------- | ------------------------------------------------------------------ |
-| One brand across the app | `<mp-theme-provider :theme="Themes.maple[mode]">` |
+| One brand across the app | `<mp-theme-provider :theme="Themes.firefly[mode]">` |
 | Customize a region or component | `<mp-theme-provider :style-vars="…">` |
 | Find supported overrides | The variable guide below and each component's CSS variable table |
 
@@ -82,11 +82,9 @@ Library declarative popups inherit their owning Vue provider with body, custom p
 | Code Theme | Light | Dark | Style |
 | ------- | ---------------------- | --------------------- | ------------------------------ |
 | Default | `Themes.default.light` | `Themes.default.dark` | Teal |
-| Maple | `Themes.maple.light` | `Themes.maple.dark` | Red-orange |
-| Alps | `Themes.alps.light` | `Themes.alps.dark` | Dark primary buttons and orange selection controls |
 | Firefly | `Themes.firefly.light` | `Themes.firefly.dark` | Yellow-green primary buttons, dark-blue text and rounded fields |
 
-Alps/Firefly light themes follow brand styling; dark themes are Maple adaptations. Business code loads brand fonts; system fallback applies otherwise.
+Firefly light follows brand styling; dark is a Maple adaptation. Business code loads brand fonts; system fallback applies otherwise.
 
 
 #### Firefly color roles and existing APIs
@@ -127,11 +125,21 @@ import { Themes } from '@maple-design/ui-vue'
 const mode = ref('dark')
 </script>
 <template>
-  <mp-theme-provider :theme="Themes.maple[mode]" :style-vars="{ '--mp-button-border-radius': '12px' }">
+  <mp-theme-provider :theme="Themes.firefly[mode]" :style-vars="{ '--mp-button-border-radius': '12px' }">
     <App />
   </mp-theme-provider>
 </template>
 ```
+
+## Corner Radius and Shape Hierarchy
+
+Maple separates control corner geometry into three orthogonal layers so brand presets and per-instance geometric overrides work together without conflict:
+
+| Layer | Control | Design intent & when to use |
+| --- | --- | --- |
+| Theme default radius | `--mp-sys-radius-sm / md / lg / pill` and `--mp-button-border-radius`, `--mp-tag-border-radius`, `--mp-search-field-radius` | Owns platform and brand corner defaults (for example mobile `Search` defaults to `sys-radius-pill`, and `Themes.firefly` sets capsule buttons via `--mp-button-border-radius`) without requiring template changes. |
+| Local geometric intent | Component `shape` prop (`'default' \| 'rounded' \| 'pill' \| 'circle'` on `Button`; `'default' \| 'rounded' \| 'pill'` on `ButtonGroup`, `Tag`, and `Search`) | `'default'` inherits the active theme radius token; pass `shape="circle"`, `shape="pill"`, or `shape="rounded"` for circular icon buttons, pill tags, or rectangular overrides inside `Themes.firefly`. |
+| Visual surface hierarchy | Component `variant` prop (`default`, `outline`, `tonal`, `text`, etc.) | Controls fill, border, and foreground emphasis only, never outer corner roundness, and composes freely with any `shape`. |
 
 ## Unit conversion
 

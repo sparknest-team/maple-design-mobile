@@ -5,8 +5,7 @@
       "description": "数据，与 item 插槽配合",
       "type": "unknown[]",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "size",
@@ -54,26 +53,28 @@
       "description": "数据模式虚拟化；default插槽存在时忽略",
       "type": "ListVirtualListProps",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "scrollbar",
       "description": "普通列表自定义滚动条；false使用原生滚动",
       "type": "boolean | ListScrollbarProps",
       "defaultValue": "true",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     }
   ],
-  "events": [],
+  "events": [
+    "scroll"
+  ],
   "scenarios": [
     {
       "name": "data",
       "kind": "prop",
       "demos": [
         "basic-usage.vue",
+        "basic-usage.en-US.vue",
         "bounded-scroll.vue",
+        "states.en-US.vue",
         "states.vue",
         "virtual-lifecycle.vue",
         "virtual-navigation.vue"
@@ -93,17 +94,89 @@
       "demos": [
         "bounded-scroll.vue"
       ]
+    },
+    {
+      "name": "default",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "item",
+      "kind": "slot",
+      "demos": [
+        "basic-usage.vue",
+        "basic-usage.en-US.vue",
+        "bounded-scroll.vue",
+        "manual-usage.vue",
+        "virtual-lifecycle.vue",
+        "virtual-navigation.vue"
+      ]
+    },
+    {
+      "name": "header",
+      "kind": "slot",
+      "demos": [
+        "basic-usage.vue",
+        "basic-usage.en-US.vue",
+        "bounded-scroll.vue"
+      ]
+    },
+    {
+      "name": "footer",
+      "kind": "slot",
+      "demos": [
+        "basic-usage.vue",
+        "basic-usage.en-US.vue"
+      ]
+    },
+    {
+      "name": "empty",
+      "kind": "slot",
+      "demos": [
+        "states.en-US.vue",
+        "states.vue"
+      ]
+    },
+    {
+      "name": "prefix",
+      "kind": "slot",
+      "demos": [
+        "basic-usage.vue",
+        "basic-usage.en-US.vue",
+        "virtual-navigation.vue"
+      ]
+    },
+    {
+      "name": "suffix",
+      "kind": "slot",
+      "demos": [
+        "basic-usage.vue",
+        "basic-usage.en-US.vue"
+      ]
+    },
+    {
+      "name": "scroll-into-view",
+      "kind": "method",
+      "demos": [
+        "virtual-lifecycle.vue",
+        "virtual-navigation.vue"
+      ]
     }
   ],
   "slotNames": [
     "header",
     "item",
-    "footer"
+    "footer",
+    "empty",
+    "prefix",
+    "suffix"
   ],
   "slotDefaults": {
     "header": true,
     "item": true,
-    "footer": true
-  },
-  "methodNames": []
+    "footer": true,
+    "empty": false,
+    "prefix": false,
+    "suffix": false
+  }
 }

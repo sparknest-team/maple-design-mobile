@@ -38,16 +38,13 @@ export const cascaderProps = {
 
   autoFitPopupWidth: { type: Boolean, default: false },
   hint: fieldDecoratorProps.hint,
-  line: fieldDecoratorProps.line,
-  textColor: fieldDecoratorProps.textColor,
-  focusColor: fieldDecoratorProps.focusColor,
-  blurColor: fieldDecoratorProps.blurColor,
   readonly: { type: Boolean, default: undefined },
   variant: {
     type: String as PropType<FieldDecoratorVariant>,
     default: undefined,
     validator: (value: FieldDecoratorVariant) => fieldVariants.includes(value),
   },
+  status: fieldDecoratorProps.status,
   /**
    * @zh 绑定值是否为路径
    * @en Whether the value is a path

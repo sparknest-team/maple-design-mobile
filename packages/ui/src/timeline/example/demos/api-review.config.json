@@ -9,9 +9,9 @@
     },
     {
       "name": "orientation",
-      "description": "时间轴方向",
+      "description": "时间轴主线的横纵朝向，默认 vertical；约束节点侧别的可用方向",
       "type": "\"horizontal\" | \"vertical\"",
-      "defaultValue": "\"vertical\"",
+      "defaultValue": "'vertical'",
       "kind": "enum",
       "options": [
         "horizontal",
@@ -23,7 +23,7 @@
       "name": "mode",
       "description": "时间轴的展示类型：时间轴在左侧，时间轴在右侧, 交替出现。",
       "type": "'left' | 'right' | 'top' | 'bottom' | 'alternate'",
-      "defaultValue": "\"left\"",
+      "defaultValue": "'left'",
       "kind": "enum",
       "options": [
         "left",
@@ -36,7 +36,7 @@
     },
     {
       "name": "pending",
-      "description": "是否展示幽灵节点，设置为 true 时候只展示幽灵节点。传入ReactNode时，会作为节点内容展示。",
+      "description": "追加待完成节点；true 无文案，字符串显示为节点内容。",
       "type": "boolean|string",
       "defaultValue": "undefined",
       "kind": "scenario"
@@ -45,7 +45,7 @@
       "name": "label-position",
       "description": "设置标签文本的位置",
       "type": "'relative' | 'same'",
-      "defaultValue": "\"same\"",
+      "defaultValue": "'same'",
       "kind": "enum",
       "options": [
         "relative",
@@ -60,9 +60,15 @@
       "name": "pending",
       "kind": "prop",
       "demos": [
+        "layout-comparison.en-US.vue",
         "layout-comparison.vue",
         "pending.vue"
       ]
+    },
+    {
+      "name": "default",
+      "kind": "slot",
+      "demos": []
     },
     {
       "name": "dot",
@@ -70,16 +76,44 @@
       "demos": [
         "dot.vue",
         "icon.vue",
+        "layout-comparison.en-US.vue",
         "layout-comparison.vue",
         "pending.vue"
+      ]
+    },
+    {
+      "name": "pending",
+      "kind": "slot",
+      "demos": [
+        "layout-comparison.en-US.vue",
+        "layout-comparison.vue",
+        "pending.vue"
+      ]
+    },
+    {
+      "name": "label",
+      "kind": "slot",
+      "demos": [
+        "basic.vue",
+        "custom.vue",
+        "dot.vue",
+        "icon.vue",
+        "layout-comparison.en-US.vue",
+        "layout-comparison.vue",
+        "mode.vue",
+        "pending.vue",
+        "type.vue"
       ]
     }
   ],
   "slotNames": [
-    "dot"
+    "dot",
+    "pending",
+    "label"
   ],
   "slotDefaults": {
-    "dot": false
-  },
-  "methodNames": []
+    "dot": false,
+    "pending": false,
+    "label": false
+  }
 }

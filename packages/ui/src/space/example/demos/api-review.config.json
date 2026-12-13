@@ -2,8 +2,8 @@
   "fields": [
     {
       "name": "direction",
-      "description": "布局方向 可选值为 row column",
-      "type": "'row' | 'column'",
+      "description": "子项按行或列排列",
+      "type": "\"row\" | \"column\"",
       "defaultValue": "'row'",
       "kind": "enum",
       "options": [
@@ -15,7 +15,7 @@
     {
       "name": "justify",
       "description": "主轴排列方式 可选值为 flex-start flex-end center space-around space-between space-evenly",
-      "type": "'flex-start' | 'flex-end' | 'center' | 'space-around' | 'space-between' | 'space-evenly'",
+      "type": "\"flex-start\" | \"flex-end\" | \"center\" | \"space-around\" | \"space-between\" | \"space-evenly\"",
       "defaultValue": "'flex-start'",
       "kind": "enum",
       "options": [
@@ -31,7 +31,7 @@
     {
       "name": "align",
       "description": "交叉轴排列方式 可选值为 stretch center flex-start flex-end baseline，未传时根据 direction 推断（row → center，column → stretch）",
-      "type": "'flex-start' | 'flex-end' | 'center' | 'baseline' | 'stretch'",
+      "type": "\"flex-start\" | \"flex-end\" | \"center\" | \"baseline\" | \"stretch\"",
       "defaultValue": "undefined",
       "kind": "enum",
       "options": [
@@ -45,21 +45,21 @@
     },
     {
       "name": "size",
-      "description": "间距，可选值为 xs sm md lg xl 或 [行间距, 列间距] (支持长度单位)",
+      "description": "间距预设、长度或 [行距, 列距]。数字按 px 计算；数组中的值为长度。",
       "type": "string | number | [string | number, string | number]",
       "defaultValue": "'md'",
       "kind": "scenario"
     },
     {
       "name": "wrap",
-      "description": "是否超出换行",
+      "description": "空间不足时换行",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
     },
     {
       "name": "block",
-      "description": "是否撑满父容器宽度",
+      "description": "撑满可用宽度。设为 false 时使用行内布局。",
       "type": "boolean",
       "defaultValue": "true",
       "kind": "boolean"
@@ -71,11 +71,13 @@
       "name": "size",
       "kind": "prop",
       "demos": [
-        "around.vue",
         "alignment-comparison.vue",
+        "around.vue",
         "demo-8.vue",
         "interactive-layout.vue",
+        "layout-lab.vue",
         "space.vue",
+        "split-wrapping.vue",
         "vertical.vue",
         "wrap.vue"
       ]
@@ -88,7 +90,9 @@
     {
       "name": "split",
       "kind": "slot",
-      "demos": []
+      "demos": [
+        "split-wrapping.vue"
+      ]
     }
   ],
   "slotNames": [
@@ -96,6 +100,5 @@
   ],
   "slotDefaults": {
     "split": false
-  },
-  "methodNames": []
+  }
 }

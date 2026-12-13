@@ -1,61 +1,89 @@
-/* Keep Maple primary accents and scrollbar tokens synced inside ThemeProvider */
-html:root,
-.ds-shell {
-  --vp-c-accent: var(--mp-color-primary);
-  --vp-c-accent-bg: var(--mp-color-primary);
-  --vp-c-accent-hover: rgb(var(--mp-primary-5));
-  --vp-c-accent-soft: rgba(var(--mp-primary-6), 0.15);
-  --site-accent: var(--mp-color-primary);
-  --site-bg: var(--vp-c-bg, var(--mp-sys-color-background-default, #ffffff));
-  --site-panel: var(--mp-sys-color-background-subtle, #f7f8fa);
-  --site-text: var(--vp-c-text, var(--mp-sys-color-text-primary, #1d2129));
-  --site-muted: var(--mp-sys-color-text-secondary, #6b7280);
-  --site-line: var(--mp-sys-color-border-default, #e5e7eb);
+/* Unified docs shell tokens mapped to Maple semantic system roles */
+:root,
+.ds-shell,
+.maple-mobile-screen {
+  --site-bg: var(--mp-sys-color-surface-page);
+  --site-panel: var(--mp-sys-color-surface-muted);
+  --site-text: var(--mp-sys-color-content-primary);
+  --site-muted: var(--mp-sys-color-content-secondary);
+  --site-line: var(--mp-sys-color-border-default);
+  --site-accent: var(--mp-sys-color-content-brand);
+  --site-accent-bg: var(--mp-sys-color-action-primary);
+  --site-accent-fg: var(--mp-button-solid-text-color);
   --mp-doc-scroll-thumb: var(--mp-sys-color-border-default);
   --mp-doc-scroll-thumb-active: var(--mp-color-border-3);
 }
 
+/* Firefly docs chrome uses governed tertiary brand roles */
+:root[data-docs-brand='firefly'],
+:root[data-docs-brand='firefly'] :is(.ds-shell, .maple-mobile-screen) {
+  --site-accent: var(--mp-button-tertiary-foreground-color);
+  --site-accent-bg: var(--mp-button-tertiary-color);
+  --site-accent-fg: var(--mp-button-tertiary-text-color);
+}
+
 body {
   margin: 0;
+  background: var(--site-bg);
+  color: var(--site-text);
   font-size: 14px;
   scrollbar-color: var(--mp-doc-scroll-thumb) transparent;
+}
+
+.maple-mobile-screen {
+  min-height: 100vh;
+  padding: 16px;
+  box-sizing: border-box;
+  background: var(--site-bg);
+  color: var(--site-text);
 }
 
 .maple-mobile-preview .ds-shell {
   min-height: 100vh;
 }
 
-.vmi-previewer {
-  --c-border: var(--mp-sys-color-border-default);
+.doc-mobile-preview .ds-toc {
+  position: static;
+  max-height: calc(100dvh - var(--site-nav-height, 60px) - 5.5rem);
+  padding: 8px 12px 24px;
 }
 
-.maple-site-doc > :is(p, ul, ol, table) code:not(pre code),
-.ds-md-doc > :is(p, ul, ol, table) code:not(pre code),
-.ds-md-doc .token-reference-table > table code {
-  color: var(--vp-c-accent);
+@media (min-width: 1151px) {
+  .ds-body:has(> .doc-mobile-preview) {
+    --site-toc-width: clamp(300px, 27vw, 375px);
+  }
+}
+
+.ds-hero-action--primary {
+  background: var(--site-accent-bg);
+  border-color: var(--site-accent-bg);
+  color: var(--site-accent-fg);
+}
+
+.vmi-previewer {
+  --c-border: var(--site-line);
+}
+
+.ds-md-code {
+  color: var(--site-accent);
   background: transparent;
   font-size: 0.85em;
 }
 
-.maple-site-doc > table,
-.ds-md-doc > table,
-.ds-md-doc .token-reference-table > table {
+.ds-md-table {
   display: table;
   width: 100%;
   margin: 0;
   border-collapse: collapse;
 }
 
-.maple-site-doc > table :is(th, td),
-.ds-md-doc > table :is(th, td),
-.ds-md-doc .token-reference-table > table :is(th, td) {
+.ds-md-table > :is(thead, tbody, tfoot) > tr > :is(th, td) {
   padding: 0.6em 1em;
   border: 1px solid var(--mp-sys-color-border-strong, var(--site-line));
 }
 
 @media (max-width: 719px) {
-  .maple-site-doc > table,
-  .ds-md-doc > table {
+  .ds-md-table {
     display: block;
     max-width: 100%;
     overflow-x: auto;

@@ -15,6 +15,9 @@ const statuses = ['default', 'primary', 'secondary', 'tertiary', 'info', 'succes
     /></mp-space>
     <mp-space wrap><mp-badge v-for="status in statuses" :key="status" :status="status" :content="status" /></mp-space>
     <mp-space wrap
+      ><mp-badge v-for="status in statuses" :key="status" variant="tonal" :status="status" :content="status"
+    /></mp-space>
+    <mp-space wrap
       ><mp-badge color="#7816ff" text-color="#ffffff" content="Purple" /><mp-badge
         color="#005f73"
         text-color="#ffffff"

@@ -14,6 +14,16 @@
 ../example/demos/basic-usage.vue
 ```
 
+## 外观与状态
+
+### 外观配置对比
+
+选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。
+
+```demo
+../example/demos/appearance-lab.vue
+```
+
 ## 布局与排列
 
 ### 垂直
@@ -139,6 +149,7 @@
 | disabled | boolean | undefined | 禁用交互，省略时继承表单。 |
 | readonly | boolean | undefined | 只读保留焦点和提示，禁止改变数值。 |
 | error | boolean | undefined | 错误外观，省略时继承表单。 |
+| status | `SemanticStatus` | undefined | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | marks | Record<number, string> | undefined | 范围内位置的文字标记。 |
 | show-ticks | boolean | false | 显示步长刻度，最多 1000 个。 |
 | show-input | boolean | false | 显示附带 InputNumber；范围模式显示两个。滑块的 aria-describedby 也用于数字输入，并与表单错误说明合并。显式 aria-description 会透传给滑块及数字输入；浏览器优先使用可解析的 aria-describedby，两者不一定合并。 |
@@ -211,7 +222,7 @@ import { Slider, type SliderProps, type SliderInstance } from '@maple-design/ui-
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--mp-slider-active-color` | `var(--mp-sys-color-action-primary)` | `background`, `outline` |
+| `--mp-slider-active-color` | `var(--mp-sys-color-action-primary)` | `background` |
 | `--mp-slider-control-height` | `var(--mp-sys-control-height-md)` | `height`, `min-height`, `padding-bottom`, `padding-inline-end`, `width` |
 | `--mp-slider-disabled-color` | `var(--mp-sys-color-content-disabled)` | `background`, `border-color` |
 | `--mp-slider-error-color` | `var(--mp-sys-color-content-danger)` | `background`, `border-color` |
@@ -219,6 +230,14 @@ import { Slider, type SliderProps, type SliderInstance } from '@maple-design/ui-
 | `--mp-slider-gap` | `var(--mp-sys-space-4)` | `bottom`, `gap`, `left`, `padding` |
 | `--mp-slider-input-width` | `80px` | `width` |
 | `--mp-slider-radius` | `var(--mp-sys-radius-md)` | `border-radius` |
+| `--mp-slider-status-danger-color` | `var(--mp-sys-color-status-danger)` | `background`, `border-color` |
+| `--mp-slider-status-default-color` | `var(--mp-sys-color-content-primary)` | `background`, `border-color` |
+| `--mp-slider-status-info-color` | `var(--mp-sys-color-status-info)` | `background`, `border-color` |
+| `--mp-slider-status-primary-color` | `var(--mp-sys-color-action-primary)` | `background`, `border-color` |
+| `--mp-slider-status-secondary-color` | `var(--mp-sys-color-content-secondary)` | `background`, `border-color` |
+| `--mp-slider-status-success-color` | `var(--mp-sys-color-status-success)` | `background`, `border-color` |
+| `--mp-slider-status-tertiary-color` | `var(--mp-sys-color-content-tertiary)` | `background`, `border-color` |
+| `--mp-slider-status-warning-color` | `var(--mp-sys-color-status-warning)` | `background`, `border-color` |
 | `--mp-slider-text-color` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-slider-thumb-border-color` | `var(--mp-sys-color-action-primary)` | `border` |
 | `--mp-slider-thumb-color` | `var(--mp-sys-color-surface-default)` | `background` |

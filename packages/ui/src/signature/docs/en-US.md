@@ -12,6 +12,16 @@ Get the data url of the canvas through the component method `confirm`. When the 
 ../example/demos/en-US/basic-usage.vue
 ```
 
+## Appearance and states
+
+### Appearance configuration comparison
+
+Choose a dimension to compare all its values side by side while keeping other settings and content identical.
+
+```demo
+../example/demos/appearance-lab.en-US.vue
+```
+
 ## Customization and slots
 
 ### Custom Style
@@ -49,6 +59,7 @@ PNG keeps transparency. JPEG uses a white background, so white ink may be invisi
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
 | `stroke-style` | Canvas stroke style | _string_ | `currentColor` |
+| `status` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | `undefined` |
 | `line-width` | Canvas line width | _string \| number_ | `2` |
 | `data-url-type` | Data url type for generating image | _'png' \| 'jpg'_ | `'png'` |
 
@@ -86,8 +97,17 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
 | `--mp-signature-background-color` | `var(--mp-color-fill-3)` | `background` |
+| `--mp-signature-border-color` | `transparent` | `border` |
 | `--mp-signature-border-radius` | `4px` | `border-radius` |
+| `--mp-signature-error-color` | `var(--mp-sys-color-status-danger)` | `border-color` |
 | `--mp-signature-height` | `200px` | `height` |
+| `--mp-signature-status-danger-color` | `var(--mp-sys-color-status-danger)` | `background`, `border-color` |
+| `--mp-signature-status-info-color` | `var(--mp-sys-color-status-info)` | `background`, `border-color` |
+| `--mp-signature-status-primary-color` | `var(--mp-sys-color-action-primary)` | `background`, `border-color` |
+| `--mp-signature-status-secondary-color` | `var(--mp-sys-color-content-secondary)` | `background`, `border-color` |
+| `--mp-signature-status-success-color` | `var(--mp-sys-color-status-success)` | `background`, `border-color` |
+| `--mp-signature-status-tertiary-color` | `var(--mp-sys-color-content-tertiary)` | `background`, `border-color` |
+| `--mp-signature-status-warning-color` | `var(--mp-sys-color-status-warning)` | `background`, `border-color` |
 | `--mp-signature-stroke-color` | `#333` | `color` |
 
 </div>

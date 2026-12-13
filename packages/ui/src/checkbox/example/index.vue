@@ -2,6 +2,8 @@
 import { reactive, toRefs } from 'vue'
 import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
+import OrganizedAppearanceLab from './demos/appearance-lab.vue'
+import OrganizedAppearanceLabEnglish from './demos/appearance-lab.en-US.vue'
 import AsyncOptionsDemo from './demos/async-options.vue'
 import BasicUsageDemo from './demos/basic-usage.vue'
 import ControlValueDemo from './demos/control-value.vue'
@@ -78,6 +80,18 @@ onThemeChange()
   <section data-demo="basic-usage">
     <app-type>{{ english ? 'Basic Usage' : '基本使用' }}</app-type>
     <component :is="english ? BasicUsageDemoEn : BasicUsageDemo" />
+  </section>
+
+  <h2 class="mobile-demo-group-heading" data-demo-group="appearance-and-states">
+    <span lang="zh-CN">外观与状态</span>
+    <span lang="en-US">Appearance and states</span>
+  </h2>
+
+  <section data-demo="appearance-lab">
+    <h3 class="mobile-demo-case-heading">
+      <span lang="zh-CN">外观配置对比</span><span lang="en-US">Appearance configuration comparison</span>
+    </h3>
+    <component :is="english ? OrganizedAppearanceLabEnglish : OrganizedAppearanceLab" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="groups-and-layout">

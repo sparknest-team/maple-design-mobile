@@ -57,7 +57,7 @@ const description = computed(() =>
         v-model="zone"
         aria-label="Range time zone"
         :options="['Asia/Shanghai', 'America/New_York', 'UTC', 'Australia/Lord_Howe']"
-        variant="button"
+        variant="enclosed"
         size="sm"
       />
     </mp-form-item>
@@ -70,7 +70,7 @@ const description = computed(() =>
           { label: 'Virtual months', value: 'scroll' },
           { label: 'Week line', value: 'line' },
         ]"
-        variant="button"
+        variant="enclosed"
         size="sm"
       />
     </mp-form-item>
@@ -84,7 +84,7 @@ const description = computed(() =>
           { label: 'Lock end', value: 'end' },
           { label: 'Lock both', value: 'both' },
         ]"
-        variant="button"
+        variant="enclosed"
         size="sm"
       />
     </mp-form-item>

@@ -17,10 +17,11 @@ import { useInputForm } from './use-input-form'
 defineOptions({ name: createNamespace('input-group').name })
 const props = defineProps(inputGroupProps)
 const { n, classes } = createNamespace('input-group')
-const { group, mergedSize, mergedDisabled, mergedReadonly } = useInputForm(props)
+const { group, mergedSize, mergedStatus, mergedDisabled, mergedReadonly } = useInputForm(props)
 const mergedVariant = computed(() => props.variant ?? group?.variant.value ?? 'outline')
 provide(inputGroupKey, {
   size: mergedSize,
+  status: mergedStatus,
   disabled: mergedDisabled,
   readonly: mergedReadonly,
   variant: mergedVariant,

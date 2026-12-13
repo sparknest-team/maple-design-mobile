@@ -16,7 +16,7 @@
     },
     {
       "name": "anchors",
-      "description": "自定义锚点，单位为 px",
+      "description": "有限非负锚点，单位 px；过滤非法项并去重，空或全非法时使用默认值；不要求排序，等距时优先原数组中靠前的锚点",
       "type": "number[]",
       "defaultValue": "undefined",
       "kind": "json",
@@ -31,7 +31,7 @@
     },
     {
       "name": "duration",
-      "description": "动画时长，单位为 ms",
+      "description": "有限非负动画时长，单位 ms；支持数值字符串，非法值回退 300，0 关闭位移动画",
       "type": "number | string",
       "defaultValue": "300",
       "kind": "scalar"
@@ -46,21 +46,22 @@
     },
     {
       "name": "popup-container",
-      "description": "弹出层挂载的位置",
-      "type": "TeleportProps['to'] | false",
+      "description": "挂载目标：省略时为 body，false 为当前位置；支持选择器或 HTMLElement",
+      "type": "PopupContainer",
       "defaultValue": "undefined",
       "kind": "json",
       "initial": "\"body\""
     },
     {
       "name": "safe-area",
-      "description": "是否开启底部安全区适配",
+      "description": "是否开启底部及左右安全区适配",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
     }
   ],
   "events": [
+    "update:modelValue",
     "height-change"
   ],
   "scenarios": [
@@ -68,11 +69,23 @@
       "name": "default",
       "kind": "slot",
       "demos": [
-        "basic.vue"
+        "basic.vue",
+        "basic.en-US.vue"
+      ]
+    },
+    {
+      "name": "header",
+      "kind": "slot",
+      "demos": [
+        "basic.vue",
+        "basic.en-US.vue"
       ]
     }
   ],
-  "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": []
+  "slotNames": [
+    "header"
+  ],
+  "slotDefaults": {
+    "header": true
+  }
 }

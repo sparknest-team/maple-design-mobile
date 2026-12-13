@@ -1,10 +1,12 @@
 import type { PropType } from 'vue'
 import type { CompatiblePublicProps as ExtractPublicPropTypes } from '../_utils/public-props'
 import type { LoadingSize, LoadingType } from '../loading/props'
-import { componentSizes, semanticStatuses } from '../utils/constants'
-import type { ComponentSize, SemanticStatus } from '../utils/constants'
+import { buttonShapes, componentSizes, semanticStatuses } from '../utils/constants'
+import type { ButtonShape, ComponentSize, SemanticStatus } from '../utils/constants'
 import { buttonVariants, type ButtonVariant } from './variant'
 
+export { buttonShapes } from '../utils/constants'
+export type { ButtonShape } from '../utils/constants'
 export { buttonVariants } from './variant'
 export type { ButtonVariant } from './variant'
 
@@ -32,8 +34,11 @@ export const buttonProps = {
     default: 'button',
     validator: (v: (typeof buttonComponents)[number]) => buttonComponents.includes(v),
   },
-  /** 圆形按钮 */
-  round: Boolean,
+  /** 几何形状，省略时继承按钮组，默认跟随主题 Token */
+  shape: {
+    type: String as PropType<ButtonShape>,
+    validator: (v: ButtonShape) => buttonShapes.includes(v),
+  },
   /** 占满可用宽度 */
   block: Boolean,
   /** 外部加载状态，阻止点击 */
@@ -68,5 +73,5 @@ export const buttonProps = {
   stacked: { type: Boolean, default: undefined },
 }
 export type ButtonProps = ExtractPublicPropTypes<typeof buttonProps>
-export { buttonGroupProps } from './group-props'
-export type { ButtonGroupProps } from './group-props'
+export { buttonGroupProps, buttonGroupShapes } from './group-props'
+export type { ButtonGroupProps, ButtonGroupShape } from './group-props'

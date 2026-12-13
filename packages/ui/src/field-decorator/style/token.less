@@ -54,7 +54,11 @@
   // variant: outline (border axis — Cedar 对齐；Maple 几何仍用 size-* padding)
   --mp-field-variant-outline-background: transparent;
   --mp-field-variant-outline-border-color: var(--mp-sys-color-border-default);
-  --mp-field-variant-outline-border-color-hover: color-mix(in srgb, var(--mp-field-variant-outline-border-color) 80%, var(--mp-sys-color-border-strong));
+  --mp-field-variant-outline-border-color-hover: color-mix(
+    in srgb,
+    var(--mp-field-variant-outline-border-color) 80%,
+    var(--mp-sys-color-border-strong)
+  );
   --mp-field-variant-outline-border-color-focus: var(--mp-sys-color-action-primary);
   --mp-field-variant-outline-border-color-disabled: var(--mp-sys-color-border-subtle);
   --mp-field-variant-outline-border-color-error: var(--mp-sys-color-status-danger);
@@ -64,4 +68,44 @@
   --mp-field-variant-standard-line-color-focus: var(--mp-field-focus-color);
   --mp-field-variant-standard-line-color-error: var(--mp-field-error-color);
   --mp-field-variant-standard-line-color-disabled: var(--mp-sys-color-border-subtle);
+
+  // semantic status
+  --mp-field-status-primary-color: var(--mp-sys-color-action-primary);
+  --mp-field-status-primary-background: color-mix(
+    in srgb,
+    var(--mp-field-status-primary-color) 12%,
+    var(--mp-field-variant-filled-background)
+  );
+  --mp-field-status-secondary-color: var(--mp-sys-color-content-secondary);
+  --mp-field-status-secondary-background: color-mix(
+    in srgb,
+    var(--mp-field-status-secondary-color) 10%,
+    var(--mp-field-variant-filled-background)
+  );
+  --mp-field-status-tertiary-color: var(--mp-sys-color-content-tertiary);
+  --mp-field-status-tertiary-background: color-mix(
+    in srgb,
+    var(--mp-field-status-tertiary-color) 10%,
+    var(--mp-field-variant-filled-background)
+  );
+  --mp-field-status-info-color: var(--mp-sys-color-status-info);
+  --mp-field-status-info-background: color-mix(
+    in srgb,
+    var(--mp-field-status-info-color) 12%,
+    var(--mp-field-variant-filled-background)
+  );
+  --mp-field-status-success-color: var(--mp-sys-color-status-success);
+  --mp-field-status-success-background: color-mix(
+    in srgb,
+    var(--mp-field-status-success-color) 12%,
+    var(--mp-field-variant-filled-background)
+  );
+  --mp-field-status-warning-color: var(--mp-sys-color-status-warning);
+  --mp-field-status-warning-background: color-mix(
+    in srgb,
+    var(--mp-field-status-warning-color) 12%,
+    var(--mp-field-variant-filled-background)
+  );
+  --mp-field-status-danger-color: var(--mp-sys-color-status-danger);
+  --mp-field-status-danger-background: var(--mp-field-variant-filled-background-error);
 }

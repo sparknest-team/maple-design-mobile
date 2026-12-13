@@ -179,7 +179,7 @@ function resetUploads() {
     <mp-radio-group
       v-model="buttonRadio"
       v-bind="flags"
-      variant="button"
+      variant="enclosed"
       edit-mode="direct"
       aria-label="状态按钮单选组"
     >

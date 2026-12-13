@@ -355,7 +355,6 @@ The active button is highlighted. Date-only and time-only panels do not show the
 | Prop | Description | Type | Default behavior |
 | --- | --- | --- | --- |
 | `before-commit` | Explicit field-save guard using payload, done and context | `BeforeFieldCommit` | `undefined` |
-| `blur-color` | Color while unfocused | `string` | Theme default |
 | `clearable` | Allow clearing with disabled, readonly and pending guards | `boolean` | `true` |
 | `date-fields` | Date wheel columns in display order, e.g. `['month', 'day']` for month and day. | `readonly DatePickerField[]`<br>`DatePickerField: 'month' \| 'year' \| 'day'` | Based on `type` |
 | `shortcuts` | Presets opened by the lightning button | `DateShortcut[]` | — |
@@ -371,12 +370,11 @@ The active button is highlighted. Date-only and time-only panels do not show the
 | `empty-value` | Clear output or synchronous factory, independent of emptyValues recognition | `DateValue \| null \| (() => DateValue \| null \| undefined)` | `undefined` |
 | `empty-values` | Empty-value recognition list, replaced rather than merged. [Empty value rules](/en-US/guide/empty-values/) | `readonly unknown[]` | Inherited/family default |
 | `error` | Field error presentation, inherited when unset | `boolean` | Inherited, finally false |
-| `focus-color` | Color while focused | `string` | Theme default |
+| `status` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | `undefined` |
 | `format` | Display/text-input format; a function only formats without reverse text parsing | `string \| ((date: Date) => string)` | From precision/time settings |
 | `hint` | Floating placeholder hint, suppressed by an outer Form label | `boolean` | `false` |
 | `input-editable` | Allow text input without removing panel selection | `boolean` | `true` |
 | `interactive-mode` | Maple calendar viewport mode, independent of field editing mode | `page \| scroll \| line` | `page` |
-| `line` | Show the field border or underline | `boolean` | `true` |
 | `loading` | Manual loading feedback, independent of event return values | `boolean` | `false` |
 | `loading-mode` | Loading indicator style. Use default for the spinner or line for a progress line beneath the field. Loading does not implicitly disable editing or change readonly. Set those states separately. | `default \| line` | default |
 | `max` | Inclusive maximum; a supplied invalid boundary is not silently ignored | `DateValue` | `undefined` |
@@ -395,7 +393,6 @@ The active button is highlighted. Date-only and time-only panels do not show the
 | `separator` | Separator text for joined/range display, including an empty string | `string` | `, ` |
 | `show-time` | Enable time precision/selection, with visible precision controlled by format | `boolean` | `false` |
 | `size` | Five sizes, following field Form inheritance | `ComponentSize`<br>`'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | Inherited, finally md |
-| `text-color` | Content text color | `string` | Theme default |
 | `time-fields` | Time wheel columns in display order when `show-time` is enabled. | `readonly TimePickerField[]`<br>`TimePickerField: 'hour' \| 'minute' \| 'second'` | Hour, minute, second |
 | `time-zone` | IANA time zone; an invalid zone does not fall back to a valid selectable value | `string` | System local time zone |
 | `type` | Date precision | `date \| month \| year \| week \| quarter` | `date` |

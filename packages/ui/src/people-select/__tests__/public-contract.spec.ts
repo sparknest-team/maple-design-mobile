@@ -58,3 +58,18 @@ for (const state of ['disabled', 'readonly'] as const) {
     }
   })
 }
+
+test('forwards variant, size, status, and error to the internal Select', () => {
+  const owner = mount(PeopleSelect, {
+    props: { editMode: 'direct', variant: 'filled', size: 'lg', status: 'warning', error: true, options: [person] },
+  })
+  try {
+    const decorator = owner.get('.mp-field-decorator')
+    expect(decorator.classes()).toContain('mp-field-decorator--variant-filled')
+    expect(decorator.classes()).toContain('mp-field-decorator--size-lg')
+    expect(decorator.classes()).toContain('mp-field-decorator--status-warning')
+    expect(decorator.classes()).toContain('mp-field-decorator--error')
+  } finally {
+    owner.unmount()
+  }
+})

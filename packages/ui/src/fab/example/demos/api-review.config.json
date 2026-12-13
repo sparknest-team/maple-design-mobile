@@ -2,7 +2,7 @@
   "fields": [
     {
       "name": "open",
-      "description": "动作菜单展开状态（受控）",
+      "description": "动作菜单是否展开",
       "type": "boolean",
       "defaultValue": "undefined",
       "kind": "boolean"
@@ -16,7 +16,7 @@
     },
     {
       "name": "visible",
-      "description": "是否显示触发器",
+      "description": "是否显示整个组件",
       "type": "boolean",
       "defaultValue": "true",
       "kind": "boolean"
@@ -24,14 +24,13 @@
     {
       "name": "drag",
       "description": "Drag 组件配置，用于深度定制（支持 axis attraction boundary）",
-      "type": "boolean | DragProps",
+      "type": "FabDrag",
       "defaultValue": "false",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "status",
-      "description": "状态，可选值为 default primary info success warning danger",
+      "description": "状态，可选值为 default primary secondary tertiary info success warning danger",
       "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
       "defaultValue": "'primary'",
       "kind": "enum",
@@ -49,7 +48,7 @@
     },
     {
       "name": "position",
-      "description": "触发器位置，可选值为 top-left top-right bottom-left bottom-right",
+      "description": "按钮自身在屏幕或定位容器中的角落，默认 bottom-right；四角统一使用上下在前的拼写",
       "type": "'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'",
       "defaultValue": "'bottom-right'",
       "kind": "enum",
@@ -63,7 +62,7 @@
     },
     {
       "name": "placement",
-      "description": "动作菜单弹出方向，可选值为 top bottom left right",
+      "description": "动作菜单相对按钮的放置侧，默认 top；不会自动翻转，不改变按钮自身 position",
       "type": "'top' | 'right' | 'bottom' | 'left'",
       "defaultValue": "'top'",
       "kind": "enum",
@@ -104,21 +103,21 @@
     },
     {
       "name": "closed-icon",
-      "description": "未激活时触发器图标",
+      "description": "未展开时触发器图标",
       "type": "string",
       "defaultValue": "'plus'",
       "kind": "string"
     },
     {
       "name": "open-icon",
-      "description": "激活时触发器图标",
+      "description": "展开时触发器图标",
       "type": "string",
       "defaultValue": "'close'",
       "kind": "string"
     },
     {
       "name": "closed-icon-size",
-      "description": "未激活时触发器图标尺寸",
+      "description": "未展开时触发器图标尺寸",
       "type": "pickProps(iconProps, 'size')",
       "defaultValue": "undefined",
       "kind": "enum",
@@ -129,7 +128,7 @@
     },
     {
       "name": "open-icon-size",
-      "description": "激活时触发器图标尺寸",
+      "description": "展开时触发器图标尺寸",
       "type": "pickProps(iconProps, 'size')",
       "defaultValue": "undefined",
       "kind": "enum",
@@ -182,7 +181,7 @@
     },
     {
       "name": "safe-area",
-      "description": "是否开启底部安全区适配",
+      "description": "是否按 position 避让所在角落的上下及左右安全区",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
@@ -218,7 +217,10 @@
       "kind": "prop",
       "demos": [
         "basic.vue",
+        "basic.en-US.vue",
+        "drag.en-US.vue",
         "drag.vue",
+        "status.en-US.vue",
         "status.vue"
       ]
     },
@@ -227,6 +229,8 @@
       "kind": "slot",
       "demos": [
         "basic.vue",
+        "basic.en-US.vue",
+        "status.en-US.vue",
         "status.vue"
       ]
     },
@@ -235,7 +239,9 @@
       "kind": "slot",
       "demos": [
         "basic.vue",
+        "basic.en-US.vue",
         "custom-trigger.vue",
+        "status.en-US.vue",
         "status.vue",
         "trigger.vue"
       ]
@@ -246,6 +252,5 @@
   ],
   "slotDefaults": {
     "trigger": false
-  },
-  "methodNames": []
+  }
 }

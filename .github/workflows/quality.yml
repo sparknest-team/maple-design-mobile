@@ -105,9 +105,6 @@ jobs:
       - name: typecheck
         if: github.event_name != 'merge_group'
         run: pnpm quality:fast --only typecheck
-      - name: typecheck:playground
-        if: github.event_name != 'merge_group'
-        run: pnpm quality:fast --only typecheck:playground
       - name: check:test-collection
         if: github.event_name != 'merge_group'
         run: pnpm quality:fast --only check:test-collection

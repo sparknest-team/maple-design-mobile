@@ -4,6 +4,7 @@
     :status="status"
     :size="size"
     :variant="variant"
+    :shape="shape"
     :color="color"
     :text-color="textColor"
     :disabled="disabled"

@@ -3,7 +3,7 @@
     <mp-button
       :class="n('arrow')"
       mp-date-picker-header-cover
-      round
+      shape="circle"
       variant="text"
       :disabled="disabled.left"
       :aria-label="previousLabel"
@@ -25,7 +25,7 @@
     <mp-button
       :class="n('arrow')"
       mp-date-picker-header-cover
-      round
+      shape="circle"
       variant="text"
       :disabled="disabled.right"
       :aria-label="nextLabel"

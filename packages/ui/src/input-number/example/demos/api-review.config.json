@@ -1,18 +1,68 @@
 {
   "fields": [
     {
+      "name": "empty-value",
+      "description": "清空动作输出值，省略时为 undefined",
+      "type": "number | null | undefined | (() => number | null | undefined)",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
       "name": "model-value",
-      "description": "受控值；undefined 表示空值/非受控",
+      "description": "受控业务数值，包含 null；未设置时使用内部状态",
+      "type": "number | null",
+      "defaultValue": "undefined",
+      "kind": "json",
+      "initial": "0"
+    },
+    {
+      "name": "default-value",
+      "description": "非受控初始数值，仅创建时读取",
       "type": "number",
       "defaultValue": "undefined",
       "kind": "number"
     },
     {
-      "name": "default-value",
-      "description": "非受控初始值",
-      "type": "number",
-      "defaultValue": "undefined",
-      "kind": "number"
+      "name": "disable-input",
+      "description": "禁止手输，仍可使用步进按钮和方向键",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "disable-increment",
+      "description": "独立禁止增加，按钮和方向键均遵守",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "disable-decrement",
+      "description": "独立禁止减少，按钮和方向键均遵守",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "increment-button",
+      "description": "显示增加按钮",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
+      "name": "decrement-button",
+      "description": "显示减少按钮",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
+      "name": "press",
+      "description": "长按连续步进；启用审批时不重复请求",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
     },
     {
       "name": "mode",
@@ -29,70 +79,88 @@
     },
     {
       "name": "precision",
-      "description": "小数位数 0–100，不小于 step 的小数位",
+      "description": "指定精度为 0–100 整数，不低于步长所需的小数位",
       "type": "number",
       "defaultValue": "undefined",
       "kind": "number"
     },
     {
       "name": "step",
-      "description": "正的有限步长，支持科学计数法",
+      "description": "正的有限步长",
       "type": "number",
       "defaultValue": "1",
       "kind": "number"
     },
     {
       "name": "disabled",
-      "description": "禁用；未设置时继承",
+      "description": "是否禁用",
       "type": "boolean",
       "defaultValue": "undefined",
       "kind": "boolean"
     },
     {
       "name": "error",
-      "description": "错误态；未设置时继承 FormItem",
+      "description": "是否显示错误状态",
       "type": "boolean",
       "defaultValue": "undefined",
       "kind": "boolean"
     },
     {
+      "name": "status",
+      "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "default",
+        "primary",
+        "secondary",
+        "tertiary",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "initial": "default"
+    },
+    {
       "name": "max",
-      "description": "最大值",
+      "description": "最大提交边界，允许正无穷",
       "type": "number",
       "defaultValue": "Infinity",
       "kind": "number"
     },
     {
       "name": "min",
-      "description": "最小值",
+      "description": "最小提交边界，允许负无穷",
       "type": "number",
       "defaultValue": "-Infinity",
       "kind": "number"
     },
     {
       "name": "formatter",
-      "description": "只格式化展示，不改变业务数字",
-      "type": "(text: string) => string",
+      "description": "编辑器展示格式，不修改业务数值",
+      "type": "InputNumberFormatter",
       "defaultValue": "undefined",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "parser",
-      "description": "每次编辑解析一次原始输入",
-      "type": "(text: string) => string",
+      "description": "解析用户编辑文本，每次编辑调用一次",
+      "type": "InputNumberParser",
       "defaultValue": "undefined",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "placeholder",
-      "description": "输入提示",
+      "description": "占位符，也可作为浮动提示文字",
       "type": "string",
       "defaultValue": "undefined",
       "kind": "string"
     },
     {
       "name": "size",
-      "description": "五档均完整实现，可继承",
+      "description": "xs、sm、md、lg 或 xl",
       "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
       "defaultValue": "undefined",
       "kind": "enum",
@@ -107,7 +175,7 @@
     },
     {
       "name": "variant",
-      "description": "字段外观，可继承 InputGroup",
+      "description": "filled、outline 或 standard",
       "type": "\"filled\" | \"outline\" | \"standard\"",
       "defaultValue": "undefined",
       "kind": "enum",
@@ -120,21 +188,21 @@
     },
     {
       "name": "hint",
-      "description": "浮动提示，可继承 InputGroup / FieldDecorator",
+      "description": "是否将 placeholder 用作浮动提示文字",
       "type": "boolean",
       "defaultValue": "undefined",
       "kind": "boolean"
     },
     {
       "name": "clearable",
-      "description": "允许清空可编辑字段",
+      "description": "是否可清除；有值且可编辑时清除图标常驻显示",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
     },
     {
       "name": "model-event",
-      "description": "model 更新时机；change 仍只在提交时触发",
+      "description": "模型通知时机；change 始终表示提交",
       "type": "\"change\" | \"input\"",
       "defaultValue": "'change'",
       "kind": "enum",
@@ -146,16 +214,16 @@
     },
     {
       "name": "readonly",
-      "description": "只读；允许聚焦复制，禁止改值",
+      "description": "是否只读",
       "type": "boolean",
       "defaultValue": "undefined",
       "kind": "boolean"
     },
     {
       "name": "edit-mode",
+      "description": "编辑模式；继承 FormItem/Form",
       "type": "'direct' | 'popup'",
       "defaultValue": "undefined",
-      "description": "字段编辑方式，字段 > FormItem > Form 继承；默认 direct。",
       "kind": "enum",
       "options": [
         "direct",
@@ -165,52 +233,95 @@
     },
     {
       "name": "read-pretty",
+      "description": "纯阅读展示；继承 FormItem/Form",
       "type": "boolean",
       "defaultValue": "undefined",
-      "description": "纯阅读展示；字段 > FormItem > Form 继承，显式 false 覆盖父级。",
       "kind": "boolean"
     },
     {
+      "name": "empty-values",
+      "description": "空值识别集合，显式配置完整替换继承值。[空值规则](/zh-CN/guide/empty-values/)",
+      "type": "readonly unknown[]",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "empty-text",
+      "description": "纯阅读空值文案，继承 FormItem/Form",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
       "name": "before-commit",
+      "description": "直接提交与延迟保存审批：(payload, done, context)",
       "type": "BeforeFieldCommit",
       "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "open",
+      "description": "延迟编辑层的受控打开状态",
       "type": "boolean",
       "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
       "kind": "boolean"
     },
     {
       "name": "default-open",
+      "description": "非受控编辑层初始打开状态；仅创建时读取",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "源码公开属性 / Public source prop",
       "kind": "boolean"
     },
     {
       "name": "popup-container",
-      "type": "string | HTMLElement | false",
+      "description": "延迟编辑层挂载目标；false 原地渲染",
+      "type": "PopupContainer",
       "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
       "kind": "json",
       "initial": "\"body\""
+    },
+    {
+      "name": "loading",
+      "description": "手动加载展示；保持可编辑",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "loading-mode",
+      "description": "加载指示器样式。default 显示指示器，line 在底部显示进度线。 需要禁止编辑时单独设置。",
+      "type": "\"default\" | \"line\"",
+      "defaultValue": "'default'",
+      "kind": "enum",
+      "options": [
+        "default",
+        "line"
+      ],
+      "initial": "default"
     }
   ],
   "events": [
-    "input",
     "update:modelValue",
+    "update:open",
+    "open-change",
+    "input",
     "change",
     "clear",
-    "focus",
-    "blur",
+    "step",
+    "commit-error",
     "keydown",
-    "update:open"
+    "focus",
+    "blur"
   ],
   "scenarios": [
+    {
+      "name": "empty-value",
+      "kind": "prop",
+      "demos": [
+        "empty-value.vue"
+      ]
+    },
     {
       "name": "formatter",
       "kind": "prop",
@@ -228,9 +339,69 @@
       ]
     },
     {
+      "name": "empty-values",
+      "kind": "prop",
+      "demos": [
+        "empty-value.vue"
+      ]
+    },
+    {
       "name": "before-commit",
       "kind": "prop",
-      "demos": []
+      "demos": [
+        "quantity-controls.vue"
+      ]
+    },
+    {
+      "name": "read",
+      "kind": "slot",
+      "demos": [
+        "field-basic.vue",
+        "form-inheritance.vue",
+        "state-lab.vue"
+      ]
+    },
+    {
+      "name": "prefix",
+      "kind": "slot",
+      "demos": [
+        "format-slots.vue"
+      ]
+    },
+    {
+      "name": "suffix",
+      "kind": "slot",
+      "demos": [
+        "format-slots.vue"
+      ]
+    },
+    {
+      "name": "prepend",
+      "kind": "slot",
+      "demos": [
+        "format-slots.vue"
+      ]
+    },
+    {
+      "name": "append",
+      "kind": "slot",
+      "demos": [
+        "format-slots.vue"
+      ]
+    },
+    {
+      "name": "plus",
+      "kind": "slot",
+      "demos": [
+        "format-slots.vue"
+      ]
+    },
+    {
+      "name": "minus",
+      "kind": "slot",
+      "demos": [
+        "format-slots.vue"
+      ]
     },
     {
       "name": "clear-icon",
@@ -261,6 +432,7 @@
     }
   ],
   "slotNames": [
+    "read",
     "prefix",
     "suffix",
     "prepend",
@@ -270,6 +442,7 @@
     "clear-icon"
   ],
   "slotDefaults": {
+    "read": false,
     "prefix": false,
     "suffix": false,
     "prepend": false,
@@ -277,11 +450,5 @@
     "plus": false,
     "minus": false,
     "clear-icon": false
-  },
-  "methodNames": [
-    "focus",
-    "blur",
-    "select",
-    "input-ref"
-  ]
+  }
 }

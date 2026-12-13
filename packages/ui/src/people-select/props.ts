@@ -36,6 +36,10 @@ export const peopleSelectProps = {
   disabled: { type: Boolean, default: undefined },
   /** 只读；允许回显，不允许打开编辑、选择或清空。 */
   readonly: { type: Boolean, default: undefined },
+  error: selectProps.error,
+  size: selectProps.size,
+  variant: selectProps.variant,
+  status: selectProps.status,
   /** Candidate data; requests and response mapping belong to the caller. */
   options: {
     type: [Array, Function] as PropType<readonly PeopleSelectOption[] | PeopleSelectOptionsLoader>,

@@ -21,6 +21,53 @@
   &__field {
     flex: 1 1 auto;
     min-width: 0;
+    &:has(+ .mp-input-number__append) {
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
+    }
+    &.mp-field-decorator--error,
+    &.mp-field-decorator--status-primary,
+    &.mp-field-decorator--status-secondary,
+    &.mp-field-decorator--status-tertiary,
+    &.mp-field-decorator--status-info,
+    &.mp-field-decorator--status-success,
+    &.mp-field-decorator--status-warning,
+    &.mp-field-decorator--status-danger {
+      z-index: 1;
+    }
+    &:hover:not(.mp-field-decorator--disabled) {
+      z-index: 2;
+    }
+    &.mp-field-decorator--focus,
+    &:focus-within {
+      z-index: 3;
+    }
+  }
+  &__prepend + &__field {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+    &.mp-field-decorator--variant-outline {
+      margin-inline-start: calc(-1 * var(--mp-input-number-border-width));
+    }
+  }
+  &__prepend:has(+ &__field.mp-field-decorator--variant-outline:not(.mp-field-decorator--disabled)) {
+    border-inline-end-color: transparent;
+  }
+  &__field.mp-field-decorator--variant-outline + &__append {
+    margin-inline-start: calc(-1 * var(--mp-input-number-border-width));
+  }
+  &__field.mp-field-decorator--variant-outline:not(.mp-field-decorator--disabled) + &__append {
+    border-inline-start-color: transparent;
+  }
+  &:has(> &__field.mp-field-decorator--variant-filled) &__addon {
+    background: var(--mp-field-variant-filled-background);
+    border-color: transparent;
+  }
+  &:has(> &__field.mp-field-decorator--variant-standard) &__addon {
+    background: transparent;
+    border: 0;
+    border-bottom: var(--mp-input-number-border-width) solid var(--mp-field-variant-standard-line-color);
+    border-radius: 0;
   }
   &__input {
     box-sizing: border-box;
@@ -56,12 +103,10 @@
     border: var(--mp-input-number-border-width) solid var(--mp-input-number-addon-border-color);
   }
   &__prepend {
-    border-inline-end: 0;
     border-start-start-radius: var(--mp-input-number-border-radius);
     border-end-start-radius: var(--mp-input-number-border-radius);
   }
   &__append {
-    border-inline-start: 0;
     border-start-end-radius: var(--mp-input-number-border-radius);
     border-end-end-radius: var(--mp-input-number-border-radius);
   }
@@ -112,8 +157,8 @@
     width: var(--mp-internal-input-number-step-width);
     margin-inline-end: calc(-1 * var(--mp-field-padding-horizontal));
     border-inline-start: var(--mp-input-number-border-width) solid var(--mp-input-number-step-button-border-color);
-    border-start-end-radius: var(--mp-input-number-border-radius);
-    border-end-end-radius: var(--mp-input-number-border-radius);
+    border-start-end-radius: ~'max(0px, calc(var(--mp-input-number-border-radius) - var(--mp-input-number-border-width)))';
+    border-end-end-radius: ~'max(0px, calc(var(--mp-input-number-border-radius) - var(--mp-input-number-border-width)))';
     overflow: hidden;
     .mp-input-number__step-button {
       width: 100%;
@@ -125,15 +170,15 @@
   &--mode-button {
     .mp-field-decorator__prefix > .mp-input-number__step-button {
       align-self: stretch;
-      border-start-start-radius: var(--mp-input-number-border-radius);
-      border-end-start-radius: var(--mp-input-number-border-radius);
+      border-start-start-radius: ~'max(0px, calc(var(--mp-input-number-border-radius) - var(--mp-input-number-border-width)))';
+      border-end-start-radius: ~'max(0px, calc(var(--mp-input-number-border-radius) - var(--mp-input-number-border-width)))';
       margin-inline-start: calc(-1 * var(--mp-field-padding-horizontal));
       border-inline-end: var(--mp-input-number-border-width) solid var(--mp-input-number-step-button-border-color);
     }
     .mp-field-decorator__suffix > .mp-input-number__step-button {
       align-self: stretch;
-      border-start-end-radius: var(--mp-input-number-border-radius);
-      border-end-end-radius: var(--mp-input-number-border-radius);
+      border-start-end-radius: ~'max(0px, calc(var(--mp-input-number-border-radius) - var(--mp-input-number-border-width)))';
+      border-end-end-radius: ~'max(0px, calc(var(--mp-input-number-border-radius) - var(--mp-input-number-border-width)))';
       margin-inline-end: calc(-1 * var(--mp-field-padding-horizontal));
       border-inline-start: var(--mp-input-number-border-width) solid var(--mp-input-number-step-button-border-color);
     }

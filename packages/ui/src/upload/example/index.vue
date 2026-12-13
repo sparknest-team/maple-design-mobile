@@ -1,5 +1,7 @@
 <script setup>
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
+import OrganizedAppearanceLab from './demos/appearance-lab.vue'
+import OrganizedAppearanceLabEnglish from './demos/appearance-lab.en-US.vue'
 import ClipboardDemo from './demos/clipboard.vue'
 import CustomSurfaceDemo from './demos/custom-surface.vue'
 import DialogUploadDemo from './demos/dialog-upload.vue'
@@ -52,6 +54,18 @@ import TriggerPositionDemo from './demos/trigger-position.vue'
   <section data-demo="trigger-position">
     <h3>{{ english ? 'Upload trigger position' : '上传入口位置' }}</h3>
     <component :is="english ? TriggerPositionDemoEn : TriggerPositionDemo" />
+  </section>
+
+  <h2 class="mobile-demo-group-heading" data-demo-group="appearance-and-states">
+    <span lang="zh-CN">外观与状态</span>
+    <span lang="en-US">Appearance and states</span>
+  </h2>
+
+  <section data-demo="appearance-lab">
+    <h3 class="mobile-demo-case-heading">
+      <span lang="zh-CN">外观配置对比</span><span lang="en-US">Appearance configuration comparison</span>
+    </h3>
+    <component :is="english ? OrganizedAppearanceLabEnglish : OrganizedAppearanceLab" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="selection-and-validation">

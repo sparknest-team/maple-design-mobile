@@ -55,8 +55,6 @@ maple-cli gen
 | `themeKey` | 主题在本地存储中的 key | _string_ | `MAPLE_THEME` |
 | `lightTheme` | 默认品牌亮色文档主题 | _Record<string, any>_ | `-` |
 | `darkTheme` | 默认品牌暗色文档主题 | _Record<string, any>_ | `-` |
-| `mapleLightTheme` | 枫叶品牌亮色文档主题 | _Record<string, any>_ | `-` |
-| `mapleDarkTheme` | 枫叶品牌暗色文档主题 | _Record<string, any>_ | `-` |
 | `pc` | pc 端文档结构配置 | _[MapleConfigPc](https://github.com/sparknest-team/maple-design-mobile/blob/main/packages/cli/src/node/config/maple.config.ts)_ | `-` |
 | `mobile` | mobile 端文档结构配置 | _[MapleConfigMobile](https://github.com/sparknest-team/maple-design-mobile/blob/main/packages/cli/src/node/config/maple.config.ts)_ | `-` |
 | `directives` | 组件库指令文件夹名称 | _string[]_ | `[]` |

@@ -2,8 +2,8 @@
   "fields": [
     {
       "name": "orientation",
-      "description": "分割线方向",
-      "type": "'horizontal' | 'vertical'",
+      "description": "分割线自身的横纵朝向，默认 horizontal；不控制文字对齐",
+      "type": "\"horizontal\" | \"vertical\"",
       "defaultValue": "'horizontal'",
       "kind": "enum",
       "options": [
@@ -14,7 +14,7 @@
     },
     {
       "name": "type",
-      "description": "线型",
+      "description": "线型。双线建议搭配至少 3px 的线宽。",
       "type": "'dashed' | 'dotted' | 'solid' | 'double'",
       "defaultValue": "'solid'",
       "kind": "enum",
@@ -48,23 +48,21 @@
     },
     {
       "name": "inset",
-      "description": "沿线两端缩进：水平时左右，竖直时上下",
-      "type": "number | string | Array<number | string>",
+      "description": "沿线缩进。横线按阅读方向的起点、终点取值，竖线按上、下取值。",
+      "type": "DividerSize",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "0"
+      "kind": "scenario"
     },
     {
       "name": "spacing",
-      "description": "线条两侧外间距：水平时上下，竖直时左右",
-      "type": "number | string | Array<number | string>",
+      "description": "与相邻内容的外间距。横线按上、下取值，竖线按阅读方向的起点、终点取值。",
+      "type": "DividerSize",
       "defaultValue": "'md'",
-      "kind": "json",
-      "initial": "\"md\""
+      "kind": "scenario"
     },
     {
       "name": "thickness",
-      "description": "线宽，单位 px；未设置时使用主题默认 1px；hairline 优先",
+      "description": "有限线宽且至少 1，单位 px；未设置时使用主题默认 1px；hairline 优先",
       "type": "number",
       "defaultValue": "undefined",
       "kind": "number"
@@ -98,27 +96,33 @@
       "name": "inset",
       "kind": "prop",
       "demos": [
-        "live-properties.vue",
-        "line-appearance-comparison.vue"
+        "line-appearance-comparison.en-US.vue",
+        "line-appearance-comparison.vue",
+        "live-properties.en-US.vue",
+        "live-properties.vue"
       ]
     },
     {
       "name": "spacing",
       "kind": "prop",
       "demos": [
-        "live-properties.vue",
-        "line-appearance-comparison.vue"
+        "content-flow.en-US.vue",
+        "content-flow.vue",
+        "line-appearance-comparison.en-US.vue",
+        "line-appearance-comparison.vue",
+        "live-properties.en-US.vue",
+        "live-properties.vue"
       ]
     },
     {
       "name": "default",
       "kind": "slot",
       "demos": [
+        "live-properties.en-US.vue",
         "live-properties.vue"
       ]
     }
   ],
   "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": []
+  "slotDefaults": {}
 }

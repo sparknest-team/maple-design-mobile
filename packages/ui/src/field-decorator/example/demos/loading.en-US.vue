@@ -8,7 +8,12 @@ const text = ref('Editable while loading')
 <template>
   <mp-space direction="column" :size="16">
     <mp-space><mp-switch v-model="busy" />Loading</mp-space>
-    <mp-radio-group v-model="mode" :options="['default', 'line']" variant="button" aria-label="Field loading layout" />
+    <mp-radio-group
+      v-model="mode"
+      :options="['default', 'line']"
+      variant="enclosed"
+      aria-label="Field loading layout"
+    />
     <mp-form layout="vertical">
       <mp-form-item label="Item"><mp-input v-model="text" :loading="busy" :loading-mode="mode" /></mp-form-item>
       <mp-form-item label="Multiline text"

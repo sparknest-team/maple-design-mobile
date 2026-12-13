@@ -1,6 +1,6 @@
 # 总览 Utilities
 
-Maple / Cedar 语义与结构一致，**类名必须带库前缀**（`mp-` / `c-`），变量分别为 `--mp-*` / `--c-*`，避免混用撞名。  
+Maple / Cedar 语义与结构一致，**类名必须带库前缀**（`mp-` / `c-`），变量分别为 `--mp-*` / `--c-*`，避免混用撞名。
 不做无前缀别名，不做向后兼容。
 
 | | Maple | Cedar |
@@ -30,6 +30,12 @@ import '@maple-design/ui-vue/utilities/style'
 | [Utility 规范](/zh-CN/practices/utility-spec/) | 两端共用约定 |
 
 色阶变量见 [色板 Palette](/zh-CN/guide/style/palette/)，不进默认工具包。左侧预览为总览快照。
+
+## 圆角与组件几何职责边界
+
+- **自定义布局节点**：使用圆角原子类或 System 圆角变量（`--mp-sys-radius-sm / md / lg / pill`）。
+- **组件默认圆角与品牌皮肤**：由主题预设（如 `Themes.default`、`Themes.firefly`）与组件公开圆角变量（`--mp-button-border-radius`、`--mp-tag-border-radius`、`--mp-search-field-radius`）统一驱动，详见 [主题定制](/zh-CN/themes/) 与 [Design Token 分层](/zh-CN/guide/design-tokens/)。
+- **单实例几何覆写**：使用组件 `shape` 属性（`'default' | 'rounded' | 'pill' | 'circle'`）表达双向局部几何形态，不要通过工具类强行覆盖组件外轮廓；`variant` 仅负责视觉填充与描边层级。
 
 ## 基础示例
 

@@ -1,260 +1,335 @@
 {
   "fields": [
     {
-      "name": "model-value",
-      "description": "绑定值",
-      "type": "TimeValue",
+      "name": "before-commit",
+      "description": "显式字段保存守卫，使用 payload、done、context",
+      "type": "BeforeFieldCommit",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "\"10:30:00\""
+      "kind": "scenario"
     },
     {
-      "name": "default-value",
-      "description": "非受控初始值",
-      "type": "TimeValue",
-      "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "\"10:30:00\""
-    },
-    {
-      "name": "hide-disabled-options",
-      "description": "隐藏禁用时间选项",
+      "name": "clearable",
+      "description": "允许清除；不会绕过禁用、只读或等待状态",
       "type": "boolean",
       "defaultValue": "false",
-      "kind": "boolean"
-    },
-    {
-      "name": "open",
-      "description": "弹层显隐受控",
-      "type": "boolean",
-      "defaultValue": "undefined",
       "kind": "boolean"
     },
     {
       "name": "default-open",
-      "description": "初始显隐",
+      "description": "非受控初始开关，仅创建时读取",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
+    },
+    {
+      "name": "default-value",
+      "description": "非受控初始值，仅创建时读取",
+      "type": "TimeValue",
+      "defaultValue": "undefined",
+      "kind": "scenario"
     },
     {
       "name": "disable-confirm",
-      "description": "有效选择后立即提交并请求关闭",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean"
-    },
-    {
-      "name": "format",
-      "description": "字符串解析、显示及输出格式",
-      "type": "string",
-      "defaultValue": "undefined",
-      "kind": "string"
-    },
-    {
-      "name": "use12-hours",
-      "description": "十二小时面板；未传 format 时默认 hh:mm:ss a",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean"
-    },
-    {
-      "name": "step",
-      "description": "候选步长以 0 点为起点；无效值回退为 1",
-      "type": "{ hour?: number; minute?: number; second?: number }",
-      "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
-      "name": "min",
-      "description": "可选最小时间",
-      "type": "string",
-      "defaultValue": "undefined",
-      "kind": "string"
-    },
-    {
-      "name": "max",
-      "description": "可选最大时间",
-      "type": "string",
-      "defaultValue": "undefined",
-      "kind": "string"
-    },
-    {
-      "name": "disabled-hours",
-      "description": "返回禁用小时（0–23）",
-      "type": "() => number[]",
-      "defaultValue": "undefined",
-      "kind": "callback"
-    },
-    {
-      "name": "disabled-minutes",
-      "description": "根据小时返回禁用分钟",
-      "type": "(hour?: number) => number[]",
-      "defaultValue": "undefined",
-      "kind": "callback"
-    },
-    {
-      "name": "disabled-seconds",
-      "description": "根据小时、分钟返回禁用秒",
-      "type": "(hour?: number, minute?: number) => number[]",
-      "defaultValue": "undefined",
-      "kind": "callback"
-    },
-    {
-      "name": "time-picker-props",
-      "description": "透传给 mp-time-picker 的属性",
-      "type": "Partial\\<TimePickerProps\\>",
-      "defaultValue": "() => ({})",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
-      "name": "picker-props",
-      "description": "透传给 mp-picker 的属性",
-      "type": "Partial\\<PickerProps\\>",
-      "defaultValue": "() => ({})",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
-      "name": "popup-props",
-      "description": "透传给弹窗的属性",
-      "type": "Partial\\<TriggerProps\\>",
-      "defaultValue": "() => ({})",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
-      "name": "input-editable",
-      "description": "是否允许手输；关闭后仍可面板选择",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean"
-    },
-    {
-      "name": "placeholder",
-      "description": "占位符",
-      "type": "string",
-      "defaultValue": "-",
-      "kind": "string"
-    },
-    {
-      "name": "clearable",
-      "description": "是否可清除",
+      "description": "有效选择后立即提交；字段还请求关闭",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
     },
     {
       "name": "disabled",
-      "description": "是否禁用",
+      "description": "禁用交互；字段未设时继承 FormItem/Form",
       "type": "boolean",
       "defaultValue": "undefined",
       "kind": "boolean"
     },
     {
-      "name": "readonly",
-      "description": "是否只读",
-      "type": "boolean",
+      "name": "disabled-hours",
+      "description": "返回禁用小时，小时始终为 0–23",
+      "type": "() => number[]",
       "defaultValue": "undefined",
-      "kind": "boolean"
+      "kind": "scenario"
     },
     {
-      "name": "size",
-      "description": "尺寸，可选值 xs sm md lg xl",
-      "type": "ComponentSize",
-      "defaultValue": "md",
-      "kind": "enum",
-      "options": [
-        "xs",
-        "sm",
-        "md",
-        "lg",
-        "xl"
-      ],
-      "initial": "md"
-    },
-    {
-      "name": "variant",
-      "description": "风格，可选值 filled standard outline",
-      "type": "string",
-      "defaultValue": "'standard'",
-      "kind": "string"
-    },
-    {
-      "name": "read-pretty",
-      "type": "boolean",
+      "name": "disabled-minutes",
+      "description": "按已选小时返回禁用分钟",
+      "type": "(hour?: number) => number[]",
       "defaultValue": "undefined",
-      "description": "纯阅读展示；字段 > FormItem > Form 继承，显式 false 覆盖父级。",
-      "kind": "boolean"
+      "kind": "scenario"
     },
     {
-      "name": "before-commit",
-      "type": "BeforeFieldCommit",
+      "name": "disabled-seconds",
+      "description": "按已选小时和分钟返回禁用秒",
+      "type": "(hour?: number, minute?: number) => number[]",
       "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "callback"
-    },
-    {
-      "name": "popup-container",
-      "type": "string | HTMLElement | false",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "\"body\""
-    },
-    {
-      "name": "error",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "description": "错误状态；undefined 继承 Form，显式 false 覆盖。",
-      "kind": "boolean"
+      "kind": "scenario"
     },
     {
       "name": "edit-mode",
+      "description": "字段编辑模式；未设时继承 FormItem/Form",
       "type": "'direct' | 'popup'",
       "defaultValue": "undefined",
-      "description": "字段编辑方式，字段 > FormItem > Form 继承；默认 direct。",
       "kind": "enum",
       "options": [
         "direct",
         "popup"
       ],
       "initial": "direct"
+    },
+    {
+      "name": "empty-text",
+      "description": "纯阅读模式的空内容文字",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "empty-value",
+      "description": "清空输出或工厂，不改变空值识别策略",
+      "type": "TimeValue | null | (() => TimeValue | null | undefined)",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "empty-values",
+      "description": "空值识别列表，覆盖而不合并。[空值规则](/zh-CN/guide/empty-values/)",
+      "type": "readonly unknown[]",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "error",
+      "description": "字段错误展示；未设时继承",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "status",
+      "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+      "type": "SemanticStatus",
+      "defaultValue": "",
+      "kind": "enum",
+      "options": [
+        "default",
+        "primary",
+        "secondary",
+        "tertiary",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "initial": "default"
+    },
+    {
+      "name": "format",
+      "description": "字符串解析、显示及输出格式；十二小时缺省带 a",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "hide-disabled-options",
+      "description": "隐藏禁用时间选项；时钟保留刻度位置",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "hint",
+      "description": "浮动占位提示；存在 Form 外置标签时不浮动",
+      "type": "boolean",
+      "defaultValue": "",
+      "kind": "boolean"
+    },
+    {
+      "name": "input-editable",
+      "description": "允许手输；不影响面板选择入口",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "loading",
+      "description": "手动加载反馈，不从事件返回值推导",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "loading-mode",
+      "description": "加载指示器样式。default 显示指示器，line 在底部显示进度线。 需要禁止编辑时单独设置。",
+      "type": "\"default\" | \"line\"",
+      "defaultValue": "'default'",
+      "kind": "enum",
+      "options": [
+        "default",
+        "line"
+      ],
+      "initial": "default"
+    },
+    {
+      "name": "max",
+      "description": "最大可选钟点，HH:mm 或 HH:mm:ss，包含端点",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "min",
+      "description": "最小可选钟点，HH:mm 或 HH:mm:ss，包含端点",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "model-value",
+      "description": "外部值；数值和 Date 保留原值，正常提交输出格式化字符串",
+      "type": "TimeModelValue",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "open",
+      "description": "受控编辑层开关",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "open-trigger-target",
+      "description": "点击整个字段或仅图标打开；不限制键盘打开",
+      "type": "'field' | 'icon'",
+      "defaultValue": "'field' as const",
+      "kind": "enum",
+      "options": [
+        "field",
+        "icon"
+      ],
+      "initial": "field"
+    },
+    {
+      "name": "picker-props",
+      "description": "滚轮展示配置，不能覆盖拥有者模型和规则",
+      "type": "TimeWheelPresentationProps",
+      "defaultValue": "() => ({})",
+      "kind": "scenario"
+    },
+    {
+      "name": "placeholder",
+      "description": "占位文字；范围可使用起止数组",
+      "type": "string",
+      "defaultValue": "",
+      "kind": "string"
+    },
+    {
+      "name": "popup-container",
+      "description": "编辑层挂载容器，false 保持原位",
+      "type": "PopupContainer",
+      "defaultValue": "undefined",
+      "kind": "json",
+      "initial": "\"body\""
+    },
+    {
+      "name": "popup-props",
+      "description": "浮层展示配置，不接管模型、状态和事件",
+      "type": "TimePopupPresentationProps",
+      "defaultValue": "() => ({})",
+      "kind": "scenario"
+    },
+    {
+      "name": "read-pretty",
+      "description": "纯阅读展示，不渲染编辑器；独立于 readonly",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "readonly",
+      "description": "只读；字段可聚焦复制，不改值或展开编辑",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "show-now-button",
+      "description": "显示此刻操作，只改草稿并要求确认",
+      "type": "boolean",
+      "defaultValue": "true",
+      "kind": "boolean"
+    },
+    {
+      "name": "size",
+      "description": "五档尺寸；字段遵循表单继承",
+      "type": "ComponentSize 'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+      "defaultValue": "",
+      "kind": "scenario"
+    },
+    {
+      "name": "step",
+      "description": "以 0 点为起点的时分秒步长，无效步长回退为 1",
+      "type": "TimeStep",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "time-fields",
+      "description": "滚轮列及顺序；显式列表决定可见列，不改格式或模型",
+      "type": "readonly TimePickerField[] TimePickerField: 'hour' | 'minute' | 'second'",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "time-picker-props",
+      "description": "独立时间面板的展示配置，根拥有模型、规则和状态",
+      "type": "TimePanelPresentationProps",
+      "defaultValue": "() => ({})",
+      "kind": "scenario"
+    },
+    {
+      "name": "use12-hours",
+      "description": "十二小时面板；小时禁用回调仍用 0–23",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "variant",
+      "description": "字段外观",
+      "type": "\"filled\" | \"outline\" | \"standard\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "filled",
+        "outline",
+        "standard"
+      ],
+      "initial": "filled"
     }
   ],
   "events": [
-    "focus",
-    "blur",
+    "update:modelValue",
     "change",
     "select",
     "clear",
-    "open-change",
     "click",
-    "update:modelValue",
-    "update:open"
+    "focus",
+    "blur",
+    "update:open",
+    "open-change",
+    "confirm"
   ],
   "scenarios": [
     {
-      "name": "model-value",
+      "name": "before-commit",
       "kind": "prop",
-      "demos": [
-        "step.vue"
-      ]
+      "demos": []
     },
     {
       "name": "default-value",
       "kind": "prop",
       "demos": [
         "default-state.vue"
-      ]
-    },
-    {
-      "name": "step",
-      "kind": "prop",
-      "demos": [
-        "step.vue"
       ]
     },
     {
@@ -287,9 +362,21 @@
       ]
     },
     {
-      "name": "time-picker-props",
+      "name": "empty-value",
       "kind": "prop",
       "demos": []
+    },
+    {
+      "name": "empty-values",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "model-value",
+      "kind": "prop",
+      "demos": [
+        "step.vue"
+      ]
     },
     {
       "name": "picker-props",
@@ -302,12 +389,77 @@
       "demos": []
     },
     {
-      "name": "before-commit",
+      "name": "size",
       "kind": "prop",
+      "demos": [
+        "basic-usage.vue",
+        "ampm-formats.vue",
+        "appearance-lab.en-US.vue",
+        "appearance-lab.vue",
+        "bounds.vue",
+        "default-state.vue",
+        "field-appearance.vue",
+        "format-comparison.vue",
+        "format-model.vue",
+        "multiple-fields.vue",
+        "panel-behavior.vue",
+        "selection-events.vue",
+        "state-lab.vue",
+        "step.vue",
+        "text-entry.vue",
+        "time-fields.vue",
+        "wheel-limits.vue",
+        "with-form-item.vue"
+      ]
+    },
+    {
+      "name": "step",
+      "kind": "prop",
+      "demos": [
+        "step.vue"
+      ]
+    },
+    {
+      "name": "time-fields",
+      "kind": "prop",
+      "demos": [
+        "time-fields.vue"
+      ]
+    },
+    {
+      "name": "time-picker-props",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "actions",
+      "kind": "slot",
+      "demos": [
+        "../picker.vue",
+        "picker-actions.vue"
+      ]
+    },
+    {
+      "name": "extra",
+      "kind": "slot",
+      "demos": [
+        "panel-behavior.vue"
+      ]
+    },
+    {
+      "name": "suffix-icon",
+      "kind": "slot",
       "demos": []
     }
   ],
-  "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": []
+  "slotNames": [
+    "actions",
+    "extra",
+    "suffix-icon"
+  ],
+  "slotDefaults": {
+    "actions": false,
+    "extra": false,
+    "suffix-icon": false
+  }
 }

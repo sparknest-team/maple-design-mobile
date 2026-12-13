@@ -17,7 +17,7 @@
     v-else
     v-bind="splitAttrs.root"
     :aria-busy="loading || undefined"
-    :class="classes(n(), n('$--box'), n(`--${shape}`), [mergedDisabled, n('--disabled')])"
+    :class="classes(n(), n('$--box'), [shape !== 'default', n(`--shape-${shape}`)], [mergedDisabled, n('--disabled')])"
     :style="{ background }"
   >
     <mp-menu
@@ -43,6 +43,7 @@
       :style="{ background: inputBackground }"
       :variant="variant"
       :size="mergedSize"
+      :status="mergedStatus"
       :hint="false"
       :disabled="mergedDisabled"
       :readonly="mergedReadonly"
@@ -56,7 +57,6 @@
         :style="selectStyle"
         :class="n('select')"
         :hint="false"
-        :line="false"
         :clearable="false"
         :disabled="searchDisabled"
         @change="handleFieldChange"
@@ -86,16 +86,12 @@
         :disabled="mergedDisabled"
         :autofocus="autofocus"
         :enterkeyhint="enterkeyhint || 'search'"
-        :text-color="textColor"
-        :focus-color="focusColor"
-        :blur-color="blurColor"
         :size="mergedSize"
         :variant="variant"
         :clearable="clearable"
         :empty-value="emptyValue"
         :empty-values="emptyPolicy.emptyValues.value"
         :hint="false"
-        :line="false"
         :class="n('input')"
         @focus="handleFocus"
         @blur="handleBlur"
@@ -247,6 +243,7 @@ const {
   mergedDisabled,
   mergedReadonly,
   mergedSize,
+  mergedStatus,
   effectiveShowAction,
   effectiveActionType,
   effectiveActionText,

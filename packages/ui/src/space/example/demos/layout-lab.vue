@@ -14,7 +14,7 @@ const __demoLayout = __demoReactive({ direction: 'row', align: 'flex-start', jus
             { label: 'row', value: 'row' },
             { label: 'column', value: 'column' },
           ]"
-          variant="button"
+          variant="enclosed"
           size="sm"
         />
       </mp-form-item>
@@ -29,7 +29,7 @@ const __demoLayout = __demoReactive({ direction: 'row', align: 'flex-start', jus
             { label: 'baseline', value: 'baseline' },
             { label: 'stretch', value: 'stretch' },
           ]"
-          variant="button"
+          variant="enclosed"
           size="sm"
         />
       </mp-form-item>

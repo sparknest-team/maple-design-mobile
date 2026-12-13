@@ -37,7 +37,7 @@ Component dialogs show the top-right close button by default.
 ### Confirm Box
 
 
-The component version uses the same `type="warning"`.
+The component version uses the same `status="warning"`.
 
 ```demo
 ../example/demos/confirm-box.en-US.vue
@@ -178,7 +178,7 @@ Dividers follow Card and are disabled by default. Enable them separately with `t
 | `default-open` | Initial uncontrolled state | `boolean` | `false` |
 | `title` | Title | `string` | `-` |
 | `message` | Message content; the default slot is also supported | `string` | `-` |
-| `type` | Semantic icon | `'info' \| 'success' \| 'warning' \| 'error'` | `-` |
+| `status` | Semantic icon | `'info' \| 'success' \| 'warning' \| 'danger'` | `-` |
 | `simple` | Compact layout | `boolean` | `false` |
 | `width` | Width | `number \| string` | `-` |
 | `top` | Top offset; ineffective with `align-center` | `number \| string` | `-` |
@@ -254,9 +254,9 @@ Function-based Dialog calls default to simple layout (`simple: true`) with the t
 | Method | Default behavior |
 | ------------------------------------------- | ----------------------------------- |
 | `Dialog.open(config)` | Ordinary dialog |
-| `Dialog.confirm(config)` | `type: 'warning'`, simple layout |
+| `Dialog.confirm(config)` | `status: 'warning'`, simple layout |
 | `Dialog.alert(config)` | No cancel button; overlay/ESC closing disabled |
-| `Dialog.info/success/warning/error(config)` | Corresponding status, no cancel button, simple layout |
+| `Dialog.info/success/warning/error(config)` | Corresponding status (`error` maps to `status: 'danger'`), no cancel button, simple layout |
 | `Dialog.close()` | Close the latest functional dialog |
 | `Dialog.setDefaultOptions(config)` | Set default programmatic options |
 | `Dialog.resetDefaultOptions()` | Reset default programmatic options |
@@ -267,7 +267,7 @@ Function-based Dialog calls default to simple layout (`simple: true`) with the t
 
 ```ts
 type DialogAction = 'confirm' | 'cancel' | 'close'
-type DialogType = 'info' | 'success' | 'warning' | 'error'
+type DialogStatus = 'info' | 'success' | 'warning' | 'danger'
 ```
 
 ## Types

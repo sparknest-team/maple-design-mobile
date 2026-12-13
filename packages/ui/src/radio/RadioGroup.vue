@@ -18,6 +18,9 @@ const { n, classes } = createNamespace('radio-group')
 const props = defineProps(radioGroupProps)
 const { errorId, describe: describeError } = useFormErrorDescription()
 const resolvedOrientation = computed(() => (props.orientation === 'vertical' ? 'vertical' : 'horizontal'))
+const isSegment = computed(() => props.variant === 'capsule' || props.variant === 'enclosed')
+const isOutline = computed(() => props.variant === 'outline')
+const isButton = computed(() => isSegment.value || isOutline.value)
 const slots = useSlots()
 defineSlots<RadioGroupSlots>()
 const emit = defineEmits<{
@@ -27,7 +30,7 @@ const emit = defineEmits<{
   'update:modelValue': [value: string | number | boolean | null]
   change: [value: string | number | boolean | null, event?: Event]
 }>()
-const { mergedDisabled, mergedReadonly, mergedError, mergedSize, eventHandlers } = useRadioForm(props)
+const { mergedDisabled, mergedReadonly, mergedError, mergedSize, mergedStatus, eventHandlers } = useRadioForm(props)
 const source = useOptionRequest(
   () => props.options,
   () => mergedDisabled.value || mergedReadonly.value || !!props.readPretty,
@@ -54,6 +57,7 @@ provide(
     value,
     size: mergedSize,
     variant: computed(() => props.variant),
+    status: mergedStatus,
     name: computed(() => props.name),
     disabled: mergedDisabled,
     readonly: mergedReadonly,
@@ -75,7 +79,14 @@ provide(
     :aria-readonly="mergedReadonly || undefined"
     :aria-invalid="mergedError ? true : ($attrs['aria-invalid'] as HTMLAttributes['aria-invalid'])"
     :class="
-      classes(n(), n(`--${resolvedOrientation}`), n(`--size-${mergedSize}`), [variant === 'button', n('--button')])
+      classes(
+        n(),
+        n(`--${resolvedOrientation}`),
+        n(`--size-${mergedSize}`),
+        [isSegment, n('--segment')],
+        [isButton, n(`--variant-${props.variant}`)],
+        [props.block, n('--block')],
+      )
     "
     @keydown="navigation.keydown"
   >

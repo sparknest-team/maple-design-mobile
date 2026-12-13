@@ -102,6 +102,13 @@
     border: thin solid var(--mp-badge-variant-outline-text-color);
   }
 
+  // variant=tonal
+  &.mp-badge--variant-tonal > &__wrapper > &__content-wrapper > &__content,
+  &.mp-badge--variant-tonal > &__wrapper > &__content-wrapper > &__dot-content {
+    color: var(--mp-badge-variant-tonal-text-color);
+    background-color: var(--mp-badge-variant-tonal-bg-color);
+  }
+
   // status mixins
   .status(@status) {
     &--status-@{status} > &__wrapper > &__content-wrapper > &__content,
@@ -114,6 +121,11 @@
       color: var(~'--mp-badge-variant-outline-status-@{status}-text-color');
       background-color: var(--mp-badge-variant-outline-bg-color);
       border: thin solid var(~'--mp-badge-variant-outline-status-@{status}-text-color');
+    }
+    &.mp-badge--variant-tonal.mp-badge--status-@{status} > &__wrapper > &__content-wrapper > &__content,
+    &.mp-badge--variant-tonal.mp-badge--status-@{status} > &__wrapper > &__content-wrapper > &__dot-content {
+      color: var(~'--mp-badge-variant-tonal-status-@{status}-text-color');
+      background-color: var(~'--mp-badge-variant-tonal-status-@{status}-bg-color');
     }
   }
   .status(default);

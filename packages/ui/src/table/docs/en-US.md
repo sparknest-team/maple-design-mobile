@@ -36,6 +36,18 @@ Use columns to define the headers and data to supply the records.
 ../example/demos/fixed-column-and-header.en-US.vue
 ```
 
+### Sticky header
+
+```demo
+../example/demos/sticky-header.en-US.vue
+```
+
+### Sticky pagination
+
+```demo
+../example/demos/sticky-pagination.en-US.vue
+```
+
 ### Virtual scrolling
 
 ```demo

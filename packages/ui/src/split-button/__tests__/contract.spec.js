@@ -62,12 +62,12 @@ describe('SplitButton copied contract', () => {
   test('explicit trigger appearance remains configurable', () => {
     const wrapper = render({
       status: 'primary',
-      triggerButtonProps: { variant: 'outline', status: 'danger', round: true },
+      triggerButtonProps: { variant: 'outline', status: 'danger', shape: 'circle' },
     })
     const arrow = wrapper.findAll('button')[1]
     expect(arrow.classes().some((name) => name.endsWith('--variant-outline'))).toBe(true)
     expect(arrow.classes().some((name) => name.endsWith('--status-danger'))).toBe(true)
-    expect(arrow.classes().some((name) => name.endsWith('--round'))).toBe(true)
+    expect(arrow.classes().some((name) => name.endsWith('--shape-circle'))).toBe(true)
   })
 
   test('keep-open selection still emits feedback', async () => {
@@ -266,4 +266,23 @@ test('embedded menu uses the public Menu defaults', () => {
     wrapper?.unmount()
     Menu.setPropsDefaults({ elevation })
   }
+})
+
+test('disabled outline/standard borders stay neutral and partial-disabled seams yield to enabled buttons', async () => {
+  const [{ readFile }, path, { createRequire }] = await Promise.all([
+    import('node:fs/promises'),
+    import('node:path'),
+    import('node:module'),
+  ])
+  const less = createRequire(path.resolve(import.meta.dirname, '../../../../cli/package.json'))('less')
+  const buttonStyleDir = path.resolve(import.meta.dirname, '../../button/style')
+  const indexLess = path.join(buttonStyleDir, 'index.less')
+  const { css } = await less.render(await readFile(indexLess, 'utf8'), { filename: indexLess })
+  expect(css).toContain('.mp-button--variant-outline.mp-button--status-default')
+  expect(css).not.toContain('.mp-button--variant-outline.mp-button--status-default:not(.mp-button--disabled)')
+  expect(css).toMatch(/\.mp-button--variant-standard\s*\{\s*border-color:\s*var\(--mp-sys-color-border-default\)/)
+  expect(css).toContain('.mp-button__border')
+  expect(css).toContain('.mp-button__border-state')
+  expect(css).toContain('margin-left: calc(-1 * var(--mp-internal-button-border-width));')
+  expect(css).toContain('border-right-color: transparent;')
 })

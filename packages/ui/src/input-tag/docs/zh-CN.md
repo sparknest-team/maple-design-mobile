@@ -16,6 +16,14 @@
 
 ## 外观与状态
 
+### 外观配置对比
+
+选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。
+
+```demo
+../example/demos/appearance-lab.vue
+```
+
 ### 标签输入尺寸与状态
 
 比较尺寸和禁用/只读/错误外观，操作可编辑实例观察标签布局；空值协议保持独立。
@@ -140,6 +148,7 @@
 | placeholder               | 占位符                             | `string`                                          |    `-`     |
 | disabled                  | 是否禁用                           | `boolean`                                         |  `-`   |
 | error                     | 是否为错误状态                     | `boolean`                                         |  `-`   |
+| status | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | undefined |
 | readonly                  | 是否为只读模式                     | `boolean`                                         |  `-`   |
 | clearable                 | 是否允许清空                       | `boolean`                                         |  `false`   |
 | size                      | 输入框的大小                       | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`            |   `'md'`   |

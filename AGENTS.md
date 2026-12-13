@@ -45,7 +45,6 @@ packages/
   resolver/            # 组件、图标、指令与样式 resolver
   vite-plugins/        # vite 插件
   vscode-extension/    # vscode 扩展
-  ui-playground/       # playground
 ```
 
 ## 关键约束（高频踩坑）

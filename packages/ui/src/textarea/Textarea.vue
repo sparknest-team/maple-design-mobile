@@ -11,6 +11,7 @@
       :value="value"
       :variant="mergedVariant"
       :size="mergedSize"
+      :status="mergedStatus"
       :disabled="mergedDisabled"
       :readonly="mergedReadonly"
       :error="mergedError"
@@ -18,12 +19,8 @@
       :placeholder="placeholder"
       :hint="mergedHint"
       :hint-center="false"
-      :line="line"
       :clearable="clearable"
       :composing="composition.isComposing.value"
-      :text-color="textColor"
-      :focus-color="focusColor"
-      :blur-color="blurColor"
       @clear="handleClear"
     >
       <template v-if="$slots.prefix" #prefix><slot name="prefix" /></template>
@@ -112,6 +109,7 @@ const textareaId = computed(() => String(nativeAttrs.value.id ?? generatedId))
 const {
   group,
   mergedSize,
+  mergedStatus,
   mergedDisabled,
   mergedReadonly,
   mergedError: formError,
@@ -143,12 +141,6 @@ const { mirrorStyle, autoSizeStyle } = useTextareaAutoSize(textareaRef, mirrorRe
 const textareaStyle = computed<CSSProperties>(() => ({
   resize: resolvedAutoSize.value ? 'none' : props.resize ? 'vertical' : 'none',
   ...autoSizeStyle.value,
-  '--mp-textarea-placeholder-color':
-    !mergedHint.value && !mergedDisabled.value && !mergedError.value
-      ? focused.value
-        ? props.focusColor
-        : props.blurColor
-      : undefined,
 }))
 function processInput(event: Event) {
   if (mergedDisabled.value || mergedReadonly.value) {

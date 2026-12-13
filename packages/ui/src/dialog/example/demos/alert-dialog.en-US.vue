@@ -5,7 +5,7 @@ function createAlert() {
   Dialog.alert({
     title: 'Orchid Pavilion Preface',
     message: 'Calligraphy practice Flowing brushwork',
-    type: 'info',
+    status: 'info',
   })
 }
 </script>

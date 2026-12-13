@@ -94,8 +94,6 @@
     "packages/cli/client.d.ts",
     "packages/vite-plugins/lib/**",
     "packages/vscode-extension/dist/**",
-    "packages/ui-playground/public/**",
-    "packages/ui-playground/site/**",
     "packages/shared/lib/**",
     "packages/use/lib/**",
     "packages/preset-tailwindcss/lib/**",

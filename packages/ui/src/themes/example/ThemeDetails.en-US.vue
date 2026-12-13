@@ -515,7 +515,7 @@ function resetUploads() {
           <mp-radio-group
             v-model="buttonRadio"
             v-bind="flags"
-            variant="button"
+            variant="enclosed"
             edit-mode="direct"
             aria-label="Radio button group state"
           >

@@ -1,13 +1,14 @@
 import type { ComputedRef } from 'vue'
 import { useChildren } from '@maple-design/use-vue'
 import type { ComponentSize, SemanticStatus } from '../utils/constants'
-import type { ButtonVariant } from './props'
+import type { ButtonGroupShape, ButtonVariant } from './props'
 
 export interface ButtonGroupProvider {
   elevation: ComputedRef<number | boolean>
   status: ComputedRef<SemanticStatus>
   size: ComputedRef<ComponentSize>
   variant: ComputedRef<ButtonVariant>
+  shape: ComputedRef<ButtonGroupShape>
   color: ComputedRef<string | undefined>
   textColor: ComputedRef<string | undefined>
   disabled: ComputedRef<boolean>

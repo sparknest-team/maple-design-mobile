@@ -19,17 +19,20 @@
       "description": "路径数据（非空时优先；为空时使用默认插槽）",
       "type": "BreadcrumbRoute[]",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     }
   ],
-  "events": [],
+  "events": [
+    "select",
+    "click"
+  ],
   "scenarios": [
     {
       "name": "routes",
       "kind": "prop",
       "demos": [
         "dropdown.vue",
+        "max-count.en-US.vue",
         "max-count.vue",
         "routes-mode.vue"
       ]
@@ -37,15 +40,26 @@
     {
       "name": "default",
       "kind": "slot",
-      "demos": []
+      "demos": [
+        "dropdown.vue",
+        "max-count.en-US.vue",
+        "max-count.vue",
+        "routes-mode.vue"
+      ]
     },
     {
       "name": "separator",
       "kind": "slot",
       "demos": [
-        "child-separator.vue",
-        "separator-slot.vue",
+        "separator.en-US.vue",
         "separator.vue"
+      ]
+    },
+    {
+      "name": "droplist",
+      "kind": "slot",
+      "demos": [
+        "dropdown.vue"
       ]
     },
     {
@@ -59,19 +73,21 @@
       "name": "more-icon",
       "kind": "slot",
       "demos": [
+        "max-count.en-US.vue",
         "max-count.vue"
       ]
     }
   ],
   "slotNames": [
     "separator",
+    "droplist",
     "item-render",
     "more-icon"
   ],
   "slotDefaults": {
     "separator": false,
+    "droplist": false,
     "item-render": false,
     "more-icon": false
-  },
-  "methodNames": []
+  }
 }

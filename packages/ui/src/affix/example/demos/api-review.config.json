@@ -60,9 +60,10 @@
       "kind": "prop",
       "demos": [
         "basic.vue",
-        "offset-container-comparison.vue",
         "controls.vue",
-        "fix-change.vue"
+        "fix-change.vue",
+        "offset-container-comparison.en-US.vue",
+        "offset-container-comparison.vue"
       ]
     },
     {
@@ -79,8 +80,5 @@
     }
   ],
   "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": [
-    "update-position"
-  ]
+  "slotDefaults": {}
 }

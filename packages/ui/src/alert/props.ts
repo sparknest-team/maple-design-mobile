@@ -2,7 +2,7 @@ import type { ExtractPropTypes, PropType } from 'vue'
 import { surfaceVariants, type SurfaceVariant } from '../utils/surface-variants'
 
 /**
- * Alert 类型（状态色系，与 `Status` 对齐；瞬时消息类用 `MessageType` 含 `error`）
+ * Alert 状态（与全库语义状态色系对齐）
  */
 export type AlertStatus = 'info' | 'success' | 'warning' | 'danger' | 'default'
 

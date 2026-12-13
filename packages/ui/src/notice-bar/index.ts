@@ -1,11 +1,11 @@
 import { withInstall } from '../utils/components'
 import NoticeBarSource from './NoticeBar.vue'
-import { props as noticeBarProps } from './props'
+import { props as noticeBarProps, noticeBarStatuses, noticeBarVariants } from './props'
 
 const NoticeBar = withInstall(NoticeBarSource)
 
-export { noticeBarProps }
-export type { NoticeBarMode, NoticeBarType } from './props'
+export { noticeBarProps, noticeBarStatuses, noticeBarVariants }
+export type { NoticeBarStatus, NoticeBarVariant } from './props'
 
 export type NoticeBarInstance = InstanceType<typeof NoticeBar>
 export const _NoticeBarComponent: typeof NoticeBar = NoticeBar

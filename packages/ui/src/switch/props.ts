@@ -2,12 +2,20 @@ import type { PropType } from 'vue'
 import { fieldPresentationProps } from '../_components/field-presentation/props'
 import type { BeforeHookDone } from '../_hooks/use-action-guard'
 import type { CompatiblePublicProps as ExtractPublicPropTypes } from '../_utils/public-props'
-import type { ComponentSize } from '../utils/constants'
+import {
+  controlShapes,
+  semanticStatuses,
+  type ComponentSize,
+  type ControlShape,
+  type SemanticStatus,
+} from '../utils/constants'
 import { emptyValueProp } from '../utils/empty-value'
 
-export const switchVariants = ['circle', 'round', 'line', 'tonal'] as const
+export const switchVariants = ['default', 'outline', 'tonal', 'line'] as const
+export const switchShapes = controlShapes
 export const switchSizes = ['sm', 'md', 'lg'] as const
 export type SwitchVariant = (typeof switchVariants)[number]
+export type SwitchShape = ControlShape
 export type SwitchSize = Extract<ComponentSize, (typeof switchSizes)[number]>
 export type SwitchValue = string | number | boolean
 export type SwitchBeforeChange = (
@@ -29,14 +37,25 @@ export const switchProps = {
   readonly: { type: Boolean, default: undefined },
   /** 加载中，禁止切换 */
   loading: Boolean,
-  /** 四种相同的跨端造型 */
+  /** 轨道材质与结构变体 */
   variant: {
     type: String as PropType<SwitchVariant>,
-    default: 'circle',
+    default: 'default',
     validator: (v: SwitchVariant) => switchVariants.includes(v),
+  },
+  /** 几何圆角形状，默认跟随主题 Token */
+  shape: {
+    type: String as PropType<SwitchShape>,
+    default: 'default',
+    validator: (v: SwitchShape) => switchShapes.includes(v),
   },
   /** 仅实现 sm/md/lg，省略时采用平台配置或 md */
   size: { type: String as PropType<SwitchSize>, validator: (v: SwitchSize) => switchSizes.includes(v) },
+  /** 语义色彩状态；省略保持默认外观 */
+  status: {
+    type: String as PropType<SemanticStatus>,
+    validator: (v: SemanticStatus) => semanticStatuses.includes(v),
+  },
   /** 选中值 */
   checkedValue: { type: [String, Number, Boolean] as PropType<SwitchValue>, default: true },
   /** 未选中值 */

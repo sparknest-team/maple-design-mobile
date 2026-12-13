@@ -18,6 +18,14 @@
 
 ## 外观与状态
 
+### 外观配置对比
+
+选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。
+
+```demo
+../example/demos/appearance-lab.vue
+```
+
 ### 搜索框形状
 
 ```demo
@@ -117,7 +125,7 @@ popup 中输入即时更新 v-model；cancel 结束历史界面，业务负责�
 | `disabled` | 未设置时继承 FormItem/Form；显式 false 可覆盖 | _boolean_ | `undefined` |
 | `readonly` | 未设置时继承 FormItem/Form；显式 false 可覆盖 | _boolean_ | `undefined` |
 | `label` | 关键词标签；字段选择器模式下提供名称回退 | _string_ | `-` |
-| `shape` | 内层搜索框形状，可选 `round` `square` | _string_ | `round` |
+| `shape` | 内层搜索框形状；`default` 跟随主题 `--mp-search-field-radius`，可显式指定 `rounded` 或 `pill` | `'default' \| 'rounded' \| 'pill'` | `'default'` |
 | `background` | 外层背景色 | _string_ | `-` |
 | `input-background` | 内层搜索框背景色 | _string_ | `-` |
 | `show-action` | 是否显示操作按钮 | _boolean_ | `false` |
@@ -132,10 +140,8 @@ popup 中输入即时更新 v-model；cancel 结束历史界面，业务负责�
 | `type` | 关键词输入类型；继承 Input 类型约束 | `InputType`<br>`'number' \| 'text' \| 'email' \| 'tel' \| 'password'` | `text` |
 | `aria-label` | 关键词输入的可访问名称，优先于 label | `string` | `undefined` |
 | `autofocus` | 初始自动聚焦 | `boolean` | `false` |
-| `text-color` | 关键词文字颜色 | `string` | `undefined` |
-| `focus-color` | 聚焦提示和支持的边框颜色 | `string` | `undefined` |
-| `blur-color` | 未聚焦提示颜色 | `string` | `undefined` |
 | `error` | 错误状态；继承 FormItem | `boolean` | `undefined` |
+| `status` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | `undefined` |
 | `empty-value` | 清空输出；省略为空字符串，支持 null 或工厂 | `string \| null \| (() => string \| null)` | `undefined` |
 | `empty-values` | 判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/zh-CN/guide/empty-values/) | `readonly unknown[]` | 继承 |
 | `empty-text` | 纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。 | `string` | `'-'` |
@@ -178,7 +184,7 @@ popup 中输入即时更新 v-model；cancel 结束历史界面，业务负责�
 ## Types
 
 ```ts
-import { Search, type SearchProps, type SearchInstance } from '@maple-design/ui-vue'
+import { Search, type SearchProps, type SearchShape, type SearchInstance } from '@maple-design/ui-vue'
 ```
 
 ### SearchField
@@ -214,7 +220,7 @@ import { Search, type SearchProps, type SearchInstance } from '@maple-design/ui-
 
 ### 平台差异
 
-两端默认 edit-mode=direct；Cedar 默认 shape=square，Maple 默认 shape=round。Cedar 保留外侧 InputGroup，Maple 使用移动搜索条布局和触控间距。Input 支持五种尺寸，外层条密度通过 Search 的 CSS 变量控制。
+两端默认 edit-mode=direct，`shape` 均默认 `'default'`，平台默认形态由各自 Token 控制（Cedar `--c-search-field-radius` 默认 `var(--c-sys-radius-md)`，Maple `--mp-search-field-radius` 默认 `var(--mp-sys-radius-pill)`）。Cedar 保留外侧 InputGroup，Maple 使用移动搜索条布局和触控间距。Input 支持五种尺寸，外层条密度通过 Search 的 CSS 变量控制。
 
 ### Input 属性透传
 
@@ -236,8 +242,8 @@ import { Search, type SearchProps, type SearchInstance } from '@maple-design/ui-
 | `--mp-search-color-bg` | `var(--mp-sys-color-surface-default)` | `background` |
 | `--mp-search-color-icon` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-search-field-color-bg` | `var(--mp-sys-color-surface-muted)` | `background` |
-| `--mp-search-field-radius` | `4px` | `border-radius` |
-| `--mp-search-field-size-min-height` | `36px` | `border-radius`, `line-height`, `min-height` |
+| `--mp-search-field-radius` | `var(--mp-sys-radius-pill)` | `border-radius` |
+| `--mp-search-field-size-min-height` | `36px` | `line-height`, `min-height` |
 | `--mp-search-field-spacing-padding` | `0 12px` | `padding` |
 | `--mp-search-history-item-color-border` | `var(--mp-sys-color-border-default)` | `border-bottom` |
 | `--mp-search-history-item-color-text` | `var(--mp-sys-color-content-primary)` | `color` |

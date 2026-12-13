@@ -14,7 +14,7 @@ Display temporary system notices or campaign messages.
 
 Use `paused` with an action button to let readers pause and resume. When the system requests reduced motion, content wraps without animation.
 
-`speed` is measured in CSS pixels per second. The cycle is recalculated when the container, text, or slot content changes size; animation progress is retained, so the visible position may shift. Provide a pause button in `action` as shown below, or use `closeable` to let readers dismiss continuous motion.
+`speed` is measured in CSS pixels per second. The cycle is recalculated when the container, text, or slot content changes size; animation progress is retained, so the visible position may shift. Provide a pause button in `action` as shown below, or use `closable` to let readers dismiss continuous motion.
 
 ```demo
 ../example/demos/en-US/pausable.vue
@@ -35,8 +35,9 @@ String `speed` and `delay` values are parsed by their numeric prefix. Nonfinite 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
 | `text` | Notice text | `string` | `-` |
-| `type` | Type | `info \| success \| warning \| danger` | `warning` |
-| `mode` | `closeable` shows close icon | `closeable` | `-` |
+| `status` | Semantic status | `'info' \| 'success' \| 'warning' \| 'danger'` | `'warning'` |
+| `variant` | Visual variant | `'default' \| 'standard' \| 'text' \| 'outline' \| 'tonal'` | `'tonal'` |
+| `closable` | Show close icon | `boolean` | `false` |
 | `icon` | Left-icon name; empty string hides it | `string` | `info-circle` |
 | `color` | Text color | `string` | `-` |
 | `background` | Background color | `string` | `-` |
@@ -76,22 +77,31 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
+| `--mp-notice-bar-accent-danger-color` | `var(--mp-sys-color-content-danger)` | `border-color`, `color` |
+| `--mp-notice-bar-accent-info-color` | `var(--mp-sys-color-content-info)` | `border-color`, `color` |
+| `--mp-notice-bar-accent-success-color` | `var(--mp-sys-color-content-success)` | `border-color`, `color` |
+| `--mp-notice-bar-accent-warning-color` | `var(--mp-sys-color-content-warning)` | `border-color`, `color` |
+| `--mp-notice-bar-border-width` | `1px` | `border` |
 | `--mp-notice-bar-close-margin` | `0 0 0 8px` | `margin` |
 | `--mp-notice-bar-close-margin-rtl` | `0 8px 0 0` | `margin` |
-| `--mp-notice-bar-danger-background` | `var(--mp-color-danger)` | `background` |
-| `--mp-notice-bar-danger-color` | `var(--mp-color-white)` | `color` |
+| `--mp-notice-bar-danger-background` | `var(--mp-sys-color-status-danger)` | `background` |
+| `--mp-notice-bar-danger-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
 | `--mp-notice-bar-font-size` | `var(--mp-font-size-md)` | `font-size` |
 | `--mp-notice-bar-height` | `40px` | `min-height` |
 | `--mp-notice-bar-icon-margin` | `0 8px 0 0` | `margin` |
 | `--mp-notice-bar-icon-margin-rtl` | `0 0 0 8px` | `margin` |
 | `--mp-notice-bar-icon-size` | `18px` | `font-size` |
-| `--mp-notice-bar-info-background` | `var(--mp-color-info)` | `background` |
-| `--mp-notice-bar-info-color` | `var(--mp-color-white)` | `color` |
+| `--mp-notice-bar-info-background` | `var(--mp-sys-color-status-info)` | `background` |
+| `--mp-notice-bar-info-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
 | `--mp-notice-bar-padding` | `0 12px` | `padding` |
-| `--mp-notice-bar-success-background` | `var(--mp-color-success)` | `background` |
-| `--mp-notice-bar-success-color` | `var(--mp-color-white)` | `color` |
-| `--mp-notice-bar-warning-background` | `var(--mp-color-warning)` | `background` |
-| `--mp-notice-bar-warning-color` | `var(--mp-color-white)` | `color` |
+| `--mp-notice-bar-success-background` | `var(--mp-sys-color-status-success)` | `background` |
+| `--mp-notice-bar-success-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-notice-bar-tonal-danger-background` | `color-mix(in srgb, var(--mp-sys-color-status-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-danger) 18%, transparent)` (`:root[maple-theme='dark']`) | `background` |
+| `--mp-notice-bar-tonal-info-background` | `color-mix(in srgb, var(--mp-sys-color-status-info) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-info) 18%, transparent)` (`:root[maple-theme='dark']`) | `background` |
+| `--mp-notice-bar-tonal-success-background` | `color-mix(in srgb, var(--mp-sys-color-status-success) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-success) 18%, transparent)` (`:root[maple-theme='dark']`) | `background` |
+| `--mp-notice-bar-tonal-warning-background` | `color-mix(in srgb, var(--mp-sys-color-status-warning) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-warning) 18%, transparent)` (`:root[maple-theme='dark']`) | `background` |
+| `--mp-notice-bar-warning-background` | `var(--mp-sys-color-status-warning)` | `background` |
+| `--mp-notice-bar-warning-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
 
 </div>
 
@@ -99,7 +109,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --mp-notice-bar-danger-background: var(--mp-color-danger);
+  --mp-notice-bar-accent-danger-color: var(--mp-sys-color-content-danger);
 }
 ```
 

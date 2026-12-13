@@ -18,7 +18,7 @@ const trigger = ref('click')
           { label: 'click', value: 'click' },
           { label: 'hover', value: 'hover' },
         ]"
-        variant="button"
+        variant="enclosed"
         size="sm"
       />
     </mp-form-item>

@@ -4,24 +4,35 @@
       "name": "error-message",
       "description": "错误信息",
       "type": "string",
-      "defaultValue": "-",
+      "defaultValue": "''",
       "kind": "string"
     },
     {
       "name": "extra-message",
       "description": "附加信息",
       "type": "string",
-      "defaultValue": "-",
+      "defaultValue": "''",
       "kind": "string"
     }
   ],
   "events": [],
-  "scenarios": [],
+  "scenarios": [
+    {
+      "name": "extra-message",
+      "kind": "slot",
+      "demos": [
+        "../review-fixture.vue",
+        "basic.vue",
+        "basic.en-US.vue",
+        "extra-slot.en-US.vue",
+        "extra-slot.vue"
+      ]
+    }
+  ],
   "slotNames": [
     "extra-message"
   ],
   "slotDefaults": {
     "extra-message": false
-  },
-  "methodNames": []
+  }
 }

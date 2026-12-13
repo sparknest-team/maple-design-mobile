@@ -37,7 +37,7 @@ FormItem 中只有一个延迟编辑的 Input 时，可见标签在关闭状态�
 
 ### 紧凑账户表单
 
-Form 与 FormItem 的 content-align 支持 start、end、left、center、right，label-align 支持 start、end、left、right；默认内容 start、标签 end。默认 LTR 位置保持不变，RTL 按阅读方向排列；显式 left/right 均为物理对齐。字段覆盖优先于 Form，逐实例标签列样式保持最高优先级。切换方向不重置业务值、校验结果或只读/禁用状态。
+Form 与 FormItem 的 content-align 支持 start、center、end，label-align 支持 start、end；默认内容 start、标签 end。默认 LTR 位置保持不变，RTL 按阅读方向排列。字段覆盖优先于 Form，逐实例标签列样式保持最高优先级。切换方向不重置业务值、校验结果或只读/禁用状态。
 
 在已绑定 `model` 的 Form 中，编辑时可用 `compact` 联动外层 FormItem 的 `layout` 与 `hide-label`。内层字段保持挂载，隐藏外层标签时，输入框仍需有可访问名称。
 
@@ -53,7 +53,7 @@ Form 与 FormItem 的 content-align 支持 start、end、left、center、right�
 
 组合切换 `vertical`、`horizontal`、`inline` 布局与 `direct / popup` 编辑方式及独立的 `readPretty` 阅读开关，对比标签、控件、字段值及长文字换行的对齐效果，已有数据保持不变。备注项可单独覆盖布局或恢复继承。`popup` 点击字段值进入弹层并确认保存；`readPretty` 通过 `read-pretty` 展示纯文字。
 
-`content-align` 可切换 left、center、right，在各字段模式下保持一致。FormItem 默认继承 Form，也可单独覆盖；紧凑控件在内容区内移动，输入与展示值按指定方向对齐。标签、帮助和错误信息独立排列。字段显式设置的 `text-align` 优先于继承值。
+`content-align` 可切换 start、center、end，在各字段模式下保持一致。FormItem 默认继承 Form，也可单独覆盖；紧凑控件在内容区内移动，输入与展示值按指定方向对齐。标签、帮助和错误信息独立排列。字段显式设置的 `text-align` 优先于继承值。
 
 ```demo
 ../example/demos/layout-comparison.vue
@@ -419,8 +419,8 @@ Form 支持 `direct / popup`，未设置时保留字段各自的默认值；Form
 | `id`                       | 表单原生 id；显式设置时作为字段容器 id 前缀（嵌套路径归一化）                                           | _string_                                 | `-`                       |
 | `model`                    | 表单数据对象，`FormItem` 通过 `field` 从中读取和写入数据                                                | _Record<string, any>_                    | `-`                       |
 | `layout`                   | 表单项布局方式，可选值为 `vertical` `horizontal` `inline`；可被 `FormItem.layout` 覆盖                  | _'vertical' \| 'horizontal' \| 'inline'_ | `'vertical'`              |
-| `label-align`              | 标签对齐                                                                                                | _'start' \| 'end' \| 'left' \| 'right'_                      | `'end'`                 |
-| `content-align`            | 内容对齐，统一控制 direct 字段、弹出入口及 readPretty；与 label-align 独立                              | `'start' \| 'end' \| 'left' \| 'center' \| 'right'`          | `'start'`                  |
+| `label-align`              | 标签对齐                                                                                                | _'start' \| 'end'_                      | `'end'`                 |
+| `content-align`            | 内容对齐，统一控制 direct 字段、弹出入口及 readPretty；与 label-align 独立                              | `'start' \| 'center' \| 'end'`          | `'start'`                  |
 | `read-pretty`              | 独立的阅读开关；为 true 时展示已保存的值，关闭后恢复当前 edit-mode 的编辑方式；FormItem 未传时继承 Form | `boolean`                                | `-`                       |
 | `item-divider` | 在同一组相邻的表单项之间显示分割线 | `boolean` | `false` |
 | `edit-mode`                | 表单内字段的统一编辑模式；未设置时保留各字段默认值                                                      | `'direct' \| 'popup'`                    | `-`                       |
@@ -511,8 +511,8 @@ import type {
 | `content-class`     | 内容容器 class                                                                                          | _string \| array \| object_                            | `-`              |
 | `content-flex`      | 内容层启用 flex；业务 Grid 布局可关闭                                                                   | _boolean_                                              | `true`           |
 | `layout`            | 布局方式，可选值为 `vertical` `horizontal` `inline`；未传时继承 `Form.layout`                           | _'vertical' \| 'horizontal' \| 'inline'_               | `-`              |
-| `label-align`       | 标签对齐                                                                                                | _'start' \| 'end' \| 'left' \| 'right'_                                    | `-`              |
-| `content-align`     | 内容对齐，统一控制 direct 字段、弹出入口及 readPretty；与 label-align 独立                              | `'start' \| 'end' \| 'left' \| 'center' \| 'right'`                        | `-`（继承 Form） |
+| `label-align`       | 标签对齐                                                                                                | _'start' \| 'end'_                                    | `-`              |
+| `content-align`     | 内容对齐，统一控制 direct 字段、弹出入口及 readPretty；与 label-align 独立                              | `'start' \| 'center' \| 'end'`                        | `-`（继承 Form） |
 | `read-pretty`       | 独立的阅读开关；为 true 时展示已保存的值，关闭后恢复当前 edit-mode 的编辑方式；FormItem 未传时继承 Form | `boolean`                                              | `-`              |
 | `edit-mode`         | 编辑模式；未设置时继承 Form，字段可单独覆盖                                                             | `'direct' \| 'popup'`                                  | `-`              |
 | `label-col-props`   | 横向标签 Col 参数，支持响应式断点                                                                       | _FormColProps_                                         | `-`              |

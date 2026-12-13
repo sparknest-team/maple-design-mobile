@@ -7,15 +7,15 @@
   background: var(--mp-search-color-bg);
   text-align: start;
 
-  &--round {
+  &--shape-rounded {
     .mp-search__field {
-      border-radius: calc(var(--mp-search-field-size-min-height) / 2);
+      border-radius: var(--mp-sys-radius-md);
     }
   }
 
-  &--square {
+  &--shape-pill {
     .mp-search__field {
-      border-radius: var(--mp-search-field-radius);
+      border-radius: var(--mp-sys-radius-pill);
     }
   }
 
@@ -31,6 +31,7 @@
     min-width: 0;
     min-height: var(--mp-search-field-size-min-height);
     padding: var(--mp-search-field-spacing-padding);
+    border-radius: var(--mp-search-field-radius);
     background: var(--mp-search-field-color-bg);
   }
 
@@ -53,6 +54,10 @@
     .mp-field-decorator {
       padding: 0;
       background: transparent;
+      > .mp-field-decorator__border,
+      > .mp-field-decorator__border-state {
+        display: none;
+      }
     }
 
     .mp-selection-field__content {
@@ -75,6 +80,10 @@
       border-radius: inherit;
       padding: 0;
       background: transparent;
+      > .mp-field-decorator__border,
+      > .mp-field-decorator__border-state {
+        display: none;
+      }
     }
   }
 

@@ -248,10 +248,6 @@ const Select = defineComponent({
                     separator={props.separator}
                     textAlign={props.textAlign}
                     hint={controller.mergedHint}
-                    line={props.line}
-                    textColor={props.textColor}
-                    focusColor={props.focusColor}
-                    blurColor={props.blurColor}
                     v-slots={{
                       label: renderLabel,
                       selected: slots.selected,
@@ -278,6 +274,7 @@ const Select = defineComponent({
                     maxTagCount={props.maxTagCount}
                     placeholder={props.placeholder}
                     size={controller.mergedSize}
+                    status={controller.mergedStatus}
                     tagNowrap={props.tagNowrap}
                     variant={controller.mergedVariant}
                     onUpdate:inputValue={controller.handleInputValueChange}

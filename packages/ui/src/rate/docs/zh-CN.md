@@ -12,6 +12,14 @@
 
 ## 外观与状态
 
+### 外观配置对比
+
+选择一个对比维度后，同屏展示它的全部可选值；其余配置和内容保持一致。
+
+```demo
+../example/demos/appearance-lab.vue
+```
+
 ### 禁用与只读
 
 通过 `disabled` 属性将评分设置为禁止点击状态，`disabled-color` 设置禁用时图标的颜色。
@@ -130,6 +138,7 @@
 | empty-value | 清空时写入的值，省略时返回 0 | `number \| null \| (() => number \| null)` | `undefined` |
 | grading        | 固定五级表情评分，优先于插槽和图标                | boolean                          | false      |
 | disabled       | 禁用；缺省继承表单，显式 false 覆盖               | boolean                          | undefined  |
+| status | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | undefined |
 | readonly       | 只读且可聚焦；缺省继承表单                        | boolean                          | undefined  |
 | aria-label     | 评分的业务无障碍名称                              | string                           | undefined  |
 | size           | 图标尺寸；数字/数字字符串为 px，带单位为 CSS 长度 | number \| string                 | 样式默认值 |
@@ -208,6 +217,14 @@ Cedar 默认使用金色星形与紧凑间距；Maple 默认使用主题主色�
 | `--mp-rate-min-height` | `0px` | `min-height` |
 | `--mp-rate-scale-duration` | `250ms` | `animation` |
 | `--mp-rate-size` | `24px` | `font-size` |
+| `--mp-rate-status-danger-color` | `var(--mp-sys-color-status-danger)` | `color` |
+| `--mp-rate-status-default-color` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-rate-status-info-color` | `var(--mp-sys-color-status-info)` | `color` |
+| `--mp-rate-status-primary-color` | `var(--mp-sys-color-action-primary)` | `color` |
+| `--mp-rate-status-secondary-color` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-rate-status-success-color` | `var(--mp-sys-color-status-success)` | `color` |
+| `--mp-rate-status-tertiary-color` | `var(--mp-sys-color-content-tertiary)` | `color` |
+| `--mp-rate-status-warning-color` | `var(--mp-sys-color-status-warning)` | `color` |
 | `--mp-rate-transition-duration` | `250ms` | `transition` |
 | `--mp-rate-transition-timing-function` | `ease` | `animation`, `transition` |
 

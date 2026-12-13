@@ -24,6 +24,16 @@ Local candidates are matched case-insensitively against both `value` and `label`
 
 After confirming a mention, a space is added unless whitespace already follows; the space is part of the saved value. Mention text uses the primary brand foreground without a background.
 
+## Appearance and states
+
+### Appearance configuration comparison
+
+Choose a dimension to compare all its values side by side while keeping other settings and content identical.
+
+```demo
+../example/demos/appearance-lab.en-US.vue
+```
+
 ## Data and options
 
 ### Filtering and async search
@@ -104,7 +114,12 @@ Set loading explicitly to display feedback. Ordinary event return values do not 
 | prefix | Trigger prefix; supports multiple characters and multiple prefixes. Selection replaces the matched prefix and query before the caret, preserving the text after it. | string \| string[] | '@' |
 | split | Separator before and after a mention | string | ' ' |
 | type | Input presentation. The input uses combobox semantics and the textarea retains its multiline textbox role. Both use aria-autocomplete, aria-controls and aria-activedescendant to associate suggestions and the active option. Closing suggestions or entering read-only mode clears the active reference. Arrow navigation keeps focus in the input. | input \| textarea | input |
+| placeholder | Placeholder text | string | undefined |
+| size | Size; inherits FormItem / Form when omitted | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` |
+| variant | Visual variant; inherits InputGroup when omitted, defaults to `'outline'` | `'filled' \| 'outline' \| 'standard'` | `'outline'` |
 | disabled | Inherit Form when omitted; explicit false overrides it | boolean | undefined |
+| status | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | undefined |
+| error | Whether the field is in an error state; inherits FormItem when omitted | boolean | false |
 | readonly | Inherit Form when omitted; explicit false overrides it | boolean | undefined |
 | clearable | Allow clearing text or the editor draft | boolean | false |
 | loading | Manual waiting feedback; does not implicitly disable text editing. Combines with pending option requests. The input announces aria-busy and remains editable. | boolean | false |

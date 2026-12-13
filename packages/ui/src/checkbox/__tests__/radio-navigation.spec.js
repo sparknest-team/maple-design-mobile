@@ -18,7 +18,7 @@ const settled = async () => {
   await nextTick()
 }
 
-for (const variant of ['radio', 'button']) {
+for (const variant of ['default', 'capsule', 'enclosed']) {
   describe('radio navigation / ' + variant, () => {
     it('maintains one tab entry and cycles locally with the original event', async () => {
       const wrapper = mount(RadioGroup, {
@@ -160,15 +160,21 @@ it('cleans up KeepAlive registrations and keeps restored ordering', async () => 
   wrapper.unmount()
 })
 
-it('supports all five button sizes and inherits the group variant', async () => {
-  const wrapper = mount(RadioGroup, { props: { editMode: 'direct', variant: 'button', options: ['a', 'b'] } })
-  for (const size of ['xs', 'sm', 'md', 'lg', 'xl']) {
-    await wrapper.setProps({ size })
-    await settled()
-    expect(wrapper.html()).toContain('radio-group--size-' + size)
-    expect(wrapper.html()).toContain('radio--button')
+it('supports all five segment sizes and inherits capsule and enclosed group variants', async () => {
+  const wrapper = mount(RadioGroup, { props: { editMode: 'direct', variant: 'enclosed', options: ['a', 'b'] } })
+  for (const variant of ['enclosed', 'capsule']) {
+    await wrapper.setProps({ variant })
+    for (const size of ['xs', 'sm', 'md', 'lg', 'xl']) {
+      await wrapper.setProps({ size })
+      await settled()
+      expect(wrapper.html()).toContain('radio-group--size-' + size)
+      expect(wrapper.html()).toContain('radio-group--segment')
+      expect(wrapper.html()).toContain('radio-group--variant-' + variant)
+      expect(wrapper.html()).toContain('radio--segment')
+      expect(wrapper.html()).toContain('radio--variant-' + variant)
+    }
   }
-  await wrapper.setProps({ variant: 'radio' })
-  expect(wrapper.html()).not.toContain('radio--button')
+  await wrapper.setProps({ variant: 'default' })
+  expect(wrapper.html()).not.toContain('radio--segment')
   wrapper.unmount()
 })

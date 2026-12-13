@@ -11,7 +11,7 @@ const unmountOpen = ref(false)
   <mp-button status="warning" block @click="hideFooterOpen = true">Hidden Footer</mp-button>
   <mp-dialog
     v-model:open="hideFooterOpen"
-    type="info"
+    status="info"
     :footer="false"
     title="Orchid Pavilion Preface"
     message="Calligraphy practice Flowing brushwork"
@@ -19,7 +19,7 @@ const unmountOpen = ref(false)
   <mp-button status="warning" block @click="hideTitleOpen = true">Hide title</mp-button>
   <mp-dialog
     v-model:open="hideTitleOpen"
-    type="warning"
+    status="warning"
     hide-title
     aria-label="Orchid Pavilion Preface"
     message="Calligraphy practice Flowing brushwork"
@@ -27,7 +27,7 @@ const unmountOpen = ref(false)
   <mp-button status="warning" block @click="customBodyOpen = true">Custom body</mp-button>
   <mp-dialog
     v-model:open="customBodyOpen"
-    type="info"
+    status="info"
     title="Orchid Pavilion Preface"
     message-align="center"
     body-class="dialog-demo__body--custom"

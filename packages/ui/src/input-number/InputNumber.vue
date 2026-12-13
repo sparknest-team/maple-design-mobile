@@ -21,6 +21,7 @@
       :value="text"
       :size="mergedSize"
       :variant="mergedVariant"
+      :status="mergedStatus"
       :disabled="mergedDisabled"
       :readonly="mergedReadonly || disableInput || commitPending"
       :error="mergedError"
@@ -142,8 +143,17 @@ const emit = defineEmits<InputNumberEmits>()
 defineSlots<InputNumberSlots>()
 const { n, classes } = createNamespace('input-number')
 const { t } = useFieldLocale()
-const { group, mergedSize, mergedDisabled, mergedReadonly, mergedError, feedback, eventHandlers, hasOuterLabel } =
-  useInputForm(props)
+const {
+  group,
+  mergedSize,
+  mergedStatus,
+  mergedDisabled,
+  mergedReadonly,
+  mergedError,
+  feedback,
+  eventHandlers,
+  hasOuterLabel,
+} = useInputForm(props)
 const mergedVariant = computed(() => props.variant ?? group?.variant.value ?? 'outline')
 const mergedHint = computed(
   () => !hasOuterLabel.value && (props.hint ?? group?.hint.value ?? fieldDecoratorProps.hint.default),

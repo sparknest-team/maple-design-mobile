@@ -16,14 +16,7 @@
       v-if="showLabel"
       v-bind="labelCol"
       :style="[labelStyle, labelHeightStyle]"
-      :class="
-        classes(
-          n('label-col'),
-          [labelAlign === 'left', n('label-col--left')],
-          [fixedLabel, n('label-col--flex')],
-          [measureLabel, n('label-col--auto')],
-        )
-      "
+      :class="classes(n('label-col'), [fixedLabel, n('label-col--flex')], [measureLabel, n('label-col--auto')])"
     >
       <FormItemLabel
         :measure-width="measureLabel"
@@ -102,7 +95,11 @@ import { provideEmptyValues } from '../utils/empty-value'
 import { provideFormErrorDescription } from './error-description'
 import { getFormElementId } from './form-id'
 import FormItemLabel from './FormItemLabel.vue'
-import { resolveFormItemStatus, type FormItemValidateStatus } from './item-decoration'
+import {
+  mapValidateStatusToSemanticStatus,
+  resolveFormItemStatus,
+  type FormItemValidateStatus,
+} from './item-decoration'
 import { props, type FormItemValidateTrigger } from './item-props'
 import { bindFormItem, useFormItem, type FormItemEventHandlers, type FormItemProvider } from './item-provide'
 import { provideFormItemLabel } from './label-context'
@@ -157,7 +154,7 @@ export default defineComponent({
       resetValidation: () => clearValidate(),
     })
 
-    const { hasOuterLabel: parentHasOuterLabel } = useFormItem()
+    const { hasOuterLabel: parentHasOuterLabel, formItem: parentFormItem } = useFormItem()
     const showLabel = computed(() => !props.noStyle && !props.hideLabel && (!!props.label || !!slots.label))
     const hasOuterLabel = computed(() => (props.noStyle ? parentHasOuterLabel.value : showLabel.value))
     const showAsterisk = computed(() => props.required && !props.hideAsterisk)
@@ -229,6 +226,9 @@ export default defineComponent({
     })
 
     const displayStatus = computed(() => resolveFormItemStatus(props.validateStatus, validationStatus.value))
+    const mergedStatus = computed(
+      () => mapValidateStatusToSemanticStatus(displayStatus.value) ?? parentFormItem?.status?.value,
+    )
     const displayErrorMessage = computed(() => (displayStatus.value === 'error' ? errorMessage.value : ''))
     const parentFeedback = inject(nestedFeedbackKey, undefined)
     const nestedFeedback: NestedFeedback = reactive(new Map<symbol, string>())
@@ -295,6 +295,7 @@ export default defineComponent({
       disabled: mergedDisabled,
       readonly: mergedReadonly,
       size: mergedSize,
+      status: mergedStatus,
       hasOuterLabel,
       feedback: computed(() => (props.feedback ? displayStatus.value : undefined)),
       eventHandlers,

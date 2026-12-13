@@ -1,6 +1,32 @@
 {
   "fields": [
     {
+      "name": "loading",
+      "description": "业务等待状态；与关闭守卫等待状态合并",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "dir",
+      "description": "阅读方向；省略时继承来源作用域",
+      "type": "'ltr' | 'rtl'",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "ltr",
+        "rtl"
+      ],
+      "initial": "ltr"
+    },
+    {
+      "name": "before-close",
+      "description": "显式关闭守卫，接收原因、完成回调和上下文",
+      "type": "PopupBeforeClose",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
       "name": "open",
       "description": "是否显示",
       "type": "boolean",
@@ -16,7 +42,7 @@
     },
     {
       "name": "placement",
-      "description": "出现位置",
+      "description": "弹层在容器四边或中央的放置区域，默认 center；不是相对触发器的方位，不自动翻转",
       "type": "'top' | 'bottom' | 'right' | 'left' | 'center'",
       "defaultValue": "'center'",
       "kind": "enum",
@@ -30,11 +56,39 @@
       "initial": "center"
     },
     {
+      "name": "swipe-to-close",
+      "description": "在底部弹层的指定头部区域启用下滑关闭",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "swipe-threshold",
+      "description": "下滑关闭阈值，单位为布局 CSS px",
+      "type": "number",
+      "defaultValue": "40",
+      "kind": "number"
+    },
+    {
       "name": "overlay",
       "description": "是否显示遮罩",
       "type": "boolean",
       "defaultValue": "true",
       "kind": "boolean"
+    },
+    {
+      "name": "overlay-class",
+      "description": "遮罩类名",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
+      "name": "overlay-style",
+      "description": "遮罩样式",
+      "type": "object",
+      "defaultValue": "undefined",
+      "kind": "scenario"
     },
     {
       "name": "overlay-closable",
@@ -115,43 +169,86 @@
       "kind": "boolean"
     },
     {
+      "name": "safe-area-inset-right",
+      "description": "是否适配右侧安全区",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "safe-area-inset-left",
+      "description": "是否适配左侧安全区",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
       "name": "z-index",
-      "description": "自定义层级",
+      "description": "最外层层级",
       "type": "number",
       "defaultValue": "undefined",
       "kind": "number"
-    },
-    {
-      "name": "overlay-class",
-      "type": "string",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "string"
-    },
-    {
-      "name": "overlay-style",
-      "type": "object",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "{}"
     }
   ],
   "events": [
-    "update:open"
+    "update:open",
+    "open",
+    "opened",
+    "close",
+    "closed",
+    "click-overlay",
+    "key-escape",
+    "swipe-close",
+    "close-error"
   ],
   "scenarios": [
+    {
+      "name": "before-close",
+      "kind": "prop",
+      "demos": [
+        "loading.en-US.vue",
+        "loading.vue"
+      ]
+    },
     {
       "name": "overlay-style",
       "kind": "prop",
       "demos": [
+        "event.en-US.vue",
         "event.vue",
+        "overlay-style.en-US.vue",
         "overlay-style.vue",
+        "popup-position.en-US.vue",
         "popup-position.vue"
       ]
+    },
+    {
+      "name": "default",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "close",
+      "kind": "method",
+      "demos": [
+        "event.en-US.vue",
+        "event.vue",
+        "loading.en-US.vue",
+        "loading.vue",
+        "motion-token.vue"
+      ]
+    },
+    {
+      "name": "request-close",
+      "kind": "method",
+      "demos": []
+    },
+    {
+      "name": "pending",
+      "kind": "method",
+      "demos": []
     }
   ],
   "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": []
+  "slotDefaults": {}
 }

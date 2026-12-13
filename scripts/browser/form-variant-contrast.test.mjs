@@ -4,16 +4,7 @@ import { test } from 'node:test'
 import { chromium } from 'playwright'
 
 const output = new URL('../../artifacts/form-variant-contrast/', import.meta.url).pathname
-const themes = [
-  'lightTheme',
-  'darkTheme',
-  'mapleLightTheme',
-  'mapleDarkTheme',
-  'alpsLightTheme',
-  'alpsDarkTheme',
-  'fireflyLightTheme',
-  'fireflyDarkTheme',
-]
+const themes = ['lightTheme', 'darkTheme', 'fireflyLightTheme', 'fireflyDarkTheme']
 function sample(el) {
   const rgba = (value) => {
     const parts = value.match(/[\d.]+/g)?.map(Number) || []
@@ -121,7 +112,7 @@ test(
           const focusLabel = await field.locator('.mp-field-decorator__placeholder').evaluate(sample)
           assert.ok(focus.contrast >= 4.5, `${theme} ${variant} focus ${JSON.stringify(focus)}`)
           assert.ok(focusLabel.contrast >= 4.5, `${theme} ${variant} focus label ${JSON.stringify(focusLabel)}`)
-          if (/^(alps|firefly)/.test(theme) && variant === 'filled') {
+          if (/^firefly/.test(theme) && variant === 'filled') {
             assert.notEqual(await field.evaluate((el) => getComputedStyle(el).backgroundColor), baseFill)
           }
           await input.blur()

@@ -152,7 +152,7 @@ SafeAreaEdge is the top/right/bottom/left union, and SafeAreaInsets maps those e
 
 ## CSS Variables
 
-These are runtime-environment values, not Alps/Firefly brand-theme values. Use ThemeProvider for brands and SafeArea for app adaptation; neither clears the other.
+These are runtime-environment values, not Firefly brand-theme values. Use ThemeProvider for brands and SafeArea for app adaptation; neither clears the other.
 
 <!-- component-css-variables:start -->
 

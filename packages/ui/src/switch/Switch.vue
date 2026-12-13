@@ -9,7 +9,9 @@
       classes(
         n(),
         n('--variant-' + variant),
+        [shape !== 'default', n('--shape-' + shape)],
         n('--size-' + platform.size.value),
+        [platform.status.value, n('--status-' + platform.status.value)],
         [checked, n('--checked')],
         [busy, n('--loading')],
         [platform.disabled.value, n('--disabled')],

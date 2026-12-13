@@ -30,7 +30,7 @@ async function createDangerConfirm() {
   <mp-button status="primary" block @click="createConfirm">确认对话框</mp-button>
   <mp-button status="danger" block @click="createDangerConfirm">危险操作确认</mp-button>
   <mp-button status="warning" block @click="confirmOpen = true">组件调用</mp-button>
-  <mp-dialog v-model:open="confirmOpen" type="warning" title="确认操作" message="确定要执行此操作吗？" />
+  <mp-dialog v-model:open="confirmOpen" status="warning" title="确认操作" message="确定要执行此操作吗？" />
 </template>
 
 <style lang="less" scoped>

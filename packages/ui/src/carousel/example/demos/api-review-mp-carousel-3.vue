@@ -22,7 +22,7 @@ import __apiReviewRawConfig from './api-review-mp-carousel-3.config.json'
             v-for="(l, idx) in length"
             :key="l"
             size="xs"
-            round
+            shape="circle"
             :variant="idx + 1 === slideNumber ? 'default' : 'tonal'"
             :status="idx + 1 === slideNumber ? 'primary' : 'default'"
             :aria-label="`跳转至第 ${idx + 1} 页`"

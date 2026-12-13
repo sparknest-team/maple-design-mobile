@@ -3,29 +3,20 @@
     {
       "name": "options",
       "description": "命令树",
-      "type": "MenuOptionData[]",
+      "type": "MenuOption[]",
       "defaultValue": "() => []",
-      "kind": "json",
-      "initial": "[]"
+      "kind": "scenario"
     },
     {
       "name": "field-names",
       "description": "label/value/children/disabled 字段映射",
       "type": "MenuFieldNames",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "model-value",
       "description": "当前激活值",
-      "type": "MenuValue",
-      "defaultValue": "undefined",
-      "kind": "scenario"
-    },
-    {
-      "name": "default-value",
-      "description": "非受控初始值，仅创建时读取",
       "type": "MenuValue",
       "defaultValue": "undefined",
       "kind": "scenario"
@@ -87,16 +78,31 @@
     },
     {
       "name": "placement",
-      "description": "弹出位置",
-      "type": "MenuPlacement",
+      "description": "浮层相对触发元素的首选方位，默认 bottom；启用默认的 auto-fit-position 时，空间不足会自动翻转并约束到可视区域，不保证最终停在该侧",
+      "type": "MenuPlacement 'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end' | 'right' | 'right-start' | 'right-end'",
       "defaultValue": "'bottom'",
-      "kind": "scenario"
+      "kind": "enum",
+      "options": [
+        "top",
+        "top-start",
+        "top-end",
+        "bottom",
+        "bottom-start",
+        "bottom-end",
+        "left",
+        "left-start",
+        "left-end",
+        "right",
+        "right-start",
+        "right-end"
+      ],
+      "initial": "bottom"
     },
     {
       "name": "strategy",
       "description": "根菜单及全部子菜单的定位策略",
       "type": "'absolute' | 'fixed'",
-      "defaultValue": "undefined",
+      "defaultValue": "'absolute'",
       "kind": "enum",
       "options": [
         "absolute",
@@ -109,8 +115,7 @@
       "description": "外部触发元素",
       "type": "string | HTMLElement",
       "defaultValue": "undefined",
-      "kind": "string",
-      "initial": "body"
+      "kind": "scenario"
     },
     {
       "name": "popup-container",
@@ -125,8 +130,7 @@
       "description": "浮层类名",
       "type": "string | array | object",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "popup-max-height",
@@ -201,7 +205,7 @@
     },
     {
       "name": "align-point",
-      "description": "浮层跟随鼠标位置",
+      "description": "按触发时的鼠标坐标定位；打开后保持该位置，再次右键时更新",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
@@ -220,18 +224,22 @@
       "defaultValue": "true",
       "kind": "json",
       "initial": "true"
+    },
+    {
+      "name": "default-value",
+      "type": "MenuValue",
+      "defaultValue": "undefined",
+      "description": "尺寸 非受控初始选中值，仅创建时读取。",
+      "kind": "scenario"
     }
   ],
   "events": [
     "update:modelValue",
     "select",
     "open-change",
-    "open",
-    "opened",
-    "close",
-    "closed",
     "click-outside",
     "key-escape",
+    "click",
     "update:open"
   ],
   "scenarios": [
@@ -239,10 +247,18 @@
       "name": "options",
       "kind": "prop",
       "demos": [
-        "structure-comparison.vue",
+        "active-rendering.en-US.vue",
+        "active-rendering.vue",
+        "context-menu.en-US.vue",
+        "context-menu.vue",
+        "disabled-state.en-US.vue",
+        "overflow-actions.en-US.vue",
         "overflow-actions.vue",
         "positioning.vue",
-        "selection.vue"
+        "selection.en-US.vue",
+        "selection.vue",
+        "structure-comparison.en-US.vue",
+        "structure-comparison.vue"
       ]
     },
     {
@@ -256,13 +272,6 @@
       "demos": []
     },
     {
-      "name": "placement",
-      "kind": "prop",
-      "demos": [
-        "placement.vue"
-      ]
-    },
-    {
       "name": "reference",
       "kind": "prop",
       "demos": []
@@ -273,23 +282,42 @@
       "demos": []
     },
     {
+      "name": "default-value",
+      "kind": "prop",
+      "demos": []
+    },
+    {
       "name": "default",
       "kind": "slot",
-      "demos": []
+      "demos": [
+        "active-rendering.en-US.vue",
+        "active-rendering.vue"
+      ]
     },
     {
       "name": "content",
       "kind": "slot",
       "demos": [
+        "active-rendering.en-US.vue",
+        "active-rendering.vue",
+        "context-menu.en-US.vue",
         "context-menu.vue",
+        "controlled.en-US.vue",
         "controlled.vue",
+        "disabled-state.en-US.vue",
         "disabled-state.vue",
+        "footer.en-US.vue",
         "footer.vue",
-        "structure-comparison.vue",
+        "overflow-actions.en-US.vue",
         "overflow-actions.vue",
         "placement.vue",
+        "popup-max-height.en-US.vue",
         "popup-max-height.vue",
+        "selection.en-US.vue",
         "selection.vue",
+        "structure-comparison.en-US.vue",
+        "structure-comparison.vue",
+        "trigger.en-US.vue",
         "trigger.vue"
       ]
     },
@@ -297,16 +325,23 @@
       "name": "footer",
       "kind": "slot",
       "demos": [
-        "context-menu.vue",
+        "controlled.en-US.vue",
         "controlled.vue",
+        "disabled-state.en-US.vue",
         "disabled-state.vue",
+        "footer.en-US.vue",
         "footer.vue",
-        "structure-comparison.vue",
+        "overflow-actions.en-US.vue",
         "overflow-actions.vue",
         "placement.vue",
+        "popup-max-height.en-US.vue",
         "popup-max-height.vue",
         "positioning.vue",
+        "selection.en-US.vue",
         "selection.vue",
+        "structure-comparison.en-US.vue",
+        "structure-comparison.vue",
+        "trigger.en-US.vue",
         "trigger.vue"
       ]
     },
@@ -323,13 +358,33 @@
     {
       "name": "option-extra",
       "kind": "slot",
+      "demos": [
+        "active-rendering.en-US.vue",
+        "active-rendering.vue"
+      ]
+    },
+    {
+      "name": "icon",
+      "kind": "slot",
+      "demos": [
+        "overflow-actions.en-US.vue",
+        "overflow-actions.vue",
+        "structure-comparison.en-US.vue",
+        "structure-comparison.vue"
+      ]
+    },
+    {
+      "name": "suffix",
+      "kind": "slot",
       "demos": []
     },
     {
       "name": "open",
       "kind": "method",
       "demos": [
+        "controlled.en-US.vue",
         "controlled.vue",
+        "structure-comparison.en-US.vue",
         "structure-comparison.vue"
       ]
     },
@@ -354,19 +409,17 @@
     "footer",
     "option-label",
     "option-icon",
-    "option-extra"
+    "option-extra",
+    "icon",
+    "suffix"
   ],
   "slotDefaults": {
     "content": true,
     "footer": false,
     "option-label": false,
     "option-icon": false,
-    "option-extra": false
-  },
-  "methodNames": [
-    "open",
-    "close",
-    "resize",
-    "set-reference"
-  ]
+    "option-extra": true,
+    "icon": false,
+    "suffix": false
+  }
 }

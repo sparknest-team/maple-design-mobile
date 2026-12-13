@@ -7,15 +7,15 @@
   height: var(--mp-selection-indicator-size, 16px);
   margin-inline-end: var(--mp-sys-space-2);
   box-sizing: border-box;
-  color: white;
+  color: var(--mp-checkbox-mark-color, white);
   border: 1px solid var(--mp-sys-color-border-strong);
   border-radius: var(--mp-sys-radius-sm);
   pointer-events: none;
   vertical-align: middle;
   &--checked,
   &--mixed {
-    background: var(--mp-sys-color-action-primary);
-    border-color: var(--mp-sys-color-action-primary);
+    background: var(--mp-checkbox-control-color-checked, var(--mp-sys-color-action-primary));
+    border-color: var(--mp-checkbox-control-color-checked, var(--mp-sys-color-action-primary));
   }
   &--radio {
     border-radius: 50%;

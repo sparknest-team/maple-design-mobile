@@ -6,6 +6,7 @@
       classes(
         n(),
         n(`--${orientation}`),
+        [mergedStatus, n(`--status-${mergedStatus}`)],
         [isDisabled, n('--disabled')],
         [mergedReadonly, n('--readonly')],
         [mergedError, n('--error')],
@@ -90,6 +91,7 @@
       :disabled="isDisabled"
       :readonly="mergedReadonly"
       :error="mergedError"
+      :status="mergedStatus"
       :ariaLabel="ariaLabel"
       :ariaLabelledby="singleLabelledBy"
       :ariaDescribedby="$attrs['aria-describedby'] as HTMLAttributes['aria-describedby']"
@@ -144,7 +146,7 @@ const singleLabelledBy = computed(() => {
 const { describe: describeError } = useFormErrorDescription()
 const emit = defineEmits<SliderEmits>()
 defineSlots<SliderSlots>()
-const { mergedDisabled, mergedReadonly, mergedError, eventHandlers } = useSliderForm(props)
+const { mergedDisabled, mergedReadonly, mergedError, mergedStatus, eventHandlers } = useSliderForm(props)
 const bounds = computed(() => sliderBounds(props.min, props.max, props.step))
 const internal = ref<SliderValue>(props.defaultValue)
 const values = computed(() =>

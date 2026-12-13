@@ -1,17 +1,43 @@
+@mp-button-group-bordered: ~':is(.mp-button--variant-outline, .mp-button--variant-standard)';
+@mp-button-group-neutral: ~':is(.mp-button--status-default, .mp-button--status-secondary, .mp-button--status-tertiary)';
+@mp-button-group-semantic: ~':is(.mp-button--status-primary, .mp-button--status-info, .mp-button--status-success, .mp-button--status-warning, .mp-button--status-danger)';
+@mp-button-group-filled: ~':is(.mp-button--variant-default, .mp-button--variant-tonal)';
+
 .mp-button-group {
+  --mp-internal-button-group-radius: var(--mp-button-border-radius);
+  &--shape-rounded {
+    --mp-internal-button-group-radius: var(--mp-sys-radius-md);
+  }
+  &--shape-pill {
+    --mp-internal-button-group-radius: var(--mp-sys-radius-pill);
+  }
   display: inline-flex;
-  border-radius: var(--mp-button-border-radius);
+  border-radius: var(--mp-internal-button-group-radius);
   max-width: 100%;
   box-sizing: border-box;
   align-items: stretch;
   overflow: visible;
 
   > .mp-button {
-    border-radius: var(--mp-button-border-radius);
+    border-radius: var(--mp-internal-button-group-radius);
     flex-shrink: 0;
     &:active {
       box-shadow: none;
     }
+  }
+
+  // 多级状态优先级阶梯：disabled (0) < default (auto) < semantic status (1) < hover (2) < active / focus-visible (3)
+  > .mp-button--disabled {
+    z-index: 0;
+  }
+  > .mp-button@{mp-button-group-semantic}:not(.mp-button--disabled) {
+    z-index: 1;
+  }
+  > .mp-button:is(.mp-button--hovering, :hover):not(.mp-button--disabled):not(.mp-button--loading) {
+    z-index: 2;
+  }
+  > .mp-button:is(:active, .mp-button--focus, :focus-visible):not(.mp-button--disabled):not(.mp-button--loading) {
+    z-index: 3;
   }
 
   // The group owns joining edges; a child's local text direction must not move them.
@@ -21,41 +47,64 @@
     }
 
     &:dir(ltr) > .mp-button:first-child {
-      border-top-left-radius: var(--mp-button-border-radius);
-      border-bottom-left-radius: var(--mp-button-border-radius);
+      border-top-left-radius: var(--mp-internal-button-group-radius);
+      border-bottom-left-radius: var(--mp-internal-button-group-radius);
     }
     &:dir(ltr) > .mp-button:last-child {
-      border-top-right-radius: var(--mp-button-border-radius);
-      border-bottom-right-radius: var(--mp-button-border-radius);
+      border-top-right-radius: var(--mp-internal-button-group-radius);
+      border-bottom-right-radius: var(--mp-internal-button-group-radius);
     }
     &:dir(rtl) > .mp-button:first-child {
-      border-top-right-radius: var(--mp-button-border-radius);
-      border-bottom-right-radius: var(--mp-button-border-radius);
+      border-top-right-radius: var(--mp-internal-button-group-radius);
+      border-bottom-right-radius: var(--mp-internal-button-group-radius);
     }
     &:dir(rtl) > .mp-button:last-child {
-      border-top-left-radius: var(--mp-button-border-radius);
-      border-bottom-left-radius: var(--mp-button-border-radius);
+      border-top-left-radius: var(--mp-internal-button-group-radius);
+      border-bottom-left-radius: var(--mp-internal-button-group-radius);
     }
   }
 
-  // Join effective child variants, independently of the group default.
+  // Join effective child variants via dual-layer -1px overlap and static-border yielding.
   &--horizontal:dir(ltr) {
-    > :is(.mp-button--variant-outline, .mp-button--variant-standard)
-      + :is(.mp-button--variant-outline, .mp-button--variant-standard) {
-      border-left: none;
+    > @{mp-button-group-bordered} + @{mp-button-group-bordered} {
+      margin-left: calc(-1 * var(--mp-internal-button-border-width));
     }
-    > .mp-button--variant-text + .mp-button--variant-text {
-      border-left: thin solid currentColor;
+    // 静态底边单侧透明避让与禁用让位：前项可用时，后方中性/禁用项让出左静态边（消除半透明双倍叠色且不覆盖前项可用边）；前项禁用时，后方可用项保留完整四边覆盖禁用边
+    > @{mp-button-group-bordered}:not(.mp-button--disabled)
+      + @{mp-button-group-bordered}:is(@{mp-button-group-neutral}, .mp-button--disabled)
+      > .mp-button__border {
+      border-left-color: transparent;
+    }
+    > @{mp-button-group-bordered}.mp-button--disabled:has(+ @{mp-button-group-bordered}:not(.mp-button--disabled))
+      > .mp-button__border {
+      border-right-color: transparent;
+    }
+    > @{mp-button-group-filled} + @{mp-button-group-filled} > .mp-button__border {
+      border-left: var(--mp-internal-button-border-width) solid color-mix(in srgb, currentColor 20%, transparent);
+    }
+    > .mp-button--variant-text + .mp-button--variant-text > .mp-button__border {
+      border-left: var(--mp-internal-button-border-width) solid color-mix(in srgb, currentColor 24%, transparent);
     }
   }
 
   &--horizontal:dir(rtl) {
-    > :is(.mp-button--variant-outline, .mp-button--variant-standard)
-      + :is(.mp-button--variant-outline, .mp-button--variant-standard) {
-      border-right: none;
+    > @{mp-button-group-bordered} + @{mp-button-group-bordered} {
+      margin-right: calc(-1 * var(--mp-internal-button-border-width));
     }
-    > .mp-button--variant-text + .mp-button--variant-text {
-      border-right: thin solid currentColor;
+    > @{mp-button-group-bordered}:not(.mp-button--disabled)
+      + @{mp-button-group-bordered}:is(@{mp-button-group-neutral}, .mp-button--disabled)
+      > .mp-button__border {
+      border-right-color: transparent;
+    }
+    > @{mp-button-group-bordered}.mp-button--disabled:has(+ @{mp-button-group-bordered}:not(.mp-button--disabled))
+      > .mp-button__border {
+      border-left-color: transparent;
+    }
+    > @{mp-button-group-filled} + @{mp-button-group-filled} > .mp-button__border {
+      border-right: var(--mp-internal-button-border-width) solid color-mix(in srgb, currentColor 20%, transparent);
+    }
+    > .mp-button--variant-text + .mp-button--variant-text > .mp-button__border {
+      border-right: var(--mp-internal-button-border-width) solid color-mix(in srgb, currentColor 24%, transparent);
     }
   }
 
@@ -63,7 +112,7 @@
     flex-direction: column;
 
     // Align icon/text columns even when action labels have different lengths.
-    > .mp-button:not(.mp-button--stacked):not(.mp-button--round):not(.mp-button--icon-only) {
+    > .mp-button:not(.mp-button--stacked):not(.mp-button--shape-circle):not(.mp-button--icon-only) {
       justify-content: flex-start;
     }
 
@@ -82,19 +131,28 @@
         border-radius: 0;
       }
     }
-  }
 
-  &--vertical {
-    > :is(.mp-button--variant-outline, .mp-button--variant-standard)
-      + :is(.mp-button--variant-outline, .mp-button--variant-standard) {
-      border-top: none;
+    > @{mp-button-group-bordered} + @{mp-button-group-bordered} {
+      margin-top: calc(-1 * var(--mp-internal-button-border-width));
     }
-    > .mp-button--variant-text + .mp-button--variant-text {
-      border-top: thin solid currentColor;
+    > @{mp-button-group-bordered}:not(.mp-button--disabled)
+      + @{mp-button-group-bordered}:is(@{mp-button-group-neutral}, .mp-button--disabled)
+      > .mp-button__border {
+      border-top-color: transparent;
+    }
+    > @{mp-button-group-bordered}.mp-button--disabled:has(+ @{mp-button-group-bordered}:not(.mp-button--disabled))
+      > .mp-button__border {
+      border-bottom-color: transparent;
+    }
+    > @{mp-button-group-filled} + @{mp-button-group-filled} > .mp-button__border {
+      border-top: var(--mp-internal-button-border-width) solid color-mix(in srgb, currentColor 20%, transparent);
+    }
+    > .mp-button--variant-text + .mp-button--variant-text > .mp-button__border {
+      border-top: var(--mp-internal-button-border-width) solid color-mix(in srgb, currentColor 24%, transparent);
     }
   }
 }
 
 .mp-button-group > .mp-button:only-child {
-  border-radius: var(--mp-button-border-radius);
+  border-radius: var(--mp-internal-button-group-radius);
 }

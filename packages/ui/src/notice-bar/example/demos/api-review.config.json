@@ -8,9 +8,9 @@
       "kind": "string"
     },
     {
-      "name": "type",
-      "description": "类型",
-      "type": "'info' | 'success' | 'warning' | 'danger'",
+      "name": "status",
+      "description": "语义状态",
+      "type": "\"info\" | \"success\" | \"warning\" | \"danger\"",
       "defaultValue": "'warning'",
       "kind": "enum",
       "options": [
@@ -22,15 +22,26 @@
       "initial": "warning"
     },
     {
-      "name": "mode",
-      "description": "closeable 时显示关闭按钮",
-      "type": "'closeable' | undefined",
-      "defaultValue": "undefined",
+      "name": "variant",
+      "description": "视觉变体",
+      "type": "\"default\" | \"standard\" | \"text\" | \"outline\" | \"tonal\"",
+      "defaultValue": "'tonal'",
       "kind": "enum",
       "options": [
-        "closeable"
+        "default",
+        "standard",
+        "text",
+        "outline",
+        "tonal"
       ],
-      "initial": "closeable"
+      "initial": "tonal"
+    },
+    {
+      "name": "closable",
+      "description": "是否显示关闭按钮",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
     },
     {
       "name": "icon",
@@ -63,7 +74,7 @@
     },
     {
       "name": "paused",
-      "description": "暂停滚动动画",
+      "description": "暂停滚动动画；关闭后从当前位置继续",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
@@ -101,7 +112,9 @@
     {
       "name": "action",
       "kind": "slot",
-      "demos": []
+      "demos": [
+        "pausable.vue"
+      ]
     }
   ],
   "slotNames": [
@@ -113,6 +126,5 @@
     "default": false,
     "icon": false,
     "action": false
-  },
-  "methodNames": []
+  }
 }

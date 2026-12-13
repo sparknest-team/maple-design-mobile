@@ -60,31 +60,31 @@ import { Result, type ResultProps, type ResultInstance } from '@maple-design/ui-
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--mp-result-background` | `var(--mp-color-bg-white)` | `background-color` |
+| `--mp-result-background` | `var(--mp-sys-color-surface-default)` | `background-color` |
 | `--mp-result-border-radius` | `3px` | `border-radius` |
 | `--mp-result-content-margin` | `20px 0 0` | `margin` |
-| `--mp-result-danger-border-color` | `rgba(244, 67, 54, 0.3)` | `border-color` |
+| `--mp-result-danger-border-color` | `color-mix(in srgb, var(--mp-sys-color-status-danger) 30%, transparent)` | `border-color` |
 | `--mp-result-danger-color` | `var(--mp-sys-color-content-danger)` | `fill` |
-| `--mp-result-empty-border-color` | `rgba(158, 158, 158, 0.3)` | `border-color` |
-| `--mp-result-empty-color` | `#9e9e9e` | `fill` |
+| `--mp-result-empty-border-color` | `color-mix(in srgb, var(--mp-sys-color-content-tertiary) 24%, transparent)` | `border-color` |
+| `--mp-result-empty-color` | `var(--mp-sys-color-content-tertiary)` | `fill` |
 | `--mp-result-extra-margin` | `20px 0 0` | `margin` |
 | `--mp-result-image-size` | `80px` | `border`, `height`, `width` |
-| `--mp-result-info-border-color` | `rgba(0, 175, 239, 0.3)` | `border-color` |
+| `--mp-result-info-border-color` | `color-mix(in srgb, var(--mp-sys-color-status-info) 30%, transparent)` | `border-color` |
 | `--mp-result-info-color` | `var(--mp-sys-color-content-info)` | `fill` |
 | `--mp-result-padding` | `24px` | `padding` |
-| `--mp-result-question-border-color` | `rgba(96, 125, 139, 0.3)` | `border-color` |
-| `--mp-result-question-color` | `#607d8b` | `fill` |
-| `--mp-result-subtitle-color` | `rgba(0, 0, 0, 0.6)` | `color` |
+| `--mp-result-question-border-color` | `color-mix(in srgb, var(--mp-sys-color-content-secondary) 24%, transparent)` | `border-color` |
+| `--mp-result-question-color` | `var(--mp-sys-color-content-secondary)` | `fill` |
+| `--mp-result-subtitle-color` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-result-subtitle-font-size` | `14px` | `font-size` |
 | `--mp-result-subtitle-line-height` | `1.6` | `line-height` |
 | `--mp-result-subtitle-margin` | `10px 0 0` | `margin` |
-| `--mp-result-success-border-color` | `rgba(0, 196, 143, 0.3)` | `border-color` |
+| `--mp-result-success-border-color` | `color-mix(in srgb, var(--mp-sys-color-status-success) 30%, transparent)` | `border-color` |
 | `--mp-result-success-color` | `var(--mp-sys-color-content-success)` | `fill` |
-| `--mp-result-title-color` | `#444` | `color` |
+| `--mp-result-title-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-result-title-font-size` | `32px` | `font-size` |
 | `--mp-result-title-font-weight` | `500` | `font-weight` |
 | `--mp-result-title-margin` | `15px 0 0` | `margin` |
-| `--mp-result-warning-border-color` | `rgba(255, 159, 0, 0.3)` | `border-color` |
+| `--mp-result-warning-border-color` | `color-mix(in srgb, var(--mp-sys-color-status-warning) 30%, transparent)` | `border-color` |
 | `--mp-result-warning-color` | `var(--mp-sys-color-content-warning)` | `fill` |
 
 </div>
@@ -93,7 +93,7 @@ import { Result, type ResultProps, type ResultInstance } from '@maple-design/ui-
 
 ```css
 .component-theme {
-  --mp-result-background: var(--mp-color-bg-white);
+  --mp-result-background: var(--mp-sys-color-surface-default);
 }
 ```
 

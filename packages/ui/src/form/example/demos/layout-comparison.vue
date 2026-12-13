@@ -7,7 +7,7 @@ const itemLayout = ref<FormLayout | 'inherit'>('inherit')
 const mode = ref<FieldEditMode>('direct')
 const readPretty = ref(false)
 const contentAlign = ref<FormContentAlign>('start')
-const contentAlignOptions = ['start', 'end', 'left', 'center', 'right'].map((value) => ({ label: value, value }))
+const contentAlignOptions = (['start', 'center', 'end'] as const).map((value) => ({ label: value, value }))
 const modeOptions = computed(() =>
   (['direct', 'popup'] as const).map((value) => ({
     label: { direct: '直接编辑', popup: '弹窗编辑' }[value],
@@ -34,7 +34,7 @@ const itemLayoutOptions = computed(() => [{ label: '继承表单', value: 'inher
   <mp-space direction="column" align="stretch" :size="16" data-config-comparison="form-layout">
     <mp-form layout="vertical" edit-mode="direct">
       <mp-form-item label="表单布局">
-        <mp-radio-group v-model="layout" aria-label="表单布局" :options="layoutOptions" variant="button" size="sm" />
+        <mp-radio-group v-model="layout" aria-label="表单布局" :options="layoutOptions" variant="enclosed" size="sm" />
       </mp-form-item>
       <mp-form-item label="备注单项布局">
         <mp-radio-group v-model="itemLayout" aria-label="备注单项布局" :options="itemLayoutOptions" size="sm" />
@@ -44,7 +44,7 @@ const itemLayoutOptions = computed(() => [{ label: '继承表单', value: 'inher
           v-model="mode"
           aria-label="编辑模式 edit-mode"
           :options="modeOptions"
-          variant="button"
+          variant="enclosed"
           size="sm"
         />
       </mp-form-item>
@@ -53,7 +53,7 @@ const itemLayoutOptions = computed(() => [{ label: '继承表单', value: 'inher
           v-model="contentAlign"
           aria-label="内容对齐 content-align"
           :options="contentAlignOptions"
-          variant="button"
+          variant="enclosed"
           size="sm"
         />
       </mp-form-item>
@@ -63,7 +63,7 @@ const itemLayoutOptions = computed(() => [{ label: '继承表单', value: 'inher
     </mp-form>
     <p>
       组合切换表单布局与 direct / popup 编辑方式，并独立开关 readPretty；通过 content-align
-      切换内容左、中、右对齐；备注还可单独设置布局。<br />{{ description[layout] }}<br />{{
+      切换内容起点、居中、终点对齐；备注还可单独设置布局。<br />{{ description[layout] }}<br />{{
         modeDescription[readPretty ? 'readPretty' : mode]
       }}
     </p>
@@ -74,7 +74,7 @@ const itemLayoutOptions = computed(() => [{ label: '继承表单', value: 'inher
       :content-align="contentAlign"
       :edit-mode="mode"
       :read-pretty="readPretty"
-      label-align="left"
+      label-align="start"
       label-col-flex="6rem"
     >
       <mp-form-item field="name" label="姓名" required>

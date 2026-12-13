@@ -41,15 +41,12 @@
       "type": "radio | button",
       "defaultValue": "radio",
       "kind": "enum",
-      "options": [
-        "radio",
-        "button"
-      ],
+      "options": ["radio", "capsule", "enclosed"],
       "initial": "radio"
     },
     {
       "name": "size",
-      "description": "仅调整按钮高度",
+      "description": "调整分段尺寸",
       "type": "ComponentSize",
       "defaultValue": "undefined",
       "kind": "enum",

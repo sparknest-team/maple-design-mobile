@@ -83,7 +83,7 @@ onBeforeUnmount(() => pending.value?.finish(false, true))
         v-model="scenario"
         aria-label="Asynchronous save"
         :options="scenarios"
-        variant="button"
+        variant="enclosed"
         size="sm"
       />
     </mp-form-item>

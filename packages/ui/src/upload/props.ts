@@ -1,5 +1,6 @@
 import type { PropType } from 'vue'
 import { fieldPresentationProps } from '../_components/field-presentation/props'
+import { semanticStatuses, type SemanticStatus } from '../utils/constants'
 import { emptyValueProp } from '../utils/empty-value'
 import type {
   UploadBeforeRead,
@@ -35,6 +36,10 @@ export const uploadProps = {
   draggable: Boolean,
   disabled: { type: Boolean, default: undefined },
   readonly: { type: Boolean, default: undefined },
+  status: {
+    type: String as PropType<SemanticStatus>,
+    validator: (value: SemanticStatus) => semanticStatuses.includes(value),
+  },
   elevation: { type: [Boolean, Number], default: false },
   ripple: { type: Boolean, default: true },
   requestChoose: Function as PropType<import('./interfaces').UploadRequestChoose>,

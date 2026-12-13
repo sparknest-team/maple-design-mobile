@@ -226,7 +226,6 @@ InputPassword 透传 Input 的全部属性、事件和插槽。`open` 仅控制�
 | `size`            | `xs`、`sm`、`md`、`lg` 或 `xl`                             | `ComponentSize`<br>`'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` |    `md`     |
 | `variant`         | `filled`、`outline` 或 `standard`                          | `string`                                   |  `outline`  |
 | `hint`            | 是否将 placeholder 用作浮动提示文字                        | `boolean`                                  |   `false`    |
-| `line`            | 是否显示边框或底线                                         | `boolean`                                  |   `true`    |
 | `max-length`      | 有限非负长度或 `{ length, errorOnly? }`；0 不限；非法值提示并回退不限 | `number \| object`                         |     `0`     |
 | `show-word-limit` | 是否显示字数统计                                           | `boolean`                                  |   `false`   |
 | `word-length`     | 自定义字数计算方法                                         | `function`                                 |     `-`     |
@@ -234,14 +233,12 @@ InputPassword 透传 Input 的全部属性、事件和插槽。`open` 仅控制�
 | `readonly`        | 是否只读                                                   | `boolean`                                  |   `false`   |
 | `disabled`        | 是否禁用                                                   | `boolean`                                  |   `false`   |
 | `error`           | 是否显示错误状态                                           | `boolean`                                  |   `false`   |
+| `status` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | `undefined` |
 | `clearable`       | 是否可清除；有值且可编辑时清除图标常驻显示                 | `boolean`                                  |   `false`   |
 | empty-value       | 清空输出；省略时清空返回空字符串，不影响手动删除           | `string \| null \| (() => string \| null)` | `undefined` |
 | `autofocus`       | 是否自动聚焦                                               | `boolean`                                  |   `false`   |
 | `enterkeyhint`    | 移动端回车键提示                                           | `string`                                   |     `-`     |
 | `aria-label`      | 输入框无障碍标签                                           | `string`                                   |     `-`     |
-| `text-color`      | 文字颜色                                                   | `string`                                   |     `-`     |
-| `focus-color`     | 聚焦颜色                                                   | `string`                                   |     `-`     |
-| `blur-color`      | 失焦颜色                                                   | `string`                                   |     `-`     |
 | `edit-mode` | 编辑模式；继承 FormItem/Form | `direct / popup` | `undefined` |
 | `read-pretty` | 纯阅读展示；继承 FormItem/Form | `boolean` | `undefined` |
 | `open` | 延迟编辑层的受控打开状态 | `boolean` | `undefined` |

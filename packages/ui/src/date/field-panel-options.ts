@@ -4,12 +4,9 @@ import { datePresentationOptions } from './presentation-options'
 
 const fieldOnly = new Set([
   'hint',
-  'line',
   'variant',
   'size',
-  'textColor',
-  'focusColor',
-  'blurColor',
+  'status',
   'placeholder',
   'separator',
   'clearable',

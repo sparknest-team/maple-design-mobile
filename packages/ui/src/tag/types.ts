@@ -1,3 +1,5 @@
+import type { SurfaceVariant } from '../utils/surface-variants'
+
 export const TAG_COLORS = [
   'red',
   'orangered',
@@ -16,7 +18,7 @@ export const TAG_COLORS = [
 
 export type TagColor = (typeof TAG_COLORS)[number]
 
-export type TagVariant = 'default' | 'outline'
+export type TagVariant = SurfaceVariant
 
 export interface TagSlots {
   default?: () => import('vue').VNodeChild

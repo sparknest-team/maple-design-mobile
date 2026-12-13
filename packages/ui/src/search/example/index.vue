@@ -1,6 +1,8 @@
 <script setup>
 import { AppType, onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish as english } from '@maple-design/cli-vue/demo-language'
+import OrganizedAppearanceLab from './demos/appearance-lab.vue'
+import OrganizedAppearanceLabEnglish from './demos/appearance-lab.en-US.vue'
 import ActionDemo from './demos/action.vue'
 import BasicDemo from './demos/basic.vue'
 import EnActionDemo from './demos/en-US/action.vue'
@@ -41,6 +43,13 @@ onThemeChange()
     <span lang="zh-CN">外观与状态</span>
     <span lang="en-US">Appearance and states</span>
   </h2>
+
+  <section data-demo="appearance-lab">
+    <h3 class="mobile-demo-case-heading">
+      <span lang="zh-CN">外观配置对比</span><span lang="en-US">Appearance configuration comparison</span>
+    </h3>
+    <component :is="english ? OrganizedAppearanceLabEnglish : OrganizedAppearanceLab" />
+  </section>
 
   <section data-demo="shape">
     <app-type>{{ english ? 'Search Shape' : '搜索框形状' }}</app-type>

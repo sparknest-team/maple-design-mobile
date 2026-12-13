@@ -81,19 +81,9 @@ export const props = {
   /** 错误状态；undefined 继承 Form，显式 false 覆盖。 */
   error: { type: Boolean, default: undefined },
   readonly: { type: Boolean, default: undefined },
-  ...pickProps(fieldDecoratorProps, [
-    'size',
-    'variant',
-    'line',
-    'hint',
-    'textColor',
-    'focusColor',
-    'blurColor',
-    'disabled',
-    'clearable',
-  ]),
+  ...pickProps(fieldDecoratorProps, ['size', 'status', 'variant', 'hint', 'disabled', 'clearable']),
   disabled: { type: Boolean, default: undefined },
-  variant: { ...fieldDecoratorProps.variant, default: 'outline' },
+  variant: { ...fieldDecoratorProps.variant, default: undefined },
   /** 字符串用于两端；数组分别指定起止占位符，缺项为空。 */
   placeholder: [String, Array] as PropType<string | string[]>,
 }

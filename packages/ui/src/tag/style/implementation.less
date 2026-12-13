@@ -19,8 +19,12 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 
-  &--round {
-    border-radius: var(~'--mp-tag-round-radius');
+  &--shape-rounded {
+    border-radius: var(--mp-sys-radius-sm);
+  }
+
+  &--shape-pill {
+    border-radius: var(--mp-sys-radius-pill);
   }
 
   &--checkable {
@@ -37,7 +41,9 @@
     border-color: var(~'--mp-tag-default-border-color');
   }
 
-  &--status-default&--checkable&--checked:not(.mp-tag--loading):not(.mp-tag--variant-outline):hover {
+  &--status-default&--checkable&--checked:not(.mp-tag--loading):not(.mp-tag--variant-outline):not(
+      .mp-tag--variant-text
+    ):hover {
     background-color: var(~'--mp-tag-default-bg-hover');
     border-color: var(~'--mp-tag-default-border-color-hover');
   }
@@ -95,16 +101,27 @@
   }
 
   each(@colors, {
-    &&--checked&--variant-default&--@{value} {
+    &&--checked&--variant-tonal&--@{value} {
       color: var(~'--mp-tag-@{value}-text-color');
       background-color: var(~'--mp-tag-@{value}-bg');
       border: var(~'--mp-tag-border-width') var(~'--mp-tag-border-type') var(~'--mp-tag-@{value}-border-color');
-
     }
 
-    &&--checkable&--checked&--variant-default&--@{value}:not(.mp-tag--loading):hover {
+    &&--checkable&--checked&--variant-tonal&--@{value}:not(.mp-tag--loading):hover {
       background-color: var(~'--mp-tag-@{value}-bg-hover');
       border-color: var(~'--mp-tag-@{value}-border-color-hover');
+    }
+
+    &&--checked&--variant-default&--@{value} {
+      color: var(--mp-sys-color-content-on-dark);
+      background-color: var(~'--mp-tag-@{value}-text-color');
+      border-color: transparent;
+    }
+
+    &&--checked&--variant-standard&--@{value} {
+      color: var(~'--mp-tag-@{value}-text-color');
+      background-color: var(~'--mp-tag-@{value}-bg');
+      border-color: color-mix(in srgb, var(~'--mp-tag-@{value}-text-color') 35%, transparent);
     }
 
     &&--checked&--variant-outline&--@{value} {
@@ -113,10 +130,22 @@
       border-color: var(~'--mp-tag-@{value}-text-color');
     }
 
-    &&--checked&--@{value} &__icon,
-    &&--checked&--@{value} &__close-btn,
-    &&--checked&--@{value} &__loading-icon {
+    &&--checked&--variant-text&--@{value} {
+      color: var(~'--mp-tag-@{value}-text-color');
+      background-color: transparent;
+      border-color: transparent;
+    }
+
+    &&--checked:not(&--variant-default)&--@{value} &__icon,
+    &&--checked:not(&--variant-default)&--@{value} &__close-btn,
+    &&--checked:not(&--variant-default)&--@{value} &__loading-icon {
       color: var(~'--mp-tag-@{value}-icon-color');
+    }
+
+    &&--checked&--variant-default&--@{value} &__icon,
+    &&--checked&--variant-default&--@{value} &__close-btn,
+    &&--checked&--variant-default&--@{value} &__loading-icon {
+      color: inherit;
     }
   });
 
@@ -141,21 +170,73 @@
     font-size: var(~'--mp-tag-close-font-size');
   }
 
-  // === variant=default × status: filled ===
-  .tagFilledStatus(@status, @colorVar) {
+  // === variant=default × status: solid filled ===
+  &--checked&--variant-default&--status-default {
+    color: var(~'--mp-tag-variant-default-default-text-color');
+    background-color: var(~'--mp-tag-variant-default-default-bg-color');
+    border-color: transparent;
+
+    .mp-tag__icon,
+    .mp-tag__close-btn,
+    .mp-tag__loading-icon {
+      color: inherit;
+    }
+  }
+  .tagFilledStatus(@status) {
     &--checked&--variant-default&--status-@{status} {
       color: var(~'--mp-tag-status-@{status}-text-color');
       background-color: var(~'--mp-tag-status-@{status}-bg-color');
       border-color: transparent;
+
+      .mp-tag__icon,
+      .mp-tag__close-btn,
+      .mp-tag__loading-icon {
+        color: inherit;
+      }
     }
   }
-  .tagFilledStatus(primary, primary);
-  .tagFilledStatus(secondary, gray);
-  .tagFilledStatus(tertiary, gray);
-  .tagFilledStatus(info, blue);
-  .tagFilledStatus(success, green);
-  .tagFilledStatus(warning, orange);
-  .tagFilledStatus(danger, red);
+  .tagFilledStatus(primary);
+  .tagFilledStatus(secondary);
+  .tagFilledStatus(tertiary);
+  .tagFilledStatus(info);
+  .tagFilledStatus(success);
+  .tagFilledStatus(warning);
+  .tagFilledStatus(danger);
+
+  // === variant=tonal × status: soft translucent ===
+  .tagTonalStatus(@status) {
+    &--checked&--variant-tonal&--status-@{status} {
+      color: var(~'--mp-tag-variant-tonal-status-@{status}-text-color');
+      background-color: var(~'--mp-tag-variant-tonal-status-@{status}-bg-color');
+      border-color: transparent;
+    }
+  }
+  .tagTonalStatus(primary);
+  .tagTonalStatus(secondary);
+  .tagTonalStatus(tertiary);
+  .tagTonalStatus(info);
+  .tagTonalStatus(success);
+  .tagTonalStatus(warning);
+  .tagTonalStatus(danger);
+
+  // === variant=standard × status: tinted + border ===
+  &--checked&--variant-standard&--status-default {
+    color: var(--mp-tag-default-text-color);
+    .standard-surface(neutral);
+  }
+  .tagStandardStatus(@status, @palette) {
+    &--checked&--variant-standard&--status-@{status} {
+      color: var(~'--mp-tag-variant-tonal-status-@{status}-text-color');
+      .standard-surface(@palette);
+    }
+  }
+  .tagStandardStatus(primary, primary);
+  .tagStandardStatus(secondary, neutral);
+  .tagStandardStatus(tertiary, neutral);
+  .tagStandardStatus(info, info);
+  .tagStandardStatus(success, success);
+  .tagStandardStatus(warning, warning);
+  .tagStandardStatus(danger, danger);
 
   // === variant=outline ===
   &--variant-outline {
@@ -164,7 +245,7 @@
     border: var(~'--mp-tag-border-width') var(~'--mp-tag-border-type')
       var(~'--mp-tag-variant-outline-default-border-color');
   }
-  .tagOutlineStatus(@status, @colorVar) {
+  .tagOutlineStatus(@status) {
     &--checked&--variant-outline&--status-@{status} {
       color: var(~'--mp-tag-variant-outline-status-@{status}-color');
       background-color: transparent;
@@ -172,13 +253,34 @@
         var(~'--mp-tag-variant-outline-status-@{status}-color');
     }
   }
-  .tagOutlineStatus(primary, primary);
-  .tagOutlineStatus(secondary, gray);
-  .tagOutlineStatus(tertiary, gray);
-  .tagOutlineStatus(info, blue);
-  .tagOutlineStatus(success, green);
-  .tagOutlineStatus(warning, orange);
-  .tagOutlineStatus(danger, red);
+  .tagOutlineStatus(primary);
+  .tagOutlineStatus(secondary);
+  .tagOutlineStatus(tertiary);
+  .tagOutlineStatus(info);
+  .tagOutlineStatus(success);
+  .tagOutlineStatus(warning);
+  .tagOutlineStatus(danger);
+
+  // === variant=text ===
+  &--variant-text {
+    background-color: transparent;
+    color: var(~'--mp-tag-variant-outline-default-color');
+    border-color: transparent;
+  }
+  .tagTextStatus(@status) {
+    &--checked&--variant-text&--status-@{status} {
+      color: var(~'--mp-tag-variant-outline-status-@{status}-color');
+      background-color: transparent;
+      border-color: transparent;
+    }
+  }
+  .tagTextStatus(primary);
+  .tagTextStatus(secondary);
+  .tagTextStatus(tertiary);
+  .tagTextStatus(info);
+  .tagTextStatus(success);
+  .tagTextStatus(warning);
+  .tagTextStatus(danger);
 }
 
 .mp-tag:dir(rtl) {

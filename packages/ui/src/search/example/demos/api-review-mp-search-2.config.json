@@ -167,15 +167,16 @@
     },
     {
       "name": "shape",
-      "description": "内层搜索框形状，可选 round square",
-      "type": "'square' | 'round'",
-      "defaultValue": "'round'",
+      "description": "内层搜索框形状：default 跟随主题圆角，rounded 为圆角矩形，pill 为胶囊形",
+      "type": "'default' | 'rounded' | 'pill'",
+      "defaultValue": "'default'",
       "kind": "enum",
       "options": [
-        "square",
-        "round"
+        "default",
+        "rounded",
+        "pill"
       ],
-      "initial": "round"
+      "initial": "default"
     },
     {
       "name": "background",

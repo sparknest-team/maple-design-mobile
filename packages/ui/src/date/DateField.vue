@@ -169,12 +169,9 @@ const controlProps = computed<DateFieldControlProps>(() => {
     readonly: form.readonly.value,
     error: form.error.value,
     size: form.size.value,
+    status: form.status.value,
     hint: form.hint.value,
-    variant: options.variant,
-    line: options.line,
-    textColor: options.textColor,
-    focusColor: options.focusColor,
-    blurColor: options.blurColor,
+    variant: form.variant.value,
     clearable: options.clearable && !form.readonly.value && !disabledParts.value.some(Boolean),
   }
 })

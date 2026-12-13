@@ -38,9 +38,18 @@ describe('test tag component props', () => {
     wrapper.unmount()
   })
 
-  test('tag round', () => {
-    const wrapper = mount(VarTag, { props: { round: true } })
-    expect(wrapper.find('.mp-tag--round').exists()).toBe(true)
+  test('tag shape', async () => {
+    const wrapper = mount(VarTag, { props: { shape: 'pill' } })
+    expect(wrapper.find('.mp-tag--shape-pill').exists()).toBe(true)
+    await wrapper.setProps({ shape: 'rounded' })
+    expect(wrapper.find('.mp-tag--shape-rounded').exists()).toBe(true)
+    await wrapper.setProps({ shape: 'default' })
+    expect(
+      wrapper
+        .find('.mp-tag')
+        .classes()
+        .some((c) => c.includes('--shape-')),
+    ).toBe(false)
     wrapper.unmount()
   })
 

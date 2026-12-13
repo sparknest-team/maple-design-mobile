@@ -532,23 +532,18 @@ describe('aligned autocomplete boundaries', () => {
         .exists(),
     ).toBe(true)
   })
-  test('forwards hint, border, keyboard and color settings', () => {
+  test('forwards hint, keyboard and status settings', () => {
     const wrapper = mountAutoComplete({
       props: {
         hint: true,
-        line: false,
+        status: 'primary',
         placeholder: 'Device',
         enterkeyhint: 'search',
-        textColor: 'red',
-        focusColor: 'blue',
-        blurColor: 'green',
       },
     })
     expect(wrapper.get('input').attributes('enterkeyhint')).toBe('search')
     expect(wrapper.html()).toContain('Device')
-    expect(wrapper.html()).toContain('red')
-    expect(wrapper.html()).toContain('blue')
-    expect(wrapper.html()).toContain('green')
+    expect(wrapper.find('.mp-field-decorator--status-primary').exists()).toBe(true)
   })
   test('SSR uses deterministic per-app IDs', async () => {
     const render = () =>

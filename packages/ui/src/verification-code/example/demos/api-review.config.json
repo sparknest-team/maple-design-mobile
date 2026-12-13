@@ -3,7 +3,7 @@
     {
       "name": "model-value",
       "description": "受控整码",
-      "type": "string",
+      "type": "string | null",
       "defaultValue": "undefined",
       "kind": "string"
     },
@@ -61,6 +61,45 @@
         "standard"
       ],
       "initial": "filled"
+    },
+    {
+      "name": "disabled",
+      "description": "禁用状态；显式值优先于继承的 Form / Group 状态",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "readonly",
+      "description": "只读状态；显式值优先于继承的 Form / Group 状态",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "error",
+      "description": "错误状态；显式值优先于继承的 Form / Group 状态",
+      "type": "boolean",
+      "defaultValue": "undefined",
+      "kind": "boolean"
+    },
+    {
+      "name": "status",
+      "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "default",
+        "primary",
+        "secondary",
+        "tertiary",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "initial": "default"
     },
     {
       "name": "masked",
@@ -122,14 +161,14 @@
       "description": "逐字符格式化，false 拒绝，true/undefined 保持；返回字符串取首个合法码点",
       "type": "(character, index, value) => string / boolean",
       "defaultValue": "undefined",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "separator",
       "description": "非最后格后面的分隔内容",
       "type": "(index, character) => VNodeChild",
       "defaultValue": "undefined",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "aria-label",
@@ -139,10 +178,38 @@
       "kind": "string"
     },
     {
+      "name": "empty-value",
+      "description": "展示层清空输出，默认空字符串，可显式配置 null",
+      "type": "string | null | (() => string | null)",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "clearable",
+      "description": "延迟编辑层清空操作，不改变每格输入",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "empty-values",
+      "description": "空值识别策略，字段优先于 FormItem 和 Form。[空值规则](/zh-CN/guide/empty-values/)",
+      "type": "readonly unknown[]",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "empty-text",
+      "description": "阅读空文案，显式空字符串有效",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
       "name": "edit-mode",
+      "description": "编辑模式，继承 FormItem 和 Form",
       "type": "'direct' | 'popup'",
       "defaultValue": "undefined",
-      "description": "字段编辑方式，字段 > FormItem > Form 继承；默认 direct。",
       "kind": "enum",
       "options": [
         "direct",
@@ -152,84 +219,39 @@
     },
     {
       "name": "read-pretty",
+      "description": "独立阅读状态，显式 false 覆盖父级",
       "type": "boolean",
       "defaultValue": "undefined",
-      "description": "纯阅读展示；字段 > FormItem > Form 继承，显式 false 覆盖父级。",
       "kind": "boolean"
     },
     {
       "name": "before-commit",
-      "type": "BeforeFieldCommit",
+      "description": "延迟编辑保存前守卫；返回布尔值、Promise 或通过 done 完成",
+      "type": "(payload: { value: unknown; previousValue: unknown }, done: (allow?: boolean) => void, context: { signal: AbortSignal; event?: Event }) => void | boolean | Promise<void | boolean>",
       "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "open",
+      "description": "受控编辑层开关，不是内部原生输入焦点",
       "type": "boolean",
       "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
       "kind": "boolean"
     },
     {
       "name": "default-open",
+      "description": "非受控编辑层初始开关",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "源码公开属性 / Public source prop",
       "kind": "boolean"
     },
     {
       "name": "popup-container",
+      "description": "编辑层挂载容器",
       "type": "string | HTMLElement | false",
       "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
       "kind": "json",
       "initial": "\"body\""
-    },
-    {
-      "name": "disabled",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "description": "禁用，继承表单",
-      "kind": "boolean"
-    },
-    {
-      "name": "readonly",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "description": "只读，继承表单",
-      "kind": "boolean"
-    },
-    {
-      "name": "error",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "description": "错误，继承表单",
-      "kind": "boolean"
-    },
-    {
-      "name": "text-color",
-      "type": "string",
-      "defaultValue": "undefined",
-      "description": "实例文字颜色",
-      "kind": "string",
-      "initial": "#5268cc"
-    },
-    {
-      "name": "focus-color",
-      "type": "string",
-      "defaultValue": "undefined",
-      "description": "实例聚焦颜色",
-      "kind": "string",
-      "initial": "#5268cc"
-    },
-    {
-      "name": "blur-color",
-      "type": "string",
-      "defaultValue": "undefined",
-      "description": "实例失焦颜色",
-      "kind": "string",
-      "initial": "#5268cc"
     }
   ],
   "events": [
@@ -237,11 +259,10 @@
     "update:modelValue",
     "change",
     "finish",
+    "update:open",
+    "open-change",
     "paste",
-    "focus",
-    "blur",
-    "click",
-    "update:open"
+    "click"
   ],
   "scenarios": [
     {
@@ -266,6 +287,16 @@
       ]
     },
     {
+      "name": "empty-value",
+      "kind": "prop",
+      "demos": []
+    },
+    {
+      "name": "empty-values",
+      "kind": "prop",
+      "demos": []
+    },
+    {
       "name": "before-commit",
       "kind": "prop",
       "demos": []
@@ -276,13 +307,22 @@
       "demos": [
         "formatting.vue"
       ]
+    },
+    {
+      "name": "read",
+      "kind": "slot",
+      "demos": [
+        "state-lab.vue",
+        "states.vue"
+      ]
     }
   ],
   "slotNames": [
-    "separator"
+    "separator",
+    "read"
   ],
   "slotDefaults": {
-    "separator": false
-  },
-  "methodNames": []
+    "separator": false,
+    "read": false
+  }
 }

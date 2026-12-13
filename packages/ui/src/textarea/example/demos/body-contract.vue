@@ -21,7 +21,7 @@ const record = (name: string) => {
       @update:model-value="record('update:modelValue')"
       @change="record('change')"
     />
-    <mp-textarea :line="false" placeholder="无边框输入" focus-color="#137547" :rows="2" />
+    <mp-textarea variant="filled" placeholder="填充样式输入" :rows="2" />
     <p>Enter 保持换行；失焦提交 change；清空完整通知一次。</p>
     <output>{{ events.join(' → ') || '等待操作' }}</output>
   </div>

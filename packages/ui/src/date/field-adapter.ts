@@ -48,7 +48,6 @@ export function dateFieldAdapter(range: boolean, renderer?: Component): FieldPre
               open,
               disabled,
               readonly,
-              line: false,
               clearable: false,
               disabledParts: [0, 1].map((index) =>
                 Boolean(disabled || (Array.isArray(props.disabled) && props.disabled[index])),

@@ -2,8 +2,8 @@ import type { CSSProperties, PropType } from 'vue'
 import type { ColProps } from '../col/props'
 
 export type FormLayout = 'horizontal' | 'vertical' | 'inline'
-export type FormLabelAlign = 'start' | 'end' | 'left' | 'right'
-export type FormContentAlign = 'start' | 'end' | 'left' | 'center' | 'right'
+export type FormLabelAlign = 'start' | 'end'
+export type FormContentAlign = 'start' | 'center' | 'end'
 export type FormColProps = ColProps
 export type FormLabelFlex = number | string
 

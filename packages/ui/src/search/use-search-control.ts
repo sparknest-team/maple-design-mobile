@@ -46,7 +46,7 @@ export function useSearchControl(
   const historyPopupClosing = ref(false)
   let disposed = false
   let inactive = false
-  const { mergedDisabled, mergedReadonly, mergedSize, eventHandlers } = useInputForm(props)
+  const { mergedDisabled, mergedReadonly, mergedSize, mergedStatus, eventHandlers } = useInputForm(props)
   onActivated(() => {
     inactive = false
   })
@@ -289,6 +289,7 @@ export function useSearchControl(
     mergedDisabled,
     mergedReadonly,
     mergedSize,
+    mergedStatus,
     effectiveShowAction,
     effectiveActionType,
     effectiveActionText,

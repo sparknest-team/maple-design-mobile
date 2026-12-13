@@ -9,7 +9,7 @@
     },
     {
       "name": "disabled",
-      "description": "禁用状态",
+      "description": "是否禁用波纹装饰",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
@@ -18,6 +18,5 @@
   "events": [],
   "scenarios": [],
   "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": []
+  "slotDefaults": {}
 }

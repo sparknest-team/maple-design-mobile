@@ -1,6 +1,20 @@
 {
   "fields": [
     {
+      "name": "hovering",
+      "description": "悬停装饰状态",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "focusing",
+      "description": "焦点装饰状态",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
       "name": "device",
       "type": "string",
       "initial": "all",
@@ -41,6 +55,5 @@
   "events": [],
   "scenarios": [],
   "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": []
+  "slotDefaults": {}
 }

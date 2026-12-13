@@ -80,6 +80,7 @@ The vertical threshold accounts for vertical scaling independently of horizontal
 ```
 
 Maple field editors allow dragging blank header areas to cancel drafts by default; pending asynchronous confirmation disables gestures. ActionSheet can explicitly set swipe-to-close/swipe-threshold; default titles are marked, while custom title slots must mark their own drag area.
+
 ## Asynchronous close interception
 
 Reasons: `overlay`, `escape`, `route`, `swipe`, `close`, `api`, `model`. The default slot provides `{ close, pending }`; `close` buttons should call `close('close', event)`. Instance `close()` uses `api`; `requestClose(reason, event)` specifies a reason and returns `Promise<boolean>`. External `open`=`false` uses `model`; rejection emits `update:open(true)`, which controlled parents should accept. Only enabled `close` entries request closing.

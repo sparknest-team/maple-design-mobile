@@ -19,7 +19,7 @@ const trigger = ref('click')
           { label: 'hover', value: 'hover' },
           { label: 'contextMenu', value: 'contextMenu' },
         ]"
-        variant="button"
+        variant="enclosed"
         size="sm"
       />
     </mp-form-item>

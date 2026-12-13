@@ -23,6 +23,7 @@ export function useButton(props: Readonly<ButtonProps>, emit: { (event: 'click',
   const states = computed(() => ({
     status: props.status ?? group?.status.value ?? 'default',
     variant: props.variant ?? group?.variant.value ?? 'outline',
+    shape: props.shape ?? group?.shape.value ?? 'default',
     size: props.size ?? group?.size.value ?? defaultSize.value,
     color: props.color ?? group?.color.value,
     textColor: props.textColor ?? group?.textColor.value,

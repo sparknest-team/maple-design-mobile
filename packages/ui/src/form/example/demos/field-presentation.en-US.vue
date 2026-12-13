@@ -36,12 +36,12 @@ const presentationHint = computed(() =>
         v-model="editMode"
         aria-label="Form Presentation"
         :options="modeOptions"
-        variant="button"
+        variant="enclosed"
         size="sm"
       />
     </mp-form-item>
     <mp-form-item layout="vertical" size="sm" label="layout">
-      <mp-radio-group v-model="layout" aria-label="layout" :options="layoutOptions" variant="button" size="sm" />
+      <mp-radio-group v-model="layout" aria-label="layout" :options="layoutOptions" variant="enclosed" size="sm" />
     </mp-form-item>
     <mp-space wrap>
       <mp-checkbox v-model="readPretty">Reading readPretty</mp-checkbox>

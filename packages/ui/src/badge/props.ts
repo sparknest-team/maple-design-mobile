@@ -6,7 +6,7 @@ import type { ComponentSize, SemanticStatus } from '../utils/constants'
 export const badgeModes = ['floating', 'inline'] as const
 export const badgePositions = ['top-right', 'top-left', 'bottom-right', 'bottom-left', 'left', 'right'] as const
 export const badgeInlinePositions = ['start', 'end'] as const
-export const badgeVariants = ['default', 'outline'] as const
+export const badgeVariants = ['default', 'outline', 'tonal'] as const
 
 export type BadgeMode = (typeof badgeModes)[number]
 export type BadgePosition = (typeof badgePositions)[number]

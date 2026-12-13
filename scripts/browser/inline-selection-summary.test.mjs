@@ -4,16 +4,7 @@ import { test } from 'node:test'
 import { chromium } from 'playwright'
 
 const output = new URL('../../artifacts/inline-selection-summary/', import.meta.url).pathname
-const themes = [
-  'lightTheme',
-  'darkTheme',
-  'mapleLightTheme',
-  'mapleDarkTheme',
-  'alpsLightTheme',
-  'alpsDarkTheme',
-  'fireflyLightTheme',
-  'fireflyDarkTheme',
-]
+const themes = ['lightTheme', 'darkTheme', 'fireflyLightTheme', 'fireflyDarkTheme']
 test('inline menus do not repeat selection management; popup drafts retain it in every theme', async () => {
   const browser = await chromium.launch()
   await mkdir(output, { recursive: true })

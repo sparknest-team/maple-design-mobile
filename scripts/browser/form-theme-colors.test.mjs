@@ -4,16 +4,7 @@ import { test } from 'node:test'
 import { chromium } from 'playwright'
 
 const output = new URL('../../artifacts/form-theme-colors/', import.meta.url).pathname
-const themes = [
-  'lightTheme',
-  'darkTheme',
-  'mapleLightTheme',
-  'mapleDarkTheme',
-  'alpsLightTheme',
-  'alpsDarkTheme',
-  'fireflyLightTheme',
-  'fireflyDarkTheme',
-]
+const themes = ['lightTheme', 'darkTheme', 'fireflyLightTheme', 'fireflyDarkTheme']
 async function colors(locator) {
   return locator.evaluate((el) => {
     const rgba = (text) => {

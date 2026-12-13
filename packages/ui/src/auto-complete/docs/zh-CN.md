@@ -164,13 +164,10 @@ import type { AutoCompleteTriggerOptions } from '@maple-design/ui-vue'
 | `disabled`           | 禁用；未设置时继承，显式 false 覆盖                 | `boolean`                                                                                | `undefined`                  |
 | `readonly`           | 只读，可聚焦复制，不展开候选                        | `boolean`                                                                                | `undefined`                  |
 | `error`              | 错误状态；未设置时继承 FormItem                     | `boolean`                                                                                | `undefined`                  |
+| `status` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | `undefined` |
 | `clearable`          | 允许清除可编辑的非空值                              | `boolean`                                                                                | `false`                      |
 | `placeholder`        | 占位文字或浮动提示内容                              | `string`                                                                                 | `—`                          |
 | `hint`               | 启用 Input 的浮动提示                               | `boolean`                                                                                | `undefined`                  |
-| `line`               | 显示边框或底线                                      | `boolean`                                                                                | `true`                       |
-| `text-color`         | 实例文字颜色                                        | `string`                                                                                 | `—`                          |
-| `focus-color`        | 实例聚焦颜色                                        | `string`                                                                                 | `—`                          |
-| `blur-color`         | 实例失焦提示颜色                                    | `string`                                                                                 | `—`                          |
 | `enterkeyhint`       | 移动虚拟键盘回车提示                                | `InputHTMLAttributes['enterKeyHint']`                                                    | `—`                          |
 | `aria-label`         | 输入框可访问名称                                    | `string`                                                                                 | `—`                          |
 | `max-length`         | 有限非负长度或 `{ length, errorOnly? }`；0 不限；非法值提示并回退不限 | `number \| { length: number; errorOnly?: boolean }`                                      | `0`                          |

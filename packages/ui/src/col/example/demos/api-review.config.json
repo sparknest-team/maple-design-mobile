@@ -2,21 +2,21 @@
   "fields": [
     {
       "name": "span",
-      "description": "占用栏数；0 隐藏",
+      "description": "占用栏数；0–24 整数，0 隐藏",
       "type": "number",
       "defaultValue": "24",
       "kind": "number"
     },
     {
       "name": "offset",
-      "description": "左侧偏移，0 可恢复",
+      "description": "逻辑行内起点偏移；0–24 整数，0 可恢复",
       "type": "number",
       "defaultValue": "undefined",
       "kind": "number"
     },
     {
       "name": "order",
-      "description": "排序，0 可恢复",
+      "description": "排序；有限整数，可为负数，0 可恢复",
       "type": "number",
       "defaultValue": "undefined",
       "kind": "number"
@@ -26,48 +26,42 @@
       "description": "响应式栏数或包含 span、offset、order 的对象",
       "type": "number / ColSizeDescriptor",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "sm",
       "description": "响应式栏数或包含 span、offset、order 的对象",
       "type": "number / ColSizeDescriptor",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "md",
       "description": "响应式栏数或包含 span、offset、order 的对象",
       "type": "number / ColSizeDescriptor",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "lg",
       "description": "响应式栏数或包含 span、offset、order 的对象",
       "type": "number / ColSizeDescriptor",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "xl",
       "description": "响应式栏数或包含 span、offset、order 的对象",
       "type": "number / ColSizeDescriptor",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "xxl",
       "description": "响应式栏数或包含 span、offset、order 的对象",
       "type": "number / ColSizeDescriptor",
       "defaultValue": "undefined",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "flex",
@@ -124,6 +118,5 @@
     }
   ],
   "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": []
+  "slotDefaults": {}
 }

@@ -11,7 +11,7 @@ test('close control follows the nearest locale and still closes once', async () 
       h(
         Provider,
         { messages: { 'zh-CN': { 'common.close': english.value ? 'Dismiss notice' : '关闭通知' } } },
-        { default: () => h(NoticeBar, { mode: 'closeable' }) },
+        { default: () => h(NoticeBar, { closable: true }) },
       ),
   })
   try {

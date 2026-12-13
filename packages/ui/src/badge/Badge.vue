@@ -63,6 +63,9 @@ const contentStyle = computed<CSSProperties>(() => {
     if (props.variant === 'outline') {
       style.borderColor = props.color
       style.color = props.color
+    } else if (props.variant === 'tonal') {
+      style.backgroundColor = `color-mix(in srgb, ${props.color} 15%, transparent)`
+      style.color = props.color
     } else {
       style.backgroundColor = props.color
     }

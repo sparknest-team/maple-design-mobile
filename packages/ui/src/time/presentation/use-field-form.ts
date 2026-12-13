@@ -1,17 +1,24 @@
-import { computed } from 'vue'
+import { computed, inject } from 'vue'
 import { useFormItem } from '../../form/item-provide'
 import { useForm } from '../../form/provide'
+import { inputGroupKey } from '../../input/context'
 import type { TimeFieldProps } from '../field-state'
 
 export function useTimeFieldForm(options: () => TimeFieldProps) {
+  const group = inject(inputGroupKey, undefined)
   const { form } = useForm()
-  const item = useFormItem({ error: computed(() => options().error) })
+  const item = useFormItem({
+    status: computed(() => options().status ?? group?.status.value),
+    error: computed(() => options().error),
+  })
   return {
-    disabled: computed(() => Boolean(form?.disabled.value || options().disabled)),
-    readonly: computed(() => Boolean(form?.readonly.value || options().readonly)),
+    disabled: computed(() => Boolean(form?.disabled.value || group?.disabled.value || options().disabled)),
+    readonly: computed(() => Boolean(form?.readonly.value || group?.readonly.value || options().readonly)),
     error: item.mergedError,
-    size: computed(() => options().size),
-    hint: computed(() => !item.hasOuterLabel.value && options().hint),
+    size: computed(() => options().size ?? group?.size.value),
+    status: item.mergedStatus,
+    variant: computed(() => options().variant ?? group?.variant.value ?? 'outline'),
+    hint: computed(() => !item.hasOuterLabel.value && Boolean(options().hint ?? group?.hint.value)),
     feedback: item.feedback,
     events: item.eventHandlers,
   }

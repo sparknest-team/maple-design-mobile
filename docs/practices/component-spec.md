@@ -64,26 +64,26 @@ export default defineComponent({
 
 `createNamespace('button')` 返回：
 
-| 字段 | 值 / 行为 |
-| --- | --- |
-| `name` | `'MpButton'`（PascalCase，带 `Mp` 前缀，避免与 HTML 标签同名导致 `<component :is>` 自递归） |
-| `n()` | `'mp-button'` |
-| `n('item')` | `'mp-button__item'`（自动 `__` 前缀，BEM Element） |
-| `n('--ghost')` | `'mp-button--ghost'`（BEM Modifier，需显式带 `--`） |
-| `n('$--box')` | `'mp--box'`（`$` 替换为前缀，全局共享类） |
-| `classes(...)` | 由命名空间工具提供，组合类名；**注意 `[cond, truthy, falsy]` 不会自动 unwrap Vue Ref** |
+| 字段           | 值 / 行为                                                                                   |
+| -------------- | ------------------------------------------------------------------------------------------- |
+| `name`         | `'MpButton'`（PascalCase，带 `Mp` 前缀，避免与 HTML 标签同名导致 `<component :is>` 自递归） |
+| `n()`          | `'mp-button'`                                                                               |
+| `n('item')`    | `'mp-button__item'`（自动 `__` 前缀，BEM Element）                                          |
+| `n('--ghost')` | `'mp-button--ghost'`（BEM Modifier，需显式带 `--`）                                         |
+| `n('$--box')`  | `'mp--box'`（`$` 替换为前缀，全局共享类）                                                   |
+| `classes(...)` | 由命名空间工具提供，组合类名；**注意 `[cond, truthy, falsy]` 不会自动 unwrap Vue Ref**      |
 
 ### 3.2 命名空间与样式
 
-| 项目 | 规则 |
-| --- | --- |
-| 组件注册名 | `Mp<PascalName>`，由 install 时 `prefix + name` 拼接 |
-| CSS 类前缀 | `mp-` |
-| Block | `.mp-<component>` |
-| Element | `.mp-<component>__<el>`（`n('xxx')`） |
-| Modifier | `.mp-<component>--<mod>`（`n('--xxx')`） |
-| 全局共享类 | `n('$--box')` → `.mp--box`，定义在 `style/common.less` |
-| CSS 变量前缀 | **`--mp-<component>-...`**（强制 `mp-` 前缀） |
+| 项目         | 规则                                                   |
+| ------------ | ------------------------------------------------------ |
+| 组件注册名   | `Mp<PascalName>`，由 install 时 `prefix + name` 拼接   |
+| CSS 类前缀   | `mp-`                                                  |
+| Block        | `.mp-<component>`                                      |
+| Element      | `.mp-<component>__<el>`（`n('xxx')`）                  |
+| Modifier     | `.mp-<component>--<mod>`（`n('--xxx')`）               |
+| 全局共享类   | `n('$--box')` → `.mp--box`，定义在 `style/common.less` |
+| CSS 变量前缀 | **`--mp-<component>-...`**（强制 `mp-` 前缀）          |
 
 模板根元素 class 一律通过 `classes(n(), n('$--box'), [cond.value, n('--xxx')], …)` 组装，**禁止字符串拼接**。
 
@@ -104,9 +104,9 @@ class={classes(n(), [block.value, n('--block')])}
 `n()` 区分 element 和 modifier：
 
 ```ts
-n('item')      // 'mp-button__item'   ← 元素
-n('--block')   // 'mp-button--block'  ← 修饰符（必须以 `--` 开头）
-n('$--box')   // 'mp--box'            ← 全局共享类
+n('item') // 'mp-button__item'   ← 元素
+n('--block') // 'mp-button--block'  ← 修饰符（必须以 `--` 开头）
+n('$--box') // 'mp--box'            ← 全局共享类
 ```
 
 ### 3.3 文件命名
@@ -134,10 +134,10 @@ export const spaceProps = {
   block: { type: Boolean, default: false },
 }
 export type SpaceProps = ExtractPropTypes<typeof spaceProps>
-
 ```
 
 要求：
+
 - 每个 prop 上方写中文 JSDoc。
 - TypeScript 中的多词 prop 和事件键使用 camelCase；Vue 模板与文档 Props / Events 表中的属性名和事件名必须展示为 kebab-case（如 `maxLength` 对应 `max-length`，`update:modelValue` 对应 `update:model-value`）。命令式配置对象、类型字段和 JavaScript/TypeScript 示例仍使用 camelCase。
 - 普通通知事件不进入 props，统一在组件的 `emits` 中声明并通过 `emit` 触发，例如 `click`、`change`、`open`、`closed`、`update:modelValue`。
@@ -168,14 +168,7 @@ withInstall(Space)
 withPropsDefaultsSetter(Space, spaceProps)
 
 export type SpaceInstance = InstanceType<typeof Space>
-export type {
-  SpaceProps,
-  SpaceAlign,
-  SpaceDirection,
-  SpaceJustify,
-  SpaceInternalSize,
-  SpaceSize,
-} from './props'
+export type { SpaceProps, SpaceAlign, SpaceDirection, SpaceJustify, SpaceInternalSize, SpaceSize } from './props'
 
 export { spaceProps }
 export const _SpaceComponent = Space
@@ -183,6 +176,7 @@ export default Space
 ```
 
 必须导出：
+
 - `default Comp`（带 `withInstall` / `withPropsDefaultsSetter`）
 - `CompInstance`（实例类型）
 - `CompProps` / 各联合类型（如 `CompSize`、`CompVariant`）
@@ -225,7 +219,7 @@ export default Space
 - **所有 CSS 自定义属性必须以 `--mp-` 开头**，例如 `--mp-button-padding`、`--mp-space-size-md-row-gap`。
 - 全局工具类放在 `style/common.less`（`mp--box` / `mp--flex` / `mp--lock` 等），不要在组件样式中再定义。
 - 主样式**只读 CSS 变量，不写常量值**；颜色 / 间距常量必须落到 `:root` 或 `themes/` 主题文件。
-- 主题入口为 Themes.default 和 Themes.maple，各有 light / dark。默认暗色组件覆盖放在 src/themes/dark/<component>.ts；品牌色板放在 src/themes/maple-light/index.ts 与 src/themes/maple-dark/index.ts。组件变量以 --mp-<component>- 开头。Switch 的 tonal 是独立于主题的造型 API。
+- 主题入口为 Themes.default 和 Themes.firefly，各有 light / dark。默认暗色组件覆盖放在 src/themes/dark/<component>.ts；品牌色板放在 src/themes/firefly-light/index.ts 并通过 create-brand-dark.ts 派生暗色。组件变量以 --mp-<component>- 开头。Switch 的 tonal 是独立于主题的造型 API。
 - 模板里写在 `style` 内联的 CSS 变量也必须带 `--mp-` 前缀：
 
 ```vue
@@ -239,12 +233,16 @@ export default Space
 ```less
 /* ❌ 错：把 BEM 修饰符里的 --xxx 当成 token 加了前缀 */
 .mp-button {
-  &--mp-ghost { ... }   /* 实际产物 .mp-button--mp-ghost，与 JS 渲染的 .mp-button--ghost 不匹配 */
+  &--mp-ghost {
+    ...;
+  } /* 实际产物 .mp-button--mp-ghost，与 JS 渲染的 .mp-button--ghost 不匹配 */
 }
 
 /* ✅ 正确 */
 .mp-button {
-  &--ghost { ... }
+  &--ghost {
+    ...;
+  }
 }
 ```
 
@@ -256,10 +254,8 @@ n(`${direction}--mp-error`)
 
 // ✅ 正确
 n(`${direction}--error`)
-
 // ❌ 错：图标 font-family 触发类被破坏
 `${namespace}--mp-set`
-
 // ✅ 正确（icon 字体激活类是固定字面量 --set）
 `${namespace}--set`
 ```
@@ -343,23 +339,23 @@ npx vitest run --config /path/to/cli/lib/node/config/vitest.config.js
 5. 写 `style/`：`:root` 声明 `--mp-*` token，主选择器使用 BEM；入口为 `style/index.ts`。
 6. 写 `index.ts`（按规范导出全部内容）。
 7. 写 `docs/zh-CN.md` 与至少一个 `example/index.vue` + 一个 `__tests__/index.spec.js`。
-8. 如果有主题需求，优先继承 system 角色；必要暗色差异写入 dark/<component>.ts，品牌色板在 maple-light / maple-dark 的 index.ts 维护。
+8. 如果有主题需求，优先继承 system 角色；必要暗色差异写入 dark/<component>.ts，品牌色板在 firefly-light/index.ts 与 create-brand-dark.ts 维护。
 9. 在 `src/index.ts` / `src/components.ts`（如有）注册。
 
 ---
 
 ## 13. 与 PC 版（Cedar Design Web）的对应关系
 
-| 项目 | Cedar (PC) | Maple (Mobile) |
-| --- | --- | --- |
-| 注册前缀 | `C` | `Mp` |
-| CSS 类前缀 | `c-` | `mp-` |
-| CSS 变量前缀 | `--c-` | `--mp-` |
-| 命名空间工具 | `_utils/global-config.ts createNamespace` | `utils/components.ts createNamespace` |
-| Fragment 工具 | `_utils/vue-utils.ts unFragment` | `utils/components.ts flatFragment` |
-| 元素工具 | `_utils/maple/elements.ts` | `utils/elements.ts` |
-| 文档 frontmatter | 必填 `permalink` | `docs/zh-CN.md` 可选 |
-| 测试 | `vitest`（`*.test.tsx`） | `vitest`（`*.spec.js`） |
+| 项目             | Cedar (PC)                                | Maple (Mobile)                        |
+| ---------------- | ----------------------------------------- | ------------------------------------- |
+| 注册前缀         | `C`                                       | `Mp`                                  |
+| CSS 类前缀       | `c-`                                      | `mp-`                                 |
+| CSS 变量前缀     | `--c-`                                    | `--mp-`                               |
+| 命名空间工具     | `_utils/global-config.ts createNamespace` | `utils/components.ts createNamespace` |
+| Fragment 工具    | `_utils/vue-utils.ts unFragment`          | `utils/components.ts flatFragment`    |
+| 元素工具         | `_utils/maple/elements.ts`                | `utils/elements.ts`                   |
+| 文档 frontmatter | 必填 `permalink`                          | `docs/zh-CN.md` 可选                  |
+| 测试             | `vitest`（`*.test.tsx`）                  | `vitest`（`*.spec.js`）               |
 
 新增 / 修改公共 API（如 `Space` 的 `size` 枚举、`Button` 的 `variant` 等）应**两端同步**，以 PC 实现为准。
 
@@ -368,6 +364,7 @@ npx vitest run --config /path/to/cli/lib/node/config/vitest.config.js
 Alert 是首个走完 OpenSpec 流程完成 PC ↔ Mobile API 对齐的组件，可作为后续组件双端对齐的参考样本。
 
 **核心约定**：
+
 - 类型枚举与 PC `Status` 对齐：`info | success | warning | danger | default`（不再用 `error` / `closeable` 拼写错误）。
 - 视觉变体三档：`standard` / `tonal` / `outlined`。
 - 通用属性：`color` / `elevation` / `closable` / `showIcon` / `banner` / `center` / `title` / `message`。
@@ -383,6 +380,7 @@ PC 侧 OpenSpec change：`cedar-design-web/openspec/changes/align-alert-spec/`�
 Steps 按 Pagination 语义完成 PC ↔ Mobile API 对齐（进度序号，不是 Tabs 的 key 选中）。
 
 **核心约定**：
+
 - 进度 prop：`modelValue` / `defaultValue`（**1-based**）；不用 `active`。
 - 状态：`status: wait | process | finish | error`；子项可覆盖；推导规则 `step < current → finish`。
 - 点击：`changeable` 门控 + `change(step, ev)` 事件 / 普通 `v-model`。

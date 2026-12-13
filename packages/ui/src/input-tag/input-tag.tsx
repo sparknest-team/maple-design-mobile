@@ -89,10 +89,8 @@ export default defineComponent({
     const splitAttrs = computed(() => splitInputAttrs(attrs, INPUT_EVENTS))
     const nativeAttrs = computed(() => splitAttrs.value.native as InputHTMLAttributes & Record<string, unknown>)
     const inputId = computed(() => String(splitAttrs.value.native.id ?? generatedId))
-    const { group, mergedSize, mergedDisabled, mergedReadonly, mergedError, feedback, eventHandlers } = useInputForm(
-      props,
-      { uninject: props.uninjectFormItemContext },
-    )
+    const { group, mergedSize, mergedStatus, mergedDisabled, mergedReadonly, mergedError, feedback, eventHandlers } =
+      useInputForm(props, { uninject: props.uninjectFormItemContext })
     const mergedVariant = computed(() => props.variant ?? group?.variant.value ?? 'outline')
     const active = ref(true)
     const blocked = computed(() => !active.value || mergedDisabled.value || mergedReadonly.value)
@@ -611,6 +609,7 @@ export default defineComponent({
         class={cls.value}
         variant={mergedVariant.value}
         size={mergedSize.value}
+        status={mergedStatus.value}
         disabled={mergedDisabled.value}
         error={mergedError.value}
         focused={mergedFocused.value}

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { onThemeChange } from '@maple-design/cli-vue/client'
 import { demoEnglish } from '@maple-design/cli-vue/demo-language'
+import OrganizedAppearanceLab from './demos/appearance-lab.vue'
+import OrganizedAppearanceLabEnglish from './demos/appearance-lab.en-US.vue'
 import InlineFormDemoEn from './demos/en-US/inline-form.vue'
 import LineDemoEn from './demos/en-US/line.vue'
 import OutlineDemoEn from './demos/en-US/outline.vue'
@@ -40,17 +42,29 @@ onThemeChange()
     <component :is="demoEnglish ? OutlineDemoEn : OutlineDemo" />
   </section>
 
-  <section data-demo="sizes">
-    <h3 class="mobile-demo-case-heading">
-      <span lang="zh-CN">分区尺寸、标题层级与内容</span><span lang="en-US">Section size, heading and content</span>
-    </h3>
-    <component :is="demoEnglish ? SizesDemoEn : SizesDemo" />
-  </section>
-
   <section data-demo="inline-form">
     <h3 class="mobile-demo-case-heading">
       <span lang="zh-CN">行内表单分组</span><span lang="en-US">Grouping inline form fields</span>
     </h3>
     <component :is="demoEnglish ? InlineFormDemoEn : InlineFormDemo" />
+  </section>
+
+  <h2 class="mobile-demo-group-heading" data-demo-group="appearance-and-states">
+    <span lang="zh-CN">外观与状态</span>
+    <span lang="en-US">Appearance and states</span>
+  </h2>
+
+  <section data-demo="appearance-lab">
+    <h3 class="mobile-demo-case-heading">
+      <span lang="zh-CN">外观配置对比</span><span lang="en-US">Appearance configuration comparison</span>
+    </h3>
+    <component :is="demoEnglish ? OrganizedAppearanceLabEnglish : OrganizedAppearanceLab" />
+  </section>
+
+  <section data-demo="sizes">
+    <h3 class="mobile-demo-case-heading">
+      <span lang="zh-CN">分区尺寸、标题层级与内容</span><span lang="en-US">Section size, heading and content</span>
+    </h3>
+    <component :is="demoEnglish ? SizesDemoEn : SizesDemo" />
   </section>
 </template>

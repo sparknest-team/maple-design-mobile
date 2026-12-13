@@ -157,16 +157,16 @@ Popup 原因为 overlay、escape、route、swipe、close、api、model。拒绝�
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--mp-action-sheet-action-item-color` | `#333` | `color` |
+| `--mp-action-sheet-action-item-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-action-sheet-action-item-disabled-color` | `var(--mp-color-text-disabled)` | `color` |
 | `--mp-action-sheet-action-item-height` | `48px` | `height`, `max-height` |
 | `--mp-action-sheet-action-item-padding` | `0 18px` | `padding` |
-| `--mp-action-sheet-background` | `#fff` | `background` |
+| `--mp-action-sheet-background` | `var(--mp-sys-color-surface-overlay)` | `background` |
 | `--mp-action-sheet-border-radius` | `2px` | `border-radius` |
 | `--mp-action-sheet-border-top` | `none` | `border-top` |
 | `--mp-action-sheet-icon-margin` | `0 20px 0 0` | `margin` |
 | `--mp-action-sheet-icon-size` | `24px` | `font-size`, `height`, `width` |
-| `--mp-action-sheet-title-color` | `#888` | `color` |
+| `--mp-action-sheet-title-color` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-action-sheet-title-font-size` | `14px` | `font-size` |
 | `--mp-action-sheet-title-padding` | `10px 16px` | `padding` |
 
@@ -176,7 +176,7 @@ Popup 原因为 overlay、escape、route、swipe、close、api、model。拒绝�
 
 ```css
 .component-theme {
-  --mp-action-sheet-action-item-color: #333;
+  --mp-action-sheet-action-item-color: var(--mp-sys-color-content-primary);
 }
 ```
 

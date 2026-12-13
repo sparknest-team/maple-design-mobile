@@ -15,14 +15,7 @@ const options = ['Cedar', 'Maple']
       :placeholder="variant"
       clearable
     />
-    <mp-auto-complete
-      v-model="value"
-      :options="options"
-      placeholder="自定义颜色"
-      focus-color="#6750a4"
-      text-color="#386a20"
-      enterkeyhint="search"
-    >
+    <mp-auto-complete v-model="value" :options="options" placeholder="语义状态" status="primary" enterkeyhint="search">
       <template #prefix>@</template><template #suffix>.com</template>
     </mp-auto-complete>
   </mp-space>

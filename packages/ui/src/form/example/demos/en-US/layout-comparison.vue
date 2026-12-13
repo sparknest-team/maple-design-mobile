@@ -7,7 +7,7 @@ const itemLayout = ref<FormLayout | 'inherit'>('inherit')
 const mode = ref<FieldEditMode>('direct')
 const readPretty = ref(false)
 const contentAlign = ref<FormContentAlign>('start')
-const contentAlignOptions = ['start', 'end', 'left', 'center', 'right'].map((value) => ({ label: value, value }))
+const contentAlignOptions = (['start', 'center', 'end'] as const).map((value) => ({ label: value, value }))
 const modeOptions = computed(() =>
   (['direct', 'popup'] as const).map((value) => ({
     label: { direct: 'Direct', popup: 'Popup' }[value],
@@ -38,20 +38,26 @@ const itemLayoutOptions = computed(() => [{ label: 'Inherit', value: 'inherit' }
   <mp-space direction="column" align="stretch" :size="16" data-config-comparison="form-layout">
     <mp-form layout="vertical" edit-mode="direct">
       <mp-form-item label="Form layout">
-        <mp-radio-group v-model="layout" aria-label="Form layout" :options="layoutOptions" variant="button" size="sm" />
+        <mp-radio-group
+          v-model="layout"
+          aria-label="Form layout"
+          :options="layoutOptions"
+          variant="enclosed"
+          size="sm"
+        />
       </mp-form-item>
       <mp-form-item label="Notes layout">
         <mp-radio-group v-model="itemLayout" aria-label="Notes layout" :options="itemLayoutOptions" size="sm" />
       </mp-form-item>
       <mp-form-item label="Edit mode">
-        <mp-radio-group v-model="mode" aria-label="Edit mode" :options="modeOptions" variant="button" size="sm" />
+        <mp-radio-group v-model="mode" aria-label="Edit mode" :options="modeOptions" variant="enclosed" size="sm" />
       </mp-form-item>
       <mp-form-item label="Content alignment">
         <mp-radio-group
           v-model="contentAlign"
           aria-label="Content alignment"
           :options="contentAlignOptions"
-          variant="button"
+          variant="enclosed"
           size="sm"
         />
       </mp-form-item>
@@ -72,7 +78,7 @@ const itemLayoutOptions = computed(() => [{ label: 'Inherit', value: 'inherit' }
       :content-align="contentAlign"
       :edit-mode="mode"
       :read-pretty="readPretty"
-      label-align="left"
+      label-align="start"
       label-col-flex="6rem"
     >
       <mp-form-item field="name" label="Name" required>

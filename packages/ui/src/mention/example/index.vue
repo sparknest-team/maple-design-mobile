@@ -1,5 +1,7 @@
 <script setup>
 import { demoEnglish } from '@maple-design/cli-vue/demo-language'
+import OrganizedAppearanceLab from './demos/appearance-lab.vue'
+import OrganizedAppearanceLabEnglish from './demos/appearance-lab.en-US.vue'
 import { AppType } from '@maple-design/cli-vue/client'
 import Demo4 from './demos/async-fallback-restore.vue'
 import Demo4English from './demos/async-fallback-restore.en-US.vue'
@@ -30,6 +32,18 @@ import Demo2English from './demos/search-options.en-US.vue'
   <section data-demo="atomic-mention">
     <app-type>atomic-mention</app-type>
     <component :is="demoEnglish ? Demo1English : Demo1" />
+  </section>
+
+  <h2 class="mobile-demo-group-heading" data-demo-group="appearance-and-states">
+    <span lang="zh-CN">外观与状态</span>
+    <span lang="en-US">Appearance and states</span>
+  </h2>
+
+  <section data-demo="appearance-lab">
+    <h3 class="mobile-demo-case-heading">
+      <span lang="zh-CN">外观配置对比</span><span lang="en-US">Appearance configuration comparison</span>
+    </h3>
+    <component :is="demoEnglish ? OrganizedAppearanceLabEnglish : OrganizedAppearanceLab" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="data-and-options">

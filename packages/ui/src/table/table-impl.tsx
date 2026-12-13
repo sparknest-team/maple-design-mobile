@@ -1894,12 +1894,6 @@ export default defineComponent({
       onTbodyScroll,
     })
 
-    const managedStickyFooter = computed(
-      () =>
-        props.pagination !== false &&
-        props.stickyPagination !== false &&
-        (flattenData.value.length > 0 || sortedData.value.length > 0),
-    )
     const renderContent = () => {
       // Slots can change without invalidating a computed value. Capture once
       // per render so slot changes are observed without per-row scans in SSR.
@@ -1920,7 +1914,7 @@ export default defineComponent({
                   disableVertical: true,
                   ...scrollbarProps.value,
                   hide: true,
-                  disableHorizontal: managedStickyFooter.value || !hasHorizontalOverflow.value,
+                  disableHorizontal: !hasHorizontalOverflow.value,
                 }
               : undefined)}
           >
@@ -1955,7 +1949,7 @@ export default defineComponent({
                       ? {
                           outerStyle: { height: '100%', minHeight: '0' },
                           ...scrollbarProps.value,
-                          disableHorizontal: managedStickyFooter.value || !hasHorizontalOverflow.value,
+                          disableHorizontal: !hasHorizontalOverflow.value,
                         }
                       : undefined)}
                     onScroll={onTbodyScroll}
@@ -1995,7 +1989,7 @@ export default defineComponent({
                     ? {
                         outerStyle: { display: 'flex', minHeight: '0' },
                         ...scrollbarProps.value,
-                        disableHorizontal: managedStickyFooter.value || !hasHorizontalOverflow.value,
+                        disableHorizontal: !hasHorizontalOverflow.value,
                       }
                     : undefined)}
                   onScroll={onTbodyScroll}
@@ -2051,7 +2045,7 @@ export default defineComponent({
                 ? {
                     outerStyle: { height: '100%' },
                     ...scrollbarProps.value,
-                    disableHorizontal: managedStickyFooter.value || !hasHorizontalOverflow.value,
+                    disableHorizontal: !hasHorizontalOverflow.value,
                   }
                 : undefined)}
               onScroll={handleScroll}

@@ -1,68 +1,39 @@
 {
   "fields": [
     {
+      "name": "empty-value",
+      "description": "清空输出；省略时清空返回空字符串，不影响手动删除",
+      "type": "string | null | (() => string | null)",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
       "name": "model-value",
       "description": "受控绑定值",
-      "type": "string",
+      "type": "string | null",
       "defaultValue": "undefined",
       "kind": "string"
     },
     {
+      "name": "model-modifiers",
+      "description": "v-model 修饰符，支持 trim",
+      "type": "object",
+      "defaultValue": "() => ({})",
+      "kind": "scenario"
+    },
+    {
       "name": "default-value",
-      "description": "非受控模式初始值",
+      "description": "非受控初始值，仅创建时读取；后续修改不重置输入，不回写父级",
       "type": "string",
       "defaultValue": "''",
       "kind": "string"
     },
     {
-      "name": "model-modifiers",
-      "description": "v-model 修饰符；支持 trim",
-      "type": "object",
-      "defaultValue": "() => ({})",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
       "name": "placeholder",
-      "description": "占位提示文字",
+      "description": "占位符，也可作为浮动提示文字",
       "type": "string",
       "defaultValue": "undefined",
       "kind": "string"
-    },
-    {
-      "name": "variant",
-      "description": "filled | outline | standard",
-      "type": "\"filled\" | \"outline\" | \"standard\"",
-      "defaultValue": "undefined",
-      "kind": "enum",
-      "options": [
-        "filled",
-        "outline",
-        "standard"
-      ],
-      "initial": "filled"
-    },
-    {
-      "name": "size",
-      "description": "xs | sm | md | lg | xl",
-      "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
-      "defaultValue": "undefined",
-      "kind": "enum",
-      "options": [
-        "xs",
-        "sm",
-        "md",
-        "lg",
-        "xl"
-      ],
-      "initial": "xs"
-    },
-    {
-      "name": "clearable",
-      "description": "是否允许清空",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean"
     },
     {
       "name": "disabled",
@@ -79,6 +50,34 @@
       "kind": "boolean"
     },
     {
+      "name": "variant",
+      "description": "filled、outline 或 standard",
+      "type": "\"filled\" | \"outline\" | \"standard\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "filled",
+        "outline",
+        "standard"
+      ],
+      "initial": "filled"
+    },
+    {
+      "name": "size",
+      "description": "xs、sm、md、lg 或 xl",
+      "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "initial": "xs"
+    },
+    {
       "name": "error",
       "description": "是否显示错误状态",
       "type": "boolean",
@@ -86,34 +85,29 @@
       "kind": "boolean"
     },
     {
-      "name": "rows",
-      "description": "原生可见行数，仍受 min-height Token 约束",
-      "type": "string | number",
+      "name": "status",
+      "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
       "defaultValue": "undefined",
-      "kind": "scalar"
-    },
-    {
-      "name": "resize",
-      "description": "是否允许纵向拖动调整尺寸",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean"
-    },
-    {
-      "name": "auto-size",
-      "description": "自动高度，可设置最小/最大行数",
-      "type": "boolean | { minRows?: number; maxRows?: number }",
-      "defaultValue": "false",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "enum",
+      "options": [
+        "default",
+        "primary",
+        "secondary",
+        "tertiary",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "initial": "default"
     },
     {
       "name": "max-length",
-      "description": "最大长度；对象形式可启用仅错误模式",
-      "type": "number | { length: number; errorOnly?: boolean }",
+      "description": "有限非负长度或 { length, errorOnly? }；0 不限；非法值提示并回退不限",
+      "type": "number | object",
       "defaultValue": "0",
-      "kind": "json",
-      "initial": "{\"length\":20,\"errorOnly\":false}"
+      "kind": "scenario"
     },
     {
       "name": "show-word-limit",
@@ -123,22 +117,29 @@
       "kind": "boolean"
     },
     {
+      "name": "clearable",
+      "description": "是否可清除；有值且可编辑时清除图标常驻显示",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
       "name": "word-length",
-      "description": "自定义长度计算方法",
-      "type": "(value: string) => number",
+      "description": "自定义字数计算方法",
+      "type": "function",
       "defaultValue": "undefined",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "word-slice",
-      "description": "自定义截取方法",
-      "type": "(value: string, maxLength: number) => string",
+      "description": "自定义超长截取方法",
+      "type": "function",
       "defaultValue": "undefined",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "aria-label",
-      "description": "无可见标签时提供的可访问名称",
+      "description": "输入框无障碍标签",
       "type": "string",
       "defaultValue": "undefined",
       "kind": "string"
@@ -152,54 +153,54 @@
     },
     {
       "name": "enterkeyhint",
-      "description": "虚拟键盘回车键提示",
-      "type": "string",
+      "description": "移动端回车键提示",
+      "type": "'enter' | 'done' | 'go' | 'next' | 'previous' | 'search' | 'send'",
       "defaultValue": "undefined",
-      "kind": "string"
+      "kind": "enum",
+      "options": [
+        "enter",
+        "done",
+        "go",
+        "next",
+        "previous",
+        "search",
+        "send"
+      ],
+      "initial": "enter"
     },
     {
       "name": "hint",
-      "description": "浮动提示；未设置时继承分组/库默认",
+      "description": "是否将 placeholder 用作浮动提示文字",
       "type": "boolean",
       "defaultValue": "undefined",
       "kind": "boolean"
     },
     {
-      "name": "line",
-      "description": "是否显示装饰线",
+      "name": "rows",
+      "description": "原生正整数行数，支持数字字符串；非法值提示并恢复原生默认行数，实际高度仍受主题约束",
+      "type": "string | number",
+      "defaultValue": "undefined",
+      "kind": "scalar"
+    },
+    {
+      "name": "resize",
+      "description": "允许纵向调整高度；有效自动高度期间忽略",
       "type": "boolean",
-      "defaultValue": "true",
+      "defaultValue": "false",
       "kind": "boolean"
     },
     {
-      "name": "text-color",
-      "description": "自定义文字颜色",
-      "type": "string",
-      "defaultValue": "undefined",
-      "kind": "string",
-      "initial": "#5268cc"
-    },
-    {
-      "name": "focus-color",
-      "description": "自定义聚焦颜色",
-      "type": "string",
-      "defaultValue": "undefined",
-      "kind": "string",
-      "initial": "#5268cc"
-    },
-    {
-      "name": "blur-color",
-      "description": "自定义失焦颜色",
-      "type": "string",
-      "defaultValue": "undefined",
-      "kind": "string",
-      "initial": "#5268cc"
+      "name": "auto-size",
+      "description": "自动高度；行高预算须为正有限数，且 minRows 不大于 maxRows；非法配置提示并关闭测量",
+      "type": "boolean | { minRows?: number; maxRows?: number }",
+      "defaultValue": "false",
+      "kind": "scenario"
     },
     {
       "name": "edit-mode",
+      "description": "编辑模式；继承 FormItem/Form",
       "type": "'direct' | 'popup'",
       "defaultValue": "undefined",
-      "description": "字段编辑方式，字段 > FormItem > Form 继承；默认 direct。",
       "kind": "enum",
       "options": [
         "direct",
@@ -209,63 +210,98 @@
     },
     {
       "name": "read-pretty",
+      "description": "纯阅读展示；继承 FormItem/Form",
       "type": "boolean",
       "defaultValue": "undefined",
-      "description": "纯阅读展示；字段 > FormItem > Form 继承，显式 false 覆盖父级。",
       "kind": "boolean"
     },
     {
+      "name": "empty-values",
+      "description": "空值识别集合；显式配置完整覆盖继承值。[空值规则](/zh-CN/guide/empty-values/)",
+      "type": "readonly unknown[]",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "empty-text",
+      "description": "纯阅读空值文案；继承 FormItem/Form",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
+    },
+    {
       "name": "before-commit",
+      "description": "延迟保存审批：(payload, done, context)",
       "type": "BeforeFieldCommit",
       "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "open",
+      "description": "延迟编辑层的受控打开状态",
       "type": "boolean",
       "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
       "kind": "boolean"
     },
     {
       "name": "default-open",
+      "description": "非受控编辑层初始打开状态；仅创建时读取",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "源码公开属性 / Public source prop",
       "kind": "boolean"
     },
     {
       "name": "popup-container",
-      "type": "string | HTMLElement | false",
+      "description": "延迟编辑层挂载目标；false 原地渲染",
+      "type": "PopupContainer",
       "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
       "kind": "json",
       "initial": "\"body\""
+    },
+    {
+      "name": "loading",
+      "description": "手动加载展示；保持可编辑",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "loading-mode",
+      "description": "加载指示器样式。default 显示指示器，line 在底部显示进度线。 需要禁止编辑时单独设置。",
+      "type": "\"default\" | \"line\"",
+      "defaultValue": "'default'",
+      "kind": "enum",
+      "options": [
+        "default",
+        "line"
+      ],
+      "initial": "default"
     }
   ],
   "events": [
+    "update:modelValue",
+    "update:open",
+    "open-change",
     "input",
     "change",
     "keydown",
     "clear",
     "focus",
-    "blur",
-    "update:modelValue",
-    "update:open"
+    "blur"
   ],
   "scenarios": [
+    {
+      "name": "empty-value",
+      "kind": "prop",
+      "demos": [
+        "empty-policy.en-US.vue",
+        "empty-policy.vue"
+      ]
+    },
     {
       "name": "model-modifiers",
       "kind": "prop",
       "demos": []
-    },
-    {
-      "name": "auto-size",
-      "kind": "prop",
-      "demos": [
-        "body-contract.vue"
-      ]
     },
     {
       "name": "max-length",
@@ -286,9 +322,34 @@
       "demos": []
     },
     {
+      "name": "auto-size",
+      "kind": "prop",
+      "demos": [
+        "auto-size.vue",
+        "body-contract.vue"
+      ]
+    },
+    {
+      "name": "empty-values",
+      "kind": "prop",
+      "demos": [
+        "empty-policy.en-US.vue",
+        "empty-policy.vue"
+      ]
+    },
+    {
       "name": "before-commit",
       "kind": "prop",
       "demos": []
+    },
+    {
+      "name": "read",
+      "kind": "slot",
+      "demos": [
+        "demo-6.vue",
+        "state-lab.en-US.vue",
+        "state-lab.vue"
+      ]
     },
     {
       "name": "prefix",
@@ -308,35 +369,39 @@
     {
       "name": "focus",
       "kind": "method",
-      "demos": [
-        "body-contract.vue"
-      ]
+      "demos": []
     },
     {
       "name": "blur",
       "kind": "method",
       "demos": [
-        "demo-1.vue",
-        "appearance-lab.vue",
         "demo-3.vue",
         "demo-4.vue",
         "demo-5.vue",
         "demo-6.vue"
       ]
+    },
+    {
+      "name": "select",
+      "kind": "method",
+      "demos": []
+    },
+    {
+      "name": "textarea-ref",
+      "kind": "method",
+      "demos": []
     }
   ],
   "slotNames": [
+    "read",
     "prefix",
     "suffix",
     "clear-icon"
   ],
   "slotDefaults": {
+    "read": false,
     "prefix": false,
     "suffix": false,
     "clear-icon": false
-  },
-  "methodNames": [
-    "focus",
-    "blur"
-  ]
+  }
 }

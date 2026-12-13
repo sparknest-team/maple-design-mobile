@@ -61,8 +61,8 @@
   // status
   --mp-badge-bg-color: rgb(var(--mp-danger-7));
   --mp-badge-text-color: var(--mp-sys-color-content-on-dark);
-  --mp-badge-status-default-bg-color: #e0e0e0;
-  --mp-badge-status-default-text-color: var(--mp-sys-color-content-on-bright);
+  --mp-badge-status-default-bg-color: var(--mp-color-black);
+  --mp-badge-status-default-text-color: var(--mp-sys-color-content-on-dark);
   --mp-badge-status-info-bg-color: var(--mp-sys-color-status-info);
   --mp-badge-status-info-text-color: var(--mp-sys-color-content-on-dark);
   --mp-badge-status-success-bg-color: var(--mp-sys-color-status-success);
@@ -73,9 +73,9 @@
   --mp-badge-status-danger-text-color: var(--mp-sys-color-content-on-dark);
   --mp-badge-status-primary-bg-color: var(--mp-sys-color-action-primary);
   --mp-badge-status-primary-text-color: var(--mp-sys-color-content-on-dark);
-  --mp-badge-status-secondary-bg-color: rgb(var(--mp-gray-6));
+  --mp-badge-status-secondary-bg-color: rgb(var(--mp-gray-7));
   --mp-badge-status-secondary-text-color: var(--mp-sys-color-content-on-dark);
-  --mp-badge-status-tertiary-bg-color: rgb(var(--mp-gray-7));
+  --mp-badge-status-tertiary-bg-color: rgb(var(--mp-gray-6));
   --mp-badge-status-tertiary-text-color: var(--mp-sys-color-content-on-dark);
 
   // variant=outline
@@ -88,8 +88,102 @@
   --mp-badge-variant-outline-status-primary-text-color: var(--mp-sys-color-content-brand);
   --mp-badge-variant-outline-status-default-text-color: var(--mp-sys-color-content-primary);
   --mp-badge-variant-outline-status-secondary-text-color: var(--mp-sys-color-content-secondary);
-  --mp-badge-variant-outline-status-tertiary-text-color: var(--mp-sys-color-content-secondary);
+  --mp-badge-variant-outline-status-tertiary-text-color: var(--mp-sys-color-content-tertiary);
+
+  // variant=tonal
+  --mp-badge-variant-tonal-bg-color: color-mix(in srgb, var(--mp-sys-color-content-danger) 12%, transparent);
+  --mp-badge-variant-tonal-text-color: var(--mp-sys-color-content-danger);
+  --mp-badge-variant-tonal-status-info-bg-color: color-mix(in srgb, var(--mp-sys-color-content-info) 12%, transparent);
+  --mp-badge-variant-tonal-status-info-text-color: var(--mp-sys-color-content-info);
+  --mp-badge-variant-tonal-status-success-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-success) 12%,
+    transparent
+  );
+  --mp-badge-variant-tonal-status-success-text-color: var(--mp-sys-color-content-success);
+  --mp-badge-variant-tonal-status-warning-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-warning) 12%,
+    transparent
+  );
+  --mp-badge-variant-tonal-status-warning-text-color: var(--mp-sys-color-content-warning);
+  --mp-badge-variant-tonal-status-danger-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-danger) 12%,
+    transparent
+  );
+  --mp-badge-variant-tonal-status-danger-text-color: var(--mp-sys-color-content-danger);
+  --mp-badge-variant-tonal-status-primary-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-brand) 12%,
+    transparent
+  );
+  --mp-badge-variant-tonal-status-primary-text-color: var(--mp-sys-color-content-brand);
+  --mp-badge-variant-tonal-status-default-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-primary) 8%,
+    transparent
+  );
+  --mp-badge-variant-tonal-status-default-text-color: var(--mp-sys-color-content-primary);
+  --mp-badge-variant-tonal-status-secondary-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-secondary) 7%,
+    transparent
+  );
+  --mp-badge-variant-tonal-status-secondary-text-color: var(--mp-sys-color-content-secondary);
+  --mp-badge-variant-tonal-status-tertiary-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-tertiary) 5%,
+    transparent
+  );
+  --mp-badge-variant-tonal-status-tertiary-text-color: var(--mp-sys-color-content-tertiary);
   --mp-badge-border-color: var(--mp-sys-color-surface-default);
   --mp-badge-offset: 2px;
   --mp-badge-ring-width: 2px;
+}
+
+:root[maple-theme='dark'] {
+  --mp-badge-status-default-bg-color: rgb(var(--mp-gray-9));
+  --mp-badge-status-default-text-color: var(--mp-sys-color-content-on-bright);
+  --mp-badge-status-secondary-bg-color: rgb(var(--mp-gray-4));
+  --mp-badge-status-tertiary-bg-color: rgb(var(--mp-gray-2));
+  --mp-badge-status-tertiary-text-color: var(--mp-sys-color-content-primary);
+  --mp-badge-status-danger-bg-color: var(--mp-sys-color-status-danger);
+  --mp-badge-variant-tonal-bg-color: color-mix(in srgb, var(--mp-sys-color-content-danger) 18%, transparent);
+  --mp-badge-variant-tonal-status-default-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-on-dark) 12%,
+    transparent
+  );
+  --mp-badge-variant-tonal-status-primary-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-brand) 18%,
+    transparent
+  );
+  --mp-badge-variant-tonal-status-secondary-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-on-dark) 8%,
+    transparent
+  );
+  --mp-badge-variant-tonal-status-tertiary-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-on-dark) 4%,
+    transparent
+  );
+  --mp-badge-variant-tonal-status-info-bg-color: color-mix(in srgb, var(--mp-sys-color-content-info) 18%, transparent);
+  --mp-badge-variant-tonal-status-success-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-success) 18%,
+    transparent
+  );
+  --mp-badge-variant-tonal-status-warning-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-warning) 18%,
+    transparent
+  );
+  --mp-badge-variant-tonal-status-danger-bg-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-danger) 18%,
+    transparent
+  );
 }

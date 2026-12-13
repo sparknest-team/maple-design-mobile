@@ -5,8 +5,7 @@
       "description": "滚动容器；省略时为页面",
       "type": "string | HTMLElement | (() => HTMLElement | null | undefined)",
       "defaultValue": "undefined",
-      "kind": "string",
-      "initial": "body"
+      "kind": "scenario"
     },
     {
       "name": "popup-container",
@@ -67,7 +66,9 @@
       "kind": "string"
     }
   ],
-  "events": [],
+  "events": [
+    "click"
+  ],
   "scenarios": [
     {
       "name": "target-container",
@@ -86,9 +87,20 @@
       "demos": [
         "scheduler-lifecycle.vue"
       ]
+    },
+    {
+      "name": "default",
+      "kind": "slot",
+      "demos": []
+    },
+    {
+      "name": "scroll-to-top",
+      "kind": "method",
+      "demos": [
+        "scheduler-lifecycle.vue"
+      ]
     }
   ],
   "slotNames": [],
-  "slotDefaults": {},
-  "methodNames": []
+  "slotDefaults": {}
 }

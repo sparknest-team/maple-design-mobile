@@ -3,7 +3,7 @@
     {
       "name": "model-value",
       "description": "受控绑定值",
-      "type": "string",
+      "type": "string | null",
       "defaultValue": "undefined",
       "kind": "string"
     },
@@ -12,12 +12,11 @@
       "description": "v-model 修饰符，支持 trim",
       "type": "object",
       "defaultValue": "() => ({})",
-      "kind": "json",
-      "initial": "{}"
+      "kind": "scenario"
     },
     {
       "name": "default-value",
-      "description": "非受控模式下的初始值",
+      "description": "非受控初始值，仅创建时读取；后续修改不重置输入，不回写父级",
       "type": "string",
       "defaultValue": "''",
       "kind": "string"
@@ -80,19 +79,11 @@
       "kind": "boolean"
     },
     {
-      "name": "line",
-      "description": "是否显示边框或底线",
-      "type": "boolean",
-      "defaultValue": "true",
-      "kind": "boolean"
-    },
-    {
       "name": "max-length",
-      "description": "最大输入长度；默认截断，errorOnly 时允许超出并显示错误",
+      "description": "有限非负长度或 { length, errorOnly? }；0 不限；非法值提示并回退不限",
       "type": "number | object",
       "defaultValue": "0",
-      "kind": "json",
-      "initial": "{\"length\":20,\"errorOnly\":false}"
+      "kind": "scenario"
     },
     {
       "name": "show-word-limit",
@@ -106,14 +97,14 @@
       "description": "自定义字数计算方法",
       "type": "function",
       "defaultValue": "undefined",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "word-slice",
       "description": "自定义超长截取方法",
       "type": "function",
       "defaultValue": "undefined",
-      "kind": "callback"
+      "kind": "scenario"
     },
     {
       "name": "readonly",
@@ -137,11 +128,36 @@
       "kind": "boolean"
     },
     {
+      "name": "status",
+      "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+      "defaultValue": "undefined",
+      "kind": "enum",
+      "options": [
+        "default",
+        "primary",
+        "secondary",
+        "tertiary",
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "initial": "default"
+    },
+    {
       "name": "clearable",
       "description": "是否可清除；有值且可编辑时清除图标常驻显示",
       "type": "boolean",
       "defaultValue": "false",
       "kind": "boolean"
+    },
+    {
+      "name": "empty-value",
+      "description": "清空输出；省略时清空返回空字符串，不影响手动删除",
+      "type": "string | null | (() => string | null)",
+      "defaultValue": "undefined",
+      "kind": "scenario"
     },
     {
       "name": "autofocus",
@@ -153,9 +169,19 @@
     {
       "name": "enterkeyhint",
       "description": "移动端回车键提示",
-      "type": "string",
+      "type": "'enter' | 'done' | 'go' | 'next' | 'previous' | 'search' | 'send'",
       "defaultValue": "undefined",
-      "kind": "string"
+      "kind": "enum",
+      "options": [
+        "enter",
+        "done",
+        "go",
+        "next",
+        "previous",
+        "search",
+        "send"
+      ],
+      "initial": "enter"
     },
     {
       "name": "aria-label",
@@ -165,34 +191,10 @@
       "kind": "string"
     },
     {
-      "name": "text-color",
-      "description": "文字颜色",
-      "type": "string",
-      "defaultValue": "undefined",
-      "kind": "string",
-      "initial": "#5268cc"
-    },
-    {
-      "name": "focus-color",
-      "description": "聚焦颜色",
-      "type": "string",
-      "defaultValue": "undefined",
-      "kind": "string",
-      "initial": "#5268cc"
-    },
-    {
-      "name": "blur-color",
-      "description": "失焦颜色",
-      "type": "string",
-      "defaultValue": "undefined",
-      "kind": "string",
-      "initial": "#5268cc"
-    },
-    {
       "name": "edit-mode",
+      "description": "编辑模式；继承 FormItem/Form",
       "type": "'direct' | 'popup'",
       "defaultValue": "undefined",
-      "description": "字段编辑方式，字段 > FormItem > Form 继承；默认 direct。",
       "kind": "enum",
       "options": [
         "direct",
@@ -202,39 +204,72 @@
     },
     {
       "name": "read-pretty",
+      "description": "纯阅读展示；继承 FormItem/Form",
       "type": "boolean",
       "defaultValue": "undefined",
-      "description": "纯阅读展示；字段 > FormItem > Form 继承，显式 false 覆盖父级。",
       "kind": "boolean"
     },
     {
-      "name": "before-commit",
-      "type": "BeforeFieldCommit",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "callback"
-    },
-    {
-      "name": "popup-container",
-      "type": "string | HTMLElement | false",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "\"body\""
-    },
-    {
       "name": "open",
+      "description": "延迟编辑层的受控打开状态",
       "type": "boolean",
       "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
       "kind": "boolean"
     },
     {
       "name": "default-open",
+      "description": "非受控编辑层初始打开状态；仅创建时读取",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "源码公开属性 / Public source prop",
       "kind": "boolean"
+    },
+    {
+      "name": "before-commit",
+      "description": "延迟保存审批：(payload, done, context)",
+      "type": "BeforeFieldCommit",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "popup-container",
+      "description": "延迟编辑层挂载目标；false 原地渲染",
+      "type": "PopupContainer",
+      "defaultValue": "undefined",
+      "kind": "json",
+      "initial": "\"body\""
+    },
+    {
+      "name": "loading",
+      "description": "手动加载展示；保持可编辑",
+      "type": "boolean",
+      "defaultValue": "false",
+      "kind": "boolean"
+    },
+    {
+      "name": "loading-mode",
+      "description": "加载指示器样式。default 显示指示器，line 在底部显示进度线。 需要禁止编辑时单独设置。",
+      "type": "\"default\" | \"line\"",
+      "defaultValue": "'default'",
+      "kind": "enum",
+      "options": [
+        "default",
+        "line"
+      ],
+      "initial": "default"
+    },
+    {
+      "name": "empty-values",
+      "description": "判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/zh-CN/guide/empty-values/)",
+      "type": "readonly unknown[]",
+      "defaultValue": "undefined",
+      "kind": "scenario"
+    },
+    {
+      "name": "empty-text",
+      "description": "纯阅读模式下空值的占位文字。字段优先于 FormItem 和 Form；自定义 read 插槽优先，空字符串有效。",
+      "type": "string",
+      "defaultValue": "undefined",
+      "kind": "string"
     }
   ],
   "events": [
@@ -246,7 +281,8 @@
     "press-enter",
     "keydown",
     "update:modelValue",
-    "update:open"
+    "update:open",
+    "click"
   ],
   "scenarios": [
     {
@@ -272,7 +308,22 @@
       "demos": []
     },
     {
+      "name": "empty-value",
+      "kind": "prop",
+      "demos": [
+        "commit-protocol.vue",
+        "empty-value.vue"
+      ]
+    },
+    {
       "name": "before-commit",
+      "kind": "prop",
+      "demos": [
+        "commit-protocol.vue"
+      ]
+    },
+    {
+      "name": "empty-values",
       "kind": "prop",
       "demos": []
     },
@@ -298,6 +349,15 @@
       ]
     },
     {
+      "name": "read",
+      "kind": "slot",
+      "demos": [
+        "group-state.vue",
+        "state-lab.en-US.vue",
+        "state-lab.vue"
+      ]
+    },
+    {
       "name": "focus",
       "kind": "method",
       "demos": []
@@ -313,8 +373,6 @@
         "model-modifier.vue",
         "native-attrs.vue",
         "prefix-suffix.vue",
-        "appearance-lab.vue",
-        "state-lab.vue",
         "type.vue"
       ]
     },
@@ -327,16 +385,13 @@
   "slotNames": [
     "prefix",
     "suffix",
-    "clear-icon"
+    "clear-icon",
+    "read"
   ],
   "slotDefaults": {
     "prefix": false,
     "suffix": false,
-    "clear-icon": false
-  },
-  "methodNames": [
-    "focus",
-    "blur",
-    "select"
-  ]
+    "clear-icon": false,
+    "read": false
+  }
 }

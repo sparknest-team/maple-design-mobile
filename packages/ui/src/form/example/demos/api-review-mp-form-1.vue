@@ -15,7 +15,7 @@ const model = reactive({ name: '', department: '' })
       <mp-form
         :model="model"
         layout="horizontal"
-        label-align="left"
+        label-align="start"
         :label-col-props="{ span: 6, xs: 24, sm: 6 }"
         :wrapper-col-props="{ span: 18, xs: 24, sm: 18 }"
         v-bind="__apiReview.bindings"

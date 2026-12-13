@@ -38,18 +38,15 @@
     {
       "name": "variant",
       "description": "分组外观",
-      "type": "\"radio\" | \"button\"",
+      "type": "\"radio\" | \"capsule\" | \"enclosed\"",
       "defaultValue": "'radio' as RadioVariant",
       "kind": "enum",
-      "options": [
-        "radio",
-        "button"
-      ],
+      "options": ["radio", "capsule", "enclosed"],
       "initial": "radio"
     },
     {
       "name": "size",
-      "description": "仅调整按钮高度",
+      "description": "调整分段尺寸",
       "type": "ComponentSize",
       "defaultValue": "undefined",
       "kind": "enum",
