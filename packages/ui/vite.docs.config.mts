@@ -124,6 +124,7 @@ export default defineConfig({
   },
   build: {
     outDir: 'site',
+    cssCodeSplit: false,
     rolldownOptions: {
       output: {
         codeSplitting: {
@@ -131,6 +132,17 @@ export default defineConfig({
             { name: 'vendor-vue', test: /node_modules\/(?:vue|@vue|vue-router)\// },
             { name: 'vendor-docs-shell', test: /@sparknest\/ui-doc-preview-vue/ },
             { name: 'vendor-highlight', test: /node_modules\/(?:shiki|highlight\.js|prismjs)\// },
+            { name: 'vendor-icons', test: /packages\/icons\// },
+            {
+              name: 'vendor-ui-core',
+              test: (id) =>
+                /packages\/(?:shared|use)\//.test(id) ||
+                (/packages\/ui\/(?:src|es)\//.test(id) &&
+                  !id.includes('__demos__') &&
+                  !id.includes('/example/') &&
+                  !id.includes('/examples/') &&
+                  !id.includes('/docs/')),
+            },
           ],
         },
       },

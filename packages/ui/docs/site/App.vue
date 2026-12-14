@@ -19,6 +19,7 @@ import {
 import { pages, searchIndexUrl } from 'virtual:docs-site'
 import { iframeLoaders } from 'virtual:docs-iframes'
 import ThemeProvider from '../../src/theme-provider'
+import config from '@config'
 import Landing from './Landing.vue'
 import MapleThemeMenu from './MapleThemeMenu.vue'
 
@@ -46,6 +47,7 @@ async function loadLocalPlaygroundModules() {
     import('vue'),
     import('../../src/index'),
     import('@maple-design/icons-vue'),
+    import('./playground-styles'),
   ])
   return {
     vue,
@@ -160,6 +162,7 @@ watch(
       :title="siteTitle"
       :logo="siteLogo"
       :home-path="`/${lang}/`"
+      :repository="config.pc.header.github"
       :navbar="activeNavbar"
       :sidebar="activeSidebar"
       :search-index-url="searchIndexUrl"
