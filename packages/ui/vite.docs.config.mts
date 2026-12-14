@@ -88,6 +88,7 @@ export default defineConfig({
     __MAPLE_SITE__: JSON.stringify({
       title: 'Maple Design Mobile',
       logo,
+      repository: maple.pc?.header?.github || 'https://github.com/sparknest-team/maple-design-mobile',
       locales: siteLocales,
     }),
     __DEMO_PLAYGROUND__: JSON.stringify({

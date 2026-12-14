@@ -1,0 +1,18 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "declaration": false,
+    "emitDeclarationOnly": false,
+    "rootDir": "../../..",
+    "types": ["vitest/globals", "node", "vite/client"]
+  },
+  "include": [
+    "shims/build-styles.d.ts",
+    "types-generated/global.d.ts",
+    "./src/**/*.d.ts",
+    "docs/site/**/*.ts",
+    "docs/site/**/*.d.ts",
+    "docs/site/**/*.vue"
+  ]
+}

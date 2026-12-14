@@ -28,6 +28,7 @@ const route = useRoute()
 const baseUrl = import.meta.env.BASE_URL || '/'
 const siteTitle = __MAPLE_SITE__.title
 const siteLogo = __MAPLE_SITE__.logo.startsWith('/') ? baseUrl + __MAPLE_SITE__.logo.slice(1) : __MAPLE_SITE__.logo
+const siteRepository = __MAPLE_SITE__.repository || 'https://github.com/sparknest-team/maple-design-mobile'
 const isIframeMode = typeof window !== 'undefined' && window.location.pathname.endsWith('-iframe.html')
 const isMobileFrame = typeof window !== 'undefined' && window.frameElement?.id === 'mobile'
 const isPlaygroundMode =
@@ -59,6 +60,7 @@ async function loadLocalPlaygroundModules() {
 const loadLocalPlaygroundCompiler = () => import('@vue/compiler-sfc/dist/compiler-sfc.esm-browser.js')
 const themeScope = isMobileFrame ? 'demo' : 'site'
 const dark = ref(false)
+const darkRef = computed(() => dark.value)
 
 function syncStoredTheme() {
   const theme = getBrowserTheme(themeScope)
@@ -113,7 +115,7 @@ provideDocsContext({
   frontmatter,
   headers,
   pages: pagesRef,
-  dark,
+  dark: darkRef,
   setDark: (value: boolean) => {
     dark.value = value
   },
@@ -162,7 +164,7 @@ watch(
       :title="siteTitle"
       :logo="siteLogo"
       :home-path="`/${lang}/`"
-      :repository="config.pc.header.github"
+      :repository="siteRepository"
       :navbar="activeNavbar"
       :sidebar="activeSidebar"
       :search-index-url="searchIndexUrl"
