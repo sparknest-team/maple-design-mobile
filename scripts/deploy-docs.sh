@@ -30,6 +30,7 @@ fi
 pnpm build:doc
 
 docs_source=${DOCS_SOURCE:-packages/ui/site}
+node ./scripts/precompress-docs.mjs "$docs_source"
 rsync_options=(-az --delete -e "ssh -i $DOCS_KEY -o StrictHostKeyChecking=accept-new")
 if [[ "${DRY_RUN:-0}" == 1 ]]; then
   rsync_options+=(-n)

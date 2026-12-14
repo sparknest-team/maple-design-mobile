@@ -128,6 +128,7 @@ export default defineConfig({
     rolldownOptions: {
       output: {
         codeSplitting: {
+          minSize: 20000,
           groups: [
             { name: 'vendor-vue', test: /node_modules\/(?:vue|@vue|vue-router)\// },
             { name: 'vendor-docs-shell', test: /@sparknest\/ui-doc-preview-vue/ },

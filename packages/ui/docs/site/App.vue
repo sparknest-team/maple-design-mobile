@@ -19,9 +19,9 @@ import {
 import { pages, searchIndexUrl } from 'virtual:docs-site'
 import { iframeLoaders } from 'virtual:docs-iframes'
 import ThemeProvider from '../../src/theme-provider'
-import config from '@config'
-import Landing from './Landing.vue'
-import MapleThemeMenu from './MapleThemeMenu.vue'
+
+const Landing = defineAsyncComponent(() => import('./Landing.vue'))
+const MapleThemeMenu = defineAsyncComponent(() => import('./MapleThemeMenu.vue'))
 
 useDocsDirection()
 const route = useRoute()
