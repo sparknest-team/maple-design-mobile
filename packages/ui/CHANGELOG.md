@@ -1,5 +1,15 @@
 # @maple-design/ui-vue
 
+## 1.10.1
+
+### Patch Changes
+
+- [#110](https://github.com/sparknest-team/maple-design-mobile/pull/110) [`d562677`](https://github.com/sparknest-team/maple-design-mobile/commit/d5626779992be78751242bf6e75a0b198ec1f79b) Thanks [@sparknest-team](https://github.com/sparknest-team)! - 重新生成 `public/llms-full.*.txt`，同步 MCP 已上线文案与 `/vue/mcp` 接入地址。
+- Updated dependencies []:
+  - @maple-design/icons-vue@1.10.1
+  - @maple-design/shared-vue@1.10.1
+  - @maple-design/use-vue@1.10.1
+
 ## 1.10.0
 
 ### Minor Changes
