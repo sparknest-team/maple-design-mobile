@@ -7,6 +7,7 @@ import './docs.css'
 import { loaders, pages } from 'virtual:docs-site'
 import Locale from '../../src/locale'
 import App from './App.vue'
+import { resolveMobileRouterPath } from './mobile-frame-path'
 
 Locale.add('zh-CN', Locale.zhCN)
 Locale.add('en-US', Locale.enUS)
@@ -49,17 +50,28 @@ router.afterEach((to, from, failure) => {
   if (typeof document !== 'undefined') {document.documentElement.lang = english ? 'en-US' : 'zh-CN'}
 })
 
-if (typeof window !== 'undefined' && !location.pathname.endsWith('-iframe.html') && window.frameElement?.id === 'mobile') {
+const isMobilePreviewFrame =
+  typeof window !== 'undefined' &&
+  !location.pathname.endsWith('-iframe.html') &&
+  window.frameElement?.id === 'mobile'
+
+function syncMobileRoute(rawPath: unknown) {
+  const path = resolveMobileRouterPath(rawPath, import.meta.env.BASE_URL)
+  if (path && path !== router.currentRoute.value.fullPath) {
+    void router.replace(path)
+  }
+}
+
+if (isMobilePreviewFrame) {
   document.documentElement.classList.add('maple-mobile-preview')
   if (!('ontouchstart' in window)) {
     void import('@maple-design/touch-emulator-vue')
   }
   window.addEventListener('message', (event: MessageEvent) => {
-    if (event.source !== window.parent || event.origin !== location.origin) {return}
-    const path = event.data?.mapleDocsNavigate
-    if (typeof path === 'string' && path.startsWith('/') && !path.startsWith('//') && path !== router.currentRoute.value.fullPath) {
-      void router.replace(path)
+    if (event.source !== window.parent || event.origin !== location.origin) {
+      return
     }
+    syncMobileRoute(event.data?.mapleDocsNavigate)
   })
   window.parent.postMessage({ mapleDocsReady: true }, location.origin)
 }
@@ -68,6 +80,17 @@ const app = createApp(App)
 app.use(router)
 
 router.isReady().then(() => {
+  if (isMobilePreviewFrame) {
+    try {
+      if (window.parent !== window && window.parent.location.origin === location.origin) {
+        syncMobileRoute(
+          window.parent.location.pathname + window.parent.location.search + window.parent.location.hash,
+        )
+      }
+    } catch {
+      /* cross-origin parent */
+    }
+  }
   installScrollHash(router, '.ds-md-doc')
   app.mount('#app')
 })
