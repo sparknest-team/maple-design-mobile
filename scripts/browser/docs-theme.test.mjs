@@ -143,17 +143,17 @@ describe('phone-width documentation theme regression', { timeout: 600_000 }, () 
     const context = await browser.newContext(devices['iPhone 13'])
     try {
       const page = await context.newPage()
-      for (const [locale, components, tools] of [
-        ['zh-CN', '组件', 'AI 与工具'],
-        ['en-US', 'Components', 'AI and tools'],
+      for (const [locale, toggleLabel, components, tools] of [
+        ['zh-CN', '展开导航', '组件', 'AI 与工具'],
+        ['en-US', 'Toggle navigation', 'Components', 'AI and tools'],
       ]) {
-        await page.goto(origin + '/' + locale + '/quickstart/')
+        await page.goto(origin + '/' + locale + '/guide/quickstart/')
         assert.equal(await page.locator('html').getAttribute('lang'), locale)
         for (const [label, path] of [
-          [components, 'button'],
-          [tools, 'ai'],
+          [components, 'components/button'],
+          [tools, 'guide/ai'],
         ]) {
-          await page.getByRole('button', { name: 'Toggle Navbar' }).tap()
+          await page.getByRole('button', { name: toggleLabel }).tap()
           await page.getByRole('link', { name: label, exact: true }).filter({ visible: true }).tap()
           await page.waitForURL(origin + '/' + locale + '/' + path + '/')
         }
