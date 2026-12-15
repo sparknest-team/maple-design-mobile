@@ -28,7 +28,7 @@ const to = (url: string) => window.open(url, '_blank', 'noopener')
           <mp-space size="lg">
             <mp-button
               class="maple-doc-index__link-button"
-              type="primary"
+              status="primary"
               style="line-height: 1.2"
               @click="emit('start')"
             >

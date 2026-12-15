@@ -19,14 +19,16 @@ import {
 import { pages, searchIndexUrl } from 'virtual:docs-site'
 import { iframeLoaders } from 'virtual:docs-iframes'
 import ThemeProvider from '../../src/theme-provider'
-import Landing from './Landing.vue'
-import MapleThemeMenu from './MapleThemeMenu.vue'
+
+const Landing = defineAsyncComponent(() => import('./Landing.vue'))
+const MapleThemeMenu = defineAsyncComponent(() => import('./MapleThemeMenu.vue'))
 
 useDocsDirection()
 const route = useRoute()
 const baseUrl = import.meta.env.BASE_URL || '/'
 const siteTitle = __MAPLE_SITE__.title
 const siteLogo = __MAPLE_SITE__.logo.startsWith('/') ? baseUrl + __MAPLE_SITE__.logo.slice(1) : __MAPLE_SITE__.logo
+const siteRepository = __MAPLE_SITE__.repository || 'https://github.com/sparknest-team/maple-design-mobile'
 const isIframeMode = typeof window !== 'undefined' && window.location.pathname.endsWith('-iframe.html')
 const isMobileFrame = typeof window !== 'undefined' && window.frameElement?.id === 'mobile'
 const isPlaygroundMode =
@@ -46,6 +48,7 @@ async function loadLocalPlaygroundModules() {
     import('vue'),
     import('../../src/index'),
     import('@maple-design/icons-vue'),
+    import('./playground-styles'),
   ])
   return {
     vue,
@@ -57,6 +60,7 @@ async function loadLocalPlaygroundModules() {
 const loadLocalPlaygroundCompiler = () => import('@vue/compiler-sfc/dist/compiler-sfc.esm-browser.js')
 const themeScope = isMobileFrame ? 'demo' : 'site'
 const dark = ref(false)
+const darkRef = computed(() => dark.value)
 
 function syncStoredTheme() {
   const theme = getBrowserTheme(themeScope)
@@ -111,7 +115,7 @@ provideDocsContext({
   frontmatter,
   headers,
   pages: pagesRef,
-  dark,
+  dark: darkRef,
   setDark: (value: boolean) => {
     dark.value = value
   },
@@ -160,6 +164,7 @@ watch(
       :title="siteTitle"
       :logo="siteLogo"
       :home-path="`/${lang}/`"
+      :repository="siteRepository"
       :navbar="activeNavbar"
       :sidebar="activeSidebar"
       :search-index-url="searchIndexUrl"
