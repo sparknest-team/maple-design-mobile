@@ -1,5 +1,19 @@
 # @maple-design/ui-vue
 
+## 1.11.0
+
+### Minor Changes
+
+- [#126](https://github.com/sparknest-team/maple-design-mobile/pull/126) [`36b6ffd`](https://github.com/sparknest-team/maple-design-mobile/commit/36b6ffd92ac8d2ad7d7f35e3c76f9929127f3723) Thanks [@sparknest-team](https://github.com/sparknest-team)! - **Breaking Change:** Remove legacy boolean `error` prop and `'error'` validation status across form and field components in favor of semantic `status="danger"`, align component styles, and refresh generated documentation artifacts.
+
+### Patch Changes
+
+- [#128](https://github.com/sparknest-team/maple-design-mobile/pull/128) [`77ad1d3`](https://github.com/sparknest-team/maple-design-mobile/commit/77ad1d3fef728c22cb6e143ecd1a25128f8d2b40) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Fix ShowcaseOverview practices route, `/vue/` base prefix for markdown links, and duplicate component sidebar groups.
+- Updated dependencies []:
+  - @maple-design/icons-vue@1.11.0
+  - @maple-design/shared-vue@1.11.0
+  - @maple-design/use-vue@1.11.0
+
 ## 1.10.1
 
 ### Patch Changes

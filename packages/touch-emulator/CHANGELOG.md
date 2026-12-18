@@ -1,5 +1,9 @@
 # @maple-design/touch-emulator-vue
 
+## 1.11.0
+
+No changes in this release.
+
 ## 1.10.1
 
 No changes in this release.
