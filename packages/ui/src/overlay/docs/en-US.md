@@ -76,7 +76,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
 | `--mp-overlay-animation-duration` | `var(--mp-sys-motion-duration-slow)` | `transition` |
-| `--mp-overlay-background-color` | `var(--mp-sys-color-scrim)` | `background-color` |
+| `--mp-overlay-background-color` | `var(--mp-sys-color-scrim)` | `background`, `background-color` |
 | `--mp-overlay-content-z-index` | `var(--mp-sys-layer-raised)` | `z-index` |
 
 </div>

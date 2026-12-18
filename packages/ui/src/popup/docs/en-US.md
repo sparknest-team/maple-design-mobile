@@ -186,6 +186,11 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
+| `--mp-popup-backdrop-filter` | `var(--mp-sys-backdrop-filter-popup)` | `backdrop-filter` |
+| `--mp-popup-border-color` | `transparent` | `border` |
+| `--mp-popup-border-radius` | `0px` | `border-radius` |
+| `--mp-popup-border-width` | `var(--mp-sys-popup-border-width)` | `border` |
+| `--mp-popup-box-shadow` | `none` | `box-shadow` |
 | `--mp-popup-content-background-color` | `var(--mp-sys-color-surface-raised)` | `background-color` |
 | `--mp-popup-content-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-popup-overlay-background-color` | `var(--mp-sys-color-scrim)` | `background-color` |
@@ -198,7 +203,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --mp-popup-content-background-color: var(--mp-sys-color-surface-raised);
+  --mp-popup-border-color: transparent;
 }
 ```
 

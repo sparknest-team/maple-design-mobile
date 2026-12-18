@@ -1,7 +1,17 @@
 <template>
   <div
     ref="groupEl"
-    :class="classes(n(), n(`--${mode}`), n(`--${mode === 'line' ? orientation : 'horizontal'}`), n(`--${size}`))"
+    :class="
+      classes(
+        n(),
+        n(`--mode-${mode}`),
+        n(`--${mode}`),
+        n(`--orientation-${mode === 'line' ? orientation : 'horizontal'}`),
+        n(`--${mode === 'line' ? orientation : 'horizontal'}`),
+        n(`--size-${size}`),
+        n(`--${size}`),
+      )
+    "
     role="group"
     :aria-label="ariaLabel"
     :data-orientation="mode === 'line' ? orientation : undefined"

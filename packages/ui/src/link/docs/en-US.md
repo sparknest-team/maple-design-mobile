@@ -145,10 +145,10 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-link-danger-color` | `var(--mp-sys-color-content-danger)` | `color` |
 | `--mp-link-default-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-link-disabled-color` | `var(--mp-sys-color-content-disabled)` | `color` |
-| `--mp-link-focus-color` | `currentColor` | `outline` |
-| `--mp-link-focus-offset` | `2px` | `outline-offset` |
-| `--mp-link-focus-opacity` | `0.8` | `opacity` |
-| `--mp-link-focus-width` | `2px` | `outline` |
+| `--mp-link-focus-color` | `currentColor` | Component styling |
+| `--mp-link-focus-offset` | `2px` | Component styling |
+| `--mp-link-focus-opacity` | `0.8` | Component styling |
+| `--mp-link-focus-width` | `2px` | Component styling |
 | `--mp-link-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |
 | `--mp-link-icon-size` | `1em` | `font-size` |
 | `--mp-link-info-color` | `var(--mp-sys-color-content-info)` | `color` |

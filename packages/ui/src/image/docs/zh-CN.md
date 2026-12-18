@@ -515,7 +515,7 @@ import {
 | `--mp-image-preview-close-icon-top` | `14px` | `top` |
 | `--mp-image-preview-swipe-indicators-padding` | `16px 0` | `padding` |
 | `--mp-image-preview-swipe-indicators-text-color` | `#ddd` | `color` |
-| `--mp-image-preview-zoom-container-background` | `#000` | `background-color` |
+| `--mp-image-preview-zoom-container-background` | `#000` | `background`, `background-color` |
 
 </div>
 

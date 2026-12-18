@@ -12,6 +12,16 @@ Demonstrates unified validation across multiple form controls with submit and re
 ../example/demos/en-US/example.vue
 ```
 
+## Reading direction
+
+### Compact account form
+
+Inside a Form bound to `model`, use `compact` to switch the outer FormItem’s `layout` and `hide-label`. Keep the inner field mounted and give its input an accessible name that also works when the outer label is hidden.
+
+```demo
+../example/demos/en-US/compact-account.vue
+```
+
 ## Form appearance and layout
 
 ### Layout switching and item overrides
@@ -26,14 +36,6 @@ Combine `vertical`, `horizontal` and `inline` layouts with `direct / popup` edit
 
 ```demo
 ../example/demos/en-US/layout-comparison.vue
-```
-
-### Compact account form
-
-Inside a Form bound to `model`, use `compact` to switch the outer FormItem’s `layout` and `hide-label`. Keep the inner field mounted and give its input an accessible name that also works when the outer label is hidden.
-
-```demo
-../example/demos/en-US/compact-account.vue
 ```
 
 ### Label and content decoration

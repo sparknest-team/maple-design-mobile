@@ -116,8 +116,9 @@ outline 变体通过边框、filled 通过背景、standard 通过底线反馈�
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
 | `--mp-field-blur-color` | `var(--mp-sys-color-content-tertiary)` | `border-bottom`, `color` |
-| `--mp-field-border-radius` | `var(--mp-sys-radius-md)` | `border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius` |
-| `--mp-field-border-width` | `1px` | `border`, `border-bottom`, `margin-inline-start`, `min-height`, `padding-inline-start` |
+| `--mp-field-border-radius` | `var(--mp-sys-control-radius)` | `border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius` |
+| `--mp-field-border-width` | `var(--mp-sys-control-border-width)` | `border`, `border-bottom`, `margin-inline-start`, `margin-left`, `min-height`, `padding-inline-start` |
+| `--mp-field-box-shadow` | `none` | `box-shadow` |
 | `--mp-field-caret-color` | `currentColor` | `caret-color` |
 | `--mp-field-clear-icon-color` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-field-clear-icon-size` | `var(--mp-field-icon-size)` | `font-size` |
@@ -129,7 +130,7 @@ outline 变体通过边框、filled 通过背景、standard 通过底线反馈�
 | `--mp-field-control-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-field-control-text-color-disabled` | `var(--mp-sys-color-content-disabled)` | `-webkit-text-fill-color`, `color` |
 | `--mp-field-error-color` | `var(--mp-sys-color-status-danger)` | `border-bottom-color`, `border-color`, `color` |
-| `--mp-field-focus-color` | `var(--mp-sys-color-action-primary)` | `border-bottom-color`, `color` |
+| `--mp-field-focus-color` | `var(--mp-sys-color-accent)` | `border-bottom-color`, `color` |
 | `--mp-field-hint-duration` | `0.2s` | `transition` |
 | `--mp-field-hint-scale` | `0.75` | `font-size`, `top`, `transform` |
 | `--mp-field-hint-space` | `4px` | `padding`, `padding-inline-start` |
@@ -142,17 +143,17 @@ outline 变体通过边框、filled 通过背景、standard 通过底线反馈�
 | `--mp-field-placeholder-text-color` | `var(--mp-sys-color-content-tertiary)` | `color` |
 | `--mp-field-prefix-text-color` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-field-size-lg-font-size` | `16px` | `font-size` |
-| `--mp-field-size-lg-height` | `56px` | `flex`, `height`, `min-height` |
+| `--mp-field-size-lg-height` | `var(--mp-sys-control-height-lg)` | `flex`, `height`, `min-height` |
 | `--mp-field-size-md-font-size` | `16px` | `font-size` |
-| `--mp-field-size-md-height` | `48px` | `flex`, `height`, `min-height` |
+| `--mp-field-size-md-height` | `var(--mp-sys-control-height-sm)` | `flex`, `height`, `min-height` |
 | `--mp-field-size-sm-font-size` | `14px` | `font-size` |
-| `--mp-field-size-sm-height` | `40px` | `flex`, `height`, `min-height` |
+| `--mp-field-size-sm-height` | `calc(var(--mp-sys-control-height-xs) - 4px)` | `flex`, `height`, `min-height` |
 | `--mp-field-size-xl-font-size` | `18px` | `font-size` |
-| `--mp-field-size-xl-height` | `64px` | `flex`, `height`, `min-height` |
+| `--mp-field-size-xl-height` | `calc(var(--mp-sys-control-height-xl) + 4px)` | `flex`, `height`, `min-height` |
 | `--mp-field-size-xs-font-size` | `12px` | `font-size` |
-| `--mp-field-size-xs-height` | `32px` | `flex`, `height`, `min-height` |
+| `--mp-field-size-xs-height` | `calc(var(--mp-sys-control-height-xs) - 12px)` | `flex`, `height`, `min-height` |
 | `--mp-field-status-danger-background` | `var(--mp-field-variant-filled-background-error)` | `background` |
-| `--mp-field-status-danger-color` | `var(--mp-sys-color-status-danger)` | `border-bottom-color`, `border-color`, `color` |
+| `--mp-field-status-danger-color` | `var(--mp-field-error-color)` | `border-bottom-color`, `border-color`, `color` |
 | `--mp-field-status-info-background` | `color-mix(in srgb, var(--mp-field-status-info-color) 12%, var(--mp-field-variant-filled-background))` | `background` |
 | `--mp-field-status-info-color` | `var(--mp-sys-color-status-info)` | `background`, `border-bottom-color`, `border-color`, `color` |
 | `--mp-field-status-primary-background` | `color-mix(in srgb, var(--mp-field-status-primary-color) 12%, var(--mp-field-variant-filled-background))` | `background` |
@@ -168,18 +169,18 @@ outline 变体通过边框、filled 通过背景、standard 通过底线反馈�
 | `--mp-field-suffix-text-color` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-field-variant-filled-background` | `var(--mp-sys-color-surface-muted)` | `background` |
 | `--mp-field-variant-filled-background-disabled` | `var(--mp-color-fill-2)` | `background` |
-| `--mp-field-variant-filled-background-error` | `var(--mp-color-danger-light-1)` | `background` |
+| `--mp-field-variant-filled-background-error` | `color-mix(in srgb, var(--mp-sys-color-status-danger) var(--mp-sys-recipe-tonal-mix), var(--mp-sys-color-surface-default))` | `background` |
 | `--mp-field-variant-filled-background-focus` | `var(--mp-color-fill-3)` | `background` |
 | `--mp-field-variant-filled-background-hover` | `var(--mp-sys-color-state-hover)` | `background` |
 | `--mp-field-variant-outline-background` | `transparent` | `background` |
 | `--mp-field-variant-outline-border-color` | `var(--mp-sys-color-border-default)` | `border`, `border-color` |
 | `--mp-field-variant-outline-border-color-disabled` | `var(--mp-sys-color-border-subtle)` | `border-color` |
-| `--mp-field-variant-outline-border-color-error` | `var(--mp-sys-color-status-danger)` | `border-color` |
-| `--mp-field-variant-outline-border-color-focus` | `var(--mp-sys-color-action-primary)` | `border-color` |
+| `--mp-field-variant-outline-border-color-error` | `var(--mp-sys-color-status-danger)` | 组件样式 |
+| `--mp-field-variant-outline-border-color-focus` | `var(--mp-sys-color-accent)` | `border-color` |
 | `--mp-field-variant-outline-border-color-hover` | `color-mix(in srgb, var(--mp-field-variant-outline-border-color) 80%, var(--mp-sys-color-border-strong))` | `border-color` |
 | `--mp-field-variant-standard-line-color` | `var(--mp-field-blur-color)` | `border-bottom` |
 | `--mp-field-variant-standard-line-color-disabled` | `var(--mp-sys-color-border-subtle)` | `border-bottom-color` |
-| `--mp-field-variant-standard-line-color-error` | `var(--mp-field-error-color)` | `border-bottom-color` |
+| `--mp-field-variant-standard-line-color-error` | `var(--mp-field-error-color)` | 组件样式 |
 | `--mp-field-variant-standard-line-color-focus` | `var(--mp-field-focus-color)` | `border-bottom-color` |
 | `--mp-field-variant-standard-line-size` | `1px` | `border-bottom` |
 | `--mp-field-variant-standard-line-size-focus` | `2px` | `border-bottom-width` |

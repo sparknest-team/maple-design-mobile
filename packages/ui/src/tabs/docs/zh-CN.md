@@ -263,12 +263,12 @@ import {
 | `--mp-tabs-animation-duration` | `var(--mp-sys-motion-duration-standard)` | `animation` |
 | `--mp-tabs-background` | `var(--mp-sys-color-surface-default)` | `background` |
 | `--mp-tabs-border-color` | `var(--mp-sys-color-border-default)` | `background`, `border-color` |
-| `--mp-tabs-border-width` | `1px` | `border`, `bottom`, `height` |
-| `--mp-tabs-capsule-radius` | `12px` | `border-radius` |
+| `--mp-tabs-border-width` | `var(--mp-sys-border-width)` | `border`, `bottom`, `height`, `margin-inline-start` |
+| `--mp-tabs-capsule-radius` | `var(--mp-sys-radius-lg)` | `border-radius` |
 | `--mp-tabs-content-padding` | `var(--mp-sys-space-5)` | `padding-block`, `padding-inline-start` |
 | `--mp-tabs-control-height` | `var(--mp-sys-control-height-xs)` | `min-height`, `min-width` |
-| `--mp-tabs-focus-offset` | `-3px` | `outline-offset` |
-| `--mp-tabs-focus-width` | `2px` | `outline` |
+| `--mp-tabs-focus-offset` | `-3px` | 组件样式 |
+| `--mp-tabs-focus-width` | `2px` | 组件样式 |
 | `--mp-tabs-group-padding` | `var(--mp-sys-space-2)` | `padding` |
 | `--mp-tabs-header-padding` | `var(--mp-sys-space-4)` | `padding-inline` |
 | `--mp-tabs-hover-background` | `var(--mp-sys-color-state-hover)` | `background` |
@@ -293,9 +293,9 @@ import {
 | `--mp-tabs-size-xs-tab-font-size` | `var(--mp-sys-font-size-xs)` | `font-size` |
 | `--mp-tabs-size-xs-tab-height` | `var(--mp-sys-control-height-xs)` | `min-height` |
 | `--mp-tabs-size-xs-tab-padding` | `var(--mp-sys-space-2) var(--mp-sys-space-4)` | `padding` |
-| `--mp-tabs-tab-gap` | `var(--mp-sys-space-2)` | `gap` |
+| `--mp-tabs-tab-gap` | `var(--mp-sys-space-2)` | `gap`, `margin-inline-start` |
 | `--mp-tabs-title-text-color` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-tabs-title-text-color-active` | `var(--mp-sys-color-action-primary)` | `background`, `color`, `outline` |
+| `--mp-tabs-title-text-color-active` | `var(--mp-sys-color-content-accent)` | `background`, `border-bottom-color`, `color` |
 | `--mp-tabs-title-text-color-disabled` | `var(--mp-sys-color-content-disabled)` | `color` |
 | `--mp-tabs-touch-target` | `var(--mp-sys-control-touch-target)` | `min-height`, `min-width` |
 

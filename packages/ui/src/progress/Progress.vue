@@ -3,8 +3,11 @@
     :class="
       classes(
         n(),
+        n(`--mode-${mode}`),
         n(`--${mode}`),
+        n(`--size-${dimensions.preset}`),
         n(`--${dimensions.preset}`),
+        n(`--status-${resolvedStatus}`),
         n(`--${resolvedStatus}`),
         [stepCount > 0, n('--steps')],
         [indeterminate, n('--indeterminate')],

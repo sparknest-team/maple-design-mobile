@@ -144,7 +144,7 @@ NavMenu 继承最近的原生 `dir`，支持动态切换和局部覆盖。导航
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--mp-nav-menu-active-color` | `var(--mp-sys-color-action-primary)` | `color`, `outline` |
+| `--mp-nav-menu-active-color` | `var(--mp-sys-color-action-primary)` | `color` |
 | `--mp-nav-menu-arrow-size` | `6px` | `height`, `width` |
 | `--mp-nav-menu-background` | `var(--mp-sys-color-surface-overlay)` | `background` |
 | `--mp-nav-menu-border-color` | `var(--mp-sys-color-border-default)` | `border-top` |
@@ -152,13 +152,13 @@ NavMenu 继承最近的原生 `dir`，支持动态切换和局部覆盖。导航
 | `--mp-nav-menu-disabled-color` | `var(--mp-color-text-disabled)` | `color` |
 | `--mp-nav-menu-font-size` | `var(--mp-font-size-md)` | `font-size` |
 | `--mp-nav-menu-gap` | `8px` | `gap` |
-| `--mp-nav-menu-height` | `48px` | `min-height` |
+| `--mp-nav-menu-height` | `48px` | `inset`, `min-height` |
 | `--mp-nav-menu-padding` | `12px 16px` | `padding` |
 | `--mp-nav-menu-panel-padding` | `12px` | `padding`, `padding-bottom` |
-| `--mp-nav-menu-size-lg-height` | `56px` | `min-height` |
-| `--mp-nav-menu-size-sm-height` | `40px` | `min-height` |
-| `--mp-nav-menu-size-xl-height` | `64px` | `min-height` |
-| `--mp-nav-menu-size-xs-height` | `32px` | `min-height` |
+| `--mp-nav-menu-size-lg-height` | `56px` | `inset`, `min-height` |
+| `--mp-nav-menu-size-sm-height` | `40px` | `inset`, `min-height` |
+| `--mp-nav-menu-size-xl-height` | `64px` | `inset`, `min-height` |
+| `--mp-nav-menu-size-xs-height` | `32px` | `inset`, `min-height` |
 | `--mp-nav-menu-transition-duration` | `200ms` | `transition` |
 
 </div>

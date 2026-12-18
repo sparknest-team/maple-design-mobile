@@ -1,7 +1,7 @@
 <template>
   <div
     v-show="visible"
-    :class="classes(n(), n(`--${status}`), n(`--variant-${variant}`), n('$--box'))"
+    :class="classes(n(), n(`--status-${status}`), n(`--variant-${variant}`), n(`--${status}`), n('$--box'))"
     :style="rootStyle"
     role="status"
     :aria-live="scrollable ? 'off' : 'polite'"

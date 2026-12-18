@@ -250,7 +250,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-input-number-addon-border-color` | `var(--mp-sys-color-border-default)` | `border` |
 | `--mp-input-number-addon-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-input-number-border-radius` | `var(--mp-field-border-radius)` | `border-end-end-radius`, `border-end-start-radius`, `border-start-end-radius`, `border-start-start-radius` |
-| `--mp-input-number-border-width` | `1px` | `border`, `border-inline-end`, `border-inline-start`, `border-top`, `outline`, `outline-offset` |
+| `--mp-input-number-border-width` | `1px` | `border`, `border-bottom`, `border-end-end-radius`, `border-end-start-radius`, `border-inline-end`, `border-inline-start`, `border-start-end-radius`, `border-start-start-radius`, `border-top`, `margin-inline-start` |
 | `--mp-input-number-caret-color` | `var(--mp-field-caret-color)` | `caret-color` |
 | `--mp-input-number-size-lg-step-button-width` | `var(--mp-sys-control-height-lg)` | `width` |
 | `--mp-input-number-size-md-step-button-width` | `var(--mp-sys-control-height-md)` | `width` |

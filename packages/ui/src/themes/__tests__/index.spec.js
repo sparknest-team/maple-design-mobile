@@ -95,27 +95,34 @@ test('dark badge keeps governed status roles', () => {
   for (const overrides of [Themes.default.dark]) {
     const theme = { ...defaults, ...overrides }
     expect(theme['--mp-badge-description-text-color']).toBe('var(--mp-sys-color-content-primary)')
-    expect(theme['--mp-badge-status-default-bg-color']).toBe('rgb(var(--mp-gray-9))')
-    expect(theme['--mp-badge-status-default-text-color']).toBe('var(--mp-sys-color-content-on-bright)')
-    expect(theme['--mp-badge-text-color']).toBe('var(--mp-sys-color-content-on-dark)')
-    expect(theme['--mp-badge-status-tertiary-text-color']).toBe('var(--mp-sys-color-content-primary)')
+    expect(theme['--mp-badge-status-default-bg-color']).toBe('var(--mp-sys-color-status-default)')
+    expect(theme['--mp-badge-status-default-text-color']).toBe('var(--mp-sys-color-content-on-default)')
+    expect(theme['--mp-badge-text-color']).toBe('var(--mp-sys-color-content-on-action)')
+    expect(theme['--mp-badge-status-tertiary-text-color']).toBe('var(--mp-sys-color-content-on-tertiary)')
     for (const status of ['info', 'success', 'warning', 'danger']) {
       expect(theme[`--mp-badge-status-${status}-bg-color`]).toBe(`var(--mp-sys-color-status-${status})`)
-      expect(theme[`--mp-badge-status-${status}-text-color`]).toBe('var(--mp-sys-color-content-on-dark)')
+      expect(theme[`--mp-badge-status-${status}-text-color`]).toBe(`var(--mp-sys-color-content-on-${status})`)
       expect(theme[`--mp-badge-variant-outline-status-${status}-text-color`]).toBe(
         `var(--mp-sys-color-content-${status})`,
       )
     }
     expect(theme['--mp-badge-status-primary-bg-color']).toBe('var(--mp-sys-color-action-primary)')
-    expect(theme['--mp-badge-status-primary-text-color']).toBe('var(--mp-sys-color-content-on-dark)')
+    expect(theme['--mp-badge-status-primary-text-color']).toBe('var(--mp-sys-color-content-on-action)')
     expect(theme['--mp-badge-variant-outline-status-primary-text-color']).toBe('var(--mp-sys-color-content-brand)')
     expect(theme['--mp-badge-variant-outline-status-default-text-color']).toBe('var(--mp-sys-color-content-primary)')
   }
 })
 
-test('default theme exposes teal brand colors', () => {
-  expect(Themes.default.light['--mp-primary-6']).toBe('0, 190, 190')
-  expect(Themes.default.dark['--mp-primary-6']).toBe('41, 203, 197')
+test('default theme exposes teal brand colors as standard hex colors', () => {
+  expect(Themes.default.light['--mp-primary-6']).toBe('#00bebe')
+  expect(Themes.default.dark['--mp-primary-6']).toBe('#29cbc5')
+})
+
+test('Themes.fromSeed generates contrast-safe mobile tokens', () => {
+  const lime = Themes.fromSeed({ primary: '#eaff68', accent: '#816ce0', radius: 'pill' })
+  expect(lime['--mp-sys-color-action-primary']).toBe('#eaff68')
+  expect(lime['--mp-sys-color-content-on-action']).toBe('#1d2129')
+  expect(lime['--mp-sys-color-accent']).toBe('#816ce0')
 })
 
 test('toViewport', () => {

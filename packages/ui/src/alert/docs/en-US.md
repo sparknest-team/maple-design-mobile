@@ -163,14 +163,15 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | --- | --- | --- |
 | `--mp-alert-action-margin-left` | `var(--mp-sys-space-5)` | `margin-inline-start` |
 | `--mp-alert-border-radius` | `var(--mp-sys-radius-md)` | `border-radius` |
-| `--mp-alert-border-width` | `1px` | `border` |
+| `--mp-alert-border-width` | `var(--mp-sys-border-width)` | `border` |
+| `--mp-alert-box-shadow` | `none` | `box-shadow` |
 | `--mp-alert-close-duration` | `var(--mp-sys-motion-duration-slow)` | `transition` |
 | `--mp-alert-close-margin-left` | `var(--mp-sys-space-4)` | `margin-inline-start` |
 | `--mp-alert-default-danger-bg` | `var(--mp-sys-color-status-danger)` | `background-color` |
-| `--mp-alert-default-default-bg` | `var(--mp-color-black)`<br>`rgb(var(--mp-gray-9))` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-alert-default-default-color` | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | `color` |
+| `--mp-alert-default-default-bg` | `var(--mp-sys-color-status-default)` | `background-color` |
+| `--mp-alert-default-default-color` | `var(--mp-sys-color-content-on-default)` | `color` |
 | `--mp-alert-default-info-bg` | `var(--mp-sys-color-status-info)` | `background-color` |
-| `--mp-alert-default-solid-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-alert-default-solid-color` | `var(--mp-sys-color-content-on-action)` | `color` |
 | `--mp-alert-default-success-bg` | `var(--mp-sys-color-status-success)` | `background-color` |
 | `--mp-alert-default-warning-bg` | `var(--mp-sys-color-status-warning)` | `background-color` |
 | `--mp-alert-font-size-content` | `var(--mp-sys-font-size-md)` | `font-size` |
@@ -204,49 +205,49 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-alert-padding-horizontal-with-title` | `var(--mp-sys-space-6)` | `padding` |
 | `--mp-alert-padding-vertical` | `var(--mp-sys-space-4)` | `padding` |
 | `--mp-alert-padding-vertical-with-title` | `var(--mp-sys-space-6)` | `padding` |
-| `--mp-alert-standard-danger-bg` | `color-mix(in srgb, rgb(var(--mp-danger-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
-| `--mp-alert-standard-danger-border` | `rgb(var(--mp-danger-3))` | `border-color` |
+| `--mp-alert-standard-danger-bg` | `color-mix(in srgb, var(--mp-sys-color-status-danger) var(--mp-sys-recipe-standard-bg-mix), var(--mp-sys-color-surface-default))` | `background-color` |
+| `--mp-alert-standard-danger-border` | `color-mix(in srgb, var(--mp-sys-color-status-danger) var(--mp-sys-recipe-standard-border-mix), var(--mp-sys-color-surface-default))` | `border-color` |
 | `--mp-alert-standard-danger-content` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-standard-danger-icon` | `var(--mp-sys-color-status-danger)` | `color` |
 | `--mp-alert-standard-danger-title` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-alert-standard-default-bg` | `color-mix(in srgb, rgb(var(--mp-gray-2)) 60%, var(--mp-sys-color-surface-default))` | `background-color` |
+| `--mp-alert-standard-default-bg` | `color-mix(in srgb, var(--mp-sys-color-content-primary) 5%, var(--mp-sys-color-surface-default))` | `background-color` |
 | `--mp-alert-standard-default-border` | `var(--mp-sys-color-border-default)` | `border-color` |
 | `--mp-alert-standard-default-content` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-standard-default-icon` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-standard-default-title` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-alert-standard-info-bg` | `color-mix(in srgb, rgb(var(--mp-info-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
-| `--mp-alert-standard-info-border` | `rgb(var(--mp-info-3))` | `border-color` |
+| `--mp-alert-standard-info-bg` | `color-mix(in srgb, var(--mp-sys-color-status-info) var(--mp-sys-recipe-standard-bg-mix), var(--mp-sys-color-surface-default))` | `background-color` |
+| `--mp-alert-standard-info-border` | `color-mix(in srgb, var(--mp-sys-color-status-info) var(--mp-sys-recipe-standard-border-mix), var(--mp-sys-color-surface-default))` | `border-color` |
 | `--mp-alert-standard-info-content` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-standard-info-icon` | `var(--mp-sys-color-status-info)` | `color` |
 | `--mp-alert-standard-info-title` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-alert-standard-success-bg` | `color-mix(in srgb, rgb(var(--mp-success-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
-| `--mp-alert-standard-success-border` | `rgb(var(--mp-success-3))` | `border-color` |
+| `--mp-alert-standard-success-bg` | `color-mix(in srgb, var(--mp-sys-color-status-success) var(--mp-sys-recipe-standard-bg-mix), var(--mp-sys-color-surface-default))` | `background-color` |
+| `--mp-alert-standard-success-border` | `color-mix(in srgb, var(--mp-sys-color-status-success) var(--mp-sys-recipe-standard-border-mix), var(--mp-sys-color-surface-default))` | `border-color` |
 | `--mp-alert-standard-success-content` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-standard-success-icon` | `var(--mp-sys-color-status-success)` | `color` |
 | `--mp-alert-standard-success-title` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-alert-standard-warning-bg` | `color-mix(in srgb, rgb(var(--mp-warning-1)) 45%, var(--mp-sys-color-surface-default))` | `background-color` |
-| `--mp-alert-standard-warning-border` | `rgb(var(--mp-warning-3))` | `border-color` |
+| `--mp-alert-standard-warning-bg` | `color-mix(in srgb, var(--mp-sys-color-status-warning) var(--mp-sys-recipe-standard-bg-mix), var(--mp-sys-color-surface-default))` | `background-color` |
+| `--mp-alert-standard-warning-border` | `color-mix(in srgb, var(--mp-sys-color-status-warning) var(--mp-sys-recipe-standard-border-mix), var(--mp-sys-color-surface-default))` | `border-color` |
 | `--mp-alert-standard-warning-content` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-standard-warning-icon` | `var(--mp-sys-color-status-warning)` | `color` |
 | `--mp-alert-standard-warning-title` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-alert-title-margin-bottom` | `var(--mp-sys-space-2)` | `margin-top` |
-| `--mp-alert-tonal-danger-bg` | `color-mix(in srgb, var(--mp-sys-color-status-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-danger) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-alert-tonal-danger-bg` | `color-mix(in srgb, var(--mp-sys-color-status-danger) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
 | `--mp-alert-tonal-danger-content` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-tonal-danger-icon` | `var(--mp-sys-color-status-danger)` | `color` |
 | `--mp-alert-tonal-danger-title` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-alert-tonal-default-bg` | `color-mix(in srgb, var(--mp-sys-color-content-primary) 8%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 12%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-alert-tonal-default-bg` | `color-mix(in srgb, var(--mp-sys-color-content-primary) var(--mp-sys-recipe-tonal-neutral-default), transparent)` | `background-color` |
 | `--mp-alert-tonal-default-content` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-tonal-default-icon` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-tonal-default-title` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-alert-tonal-info-bg` | `color-mix(in srgb, var(--mp-sys-color-status-info) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-info) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-alert-tonal-info-bg` | `color-mix(in srgb, var(--mp-sys-color-status-info) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
 | `--mp-alert-tonal-info-content` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-tonal-info-icon` | `var(--mp-sys-color-status-info)` | `color` |
 | `--mp-alert-tonal-info-title` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-alert-tonal-success-bg` | `color-mix(in srgb, var(--mp-sys-color-status-success) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-success) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-alert-tonal-success-bg` | `color-mix(in srgb, var(--mp-sys-color-status-success) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
 | `--mp-alert-tonal-success-content` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-tonal-success-icon` | `var(--mp-sys-color-status-success)` | `color` |
 | `--mp-alert-tonal-success-title` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-alert-tonal-warning-bg` | `color-mix(in srgb, var(--mp-sys-color-status-warning) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-warning) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-alert-tonal-warning-bg` | `color-mix(in srgb, var(--mp-sys-color-status-warning) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
 | `--mp-alert-tonal-warning-content` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-tonal-warning-icon` | `var(--mp-sys-color-status-warning)` | `color` |
 | `--mp-alert-tonal-warning-title` | `var(--mp-sys-color-content-primary)` | `color` |

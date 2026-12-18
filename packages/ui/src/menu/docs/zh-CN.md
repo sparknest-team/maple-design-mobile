@@ -288,9 +288,12 @@ import type {
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
+| `--mp-menu-backdrop-filter` | `var(--mp-sys-backdrop-filter-popup)` | `backdrop-filter` |
 | `--mp-menu-background-color` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
 | `--mp-menu-border-color` | `var(--mp-color-fill-3)` | `background-color`, `border`, `border-top` |
-| `--mp-menu-border-radius` | `2px` | `border-radius` |
+| `--mp-menu-border-radius` | `var(--mp-sys-popup-radius)` | `border-radius` |
+| `--mp-menu-border-width` | `var(--mp-sys-popup-border-width)` | `border` |
+| `--mp-menu-box-shadow` | `var(--mp-sys-popup-shadow)` | `box-shadow` |
 | `--mp-menu-group-title-font-size` | `var(--mp-font-size-sm)` | `font-size` |
 | `--mp-menu-group-title-height` | `20px` | `line-height` |
 | `--mp-menu-group-title-padding` | `4px 12px` | `padding` |

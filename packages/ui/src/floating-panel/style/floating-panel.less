@@ -6,12 +6,14 @@
   display: flex;
   flex-direction: column;
   z-index: var(--mp-floating-panel-z-index);
-  border-top: var(--mp-floating-panel-border-top);
+  border-top: var(--mp-floating-panel-border-width) solid var(--mp-floating-panel-border-color);
   border-top-left-radius: var(--mp-floating-panel-border-radius);
   border-top-right-radius: var(--mp-floating-panel-border-radius);
   border-bottom-right-radius: 0;
   border-bottom-left-radius: 0;
   background-color: var(--mp-floating-panel-background);
+  box-shadow: var(--mp-floating-panel-box-shadow);
+  backdrop-filter: var(--mp-floating-panel-backdrop-filter);
   will-change: transform;
   touch-action: none;
 

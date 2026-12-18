@@ -1,128 +1,141 @@
 @import '../../style/theme/local-scope.less';
+// Auto-generated from W3C DTCG 2025.10 Single Source of Truth.
 :root {
-  --mp-message-viewport-padding: 24px;
-  --mp-message-wrapper-margin-top: 5%;
-  --mp-message-wrapper-margin-bottom: 5%;
-  --mp-message-z-index: 2000;
-  --mp-message-box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  --mp-message-icon-font-size: 20px;
-  --mp-message-close-size: 32px;
-  --mp-message-close-margin-right: 4px;
+  --mp-message-action-margin: 0 8px;
+  --mp-message-border-radius: var(--mp-sys-popup-radius);
+  --mp-message-border-width: var(--mp-sys-popup-border-width);
+  --mp-message-box-shadow: var(--mp-sys-popup-shadow);
   --mp-message-close-border-radius: 50%;
-  --mp-message-focus-outline-width: 2px;
+  --mp-message-close-margin-right: 4px;
+  --mp-message-close-size: 32px;
+  --mp-message-content-padding: 14px 16px;
+  --mp-message-default-danger-bg: var(--mp-sys-color-status-danger);
+  --mp-message-default-danger-border-color: transparent;
+  --mp-message-default-danger-close-color: var(--mp-sys-color-content-on-danger);
+  --mp-message-default-danger-content-color: var(--mp-sys-color-content-on-danger);
+  --mp-message-default-danger-icon-color: var(--mp-sys-color-content-on-danger);
+  --mp-message-default-default-bg: var(--mp-sys-color-status-default);
+  --mp-message-default-default-border-color: transparent;
+  --mp-message-default-default-close-color: var(--mp-sys-color-content-on-default);
+  --mp-message-default-default-content-color: var(--mp-sys-color-content-on-default);
+  --mp-message-default-default-icon-color: var(--mp-sys-color-content-on-default);
+  --mp-message-default-info-bg: var(--mp-sys-color-status-info);
+  --mp-message-default-info-border-color: transparent;
+  --mp-message-default-info-close-color: var(--mp-sys-color-content-on-info);
+  --mp-message-default-info-content-color: var(--mp-sys-color-content-on-info);
+  --mp-message-default-info-icon-color: var(--mp-sys-color-content-on-info);
+  --mp-message-default-primary-bg: var(--mp-sys-color-action-primary);
+  --mp-message-default-primary-border-color: transparent;
+  --mp-message-default-primary-close-color: var(--mp-sys-color-content-on-action);
+  --mp-message-default-primary-content-color: var(--mp-sys-color-content-on-action);
+  --mp-message-default-primary-icon-color: var(--mp-sys-color-content-on-action);
+  --mp-message-default-success-bg: var(--mp-sys-color-status-success);
+  --mp-message-default-success-border-color: transparent;
+  --mp-message-default-success-close-color: var(--mp-sys-color-content-on-success);
+  --mp-message-default-success-content-color: var(--mp-sys-color-content-on-success);
+  --mp-message-default-success-icon-color: var(--mp-sys-color-content-on-success);
+  --mp-message-default-warning-bg: var(--mp-sys-color-status-warning);
+  --mp-message-default-warning-border-color: transparent;
+  --mp-message-default-warning-close-color: var(--mp-sys-color-content-on-warning);
+  --mp-message-default-warning-content-color: var(--mp-sys-color-content-on-warning);
+  --mp-message-default-warning-icon-color: var(--mp-sys-color-content-on-warning);
   --mp-message-focus-outline-offset: -4px;
+  --mp-message-focus-outline-width: 2px;
+  --mp-message-font-size: var(--mp-font-size-md);
+  --mp-message-icon-font-size: 20px;
+  --mp-message-icon-margin: 0 8px;
+  --mp-message-margin: 6px 24px;
+  --mp-message-text-danger-bg: var(--mp-sys-color-surface-overlay);
+  --mp-message-text-danger-border-color: transparent;
+  --mp-message-text-danger-close-color: var(--mp-sys-color-content-danger);
+  --mp-message-text-danger-content-color: var(--mp-sys-color-content-danger);
+  --mp-message-text-danger-icon-color: var(--mp-sys-color-content-danger);
+  --mp-message-text-default-bg: var(--mp-sys-color-surface-overlay);
+  --mp-message-text-default-border-color: transparent;
+  --mp-message-text-default-close-color: var(--mp-sys-color-content-primary);
+  --mp-message-text-default-content-color: var(--mp-sys-color-content-primary);
+  --mp-message-text-default-icon-color: var(--mp-sys-color-content-primary);
+  --mp-message-text-info-bg: var(--mp-sys-color-surface-overlay);
+  --mp-message-text-info-border-color: transparent;
+  --mp-message-text-info-close-color: var(--mp-sys-color-content-info);
+  --mp-message-text-info-content-color: var(--mp-sys-color-content-info);
+  --mp-message-text-info-icon-color: var(--mp-sys-color-content-info);
+  --mp-message-text-primary-bg: var(--mp-sys-color-surface-overlay);
+  --mp-message-text-primary-border-color: transparent;
+  --mp-message-text-primary-close-color: var(--mp-sys-color-content-brand);
+  --mp-message-text-primary-content-color: var(--mp-sys-color-content-brand);
+  --mp-message-text-primary-icon-color: var(--mp-sys-color-content-brand);
+  --mp-message-text-success-bg: var(--mp-sys-color-surface-overlay);
+  --mp-message-text-success-border-color: transparent;
+  --mp-message-text-success-close-color: var(--mp-sys-color-content-success);
+  --mp-message-text-success-content-color: var(--mp-sys-color-content-success);
+  --mp-message-text-success-icon-color: var(--mp-sys-color-content-success);
+  --mp-message-text-warning-bg: var(--mp-sys-color-surface-overlay);
+  --mp-message-text-warning-border-color: transparent;
+  --mp-message-text-warning-close-color: var(--mp-sys-color-content-warning);
+  --mp-message-text-warning-content-color: var(--mp-sys-color-content-warning);
+  --mp-message-text-warning-icon-color: var(--mp-sys-color-content-warning);
+  --mp-message-tonal-danger-bg: color-mix(
+    in srgb,
+    var(--mp-sys-color-status-danger) var(--mp-sys-recipe-tonal-mix),
+    transparent
+  );
+  --mp-message-tonal-danger-border-color: transparent;
+  --mp-message-tonal-danger-close-color: var(--mp-sys-color-content-primary);
+  --mp-message-tonal-danger-content-color: var(--mp-sys-color-content-primary);
+  --mp-message-tonal-danger-icon-color: var(--mp-sys-color-content-danger);
+  --mp-message-tonal-default-bg: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-primary) var(--mp-sys-recipe-tonal-neutral-default),
+    transparent
+  );
+  --mp-message-tonal-default-border-color: transparent;
+  --mp-message-tonal-default-close-color: var(--mp-sys-color-content-primary);
+  --mp-message-tonal-default-content-color: var(--mp-sys-color-content-primary);
+  --mp-message-tonal-default-icon-color: var(--mp-sys-color-content-primary);
+  --mp-message-tonal-info-bg: color-mix(
+    in srgb,
+    var(--mp-sys-color-status-info) var(--mp-sys-recipe-tonal-mix),
+    transparent
+  );
+  --mp-message-tonal-info-border-color: transparent;
+  --mp-message-tonal-info-close-color: var(--mp-sys-color-content-primary);
+  --mp-message-tonal-info-content-color: var(--mp-sys-color-content-primary);
+  --mp-message-tonal-info-icon-color: var(--mp-sys-color-content-info);
+  --mp-message-tonal-primary-bg: color-mix(
+    in srgb,
+    var(--mp-sys-color-action-primary) var(--mp-sys-recipe-tonal-mix),
+    transparent
+  );
+  --mp-message-tonal-primary-border-color: transparent;
+  --mp-message-tonal-primary-close-color: var(--mp-sys-color-content-primary);
+  --mp-message-tonal-primary-content-color: var(--mp-sys-color-content-primary);
+  --mp-message-tonal-primary-icon-color: var(--mp-sys-color-content-brand);
+  --mp-message-tonal-success-bg: color-mix(
+    in srgb,
+    var(--mp-sys-color-status-success) var(--mp-sys-recipe-tonal-mix),
+    transparent
+  );
+  --mp-message-tonal-success-border-color: transparent;
+  --mp-message-tonal-success-close-color: var(--mp-sys-color-content-primary);
+  --mp-message-tonal-success-content-color: var(--mp-sys-color-content-primary);
+  --mp-message-tonal-success-icon-color: var(--mp-sys-color-content-success);
+  --mp-message-tonal-warning-bg: color-mix(
+    in srgb,
+    var(--mp-sys-color-status-warning) var(--mp-sys-recipe-tonal-mix),
+    transparent
+  );
+  --mp-message-tonal-warning-border-color: transparent;
+  --mp-message-tonal-warning-close-color: var(--mp-sys-color-content-primary);
+  --mp-message-tonal-warning-content-color: var(--mp-sys-color-content-primary);
+  --mp-message-tonal-warning-icon-color: var(--mp-sys-color-content-warning);
   --mp-message-transition-distance: -12px;
   --mp-message-transition-duration: 150ms;
   --mp-message-transition-timing-function: var(--mp-cubic-bezier);
-  --mp-message-text-default-bg: var(--mp-sys-color-surface-overlay);
-  --mp-message-text-default-content-color: var(--mp-sys-color-content-primary);
-  --mp-message-text-default-icon-color: var(--mp-sys-color-content-primary);
-  --mp-message-text-default-border-color: transparent;
-  --mp-message-text-default-close-color: var(--mp-sys-color-content-primary);
-  --mp-message-text-primary-bg: var(--mp-sys-color-surface-overlay);
-  --mp-message-text-primary-content-color: var(--mp-sys-color-content-brand);
-  --mp-message-text-primary-icon-color: var(--mp-sys-color-content-brand);
-  --mp-message-text-primary-border-color: transparent;
-  --mp-message-text-primary-close-color: var(--mp-sys-color-content-brand);
-  --mp-message-text-info-bg: var(--mp-sys-color-surface-overlay);
-  --mp-message-text-info-content-color: var(--mp-sys-color-content-info);
-  --mp-message-text-info-icon-color: var(--mp-sys-color-content-info);
-  --mp-message-text-info-border-color: transparent;
-  --mp-message-text-info-close-color: var(--mp-sys-color-content-info);
-  --mp-message-text-success-bg: var(--mp-sys-color-surface-overlay);
-  --mp-message-text-success-content-color: var(--mp-sys-color-content-success);
-  --mp-message-text-success-icon-color: var(--mp-sys-color-content-success);
-  --mp-message-text-success-border-color: transparent;
-  --mp-message-text-success-close-color: var(--mp-sys-color-content-success);
-  --mp-message-text-warning-bg: var(--mp-sys-color-surface-overlay);
-  --mp-message-text-warning-content-color: var(--mp-sys-color-content-warning);
-  --mp-message-text-warning-icon-color: var(--mp-sys-color-content-warning);
-  --mp-message-text-warning-border-color: transparent;
-  --mp-message-text-warning-close-color: var(--mp-sys-color-content-warning);
-  --mp-message-text-danger-bg: var(--mp-sys-color-surface-overlay);
-  --mp-message-text-danger-content-color: var(--mp-sys-color-content-danger);
-  --mp-message-text-danger-icon-color: var(--mp-sys-color-content-danger);
-  --mp-message-text-danger-border-color: transparent;
-  --mp-message-text-danger-close-color: var(--mp-sys-color-content-danger);
-  --mp-message-tonal-default-bg: color-mix(in srgb, var(--mp-sys-color-content-primary) 8%, transparent);
-  --mp-message-tonal-default-content-color: var(--mp-sys-color-content-primary);
-  --mp-message-tonal-default-icon-color: var(--mp-sys-color-content-primary);
-  --mp-message-tonal-default-border-color: transparent;
-  --mp-message-tonal-default-close-color: var(--mp-sys-color-content-primary);
-  --mp-message-tonal-primary-bg: color-mix(in srgb, var(--mp-sys-color-action-primary) 12%, transparent);
-  --mp-message-tonal-primary-content-color: var(--mp-sys-color-content-primary);
-  --mp-message-tonal-primary-icon-color: var(--mp-sys-color-content-brand);
-  --mp-message-tonal-primary-border-color: transparent;
-  --mp-message-tonal-primary-close-color: var(--mp-sys-color-content-primary);
-  --mp-message-tonal-info-bg: color-mix(in srgb, var(--mp-sys-color-status-info) 12%, transparent);
-  --mp-message-tonal-info-content-color: var(--mp-sys-color-content-primary);
-  --mp-message-tonal-info-icon-color: var(--mp-sys-color-content-info);
-  --mp-message-tonal-info-border-color: transparent;
-  --mp-message-tonal-info-close-color: var(--mp-sys-color-content-primary);
-  --mp-message-tonal-success-bg: color-mix(in srgb, var(--mp-sys-color-status-success) 12%, transparent);
-  --mp-message-tonal-success-content-color: var(--mp-sys-color-content-primary);
-  --mp-message-tonal-success-icon-color: var(--mp-sys-color-content-success);
-  --mp-message-tonal-success-border-color: transparent;
-  --mp-message-tonal-success-close-color: var(--mp-sys-color-content-primary);
-  --mp-message-tonal-warning-bg: color-mix(in srgb, var(--mp-sys-color-status-warning) 12%, transparent);
-  --mp-message-tonal-warning-content-color: var(--mp-sys-color-content-primary);
-  --mp-message-tonal-warning-icon-color: var(--mp-sys-color-content-warning);
-  --mp-message-tonal-warning-border-color: transparent;
-  --mp-message-tonal-warning-close-color: var(--mp-sys-color-content-primary);
-  --mp-message-tonal-danger-bg: color-mix(in srgb, var(--mp-sys-color-status-danger) 12%, transparent);
-  --mp-message-tonal-danger-content-color: var(--mp-sys-color-content-primary);
-  --mp-message-tonal-danger-icon-color: var(--mp-sys-color-content-danger);
-  --mp-message-tonal-danger-border-color: transparent;
-  --mp-message-tonal-danger-close-color: var(--mp-sys-color-content-primary);
-  --mp-message-default-default-bg: var(--mp-color-black);
-  --mp-message-default-default-content-color: var(--mp-sys-color-content-on-dark);
-  --mp-message-default-default-icon-color: var(--mp-sys-color-content-on-dark);
-  --mp-message-default-default-border-color: transparent;
-  --mp-message-default-default-close-color: var(--mp-sys-color-content-on-dark);
-  --mp-message-default-primary-bg: var(--mp-sys-color-action-primary);
-  --mp-message-default-primary-content-color: var(--mp-sys-color-content-on-dark);
-  --mp-message-default-primary-icon-color: var(--mp-sys-color-content-on-dark);
-  --mp-message-default-primary-border-color: transparent;
-  --mp-message-default-primary-close-color: var(--mp-sys-color-content-on-dark);
-  --mp-message-default-info-bg: var(--mp-sys-color-status-info);
-  --mp-message-default-info-content-color: var(--mp-sys-color-content-on-dark);
-  --mp-message-default-info-icon-color: var(--mp-sys-color-content-on-dark);
-  --mp-message-default-info-border-color: transparent;
-  --mp-message-default-info-close-color: var(--mp-sys-color-content-on-dark);
-  --mp-message-default-success-bg: var(--mp-sys-color-status-success);
-  --mp-message-default-success-content-color: var(--mp-sys-color-content-on-dark);
-  --mp-message-default-success-icon-color: var(--mp-sys-color-content-on-dark);
-  --mp-message-default-success-border-color: transparent;
-  --mp-message-default-success-close-color: var(--mp-sys-color-content-on-dark);
-  --mp-message-default-warning-bg: var(--mp-sys-color-status-warning);
-  --mp-message-default-warning-content-color: var(--mp-sys-color-content-on-dark);
-  --mp-message-default-warning-icon-color: var(--mp-sys-color-content-on-dark);
-  --mp-message-default-warning-border-color: transparent;
-  --mp-message-default-warning-close-color: var(--mp-sys-color-content-on-dark);
-  --mp-message-default-danger-bg: var(--mp-sys-color-status-danger);
-  --mp-message-default-danger-content-color: var(--mp-sys-color-content-on-dark);
-  --mp-message-default-danger-icon-color: var(--mp-sys-color-content-on-dark);
-  --mp-message-default-danger-border-color: transparent;
-  --mp-message-default-danger-close-color: var(--mp-sys-color-content-on-dark);
-
+  --mp-message-viewport-padding: 24px;
   --mp-message-width: 256px;
-  --mp-message-border-radius: 4px;
-  --mp-message-font-size: var(--mp-font-size-md);
-  --mp-message-margin: 6px 24px;
-  --mp-message-content-padding: 14px 16px;
-  --mp-message-action-margin: 0 8px;
-  --mp-message-icon-margin: 0 8px;
-}
-
-:root[maple-theme='dark'] {
-  --mp-message-default-default-bg: rgb(var(--mp-gray-9));
-  --mp-message-default-default-content-color: var(--mp-sys-color-content-on-bright);
-  --mp-message-default-default-icon-color: var(--mp-sys-color-content-on-bright);
-  --mp-message-default-default-close-color: var(--mp-sys-color-content-on-bright);
-  --mp-message-tonal-default-bg: color-mix(in srgb, var(--mp-sys-color-content-on-dark) 12%, transparent);
-  --mp-message-tonal-primary-bg: color-mix(in srgb, var(--mp-sys-color-action-primary) 18%, transparent);
-  --mp-message-tonal-info-bg: color-mix(in srgb, var(--mp-sys-color-status-info) 18%, transparent);
-  --mp-message-tonal-success-bg: color-mix(in srgb, var(--mp-sys-color-status-success) 18%, transparent);
-  --mp-message-tonal-warning-bg: color-mix(in srgb, var(--mp-sys-color-status-warning) 18%, transparent);
-  --mp-message-tonal-danger-bg: color-mix(in srgb, var(--mp-sys-color-status-danger) 18%, transparent);
+  --mp-message-wrapper-margin-bottom: 5%;
+  --mp-message-wrapper-margin-top: 5%;
+  --mp-message-z-index: 2000;
+  --mp-message-backdrop-filter: var(--mp-sys-backdrop-filter-popup);
 }

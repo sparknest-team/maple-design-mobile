@@ -59,6 +59,7 @@
     --mp-internal-section-fill: var(--mp-section-tonal-background);
     --mp-internal-section-outline: var(--mp-section-outline-color);
   }
+  &--status-default > &__surface,
   &--default > &__surface {
     --mp-internal-section-accent: var(--mp-color-border-3);
   }
@@ -69,20 +70,26 @@
     danger: danger;
   };
   each(@status-palettes, {
+    &--status-@{key} > &__surface,
     &--@{key} > &__surface {
       --mp-internal-section-accent: var(~'--mp-sys-color-status-@{key}');
-      --mp-internal-section-fill: color-mix(in srgb, rgb(var(~'--mp-@{value}-1')) 45%, var(--mp-section-card-background));
+      --mp-internal-section-fill: color-mix(in srgb, var(--mp-internal-section-accent) var(--mp-sys-recipe-standard-bg-mix), var(--mp-section-card-background));
       --mp-internal-section-outline: var(--mp-internal-section-accent);
     }
   });
+  &--variant-tonal > &__surface,
   &--tonal > &__surface,
+  &--variant-outline > &__surface,
   &--outline > &__surface {
     padding: var(--mp-internal-section-card-padding);
     border-radius: var(--mp-section-card-radius);
+    box-shadow: var(--mp-section-card-box-shadow);
   }
+  &--variant-tonal > &__surface,
   &--tonal > &__surface {
     background-color: var(--mp-internal-section-fill);
   }
+  &--variant-outline > &__surface,
   &--outline > &__surface {
     border: var(--mp-section-divider-width) solid var(--mp-internal-section-outline);
   }
@@ -103,7 +110,9 @@
   &__surface--marked::before {
     inset-block: 0;
   }
+  &--variant-tonal > &__surface--marked::before,
   &--tonal > &__surface--marked::before,
+  &--variant-outline > &__surface--marked::before,
   &--outline > &__surface--marked::before {
     inset-inline: 0;
     width: auto;
@@ -111,6 +120,7 @@
     border-inline-start: var(--mp-section-marker-width) solid var(--mp-internal-section-accent);
     background: none;
   }
+  &--variant-outline > &__surface--marked::before,
   &--outline > &__surface--marked::before {
     border-radius: max(0px, calc(var(--mp-section-card-radius) - var(--mp-section-divider-width)));
   }
@@ -120,10 +130,13 @@
     transform: translateY(-50%);
   }
   &__label--marked,
+  &--variant-plain > &__surface--marked,
   &--plain > &__surface--marked,
+  &--variant-heading-line > &__surface--marked,
   &--heading-line > &__surface--marked {
     padding-inline-start: calc(var(--mp-section-marker-width) + var(--mp-section-marker-gap));
   }
+  &--variant-plain > &__surface,
   &--plain > &__surface {
     padding-inline-end: var(--mp-section-marker-gap);
   }

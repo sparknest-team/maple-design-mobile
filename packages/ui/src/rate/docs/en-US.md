@@ -214,9 +214,9 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-rate-disabled-color` | `var(--mp-sys-color-content-disabled)` | `color` |
 | `--mp-rate-empty-color` | `var(--mp-color-text)` | `color` |
 | `--mp-rate-error-color` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-rate-focus-color` | `var(--mp-sys-color-action-primary)` | `outline` |
-| `--mp-rate-focus-offset` | `2px` | `outline-offset` |
-| `--mp-rate-focus-width` | `2px` | `outline` |
+| `--mp-rate-focus-color` | `var(--mp-sys-color-action-primary)` | Component styling |
+| `--mp-rate-focus-offset` | `2px` | Component styling |
+| `--mp-rate-focus-width` | `2px` | Component styling |
 | `--mp-rate-gap` | `0px` | `margin-inline-end` |
 | `--mp-rate-min-height` | `0px` | `min-height` |
 | `--mp-rate-scale-duration` | `250ms` | `animation` |

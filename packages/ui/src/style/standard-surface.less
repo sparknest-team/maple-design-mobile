@@ -1,9 +1,40 @@
-.standard-surface(@palette) when not (@palette = neutral) {
-  background-color: color-mix(in srgb, rgb(var(~'--mp-@{palette}-1')) 45%, var(--mp-sys-color-surface-default));
-  border-color: rgb(var(~'--mp-@{palette}-3'));
+.standard-surface(@palette) when (@palette = primary) {
+  background-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-action-primary) var(--mp-sys-recipe-standard-bg-mix),
+    var(--mp-sys-color-surface-default)
+  );
+  border-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-action-primary) var(--mp-sys-recipe-standard-border-mix),
+    var(--mp-sys-color-surface-default)
+  );
+}
+
+.standard-surface(@palette)
+  when (@palette = info), (@palette = success), (@palette = warning), (@palette = danger) {
+  background-color: color-mix(
+    in srgb,
+    var(~'--mp-sys-color-status-@{palette}') var(--mp-sys-recipe-standard-bg-mix),
+    var(--mp-sys-color-surface-default)
+  );
+  border-color: color-mix(
+    in srgb,
+    var(~'--mp-sys-color-status-@{palette}') var(--mp-sys-recipe-standard-border-mix),
+    var(--mp-sys-color-surface-default)
+  );
+}
+
+.standard-surface(@palette) when (@palette = gray) {
+  background-color: color-mix(
+    in srgb,
+    var(--mp-sys-color-status-secondary) var(--mp-sys-recipe-standard-bg-mix),
+    var(--mp-sys-color-surface-default)
+  );
+  border-color: var(--mp-sys-color-border-default);
 }
 
 .standard-surface(@palette) when (@palette = neutral) {
-  background-color: color-mix(in srgb, rgb(var(~'--mp-gray-2')) 60%, var(--mp-sys-color-surface-default));
+  background-color: color-mix(in srgb, var(--mp-sys-color-content-primary) 5%, var(--mp-sys-color-surface-default));
   border-color: var(--mp-sys-color-border-default);
 }

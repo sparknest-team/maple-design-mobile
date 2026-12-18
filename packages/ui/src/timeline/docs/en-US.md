@@ -133,7 +133,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | --- | --- | --- |
 | `--mp-timeline-alternate-horizontal-min-height` | `200px` | `min-height` |
 | `--mp-timeline-content-text-color` | `var(--mp-color-text-1)` | `color` |
-| `--mp-timeline-dot-bg` | `rgb(var(--mp-primary-6))` | `background-color`, `border`, `color` |
+| `--mp-timeline-dot-bg` | `var(--mp-primary-6)` | `background-color`, `border`, `color` |
 | `--mp-timeline-dot-bg-hollow` | `var(--mp-color-bg-2)` | `background-color` |
 | `--mp-timeline-dot-border-radius` | `50%` | `border-radius` |
 | `--mp-timeline-dot-border-width-hollow` | `2px` | `border` |

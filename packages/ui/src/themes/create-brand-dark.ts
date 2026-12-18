@@ -74,6 +74,10 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
   aliases(['color-border-2', 'sys-color-border-default'], border)
   aliases(['color-border-3', 'color-border-4', 'sys-color-border-strong'], tertiary)
   aliases(['color-primary', 'sys-color-action-primary'], action)
+  set('sys-color-content-on-action', onAction)
+  set('sys-color-accent', accent)
+  set('sys-color-content-accent', accent)
+  set('sys-color-content-on-accent', onAction)
   set('sys-color-content-brand', 'var(--mp-sys-color-action-primary)')
   set('button-primary-foreground-color', 'var(--mp-sys-color-action-primary)')
   set('button-primary-standard-text-color', 'var(--mp-button-primary-foreground-color)')
@@ -386,10 +390,18 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
     set(`button-${status}-foreground-color`, statusContent[status])
     aliases([`color-${status}-light-1`, `button-${status}-disabled-color`], weak)
   }
-  // RGB channels remain compatible with rgb()/rgba() consumers throughout Maple.
+  // Standard CSS #rrggbb hex palette steps (bare RGB channel tuples are retired).
   const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
-  const mix = (a: number[], b: number[], amount: number) =>
-    a.map((v, i) => Math.round(v + (b[i] - v) * amount)).join(', ')
+  const toHex = (arr: number[]) =>
+    '#' +
+    arr
+      .map((v) =>
+        Math.max(0, Math.min(255, Math.round(v)))
+          .toString(16)
+          .padStart(2, '0'),
+      )
+      .join('')
+  const mix = (a: number[], b: number[], amount: number) => toHex(a.map((v, i) => v + (b[i] - v) * amount))
   for (const [palette, color] of [
     ['brand', action],
     ['primary', action],
@@ -407,6 +419,6 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
       set(`${palette}-${i + 7}`, mix(channels, [255, 255, 255], amount))
     }
   }
-  set('primary-7', rgb(pressed).join(', '))
+  set('primary-7', pressed.toLowerCase())
   return dark
 }
