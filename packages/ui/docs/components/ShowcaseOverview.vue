@@ -146,7 +146,7 @@ function restart() {
       <p>从跨端交互、业务表单、主题和数据联动，看到组件怎样解决真实问题。每个专题都有操作步骤、结果与源码。</p>
       <div class="showcase-hub__actions">
         <RouterLink :to="link(mobile ? 'showcaseStrengths' : 'strengths')">核心特点 →</RouterLink
-        ><RouterLink :to="`/${language}/showcasePractices`">最佳实践 →</RouterLink
+        ><RouterLink :to="link('showcasePractices')">最佳实践 →</RouterLink
         ><RouterLink :to="link(mobile ? 'showcaseComponents' : 'components')">对照 10 个组件库 ↗</RouterLink
         >
       </div>

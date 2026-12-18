@@ -2309,16 +2309,23 @@ import { reactive as __demoReactive, ref } from 'vue'
 
 const value = ref('Engineering')
 const options = [{ value: 'Engineering' }, { value: 'Engineering platform' }, { value: 'Design' }]
-const __demoState = __demoReactive({ disabled: false, readonly: false, error: false })
+const __demoState = __demoReactive({ disabled: false, readonly: false })
+const danger = ref(false)
 </script>
 <template>
   <mp-space direction="column" :size="16">
     <mp-space wrap>
       <mp-checkbox v-model="__demoState['disabled']">disabled</mp-checkbox>
       <mp-checkbox v-model="__demoState['readonly']">readonly</mp-checkbox>
-      <mp-checkbox v-model="__demoState['error']">error</mp-checkbox>
+      <mp-checkbox v-model="danger">danger</mp-checkbox>
     </mp-space>
-    <mp-auto-complete v-model="value" :options="options" clearable v-bind="__demoState"></mp-auto-complete>
+    <mp-auto-complete
+      v-model="value"
+      :options="options"
+      clearable
+      v-bind="__demoState"
+      :status="danger ? 'danger' : undefined"
+    ></mp-auto-complete>
   </mp-space>
 </template>
 ```
@@ -2446,7 +2453,6 @@ const options = [
 | `variant` | Input variant; inherits Group when unset | `filled \| outline \| standard` | `outline` |
 | `disabled` | Disabled; inherited when unset, explicit false overrides | `boolean` | `undefined` |
 | `readonly` | Readonly; focus/copy allowed, suggestions stay closed | `boolean` | `undefined` |
-| `error` | Error state; inherits FormItem when unset | `boolean` | `undefined` |
 | `status` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | `undefined` |
 | `clearable` | Allow clearing a nonempty editable value | `boolean` | `false` |
 | `placeholder` | Placeholder or floating hint text | `string` | `—` |
@@ -5303,7 +5309,7 @@ function resetSelections() {
         <mp-input
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -5319,7 +5325,7 @@ function resetSelections() {
           :variant="variant"
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           placeholder="Textarea"
           :rows="2"
         />
@@ -5333,7 +5339,7 @@ function resetSelections() {
         <mp-select
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -5346,7 +5352,7 @@ function resetSelections() {
         <mp-date
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -5358,7 +5364,7 @@ function resetSelections() {
         <mp-time
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -5370,7 +5376,7 @@ function resetSelections() {
         <mp-input-number
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -5382,7 +5388,7 @@ function resetSelections() {
         <mp-auto-complete
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -5395,7 +5401,7 @@ function resetSelections() {
         <mp-cascader
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -5408,7 +5414,7 @@ function resetSelections() {
         <mp-date-range
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -5420,7 +5426,7 @@ function resetSelections() {
         <mp-time-range
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -5447,7 +5453,7 @@ function resetSelections() {
             v-model="inputValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -5465,7 +5471,7 @@ function resetSelections() {
             v-model="selectValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -5480,7 +5486,7 @@ function resetSelections() {
             v-model="cascaderValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -5495,7 +5501,7 @@ function resetSelections() {
             v-model="selectMultiple"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -5512,7 +5518,7 @@ function resetSelections() {
             v-model="cascaderMultiple"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -5529,7 +5535,7 @@ function resetSelections() {
             v-model="selectOverflow"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -5546,7 +5552,7 @@ function resetSelections() {
             v-model="cascaderOverflow"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -8879,16 +8885,23 @@ const options = [
     ],
   },
 ]
-const state = reactive({ disabled: false, readonly: false, error: false })
+const state = reactive({ disabled: false, readonly: false })
+const danger = ref(false)
 </script>
 <template>
   <mp-space direction="column" :size="16">
     <mp-space wrap>
       <mp-checkbox v-model="state.disabled">Disabled</mp-checkbox>
       <mp-checkbox v-model="state.readonly">Read-only</mp-checkbox>
-      <mp-checkbox v-model="state.error">Error</mp-checkbox>
+      <mp-checkbox v-model="danger">Danger</mp-checkbox>
     </mp-space>
-    <mp-cascader v-model="value" :options="options" clearable v-bind="state"></mp-cascader>
+    <mp-cascader
+      v-model="value"
+      :options="options"
+      clearable
+      v-bind="state"
+      :status="danger ? 'danger' : undefined"
+    ></mp-cascader>
   </mp-space>
 </template>
 ```
@@ -9107,7 +9120,6 @@ async function load() {
 | `variant` | filled, outline, standard; inherits InputGroup | `FieldDecoratorVariant`<br>`'filled' \| 'outline' \| 'standard'` | `outline` |
 | `disabled` | Disabled state; explicit values override inherited Form / Group state | `boolean` | `undefined` |
 | `readonly` | Read-only state; explicit values override inherited Form / Group state | `boolean` | `undefined` |
-| `error` | Error state; explicit values override inherited Form / Group state | `boolean` | `undefined` |
 | `status` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | `undefined` |
 | `placeholder` | Placeholder | `string` | `—` |
 | `hint` | Enable the floating hint | `boolean` | `false` |
@@ -9930,7 +9942,7 @@ const scene2 = demoProxyRefs(
 ### Group state and readonly
 
 A defined `model-value` is controlled: rejected updates do not change the selection. `default-value` initializes uncontrolled state only. Only Group emits `update:model-value → change(value, event?)` and notifies FormItem once; children do not duplicate these notifications.
-Group inherits `disabled`, `readonly` and `error` from the form when omitted. An explicit `false` overrides the form; children cannot bypass a locked group.
+Group inherits `disabled`, `readonly` and `status` from the form when omitted. An explicit value (such as `false` or `'default'`) overrides the form; children cannot bypass a locked group.
 
 Example source: src/checkbox/example/demos/en-US/group-state.vue
 
@@ -10401,16 +10413,17 @@ Example source: src/checkbox/example/demos/state-lab.en-US.vue
 import { reactive as __demoReactive, ref } from 'vue'
 
 const value = ref(false)
-const __demoState = __demoReactive({ disabled: false, readonly: false, error: false })
+const __demoState = __demoReactive({ disabled: false, readonly: false })
+const danger = ref(false)
 </script>
 <template>
   <mp-space direction="column" :size="16">
     <mp-space wrap>
       <mp-checkbox v-model="__demoState['disabled']">disabled</mp-checkbox>
       <mp-checkbox v-model="__demoState['readonly']">readonly</mp-checkbox>
-      <mp-checkbox v-model="__demoState['error']">error</mp-checkbox>
+      <mp-checkbox v-model="danger">danger</mp-checkbox>
     </mp-space>
-    <mp-checkbox v-model="value" v-bind="__demoState">Accept terms</mp-checkbox>
+    <mp-checkbox v-model="value" v-bind="__demoState" :status="danger ? 'danger' : undefined">Accept terms</mp-checkbox>
   </mp-space>
 </template>
 ```
@@ -10440,7 +10453,7 @@ const choices = ref(['read'])
     <mp-checkbox indeterminate aria-label="Partially selected" />
     <mp-checkbox :default-value="true" readonly>Readonly checked</mp-checkbox>
     <mp-checkbox disabled>Disabled</mp-checkbox>
-    <mp-checkbox error>Error state</mp-checkbox>
+    <mp-checkbox status="danger">Error state</mp-checkbox>
     <mp-checkbox-group
       v-model="choices"
       name="permissions"
@@ -10721,7 +10734,6 @@ The nullable Checkbox model is preserved. checked in default / checkbox slots is
 | status | Semantic status color; inherits group when omitted | `SemanticStatus` | undefined |
 | disabled | Disabled state; inherits from the form/group when omitted | boolean | undefined |
 | readonly | Readonly state; inherits from the form/group when omitted | boolean | undefined |
-| error | Error state; inherits from the form/group when omitted | boolean | undefined |
 | indeterminate | Whether to display an indeterminate state | boolean | false |
 | checked-color | Instance checked color; error/disabled states take precedence | string | undefined |
 | unchecked-color | Instance unchecked color; error/disabled states take precedence | string | undefined |
@@ -10758,7 +10770,6 @@ During an explicit options request both group roots announce aria-busy and emit 
 | block | Whether to stretch to the parent width; equal-width items in horizontal segmented variants | boolean | false |
 | disabled | Disabled state; inherits from the form/group when omitted | boolean | undefined |
 | readonly | Readonly state; inherits from the form/group when omitted | boolean | undefined |
-| error | Error state; inherits from the form/group when omitted | boolean | undefined |
 | field-names | Option field mapping | ChoiceFieldNames | undefined |
 | name | Native input name within the group | string | undefined |
 | aria-label | Accessible group name | string | undefined |
@@ -14290,15 +14301,21 @@ Example source: src/date-range/example/demos/state-lab.vue
 import { reactive as __demoReactive, ref } from 'vue'
 
 const value = ref(['2026-10-23', '2026-10-25'])
-const __demoState = __demoReactive({ readonly: false, error: false })
+const __demoState = __demoReactive({ readonly: false })
+const danger = ref(false)
 </script>
 <template>
   <mp-space direction="column" :size="16">
     <mp-space wrap>
       <mp-checkbox v-model="__demoState['readonly']">readonly</mp-checkbox>
-      <mp-checkbox v-model="__demoState['error']">error</mp-checkbox>
+      <mp-checkbox v-model="danger">danger</mp-checkbox>
     </mp-space>
-    <mp-date-range v-model="value" value-format="YYYY-MM-DD" v-bind="__demoState"></mp-date-range>
+    <mp-date-range
+      v-model="value"
+      value-format="YYYY-MM-DD"
+      v-bind="__demoState"
+      :status="danger ? 'danger' : undefined"
+    ></mp-date-range>
   </mp-space>
 </template>
 ```
@@ -15030,7 +15047,6 @@ When FormItem's `for` explicitly targets one input, unnamed range endpoints use 
 | `empty-text` | Empty text in read-pretty mode | `string` | Inherited, finally '-' |
 | `empty-value` | Value written on clear, or a function returning it. Defaults to `[]` when omitted | `(DateValue \| undefined)[] \| null \| (() => (DateValue \| undefined)[] \| null \| undefined)` | `undefined` |
 | `empty-values` | Empty-value recognition list, replaced rather than merged. [Empty value rules](en-US/guide/empty-values) | `readonly unknown[]` | Inherited/family default |
-| `error` | Field error presentation, inherited when unset | `boolean` | Inherited, finally false |
 | `status` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | `undefined` |
 | `format` | Display/text-input format; a function only formats without reverse text parsing | `string \| ((date: Date) => string)` | From precision/time settings |
 | `hint` | Floating placeholder hint, suppressed by an outer Form label | `boolean` | `false` |
@@ -15376,7 +15392,7 @@ function resetSelections() {
         <mp-input
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -15392,7 +15408,7 @@ function resetSelections() {
           :variant="variant"
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           placeholder="Textarea"
           :rows="2"
         />
@@ -15406,7 +15422,7 @@ function resetSelections() {
         <mp-select
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -15419,7 +15435,7 @@ function resetSelections() {
         <mp-date
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -15431,7 +15447,7 @@ function resetSelections() {
         <mp-time
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -15443,7 +15459,7 @@ function resetSelections() {
         <mp-input-number
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -15455,7 +15471,7 @@ function resetSelections() {
         <mp-auto-complete
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -15468,7 +15484,7 @@ function resetSelections() {
         <mp-cascader
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -15481,7 +15497,7 @@ function resetSelections() {
         <mp-date-range
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -15493,7 +15509,7 @@ function resetSelections() {
         <mp-time-range
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -15520,7 +15536,7 @@ function resetSelections() {
             v-model="inputValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -15538,7 +15554,7 @@ function resetSelections() {
             v-model="selectValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -15553,7 +15569,7 @@ function resetSelections() {
             v-model="cascaderValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -15568,7 +15584,7 @@ function resetSelections() {
             v-model="selectMultiple"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -15585,7 +15601,7 @@ function resetSelections() {
             v-model="cascaderMultiple"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -15602,7 +15618,7 @@ function resetSelections() {
             v-model="selectOverflow"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -15619,7 +15635,7 @@ function resetSelections() {
             v-model="cascaderOverflow"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -16055,16 +16071,22 @@ Example source: src/date/example/demos/state-lab.vue
 import { reactive as __demoReactive, ref } from 'vue'
 
 const value = ref('2026-10-23')
-const __demoState = __demoReactive({ disabled: false, readonly: false, error: false })
+const __demoState = __demoReactive({ disabled: false, readonly: false })
+const danger = ref(false)
 </script>
 <template>
   <mp-space direction="column" :size="16">
     <mp-space wrap>
       <mp-checkbox v-model="__demoState['disabled']">disabled</mp-checkbox>
       <mp-checkbox v-model="__demoState['readonly']">readonly</mp-checkbox>
-      <mp-checkbox v-model="__demoState['error']">error</mp-checkbox>
+      <mp-checkbox v-model="danger">danger</mp-checkbox>
     </mp-space>
-    <mp-date v-model="value" value-format="YYYY-MM-DD" v-bind="__demoState"></mp-date>
+    <mp-date
+      v-model="value"
+      value-format="YYYY-MM-DD"
+      v-bind="__demoState"
+      :status="danger ? 'danger' : undefined"
+    ></mp-date>
   </mp-space>
 </template>
 ```
@@ -16798,7 +16820,6 @@ const picker = ref('2025-01-15 10:29')
 | `empty-text` | Empty text in read-pretty mode | `string` | Inherited, finally '-' |
 | `empty-value` | Clear output or synchronous factory, independent of emptyValues recognition | `DateValue \| null \| (() => DateValue \| null \| undefined)` | `undefined` |
 | `empty-values` | Empty-value recognition list, replaced rather than merged. [Empty value rules](en-US/guide/empty-values) | `readonly unknown[]` | Inherited/family default |
-| `error` | Field error presentation, inherited when unset | `boolean` | Inherited, finally false |
 | `status` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | `undefined` |
 | `format` | Display/text-input format; a function only formats without reverse text parsing | `string \| ((date: Date) => string)` | From precision/time settings |
 | `hint` | Floating placeholder hint, suppressed by an outer Form label | `boolean` | `false` |
@@ -24144,7 +24165,7 @@ function resetSelections() {
         <mp-input
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -24160,7 +24181,7 @@ function resetSelections() {
           :variant="variant"
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           placeholder="Textarea"
           :rows="2"
         />
@@ -24174,7 +24195,7 @@ function resetSelections() {
         <mp-select
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -24187,7 +24208,7 @@ function resetSelections() {
         <mp-date
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -24199,7 +24220,7 @@ function resetSelections() {
         <mp-time
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -24211,7 +24232,7 @@ function resetSelections() {
         <mp-input-number
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -24223,7 +24244,7 @@ function resetSelections() {
         <mp-auto-complete
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -24236,7 +24257,7 @@ function resetSelections() {
         <mp-cascader
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -24249,7 +24270,7 @@ function resetSelections() {
         <mp-date-range
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -24261,7 +24282,7 @@ function resetSelections() {
         <mp-time-range
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -24288,7 +24309,7 @@ function resetSelections() {
             v-model="inputValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -24306,7 +24327,7 @@ function resetSelections() {
             v-model="selectValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -24321,7 +24342,7 @@ function resetSelections() {
             v-model="cascaderValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -24336,7 +24357,7 @@ function resetSelections() {
             v-model="selectMultiple"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -24353,7 +24374,7 @@ function resetSelections() {
             v-model="cascaderMultiple"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -24370,7 +24391,7 @@ function resetSelections() {
             v-model="selectOverflow"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -24387,7 +24408,7 @@ function resetSelections() {
             v-model="cascaderOverflow"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -24612,7 +24633,6 @@ The floating hint leaves a gap in the outline, aligned with the content column. 
 | `composing` | `boolean` | Keep the label floated during IME composition |
 | `disabled` | `boolean` | Consumer-supplied disabled state after merging Form / Group state |
 | `readonly` | `boolean` | Consumer-supplied read-only state after merging Form / Group state |
-| `error` | `boolean` | Consumer-supplied error state after merging Form / Group state |
 | `status` | `SemanticStatus` | `undefined`. Semantic status color controlling border, underline, surface and focus ring |
 | `clearable` | `boolean` | `false`; whether clearing is allowed |
 | `cursor` | `string` | Custom caret |
@@ -26792,7 +26812,7 @@ Form supports direct / popup. Omission preserves field-specific defaults; explic
 
 ### Presentation status
 
-Explicit validate-status overrides automatic presentation without changing validation results. Only error shows errors; other statuses show help. Automatic validation goes validating → success/error; clearValidate restores the unvalidated state. A message-only setFields sets error; empty status/message clears it.
+Explicit validate-status overrides automatic presentation without changing validation results. Only danger shows errors; other statuses show help. Automatic validation goes validating → success/danger; clearValidate restores the unvalidated state. A message-only setFields sets danger; empty status/message clears it. Explicit `validate-status="success"` turns the border green, while automatic validation success keeps the default border and shows only the feedback icon when `feedback` is enabled; `validating` keeps the default border without triggering control loading.
 
 Example source: src/form/example/demos/en-US/presentation-status.vue
 
@@ -26802,7 +26822,7 @@ import { ref } from 'vue'
 import type { FormItemValidateStatus } from '@maple-design/ui-vue'
 
 const status = ref<FormItemValidateStatus>('warning')
-const statuses: FormItemValidateStatus[] = ['success', 'warning', 'error', 'validating']
+const statuses: FormItemValidateStatus[] = ['success', 'warning', 'danger', 'validating']
 </script>
 
 <template>
@@ -26980,7 +27000,7 @@ function clear() {
 }
 function serverError() {
   run++
-  formRef.value?.setFields({ name: { status: 'error', message: 'Synthetic server rejection' } })
+  formRef.value?.setFields({ name: { status: 'danger', message: 'Synthetic server rejection' } })
   result.value = 'Server error'
 }
 function cleanup() {
@@ -27341,7 +27361,7 @@ function clear() {
 }
 function serverError() {
   run++
-  formRef.value?.setFields({ name: { status: 'error', message: 'Simulated server rejection' } })
+  formRef.value?.setFields({ name: { status: 'danger', message: 'Simulated server rejection' } })
   result.value = 'Server error'
 }
 function reset() {
@@ -27742,7 +27762,7 @@ Use `FormItem.useFormItem` or `Form.useFormItem` for error state/validation trig
 
 Call `useFormErrorDescription()` in `setup` and bind `describe(existingIds)` to the interactive element's `aria-describedby`. Existing descriptions are preserved, and the FormItem error ID follows the visible error. Outside FormItem, only the existing descriptions are retained.
 
-The example uses a native button for Enter/Space and checkbox semantics. `mergedDisabled`/`mergedReadonly` inherit Form/FormItem state. Omitted booleans remain `undefined` to avoid overriding parents. After toggling, notify `eventHandlers.onChange` and forward focus events to Form.
+The example uses a native button for Enter/Space and checkbox semantics. `mergedDisabled`/`mergedReadonly`/`mergedStatus` inherit Form/FormItem state. Omitted booleans remain `undefined` to avoid overriding parents. Bind `aria-invalid` when `mergedStatus === 'danger'`. After toggling, notify `eventHandlers.onChange` and forward focus events to Form.
 
 Example source: src/form/example/demos/en-US/custom-control.vue
 
@@ -27761,7 +27781,7 @@ const MpCustomFormComponent = defineComponent({
   emits: ['update:modelValue'],
   setup(props, { attrs, emit, slots }) {
     const { describe } = useFormErrorDescription()
-    const { mergedDisabled, mergedReadonly, mergedError, eventHandlers } = Form.useFormItem({
+    const { mergedDisabled, mergedReadonly, mergedStatus, eventHandlers } = Form.useFormItem({
       disabled: computed(() => props.disabled),
       readonly: computed(() => props.readonly),
     })
@@ -27780,7 +27800,7 @@ const MpCustomFormComponent = defineComponent({
             'mp-custom-form-component',
             {
               'mp-custom-form-component--disabled': mergedDisabled.value || mergedReadonly.value,
-              'mp-custom-form-component--error': mergedError.value,
+              'mp-custom-form-component--status-danger': mergedStatus.value === 'danger',
             },
           ],
         },
@@ -27793,6 +27813,7 @@ const MpCustomFormComponent = defineComponent({
               class: 'mp-custom-form-component__container',
               'aria-checked': props.modelValue,
               'aria-readonly': mergedReadonly.value,
+              'aria-invalid': mergedStatus.value === 'danger' ? true : undefined,
               'aria-describedby': describe(attrs['aria-describedby']),
               disabled: mergedDisabled.value,
               onClick: toggle,
@@ -27870,7 +27891,7 @@ const readonly = ref(false)
     cursor: not-allowed;
   }
 
-  &--error {
+  &--status-danger {
     color: var(--mp-color-danger);
   }
 }
@@ -28257,7 +28278,7 @@ const model = reactive({
 
 - Default single-control association: After mounting, the default label focuses the only text input, textarea, or select in the field content; read-only display clears that target.
 - Explicit `for` and `id`: Set `for` and the matching control `id` for server-rendered HTML, streamed HTML (allocate a stable ID in the parent and forward it to the native input, using distinct IDs for repeated rows), or targeting a specific control in a composite field. Explicit `aria-label` or `aria-labelledby` retains native precedence, and selection/date/time controls do not let `placeholder` override an associated label.
-- Error and help descriptions: When `validate-status="error"` has no automatic validation error, visible `help` text or slot content is associated via `aria-describedby` while preserving supplied descriptions; automatic errors take precedence.
+- Error and help descriptions: When `validate-status="danger"` has no automatic validation error, visible `help` text or slot content is associated via `aria-describedby` while preserving supplied descriptions; automatic errors take precedence.
 - Multiple controls and groups: When a `FormItem` contains multiple independent controls (including a range field alongside an independent input), the visible label names the whole group—give each control its own accessible name. Date and time range fields associate the label with their range group and provide localized endpoint names. Single-value and range Sliders match `for` to `id` to label the thumb/numeric input or the group (use an `aria-label` array for range endpoints); the `tooltip` button is independently focusable and not merged into the field label. A single deferred Input targets the trigger while closed and the native input while editing.
 
 **Validation errors and special environments**
@@ -28386,7 +28407,7 @@ The section API is documented in [Section](en-US/components/section).
 | `required` | Required (asterisk + auto required rule) | _boolean_ | `false` |
 | `hide-label` | Hide label | _boolean_ | `false` |
 | `feedback` | Show input validation feedback, including pending async validation | _boolean_ | `false` |
-| `validate-status` | Explicit feedback state; otherwise derived from validation | _'success' \| 'warning' \| 'error' \| 'validating'_ | `-` |
+| `validate-status` | Explicit feedback state; otherwise derived from validation | _'success' \| 'warning' \| 'danger' \| 'validating'_ | `-` |
 | `hide-asterisk` | Hide required asterisk | _boolean_ | `false` |
 | `asterisk-position` | Logical start/end position of the required asterisk within the field label, default start; not the form or popup position | _'start' \| 'end'_ | `'start'` |
 | `help` | Help text, displayed when no error exists | _string_ | `-` |
@@ -31751,7 +31772,7 @@ function resetSelections() {
         <mp-input
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -31767,7 +31788,7 @@ function resetSelections() {
           :variant="variant"
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           placeholder="Textarea"
           :rows="2"
         />
@@ -31781,7 +31802,7 @@ function resetSelections() {
         <mp-select
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -31794,7 +31815,7 @@ function resetSelections() {
         <mp-date
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -31806,7 +31827,7 @@ function resetSelections() {
         <mp-time
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -31818,7 +31839,7 @@ function resetSelections() {
         <mp-input-number
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -31830,7 +31851,7 @@ function resetSelections() {
         <mp-auto-complete
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -31843,7 +31864,7 @@ function resetSelections() {
         <mp-cascader
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -31856,7 +31877,7 @@ function resetSelections() {
         <mp-date-range
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -31868,7 +31889,7 @@ function resetSelections() {
         <mp-time-range
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -31895,7 +31916,7 @@ function resetSelections() {
             v-model="inputValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -31913,7 +31934,7 @@ function resetSelections() {
             v-model="selectValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -31928,7 +31949,7 @@ function resetSelections() {
             v-model="cascaderValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -31943,7 +31964,7 @@ function resetSelections() {
             v-model="selectMultiple"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -31960,7 +31981,7 @@ function resetSelections() {
             v-model="cascaderMultiple"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -31977,7 +31998,7 @@ function resetSelections() {
             v-model="selectOverflow"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -31994,7 +32015,7 @@ function resetSelections() {
             v-model="cascaderOverflow"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -32372,16 +32393,23 @@ Example source: src/input-number/example/demos/state-lab.vue
 import { reactive as __demoReactive, ref } from 'vue'
 
 const value = ref(3)
-const __demoState = __demoReactive({ disabled: false, readonly: false, error: false })
+const __demoState = __demoReactive({ disabled: false, readonly: false })
+const danger = ref(false)
 </script>
 <template>
   <mp-space direction="column" :size="16">
     <mp-space wrap>
       <mp-checkbox v-model="__demoState['disabled']">disabled</mp-checkbox>
       <mp-checkbox v-model="__demoState['readonly']">readonly</mp-checkbox>
-      <mp-checkbox v-model="__demoState['error']">error</mp-checkbox>
+      <mp-checkbox v-model="danger">danger</mp-checkbox>
     </mp-space>
-    <mp-input-number v-model="value" :min="0" :max="10" v-bind="__demoState"></mp-input-number>
+    <mp-input-number
+      v-model="value"
+      :min="0"
+      :max="10"
+      v-bind="__demoState"
+      :status="danger ? 'danger' : undefined"
+    ></mp-input-number>
   </mp-space>
 </template>
 ```
@@ -32506,7 +32534,6 @@ Public focus/blur methods are callable from initial mount. Focus opens an editab
 | precision | Explicit precision is an integer from 0 to 100, at least the decimal places required by step | `number` | `undefined` |
 | step | Positive finite step size | `number` | `1` |
 | disabled | Whether disabled | `boolean` | `false` |
-| error | Show the error state | `boolean` | `false` |
 | status | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | undefined |
 | max | Maximum commit bound, allowing positive infinity | `number` | `Infinity` |
 | min | Minimum commit bound, allowing negative infinity | `number` | `-Infinity` |
@@ -32810,7 +32837,7 @@ const scene1 = demoProxyRefs(
       <mp-space direction="column" size="lg">
         <mp-input-tag :default-value="['test']" placeholder="Please Enter" disabled />
         <mp-input-tag :default-value="['test']" placeholder="Please Enter" readonly />
-        <mp-input-tag :default-value="['test']" placeholder="Please Enter" error />
+        <mp-input-tag :default-value="['test']" placeholder="Please Enter" status="danger" />
       </mp-space>
     </section>
   </div>
@@ -33074,7 +33101,7 @@ async function searchLinks(query: string, { signal }: { signal: AbortSignal }) {
 
 ### Field state and native input
 
-Unset disabled, readonly and error inherit from FormItem / Form. InputGroup supplies disabled, readonly, size and variant; explicit field values, including false, take precedence. The standalone variant defaults to outline. Deferred editors follow the same state and discard their draft when disabled or readonly.
+Unset disabled, readonly and status inherit from FormItem / Form. InputGroup supplies disabled, readonly, size and variant; explicit field values take precedence (`'default'` overrides inherited status). The standalone variant defaults to outline. Deferred editors follow the same state and discard their draft when disabled or readonly.
 
 Native id, name, aria/data attributes, constraints and keyboard listeners belong to the actual input; class/style stay on the shell. The name submits the separate input draft, not the tag array. Controlled input drafts restore the accepted value. Composition publishes once and canceled sessions cannot publish later.
 
@@ -33194,7 +33221,6 @@ Public Props exclude the internal composition controls `baseCls`, `focused`, `di
 | auto-commit-single | Automatically commit the sole enabled result | `boolean` | `false` |
 | placeholder | Placeholder | `string` | `-` |
 | disabled | Whether disabled | `boolean` | `-` |
-| error | Whether it is an error state | `boolean` | `-` |
 | status | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | undefined |
 | readonly | Whether it is read-only mode | `boolean` | `-` |
 | clearable | Enables the clear action | `boolean` | `false` |
@@ -33480,7 +33506,7 @@ function resetSelections() {
         <mp-input
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -33496,7 +33522,7 @@ function resetSelections() {
           :variant="variant"
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           placeholder="Textarea"
           :rows="2"
         />
@@ -33510,7 +33536,7 @@ function resetSelections() {
         <mp-select
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -33523,7 +33549,7 @@ function resetSelections() {
         <mp-date
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -33535,7 +33561,7 @@ function resetSelections() {
         <mp-time
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -33547,7 +33573,7 @@ function resetSelections() {
         <mp-input-number
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -33559,7 +33585,7 @@ function resetSelections() {
         <mp-auto-complete
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -33572,7 +33598,7 @@ function resetSelections() {
         <mp-cascader
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -33585,7 +33611,7 @@ function resetSelections() {
         <mp-date-range
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -33597,7 +33623,7 @@ function resetSelections() {
         <mp-time-range
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -33624,7 +33650,7 @@ function resetSelections() {
             v-model="inputValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -33642,7 +33668,7 @@ function resetSelections() {
             v-model="selectValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -33657,7 +33683,7 @@ function resetSelections() {
             v-model="cascaderValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -33672,7 +33698,7 @@ function resetSelections() {
             v-model="selectMultiple"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -33689,7 +33715,7 @@ function resetSelections() {
             v-model="cascaderMultiple"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -33706,7 +33732,7 @@ function resetSelections() {
             v-model="selectOverflow"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -33723,7 +33749,7 @@ function resetSelections() {
             v-model="cascaderOverflow"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -33916,7 +33942,7 @@ Example source: src/input/example/demos/en-US/form-feedback.vue
       label="Account"
       feedback
       :validate-status="status"
-      :help="status === 'error' ? 'Enter an account and retry' : undefined"
+      :help="status === 'danger' ? 'Enter an account and retry' : undefined"
     >
       <mp-input v-model="model.account" placeholder="Enter your account" clearable />
     </mp-form-item>
@@ -33930,7 +33956,7 @@ Example source: src/input/example/demos/en-US/form-feedback.vue
 import { reactive, ref } from 'vue'
 
 const model = reactive({ account: '' })
-const status = ref<'validating' | 'success' | 'error'>()
+const status = ref<'validating' | 'success' | 'danger'>()
 let request = 0
 async function validate() {
   const current = ++request
@@ -33938,7 +33964,7 @@ async function validate() {
   status.value = 'validating'
   await new Promise((resolve) => setTimeout(resolve, 500))
   if (current === request) {
-    status.value = value.trim() ? 'success' : 'error'
+    status.value = value.trim() ? 'success' : 'danger'
   }
 }
 </script>
@@ -34393,16 +34419,17 @@ Example source: src/input/example/demos/state-lab.en-US.vue
 import { reactive as __demoReactive, ref } from 'vue'
 
 const value = ref('Example content')
-const __demoState = __demoReactive({ disabled: false, readonly: false, error: false })
+const __demoState = __demoReactive({ disabled: false, readonly: false })
+const danger = ref(false)
 </script>
 <template>
   <mp-space direction="column" :size="16">
     <mp-space wrap>
       <mp-checkbox v-model="__demoState['disabled']">disabled</mp-checkbox>
       <mp-checkbox v-model="__demoState['readonly']">readonly</mp-checkbox>
-      <mp-checkbox v-model="__demoState['error']">error</mp-checkbox>
+      <mp-checkbox v-model="danger">danger</mp-checkbox>
     </mp-space>
-    <mp-input v-model="value" v-bind="__demoState"></mp-input>
+    <mp-input v-model="value" v-bind="__demoState" :status="danger ? 'danger' : undefined"></mp-input>
   </mp-space>
 </template>
 ```
@@ -34583,7 +34610,6 @@ InputPassword forwards all Input props, events and slots. `open` controls only t
 | `word-slice` | Custom truncation function | `function` | `-` |
 | `readonly` | Whether readonly | `boolean` | `false` |
 | `disabled` | Whether disabled | `boolean` | `false` |
-| `error` | Show the error state | `boolean` | `false` |
 | `status` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | `undefined` |
 | `clearable` | Show a persistent clear icon while editable and nonempty | `boolean` | `false` |
 | empty-value | Clear output; omission clears to an empty string and manual deletion is unchanged | `string \| null \| (() => string \| null)` | `undefined` |
@@ -34684,7 +34710,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-input-counter-color` | `var(--mp-field-suffix-text-color)` | `color` |
 | `--mp-input-counter-font-size` | `12px` | `font-size` |
 | `--mp-input-feedback-duration` | `1s` | `animation` |
-| `--mp-input-feedback-error-color` | `var(--mp-sys-color-content-danger)` | `color` |
+| `--mp-input-feedback-danger-color` | `var(--mp-sys-color-content-danger)` | `color` |
 | `--mp-input-feedback-success-color` | `var(--mp-sys-color-content-success)` | `color` |
 | `--mp-input-feedback-validating-color` | `var(--mp-sys-color-content-brand)` | `color` |
 | `--mp-input-feedback-warning-color` | `var(--mp-sys-color-content-warning)` | `color` |
@@ -36975,7 +37001,6 @@ onBeforeUnmount(() => settle())
 | variant | Visual variant; inherits InputGroup when omitted, defaults to `'outline'` | `'filled' \| 'outline' \| 'standard'` | `'outline'` |
 | disabled | Inherit Form when omitted; explicit false overrides it | boolean | undefined |
 | status | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | undefined |
-| error | Whether the field is in an error state; inherits FormItem when omitted | boolean | false |
 | readonly | Inherit Form when omitted; explicit false overrides it | boolean | undefined |
 | clearable | Allow clearing text or the editor draft | boolean | false |
 | loading | Manual waiting feedback; does not implicitly disable text editing. Combines with pending option requests. The input announces aria-busy and remains editable. | boolean | false |
@@ -41070,7 +41095,6 @@ async function chat(person: { value: string }) {
 | edit-mode | FieldEditMode<br>`'direct' \| 'popup'` | undefined | Field editing entry, inherited from FormItem / Form when omitted, otherwise direct. |
 | disabled | boolean | undefined | Inherited from the form when omitted; allows name reads but blocks opening, selection and clearing. |
 | status | `SemanticStatus` | undefined | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
-| error | boolean | false | Whether the field is in an error state; inherits FormItem when omitted. |
 | readonly | boolean | undefined | Inherited from the form when omitted; retains display reads and blocks editing. |
 | filterable | boolean | true | Show the candidate search input. |
 | filter-option | FilterOption | undefined | Local filtering policy; function candidates are not filtered again by default; arrays are filtered. |
@@ -47200,7 +47224,7 @@ const { value, value2, value3, value4, value5, value6, value9, optionValue, fiel
 
 A defined `model-value` is controlled: rejected updates do not change the selection. `default-value` initializes uncontrolled state only. Only Group emits `update:model-value → change(value, event?)` and notifies FormItem once; children do not duplicate these notifications.
 Native checked values, ARIA state and selection styles stay synchronized with the model. A rejected group selection restores both the previous and clicked inputs; label, Enter and Space activation each propose one update.
-Group inherits `disabled`, `readonly` and `error` from the form when omitted. An explicit `false` overrides the form; children cannot bypass a locked group.
+Group inherits `disabled`, `readonly` and `status` from the form when omitted. An explicit value (such as `false` or `'default'`) overrides the form; children cannot bypass a locked group.
 
 Example source: src/radio/example/demos/en-US/group-state.vue
 
@@ -47502,16 +47526,19 @@ Example source: src/radio/example/demos/state-lab.en-US.vue
 import { reactive as __demoReactive, ref } from 'vue'
 
 const value = ref('design')
-const __demoState = __demoReactive({ disabled: false, readonly: false, error: false })
+const __demoState = __demoReactive({ disabled: false, readonly: false })
+const danger = ref(false)
 </script>
 <template>
   <mp-space direction="column" :size="16">
     <mp-space wrap>
       <mp-checkbox v-model="__demoState['disabled']">disabled</mp-checkbox>
       <mp-checkbox v-model="__demoState['readonly']">readonly</mp-checkbox>
-      <mp-checkbox v-model="__demoState['error']">error</mp-checkbox>
+      <mp-checkbox v-model="danger">danger</mp-checkbox>
     </mp-space>
-    <mp-radio v-model="value" value="design" v-bind="__demoState">Design</mp-radio>
+    <mp-radio v-model="value" value="design" v-bind="__demoState" :status="danger ? 'danger' : undefined"
+      >Design</mp-radio
+    >
   </mp-space>
 </template>
 ```
@@ -47791,7 +47818,6 @@ Once / Capture / Passive native listener modifiers stay on the input rather than
 | status | Semantic status color; inherits group when omitted | `SemanticStatus` | undefined |
 | disabled | Disabled state; inherits from the form/group when omitted | boolean | undefined |
 | readonly | Readonly state; inherits from the form/group when omitted | boolean | undefined |
-| error | Error state; inherits from the form/group when omitted | boolean | undefined |
 | edit-mode | Editing mode, inherited from FormItem and Form | `'direct' \| 'popup'` | `'direct'` |
 | read-pretty | Independent read presentation; explicit false overrides the parent | `boolean` | `false` |
 | clearable | Deferred editor clearing; does not change native deselection | `boolean` | `false` |
@@ -47826,7 +47852,6 @@ During an explicit options request both group roots announce aria-busy and emit 
 | block | Whether to stretch to the parent width; equal-width items in horizontal segmented variants | boolean | false |
 | disabled | Disabled state; inherits from the form/group when omitted | boolean | undefined |
 | readonly | Readonly state; inherits from the form/group when omitted | boolean | undefined |
-| error | Error state; inherits from the form/group when omitted | boolean | undefined |
 | field-names | Option field mapping | ChoiceFieldNames | undefined |
 | aria-label | Accessible group name | string | '' |
 | edit-mode | Editing mode, inherited from FormItem and Form | `'direct' \| 'popup'` | `'direct'` |
@@ -50325,7 +50350,7 @@ defineExpose({
                       :variant="fieldVariant"
                       :popup-container="previewRoot || undefined"
                       model-value="Invalid format"
-                      error
+                      status="danger"
                       aria-label="Invalid field"
                     />
                   </mp-space>
@@ -51369,7 +51394,6 @@ function submit() {
 | `type` | Keyword input type; follows Input type constraints | `InputType`<br>`'number' \| 'text' \| 'email' \| 'tel' \| 'password'` | `text` |
 | `aria-label` | Accessible keyword name; takes precedence over label | `string` | `undefined` |
 | `autofocus` | Initially focus the input | `boolean` | `false` |
-| `error` | Error state; inherits FormItem | `boolean` | `undefined` |
 | `status` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | `undefined` |
 | `empty-value` | Clear output; omission uses an empty string, null or a factory is supported | `string \| null \| (() => string \| null)` | `undefined` |
 | `empty-values` | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](en-US/guide/empty-values) | `readonly unknown[]` | Inherited |
@@ -52179,7 +52203,7 @@ function resetSelections() {
         <mp-input
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -52195,7 +52219,7 @@ function resetSelections() {
           :variant="variant"
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           placeholder="Textarea"
           :rows="2"
         />
@@ -52209,7 +52233,7 @@ function resetSelections() {
         <mp-select
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -52222,7 +52246,7 @@ function resetSelections() {
         <mp-date
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -52234,7 +52258,7 @@ function resetSelections() {
         <mp-time
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -52246,7 +52270,7 @@ function resetSelections() {
         <mp-input-number
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -52258,7 +52282,7 @@ function resetSelections() {
         <mp-auto-complete
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -52271,7 +52295,7 @@ function resetSelections() {
         <mp-cascader
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -52284,7 +52308,7 @@ function resetSelections() {
         <mp-date-range
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -52296,7 +52320,7 @@ function resetSelections() {
         <mp-time-range
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -52323,7 +52347,7 @@ function resetSelections() {
             v-model="inputValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -52341,7 +52365,7 @@ function resetSelections() {
             v-model="selectValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -52356,7 +52380,7 @@ function resetSelections() {
             v-model="cascaderValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -52371,7 +52395,7 @@ function resetSelections() {
             v-model="selectMultiple"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -52388,7 +52412,7 @@ function resetSelections() {
             v-model="cascaderMultiple"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -52405,7 +52429,7 @@ function resetSelections() {
             v-model="selectOverflow"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -52422,7 +52446,7 @@ function resetSelections() {
             v-model="cascaderOverflow"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -53412,16 +53436,23 @@ const options = [
   { label: 'Design', value: 'design' },
   { label: 'Operations', value: 'ops', disabled: true },
 ]
-const __demoState = __demoReactive({ disabled: false, readonly: false, error: false })
+const __demoState = __demoReactive({ disabled: false, readonly: false })
+const danger = ref(false)
 </script>
 <template>
   <mp-space direction="column" :size="16">
     <mp-space wrap>
       <mp-checkbox v-model="__demoState['disabled']">disabled</mp-checkbox>
       <mp-checkbox v-model="__demoState['readonly']">readonly</mp-checkbox>
-      <mp-checkbox v-model="__demoState['error']">error</mp-checkbox>
+      <mp-checkbox v-model="danger">danger</mp-checkbox>
     </mp-space>
-    <mp-select v-model="value" :options="options" clearable v-bind="__demoState"></mp-select>
+    <mp-select
+      v-model="value"
+      :options="options"
+      clearable
+      v-bind="__demoState"
+      :status="danger ? 'danger' : undefined"
+    ></mp-select>
   </mp-space>
 </template>
 ```
@@ -53864,7 +53895,6 @@ Use `v-model`, `v-model:open` and `v-model:input-value` for controlled state. Cl
 | `variant` | filled, outline, standard; inherits InputGroup | `FieldDecoratorVariant`<br>`'filled' \| 'outline' \| 'standard'` | `outline` |
 | `disabled` | Disabled state; explicit values override inherited Form / Group state | `boolean` | `undefined` |
 | `readonly` | Read-only state; explicit values override inherited Form / Group state | `boolean` | `undefined` |
-| `error` | Error state; explicit values override inherited Form / Group state | `boolean` | `undefined` |
 | `status` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | `undefined` |
 | `placeholder` | Placeholder | `string` | `—` |
 | `hint` | Enable the floating hint | `boolean` | `false` |
@@ -54346,7 +54376,7 @@ function clear() {
 }
 function serverError() {
   run++
-  formRef.value?.setFields({ name: { status: 'error', message: '模拟服务端拒绝' } })
+  formRef.value?.setFields({ name: { status: 'danger', message: '模拟服务端拒绝' } })
   result.value = '服务端错误'
 }
 function reset() {
@@ -54552,7 +54582,7 @@ function resetSelections() {
         <mp-input
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -54568,7 +54598,7 @@ function resetSelections() {
           :variant="variant"
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           placeholder="Textarea"
           :rows="2"
         />
@@ -54582,7 +54612,7 @@ function resetSelections() {
         <mp-select
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -54595,7 +54625,7 @@ function resetSelections() {
         <mp-date
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -54607,7 +54637,7 @@ function resetSelections() {
         <mp-time
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -54619,7 +54649,7 @@ function resetSelections() {
         <mp-input-number
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -54631,7 +54661,7 @@ function resetSelections() {
         <mp-auto-complete
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -54644,7 +54674,7 @@ function resetSelections() {
         <mp-cascader
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -54657,7 +54687,7 @@ function resetSelections() {
         <mp-date-range
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -54669,7 +54699,7 @@ function resetSelections() {
         <mp-time-range
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -54694,7 +54724,7 @@ function resetSelections() {
             v-model="inputValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -54712,7 +54742,7 @@ function resetSelections() {
             v-model="selectValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -54727,7 +54757,7 @@ function resetSelections() {
             v-model="cascaderValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -54742,7 +54772,7 @@ function resetSelections() {
             v-model="selectMultiple"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -54759,7 +54789,7 @@ function resetSelections() {
             v-model="cascaderMultiple"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -54776,7 +54806,7 @@ function resetSelections() {
             v-model="selectOverflow"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -54793,7 +54823,7 @@ function resetSelections() {
             v-model="cascaderOverflow"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -57657,16 +57687,17 @@ Example source: src/slider/example/demos/state-lab.vue
 import { reactive as __demoReactive, ref } from 'vue'
 
 const value = ref(30)
-const __demoState = __demoReactive({ disabled: false, readonly: false, error: false })
+const __demoState = __demoReactive({ disabled: false, readonly: false })
+const danger = ref(false)
 </script>
 <template>
   <mp-space direction="column" :size="16">
     <mp-space wrap>
       <mp-checkbox v-model="__demoState['disabled']">disabled</mp-checkbox>
       <mp-checkbox v-model="__demoState['readonly']">readonly</mp-checkbox>
-      <mp-checkbox v-model="__demoState['error']">error</mp-checkbox>
+      <mp-checkbox v-model="danger">danger</mp-checkbox>
     </mp-space>
-    <mp-slider v-model="value" v-bind="__demoState"></mp-slider>
+    <mp-slider v-model="value" v-bind="__demoState" :status="danger ? 'danger' : undefined"></mp-slider>
   </mp-space>
 </template>
 ```
@@ -57952,7 +57983,6 @@ Steps align to a decimal grid anchored at min, retaining exact endpoints and ran
 | orientation | 'horizontal' / 'vertical' | 'horizontal' | Track orientation; invalid values produce a development diagnostic. |
 | disabled | boolean | undefined | Disable interaction; inherited from the form when omitted. |
 | readonly | boolean | undefined | Readonly retains focus and tooltips while blocking value changes. |
-| error | boolean | undefined | Error appearance, inherited from the form when omitted. |
 | status | `SemanticStatus` | undefined | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | marks | Record<number, string> | undefined | Text marks at positions within the range. |
 | show-ticks | boolean | false | Display step ticks, capped at 1000. |
@@ -64355,16 +64385,17 @@ Example source: src/textarea/example/demos/state-lab.en-US.vue
 import { reactive as __demoReactive, ref } from 'vue'
 
 const value = ref('This multiline text can be edited.')
-const __demoState = __demoReactive({ disabled: false, readonly: false, error: false })
+const __demoState = __demoReactive({ disabled: false, readonly: false })
+const danger = ref(false)
 </script>
 <template>
   <mp-space direction="column" :size="16">
     <mp-space wrap>
       <mp-checkbox v-model="__demoState['disabled']">disabled</mp-checkbox>
       <mp-checkbox v-model="__demoState['readonly']">readonly</mp-checkbox>
-      <mp-checkbox v-model="__demoState['error']">error</mp-checkbox>
+      <mp-checkbox v-model="danger">danger</mp-checkbox>
     </mp-space>
-    <mp-textarea v-model="value" v-bind="__demoState"></mp-textarea>
+    <mp-textarea v-model="value" v-bind="__demoState" :status="danger ? 'danger' : undefined"></mp-textarea>
   </mp-space>
 </template>
 ```
@@ -64556,7 +64587,6 @@ Native methods: `focus(options?: FocusOptions)`, `blur()`, `select()`; `textarea
 | readonly | Whether readonly | `boolean` | `false` |
 | variant | `filled`, `outline`, or `standard` | `string` | `outline` |
 | size | `xs`, `sm`, `md`, `lg`, or `xl` | `ComponentSize`<br>`'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `md` |
-| error | Show the error state | `boolean` | `false` |
 | status | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | undefined |
 | max-length | Finite nonnegative length or `{ length, errorOnly? }`; 0 is unlimited; invalid values diagnose and fall back to no limit | `number \| object` | `0` |
 | show-word-limit | Show the character counter | `boolean` | `false` |
@@ -65073,7 +65103,7 @@ const state = ref('normal')
 const flags = computed(() => ({
   disabled: state.value === 'disabled',
   readonly: state.value === 'readonly',
-  error: state.value === 'error',
+  status: state.value === 'error' ? ('danger' as const) : undefined,
 }))
 const formCities = [
   { value: 'shanghai', label: 'Shanghai' },
@@ -65157,7 +65187,7 @@ function resetUploads() {
               <mp-input
                 :disabled="disabled"
                 :readonly="readonly"
-                :error="error"
+                :status="error ? 'danger' : undefined"
                 edit-mode="direct"
                 :size="size"
                 :variant="variant"
@@ -65173,7 +65203,7 @@ function resetUploads() {
                 :variant="variant"
                 :disabled="disabled"
                 :readonly="readonly"
-                :error="error"
+                :status="error ? 'danger' : undefined"
                 placeholder="Textarea"
                 :rows="2"
               />
@@ -65187,7 +65217,7 @@ function resetUploads() {
               <mp-select
                 :disabled="disabled"
                 :readonly="readonly"
-                :error="error"
+                :status="error ? 'danger' : undefined"
                 edit-mode="direct"
                 :size="size"
                 :variant="variant"
@@ -65200,7 +65230,7 @@ function resetUploads() {
               <mp-date
                 :disabled="disabled"
                 :readonly="readonly"
-                :error="error"
+                :status="error ? 'danger' : undefined"
                 edit-mode="direct"
                 :size="size"
                 :variant="variant"
@@ -65212,7 +65242,7 @@ function resetUploads() {
               <mp-time
                 :disabled="disabled"
                 :readonly="readonly"
-                :error="error"
+                :status="error ? 'danger' : undefined"
                 edit-mode="direct"
                 :size="size"
                 :variant="variant"
@@ -65224,7 +65254,7 @@ function resetUploads() {
               <mp-input-number
                 :disabled="disabled"
                 :readonly="readonly"
-                :error="error"
+                :status="error ? 'danger' : undefined"
                 edit-mode="direct"
                 :size="size"
                 :variant="variant"
@@ -65236,7 +65266,7 @@ function resetUploads() {
               <mp-auto-complete
                 :disabled="disabled"
                 :readonly="readonly"
-                :error="error"
+                :status="error ? 'danger' : undefined"
                 edit-mode="direct"
                 :size="size"
                 :variant="variant"
@@ -65249,7 +65279,7 @@ function resetUploads() {
               <mp-cascader
                 :disabled="disabled"
                 :readonly="readonly"
-                :error="error"
+                :status="error ? 'danger' : undefined"
                 edit-mode="direct"
                 :size="size"
                 :variant="variant"
@@ -65262,7 +65292,7 @@ function resetUploads() {
               <mp-date-range
                 :disabled="disabled"
                 :readonly="readonly"
-                :error="error"
+                :status="error ? 'danger' : undefined"
                 edit-mode="direct"
                 :size="size"
                 :variant="variant"
@@ -65274,7 +65304,7 @@ function resetUploads() {
               <mp-time-range
                 :disabled="disabled"
                 :readonly="readonly"
-                :error="error"
+                :status="error ? 'danger' : undefined"
                 edit-mode="direct"
                 :size="size"
                 :variant="variant"
@@ -65302,7 +65332,7 @@ function resetUploads() {
                   v-model="inputValue"
                   :disabled="disabled"
                   :readonly="readonly"
-                  :error="error"
+                  :status="error ? 'danger' : undefined"
                   edit-mode="direct"
                   :size="size"
                   :variant="variant"
@@ -65320,7 +65350,7 @@ function resetUploads() {
                   v-model="selectValue"
                   :disabled="disabled"
                   :readonly="readonly"
-                  :error="error"
+                  :status="error ? 'danger' : undefined"
                   edit-mode="direct"
                   :size="size"
                   :variant="variant"
@@ -65335,7 +65365,7 @@ function resetUploads() {
                   v-model="cascaderValue"
                   :disabled="disabled"
                   :readonly="readonly"
-                  :error="error"
+                  :status="error ? 'danger' : undefined"
                   edit-mode="direct"
                   :size="size"
                   :variant="variant"
@@ -65350,7 +65380,7 @@ function resetUploads() {
                   v-model="selectMultiple"
                   :disabled="disabled"
                   :readonly="readonly"
-                  :error="error"
+                  :status="error ? 'danger' : undefined"
                   edit-mode="direct"
                   :size="size"
                   :variant="variant"
@@ -65367,7 +65397,7 @@ function resetUploads() {
                   v-model="cascaderMultiple"
                   :disabled="disabled"
                   :readonly="readonly"
-                  :error="error"
+                  :status="error ? 'danger' : undefined"
                   edit-mode="direct"
                   :size="size"
                   :variant="variant"
@@ -65384,7 +65414,7 @@ function resetUploads() {
                   v-model="selectOverflow"
                   :disabled="disabled"
                   :readonly="readonly"
-                  :error="error"
+                  :status="error ? 'danger' : undefined"
                   edit-mode="direct"
                   :size="size"
                   :variant="variant"
@@ -65401,7 +65431,7 @@ function resetUploads() {
                   v-model="cascaderOverflow"
                   :disabled="disabled"
                   :readonly="readonly"
-                  :error="error"
+                  :status="error ? 'danger' : undefined"
                   edit-mode="direct"
                   :size="size"
                   :variant="variant"
@@ -66052,7 +66082,7 @@ const demoComparedOptions = demoComputed(
 ### Field appearance and nested options
 
 
-hint controls the floating label (both Cedar and Maple default to false) and is suppressed by an outer Form label. An unset error inherits Form state; explicit false overrides it. TimeRange separator defaults to `~` and accepts an empty string. Cedar and Maple fields both default to outline; filled and standard remain explicit options.
+hint controls the floating label (both Cedar and Maple default to false) and is suppressed by an outer Form label. An unset status inherits Form state; explicit `'default'` overrides it. TimeRange separator defaults to `~` and accepts an empty string. Cedar and Maple fields both default to outline; filled and standard remain explicit options.
 
 The field owns values, defaults, open state, format, steps, bounds, disabled rules and readonly/disabled state. Set these directly on the field, not inside timeRangePickerProps. Nested options customize presentation only; model/select/confirm listeners cannot replace the field flow. Types reject owner properties and runtime filtering removes them, even when a top-level constraint is unset.
 
@@ -66079,7 +66109,7 @@ const error = ref(false)
       variant="outline"
       :placeholder="['Start time', 'End time']"
       :hint="hint"
-      :error="error"
+      :status="error ? 'danger' : undefined"
       separator=" → "
     />
     <span>{{ value }}</span>
@@ -66461,16 +66491,22 @@ Example source: src/time-range/example/demos/state-lab.vue
 import { reactive as __demoReactive, ref } from 'vue'
 
 const value = ref(['09:30', '18:00'])
-const __demoState = __demoReactive({ disabled: false, readonly: false, error: false })
+const __demoState = __demoReactive({ disabled: false, readonly: false })
+const danger = ref(false)
 </script>
 <template>
   <mp-space direction="column" :size="16">
     <mp-space wrap>
       <mp-checkbox v-model="__demoState['disabled']">disabled</mp-checkbox>
       <mp-checkbox v-model="__demoState['readonly']">readonly</mp-checkbox>
-      <mp-checkbox v-model="__demoState['error']">error</mp-checkbox>
+      <mp-checkbox v-model="danger">danger</mp-checkbox>
     </mp-space>
-    <mp-time-range v-model="value" format="HH:mm" v-bind="__demoState"></mp-time-range>
+    <mp-time-range
+      v-model="value"
+      format="HH:mm"
+      v-bind="__demoState"
+      :status="danger ? 'danger' : undefined"
+    ></mp-time-range>
   </mp-space>
 </template>
 ```
@@ -66853,7 +66889,6 @@ When FormItem's `for` explicitly targets one input, unnamed range endpoints use 
 | `empty-text` | Empty text in read-pretty mode | `string` | Inherited, finally '-' |
 | `empty-value` | Clear output or factory, independent of empty-value recognition | `TimeValue[] \| null \| (() => TimeValue[] \| null \| undefined)` | `undefined` |
 | `empty-values` | Empty-value recognition list, replaced rather than merged. [Empty value rules](en-US/guide/empty-values) | `readonly unknown[]` | Inherited/family default |
-| `error` | Field error presentation, inherited when unset | `boolean` | Inherited, finally false |
 | `status` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | `undefined` |
 | `format` | String parsing, display and output format; 12-hour defaults include a | `string` | From use12Hours |
 | `hide-disabled-options` | Hide disabled time options; clocks retain tick positions | `boolean` | `false` |
@@ -67250,7 +67285,7 @@ function resetSelections() {
         <mp-input
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -67266,7 +67301,7 @@ function resetSelections() {
           :variant="variant"
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           placeholder="Textarea"
           :rows="2"
         />
@@ -67280,7 +67315,7 @@ function resetSelections() {
         <mp-select
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -67293,7 +67328,7 @@ function resetSelections() {
         <mp-date
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -67305,7 +67340,7 @@ function resetSelections() {
         <mp-time
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -67317,7 +67352,7 @@ function resetSelections() {
         <mp-input-number
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -67329,7 +67364,7 @@ function resetSelections() {
         <mp-auto-complete
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -67342,7 +67377,7 @@ function resetSelections() {
         <mp-cascader
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -67355,7 +67390,7 @@ function resetSelections() {
         <mp-date-range
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -67367,7 +67402,7 @@ function resetSelections() {
         <mp-time-range
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -67394,7 +67429,7 @@ function resetSelections() {
             v-model="inputValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -67412,7 +67447,7 @@ function resetSelections() {
             v-model="selectValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -67427,7 +67462,7 @@ function resetSelections() {
             v-model="cascaderValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -67442,7 +67477,7 @@ function resetSelections() {
             v-model="selectMultiple"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -67459,7 +67494,7 @@ function resetSelections() {
             v-model="cascaderMultiple"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -67476,7 +67511,7 @@ function resetSelections() {
             v-model="selectOverflow"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -67493,7 +67528,7 @@ function resetSelections() {
             v-model="cascaderOverflow"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -67537,7 +67572,7 @@ function resetSelections() {
 
 ### Field appearance and nested options
 
-hint controls the floating label (both Cedar and Maple default to false) and is suppressed by an outer Form label. An unset error inherits Form state; explicit false overrides it. TimeRange separator defaults to `~` and accepts an empty string. Cedar and Maple fields both default to outline; filled and standard remain explicit options.
+hint controls the floating label (both Cedar and Maple default to false) and is suppressed by an outer Form label. An unset status inherits Form state; explicit `'default'` overrides it. TimeRange separator defaults to `~` and accepts an empty string. Cedar and Maple fields both default to outline; filled and standard remain explicit options.
 
 The field owns values, defaults, open state, format, steps, bounds, disabled rules and readonly/disabled state. Set these directly on the field, not inside timePickerProps/timeRangePickerProps. Nested options customize presentation only; model/select/confirm listeners cannot replace the field flow. Types reject owner properties and runtime filtering removes them, even when a top-level constraint is unset.
 
@@ -67558,7 +67593,14 @@ const error = ref(false)
   <mp-space direction="column" :size="12" style="width: 100%">
     <mp-checkbox v-model="hint">Floating hint</mp-checkbox>
     <mp-checkbox v-model="error">Explicit error state</mp-checkbox>
-    <mp-time v-model="value" format="HH:mm" variant="outline" placeholder="Choose time" :hint="hint" :error="error" />
+    <mp-time
+      v-model="value"
+      format="HH:mm"
+      variant="outline"
+      placeholder="Choose time"
+      :hint="hint"
+      :status="error ? 'danger' : undefined"
+    />
     <span>{{ value }}</span>
   </mp-space>
 </template>
@@ -67906,16 +67948,17 @@ Example source: src/time/example/demos/state-lab.vue
 import { reactive as __demoReactive, ref } from 'vue'
 
 const value = ref('09:30')
-const __demoState = __demoReactive({ disabled: false, readonly: false, error: false })
+const __demoState = __demoReactive({ disabled: false, readonly: false })
+const danger = ref(false)
 </script>
 <template>
   <mp-space direction="column" :size="16">
     <mp-space wrap>
       <mp-checkbox v-model="__demoState['disabled']">disabled</mp-checkbox>
       <mp-checkbox v-model="__demoState['readonly']">readonly</mp-checkbox>
-      <mp-checkbox v-model="__demoState['error']">error</mp-checkbox>
+      <mp-checkbox v-model="danger">danger</mp-checkbox>
     </mp-space>
-    <mp-time v-model="value" format="HH:mm" v-bind="__demoState"></mp-time>
+    <mp-time v-model="value" format="HH:mm" v-bind="__demoState" :status="danger ? 'danger' : undefined"></mp-time>
   </mp-space>
 </template>
 ```
@@ -68382,7 +68425,6 @@ Panels edit a draft and commit on confirmation. Cancellation or closing does not
 | `empty-text` | Empty text in read-pretty mode | `string` | Inherited, finally '-' |
 | `empty-value` | Clear output or factory, independent of empty-value recognition | `TimeValue \| null \| (() => TimeValue \| null \| undefined)` | `undefined` |
 | `empty-values` | Empty-value recognition list, replaced rather than merged. [Empty value rules](en-US/guide/empty-values) | `readonly unknown[]` | Inherited/family default |
-| `error` | Field error presentation, inherited when unset | `boolean` | Inherited, finally false |
 | `status` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | `undefined` |
 | `format` | String parsing, display and output format; 12-hour defaults include a | `string` | From use12Hours |
 | `hide-disabled-options` | Hide disabled time options; clocks retain tick positions | `boolean` | `false` |
@@ -71680,7 +71722,7 @@ Example source: src/verification-code/example/demos/en-US/states.vue
       default-value="123456"
       disabled
       aria-label="Disabled verification code"
-    /><mp-verification-code default-value="12" error aria-label="Error verification code" />
+    /><mp-verification-code default-value="12" status="danger" aria-label="Error verification code" />
   </div>
 </template>
 <style scoped>
@@ -71748,16 +71790,22 @@ Example source: src/verification-code/example/demos/state-lab.vue
 import { reactive as __demoReactive, ref } from 'vue'
 
 const value = ref('123456')
-const __demoState = __demoReactive({ disabled: false, readonly: false, error: false })
+const __demoState = __demoReactive({ disabled: false, readonly: false })
+const danger = ref(false)
 </script>
 <template>
   <mp-space direction="column" :size="16">
     <mp-space wrap>
       <mp-checkbox v-model="__demoState['disabled']">disabled</mp-checkbox>
       <mp-checkbox v-model="__demoState['readonly']">readonly</mp-checkbox>
-      <mp-checkbox v-model="__demoState['error']">error</mp-checkbox>
+      <mp-checkbox v-model="danger">danger</mp-checkbox>
     </mp-space>
-    <mp-verification-code v-model="value" :length="6" v-bind="__demoState"></mp-verification-code>
+    <mp-verification-code
+      v-model="value"
+      :length="6"
+      v-bind="__demoState"
+      :status="danger ? 'danger' : undefined"
+    ></mp-verification-code>
   </mp-space>
 </template>
 ```
@@ -71780,7 +71828,6 @@ In deferred mode input / paste describe editing, while finish describes the fina
 | `variant` | Input variant | `filled / outline / standard` | Inherited / outline |
 | `disabled` | Disabled state; explicit values override inherited Form / Group state | `boolean` | `undefined` |
 | `readonly` | Read-only state; explicit values override inherited Form / Group state | `boolean` | `undefined` |
-| `error` | Error state; explicit values override inherited Form / Group state | `boolean` | `undefined` |
 | `status` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | `undefined` |
 | `masked` | Visual character masking only, not encryption | `boolean` | `false` |
 | `mask-symbol` | Use the first Unicode code point | `string` | `•` |
@@ -71842,7 +71889,7 @@ Left/Right move cells. Backspace removes the current character, or the previous 
 
 A supplied `aria-invalid` is forwarded to each input. Component or form errors take precedence and mark inputs invalid; when errors clear, the supplied value is restored. The group retains explicit caller attributes and does not add an error state automatically.
 
-InputGroup/Form state is inherited, with explicit disabled/readonly/error/size taking precedence. Internal cell Inputs do not duplicate Form notifications; the complete control notifies input/change once per edit. Both platforms implement three variants/five sizes using local FieldDecorator tokens.
+InputGroup/Form state is inherited, with explicit disabled/readonly/status/size taking precedence. Internal cell Inputs do not duplicate Form notifications; the complete control notifies input/change once per edit. Both platforms implement three variants/five sizes using local FieldDecorator tokens.
 
 ## Types
 
