@@ -27,8 +27,6 @@ export const buildCli = createTask(resolve(CWD, './packages/cli'))
 // client imports UI types and must be checked only after the UI build finishes.
 export const buildCliNode = createTask(resolve(CWD, './packages/cli'), 'build:node')
 
-export const buildVitePlugins = createTask(resolve(CWD, './packages/vite-plugins'))
-
 export const buildPresetUnocss = createTask(resolve(CWD, './packages/preset-unocss'))
 
 export const buildShared = createTask(resolve(CWD, './packages/shared'))
@@ -51,8 +49,8 @@ export async function runTaskQueue() {
   await runTask('shared & touch-emulator', () => Promise.all([buildShared(), buildToucheEmulator()]))
   // Resolver declarations import the icon registry, so its types must exist first.
   await runTask('icons', buildIcons)
-  await runTask('preset-unocss & preset-tailwindcss & resolver & use & vite-plugins', () =>
-    Promise.all([buildPresetUnocss(), buildPresetTailwindcss(), buildResolver(), buildUse(), buildVitePlugins()]),
+  await runTask('preset-unocss & preset-tailwindcss & resolver & use', () =>
+    Promise.all([buildPresetUnocss(), buildPresetTailwindcss(), buildResolver(), buildUse()]),
   )
   await runTask('cli node', buildCliNode)
   await runTask('ui', buildUI)

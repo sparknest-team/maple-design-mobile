@@ -43,7 +43,6 @@ packages/
   shared/              # createNamespaceFn 等基础工具
   use/                 # composables
   resolver/            # 组件、图标、指令与样式 resolver
-  vite-plugins/        # vite 插件
   vscode-extension/    # vscode 扩展
 ```
 

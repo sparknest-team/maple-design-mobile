@@ -92,7 +92,6 @@
     "packages/cli/template/**",
     "packages/cli/client.js",
     "packages/cli/client.d.ts",
-    "packages/vite-plugins/lib/**",
     "packages/vscode-extension/dist/**",
     "packages/shared/lib/**",
     "packages/use/lib/**",
