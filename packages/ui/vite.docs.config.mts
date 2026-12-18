@@ -218,7 +218,9 @@ export default defineConfig({
         })),
       normalizeLink: (href) => {
         const target = subcomponentPages.get(href) ?? href
-        if (!target.startsWith('/') || target.startsWith('//')) return target
+        if (!target.startsWith('/') || target.startsWith('//')) {
+          return target
+        }
         const normalizedBase = base.endsWith('/') ? base : `${base}/`
         if (normalizedBase !== '/' && !target.startsWith(normalizedBase)) {
           return normalizedBase.slice(0, -1) + target
