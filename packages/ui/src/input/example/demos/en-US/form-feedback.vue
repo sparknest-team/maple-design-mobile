@@ -5,7 +5,7 @@
       label="Account"
       feedback
       :validate-status="status"
-      :help="status === 'error' ? 'Enter an account and retry' : undefined"
+      :help="status === 'danger' ? 'Enter an account and retry' : undefined"
     >
       <mp-input v-model="model.account" placeholder="Enter your account" clearable />
     </mp-form-item>
@@ -19,7 +19,7 @@
 import { reactive, ref } from 'vue'
 
 const model = reactive({ account: '' })
-const status = ref<'validating' | 'success' | 'error'>()
+const status = ref<'validating' | 'success' | 'danger'>()
 let request = 0
 async function validate() {
   const current = ++request
@@ -27,7 +27,7 @@ async function validate() {
   status.value = 'validating'
   await new Promise((resolve) => setTimeout(resolve, 500))
   if (current === request) {
-    status.value = value.trim() ? 'success' : 'error'
+    status.value = value.trim() ? 'success' : 'danger'
   }
 }
 </script>

@@ -8,7 +8,7 @@ const state = ref('normal')
 const flags = computed(() => ({
   disabled: state.value === 'disabled',
   readonly: state.value === 'readonly',
-  error: state.value === 'error',
+  status: state.value === 'error' ? ('danger' as const) : undefined,
 }))
 const cities = [
   { value: 'shanghai', label: '上海' },

@@ -48,7 +48,7 @@ const state = ref('normal')
 const flags = computed(() => ({
   disabled: state.value === 'disabled',
   readonly: state.value === 'readonly',
-  error: state.value === 'error',
+  status: state.value === 'error' ? ('danger' as const) : undefined,
 }))
 const formCities = [
   { value: 'shanghai', label: 'Shanghai' },
@@ -132,7 +132,7 @@ function resetUploads() {
               <mp-input
                 :disabled="disabled"
                 :readonly="readonly"
-                :error="error"
+                :status="error ? 'danger' : undefined"
                 edit-mode="direct"
                 :size="size"
                 :variant="variant"
@@ -148,7 +148,7 @@ function resetUploads() {
                 :variant="variant"
                 :disabled="disabled"
                 :readonly="readonly"
-                :error="error"
+                :status="error ? 'danger' : undefined"
                 placeholder="Textarea"
                 :rows="2"
               />
@@ -162,7 +162,7 @@ function resetUploads() {
               <mp-select
                 :disabled="disabled"
                 :readonly="readonly"
-                :error="error"
+                :status="error ? 'danger' : undefined"
                 edit-mode="direct"
                 :size="size"
                 :variant="variant"
@@ -175,7 +175,7 @@ function resetUploads() {
               <mp-date
                 :disabled="disabled"
                 :readonly="readonly"
-                :error="error"
+                :status="error ? 'danger' : undefined"
                 edit-mode="direct"
                 :size="size"
                 :variant="variant"
@@ -187,7 +187,7 @@ function resetUploads() {
               <mp-time
                 :disabled="disabled"
                 :readonly="readonly"
-                :error="error"
+                :status="error ? 'danger' : undefined"
                 edit-mode="direct"
                 :size="size"
                 :variant="variant"
@@ -199,7 +199,7 @@ function resetUploads() {
               <mp-input-number
                 :disabled="disabled"
                 :readonly="readonly"
-                :error="error"
+                :status="error ? 'danger' : undefined"
                 edit-mode="direct"
                 :size="size"
                 :variant="variant"
@@ -211,7 +211,7 @@ function resetUploads() {
               <mp-auto-complete
                 :disabled="disabled"
                 :readonly="readonly"
-                :error="error"
+                :status="error ? 'danger' : undefined"
                 edit-mode="direct"
                 :size="size"
                 :variant="variant"
@@ -224,7 +224,7 @@ function resetUploads() {
               <mp-cascader
                 :disabled="disabled"
                 :readonly="readonly"
-                :error="error"
+                :status="error ? 'danger' : undefined"
                 edit-mode="direct"
                 :size="size"
                 :variant="variant"
@@ -237,7 +237,7 @@ function resetUploads() {
               <mp-date-range
                 :disabled="disabled"
                 :readonly="readonly"
-                :error="error"
+                :status="error ? 'danger' : undefined"
                 edit-mode="direct"
                 :size="size"
                 :variant="variant"
@@ -249,7 +249,7 @@ function resetUploads() {
               <mp-time-range
                 :disabled="disabled"
                 :readonly="readonly"
-                :error="error"
+                :status="error ? 'danger' : undefined"
                 edit-mode="direct"
                 :size="size"
                 :variant="variant"
@@ -277,7 +277,7 @@ function resetUploads() {
                   v-model="inputValue"
                   :disabled="disabled"
                   :readonly="readonly"
-                  :error="error"
+                  :status="error ? 'danger' : undefined"
                   edit-mode="direct"
                   :size="size"
                   :variant="variant"
@@ -295,7 +295,7 @@ function resetUploads() {
                   v-model="selectValue"
                   :disabled="disabled"
                   :readonly="readonly"
-                  :error="error"
+                  :status="error ? 'danger' : undefined"
                   edit-mode="direct"
                   :size="size"
                   :variant="variant"
@@ -310,7 +310,7 @@ function resetUploads() {
                   v-model="cascaderValue"
                   :disabled="disabled"
                   :readonly="readonly"
-                  :error="error"
+                  :status="error ? 'danger' : undefined"
                   edit-mode="direct"
                   :size="size"
                   :variant="variant"
@@ -325,7 +325,7 @@ function resetUploads() {
                   v-model="selectMultiple"
                   :disabled="disabled"
                   :readonly="readonly"
-                  :error="error"
+                  :status="error ? 'danger' : undefined"
                   edit-mode="direct"
                   :size="size"
                   :variant="variant"
@@ -342,7 +342,7 @@ function resetUploads() {
                   v-model="cascaderMultiple"
                   :disabled="disabled"
                   :readonly="readonly"
-                  :error="error"
+                  :status="error ? 'danger' : undefined"
                   edit-mode="direct"
                   :size="size"
                   :variant="variant"
@@ -359,7 +359,7 @@ function resetUploads() {
                   v-model="selectOverflow"
                   :disabled="disabled"
                   :readonly="readonly"
-                  :error="error"
+                  :status="error ? 'danger' : undefined"
                   edit-mode="direct"
                   :size="size"
                   :variant="variant"
@@ -376,7 +376,7 @@ function resetUploads() {
                   v-model="cascaderOverflow"
                   :disabled="disabled"
                   :readonly="readonly"
-                  :error="error"
+                  :status="error ? 'danger' : undefined"
                   edit-mode="direct"
                   :size="size"
                   :variant="variant"

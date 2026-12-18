@@ -72,7 +72,7 @@ const emit = defineEmits<{
   'update:modelValue': [value: (string | number | boolean)[] | null]
   change: [value: (string | number | boolean)[] | null, event?: Event]
 }>()
-const { mergedDisabled, mergedReadonly, mergedError, mergedSize, mergedStatus, eventHandlers } = useChoiceForm(props)
+const { mergedDisabled, mergedReadonly, mergedSize, mergedStatus, eventHandlers } = useChoiceForm(props)
 const source = useOptionRequest(
   () => props.options,
   () => mergedDisabled.value || mergedReadonly.value || !!props.readPretty,
@@ -108,7 +108,6 @@ provide(
     status: mergedStatus,
     disabled: mergedDisabled,
     readonly: mergedReadonly,
-    error: mergedError,
     formErrorId: errorId,
     isMaxed,
     name: computed(() => props.name),

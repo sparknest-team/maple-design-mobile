@@ -2,7 +2,9 @@
   <button
     v-bind="$attrs"
     :aria-describedby="describeError($attrs['aria-describedby'])"
-    :aria-invalid="platform.error.value ? true : ($attrs['aria-invalid'] as HTMLAttributes['aria-invalid'])"
+    :aria-invalid="
+      platform.status.value === 'danger' ? true : ($attrs['aria-invalid'] as HTMLAttributes['aria-invalid'])
+    "
     type="button"
     role="switch"
     :class="
@@ -15,7 +17,6 @@
         [checked, n('--checked')],
         [busy, n('--loading')],
         [platform.disabled.value, n('--disabled')],
-        [platform.error.value, n('--error')],
       )
     "
     :style="style"

@@ -121,7 +121,6 @@
 | variant | 外观变体；未设置时继承 InputGroup，缺省为 `'outline'` | `'filled' \| 'outline' \| 'standard'` | `'outline'` |
 | disabled | 未设置时继承 Form，显式 false 覆盖 | boolean | undefined |
 | status | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | undefined |
-| error | 是否为错误状态；未设置时继承 FormItem | boolean | false |
 | readonly | 未设置时继承 Form，显式 false 覆盖 | boolean | undefined |
 | clearable | 允许清空文本或编辑草稿 | boolean | false |
 | loading | 手动等待反馈，不隐式禁用文本编辑。与候选请求的加载状态合并，等待期间输入框设置 aria-busy，仍可编辑。 | boolean | false |

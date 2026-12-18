@@ -90,8 +90,6 @@ export const autoCompleteProps = {
   disabled: inputProps.disabled,
   /** 只读，可聚焦复制，不展开候选。 */
   readonly: inputProps.readonly,
-  /** 错误状态；未设置时继承 FormItem。 */
-  error: inputProps.error,
   /** 占位文字或浮动提示内容。 */
   placeholder: inputProps.placeholder,
   /** 输入与候选选择使用相同的截断规则。 */

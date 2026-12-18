@@ -30,7 +30,7 @@ const emit = defineEmits<{
   'update:modelValue': [value: string | number | boolean | null]
   change: [value: string | number | boolean | null, event?: Event]
 }>()
-const { mergedDisabled, mergedReadonly, mergedError, mergedSize, mergedStatus, eventHandlers } = useRadioForm(props)
+const { mergedDisabled, mergedReadonly, mergedSize, mergedStatus, eventHandlers } = useRadioForm(props)
 const source = useOptionRequest(
   () => props.options,
   () => mergedDisabled.value || mergedReadonly.value || !!props.readPretty,
@@ -61,7 +61,6 @@ provide(
     name: computed(() => props.name),
     disabled: mergedDisabled,
     readonly: mergedReadonly,
-    error: mergedError,
     formErrorId: errorId,
     slots,
     handleChange: commit,
@@ -77,7 +76,7 @@ provide(
     :aria-label="ariaLabel"
     :aria-disabled="mergedDisabled || undefined"
     :aria-readonly="mergedReadonly || undefined"
-    :aria-invalid="mergedError ? true : ($attrs['aria-invalid'] as HTMLAttributes['aria-invalid'])"
+    :aria-invalid="mergedStatus === 'danger' ? true : ($attrs['aria-invalid'] as HTMLAttributes['aria-invalid'])"
     :class="
       classes(
         n(),

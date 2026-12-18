@@ -63,7 +63,7 @@ test('SSR explicit error status associates the initial help through hydration an
       h('main', [
         h('span', { id: 'external-help' }, 'External help'),
         h(Form, { ref: form, editMode: 'direct', model: { name: '' } }, () =>
-          h(FormItem, { field: 'name', label: 'Name', validateStatus: 'error', help: 'Initial error help' }, () =>
+          h(FormItem, { field: 'name', label: 'Name', validateStatus: 'danger', help: 'Initial error help' }, () =>
             h(Input, { 'aria-describedby': 'external-help' }),
           ),
         ),

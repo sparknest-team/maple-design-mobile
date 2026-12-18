@@ -2,7 +2,6 @@ export interface FormControlState<TSize = string> {
   size?: TSize
   disabled?: boolean
   readonly?: boolean
-  error?: boolean
 }
 
 export const resolveFormControlState = <T>(

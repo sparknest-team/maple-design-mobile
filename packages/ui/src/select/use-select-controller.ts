@@ -95,7 +95,6 @@ export function useSelectController(
     size,
     variant,
     disabled,
-    error,
     caseSensitive,
     searchFields,
     multiple,
@@ -106,17 +105,8 @@ export function useSelectController(
     fieldNames,
     defaultActiveFirstOption,
   } = toRefs(props)
-  const {
-    mergedSize,
-    mergedStatus,
-    mergedDisabled,
-    mergedReadonly,
-    mergedError,
-    feedback,
-    eventHandlers,
-    group,
-    hasOuterLabel,
-  } = useInputForm(props)
+  const { mergedSize, mergedStatus, mergedDisabled, mergedReadonly, feedback, eventHandlers, group, hasOuterLabel } =
+    useInputForm(props)
   const source =
     nativeOwner?.source ??
     useOptionRequest<SelectOption>(
@@ -664,7 +654,6 @@ export function useSelectController(
     mergedStatus,
     mergedDisabled,
     mergedReadonly,
-    mergedError,
     mergedVariant,
     mergedHint,
     feedback,

@@ -47,14 +47,10 @@ const form = useRadioForm({
   get readonly() {
     return props.readonly ?? group?.readonly
   },
-  get error() {
-    return props.error ?? group?.error
-  },
 })
 // A child cannot bypass group interaction restrictions.
 const disabled = computed(() => Boolean(group?.disabled || form.mergedDisabled.value))
 const readonly = computed(() => Boolean(group?.readonly || form.mergedReadonly.value))
-const error = computed(() => Boolean(group?.error || form.mergedError.value))
 const variant = computed(() => group?.variant ?? props.variant)
 const size = computed(() => group?.size ?? form.mergedSize.value)
 const status = computed(() => props.status ?? group?.status ?? form.mergedStatus.value)
@@ -159,7 +155,6 @@ defineExpose<RadioMethods>({
         [checked, n('--checked')],
         [disabled, n('--disabled')],
         [readonly, n('--readonly')],
-        [error, n('--error')],
       )
     "
     :style="customStyle"
@@ -184,7 +179,7 @@ defineExpose<RadioMethods>({
           ? nativeAttrs['aria-describedby']
           : describeError(nativeAttrs['aria-describedby'])
       "
-      :aria-invalid="error ? true : nativeAttrs['aria-invalid']"
+      :aria-invalid="status === 'danger' ? true : nativeAttrs['aria-invalid']"
       @change="handleChange"
       @keydown="keyboard.keydown"
       @keyup="keyboard.keyup"

@@ -18,7 +18,7 @@ const icons = {
   validating: IconLoading,
   success: IconCheckCircleFill,
   warning: IconExclamationCircleFill,
-  error: IconCloseCircleFill,
+  danger: IconCloseCircleFill,
 }
 const icon = computed(() => icons[props.status as keyof typeof icons])
 </script>

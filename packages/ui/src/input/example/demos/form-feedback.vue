@@ -5,7 +5,7 @@
       label="账户"
       feedback
       :validate-status="status"
-      :help="status === 'error' ? '请输入账户后重试' : undefined"
+      :help="status === 'danger' ? '请输入账户后重试' : undefined"
     >
       <mp-input v-model="model.account" placeholder="请输入账户" clearable />
     </mp-form-item>
@@ -17,7 +17,7 @@
 import { reactive, ref } from 'vue'
 
 const model = reactive({ account: '' })
-const status = ref<'validating' | 'success' | 'error'>()
+const status = ref<'validating' | 'success' | 'danger'>()
 let request = 0
 async function validate() {
   const current = ++request
@@ -25,7 +25,7 @@ async function validate() {
   status.value = 'validating'
   await new Promise((resolve) => setTimeout(resolve, 500))
   if (current === request) {
-    status.value = value.trim() ? 'success' : 'error'
+    status.value = value.trim() ? 'success' : 'danger'
   }
 }
 </script>

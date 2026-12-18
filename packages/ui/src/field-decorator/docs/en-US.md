@@ -53,7 +53,6 @@ The floating hint leaves a gap in the outline, aligned with the content column. 
 | `composing` | `boolean` | Keep the label floated during IME composition |
 | `disabled` | `boolean` | Consumer-supplied disabled state after merging Form / Group state |
 | `readonly` | `boolean` | Consumer-supplied read-only state after merging Form / Group state |
-| `error` | `boolean` | Consumer-supplied error state after merging Form / Group state |
 | `status` | `SemanticStatus` | `undefined`. Semantic status color controlling border, underline, surface and focus ring |
 | `clearable` | `boolean` | `false`; whether clearing is allowed |
 | `cursor` | `string` | Custom caret |

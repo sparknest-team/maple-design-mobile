@@ -123,7 +123,6 @@ Load the options after setting the saved path. Map the label, ID and children fr
 | `variant` | filled, outline, standard; inherits InputGroup | `FieldDecoratorVariant`<br>`'filled' \| 'outline' \| 'standard'` | `outline` |
 | `disabled` | Disabled state; explicit values override inherited Form / Group state | `boolean` | `undefined` |
 | `readonly` | Read-only state; explicit values override inherited Form / Group state | `boolean` | `undefined` |
-| `error` | Error state; explicit values override inherited Form / Group state | `boolean` | `undefined` |
 | `status` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | `undefined` |
 | `placeholder` | Placeholder | `string` | `—` |
 | `hint` | Enable the floating hint | `boolean` | `false` |

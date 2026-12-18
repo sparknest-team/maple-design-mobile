@@ -49,13 +49,6 @@
       "kind": "boolean"
     },
     {
-      "name": "error",
-      "description": "错误态；未设置时继承 FormItem",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "kind": "boolean"
-    },
-    {
       "name": "max",
       "description": "最大值",
       "type": "number",

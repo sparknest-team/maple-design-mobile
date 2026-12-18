@@ -255,9 +255,12 @@ const Select = defineComponent({
                       'arrow-icon': slots['arrow-icon'],
                       'loading-icon': slots['loading-icon'],
                       'search-icon': slots['search-icon'],
-                      suffix: () =>
-                        slots.suffix?.() ??
-                        (controller.feedback ? <InputFeedback status={controller.feedback} /> : null),
+                      suffix: () => (
+                        <>
+                          {slots.suffix?.()}
+                          {controller.feedback ? <InputFeedback status={controller.feedback} /> : null}
+                        </>
+                      ),
                       'clear-icon': slots['clear-icon'],
                     }}
                     items={controller.fieldItems}
@@ -265,7 +268,6 @@ const Select = defineComponent({
                     multiple={props.multiple}
                     disabled={controller.mergedDisabled}
                     readonly={controller.mergedReadonly}
-                    error={controller.mergedError}
                     loading={controller.loading || controller.session.pending}
                     loadingMode={props.loadingMode}
                     clearable={props.clearable && !controller.loading}

@@ -89,7 +89,7 @@
   }
 
   &__icon {
-    margin-right: var(~'--mp-tag-icon-margin-right');
+    margin-inline-end: var(~'--mp-tag-icon-margin-right');
     color: var(~'--mp-tag-default-icon-color');
   }
 
@@ -157,7 +157,7 @@
     display: inline-flex;
     align-items: center;
     cursor: pointer;
-    margin-left: var(~'--mp-tag-close-margin-left');
+    margin-inline-start: var(~'--mp-tag-close-margin-left');
     font-size: var(~'--mp-tag-close-font-size');
 
     > svg {
@@ -166,7 +166,7 @@
   }
 
   & &__loading-icon {
-    margin-left: var(~'--mp-tag-close-margin-left');
+    margin-inline-start: var(~'--mp-tag-close-margin-left');
     font-size: var(~'--mp-tag-close-font-size');
   }
 
@@ -281,21 +281,6 @@
   .tagTextStatus(success);
   .tagTextStatus(warning);
   .tagTextStatus(danger);
-}
-
-.mp-tag:dir(rtl) {
-  .mp-tag {
-    &__icon {
-      margin-right: 0;
-      margin-left: var(~'--mp-tag-icon-margin-right');
-    }
-
-    &__close-btn,
-    &__loading-icon {
-      margin-right: var(~'--mp-tag-close-margin-left');
-      margin-left: 0;
-    }
-  }
 }
 
 .mp-tag-fade-enter-active,

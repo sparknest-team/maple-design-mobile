@@ -18,7 +18,7 @@ export interface ValidatedError extends FormFieldError {
 export type FormValidateErrors<Error extends FormFieldError = ValidatedError> = ControllerErrors<Error>
 export interface FieldData {
   value?: unknown
-  status?: 'success' | 'warning' | 'error' | 'validating' | ''
+  status?: 'success' | 'warning' | 'danger' | 'validating' | ''
   message?: string
 }
 

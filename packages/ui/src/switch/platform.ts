@@ -17,7 +17,6 @@ export function useSwitchPlatform(props: Readonly<SwitchProps>) {
     status: item.mergedStatus,
     disabled: item.mergedDisabled,
     readonly: item.mergedReadonly,
-    error: computed(() => !!item.mergedError.value),
     notify: (type: 'onChange' | 'onFocus' | 'onBlur', _event: Event) => item.eventHandlers.value[type]?.(),
   }
 }

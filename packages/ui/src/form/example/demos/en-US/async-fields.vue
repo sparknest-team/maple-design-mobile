@@ -58,7 +58,7 @@ function clear() {
 }
 function serverError() {
   run++
-  formRef.value?.setFields({ name: { status: 'error', message: 'Synthetic server rejection' } })
+  formRef.value?.setFields({ name: { status: 'danger', message: 'Synthetic server rejection' } })
   result.value = 'Server error'
 }
 function cleanup() {

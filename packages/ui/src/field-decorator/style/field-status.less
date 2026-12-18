@@ -1,6 +1,6 @@
 .mp-field-decorator {
   .field-status(@status) {
-    &--status-@{status}:not(&--disabled):not(&--error) {
+    &--status-@{status}:not(&--disabled) {
       .mp-field-decorator__placeholder {
         color: var(~'--mp-field-status-@{status}-color');
       }

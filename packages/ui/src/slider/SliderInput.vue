@@ -9,7 +9,6 @@
       :step="step"
       :disabled="disabled"
       :readonly="readonly"
-      :error="error"
       :status="status"
       v-bind="{
         'aria-label': label(0),
@@ -30,7 +29,6 @@
       :step="step"
       :disabled="disabled"
       :readonly="readonly"
-      :error="error"
       :status="status"
       v-bind="{
         'aria-label': label(1),
@@ -62,7 +60,6 @@ const props = defineProps({
   range: Boolean,
   disabled: Boolean,
   readonly: Boolean,
-  error: Boolean,
   status: String as PropType<SemanticStatus>,
   ariaLabel: [String, Array] as PropType<string | [string, string]>,
   ariaLabelledby: String,

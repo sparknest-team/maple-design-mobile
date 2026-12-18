@@ -7,18 +7,18 @@ import FormItem from '../FormItem.vue'
 
 test('nested no-style fields follow their visible error help without crossing siblings', async () => {
   const noStyle = ref(true)
-  const parentStatus = ref<'error' | 'success'>('error')
+  const parentStatus = ref<'danger' | 'success'>('danger')
   const wrapper = mount(Form, {
     attachTo: document.body,
     props: { editMode: 'direct', model: { first: '', second: '' } },
     slots: {
       default: () => [
         h(FormItem, { label: 'Parent', validateStatus: parentStatus.value, help: 'Parent help' }, () =>
-          h(FormItem, { field: 'first', noStyle: noStyle.value, validateStatus: 'error', help: 'Child help' }, () =>
+          h(FormItem, { field: 'first', noStyle: noStyle.value, validateStatus: 'danger', help: 'Child help' }, () =>
             h(Input, { 'aria-describedby': 'external-a' }),
           ),
         ),
-        h(FormItem, { field: 'second', label: 'Second', validateStatus: 'error', help: 'Second help' }, () =>
+        h(FormItem, { field: 'second', label: 'Second', validateStatus: 'danger', help: 'Second help' }, () =>
           h(Input, { 'aria-describedby': 'external-b' }),
         ),
       ],
@@ -36,7 +36,7 @@ test('nested no-style fields follow their visible error help without crossing si
     await nextTick()
     expect(descriptions()[0]).toEqual(['external-a'])
     expect(descriptions()[1]).toEqual(second)
-    parentStatus.value = 'error'
+    parentStatus.value = 'danger'
     noStyle.value = false
     await nextTick()
     ;[first, second] = descriptions()

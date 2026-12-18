@@ -16,7 +16,7 @@ const error = ref(false)
       variant="outline"
       :placeholder="['Start time', 'End time']"
       :hint="hint"
-      :error="error"
+      :status="error ? 'danger' : undefined"
       separator=" → "
     />
     <span>{{ value }}</span>

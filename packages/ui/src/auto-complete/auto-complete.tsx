@@ -34,8 +34,7 @@ export default defineComponent({
     const editor = inject(selectionEditorSurface, undefined)
     const nativeFieldEditor = inject(fieldEditorPanel, false) && !editor
     const { modelValue, fieldNames, caseSensitive, searchFields } = toRefs(props)
-    const { mergedSize, mergedStatus, mergedDisabled, mergedReadonly, mergedError, eventHandlers, group } =
-      useInputForm(props)
+    const { mergedSize, mergedStatus, mergedDisabled, mergedReadonly, eventHandlers, group } = useInputForm(props)
     const source = useOptionRequest<AutoCompleteOption | import('../select/types').SelectOptionGroup>(
       () => props.options,
       () => mergedDisabled.value,
@@ -403,7 +402,6 @@ export default defineComponent({
         variant={editor ? 'outline' : mergedVariant.value}
         disabled={mergedDisabled.value}
         readonly={mergedReadonly.value}
-        error={mergedError.value}
         hint={editor ? false : props.hint}
         enterkeyhint={props.enterkeyhint}
         ariaLabel={props.ariaLabel}

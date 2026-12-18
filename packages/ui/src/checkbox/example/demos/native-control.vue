@@ -11,7 +11,7 @@ const choices = ref(['read'])
     <mp-checkbox indeterminate aria-label="部分选中" />
     <mp-checkbox :default-value="true" readonly>只读已选</mp-checkbox>
     <mp-checkbox disabled>禁用</mp-checkbox>
-    <mp-checkbox error>错误状态</mp-checkbox>
+    <mp-checkbox status="danger">错误状态</mp-checkbox>
     <mp-checkbox-group
       v-model="choices"
       name="permissions"

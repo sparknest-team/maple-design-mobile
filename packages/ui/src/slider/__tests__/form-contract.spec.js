@@ -6,12 +6,12 @@ import { FORM_ITEM_BIND_CONTROL_KEY } from '../../form/item-provide'
 
 describe('Slider Form integration', () => {
   function create(props = {}) {
-    const state = reactive({ disabled: false, readonly: false, error: false })
+    const state = reactive({ disabled: false, readonly: false, status: undefined })
     const handlers = { onChange: vi.fn(), onFocus: vi.fn(), onBlur: vi.fn() }
     const context = {
       disabled: computed(() => state.disabled),
       readonly: computed(() => state.readonly),
-      error: computed(() => state.error),
+      status: computed(() => state.status),
       errorMessage: computed(() => ''),
       size: computed(() => 'md'),
       hasOuterLabel: computed(() => false),
@@ -36,7 +36,7 @@ describe('Slider Form integration', () => {
     expect(thumb.attributes('aria-readonly')).toBe('true')
     state.readonly = false
     state.disabled = true
-    state.error = true
+    state.status = 'danger'
     await wrapper.vm.$nextTick()
     expect(thumb.attributes('tabindex')).toBeUndefined()
     expect(thumb.attributes('aria-invalid')).toBe('true')

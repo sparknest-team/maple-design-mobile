@@ -118,7 +118,6 @@ const controlProps = computed<TimeFieldControlProps>(() => {
     focused: transaction.focused.value,
     disabled: form.disabled.value,
     readonly: form.readonly.value,
-    error: form.error.value,
     size: form.size.value,
     status: form.status.value,
     hint: form.hint.value,

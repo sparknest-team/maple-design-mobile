@@ -69,7 +69,6 @@ export default defineComponent({
           searchDelay={props.searchDelay}
           disabled={mergedDisabled.value}
           readonly={mergedReadonly.value}
-          error={props.error}
           size={props.size}
           variant={props.variant}
           status={mergedStatus.value}

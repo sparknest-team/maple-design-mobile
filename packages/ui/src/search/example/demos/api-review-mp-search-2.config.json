@@ -296,14 +296,6 @@
       "initial": "{}"
     },
     {
-      "name": "error",
-      "type": "inputProps.error",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
       "name": "SearchField.label",
       "description": "fields.0 · 字段文案",
       "type": "string",

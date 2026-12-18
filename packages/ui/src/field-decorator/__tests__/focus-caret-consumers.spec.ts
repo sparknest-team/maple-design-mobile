@@ -13,12 +13,14 @@ describe('FieldDecorator focus/caret consumer DOM (not native painting)', () => 
     test.each(['outline', 'filled', 'standard'] as const)(
       name + ' %s keeps real focus and state targets',
       async (variant) => {
-        const wrapper = mount(component, { props: { editMode: 'direct', variant, clearable: true, error: true } })
+        const wrapper = mount(component, {
+          props: { editMode: 'direct', variant, clearable: true, status: 'danger' },
+        })
         try {
           const field = wrapper.get('.mp-field-decorator')
           const native = wrapper.get(control)
           expect(field.classes()).toContain('mp-field-decorator--variant-' + variant)
-          expect(field.classes()).toContain('mp-field-decorator--error')
+          expect(field.classes()).toContain('mp-field-decorator--status-danger')
           expect(field.get('.mp-field-decorator__middle').element.contains(native.element)).toBe(true)
           expect(field.find('.mp-field-decorator__border-state').exists()).toBe(true)
           await native.trigger('focus')

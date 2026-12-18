@@ -1,11 +1,6 @@
 .mp-upload {
-  &--error &__trigger:not([aria-disabled='true']) {
-    border-color: var(--mp-upload-error-color);
-    color: var(--mp-upload-error-color);
-  }
-
   .upload-status(@status) {
-    &--status-@{status}:not(&--error) .mp-upload__trigger:not([aria-disabled='true']) {
+    &--status-@{status} .mp-upload__trigger:not([aria-disabled='true']) {
       border-color: var(~'--mp-upload-status-@{status}-color');
       background: color-mix(in srgb, var(~'--mp-upload-status-@{status}-color') 8%, var(--mp-upload-background));
     }
@@ -18,4 +13,9 @@
   .upload-status(success);
   .upload-status(warning);
   .upload-status(danger);
+
+  &--status-danger &__trigger:not([aria-disabled='true']) {
+    border-color: var(--mp-upload-error-color);
+    color: var(--mp-upload-error-color);
+  }
 }

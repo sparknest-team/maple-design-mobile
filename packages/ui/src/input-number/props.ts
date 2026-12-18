@@ -47,8 +47,6 @@ export const inputNumberProps = {
   step: { type: Number, default: 1, validator: (value: number) => Number.isFinite(value) && value > 0 },
   /** 未设置时继承 Group / FormItem / Form。 */
   disabled: inputProps.disabled,
-  /** 未设置时继承 FormItem。 */
-  error: inputProps.error,
   /** 最大值。 */
   max: {
     type: Number,

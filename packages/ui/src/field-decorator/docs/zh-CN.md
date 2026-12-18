@@ -62,7 +62,6 @@ FieldDecorator 是 Input、Textarea、Select 与日期时间控件的展示外�
 | `composing` | `boolean` | 输入法组合期间保持标签浮起 |
 | `disabled` | `boolean` | 消费者合并 Form / Group 后传入的禁用状态 |
 | `readonly` | `boolean` | 消费者合并 Form / Group 后传入的只读状态 |
-| `error` | `boolean` | 消费者合并 Form / Group 后传入的错误状态 |
 | `status` | `SemanticStatus` | `undefined`。语义色彩状态；控制外框、底线、填充与聚焦光环色 |
 | `clearable` | `boolean` | `false`，是否允许清除 |
 | `cursor` | `string` | 自定义光标 |

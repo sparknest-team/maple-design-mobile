@@ -161,7 +161,6 @@ AutoCompleteTriggerOptions is an opt-in configuration subset that excludes inter
 | `variant` | Input variant; inherits Group when unset | `filled \| outline \| standard` | `outline` |
 | `disabled` | Disabled; inherited when unset, explicit false overrides | `boolean` | `undefined` |
 | `readonly` | Readonly; focus/copy allowed, suggestions stay closed | `boolean` | `undefined` |
-| `error` | Error state; inherits FormItem when unset | `boolean` | `undefined` |
 | `status` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | `undefined` |
 | `clearable` | Allow clearing a nonempty editable value | `boolean` | `false` |
 | `placeholder` | Placeholder or floating hint text | `string` | `—` |

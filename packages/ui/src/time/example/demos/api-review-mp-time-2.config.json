@@ -205,13 +205,6 @@
       "initial": "\"body\""
     },
     {
-      "name": "error",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "description": "错误状态；undefined 继承 Form，显式 false 覆盖。",
-      "kind": "boolean"
-    },
-    {
       "name": "edit-mode",
       "type": "'direct' | 'popup'",
       "defaultValue": "undefined",

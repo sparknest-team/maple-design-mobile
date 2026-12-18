@@ -738,7 +738,7 @@ defineExpose({
                       :variant="fieldVariant"
                       :popup-container="previewRoot || undefined"
                       model-value="格式有误"
-                      error
+                      status="danger"
                       aria-label="错误字段"
                     />
                   </mp-space>

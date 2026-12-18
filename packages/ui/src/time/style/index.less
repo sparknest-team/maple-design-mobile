@@ -15,18 +15,24 @@
     flex-direction: column;
     width: var(--mp-time-popover-width);
     max-width: calc(100vw - var(--mp-time-popover-gap));
-    max-height: var(--mp-time-popover-max-height);
+    max-height: min(var(--mp-time-popover-max-height), var(--mp-trigger-available-height, 100dvh));
     background: var(--mp-time-panel-background);
     border: 1px solid var(--mp-time-panel-border);
     border-radius: var(--mp-time-panel-radius);
-    overflow: hidden;
+    overflow: auto;
     --mp-time-picker-min-width: 0px;
+
+    &:has(> .mp-time-field-panel__body) {
+      overflow: hidden;
+    }
   }
   .mp-time-field-panel__body {
     min-height: 0;
     overflow: auto;
   }
-  .mp-time-field-panel__actions {
+  .mp-time-field-panel__actions,
+  .mp-time-picker__actions,
+  .mp-time-range-picker__actions {
     display: flex;
     align-items: center;
     gap: var(--mp-sys-space-2);
@@ -37,6 +43,13 @@
     flex-shrink: 0;
     padding: var(--mp-time-panel-actions-padding);
     border-top: 1px solid var(--mp-time-panel-border);
+  }
+  .mp-time-picker__actions,
+  .mp-time-range-picker__actions {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 1;
+    background: var(--mp-time-panel-background);
   }
   .mp-time-picker,
   .mp-time-range-picker {

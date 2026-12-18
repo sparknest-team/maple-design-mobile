@@ -39,7 +39,6 @@ export const props = {
   inputEditable: { type: Boolean, default: true },
   disabled: { type: [Boolean, Array] as PropType<boolean | boolean[]>, default: undefined },
   readonly: { type: Boolean, default: undefined },
-  error: { type: Boolean, default: undefined },
   clearable: { type: Boolean, default: true },
   placeholder: [String, Array] as PropType<string | string[]>,
   separator: { type: String, default: ' ~ ' },

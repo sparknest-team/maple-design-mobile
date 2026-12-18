@@ -10,7 +10,14 @@ const error = ref(false)
   <mp-space direction="column" :size="12" style="width: 100%">
     <mp-checkbox v-model="hint">Floating hint</mp-checkbox>
     <mp-checkbox v-model="error">Explicit error state</mp-checkbox>
-    <mp-time v-model="value" format="HH:mm" variant="outline" placeholder="Choose time" :hint="hint" :error="error" />
+    <mp-time
+      v-model="value"
+      format="HH:mm"
+      variant="outline"
+      placeholder="Choose time"
+      :hint="hint"
+      :status="error ? 'danger' : undefined"
+    />
     <span>{{ value }}</span>
   </mp-space>
 </template>

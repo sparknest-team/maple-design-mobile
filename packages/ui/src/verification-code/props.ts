@@ -25,7 +25,6 @@ export const verificationCodeProps = {
   /** 五档尺寸，继承表单 */ size: inputProps.size,
   /** 禁用，继承表单 */ disabled: inputProps.disabled,
   /** 只读，继承表单 */ readonly: inputProps.readonly,
-  /** 错误，继承表单 */ error: inputProps.error,
   /** 显示掩码 */ masked: Boolean,
   /** 掩码首个 Unicode 字符 */ maskSymbol: { type: String, default: '•' },
   /** 挂载时聚焦 */ autofocus: Boolean,

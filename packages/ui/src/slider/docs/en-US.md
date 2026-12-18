@@ -153,7 +153,6 @@ Steps align to a decimal grid anchored at min, retaining exact endpoints and ran
 | orientation | 'horizontal' / 'vertical' | 'horizontal' | Track orientation; invalid values produce a development diagnostic. |
 | disabled | boolean | undefined | Disable interaction; inherited from the form when omitted. |
 | readonly | boolean | undefined | Readonly retains focus and tooltips while blocking value changes. |
-| error | boolean | undefined | Error appearance, inherited from the form when omitted. |
 | status | `SemanticStatus` | undefined | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | marks | Record<number, string> | undefined | Text marks at positions within the range. |
 | show-ticks | boolean | false | Display step ticks, capped at 1000. |

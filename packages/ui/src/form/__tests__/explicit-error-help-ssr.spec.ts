@@ -9,7 +9,7 @@ test.each(['prop', 'slot'] as const)(
   'explicit error help (%s) describes the field on SSR and after hydration',
   async (mode) => {
     const form = ref<any>()
-    const status = ref<'error' | 'success'>('error')
+    const status = ref<'danger' | 'success'>('danger')
     const showHelp = ref(true)
     const Fixture = defineComponent({
       setup: () => () =>
@@ -65,7 +65,7 @@ test.each(['prop', 'slot'] as const)(
       status.value = 'success'
       await nextTick()
       expect(input.getAttribute('aria-describedby')).toBe('external')
-      status.value = 'error'
+      status.value = 'danger'
       await nextTick()
       expect(input.getAttribute('aria-describedby')?.split(/\s+/)).toContain(errorId)
       showHelp.value = false
