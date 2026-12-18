@@ -1231,7 +1231,7 @@ export default defineConfig({
       {
         text: {
           'zh-CN': '数据输入',
-          'en-US': 'Data Entry',
+          'en-US': 'Data entry',
         },
         type: 1,
       },
@@ -1262,7 +1262,7 @@ export default defineConfig({
       {
         text: {
           'zh-CN': '数据展示',
-          'en-US': 'Data Display',
+          'en-US': 'Data display',
         },
         type: 1,
       },
@@ -1332,7 +1332,7 @@ export default defineConfig({
       {
         text: {
           'zh-CN': '其他',
-          'en-US': 'Others',
+          'en-US': 'Other',
         },
         type: 1,
       },

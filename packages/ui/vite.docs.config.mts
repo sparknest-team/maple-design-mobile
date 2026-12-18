@@ -53,11 +53,17 @@ const siteLocales = Object.fromEntries(
     const sidebar: Record<string, { text: string; children: { text: string; link: string }[] }[]> = {}
     const navbar = maple.pc.sections.map((section) => {
       const groups: (typeof sidebar)[string] = []
+      let currentGroup: (typeof groups)[number] | undefined
       for (const item of getSectionMenu(maple.pc.menu, section, maple.pc.sections)) {
         if (item.type === 1) {
-          groups.push({ text: item.text[lang], children: [] })
+          const title = item.text[lang]
+          currentGroup = groups.find((group) => group.text === title)
+          if (!currentGroup) {
+            currentGroup = { text: title, children: [] }
+            groups.push(currentGroup)
+          }
         } else if (item.doc) {
-          groups.at(-1)?.children.push({ text: item.text[lang], link: link(item.doc) })
+          currentGroup?.children.push({ text: item.text[lang], link: link(item.doc) })
         }
       }
       const prefixes = section.docs ? section.docs.map(link) : ['/' + lang + '/components/']
@@ -210,7 +216,15 @@ export default defineConfig({
           content: '',
           frontmatter: { title: 'Home', layout: 'Landing', sidebar: false, toc: false, lang },
         })),
-      normalizeLink: (href) => subcomponentPages.get(href) ?? href,
+      normalizeLink: (href) => {
+        const target = subcomponentPages.get(href) ?? href
+        if (!target.startsWith('/') || target.startsWith('//')) return target
+        const normalizedBase = base.endsWith('/') ? base : `${base}/`
+        if (normalizedBase !== '/' && !target.startsWith(normalizedBase)) {
+          return normalizedBase.slice(0, -1) + target
+        }
+        return target
+      },
       components: {
         ShowcaseOverview: resolve('docs/components/ShowcaseOverview.vue'),
         ComponentComparison: resolve('docs/components/ComponentComparison.vue'),

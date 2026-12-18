@@ -2406,16 +2406,23 @@ import { reactive as __demoReactive, ref } from 'vue'
 
 const value = ref('研发')
 const options = [{ value: '研发' }, { value: '研发平台' }, { value: '设计' }]
-const __demoState = __demoReactive({ disabled: false, readonly: false, error: false })
+const __demoState = __demoReactive({ disabled: false, readonly: false })
+const danger = ref(false)
 </script>
 <template>
   <mp-space direction="column" :size="16">
     <mp-space wrap>
       <mp-checkbox v-model="__demoState['disabled']">disabled</mp-checkbox>
       <mp-checkbox v-model="__demoState['readonly']">readonly</mp-checkbox>
-      <mp-checkbox v-model="__demoState['error']">error</mp-checkbox>
+      <mp-checkbox v-model="danger">danger</mp-checkbox>
     </mp-space>
-    <mp-auto-complete v-model="value" :options="options" clearable v-bind="__demoState"></mp-auto-complete>
+    <mp-auto-complete
+      v-model="value"
+      :options="options"
+      clearable
+      v-bind="__demoState"
+      :status="danger ? 'danger' : undefined"
+    ></mp-auto-complete>
   </mp-space>
 </template>
 ```
@@ -2548,7 +2555,6 @@ const options = [
 | `variant`            | 输入外观；未设置时继承 Group                        | `filled \| outline \| standard`                                                          | `outline`                    |
 | `disabled`           | 禁用；未设置时继承，显式 false 覆盖                 | `boolean`                                                                                | `undefined`                  |
 | `readonly`           | 只读，可聚焦复制，不展开候选                        | `boolean`                                                                                | `undefined`                  |
-| `error`              | 错误状态；未设置时继承 FormItem                     | `boolean`                                                                                | `undefined`                  |
 | `status` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | `undefined` |
 | `clearable`          | 允许清除可编辑的非空值                              | `boolean`                                                                                | `false`                      |
 | `placeholder`        | 占位文字或浮动提示内容                              | `string`                                                                                 | `—`                          |
@@ -5395,7 +5401,7 @@ function resetSelections() {
         <mp-input
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -5411,7 +5417,7 @@ function resetSelections() {
           :variant="variant"
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           placeholder="Textarea"
           :rows="2"
         />
@@ -5425,7 +5431,7 @@ function resetSelections() {
         <mp-select
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -5438,7 +5444,7 @@ function resetSelections() {
         <mp-date
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -5450,7 +5456,7 @@ function resetSelections() {
         <mp-time
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -5462,7 +5468,7 @@ function resetSelections() {
         <mp-input-number
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -5474,7 +5480,7 @@ function resetSelections() {
         <mp-auto-complete
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -5487,7 +5493,7 @@ function resetSelections() {
         <mp-cascader
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -5500,7 +5506,7 @@ function resetSelections() {
         <mp-date-range
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -5512,7 +5518,7 @@ function resetSelections() {
         <mp-time-range
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -5537,7 +5543,7 @@ function resetSelections() {
             v-model="inputValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -5555,7 +5561,7 @@ function resetSelections() {
             v-model="selectValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -5570,7 +5576,7 @@ function resetSelections() {
             v-model="cascaderValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -5585,7 +5591,7 @@ function resetSelections() {
             v-model="selectMultiple"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -5602,7 +5608,7 @@ function resetSelections() {
             v-model="cascaderMultiple"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -5619,7 +5625,7 @@ function resetSelections() {
             v-model="selectOverflow"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -5636,7 +5642,7 @@ function resetSelections() {
             v-model="cascaderOverflow"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -8950,16 +8956,23 @@ const options = [
     ],
   },
 ]
-const state = reactive({ disabled: false, readonly: false, error: false })
+const state = reactive({ disabled: false, readonly: false })
+const danger = ref(false)
 </script>
 <template>
   <mp-space direction="column" :size="16">
     <mp-space wrap>
       <mp-checkbox v-model="state.disabled">禁用</mp-checkbox>
       <mp-checkbox v-model="state.readonly">只读</mp-checkbox>
-      <mp-checkbox v-model="state.error">错误</mp-checkbox>
+      <mp-checkbox v-model="danger">错误</mp-checkbox>
     </mp-space>
-    <mp-cascader v-model="value" :options="options" clearable v-bind="state"></mp-cascader>
+    <mp-cascader
+      v-model="value"
+      :options="options"
+      clearable
+      v-bind="state"
+      :status="danger ? 'danger' : undefined"
+    ></mp-cascader>
   </mp-space>
 </template>
 ```
@@ -9178,7 +9191,6 @@ async function load() {
 | `variant` | filled、outline、standard；未设置时继承 InputGroup | `FieldDecoratorVariant`<br>`'filled' \| 'outline' \| 'standard'` | `outline` |
 | `disabled` | 禁用状态；显式值优先于继承的 Form / Group 状态 | `boolean` | `undefined` |
 | `readonly` | 只读状态；显式值优先于继承的 Form / Group 状态 | `boolean` | `undefined` |
-| `error` | 错误状态；显式值优先于继承的 Form / Group 状态 | `boolean` | `undefined` |
 | `status` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | `undefined` |
 | `placeholder` | 占位文本 | `string` | `—` |
 | `hint` | 是否启用浮动提示 | `boolean` | `false` |
@@ -10008,7 +10020,7 @@ const scene2 = demoProxyRefs(
 ### 分组状态与只读
 
 `model-value !== undefined` 表示受控，父级不回写时保留原值；`default-value` 只初始化非受控值。分组内只由 Group 发出 `update:modelValue → change(value, event?)`，并通知 FormItem 一次，子项不重复发值变化事件。
-Group 的 `disabled`、`readonly`、`error` 未设置时继承表单，显式 `false` 可以覆盖表单；子项不能绕过 Group 的禁用或只读限制。
+Group 的 `disabled`、`readonly`、`status` 未设置时继承表单，显式值（如 `false` 或 `'default'`）可以覆盖表单；子项不能绕过 Group 的禁用或只读限制。
 
 Example source: src/checkbox/example/demos/group-state.vue
 
@@ -10465,16 +10477,17 @@ Example source: src/checkbox/example/demos/state-lab.vue
 import { reactive as __demoReactive, ref } from 'vue'
 
 const value = ref(false)
-const __demoState = __demoReactive({ disabled: false, readonly: false, error: false })
+const __demoState = __demoReactive({ disabled: false, readonly: false })
+const danger = ref(false)
 </script>
 <template>
   <mp-space direction="column" :size="16">
     <mp-space wrap>
       <mp-checkbox v-model="__demoState['disabled']">disabled</mp-checkbox>
       <mp-checkbox v-model="__demoState['readonly']">readonly</mp-checkbox>
-      <mp-checkbox v-model="__demoState['error']">error</mp-checkbox>
+      <mp-checkbox v-model="danger">danger</mp-checkbox>
     </mp-space>
-    <mp-checkbox v-model="value" v-bind="__demoState">同意条款</mp-checkbox>
+    <mp-checkbox v-model="value" v-bind="__demoState" :status="danger ? 'danger' : undefined">同意条款</mp-checkbox>
   </mp-space>
 </template>
 ```
@@ -10503,7 +10516,7 @@ const choices = ref(['read'])
     <mp-checkbox indeterminate aria-label="部分选中" />
     <mp-checkbox :default-value="true" readonly>只读已选</mp-checkbox>
     <mp-checkbox disabled>禁用</mp-checkbox>
-    <mp-checkbox error>错误状态</mp-checkbox>
+    <mp-checkbox status="danger">错误状态</mp-checkbox>
     <mp-checkbox-group
       v-model="choices"
       name="permissions"
@@ -10780,7 +10793,6 @@ Checkbox 的 null 模型仍表示空状态；default / checkbox 插槽中的 che
 | status | 语义色彩状态；未设置时继承分组，省略保持默认外观 | `SemanticStatus` | undefined |
 | disabled               | 是否禁用；未设置时继承表单/分组    | boolean                  | undefined |
 | readonly               | 是否只读；未设置时继承表单/分组    | boolean                  | undefined |
-| error                  | 错误态；未设置时继承表单/分组      | boolean                  | undefined |
 | indeterminate          | 是否为半选状态                     | boolean                  | false     |
 | checked-color          | 实例选中颜色；错误/禁用优先        | string                   | undefined |
 | unchecked-color        | 实例未选中颜色；错误/禁用优先      | string                   | undefined |
@@ -10817,7 +10829,6 @@ Checkbox 的 null 模型仍表示空状态；default / checkbox 插槽中的 che
 | block                 | 是否撑满父容器宽度；分段外观水平排列时各选项等宽分布 | boolean | false |
 | disabled              | 是否禁用；未设置时继承表单/分组                             | boolean                                                                                                    | undefined    |
 | readonly              | 是否只读；未设置时继承表单/分组                             | boolean                                                                                                    | undefined    |
-| error                 | 错误态；未设置时继承表单/分组                               | boolean                                                                                                    | undefined    |
 | field-names           | 选项字段映射                                                | ChoiceFieldNames                                                                                           | undefined    |
 | name                  | 组内原生输入字段名                                          | string                                                                                                     | undefined    |
 | aria-label            | 分组无障碍名称                                              | string                                                                                                     | undefined    |
@@ -14365,15 +14376,21 @@ Example source: src/date-range/example/demos/state-lab.vue
 import { reactive as __demoReactive, ref } from 'vue'
 
 const value = ref(['2026-10-23', '2026-10-25'])
-const __demoState = __demoReactive({ readonly: false, error: false })
+const __demoState = __demoReactive({ readonly: false })
+const danger = ref(false)
 </script>
 <template>
   <mp-space direction="column" :size="16">
     <mp-space wrap>
       <mp-checkbox v-model="__demoState['readonly']">readonly</mp-checkbox>
-      <mp-checkbox v-model="__demoState['error']">error</mp-checkbox>
+      <mp-checkbox v-model="danger">danger</mp-checkbox>
     </mp-space>
-    <mp-date-range v-model="value" value-format="YYYY-MM-DD" v-bind="__demoState"></mp-date-range>
+    <mp-date-range
+      v-model="value"
+      value-format="YYYY-MM-DD"
+      v-bind="__demoState"
+      :status="danger ? 'danger' : undefined"
+    ></mp-date-range>
   </mp-space>
 </template>
 ```
@@ -15108,7 +15125,6 @@ const monthRange = ref(['2024-01', '2024-06'])
 | `empty-text` | 纯阅读模式的空内容文字 | `string` | 继承，最终 '-' |
 | `empty-value` | 清空后写入的值，可用函数返回。省略时写入 `[]` | `(DateValue \| undefined)[] \| null \| (() => (DateValue \| undefined)[] \| null \| undefined)` | `undefined` |
 | `empty-values` | 空值识别列表，覆盖而不合并。[空值规则](zh-CN/guide/empty-values) | `readonly unknown[]` | 继承/组件族默认 |
-| `error` | 字段错误展示；未设时继承 | `boolean` | 继承，最终 false |
 | `status` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | `undefined` |
 | `format` | 显示与手输格式；函数只展示，无反向手输解析 | `string \| ((date: Date) => string)` | 按精度/时间配置 |
 | `hint` | 浮动占位提示；存在 Form 外置标签时不浮动 | `boolean` | `false` |
@@ -15452,7 +15468,7 @@ function resetSelections() {
         <mp-input
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -15468,7 +15484,7 @@ function resetSelections() {
           :variant="variant"
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           placeholder="Textarea"
           :rows="2"
         />
@@ -15482,7 +15498,7 @@ function resetSelections() {
         <mp-select
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -15495,7 +15511,7 @@ function resetSelections() {
         <mp-date
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -15507,7 +15523,7 @@ function resetSelections() {
         <mp-time
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -15519,7 +15535,7 @@ function resetSelections() {
         <mp-input-number
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -15531,7 +15547,7 @@ function resetSelections() {
         <mp-auto-complete
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -15544,7 +15560,7 @@ function resetSelections() {
         <mp-cascader
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -15557,7 +15573,7 @@ function resetSelections() {
         <mp-date-range
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -15569,7 +15585,7 @@ function resetSelections() {
         <mp-time-range
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -15594,7 +15610,7 @@ function resetSelections() {
             v-model="inputValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -15612,7 +15628,7 @@ function resetSelections() {
             v-model="selectValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -15627,7 +15643,7 @@ function resetSelections() {
             v-model="cascaderValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -15642,7 +15658,7 @@ function resetSelections() {
             v-model="selectMultiple"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -15659,7 +15675,7 @@ function resetSelections() {
             v-model="cascaderMultiple"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -15676,7 +15692,7 @@ function resetSelections() {
             v-model="selectOverflow"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -15693,7 +15709,7 @@ function resetSelections() {
             v-model="cascaderOverflow"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -16122,16 +16138,22 @@ Example source: src/date/example/demos/state-lab.vue
 import { reactive as __demoReactive, ref } from 'vue'
 
 const value = ref('2026-10-23')
-const __demoState = __demoReactive({ disabled: false, readonly: false, error: false })
+const __demoState = __demoReactive({ disabled: false, readonly: false })
+const danger = ref(false)
 </script>
 <template>
   <mp-space direction="column" :size="16">
     <mp-space wrap>
       <mp-checkbox v-model="__demoState['disabled']">disabled</mp-checkbox>
       <mp-checkbox v-model="__demoState['readonly']">readonly</mp-checkbox>
-      <mp-checkbox v-model="__demoState['error']">error</mp-checkbox>
+      <mp-checkbox v-model="danger">danger</mp-checkbox>
     </mp-space>
-    <mp-date v-model="value" value-format="YYYY-MM-DD" v-bind="__demoState"></mp-date>
+    <mp-date
+      v-model="value"
+      value-format="YYYY-MM-DD"
+      v-bind="__demoState"
+      :status="danger ? 'danger' : undefined"
+    ></mp-date>
   </mp-space>
 </template>
 ```
@@ -16877,7 +16899,6 @@ const picker = ref('2025-01-15 10:29')
 | `empty-text` | 纯阅读模式的空内容文字 | `string` | 继承，最终 '-' |
 | `empty-value` | 清空输出或同步工厂，不改变 emptyValues 识别 | `DateValue \| null \| (() => DateValue \| null \| undefined)` | `undefined` |
 | `empty-values` | 空值识别列表，覆盖而不合并。[空值规则](zh-CN/guide/empty-values) | `readonly unknown[]` | 继承/组件族默认 |
-| `error` | 字段错误展示；未设时继承 | `boolean` | 继承，最终 false |
 | `status` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | `undefined` |
 | `format` | 显示与手输格式；函数只展示，无反向手输解析 | `string \| ((date: Date) => string)` | 按精度/时间配置 |
 | `hint` | 浮动占位提示；存在 Form 外置标签时不浮动 | `boolean` | `false` |
@@ -24279,7 +24300,7 @@ function resetSelections() {
         <mp-input
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -24295,7 +24316,7 @@ function resetSelections() {
           :variant="variant"
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           placeholder="Textarea"
           :rows="2"
         />
@@ -24309,7 +24330,7 @@ function resetSelections() {
         <mp-select
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -24322,7 +24343,7 @@ function resetSelections() {
         <mp-date
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -24334,7 +24355,7 @@ function resetSelections() {
         <mp-time
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -24346,7 +24367,7 @@ function resetSelections() {
         <mp-input-number
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -24358,7 +24379,7 @@ function resetSelections() {
         <mp-auto-complete
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -24371,7 +24392,7 @@ function resetSelections() {
         <mp-cascader
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -24384,7 +24405,7 @@ function resetSelections() {
         <mp-date-range
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -24396,7 +24417,7 @@ function resetSelections() {
         <mp-time-range
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -24421,7 +24442,7 @@ function resetSelections() {
             v-model="inputValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -24439,7 +24460,7 @@ function resetSelections() {
             v-model="selectValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -24454,7 +24475,7 @@ function resetSelections() {
             v-model="cascaderValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -24469,7 +24490,7 @@ function resetSelections() {
             v-model="selectMultiple"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -24486,7 +24507,7 @@ function resetSelections() {
             v-model="cascaderMultiple"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -24503,7 +24524,7 @@ function resetSelections() {
             v-model="selectOverflow"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -24520,7 +24541,7 @@ function resetSelections() {
             v-model="cascaderOverflow"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -24732,7 +24753,6 @@ const text = ref('加载时仍可编辑')
 | `composing` | `boolean` | 输入法组合期间保持标签浮起 |
 | `disabled` | `boolean` | 消费者合并 Form / Group 后传入的禁用状态 |
 | `readonly` | `boolean` | 消费者合并 Form / Group 后传入的只读状态 |
-| `error` | `boolean` | 消费者合并 Form / Group 后传入的错误状态 |
 | `status` | `SemanticStatus` | `undefined`。语义色彩状态；控制外框、底线、填充与聚焦光环色 |
 | `clearable` | `boolean` | `false`，是否允许清除 |
 | `cursor` | `string` | 自定义光标 |
@@ -26574,7 +26594,7 @@ Form 支持 `direct / popup`，未设置时保留字段各自的默认值；Form
 
 ### 校验展示状态
 
-显式 validate-status 优先于自动状态；仅 error 显示错误，其他状态显示 help。它不改变 validate 的真实结果。自动校验经过 validating → success/error；clearValidate 恢复未校验状态。setFields 仅传 message 设为 error，status=''、message='' 可清空。
+显式 validate-status 优先于自动状态；仅 danger 显示错误，其他状态显示 help。它不改变 validate 的真实结果。自动校验经过 validating → success/danger；clearValidate 恢复未校验状态。setFields 仅传 message 设为 danger，status=''、message='' 可清空。显式 `validate-status="success"` 会使边框变绿，自动校验通过保持默认边框并在开启 `feedback` 时仅显示反馈图标；`validating` 保持默认边框且不触发控件 loading。
 
 Example source: src/form/example/demos/presentation-status.vue
 
@@ -26584,7 +26604,7 @@ import { ref } from 'vue'
 import type { FormItemValidateStatus } from '@maple-design/ui-vue'
 
 const status = ref<FormItemValidateStatus>('warning')
-const statuses: FormItemValidateStatus[] = ['success', 'warning', 'error', 'validating']
+const statuses: FormItemValidateStatus[] = ['success', 'warning', 'danger', 'validating']
 </script>
 
 <template>
@@ -26755,7 +26775,7 @@ function clear() {
 }
 function serverError() {
   run++
-  formRef.value?.setFields({ name: { status: 'error', message: '模拟服务端拒绝' } })
+  formRef.value?.setFields({ name: { status: 'danger', message: '模拟服务端拒绝' } })
   result.value = '服务端错误'
 }
 function cleanup() {
@@ -27025,7 +27045,7 @@ function clear() {
 }
 function serverError() {
   run++
-  formRef.value?.setFields({ name: { status: 'error', message: '模拟服务端拒绝' } })
+  formRef.value?.setFields({ name: { status: 'danger', message: '模拟服务端拒绝' } })
   result.value = '服务端错误'
 }
 function reset() {
@@ -27365,7 +27385,7 @@ const formData = reactive({ email: '' })
 
 在 `setup` 中调用 `useFormErrorDescription()`，将返回的 `describe(existingIds)` 绑定到实际交互元素的 `aria-describedby`，可保留已有描述并随 FormItem 错误显示或清除同步错误 ID。控件不在 FormItem 内时仅保留已有描述。
 
-示例使用原生按钮提供 Enter/Space 操作与 checkbox 语义，读取 `mergedDisabled` / `mergedReadonly` 继承 Form 和 FormItem 状态。未传的布尔配置使用 `undefined`，避免覆盖父级；点击切换值后通知 `eventHandlers.onChange`，焦点事件也交给表单。
+示例使用原生按钮提供 Enter/Space 操作与 checkbox 语义，读取 `mergedDisabled` / `mergedReadonly` / `mergedStatus` 继承 Form 和 FormItem 状态，并在 `mergedStatus === 'danger'` 时绑定 `aria-invalid`。未传的布尔配置使用 `undefined`，避免覆盖父级；点击切换值后通知 `eventHandlers.onChange`，焦点事件也交给表单。
 
 Example source: src/form/example/demos/custom-control.vue
 
@@ -27780,7 +27800,7 @@ const model = reactive({
 
 - 单控件默认关联：客户端挂载后，默认标签会关联内容区中唯一的文本输入框、文本域或下拉框，点击标签即可聚焦；只读展示会清除该目标。
 - 显式 `for` 与 `id`：在 SSR 首屏、流式渲染（在父组件确定稳定 ID 并传给实际输入元素，列表行使用各自 ID）或复合字段指定目标时，显式设置 `for` 与控件 `id`；显式 `aria-label` 或 `aria-labelledby` 按原生规则优先，选择/日期/时间控件不会用 `placeholder` 覆盖已关联标签。
-- 错误与帮助描述：显式 `validate-status="error"` 且无自动校验错误时，通过 `aria-describedby` 关联可见 `help` 文案或插槽并保留已有描述；自动错误出现时优先关联自动错误。
+- 错误与帮助描述：显式 `validate-status="danger"` 且无自动校验错误时，通过 `aria-describedby` 关联可见 `help` 文案或插槽并保留已有描述；自动错误出现时优先关联自动错误。
 - 多控件与分组命名：同一 `FormItem` 内存在多个独立控件（含范围字段与独立输入并列）时，可见标签作为整组名称，请为各控件分别提供独立名称。日期/时间范围字段会自动将表单标签关联到范围分组并提供本地化起止名称；单值/范围 Slider 在 `for` 匹配组件 `id` 时分别关联滑块或整个分组（范围 Slider 请使用 `aria-label` 数组命名两端），`tooltip` 按钮可单独聚焦且不并入字段标签。单个延迟编辑 Input 关闭时标签关联触发按钮，打开后关联原生输入框。
 
 **校验异常与特殊环境**
@@ -27909,7 +27929,7 @@ import type {
 | `required`          | 是否必填（显示星号，并自动追加必填规则）                                                                | _boolean_                                              | `false`          |
 | `hide-label`        | 是否隐藏标签                                                                                            | _boolean_                                              | `false`          |
 | `feedback`          | 在输入框显示校验反馈图标，异步校验期间显示加载状态                                                      | _boolean_                                              | `false`          |
-| `validate-status`   | 手动指定反馈状态；省略时由校验结果决定                                                                  | _'success' \| 'warning' \| 'error' \| 'validating'_    | `-`              |
+| `validate-status`   | 手动指定反馈状态；省略时由校验结果决定                                                                  | _'success' \| 'warning' \| 'danger' \| 'validating'_   | `-`              |
 | `hide-asterisk`     | 是否隐藏必填星号                                                                                        | _boolean_                                              | `false`          |
 | `asterisk-position` | 必填星号在字段标签中的逻辑 start/end 位置，默认 start；不是表单或浮层位置                               | _'start' \| 'end'_                                     | `'start'`        |
 | `help`              | 帮助文案（无错误时展示）                                                                                | _string_                                               | `-`              |
@@ -31254,7 +31274,7 @@ function resetSelections() {
         <mp-input
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -31270,7 +31290,7 @@ function resetSelections() {
           :variant="variant"
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           placeholder="Textarea"
           :rows="2"
         />
@@ -31284,7 +31304,7 @@ function resetSelections() {
         <mp-select
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -31297,7 +31317,7 @@ function resetSelections() {
         <mp-date
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -31309,7 +31329,7 @@ function resetSelections() {
         <mp-time
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -31321,7 +31341,7 @@ function resetSelections() {
         <mp-input-number
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -31333,7 +31353,7 @@ function resetSelections() {
         <mp-auto-complete
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -31346,7 +31366,7 @@ function resetSelections() {
         <mp-cascader
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -31359,7 +31379,7 @@ function resetSelections() {
         <mp-date-range
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -31371,7 +31391,7 @@ function resetSelections() {
         <mp-time-range
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -31396,7 +31416,7 @@ function resetSelections() {
             v-model="inputValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -31414,7 +31434,7 @@ function resetSelections() {
             v-model="selectValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -31429,7 +31449,7 @@ function resetSelections() {
             v-model="cascaderValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -31444,7 +31464,7 @@ function resetSelections() {
             v-model="selectMultiple"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -31461,7 +31481,7 @@ function resetSelections() {
             v-model="cascaderMultiple"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -31478,7 +31498,7 @@ function resetSelections() {
             v-model="selectOverflow"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -31495,7 +31515,7 @@ function resetSelections() {
             v-model="cascaderOverflow"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -31868,16 +31888,23 @@ Example source: src/input-number/example/demos/state-lab.vue
 import { reactive as __demoReactive, ref } from 'vue'
 
 const value = ref(3)
-const __demoState = __demoReactive({ disabled: false, readonly: false, error: false })
+const __demoState = __demoReactive({ disabled: false, readonly: false })
+const danger = ref(false)
 </script>
 <template>
   <mp-space direction="column" :size="16">
     <mp-space wrap>
       <mp-checkbox v-model="__demoState['disabled']">disabled</mp-checkbox>
       <mp-checkbox v-model="__demoState['readonly']">readonly</mp-checkbox>
-      <mp-checkbox v-model="__demoState['error']">error</mp-checkbox>
+      <mp-checkbox v-model="danger">danger</mp-checkbox>
     </mp-space>
-    <mp-input-number v-model="value" :min="0" :max="10" v-bind="__demoState"></mp-input-number>
+    <mp-input-number
+      v-model="value"
+      :min="0"
+      :max="10"
+      v-bind="__demoState"
+      :status="danger ? 'danger' : undefined"
+    ></mp-input-number>
   </mp-space>
 </template>
 ```
@@ -32002,7 +32029,6 @@ const readonly = ref(false)
 | precision | 指定精度为 0–100 整数，不低于步长所需的小数位 | `number` | `undefined` |
 | step | 正的有限步长 | `number` | `1` |
 | disabled | 是否禁用 | `boolean` | `false` |
-| error | 是否显示错误状态 | `boolean` | `false` |
 | status | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | undefined |
 | max | 最大提交边界，允许正无穷 | `number` | `Infinity` |
 | min | 最小提交边界，允许负无穷 | `number` | `-Infinity` |
@@ -32319,7 +32345,7 @@ const scene1 = demoProxyRefs(
       <mp-space direction="column" size="lg">
         <mp-input-tag :default-value="['test']" placeholder="Please Enter" disabled />
         <mp-input-tag :default-value="['test']" placeholder="Please Enter" readonly />
-        <mp-input-tag :default-value="['test']" placeholder="Please Enter" error />
+        <mp-input-tag :default-value="['test']" placeholder="Please Enter" status="danger" />
       </mp-space>
     </section>
   </div>
@@ -32578,7 +32604,7 @@ async function searchLinks(query: string, { signal }: { signal: AbortSignal }) {
 
 ### 字段状态与原生输入
 
-`disabled`、`readonly`、`error` 未设置时继承 FormItem / Form；InputGroup 可提供禁用、只读、尺寸和变体，字段显式值优先，`false` 可覆盖父级。独立使用时默认变体为 `outline`。延迟编辑器遵守相同状态，编辑中禁用或只读会取消草稿。
+`disabled`、`readonly`、`status` 未设置时继承 FormItem / Form；InputGroup 可提供禁用、只读、尺寸和变体，字段显式值优先（`'default'` 可覆盖父级状态）。独立使用时默认变体为 `outline`。延迟编辑器遵守相同状态，编辑中禁用或只读会取消草稿。
 
 `id`、`name`、`aria-*`、`data-*`、原生约束和键盘监听器传给实际 input，`class` / `style` 保留在外壳。`name` 提交的是独立的输入草稿，不会序列化标签数组。`input-value` 控制输入草稿；与标签的 `model-value` 分开。组合输入只通知一次；被禁用、只读或关闭取消的组合输入不会在稍后提交。
 
@@ -32702,7 +32728,6 @@ onBeforeUnmount(() => {
 | auto-commit-single | 自动提交唯一可选结果 | `boolean` | `false` |
 | placeholder               | 占位符                             | `string`                                          |    `-`     |
 | disabled                  | 是否禁用                           | `boolean`                                         |  `-`   |
-| error                     | 是否为错误状态                     | `boolean`                                         |  `-`   |
 | status | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | undefined |
 | readonly                  | 是否为只读模式                     | `boolean`                                         |  `-`   |
 | clearable                 | 是否允许清空                       | `boolean`                                         |  `false`   |
@@ -32986,7 +33011,7 @@ function resetSelections() {
         <mp-input
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -33002,7 +33027,7 @@ function resetSelections() {
           :variant="variant"
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           placeholder="Textarea"
           :rows="2"
         />
@@ -33016,7 +33041,7 @@ function resetSelections() {
         <mp-select
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -33029,7 +33054,7 @@ function resetSelections() {
         <mp-date
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -33041,7 +33066,7 @@ function resetSelections() {
         <mp-time
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -33053,7 +33078,7 @@ function resetSelections() {
         <mp-input-number
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -33065,7 +33090,7 @@ function resetSelections() {
         <mp-auto-complete
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -33078,7 +33103,7 @@ function resetSelections() {
         <mp-cascader
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -33091,7 +33116,7 @@ function resetSelections() {
         <mp-date-range
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -33103,7 +33128,7 @@ function resetSelections() {
         <mp-time-range
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -33128,7 +33153,7 @@ function resetSelections() {
             v-model="inputValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -33146,7 +33171,7 @@ function resetSelections() {
             v-model="selectValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -33161,7 +33186,7 @@ function resetSelections() {
             v-model="cascaderValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -33176,7 +33201,7 @@ function resetSelections() {
             v-model="selectMultiple"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -33193,7 +33218,7 @@ function resetSelections() {
             v-model="cascaderMultiple"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -33210,7 +33235,7 @@ function resetSelections() {
             v-model="selectOverflow"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -33227,7 +33252,7 @@ function resetSelections() {
             v-model="cascaderOverflow"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -33420,7 +33445,7 @@ Example source: src/input/example/demos/form-feedback.vue
       label="账户"
       feedback
       :validate-status="status"
-      :help="status === 'error' ? '请输入账户后重试' : undefined"
+      :help="status === 'danger' ? '请输入账户后重试' : undefined"
     >
       <mp-input v-model="model.account" placeholder="请输入账户" clearable />
     </mp-form-item>
@@ -33432,7 +33457,7 @@ Example source: src/input/example/demos/form-feedback.vue
 import { reactive, ref } from 'vue'
 
 const model = reactive({ account: '' })
-const status = ref<'validating' | 'success' | 'error'>()
+const status = ref<'validating' | 'success' | 'danger'>()
 let request = 0
 async function validate() {
   const current = ++request
@@ -33440,7 +33465,7 @@ async function validate() {
   status.value = 'validating'
   await new Promise((resolve) => setTimeout(resolve, 500))
   if (current === request) {
-    status.value = value.trim() ? 'success' : 'error'
+    status.value = value.trim() ? 'success' : 'danger'
   }
 }
 </script>
@@ -33877,16 +33902,17 @@ Example source: src/input/example/demos/state-lab.vue
 import { reactive as __demoReactive, ref } from 'vue'
 
 const value = ref('示例内容')
-const __demoState = __demoReactive({ disabled: false, readonly: false, error: false })
+const __demoState = __demoReactive({ disabled: false, readonly: false })
+const danger = ref(false)
 </script>
 <template>
   <mp-space direction="column" :size="16">
     <mp-space wrap>
       <mp-checkbox v-model="__demoState['disabled']">disabled</mp-checkbox>
       <mp-checkbox v-model="__demoState['readonly']">readonly</mp-checkbox>
-      <mp-checkbox v-model="__demoState['error']">error</mp-checkbox>
+      <mp-checkbox v-model="danger">danger</mp-checkbox>
     </mp-space>
-    <mp-input v-model="value" v-bind="__demoState"></mp-input>
+    <mp-input v-model="value" v-bind="__demoState" :status="danger ? 'danger' : undefined"></mp-input>
   </mp-space>
 </template>
 ```
@@ -34077,7 +34103,6 @@ InputPassword 透传 Input 的全部属性、事件和插槽。`open` 仅控制�
 | `word-slice`      | 自定义超长截取方法                                         | `function`                                 |     `-`     |
 | `readonly`        | 是否只读                                                   | `boolean`                                  |   `false`   |
 | `disabled`        | 是否禁用                                                   | `boolean`                                  |   `false`   |
-| `error`           | 是否显示错误状态                                           | `boolean`                                  |   `false`   |
 | `status` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | `undefined` |
 | `clearable`       | 是否可清除；有值且可编辑时清除图标常驻显示                 | `boolean`                                  |   `false`   |
 | empty-value       | 清空输出；省略时清空返回空字符串，不影响手动删除           | `string \| null \| (() => string \| null)` | `undefined` |
@@ -34178,7 +34203,7 @@ import {
 | `--mp-input-counter-color` | `var(--mp-field-suffix-text-color)` | `color` |
 | `--mp-input-counter-font-size` | `12px` | `font-size` |
 | `--mp-input-feedback-duration` | `1s` | `animation` |
-| `--mp-input-feedback-error-color` | `var(--mp-sys-color-content-danger)` | `color` |
+| `--mp-input-feedback-danger-color` | `var(--mp-sys-color-content-danger)` | `color` |
 | `--mp-input-feedback-success-color` | `var(--mp-sys-color-content-success)` | `color` |
 | `--mp-input-feedback-validating-color` | `var(--mp-sys-color-content-brand)` | `color` |
 | `--mp-input-feedback-warning-color` | `var(--mp-sys-color-content-warning)` | `color` |
@@ -36501,7 +36526,6 @@ onBeforeUnmount(() => settle())
 | variant | 外观变体；未设置时继承 InputGroup，缺省为 `'outline'` | `'filled' \| 'outline' \| 'standard'` | `'outline'` |
 | disabled | 未设置时继承 Form，显式 false 覆盖 | boolean | undefined |
 | status | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | undefined |
-| error | 是否为错误状态；未设置时继承 FormItem | boolean | false |
 | readonly | 未设置时继承 Form，显式 false 覆盖 | boolean | undefined |
 | clearable | 允许清空文本或编辑草稿 | boolean | false |
 | loading | 手动等待反馈，不隐式禁用文本编辑。与候选请求的加载状态合并，等待期间输入框设置 aria-busy，仍可编辑。 | boolean | false |
@@ -40594,7 +40618,6 @@ async function chat(person: { value: string }) {
 | edit-mode | FieldEditMode<br>`'direct' \| 'popup'` | undefined | 字段编辑入口，省略时继承 FormItem / Form，否则 direct。 |
 | disabled | boolean | undefined | 省略时继承表单；允许读取姓名，禁止打开、选择和清空。 |
 | status | `SemanticStatus` | undefined | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
-| error | boolean | false | 是否为错误状态；未设置时继承 FormItem |
 | readonly | boolean | undefined | 省略时继承表单；保留回显读取，禁止编辑。 |
 | filterable | boolean | true | 显示候选搜索输入。 |
 | filter-option | FilterOption | undefined | 本地过滤策略；函数候选默认不重复过滤，数组默认过滤。 |
@@ -45345,7 +45368,7 @@ const { value, value2, value3, value4, value5, value6, value9, optionValue, fiel
 
 `model-value !== undefined` 表示受控，父级不回写时保留原值；`default-value` 只初始化非受控值。分组内只由 Group 发出 `update:modelValue → change(value, event?)`，并通知 FormItem 一次，子项不重复发值变化事件。
 原生输入的选中值、ARIA 状态和选中样式与模型保持一致。受控分组拒绝选择时，同时恢复原选中项和被点击项；标签、Enter 和空格激活各只提出一次更新。
-Group 的 `disabled`、`readonly`、`error` 未设置时继承表单，显式 `false` 可以覆盖表单；子项不能绕过 Group 的禁用或只读限制。
+Group 的 `disabled`、`readonly`、`status` 未设置时继承表单，显式值（如 `false` 或 `'default'`）可以覆盖表单；子项不能绕过 Group 的禁用或只读限制。
 
 Example source: src/radio/example/demos/group-state.vue
 
@@ -45638,16 +45661,19 @@ Example source: src/radio/example/demos/state-lab.vue
 import { reactive as __demoReactive, ref } from 'vue'
 
 const value = ref('design')
-const __demoState = __demoReactive({ disabled: false, readonly: false, error: false })
+const __demoState = __demoReactive({ disabled: false, readonly: false })
+const danger = ref(false)
 </script>
 <template>
   <mp-space direction="column" :size="16">
     <mp-space wrap>
       <mp-checkbox v-model="__demoState['disabled']">disabled</mp-checkbox>
       <mp-checkbox v-model="__demoState['readonly']">readonly</mp-checkbox>
-      <mp-checkbox v-model="__demoState['error']">error</mp-checkbox>
+      <mp-checkbox v-model="danger">danger</mp-checkbox>
     </mp-space>
-    <mp-radio v-model="value" value="design" v-bind="__demoState">设计</mp-radio>
+    <mp-radio v-model="value" value="design" v-bind="__demoState" :status="danger ? 'danger' : undefined"
+      >设计</mp-radio
+    >
   </mp-space>
 </template>
 ```
@@ -45919,7 +45945,6 @@ onUnmounted(cleanup)
 | status | 语义色彩状态；未设置时继承分组，省略保持默认外观 | `SemanticStatus` | undefined |
 | disabled              | 是否禁用；未设置时继承表单/分组 | boolean                   | undefined |
 | readonly              | 是否只读；未设置时继承表单/分组 | boolean                   | undefined |
-| error                 | 错误态；未设置时继承表单/分组   | boolean                   | undefined |
 | edit-mode | 编辑模式，继承 FormItem 和 Form | `'direct' \| 'popup'` | `'direct'` |
 | read-pretty | 独立阅读状态，显式 false 覆盖父级 | `boolean` | `false` |
 | clearable | 延迟编辑层清空操作，不改变原生取消选择 | `boolean` | `false` |
@@ -45954,7 +45979,6 @@ onUnmounted(cleanup)
 | block                 | 是否撑满父容器宽度；分段外观水平排列时各选项等宽分布 | boolean | false |
 | disabled              | 是否禁用；未设置时继承表单/分组                             | boolean                                                                                                 | undefined      |
 | readonly              | 是否只读；未设置时继承表单/分组                             | boolean                                                                                                 | undefined      |
-| error                 | 错误态；未设置时继承表单/分组                               | boolean                                                                                                 | undefined      |
 | field-names           | 选项字段映射                                                | ChoiceFieldNames                                                                                        | undefined      |
 | aria-label            | 分组的无障碍名称                                            | string                                                                                                  | ''             |
 | edit-mode | 编辑模式，继承 FormItem 和 Form | `'direct' \| 'popup'` | `'direct'` |
@@ -48358,7 +48382,7 @@ defineExpose({
                       :variant="fieldVariant"
                       :popup-container="previewRoot || undefined"
                       model-value="格式有误"
-                      error
+                      status="danger"
                       aria-label="错误字段"
                     />
                   </mp-space>
@@ -49399,7 +49423,6 @@ function submit() {
 | `type` | 关键词输入类型；继承 Input 类型约束 | `InputType`<br>`'number' \| 'text' \| 'email' \| 'tel' \| 'password'` | `text` |
 | `aria-label` | 关键词输入的可访问名称，优先于 label | `string` | `undefined` |
 | `autofocus` | 初始自动聚焦 | `boolean` | `false` |
-| `error` | 错误状态；继承 FormItem | `boolean` | `undefined` |
 | `status` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | `undefined` |
 | `empty-value` | 清空输出；省略为空字符串，支持 null 或工厂 | `string \| null \| (() => string \| null)` | `undefined` |
 | `empty-values` | 判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](zh-CN/guide/empty-values) | `readonly unknown[]` | 继承 |
@@ -50210,7 +50233,7 @@ function resetSelections() {
         <mp-input
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -50226,7 +50249,7 @@ function resetSelections() {
           :variant="variant"
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           placeholder="Textarea"
           :rows="2"
         />
@@ -50240,7 +50263,7 @@ function resetSelections() {
         <mp-select
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -50253,7 +50276,7 @@ function resetSelections() {
         <mp-date
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -50265,7 +50288,7 @@ function resetSelections() {
         <mp-time
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -50277,7 +50300,7 @@ function resetSelections() {
         <mp-input-number
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -50289,7 +50312,7 @@ function resetSelections() {
         <mp-auto-complete
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -50302,7 +50325,7 @@ function resetSelections() {
         <mp-cascader
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -50315,7 +50338,7 @@ function resetSelections() {
         <mp-date-range
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -50327,7 +50350,7 @@ function resetSelections() {
         <mp-time-range
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -50352,7 +50375,7 @@ function resetSelections() {
             v-model="inputValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -50370,7 +50393,7 @@ function resetSelections() {
             v-model="selectValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -50385,7 +50408,7 @@ function resetSelections() {
             v-model="cascaderValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -50400,7 +50423,7 @@ function resetSelections() {
             v-model="selectMultiple"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -50417,7 +50440,7 @@ function resetSelections() {
             v-model="cascaderMultiple"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -50434,7 +50457,7 @@ function resetSelections() {
             v-model="selectOverflow"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -50451,7 +50474,7 @@ function resetSelections() {
             v-model="cascaderOverflow"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -51431,16 +51454,23 @@ const options = [
   { label: '设计', value: 'design' },
   { label: '运营', value: 'ops', disabled: true },
 ]
-const __demoState = __demoReactive({ disabled: false, readonly: false, error: false })
+const __demoState = __demoReactive({ disabled: false, readonly: false })
+const danger = ref(false)
 </script>
 <template>
   <mp-space direction="column" :size="16">
     <mp-space wrap>
       <mp-checkbox v-model="__demoState['disabled']">disabled</mp-checkbox>
       <mp-checkbox v-model="__demoState['readonly']">readonly</mp-checkbox>
-      <mp-checkbox v-model="__demoState['error']">error</mp-checkbox>
+      <mp-checkbox v-model="danger">danger</mp-checkbox>
     </mp-space>
-    <mp-select v-model="value" :options="options" clearable v-bind="__demoState"></mp-select>
+    <mp-select
+      v-model="value"
+      :options="options"
+      clearable
+      v-bind="__demoState"
+      :status="danger ? 'danger' : undefined"
+    ></mp-select>
   </mp-space>
 </template>
 ```
@@ -51872,7 +51902,6 @@ const value = ref('a')
 | `variant` | filled、outline、standard；未设置时继承 InputGroup | `FieldDecoratorVariant`<br>`'filled' \| 'outline' \| 'standard'` | `outline` |
 | `disabled` | 禁用状态；显式值优先于继承的 Form / Group 状态 | `boolean` | `undefined` |
 | `readonly` | 只读状态；显式值优先于继承的 Form / Group 状态 | `boolean` | `undefined` |
-| `error` | 错误状态；显式值优先于继承的 Form / Group 状态 | `boolean` | `undefined` |
 | `status` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | `undefined` |
 | `placeholder` | 占位文本 | `string` | `—` |
 | `hint` | 是否启用浮动提示 | `boolean` | `false` |
@@ -52351,7 +52380,7 @@ function clear() {
 }
 function serverError() {
   run++
-  formRef.value?.setFields({ name: { status: 'error', message: '模拟服务端拒绝' } })
+  formRef.value?.setFields({ name: { status: 'danger', message: '模拟服务端拒绝' } })
   result.value = '服务端错误'
 }
 function reset() {
@@ -52553,7 +52582,7 @@ function resetSelections() {
         <mp-input
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -52569,7 +52598,7 @@ function resetSelections() {
           :variant="variant"
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           placeholder="Textarea"
           :rows="2"
         />
@@ -52583,7 +52612,7 @@ function resetSelections() {
         <mp-select
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -52596,7 +52625,7 @@ function resetSelections() {
         <mp-date
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -52608,7 +52637,7 @@ function resetSelections() {
         <mp-time
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -52620,7 +52649,7 @@ function resetSelections() {
         <mp-input-number
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -52632,7 +52661,7 @@ function resetSelections() {
         <mp-auto-complete
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -52645,7 +52674,7 @@ function resetSelections() {
         <mp-cascader
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -52658,7 +52687,7 @@ function resetSelections() {
         <mp-date-range
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -52670,7 +52699,7 @@ function resetSelections() {
         <mp-time-range
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -52695,7 +52724,7 @@ function resetSelections() {
             v-model="inputValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -52713,7 +52742,7 @@ function resetSelections() {
             v-model="selectValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -52728,7 +52757,7 @@ function resetSelections() {
             v-model="cascaderValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -52743,7 +52772,7 @@ function resetSelections() {
             v-model="selectMultiple"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -52760,7 +52789,7 @@ function resetSelections() {
             v-model="cascaderMultiple"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -52777,7 +52806,7 @@ function resetSelections() {
             v-model="selectOverflow"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -52794,7 +52823,7 @@ function resetSelections() {
             v-model="cascaderOverflow"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -55519,16 +55548,17 @@ Example source: src/slider/example/demos/state-lab.vue
 import { reactive as __demoReactive, ref } from 'vue'
 
 const value = ref(30)
-const __demoState = __demoReactive({ disabled: false, readonly: false, error: false })
+const __demoState = __demoReactive({ disabled: false, readonly: false })
+const danger = ref(false)
 </script>
 <template>
   <mp-space direction="column" :size="16">
     <mp-space wrap>
       <mp-checkbox v-model="__demoState['disabled']">disabled</mp-checkbox>
       <mp-checkbox v-model="__demoState['readonly']">readonly</mp-checkbox>
-      <mp-checkbox v-model="__demoState['error']">error</mp-checkbox>
+      <mp-checkbox v-model="danger">danger</mp-checkbox>
     </mp-space>
-    <mp-slider v-model="value" v-bind="__demoState"></mp-slider>
+    <mp-slider v-model="value" v-bind="__demoState" :status="danger ? 'danger' : undefined"></mp-slider>
   </mp-space>
 </template>
 ```
@@ -55812,7 +55842,6 @@ function restore() {
 | orientation | 'horizontal' / 'vertical' | 'horizontal' | 轨道朝向；非法枚举在开发期提示。 |
 | disabled | boolean | undefined | 禁用交互，省略时继承表单。 |
 | readonly | boolean | undefined | 只读保留焦点和提示，禁止改变数值。 |
-| error | boolean | undefined | 错误外观，省略时继承表单。 |
 | status | `SemanticStatus` | undefined | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | marks | Record<number, string> | undefined | 范围内位置的文字标记。 |
 | show-ticks | boolean | false | 显示步长刻度，最多 1000 个。 |
@@ -62211,16 +62240,17 @@ Example source: src/textarea/example/demos/state-lab.vue
 import { reactive as __demoReactive, ref } from 'vue'
 
 const value = ref('这是一段可以编辑的多行内容。')
-const __demoState = __demoReactive({ disabled: false, readonly: false, error: false })
+const __demoState = __demoReactive({ disabled: false, readonly: false })
+const danger = ref(false)
 </script>
 <template>
   <mp-space direction="column" :size="16">
     <mp-space wrap>
       <mp-checkbox v-model="__demoState['disabled']">disabled</mp-checkbox>
       <mp-checkbox v-model="__demoState['readonly']">readonly</mp-checkbox>
-      <mp-checkbox v-model="__demoState['error']">error</mp-checkbox>
+      <mp-checkbox v-model="danger">danger</mp-checkbox>
     </mp-space>
-    <mp-textarea v-model="value" v-bind="__demoState"></mp-textarea>
+    <mp-textarea v-model="value" v-bind="__demoState" :status="danger ? 'danger' : undefined"></mp-textarea>
   </mp-space>
 </template>
 ```
@@ -62410,7 +62440,6 @@ size 支持 xs/sm/md/lg/xl 的 FieldDecorator 外壳密度；文本域高度/文
 | readonly | 是否只读 | `boolean` | `false` |
 | variant | `filled`、`outline` 或 `standard` | `string` | `outline` |
 | size | `xs`、`sm`、`md`、`lg` 或 `xl` | `ComponentSize`<br>`'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `md` |
-| error | 是否显示错误状态 | `boolean` | `false` |
 | status | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | undefined |
 | max-length | 有限非负长度或 `{ length, errorOnly? }`；0 不限；非法值提示并回退不限 | `number \| object` | `0` |
 | show-word-limit | 是否显示字数统计 | `boolean` | `false` |
@@ -63295,7 +63324,7 @@ const demoComparedOptions = demoComputed(
 
 ### 字段外壳与配置边界
 
-`hint` 控制浮动提示（Cedar 与 Maple 默认均为 false），有 Form 外置标签时不启用。`error` 未设置时继承 Form，显式 false 覆盖错误态。TimeRange 的 `separator` 默认 `~`，允许空字符串。Cedar 与 Maple 的字段默认均为 outline；可显式指定 filled 或 standard。
+`hint` 控制浮动提示（Cedar 与 Maple 默认均为 false），有 Form 外置标签时不启用。`status` 未设置时继承 Form，显式 `'default'` 覆盖错误态。TimeRange 的 `separator` 默认 `~`，允许空字符串。Cedar 与 Maple 的字段默认均为 outline；可显式指定 filled 或 standard。
 
 字段顶层负责值、默认值、展开、格式、步长、边界、禁用规则和只读/禁用状态。请直接在字段上设置这些属性，不放进 timeRangePickerProps。嵌套配置只允许对应面板的展示属性；不能通过模型/确认/选择事件替换字段流程。类型会拒绝此类配置，运行时也过滤，且不会把嵌套规则作为顶层未设置时的回退。
 
@@ -63322,7 +63351,7 @@ const error = ref(false)
       variant="outline"
       :placeholder="['开始时间', '结束时间']"
       :hint="hint"
-      :error="error"
+      :status="error ? 'danger' : undefined"
       separator=" → "
     />
     <span>{{ value }}</span>
@@ -63696,16 +63725,22 @@ Example source: src/time-range/example/demos/state-lab.vue
 import { reactive as __demoReactive, ref } from 'vue'
 
 const value = ref(['09:30', '18:00'])
-const __demoState = __demoReactive({ disabled: false, readonly: false, error: false })
+const __demoState = __demoReactive({ disabled: false, readonly: false })
+const danger = ref(false)
 </script>
 <template>
   <mp-space direction="column" :size="16">
     <mp-space wrap>
       <mp-checkbox v-model="__demoState['disabled']">disabled</mp-checkbox>
       <mp-checkbox v-model="__demoState['readonly']">readonly</mp-checkbox>
-      <mp-checkbox v-model="__demoState['error']">error</mp-checkbox>
+      <mp-checkbox v-model="danger">danger</mp-checkbox>
     </mp-space>
-    <mp-time-range v-model="value" format="HH:mm" v-bind="__demoState"></mp-time-range>
+    <mp-time-range
+      v-model="value"
+      format="HH:mm"
+      v-bind="__demoState"
+      :status="danger ? 'danger' : undefined"
+    ></mp-time-range>
   </mp-space>
 </template>
 ```
@@ -64088,7 +64123,6 @@ open/defaultOpen、disabled、trigger、closeOnClickReference、preventFocus 和
 | `empty-text` | 纯阅读模式的空内容文字 | `string` | 继承，最终 '-' |
 | `empty-value` | 清空输出或工厂，不改变空值识别策略 | `TimeValue[] \| null \| (() => TimeValue[] \| null \| undefined)` | `undefined` |
 | `empty-values` | 空值识别列表，覆盖而不合并。[空值规则](zh-CN/guide/empty-values) | `readonly unknown[]` | 继承/组件族默认 |
-| `error` | 字段错误展示；未设时继承 | `boolean` | 继承，最终 false |
 | `status` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | `undefined` |
 | `format` | 字符串解析、显示及输出格式；十二小时缺省带 a | `string` | 按 use12Hours |
 | `hide-disabled-options` | 隐藏禁用时间选项；时钟保留刻度位置 | `boolean` | `false` |
@@ -64481,7 +64515,7 @@ function resetSelections() {
         <mp-input
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -64497,7 +64531,7 @@ function resetSelections() {
           :variant="variant"
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           placeholder="Textarea"
           :rows="2"
         />
@@ -64511,7 +64545,7 @@ function resetSelections() {
         <mp-select
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -64524,7 +64558,7 @@ function resetSelections() {
         <mp-date
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -64536,7 +64570,7 @@ function resetSelections() {
         <mp-time
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -64548,7 +64582,7 @@ function resetSelections() {
         <mp-input-number
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -64560,7 +64594,7 @@ function resetSelections() {
         <mp-auto-complete
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -64573,7 +64607,7 @@ function resetSelections() {
         <mp-cascader
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -64586,7 +64620,7 @@ function resetSelections() {
         <mp-date-range
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -64598,7 +64632,7 @@ function resetSelections() {
         <mp-time-range
           :disabled="disabled"
           :readonly="readonly"
-          :error="error"
+          :status="error ? 'danger' : undefined"
           edit-mode="direct"
           :size="size"
           :variant="variant"
@@ -64623,7 +64657,7 @@ function resetSelections() {
             v-model="inputValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -64641,7 +64675,7 @@ function resetSelections() {
             v-model="selectValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -64656,7 +64690,7 @@ function resetSelections() {
             v-model="cascaderValue"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -64671,7 +64705,7 @@ function resetSelections() {
             v-model="selectMultiple"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -64688,7 +64722,7 @@ function resetSelections() {
             v-model="cascaderMultiple"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -64705,7 +64739,7 @@ function resetSelections() {
             v-model="selectOverflow"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -64722,7 +64756,7 @@ function resetSelections() {
             v-model="cascaderOverflow"
             :disabled="disabled"
             :readonly="readonly"
-            :error="error"
+            :status="error ? 'danger' : undefined"
             edit-mode="direct"
             :size="size"
             :variant="variant"
@@ -64766,7 +64800,7 @@ function resetSelections() {
 
 ### 字段外壳与配置边界
 
-`hint` 控制浮动提示（Cedar 与 Maple 默认均为 false），有 Form 外置标签时不启用。`error` 未设置时继承 Form，显式 false 覆盖错误态。TimeRange 的 `separator` 默认 `~`，允许空字符串。Cedar 与 Maple 的字段默认均为 outline；可显式指定 filled 或 standard。
+`hint` 控制浮动提示（Cedar 与 Maple 默认均为 false），有 Form 外置标签时不启用。`status` 未设置时继承 Form，显式 `'default'` 覆盖错误态。TimeRange 的 `separator` 默认 `~`，允许空字符串。Cedar 与 Maple 的字段默认均为 outline；可显式指定 filled 或 standard。
 
 字段顶层负责值、默认值、展开、格式、步长、边界、禁用规则和只读/禁用状态。请直接在字段上设置这些属性，不放进 timePickerProps/timeRangePickerProps。嵌套配置只允许对应面板的展示属性；不能通过模型/确认/选择事件替换字段流程。类型会拒绝此类配置，运行时也过滤，且不会把嵌套规则作为顶层未设置时的回退。
 
@@ -64787,7 +64821,14 @@ const error = ref(false)
   <mp-space direction="column" :size="12" style="width: 100%">
     <mp-checkbox v-model="hint">浮动提示</mp-checkbox>
     <mp-checkbox v-model="error">显式错误状态</mp-checkbox>
-    <mp-time v-model="value" format="HH:mm" variant="outline" placeholder="请选择时间" :hint="hint" :error="error" />
+    <mp-time
+      v-model="value"
+      format="HH:mm"
+      variant="outline"
+      placeholder="请选择时间"
+      :hint="hint"
+      :status="error ? 'danger' : undefined"
+    />
     <span>{{ value }}</span>
   </mp-space>
 </template>
@@ -65143,16 +65184,17 @@ Example source: src/time/example/demos/state-lab.vue
 import { reactive as __demoReactive, ref } from 'vue'
 
 const value = ref('09:30')
-const __demoState = __demoReactive({ disabled: false, readonly: false, error: false })
+const __demoState = __demoReactive({ disabled: false, readonly: false })
+const danger = ref(false)
 </script>
 <template>
   <mp-space direction="column" :size="16">
     <mp-space wrap>
       <mp-checkbox v-model="__demoState['disabled']">disabled</mp-checkbox>
       <mp-checkbox v-model="__demoState['readonly']">readonly</mp-checkbox>
-      <mp-checkbox v-model="__demoState['error']">error</mp-checkbox>
+      <mp-checkbox v-model="danger">danger</mp-checkbox>
     </mp-space>
-    <mp-time v-model="value" format="HH:mm" v-bind="__demoState"></mp-time>
+    <mp-time v-model="value" format="HH:mm" v-bind="__demoState" :status="danger ? 'danger' : undefined"></mp-time>
   </mp-space>
 </template>
 ```
@@ -65619,7 +65661,6 @@ beforeCommit(payload, done, context) 仅属于字段保存。payload 含 value�
 | `empty-text` | 纯阅读模式的空内容文字 | `string` | 继承，最终 '-' |
 | `empty-value` | 清空输出或工厂，不改变空值识别策略 | `TimeValue \| null \| (() => TimeValue \| null \| undefined)` | `undefined` |
 | `empty-values` | 空值识别列表，覆盖而不合并。[空值规则](zh-CN/guide/empty-values) | `readonly unknown[]` | 继承/组件族默认 |
-| `error` | 字段错误展示；未设时继承 | `boolean` | 继承，最终 false |
 | `status` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | `undefined` |
 | `format` | 字符串解析、显示及输出格式；十二小时缺省带 a | `string` | 按 use12Hours |
 | `hide-disabled-options` | 隐藏禁用时间选项；时钟保留刻度位置 | `boolean` | `false` |
@@ -68918,7 +68959,7 @@ Example source: src/verification-code/example/demos/states.vue
       default-value="123456"
       disabled
       aria-label="禁用验证码"
-    /><mp-verification-code default-value="12" error aria-label="错误验证码" />
+    /><mp-verification-code default-value="12" status="danger" aria-label="错误验证码" />
   </div>
 </template>
 <style scoped>
@@ -68986,16 +69027,22 @@ Example source: src/verification-code/example/demos/state-lab.vue
 import { reactive as __demoReactive, ref } from 'vue'
 
 const value = ref('123456')
-const __demoState = __demoReactive({ disabled: false, readonly: false, error: false })
+const __demoState = __demoReactive({ disabled: false, readonly: false })
+const danger = ref(false)
 </script>
 <template>
   <mp-space direction="column" :size="16">
     <mp-space wrap>
       <mp-checkbox v-model="__demoState['disabled']">disabled</mp-checkbox>
       <mp-checkbox v-model="__demoState['readonly']">readonly</mp-checkbox>
-      <mp-checkbox v-model="__demoState['error']">error</mp-checkbox>
+      <mp-checkbox v-model="danger">danger</mp-checkbox>
     </mp-space>
-    <mp-verification-code v-model="value" :length="6" v-bind="__demoState"></mp-verification-code>
+    <mp-verification-code
+      v-model="value"
+      :length="6"
+      v-bind="__demoState"
+      :status="danger ? 'danger' : undefined"
+    ></mp-verification-code>
   </mp-space>
 </template>
 ```
@@ -69018,7 +69065,6 @@ const __demoState = __demoReactive({ disabled: false, readonly: false, error: fa
 | `variant`                               | `输入外观`                                                                | `filled / outline / standard`                   | `继承 / outline` |
 | `disabled` | 禁用状态；显式值优先于继承的 Form / Group 状态 | `boolean` | `undefined` |
 | `readonly` | 只读状态；显式值优先于继承的 Form / Group 状态 | `boolean` | `undefined` |
-| `error` | 错误状态；显式值优先于继承的 Form / Group 状态 | `boolean` | `undefined` |
 | `status` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | `undefined` |
 | `masked`                                | `仅视觉隐藏字符，不是加密`                                                | `boolean`                                       | `false`          |
 | `mask-symbol`                           | `取首个 Unicode 码点`                                                     | `string`                                        | `•`              |
@@ -69080,7 +69126,7 @@ const __demoState = __demoReactive({ disabled: false, readonly: false, error: fa
 
 调用方提供的 `aria-invalid` 会传给每个输入框；组件或表单错误优先标记输入框为无效，错误清除后恢复调用方的值。组元素保留调用方显式属性，不自动增加错误状态。
 
-继承 InputGroup/Form 状态，显式 disabled/readonly/error/size 优先；内部每格 Input 不重复通知 Form，整体每次编辑仅通知一次 input/change。三种 variant 和五档 size 两端均实现；尺寸来自本库 FieldDecorator token。
+继承 InputGroup/Form 状态，显式 disabled/readonly/status/size 优先；内部每格 Input 不重复通知 Form，整体每次编辑仅通知一次 input/change。三种 variant 和五档 size 两端均实现；尺寸来自本库 FieldDecorator token。
 
 ## Types
 
