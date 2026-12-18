@@ -11,7 +11,7 @@ const choices = ref(['read'])
     <mp-checkbox indeterminate aria-label="Partially selected" />
     <mp-checkbox :default-value="true" readonly>Readonly checked</mp-checkbox>
     <mp-checkbox disabled>Disabled</mp-checkbox>
-    <mp-checkbox error>Error state</mp-checkbox>
+    <mp-checkbox status="danger">Error state</mp-checkbox>
     <mp-checkbox-group
       v-model="choices"
       name="permissions"

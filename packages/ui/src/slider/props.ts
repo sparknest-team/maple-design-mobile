@@ -33,8 +33,6 @@ export const sliderProps = {
   disabled: { type: Boolean, default: undefined },
   /** 未传时继承表单只读状态 */
   readonly: { type: Boolean, default: undefined },
-  /** 未传时继承表单错误状态 */
-  error: { type: Boolean, default: undefined },
   /** 语义状态；未传时继承表单状态 */
   status: {
     type: String as PropType<SemanticStatus>,

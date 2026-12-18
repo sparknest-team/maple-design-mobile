@@ -82,13 +82,6 @@
       "kind": "boolean"
     },
     {
-      "name": "error",
-      "description": "错误态；未设置时继承表单/分组",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "kind": "boolean"
-    },
-    {
       "name": "indeterminate",
       "description": "是否为半选状态",
       "type": "boolean",

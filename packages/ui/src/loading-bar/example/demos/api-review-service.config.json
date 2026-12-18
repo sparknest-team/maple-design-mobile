@@ -45,13 +45,6 @@
       "kind": "number"
     },
     {
-      "name": "error",
-      "type": "boolean",
-      "defaultValue": "false",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "boolean"
-    },
-    {
       "name": "transition-duration",
       "type": "number",
       "defaultValue": "undefined",

@@ -48,7 +48,7 @@ describe('native radio body', () => {
         editMode: 'direct',
         defaultValue: true,
         readonly: true,
-        error: true,
+        status: 'danger',
         name: 'channel',
         ariaLabel: 'Channel',
         id: 'my-radio',

@@ -93,8 +93,8 @@
     background: var(--mp-internal-checkbox-segment-bg);
   }
   .status(@status) {
-    &.mp-checkbox--status-@{status}.mp-checkbox--checked:not(.mp-checkbox--error):not(.mp-checkbox--disabled),
-    &.mp-checkbox--status-@{status}.mp-checkbox--indeterminate:not(.mp-checkbox--error):not(.mp-checkbox--disabled) {
+    &.mp-checkbox--status-@{status}.mp-checkbox--checked:not(.mp-checkbox--disabled),
+    &.mp-checkbox--status-@{status}.mp-checkbox--indeterminate:not(.mp-checkbox--disabled) {
       color: var(~'--mp-checkbox-status-@{status}-text-color');
       background: var(--mp-internal-checkbox-instance-checked-color, var(~'--mp-checkbox-status-@{status}-color'));
     }
@@ -107,7 +107,7 @@
   .status(success);
   .status(warning);
   .status(danger);
-  &.mp-checkbox--error:not(.mp-checkbox--disabled) {
+  &.mp-checkbox--status-danger:not(.mp-checkbox--disabled) {
     box-shadow: inset 0 0 0 var(--mp-internal-checkbox-focus-width) var(--mp-checkbox-control-color-error);
   }
   &.mp-checkbox--disabled {
@@ -251,8 +251,8 @@
   }
 
   .outline-status(@status) {
-    &.mp-checkbox--status-@{status}.mp-checkbox--checked:not(.mp-checkbox--error):not(.mp-checkbox--disabled),
-    &.mp-checkbox--status-@{status}.mp-checkbox--indeterminate:not(.mp-checkbox--error):not(.mp-checkbox--disabled) {
+    &.mp-checkbox--status-@{status}.mp-checkbox--checked:not(.mp-checkbox--disabled),
+    &.mp-checkbox--status-@{status}.mp-checkbox--indeterminate:not(.mp-checkbox--disabled) {
       color: var(--mp-checkbox-label-text-color);
       background: color-mix(
         in srgb,
@@ -274,7 +274,7 @@
   .outline-status(warning);
   .outline-status(danger);
 
-  &.mp-checkbox--error:not(.mp-checkbox--disabled) {
+  &.mp-checkbox--status-danger:not(.mp-checkbox--disabled) {
     z-index: 3;
     > .mp-checkbox__border-state {
       opacity: 1;

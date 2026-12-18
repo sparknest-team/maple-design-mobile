@@ -161,7 +161,6 @@ Public focus/blur methods are callable from initial mount. Focus opens an editab
 | precision | Explicit precision is an integer from 0 to 100, at least the decimal places required by step | `number` | `undefined` |
 | step | Positive finite step size | `number` | `1` |
 | disabled | Whether disabled | `boolean` | `false` |
-| error | Show the error state | `boolean` | `false` |
 | status | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | undefined |
 | max | Maximum commit bound, allowing positive infinity | `number` | `Infinity` |
 | min | Minimum commit bound, allowing negative infinity | `number` | `-Infinity` |

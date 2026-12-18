@@ -32,7 +32,7 @@ test('form errors override and then restore explicit boolean aria-invalid', asyn
 
 test('private uninject still excludes Form state and callbacks', async () => {
   const handlers = { onChange: vi.fn(), onClear: vi.fn() }
-  const state = reactive({ disabled: true, readonly: true, error: true, size: 'xl' })
+  const state = reactive({ disabled: true, readonly: true, status: 'danger', size: 'xl' })
   const owner = mount(
     formHost(state, handlers, () =>
       h(InputTag, { editMode: 'direct', uninjectFormItemContext: true, clearable: true, defaultValue: ['a'] }),
@@ -55,7 +55,7 @@ test('private uninject still excludes Form state and callbacks', async () => {
 test('one field owner reports model change and clear once', async () => {
   const handlers = { onChange: vi.fn(), onClear: vi.fn() }
   const owner = mount(
-    formHost(reactive({ disabled: false, readonly: false, error: false, size: 'md' }), handlers, () =>
+    formHost(reactive({ disabled: false, readonly: false, size: 'md' }), handlers, () =>
       h(InputTag, { editMode: 'direct', clearable: true, defaultValue: ['a'] }),
     ),
   )

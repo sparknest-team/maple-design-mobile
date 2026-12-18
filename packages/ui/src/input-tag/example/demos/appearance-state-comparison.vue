@@ -30,7 +30,7 @@ const scene1 = demoProxyRefs(
       <mp-space direction="column" size="lg">
         <mp-input-tag :default-value="['test']" placeholder="Please Enter" disabled />
         <mp-input-tag :default-value="['test']" placeholder="Please Enter" readonly />
-        <mp-input-tag :default-value="['test']" placeholder="Please Enter" error />
+        <mp-input-tag :default-value="['test']" placeholder="Please Enter" status="danger" />
       </mp-space>
     </section>
   </div>

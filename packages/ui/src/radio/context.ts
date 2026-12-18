@@ -11,7 +11,6 @@ export interface RadioGroupContext {
   status?: SemanticStatus
   disabled: boolean
   readonly: boolean
-  error: boolean
   formErrorId?: string
   name?: string
   slots: Slots

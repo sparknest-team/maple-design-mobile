@@ -201,13 +201,6 @@
       "kind": "boolean"
     },
     {
-      "name": "error",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "description": "错误，继承表单",
-      "kind": "boolean"
-    },
-    {
       "name": "text-color",
       "type": "string",
       "defaultValue": "undefined",

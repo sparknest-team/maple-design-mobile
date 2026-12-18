@@ -326,7 +326,6 @@ Use `v-model`, `v-model:open` and `v-model:input-value` for controlled state. Cl
 | `variant` | filled, outline, standard; inherits InputGroup | `FieldDecoratorVariant`<br>`'filled' \| 'outline' \| 'standard'` | `outline` |
 | `disabled` | Disabled state; explicit values override inherited Form / Group state | `boolean` | `undefined` |
 | `readonly` | Read-only state; explicit values override inherited Form / Group state | `boolean` | `undefined` |
-| `error` | Error state; explicit values override inherited Form / Group state | `boolean` | `undefined` |
 | `status` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | `undefined` |
 | `placeholder` | Placeholder | `string` | `—` |
 | `hint` | Enable the floating hint | `boolean` | `false` |

@@ -12,7 +12,6 @@
         [indeterminate, n('--indeterminate')],
         [mergedDisabled, n('--disabled')],
         [mergedReadonly, n('--readonly')],
-        [mergedError, n('--error')],
       )
     "
     :style="controlStyle"
@@ -39,7 +38,7 @@
             ? nativeAttrs['aria-describedby']
             : describeError(nativeAttrs['aria-describedby'])
         "
-        :aria-invalid="mergedError ? true : nativeAttrs['aria-invalid']"
+        :aria-invalid="mergedStatus === 'danger' ? true : nativeAttrs['aria-invalid']"
         @change="handleChange"
         @keydown="keyboard.keydown"
         @keyup="keyboard.keyup"
@@ -73,7 +72,7 @@
               ? nativeAttrs['aria-describedby']
               : describeError(nativeAttrs['aria-describedby'])
           "
-          :aria-invalid="mergedError ? true : nativeAttrs['aria-invalid']"
+          :aria-invalid="mergedStatus === 'danger' ? true : nativeAttrs['aria-invalid']"
           @change="handleChange"
           @keydown="keyboard.keydown"
           @keyup="keyboard.keyup"
@@ -152,15 +151,11 @@ const state = useChoiceForm({
   get readonly() {
     return props.readonly ?? group?.readonly
   },
-  get error() {
-    return props.error ?? group?.error
-  },
 })
 const mergedDisabled = computed(() =>
   Boolean(group?.disabled || state.mergedDisabled.value || (!checked.value && group?.isMaxed)),
 )
 const mergedReadonly = computed(() => Boolean(group?.readonly || state.mergedReadonly.value))
-const mergedError = computed(() => Boolean(group?.error || state.mergedError.value))
 const variant = computed(() => group?.variant ?? props.variant)
 const mergedSize = computed(() => group?.size ?? state.mergedSize.value)
 const mergedStatus = computed(() => props.status ?? group?.status ?? state.mergedStatus.value)

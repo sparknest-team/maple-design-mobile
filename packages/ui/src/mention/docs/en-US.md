@@ -119,7 +119,6 @@ Set loading explicitly to display feedback. Ordinary event return values do not 
 | variant | Visual variant; inherits InputGroup when omitted, defaults to `'outline'` | `'filled' \| 'outline' \| 'standard'` | `'outline'` |
 | disabled | Inherit Form when omitted; explicit false overrides it | boolean | undefined |
 | status | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | undefined |
-| error | Whether the field is in an error state; inherits FormItem when omitted | boolean | false |
 | readonly | Inherit Form when omitted; explicit false overrides it | boolean | undefined |
 | clearable | Allow clearing text or the editor draft | boolean | false |
 | loading | Manual waiting feedback; does not implicitly disable text editing. Combines with pending option requests. The input announces aria-busy and remains editable. | boolean | false |

@@ -72,7 +72,7 @@
 
 `model-value !== undefined` 表示受控，父级不回写时保留原值；`default-value` 只初始化非受控值。分组内只由 Group 发出 `update:modelValue → change(value, event?)`，并通知 FormItem 一次，子项不重复发值变化事件。
 原生输入的选中值、ARIA 状态和选中样式与模型保持一致。受控分组拒绝选择时，同时恢复原选中项和被点击项；标签、Enter 和空格激活各只提出一次更新。
-Group 的 `disabled`、`readonly`、`error` 未设置时继承表单，显式 `false` 可以覆盖表单；子项不能绕过 Group 的禁用或只读限制。
+Group 的 `disabled`、`readonly`、`status` 未设置时继承表单，显式值（如 `false` 或 `'default'`）可以覆盖表单；子项不能绕过 Group 的禁用或只读限制。
 
 ```demo
 ../example/demos/group-state.vue
@@ -210,7 +210,6 @@ Tab 进入已选项（没有已选项时进入第一个可用项）；方向键�
 | status | 语义色彩状态；未设置时继承分组，省略保持默认外观 | `SemanticStatus` | undefined |
 | disabled              | 是否禁用；未设置时继承表单/分组 | boolean                   | undefined |
 | readonly              | 是否只读；未设置时继承表单/分组 | boolean                   | undefined |
-| error                 | 错误态；未设置时继承表单/分组   | boolean                   | undefined |
 | edit-mode | 编辑模式，继承 FormItem 和 Form | `'direct' \| 'popup'` | `'direct'` |
 | read-pretty | 独立阅读状态，显式 false 覆盖父级 | `boolean` | `false` |
 | clearable | 延迟编辑层清空操作，不改变原生取消选择 | `boolean` | `false` |
@@ -245,7 +244,6 @@ Tab 进入已选项（没有已选项时进入第一个可用项）；方向键�
 | block                 | 是否撑满父容器宽度；分段外观水平排列时各选项等宽分布 | boolean | false |
 | disabled              | 是否禁用；未设置时继承表单/分组                             | boolean                                                                                                 | undefined      |
 | readonly              | 是否只读；未设置时继承表单/分组                             | boolean                                                                                                 | undefined      |
-| error                 | 错误态；未设置时继承表单/分组                               | boolean                                                                                                 | undefined      |
 | field-names           | 选项字段映射                                                | ChoiceFieldNames                                                                                        | undefined      |
 | aria-label            | 分组的无障碍名称                                            | string                                                                                                  | ''             |
 | edit-mode | 编辑模式，继承 FormItem 和 Form | `'direct' \| 'popup'` | `'direct'` |

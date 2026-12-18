@@ -89,8 +89,10 @@ export default defineComponent({
     const splitAttrs = computed(() => splitInputAttrs(attrs, INPUT_EVENTS))
     const nativeAttrs = computed(() => splitAttrs.value.native as InputHTMLAttributes & Record<string, unknown>)
     const inputId = computed(() => String(splitAttrs.value.native.id ?? generatedId))
-    const { group, mergedSize, mergedStatus, mergedDisabled, mergedReadonly, mergedError, feedback, eventHandlers } =
-      useInputForm(props, { uninject: props.uninjectFormItemContext })
+    const { group, mergedSize, mergedStatus, mergedDisabled, mergedReadonly, feedback, eventHandlers } = useInputForm(
+      props,
+      { uninject: props.uninjectFormItemContext },
+    )
     const mergedVariant = computed(() => props.variant ?? group?.variant.value ?? 'outline')
     const active = ref(true)
     const blocked = computed(() => !active.value || mergedDisabled.value || mergedReadonly.value)
@@ -611,7 +613,6 @@ export default defineComponent({
         size={mergedSize.value}
         status={mergedStatus.value}
         disabled={mergedDisabled.value}
-        error={mergedError.value}
         focused={mergedFocused.value}
         onMousedown={handleMousedown}
         v-slots={{
@@ -668,7 +669,7 @@ export default defineComponent({
                   id={inputId.value}
                   value={isComposition.value ? inputRef.value?.value : computedInputValue.value}
                   aria-busy={candidateLoading.value ? true : nativeAttrs.value['aria-busy']}
-                  aria-invalid={mergedError.value ? true : nativeAttrs.value['aria-invalid']}
+                  aria-invalid={mergedStatus.value === 'danger' ? true : nativeAttrs.value['aria-invalid']}
                   aria-describedby={describeError(nativeAttrs.value['aria-describedby'])}
                   role={searchEnabled.value ? 'combobox' : nativeAttrs.value.role}
                   aria-autocomplete={searchEnabled.value ? 'list' : undefined}

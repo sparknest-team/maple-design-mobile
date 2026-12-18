@@ -76,7 +76,7 @@ describe('FormItem decoration and presentation contract', () => {
   })
 
   it('explicit statuses override error presentation without discarding validation errors', async () => {
-    const item = reactive<{ validateStatus?: 'success' | 'warning' | 'error' | 'validating' }>({})
+    const item = reactive<{ validateStatus?: 'success' | 'warning' | 'danger' | 'validating' }>({})
     const wrapper = mount(Form, {
       props: { editMode: 'direct', model: { name: '' } },
       slots: {
@@ -90,7 +90,7 @@ describe('FormItem decoration and presentation contract', () => {
       setFields: (fields: Record<string, unknown>) => void
       clearValidate: () => void
     }
-    form.setFields({ name: { status: 'error', message: 'Server error' } })
+    form.setFields({ name: { status: 'danger', message: 'Server error' } })
     await nextTick()
     expect(wrapper.text()).toContain('Server error')
     expect(wrapper.find('[aria-invalid="true"]').exists()).toBe(true)
@@ -145,8 +145,8 @@ describe('FormItem decoration and presentation contract', () => {
   })
 
   it('resolves every explicit status ahead of automatic status', () => {
-    for (const status of ['success', 'warning', 'error', 'validating'] as const) {
-      expect(resolveFormItemStatus(status, 'error')).toBe(status)
+    for (const status of ['success', 'warning', 'danger', 'validating'] as const) {
+      expect(resolveFormItemStatus(status, 'danger')).toBe(status)
     }
     expect(resolveFormItemStatus(undefined, 'success')).toBe('success')
     expect(resolveFormItemStatus(undefined, undefined)).toBeUndefined()

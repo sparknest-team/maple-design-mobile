@@ -97,7 +97,7 @@
     background: var(--mp-internal-radio-segment-bg);
   }
   .status(@status) {
-    &.mp-radio--status-@{status}.mp-radio--checked:not(.mp-radio--error):not(.mp-radio--disabled) {
+    &.mp-radio--status-@{status}.mp-radio--checked:not(.mp-radio--disabled) {
       color: var(~'--mp-radio-status-@{status}-text-color');
       background: var(--mp-internal-radio-instance-checked, var(~'--mp-radio-status-@{status}-bg-color'));
     }
@@ -110,7 +110,7 @@
   .status(success);
   .status(warning);
   .status(danger);
-  &.mp-radio--error:not(.mp-radio--disabled) {
+  &.mp-radio--status-danger:not(.mp-radio--disabled) {
     box-shadow: inset 0 0 0 var(--mp-internal-radio-focus-width) var(--mp-radio-control-color-error);
   }
   &.mp-radio--disabled {
@@ -247,7 +247,7 @@
   }
 
   .outline-status(@status) {
-    &.mp-radio--status-@{status}.mp-radio--checked:not(.mp-radio--error):not(.mp-radio--disabled) {
+    &.mp-radio--status-@{status}.mp-radio--checked:not(.mp-radio--disabled) {
       background: color-mix(
         in srgb,
         var(--mp-internal-radio-instance-checked, var(~'--mp-radio-status-@{status}-bg-color')) 14%,
@@ -268,7 +268,7 @@
   .outline-status(warning);
   .outline-status(danger);
 
-  &.mp-radio--error:not(.mp-radio--disabled) {
+  &.mp-radio--status-danger:not(.mp-radio--disabled) {
     z-index: 3;
     > .mp-radio__border-state {
       opacity: 1;

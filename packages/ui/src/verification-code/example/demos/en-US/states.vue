@@ -8,7 +8,7 @@
       default-value="123456"
       disabled
       aria-label="Disabled verification code"
-    /><mp-verification-code default-value="12" error aria-label="Error verification code" />
+    /><mp-verification-code default-value="12" status="danger" aria-label="Error verification code" />
   </div>
 </template>
 <style scoped>

@@ -36,7 +36,9 @@
       >
         <template v-for="name in fieldSlots" #[name]="scope"><slot :name="name" v-bind="scope || {}" /></template>
         <template v-if="$slots['suffix-icon']" #arrow-icon="scope"><slot name="suffix-icon" v-bind="scope" /></template>
-        <template v-if="$slots.suffix" #suffix><slot name="suffix" /></template>
+        <template v-if="$slots.suffix || state.feedback.value" #suffix
+          ><slot name="suffix" /><InputFeedback :status="state.feedback.value"
+        /></template>
       </PickerField>
     </div>
     <template #content>
@@ -78,6 +80,7 @@
 import { computed, provide, ref, useSlots, watch, type Component } from 'vue'
 import { isFieldOpenClick } from '../../_components/picker-field/open-trigger'
 import PickerField from '../../_components/picker-field/PickerField.vue'
+import InputFeedback from '../../input/InputFeedback.vue'
 import { splitInputAttrs } from '../../input/native-attrs'
 import Trigger from '../../trigger'
 import { createNamespace } from '../../utils/components'

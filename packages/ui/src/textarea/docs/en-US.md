@@ -145,7 +145,6 @@ Native methods: `focus(options?: FocusOptions)`, `blur()`, `select()`; `textarea
 | readonly | Whether readonly | `boolean` | `false` |
 | variant | `filled`, `outline`, or `standard` | `string` | `outline` |
 | size | `xs`, `sm`, `md`, `lg`, or `xl` | `ComponentSize`<br>`'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `md` |
-| error | Show the error state | `boolean` | `false` |
 | status | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | undefined |
 | max-length | Finite nonnegative length or `{ length, errorOnly? }`; 0 is unlimited; invalid values diagnose and fall back to no limit | `number \| object` | `0` |
 | show-word-limit | Show the character counter | `boolean` | `false` |

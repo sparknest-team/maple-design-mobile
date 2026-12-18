@@ -136,6 +136,7 @@ export default defineComponent({
     const { errorMessage, validate: v, resetValidation } = useValidation()
     const validationTask = createRequestGuard()
     const validationStatus = ref<FormItemValidateStatus>()
+    const validationExplicit = ref(false)
     const initialValue = ref<any>()
     const initialValues = new Map<string, any>()
     let fieldMounted = false
@@ -226,10 +227,13 @@ export default defineComponent({
     })
 
     const displayStatus = computed(() => resolveFormItemStatus(props.validateStatus, validationStatus.value))
-    const mergedStatus = computed(
-      () => mapValidateStatusToSemanticStatus(displayStatus.value) ?? parentFormItem?.status?.value,
+    const isExplicitStatus = computed(() => props.validateStatus !== undefined || validationExplicit.value)
+    const mergedStatus = computed(() =>
+      displayStatus.value === undefined
+        ? parentFormItem?.status?.value
+        : mapValidateStatusToSemanticStatus(displayStatus.value, { explicit: isExplicitStatus.value }),
     )
-    const displayErrorMessage = computed(() => (displayStatus.value === 'error' ? errorMessage.value : ''))
+    const displayErrorMessage = computed(() => (displayStatus.value === 'danger' ? errorMessage.value : ''))
     const parentFeedback = inject(nestedFeedbackKey, undefined)
     const nestedFeedback: NestedFeedback = reactive(new Map<symbol, string>())
     const feedbackActive = ref(true)
@@ -260,7 +264,7 @@ export default defineComponent({
     const helpDescriptionVisible = computed(
       () =>
         !presentationState.readPretty.value &&
-        displayStatus.value === 'error' &&
+        displayStatus.value === 'danger' &&
         !visibleErrorMessage.value &&
         Boolean(props.help || hasHelpSlot.value),
     )
@@ -290,7 +294,6 @@ export default defineComponent({
     )
 
     const formItemProvider: FormItemProvider = {
-      error: computed(() => displayStatus.value === 'error'),
       errorMessage: displayErrorMessage,
       disabled: mergedDisabled,
       readonly: mergedReadonly,
@@ -333,6 +336,7 @@ export default defineComponent({
     async function runValidation(candidate?: { value: unknown }) {
       const isCurrent = validationTask.begin()
       validationStatus.value = mergedRules.value.length ? 'validating' : undefined
+      validationExplicit.value = false
       const candidateModel = candidate ? cloneDeep(form?.model.value ?? {}) : form?.model.value
       if (candidate && props.field) {
         setValueByPath(candidateModel, props.field, candidate.value)
@@ -343,12 +347,14 @@ export default defineComponent({
           field: props.field,
         })
         if (isCurrent()) {
-          validationStatus.value = mergedRules.value.length ? (valid ? 'success' : 'error') : undefined
+          validationStatus.value = mergedRules.value.length ? (valid ? 'success' : 'danger') : undefined
+          validationExplicit.value = false
         }
         return { valid, isCurrent }
       } catch (error) {
         if (isCurrent()) {
-          validationStatus.value = errorMessage.value ? 'error' : undefined
+          validationStatus.value = errorMessage.value ? 'danger' : undefined
+          validationExplicit.value = false
         }
         throw error
       }
@@ -374,6 +380,7 @@ export default defineComponent({
     function clearValidate() {
       validationTask.invalidate()
       validationStatus.value = undefined
+      validationExplicit.value = false
       resetValidation()
     }
 
@@ -399,7 +406,8 @@ export default defineComponent({
         // Invalidate the rule runner too, before applying the explicit message.
         resetValidation()
         validationStatus.value =
-          fieldData.status === '' ? undefined : (fieldData.status ?? (fieldData.message ? 'error' : undefined))
+          fieldData.status === '' ? undefined : (fieldData.status ?? (fieldData.message ? 'danger' : undefined))
+        validationExplicit.value = Boolean(fieldData.status)
         errorMessage.value = fieldData.message || ''
       }
     }

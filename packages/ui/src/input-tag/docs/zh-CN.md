@@ -104,7 +104,7 @@
 
 ### 字段状态与原生输入
 
-`disabled`、`readonly`、`error` 未设置时继承 FormItem / Form；InputGroup 可提供禁用、只读、尺寸和变体，字段显式值优先，`false` 可覆盖父级。独立使用时默认变体为 `outline`。延迟编辑器遵守相同状态，编辑中禁用或只读会取消草稿。
+`disabled`、`readonly`、`status` 未设置时继承 FormItem / Form；InputGroup 可提供禁用、只读、尺寸和变体，字段显式值优先（`'default'` 可覆盖父级状态）。独立使用时默认变体为 `outline`。延迟编辑器遵守相同状态，编辑中禁用或只读会取消草稿。
 
 `id`、`name`、`aria-*`、`data-*`、原生约束和键盘监听器传给实际 input，`class` / `style` 保留在外壳。`name` 提交的是独立的输入草稿，不会序列化标签数组。`input-value` 控制输入草稿；与标签的 `model-value` 分开。组合输入只通知一次；被禁用、只读或关闭取消的组合输入不会在稍后提交。
 
@@ -147,7 +147,6 @@
 | auto-commit-single | 自动提交唯一可选结果 | `boolean` | `false` |
 | placeholder               | 占位符                             | `string`                                          |    `-`     |
 | disabled                  | 是否禁用                           | `boolean`                                         |  `-`   |
-| error                     | 是否为错误状态                     | `boolean`                                         |  `-`   |
 | status | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | undefined |
 | readonly                  | 是否为只读模式                     | `boolean`                                         |  `-`   |
 | clearable                 | 是否允许清空                       | `boolean`                                         |  `false`   |

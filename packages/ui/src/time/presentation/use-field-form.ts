@@ -9,12 +9,10 @@ export function useTimeFieldForm(options: () => TimeFieldProps) {
   const { form } = useForm()
   const item = useFormItem({
     status: computed(() => options().status ?? group?.status.value),
-    error: computed(() => options().error),
   })
   return {
     disabled: computed(() => Boolean(form?.disabled.value || group?.disabled.value || options().disabled)),
     readonly: computed(() => Boolean(form?.readonly.value || group?.readonly.value || options().readonly)),
-    error: item.mergedError,
     size: computed(() => options().size ?? group?.size.value),
     status: item.mergedStatus,
     variant: computed(() => options().variant ?? group?.variant.value ?? 'outline'),

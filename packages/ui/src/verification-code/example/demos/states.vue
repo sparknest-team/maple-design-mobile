@@ -4,7 +4,7 @@
       default-value="123456"
       disabled
       aria-label="禁用验证码"
-    /><mp-verification-code default-value="12" error aria-label="错误验证码" />
+    /><mp-verification-code default-value="12" status="danger" aria-label="错误验证码" />
   </div>
 </template>
 <style scoped>

@@ -145,7 +145,6 @@ Popup input immediately updates v-model. cancel ends the history interface; busi
 | `type` | Keyword input type; follows Input type constraints | `InputType`<br>`'number' \| 'text' \| 'email' \| 'tel' \| 'password'` | `text` |
 | `aria-label` | Accessible keyword name; takes precedence over label | `string` | `undefined` |
 | `autofocus` | Initially focus the input | `boolean` | `false` |
-| `error` | Error state; inherits FormItem | `boolean` | `undefined` |
 | `status` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | `undefined` |
 | `empty-value` | Clear output; omission uses an empty string, null or a factory is supported | `string \| null \| (() => string \| null)` | `undefined` |
 | `empty-values` | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](/en-US/guide/empty-values/) | `readonly unknown[]` | Inherited |

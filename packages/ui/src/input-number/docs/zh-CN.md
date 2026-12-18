@@ -155,7 +155,6 @@ InputNumber 用于编辑和提交业务数字。
 | precision | 指定精度为 0–100 整数，不低于步长所需的小数位 | `number` | `undefined` |
 | step | 正的有限步长 | `number` | `1` |
 | disabled | 是否禁用 | `boolean` | `false` |
-| error | 是否显示错误状态 | `boolean` | `false` |
 | status | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | undefined |
 | max | 最大提交边界，允许正无穷 | `number` | `Infinity` |
 | min | 最小提交边界，允许负无穷 | `number` | `-Infinity` |

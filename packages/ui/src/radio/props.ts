@@ -25,7 +25,6 @@ export const radioProps = {
   /** 状态缺省时继承分组/表单。 */
   disabled: { type: Boolean, default: undefined },
   readonly: { type: Boolean, default: undefined },
-  error: { type: Boolean, default: undefined },
   /** 实例颜色及图标长度，number 为 px。 */
   checkedColor: String,
   uncheckedColor: String,
@@ -54,7 +53,6 @@ export const radioGroupProps = {
   block: { type: Boolean, default: false },
   disabled: { type: Boolean, default: undefined },
   readonly: { type: Boolean, default: undefined },
-  error: { type: Boolean, default: undefined },
 }
 export type RadioProps = ExtractPublicPropTypes<typeof radioProps>
 export type RadioGroupProps = ExtractPublicPropTypes<typeof radioGroupProps>

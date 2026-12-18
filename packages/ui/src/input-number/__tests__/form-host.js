@@ -7,7 +7,7 @@ export function formHost(state, handlers, render) {
       bindFormItem({
         disabled: computed(() => state.disabled),
         readonly: computed(() => state.readonly),
-        error: computed(() => state.error),
+        status: computed(() => state.status),
         size: computed(() => state.size),
         eventHandlers: computed(() => handlers),
         errorMessage: computed(() => ''),

@@ -71,7 +71,7 @@
         :disabled="disabled"
         :readonly="!searchable || readonly"
         :aria-expanded="open"
-        :aria-invalid="error ? true : ($attrs['aria-invalid'] as AriaAttributes['aria-invalid'])"
+        :aria-invalid="status === 'danger' ? true : ($attrs['aria-invalid'] as AriaAttributes['aria-invalid'])"
         :aria-describedby="describeError($attrs['aria-describedby'])"
         :aria-busy="loading || undefined"
         :aria-autocomplete="searchable ? 'list' : 'none'"

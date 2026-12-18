@@ -79,8 +79,8 @@
     color: var(--mp-internal-checkbox-instance-checked-color, var(--mp-checkbox-control-color-checked));
   }
   .status(@status) {
-    &--status-@{status}.mp-checkbox--checked:not(.mp-checkbox--error):not(.mp-checkbox--disabled),
-    &--status-@{status}.mp-checkbox--indeterminate:not(.mp-checkbox--error):not(.mp-checkbox--disabled) {
+    &--status-@{status}.mp-checkbox--checked:not(.mp-checkbox--disabled),
+    &--status-@{status}.mp-checkbox--indeterminate:not(.mp-checkbox--disabled) {
       color: var(--mp-internal-checkbox-instance-checked-color, var(~'--mp-checkbox-status-@{status}-color'));
       --mp-internal-checkbox-mark-color: var(~'--mp-checkbox-status-@{status}-text-color');
     }
@@ -97,7 +97,7 @@
   &--indeterminate &__icon {
     background-color: currentColor;
   }
-  &--error {
+  &--status-danger:not(&--disabled) {
     color: var(--mp-checkbox-control-color-error);
   }
   &--disabled {

@@ -411,3 +411,22 @@
 .message-bordered(success, success, var(--mp-sys-color-status-success));
 .message-bordered(warning, warning, var(--mp-sys-color-status-warning));
 .message-bordered(danger, danger, var(--mp-sys-color-status-danger));
+
+.mp-message-spinner {
+  animation: mp-message-spin var(--mp-icon-spin-duration, 1s) linear infinite;
+}
+
+@keyframes mp-message-spin {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-message-spinner {
+    animation: none;
+  }
+}

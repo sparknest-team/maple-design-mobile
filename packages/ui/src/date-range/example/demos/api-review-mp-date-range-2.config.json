@@ -253,13 +253,6 @@
       "kind": "callback"
     },
     {
-      "name": "error",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "boolean"
-    },
-    {
       "name": "hint",
       "type": "boolean",
       "defaultValue": "false",

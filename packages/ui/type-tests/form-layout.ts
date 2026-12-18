@@ -56,9 +56,26 @@ const decoration: FormItemProps = {
 const badAsterisk: FormItemProps = { asteriskPosition: 'left' }
 // @ts-expect-error Validation status is not a theme status.
 const badStatus: FormItemProps = { validateStatus: 'primary' }
+// @ts-expect-error Validation status uses 'danger', not 'error'.
+const legacyErrorStatus: FormItemProps = { validateStatus: 'error' }
+// @ts-expect-error FieldData.status uses 'danger', not 'error'.
+const legacyFieldStatus: import('@maple-design/ui-vue').FieldData = { status: 'error' }
+// @ts-expect-error Controls no longer accept boolean error prop.
+const legacyInputError: import('@maple-design/ui-vue').InputProps = { error: true }
+// @ts-expect-error FieldDecorator no longer accepts boolean error prop.
+const legacyDecoratorError: import('@maple-design/ui-vue').FieldDecoratorProps = { error: true }
 // @ts-expect-error Content flex is boolean.
 const badContent: FormItemProps = { contentFlex: 'false' }
-void [decoration, badAsterisk, badStatus, badContent]
+void [
+  decoration,
+  badAsterisk,
+  badStatus,
+  legacyErrorStatus,
+  legacyFieldStatus,
+  legacyInputError,
+  legacyDecoratorError,
+  badContent,
+]
 
 const contentAlignment: FormProps = { contentAlign: 'end' }
 const itemContentAlignment: FormItemProps = { contentAlign: 'center' }

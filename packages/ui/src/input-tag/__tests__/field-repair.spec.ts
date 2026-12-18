@@ -70,17 +70,20 @@ for (const state of ['disabled', 'readonly'] as const) {
     expect(owner.find('[role=checkbox]').exists()).toBe(false)
   })
 }
-test('inherits FormItem error presentation and supports explicit false', async () => {
+test('inherits FormItem danger presentation and supports explicit default override', async () => {
   const owner = mount(FormItem, {
-    props: { validateStatus: 'error' },
-    slots: { default: () => [h(InputTag, { editMode: 'direct' }), h(InputTag, { editMode: 'direct', error: false })] },
+    props: { validateStatus: 'danger' },
+    slots: {
+      default: () => [h(InputTag, { editMode: 'direct' }), h(InputTag, { editMode: 'direct', status: 'default' })],
+    },
   })
   owners.push(owner)
   await flushPromises()
   const fields = owner.findAllComponents(InputTag)
-  expect(fields[0].getComponent(FieldDecorator).props('error')).toBe(true)
+  expect(fields[0].getComponent(FieldDecorator).props('status')).toBe('danger')
   expect(fields[0].get('input').attributes('aria-invalid')).toBe('true')
-  expect(fields[1].getComponent(FieldDecorator).props('error')).toBe(false)
+  expect(fields[1].getComponent(FieldDecorator).props('status')).toBe('default')
+  expect(fields[1].get('input').attributes('aria-invalid')).toBeUndefined()
 })
 test('InputGroup provides state, size and variant while standalone fields default to outline', async () => {
   const owner = mount(InputGroup, {

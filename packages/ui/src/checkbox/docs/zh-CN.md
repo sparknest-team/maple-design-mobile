@@ -53,7 +53,7 @@
 ### 分组状态与只读
 
 `model-value !== undefined` 表示受控，父级不回写时保留原值；`default-value` 只初始化非受控值。分组内只由 Group 发出 `update:modelValue → change(value, event?)`，并通知 FormItem 一次，子项不重复发值变化事件。
-Group 的 `disabled`、`readonly`、`error` 未设置时继承表单，显式 `false` 可以覆盖表单；子项不能绕过 Group 的禁用或只读限制。
+Group 的 `disabled`、`readonly`、`status` 未设置时继承表单，显式值（如 `false` 或 `'default'`）可以覆盖表单；子项不能绕过 Group 的禁用或只读限制。
 
 ```demo
 ../example/demos/group-state.vue
@@ -224,7 +224,6 @@ Checkbox 的 null 模型仍表示空状态；default / checkbox 插槽中的 che
 | status | 语义色彩状态；未设置时继承分组，省略保持默认外观 | `SemanticStatus` | undefined |
 | disabled               | 是否禁用；未设置时继承表单/分组    | boolean                  | undefined |
 | readonly               | 是否只读；未设置时继承表单/分组    | boolean                  | undefined |
-| error                  | 错误态；未设置时继承表单/分组      | boolean                  | undefined |
 | indeterminate          | 是否为半选状态                     | boolean                  | false     |
 | checked-color          | 实例选中颜色；错误/禁用优先        | string                   | undefined |
 | unchecked-color        | 实例未选中颜色；错误/禁用优先      | string                   | undefined |
@@ -261,7 +260,6 @@ Checkbox 的 null 模型仍表示空状态；default / checkbox 插槽中的 che
 | block                 | 是否撑满父容器宽度；分段外观水平排列时各选项等宽分布 | boolean | false |
 | disabled              | 是否禁用；未设置时继承表单/分组                             | boolean                                                                                                    | undefined    |
 | readonly              | 是否只读；未设置时继承表单/分组                             | boolean                                                                                                    | undefined    |
-| error                 | 错误态；未设置时继承表单/分组                               | boolean                                                                                                    | undefined    |
 | field-names           | 选项字段映射                                                | ChoiceFieldNames                                                                                           | undefined    |
 | name                  | 组内原生输入字段名                                          | string                                                                                                     | undefined    |
 | aria-label            | 分组无障碍名称                                              | string                                                                                                     | undefined    |

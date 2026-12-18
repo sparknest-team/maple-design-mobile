@@ -1,13 +1,12 @@
 <template>
   <div
-    :class="
-      classes(n(), n('--' + listType), [mergedStatus, n('--status-' + mergedStatus)], [mergedError, n('--error')])
-    "
+    :class="classes(n(), n('--' + listType), [mergedStatus, n('--status-' + mergedStatus)])"
     :aria-busy="uploader.guardPending.value || undefined"
   >
     <input
       ref="inputRef"
       :aria-describedby="describeError($attrs['aria-describedby'])"
+      :aria-invalid="mergedStatus === 'danger' ? true : ($attrs['aria-invalid'] as HTMLAttributes['aria-invalid'])"
       :class="n('input')"
       type="file"
       :accept="accept"
@@ -39,6 +38,9 @@
             "
             :role="hasInteractiveTrigger ? (describeError($attrs['aria-describedby']) ? 'group' : undefined) : 'button'"
             :aria-describedby="describeError($attrs['aria-describedby'])"
+            :aria-invalid="
+              mergedStatus === 'danger' ? true : ($attrs['aria-invalid'] as HTMLAttributes['aria-invalid'])
+            "
             :tabindex="disabledState || hasInteractiveTrigger ? undefined : 0"
             :aria-disabled="disabledState"
             @click.capture="captureClick"
@@ -182,7 +184,7 @@
   </div>
 </template>
 <script setup lang="ts">
-import type { ComponentPublicInstance } from 'vue'
+import type { ComponentPublicInstance, HTMLAttributes } from 'vue'
 import { inject, onBeforeUnmount, ref, watch } from 'vue'
 import { IconClose, IconDownload, IconEye, IconRefresh } from '@maple-design/icons-vue'
 import { fieldEditorControlPending } from '../_components/field-presentation/editor-pending'
@@ -212,7 +214,7 @@ const slots = defineSlots<UploadSlots>()
 const vRipple = Ripple
 const { n, classes } = createNamespace('upload')
 const text = useUploadLocale()
-const { mergedDisabled, mergedReadonly, mergedError, mergedStatus, eventHandlers } = useUploadForm(props)
+const { mergedDisabled, mergedReadonly, mergedStatus, eventHandlers } = useUploadForm(props)
 const video = ref<UploadFileItem>()
 let imageHandle: ImagePreviewHandle | undefined
 const previewReleases = new Set<() => void>()

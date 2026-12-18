@@ -2,7 +2,7 @@ import type { PropType } from 'vue'
 import type { SemanticStatus } from '../utils/constants'
 
 export type FormItemAsteriskPosition = 'start' | 'end'
-export type FormItemValidateStatus = 'success' | 'warning' | 'error' | 'validating'
+export type FormItemValidateStatus = 'success' | 'warning' | 'danger' | 'validating'
 
 /** Presentation only: explicit status never changes the validator's result. */
 export function resolveFormItemStatus(
@@ -14,15 +14,16 @@ export function resolveFormItemStatus(
 
 export function mapValidateStatusToSemanticStatus(
   validateStatus: FormItemValidateStatus | '' | undefined,
+  options?: { explicit?: boolean },
 ): SemanticStatus | undefined {
-  if (validateStatus === 'error') {
+  if (validateStatus === 'danger') {
     return 'danger'
   }
   if (validateStatus === 'warning') {
     return 'warning'
   }
   if (validateStatus === 'success') {
-    return 'success'
+    return options?.explicit === false ? undefined : 'success'
   }
   return undefined
 }

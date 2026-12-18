@@ -1,55 +1,24 @@
 # Form
 
-
-Horizontal FormItem uses zero Row gutter by default, preserving 16px item spacing at every size; size controls field height and typography. Explicit `row-props.gutter` remains an override. Input and selection fields default to outline; filled and standard remain explicit options.
-
-Set `for` to the input ID to associate the field label with its control.
-
-## Field names
-
-After mounting, the default label focuses the only text input, textarea or select in the field content. Adding a second independent control gives the group the visible label’s name. Give each control its own accessible name. For the association to work in server-rendered HTML, or to target a specific control in a composite field, set `for` and the matching control `id`. Read-only display clears the target. In streamed HTML the label can reach the browser before an asynchronous child chooses which fields to render. For a clickable first-paint label, allocate a stable ID in the parent and forward it through the child component to its native input. Use distinct IDs for repeated rows.
-
-When `validate-status="error"` has no automatic validation error, the field associates visible `help` text or slot content through `aria-describedby`, preserving any supplied description. An automatic error takes precedence.
-
-In SSR with Vue 3.2.47, if multiple asynchronous form items resolve in opposite orders on the server and client, updating one item can duplicate generated description IDs or associate it with another field’s error. Giving the Input a stable `id` alone does not prevent this; the same scenario passed with Vue 3.5.45.
-
-For a deferred Slider inside Shadow DOM, the editor associates its slider and number input with the current form validation error or plain `help` text in an explicit error state, even when the popup is teleported to `body`. To reference a `#help` slot or application hints inside the shadow root, set `:popup-container="false"` or pass a container in that same root.
-
-A nested `no-style` field in `read-pretty` mode hides its validation feedback. Calling `setFields` for that field keeps the message out of the parent’s error description. Editable siblings continue to report their own errors.
-
-When `KeepAlive` deactivates a nested `no-style` field, the parent removes that field’s error from its description. Reactivating the field restores its current error, including updates made with `setFields` while it was inactive.
-
-For a single deferred Input, the visible FormItem label targets the trigger while closed and the native input while editing. When adding a second input, give each field its own accessible name. The FormItem label names their group.
-
-In direct edit mode, for a visible label on a single field, match FormItem `for` to the control `id`. The native inputs in selection, date and time fields do not let their placeholder override an associated label. An explicit `aria-label` or `aria-labelledby` retains its native accessible-name precedence. Placeholder is only a fallback when no label is supplied; provide clear labels. Date and time range fields in FormItem associate the form label with their group; the component supplies localized endpoint names. If `for` targets another control, the label is not associated with the range group. A range field on its own inherits the visible label. When the client identifies a range field alongside an independent input, the visible label names the whole group. Give the individual fields distinct names. When `for` matches a single-value Slider’s `id`, its thumb and optional numeric input use the label; clicking the default native label focuses the enabled thumb; preventing the label click default cancels that focus. When `for` matches a range Slider’s `id`, the form label names the group; use an `aria-label` array to name the endpoints separately. The `tooltip` button is independently focusable and its name is not added to the field label.
+Collects, validates, and submits field data together with `FormItem`. When `FormItem` provides a `label`, an external label is rendered and the control's floating placeholder is disabled; otherwise controls keep their floating placeholder. Input and selection fields default to the `outline` variant.
 
 ## Basic examples
 
 ### Basic Form
 
-A function rule returns true to pass, or an error string/false for business validation failure. Unexpected throws or Promise rejection still reject public `validate()`, and callers must handle that exception. The current task releases validating without synthesizing a business error; existing business error messages remain. An older task's exception cannot clear a newer task's wait.
+Demonstrates unified validation across multiple form controls with submit and reset. A function rule returns true to pass, or an error string / false for business validation failure.
 
 ```demo
 ../example/demos/en-US/example.vue
-```
-
-## Reading direction
-
-### Compact account form
-
-Form and FormItem accept start/center/end for content-align and start/end for label-align. Content defaults to start and labels to end: default LTR placement stays the same while RTL follows reading order. Item overrides and explicit label-column styles retain precedence. Direction changes preserve values, validation and disabled/readonly state.
-
-Inside a Form bound to `model`, use `compact` to switch the outer FormItem’s `layout` and `hide-label`. Keep the inner field mounted and give its input an accessible name that also works when the outer label is hidden.
-
-```demo
-../example/demos/en-US/compact-account.vue
 ```
 
 ## Form appearance and layout
 
 ### Layout switching and item overrides
 
-`edit-mode` describes editing behavior: `direct` always shows the control; `popup` opens the mobile editor. `readPretty` is an independent boolean. FormItem and fields inherit the mode when omitted.
+`edit-mode` describes editing behavior: `direct` always shows the control; `popup` opens the mobile editor. `readPretty` is an independent boolean. FormItem and fields inherit the mode when omitted. Horizontal FormItem uses zero Row gutter by default, preserving 16px item spacing (explicit `row-props.gutter` remains an override).
+
+Reading direction and alignment: `content-align` accepts `start`, `center`, and `end` (default `start`), and `label-align` accepts `start` and `end` (default `end`). Default LTR placement stays unchanged while RTL follows reading order; item overrides and explicit label-column styles retain precedence, and direction changes preserve values, validation, and disabled/readonly state.
 
 Combine `vertical`, `horizontal` and `inline` layouts with `direct / popup` editing and the independent `readPretty` boolean to compare label, control, value and wrapped-text alignment while retaining the same data. Notes can override the layout or inherit it. In `popup`, click a value to edit and confirm to save; `readPretty` uses `read-pretty` to display plain text.
 
@@ -57,6 +26,14 @@ Combine `vertical`, `horizontal` and `inline` layouts with `direct / popup` edit
 
 ```demo
 ../example/demos/en-US/layout-comparison.vue
+```
+
+### Compact account form
+
+Inside a Form bound to `model`, use `compact` to switch the outer FormItem’s `layout` and `hide-label`. Keep the inner field mounted and give its input an accessible name that also works when the outer label is hidden.
+
+```demo
+../example/demos/en-US/compact-account.vue
 ```
 
 ### Label and content decoration
@@ -217,7 +194,7 @@ Form supports direct / popup. Omission preserves field-specific defaults; explic
 
 ### Presentation status
 
-Explicit validate-status overrides automatic presentation without changing validation results. Only error shows errors; other statuses show help. Automatic validation goes validating → success/error; clearValidate restores the unvalidated state. A message-only setFields sets error; empty status/message clears it.
+Explicit validate-status overrides automatic presentation without changing validation results. Only danger shows errors; other statuses show help. Automatic validation goes validating → success/danger; clearValidate restores the unvalidated state. A message-only setFields sets danger; empty status/message clears it. Explicit `validate-status="success"` turns the border green, while automatic validation success keeps the default border and shows only the feedback icon when `feedback` is enabled; `validating` keeps the default border without triggering control loading.
 
 ```demo
 ../example/demos/en-US/presentation-status.vue
@@ -365,7 +342,7 @@ Use `FormItem.useFormItem` or `Form.useFormItem` for error state/validation trig
 
 Call `useFormErrorDescription()` in `setup` and bind `describe(existingIds)` to the interactive element's `aria-describedby`. Existing descriptions are preserved, and the FormItem error ID follows the visible error. Outside FormItem, only the existing descriptions are retained.
 
-The example uses a native button for Enter/Space and checkbox semantics. `mergedDisabled`/`mergedReadonly` inherit Form/FormItem state. Omitted booleans remain `undefined` to avoid overriding parents. After toggling, notify `eventHandlers.onChange` and forward focus events to Form.
+The example uses a native button for Enter/Space and checkbox semantics. `mergedDisabled`/`mergedReadonly`/`mergedStatus` inherit Form/FormItem state. Omitted booleans remain `undefined` to avoid overriding parents. Bind `aria-invalid` when `mergedStatus === 'danger'`. After toggling, notify `eventHandlers.onChange` and forward focus events to Form.
 
 ```demo
 ../example/demos/en-US/custom-control.vue
@@ -410,6 +387,27 @@ Initially in reading mode, name inherits Form's default dash, code uses FormItem
 ```demo
 ../example/demos/en-US/empty-text.vue
 ```
+
+## Accessibility and advanced notes
+
+<details>
+<summary>Expand accessibility labels and environment notes</summary>
+
+**Label association and accessibility**
+
+- Default single-control association: After mounting, the default label focuses the only text input, textarea, or select in the field content; read-only display clears that target.
+- Explicit `for` and `id`: Set `for` and the matching control `id` for server-rendered HTML, streamed HTML (allocate a stable ID in the parent and forward it to the native input, using distinct IDs for repeated rows), or targeting a specific control in a composite field. Explicit `aria-label` or `aria-labelledby` retains native precedence, and selection/date/time controls do not let `placeholder` override an associated label.
+- Error and help descriptions: When `validate-status="danger"` has no automatic validation error, visible `help` text or slot content is associated via `aria-describedby` while preserving supplied descriptions; automatic errors take precedence.
+- Multiple controls and groups: When a `FormItem` contains multiple independent controls (including a range field alongside an independent input), the visible label names the whole group—give each control its own accessible name. Date and time range fields associate the label with their range group and provide localized endpoint names. Single-value and range Sliders match `for` to `id` to label the thumb/numeric input or the group (use an `aria-label` array for range endpoints); the `tooltip` button is independently focusable and not merged into the field label. A single deferred Input targets the trigger while closed and the native input while editing.
+
+**Validation errors and special environments**
+
+- **Rule exceptions and state retention**: Unexpected throws or Promise rejections from a function rule still reject public `validate()`, which callers must handle. The current task releases validating without synthesizing a business error, existing business error messages remain, and an older task's exception cannot clear a newer task's wait.
+- **SSR async resolution order (Vue 3.2.47 vs 3.5.45)**: In SSR with Vue 3.2.47, if multiple asynchronous form items resolve in opposite orders on the server and client, updating one item can duplicate generated description IDs or associate it with another field's error (setting a stable Input `id` alone does not prevent this); the same scenario passes in Vue 3.5.45.
+- **Deferred Slider inside Shadow DOM**: Its slider and number input associate with the current form validation error or plain `help` text in an explicit error state even when the popup is teleported to `body`. To reference a `#help` slot or hints inside the shadow root, set `:popup-container="false"` or pass a container in that same root.
+- **Nested `no-style` with `read-pretty` and `KeepAlive`**: A nested `no-style` field in `read-pretty` mode hides its validation feedback, and `setFields` keeps its message out of the parent's error description so only editable siblings report errors. When `KeepAlive` deactivates a nested `no-style` field, the parent removes its error description and restores current errors (including updates via `setFields` while inactive) on reactivation.
+
+</details>
 
 ## API
 
@@ -528,7 +526,7 @@ The section API is documented in [Section](/en-US/components/section/).
 | `required` | Required (asterisk + auto required rule) | _boolean_ | `false` |
 | `hide-label` | Hide label | _boolean_ | `false` |
 | `feedback` | Show input validation feedback, including pending async validation | _boolean_ | `false` |
-| `validate-status` | Explicit feedback state; otherwise derived from validation | _'success' \| 'warning' \| 'error' \| 'validating'_ | `-` |
+| `validate-status` | Explicit feedback state; otherwise derived from validation | _'success' \| 'warning' \| 'danger' \| 'validating'_ | `-` |
 | `hide-asterisk` | Hide required asterisk | _boolean_ | `false` |
 | `asterisk-position` | Logical start/end position of the required asterisk within the field label, default start; not the form or popup position | _'start' \| 'end'_ | `'start'` |
 | `help` | Help text, displayed when no error exists | _string_ | `-` |

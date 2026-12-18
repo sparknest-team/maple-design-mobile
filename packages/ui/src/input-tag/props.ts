@@ -65,14 +65,6 @@ export const inputTagProps = {
     default: undefined,
   },
   /**
-   * @zh 是否为错误状态
-   * @en Whether it is an error state
-   */
-  error: {
-    type: Boolean,
-    default: undefined,
-  },
-  /**
    * @zh 是否为只读模式
    * @en Whether it is read-only mode
    */

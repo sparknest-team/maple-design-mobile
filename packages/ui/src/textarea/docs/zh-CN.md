@@ -140,7 +140,6 @@ size 支持 xs/sm/md/lg/xl 的 FieldDecorator 外壳密度；文本域高度/文
 | readonly | 是否只读 | `boolean` | `false` |
 | variant | `filled`、`outline` 或 `standard` | `string` | `outline` |
 | size | `xs`、`sm`、`md`、`lg` 或 `xl` | `ComponentSize`<br>`'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `md` |
-| error | 是否显示错误状态 | `boolean` | `false` |
 | status | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | undefined |
 | max-length | 有限非负长度或 `{ length, errorOnly? }`；0 不限；非法值提示并回退不限 | `number \| object` | `0` |
 | show-word-limit | 是否显示字数统计 | `boolean` | `false` |

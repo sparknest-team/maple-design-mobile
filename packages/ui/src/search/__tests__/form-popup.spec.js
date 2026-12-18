@@ -17,7 +17,7 @@ function formContext(onChange) {
       disabled: computed(() => false),
       readonly: computed(() => false),
       size: computed(() => undefined),
-      error: computed(() => false),
+      status: computed(() => undefined),
       errorMessage: computed(() => ''),
       hasOuterLabel: computed(() => false),
       validateWithTrigger: () => {},
@@ -46,7 +46,7 @@ describe('Search form and popup interaction', () => {
       props: {
         editMode: 'popup',
         recentSearches: ['x'],
-        error: true,
+        status: 'danger',
         name: 'query',
         autocomplete: 'off',
         'aria-describedby': 'query-help',

@@ -29,19 +29,16 @@
       "kind": "boolean"
     },
     {
-      "name": "error",
-      "description": "错误态，未设置时继承表单",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "kind": "boolean"
-    },
-    {
       "name": "variant",
       "description": "分组外观",
       "type": "radio | button",
       "defaultValue": "radio",
       "kind": "enum",
-      "options": ["radio", "capsule", "enclosed"],
+      "options": [
+        "radio",
+        "capsule",
+        "enclosed"
+      ],
       "initial": "radio"
     },
     {

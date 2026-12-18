@@ -21,7 +21,7 @@
         v-bind="{ ...inputOptions, ...inputAttrs }"
         :model-value="state.computedValue"
         :empty-value="settings.emptyValue"
-        :error="settings.error"
+        :status="state.mergedStatus"
         :placeholder="state.searchPlaceholder"
         :class="n('input')"
         :hint="false"

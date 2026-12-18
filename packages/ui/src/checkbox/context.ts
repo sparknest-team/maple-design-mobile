@@ -11,7 +11,6 @@ export interface CheckboxGroupContext {
   status?: SemanticStatus
   disabled: boolean
   readonly: boolean
-  error: boolean
   formErrorId?: string
   isMaxed: boolean
   name?: string

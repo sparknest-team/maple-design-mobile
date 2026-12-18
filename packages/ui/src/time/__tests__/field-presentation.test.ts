@@ -9,12 +9,12 @@ import Trigger from '../../trigger'
 import Time from '../Time.vue'
 
 describe('Maple temporal field presentation', () => {
-  it('inherits Form error and allows an explicit false override', async () => {
+  it('inherits Form status and allows an explicit default override', async () => {
     const wrapper = mount(Time, {
       global: {
         provide: {
           [FORM_ITEM_BIND_CONTROL_KEY as symbol]: {
-            error: computed(() => true),
+            status: computed(() => 'danger'),
             errorMessage: computed(() => ''),
             hasOuterLabel: computed(() => true),
             eventHandlers: computed(() => ({})),
@@ -22,13 +22,13 @@ describe('Maple temporal field presentation', () => {
         },
       },
     })
-    expect(wrapper.findComponent(PickerField).props('error')).toBe(true)
+    expect(wrapper.findComponent(PickerField).props('status')).toBe('danger')
     expect(wrapper.findComponent(PickerField).props('hint')).toBe(false)
-    await wrapper.setProps({ error: false })
-    expect(wrapper.findComponent(PickerField).props('error')).toBe(false)
+    await wrapper.setProps({ status: 'default' })
+    expect(wrapper.findComponent(PickerField).props('status')).toBe('default')
     wrapper.unmount()
-    const range = mount(TimeRange, { props: { error: true, separator: '' } })
-    expect(range.findComponent(PickerField).props('error')).toBe(true)
+    const range = mount(TimeRange, { props: { status: 'danger', separator: '' } })
+    expect(range.findComponent(PickerField).props('status')).toBe('danger')
     expect(range.findComponent(PickerField).props('separator')).toBe('')
     range.unmount()
   })

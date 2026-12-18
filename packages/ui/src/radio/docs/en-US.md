@@ -68,7 +68,7 @@ Radio groups inherit source dir. Horizontal keys follow visible direction in RTL
 
 A defined `model-value` is controlled: rejected updates do not change the selection. `default-value` initializes uncontrolled state only. Only Group emits `update:model-value → change(value, event?)` and notifies FormItem once; children do not duplicate these notifications.
 Native checked values, ARIA state and selection styles stay synchronized with the model. A rejected group selection restores both the previous and clicked inputs; label, Enter and Space activation each propose one update.
-Group inherits `disabled`, `readonly` and `error` from the form when omitted. An explicit `false` overrides the form; children cannot bypass a locked group.
+Group inherits `disabled`, `readonly` and `status` from the form when omitted. An explicit value (such as `false` or `'default'`) overrides the form; children cannot bypass a locked group.
 
 ```demo
 ../example/demos/en-US/group-state.vue
@@ -209,7 +209,6 @@ Once / Capture / Passive native listener modifiers stay on the input rather than
 | status | Semantic status color; inherits group when omitted | `SemanticStatus` | undefined |
 | disabled | Disabled state; inherits from the form/group when omitted | boolean | undefined |
 | readonly | Readonly state; inherits from the form/group when omitted | boolean | undefined |
-| error | Error state; inherits from the form/group when omitted | boolean | undefined |
 | edit-mode | Editing mode, inherited from FormItem and Form | `'direct' \| 'popup'` | `'direct'` |
 | read-pretty | Independent read presentation; explicit false overrides the parent | `boolean` | `false` |
 | clearable | Deferred editor clearing; does not change native deselection | `boolean` | `false` |
@@ -244,7 +243,6 @@ During an explicit options request both group roots announce aria-busy and emit 
 | block | Whether to stretch to the parent width; equal-width items in horizontal segmented variants | boolean | false |
 | disabled | Disabled state; inherits from the form/group when omitted | boolean | undefined |
 | readonly | Readonly state; inherits from the form/group when omitted | boolean | undefined |
-| error | Error state; inherits from the form/group when omitted | boolean | undefined |
 | field-names | Option field mapping | ChoiceFieldNames | undefined |
 | aria-label | Accessible group name | string | '' |
 | edit-mode | Editing mode, inherited from FormItem and Form | `'direct' \| 'popup'` | `'direct'` |

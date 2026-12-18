@@ -11,10 +11,9 @@
       :value="value"
       :variant="mergedVariant"
       :size="mergedSize"
-      :status="mergedStatus"
+      :status="decoratorStatus"
       :disabled="mergedDisabled"
       :readonly="mergedReadonly"
-      :error="mergedError"
       :focused="focused"
       :placeholder="placeholder"
       :hint="mergedHint"
@@ -43,7 +42,7 @@
         :placeholder="mergedHint ? undefined : placeholder"
         :aria-label="ariaLabel ?? nativeAttrs['aria-label']"
         :aria-describedby="describeError(nativeAttrs['aria-describedby'])"
-        :aria-invalid="mergedError ? true : nativeAttrs['aria-invalid']"
+        :aria-invalid="decoratorStatus === 'danger' ? true : nativeAttrs['aria-invalid']"
         :autofocus="autofocus"
         :enterkeyhint="enterkeyhint"
         @input="handleInput"
@@ -106,17 +105,8 @@ const nativeAttrs = computed(
   () => getNativeTextareaAttrs(splitAttrs.value.native) as TextareaHTMLAttributes & Record<string, unknown>,
 )
 const textareaId = computed(() => String(nativeAttrs.value.id ?? generatedId))
-const {
-  group,
-  mergedSize,
-  mergedStatus,
-  mergedDisabled,
-  mergedReadonly,
-  mergedError: formError,
-  feedback,
-  eventHandlers,
-  hasOuterLabel,
-} = useInputForm(props)
+const { group, mergedSize, mergedStatus, mergedDisabled, mergedReadonly, feedback, eventHandlers, hasOuterLabel } =
+  useInputForm(props)
 const mergedVariant = computed(() => props.variant ?? group?.variant.value ?? 'outline')
 const mergedHint = computed(
   () => !hasOuterLabel.value && (props.hint ?? group?.hint.value ?? fieldDecoratorProps.hint.default),
@@ -134,9 +124,8 @@ const { value, focused, maxLength, errorOnly, valueLength, updateValue, commitVa
     eventHandlers.value?.onChange?.(event)
   },
 )
-const mergedError = computed(
-  () => formError.value || Boolean(errorOnly.value && maxLength.value > 0 && valueLength.value > maxLength.value),
-)
+const overLimit = computed(() => Boolean(errorOnly.value && maxLength.value > 0 && valueLength.value > maxLength.value))
+const decoratorStatus = computed(() => (overLimit.value ? 'danger' : mergedStatus.value))
 const { mirrorStyle, autoSizeStyle } = useTextareaAutoSize(textareaRef, mirrorRef, value, () => resolvedAutoSize.value)
 const textareaStyle = computed<CSSProperties>(() => ({
   resize: resolvedAutoSize.value ? 'none' : props.resize ? 'vertical' : 'none',

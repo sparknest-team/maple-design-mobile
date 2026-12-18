@@ -119,7 +119,7 @@ test('form-item resetFields', async () => {
   expect(wrapper.vm.model.username).toBe('init')
   expect(wrapper.find('.mp-form-details__error-message').exists()).toBeFalsy()
 
-  form.setFields({ username: { value: 'server', status: 'error', message: '服务端错误' } })
+  form.setFields({ username: { value: 'server', status: 'danger', message: '服务端错误' } })
   await delay(10)
   expect(wrapper.vm.model.username).toBe('server')
   expect(wrapper.find('.mp-form-details__error-message').text()).toBe('服务端错误')

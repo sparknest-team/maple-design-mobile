@@ -24,7 +24,6 @@
       :status="mergedStatus"
       :disabled="mergedDisabled"
       :readonly="mergedReadonly || disableInput || commitPending"
-      :error="mergedError"
       :focused="focused"
       :hint="mergedHint"
       :placeholder="placeholder"
@@ -63,7 +62,7 @@
         :aria-valuemax="Number.isFinite(bounds.max) ? bounds.max : undefined"
         :aria-valuenow="number ?? undefined"
         :aria-valuetext="text || undefined"
-        :aria-invalid="mergedError ? true : nativeAttrs['aria-invalid']"
+        :aria-invalid="mergedStatus === 'danger' ? true : nativeAttrs['aria-invalid']"
         :aria-describedby="describeError(nativeAttrs['aria-describedby'])"
         :inputmode="nativeAttrs.inputmode ?? 'decimal'"
         @input="handleInput"
@@ -143,17 +142,8 @@ const emit = defineEmits<InputNumberEmits>()
 defineSlots<InputNumberSlots>()
 const { n, classes } = createNamespace('input-number')
 const { t } = useFieldLocale()
-const {
-  group,
-  mergedSize,
-  mergedStatus,
-  mergedDisabled,
-  mergedReadonly,
-  mergedError,
-  feedback,
-  eventHandlers,
-  hasOuterLabel,
-} = useInputForm(props)
+const { group, mergedSize, mergedStatus, mergedDisabled, mergedReadonly, feedback, eventHandlers, hasOuterLabel } =
+  useInputForm(props)
 const mergedVariant = computed(() => props.variant ?? group?.variant.value ?? 'outline')
 const mergedHint = computed(
   () => !hasOuterLabel.value && (props.hint ?? group?.hint.value ?? fieldDecoratorProps.hint.default),

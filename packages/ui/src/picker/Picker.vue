@@ -62,7 +62,7 @@
           :class="n('column')"
           role="listbox"
           :aria-describedby="describeError($attrs['aria-describedby'])"
-          :aria-invalid="mergedError ? true : ($attrs['aria-invalid'] as HTMLAttributes['aria-invalid'])"
+          :aria-invalid="mergedStatus === 'danger' ? true : ($attrs['aria-invalid'] as HTMLAttributes['aria-invalid'])"
           :tabindex="!disabled && c.column.some((option) => !isOptionDisabled(option)) ? 0 : -1"
           :aria-label="`${title ?? (pt ? pt : t)('pickerTitle')} ${columnIndex + 1}`"
           :aria-disabled="disabled || c.column.every(isOptionDisabled) || undefined"
@@ -206,7 +206,7 @@ export default defineComponent({
   },
   setup(props, { emit }) {
     const { describe: describeError } = useFormErrorDescription()
-    const { mergedError } = useFormItem()
+    const { mergedStatus } = useFormItem()
     const localOpen = ref(props.defaultOpen)
     const mergedOpen = computed(() => props.open ?? localOpen.value)
     const controlId = useId()
@@ -806,7 +806,7 @@ export default defineComponent({
 
     return {
       describeError,
-      mergedError,
+      mergedStatus,
       mergedOpen,
       controlId,
       handleColumnKeydown,

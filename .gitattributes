@@ -4,3 +4,6 @@ packages/cli/template/generators/base/patches/vuepress-bundler-vite-main-entry.p
 
 # Unified diff context for an empty source line is a single space.
 patches/ui-docs-authored-check.patch whitespace=-blank-at-eol
+
+# Generated LLM bundles preserve Markdown hard line breaks verbatim.
+packages/ui/public/llms*.txt whitespace=-blank-at-eol

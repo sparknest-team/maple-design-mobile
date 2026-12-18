@@ -241,13 +241,6 @@
       "description": "源码公开属性 / Public source prop",
       "kind": "json",
       "initial": "\"body\""
-    },
-    {
-      "name": "error",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "description": "错误状态；undefined 继承 Form，显式 false 覆盖。",
-      "kind": "boolean"
     }
   ],
   "methodNames": [],

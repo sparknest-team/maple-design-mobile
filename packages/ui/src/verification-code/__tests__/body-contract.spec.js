@@ -106,7 +106,7 @@ describe('verification code paired contract', () => {
   })
   test('Form state inherits and explicit false overrides', () => {
     const inherited = mount(
-      formHost({ disabled: true, readonly: true, error: true, size: 'xl' }, {}, () =>
+      formHost({ disabled: true, readonly: true, status: 'danger', size: 'xl' }, {}, () =>
         h(VerificationCode, { editMode: 'direct' }),
       ),
     )

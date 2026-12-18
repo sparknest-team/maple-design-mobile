@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import type { FormItemValidateStatus } from '@maple-design/ui-vue'
 
 const status = ref<FormItemValidateStatus>('warning')
-const statuses: FormItemValidateStatus[] = ['success', 'warning', 'error', 'validating']
+const statuses: FormItemValidateStatus[] = ['success', 'warning', 'danger', 'validating']
 </script>
 
 <template>
