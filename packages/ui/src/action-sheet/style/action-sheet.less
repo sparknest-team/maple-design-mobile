@@ -1,11 +1,13 @@
 .mp-action-sheet {
   padding: 10px 0;
   background: var(--mp-action-sheet-background);
+  box-shadow: var(--mp-action-sheet-box-shadow);
+  backdrop-filter: var(--mp-action-sheet-backdrop-filter);
   transition: background-color 0.25s;
 
   &__popup-radius {
     border-radius: var(--mp-action-sheet-border-radius);
-    border-top: var(--mp-action-sheet-border-top);
+    border-top: var(--mp-action-sheet-border-width) solid var(--mp-action-sheet-border-color);
   }
 
   &__header {

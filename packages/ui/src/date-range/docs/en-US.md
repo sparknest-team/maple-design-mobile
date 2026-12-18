@@ -526,11 +526,11 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-date-range-picker-column-label-color` | `var(--mp-color-text-3)` | `color` |
 | `--mp-date-range-picker-column-label-font-size` | `var(--mp-internal-temporal-panel-column-label-font-size)` | `font-size` |
 | `--mp-date-range-picker-column-label-height` | `var(--mp-internal-temporal-panel-column-label-height)` | `height` |
-| `--mp-date-range-picker-quick-time-width` | `var(--mp-internal-temporal-panel-quick-time-width)` | `flex`, `width` |
-| `--mp-date-range-picker-summary-active-background` | `var(--mp-internal-temporal-panel-summary-active-background)` | `background` |
+| `--mp-date-range-picker-quick-time-width` | `calc(var(--mp-internal-temporal-panel-quick-time-width) - 20px)` | `flex`, `width` |
+| `--mp-date-range-picker-summary-active-background` | `var(--mp-sys-color-state-selected)` | `background` |
 | `--mp-date-range-picker-summary-background` | `var(--mp-internal-temporal-panel-summary-background)` | `background` |
 | `--mp-date-range-picker-summary-touch-height` | `var(--mp-internal-temporal-panel-touch-height)` | `min-height` |
-| `--mp-date-range-picker-value-active-color` | `var(--mp-internal-temporal-panel-summary-active-color)` | `color` |
+| `--mp-date-range-picker-value-active-color` | `var(--mp-sys-color-content-brand)` | `background`, `color` |
 | `--mp-date-range-picker-value-date-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |
 | `--mp-date-range-picker-values-font-weight` | `500` | `font-weight` |
 | `--mp-date-range-title-font-size` | `var(--mp-picker-title-font-size, 16px)` | `font-size` |

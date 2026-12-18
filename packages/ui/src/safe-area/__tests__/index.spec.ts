@@ -13,7 +13,7 @@ afterEach(() => {
 
 describe('SafeArea native adapter', () => {
   it('replaces only its four properties, keeps 0 and does not erase theme variables', () => {
-    const theme = mount(ThemeProvider, { props: { theme: 'dark', styleVars: { '--mp-primary-6': '1, 2, 3' } } })
+    const theme = mount(ThemeProvider, { props: { theme: 'dark', styleVars: { '--mp-primary-6': '#010203' } } })
     SafeArea.setInsets({ top: 20, bottom: 34 })
     SafeArea.setInsets({ bottom: 0 })
     const style = document.documentElement.style

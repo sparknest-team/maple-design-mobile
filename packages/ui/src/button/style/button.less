@@ -1,7 +1,7 @@
 @import '../../style/standard-surface.less';
 
 .mp-button {
-  --mp-internal-button-border-width: 1px;
+  --mp-internal-button-border-width: var(--mp-button-border-width);
   position: relative;
   display: inline-flex;
   box-sizing: border-box;
@@ -11,6 +11,7 @@
   outline: none;
   border: 0;
   border-radius: var(--mp-button-border-radius);
+  box-shadow: var(--mp-button-box-shadow);
   user-select: none;
   cursor: pointer;
   font-family: inherit;
@@ -103,85 +104,154 @@
       border-color var(--mp-sys-motion-duration-standard);
   }
 
-  &--variant-text,
-  &--variant-outline {
-    background-color: transparent;
-  }
-  &--variant-outline {
-    border-color: currentColor;
-
-    &.mp-button--status-default,
-    &.mp-button--status-secondary,
-    &.mp-button--status-tertiary {
-      border-color: var(--mp-sys-color-border-default);
+  // ===== Orthogonal Axis 1: Status ONLY writes internal color registers =====
+  .status-register(
+    @status,
+    @solid-text,
+    @solid-layer,
+    @outline-border,
+    @std-bg,
+    @std-border,
+    @dis-fg,
+    @dis-solid-bg,
+    @dis-solid-fg,
+    @dis-std-bg,
+    @dis-std-border
+  ) {
+    &--status-@{status} {
+      --mp-internal-button-solid-bg: var(~'--mp-button-@{status}-color');
+      --mp-internal-button-solid-fg: var(~'--mp-button-@{solid-text}');
+      --mp-internal-button-solid-layer: var(~'--mp-button-@{solid-layer}');
+      --mp-internal-button-fg: var(~'--mp-button-@{status}-foreground-color');
+      --mp-internal-button-tonal-bg: var(~'--mp-button-@{status}-tonal-color');
+      --mp-internal-button-standard-fg: var(~'--mp-button-@{status}-standard-text-color');
+      --mp-internal-button-standard-bg: @std-bg;
+      --mp-internal-button-standard-border: @std-border;
+      --mp-internal-button-outline-border: @outline-border;
+      --mp-internal-button-disabled-fg: @dis-fg;
+      --mp-internal-button-disabled-solid-bg: @dis-solid-bg;
+      --mp-internal-button-disabled-solid-fg: @dis-solid-fg;
+      --mp-internal-button-disabled-standard-bg: @dis-std-bg;
+      --mp-internal-button-disabled-standard-border: @dis-std-border;
     }
   }
-  &--variant-standard {
-    border-color: var(--mp-sys-color-border-default);
+
+  .status-register(
+    default,
+    default-text-color,
+    default-state-layer-color,
+    var(--mp-button-outline-border-color),
+    color-mix(in srgb, var(--mp-sys-color-content-primary) 5%, var(--mp-sys-color-surface-default)),
+    var(--mp-sys-color-border-default),
+    var(--mp-button-disabled-text-color),
+    var(--mp-button-disabled-color),
+    var(--mp-button-disabled-text-color),
+    var(--mp-button-disabled-color),
+    var(--mp-sys-color-border-default)
+  );
+  .status-register(
+    secondary,
+    solid-text-color,
+    solid-state-layer-color,
+    var(--mp-button-outline-border-color),
+    color-mix(in srgb, var(--mp-sys-color-status-secondary) var(--mp-sys-recipe-standard-bg-mix), var(--mp-sys-color-surface-default)),
+    var(--mp-sys-color-border-default),
+    var(--mp-button-disabled-text-color),
+    var(--mp-button-disabled-color),
+    var(--mp-button-disabled-text-color),
+    var(--mp-button-disabled-color),
+    var(--mp-sys-color-border-default)
+  );
+  .status-register(
+    tertiary,
+    tertiary-text-color,
+    tertiary-state-layer-color,
+    var(--mp-button-outline-border-color),
+    color-mix(in srgb, var(--mp-sys-color-status-secondary) var(--mp-sys-recipe-standard-bg-mix), var(--mp-sys-color-surface-default)),
+    var(--mp-sys-color-border-default),
+    var(--mp-button-disabled-text-color),
+    var(--mp-button-disabled-color),
+    var(--mp-button-disabled-text-color),
+    var(--mp-button-disabled-color),
+    var(--mp-sys-color-border-default)
+  );
+  .status-register(
+    primary,
+    solid-text-color,
+    primary-state-layer-color,
+    currentColor,
+    color-mix(in srgb, var(--mp-sys-color-action-primary) var(--mp-sys-recipe-standard-bg-mix), var(--mp-sys-color-surface-default)),
+    color-mix(in srgb, var(--mp-sys-color-action-primary) var(--mp-sys-recipe-standard-border-mix), var(--mp-sys-color-surface-default)),
+    var(--mp-button-primary-disabled-color),
+    var(--mp-button-primary-disabled-color),
+    var(--mp-button-disabled-solid-text-color),
+    var(--mp-button-primary-tonal-color),
+    var(--mp-button-primary-disabled-color)
+  );
+  .semantic-status-register(@status) {
+    .status-register(
+      @status,
+      solid-text-color,
+      solid-state-layer-color,
+      currentColor,
+      color-mix(in srgb, var(~'--mp-sys-color-status-@{status}') var(--mp-sys-recipe-standard-bg-mix), var(--mp-sys-color-surface-default)),
+      color-mix(in srgb, var(~'--mp-sys-color-status-@{status}') var(--mp-sys-recipe-standard-border-mix), var(--mp-sys-color-surface-default)),
+      var(~'--mp-button-@{status}-disabled-color'),
+      var(~'--mp-button-@{status}-disabled-color'),
+      var(--mp-button-disabled-solid-text-color),
+      var(~'--mp-button-@{status}-tonal-color'),
+      var(~'--mp-button-@{status}-disabled-color')
+    );
   }
+  .semantic-status-register(info);
+  .semantic-status-register(success);
+  .semantic-status-register(warning);
+  .semantic-status-register(danger);
+
+  // ===== Orthogonal Axis 2: Variant ONLY consumes internal registers =====
+  --mp-internal-button-state-layer-color: var(--mp-button-state-layer-color);
+  --mp-internal-button-state-opacity-hover: var(--mp-button-state-opacity-hover);
+  --mp-internal-button-state-opacity-active: var(--mp-button-state-opacity-active);
+  isolation: isolate;
+
+  &--variant-default {
+    color: var(--mp-internal-button-solid-fg);
+    background-color: var(--mp-internal-button-solid-bg);
+    --mp-internal-button-state-layer-color: var(--mp-internal-button-solid-layer);
+  }
+  &--variant-standard {
+    color: var(--mp-internal-button-standard-fg);
+    background-color: var(--mp-internal-button-standard-bg);
+    border-color: var(--mp-internal-button-standard-border);
+    --mp-internal-button-state-layer-color: currentColor;
+  }
+  &--variant-tonal {
+    color: var(--mp-internal-button-fg);
+    background-color: var(--mp-internal-button-tonal-bg);
+  }
+  &--variant-outline {
+    color: var(--mp-internal-button-fg);
+    background-color: transparent;
+    border-color: var(--mp-internal-button-outline-border);
+    --mp-internal-button-state-layer-color: var(--mp-internal-button-tonal-bg);
+    --mp-internal-button-state-opacity-hover: var(--mp-button-plain-state-opacity-hover);
+    --mp-internal-button-state-opacity-active: var(--mp-button-plain-state-opacity-active);
+  }
+  &--variant-text {
+    color: var(--mp-internal-button-fg);
+    background-color: transparent;
+    box-shadow: none;
+    --mp-internal-button-state-layer-color: var(--mp-internal-button-tonal-bg);
+    --mp-internal-button-state-opacity-hover: var(--mp-button-plain-state-opacity-hover);
+    --mp-internal-button-state-opacity-active: var(--mp-button-plain-state-opacity-active);
+  }
+
   &--variant-outline > &__border,
   &--variant-standard > &__border,
   &--variant-outline > &__border-state,
   &--variant-standard > &__border-state {
     border-width: var(--mp-internal-button-border-width);
     border-color: inherit;
-  }
-  .palette(@status, @solid-text, @solid-layer) {
-    &--status-@{status} {
-      &.mp-button--variant-default {
-        color: var(~'--mp-button-@{solid-text}');
-        background-color: var(~'--mp-button-@{status}-color');
-        --mp-internal-button-state-layer-color: var(~'--mp-button-@{solid-layer}');
-      }
-      &.mp-button--variant-standard {
-        color: var(~'--mp-button-@{status}-standard-text-color');
-      }
-      &.mp-button--variant-text,
-      &.mp-button--variant-outline,
-      &.mp-button--variant-tonal {
-        color: var(~'--mp-button-@{status}-foreground-color');
-      }
-      &.mp-button--variant-tonal {
-        background-color: var(~'--mp-button-@{status}-tonal-color');
-      }
-      &.mp-button--variant-text,
-      &.mp-button--variant-outline {
-        --mp-internal-button-state-layer-color: var(~'--mp-button-@{status}-tonal-color');
-      }
-    }
-  }
-  .standard(@status, @palette) {
-    &--status-@{status}.mp-button--variant-standard:not(.mp-button--disabled) {
-      .standard-surface(@palette);
-      --mp-internal-button-state-layer-color: currentColor;
-    }
-  }
-  .standard(default, neutral);
-  .standard(primary, primary);
-  .standard(info, info);
-  .standard(success, success);
-  .standard(warning, warning);
-  .standard(danger, danger);
-  .standard(secondary, gray);
-  .standard(tertiary, gray);
-
-  .palette(default, default-text-color, default-state-layer-color);
-  .palette(primary, solid-text-color, primary-state-layer-color);
-  .palette(info, solid-text-color, solid-state-layer-color);
-  .palette(success, solid-text-color, solid-state-layer-color);
-  .palette(warning, solid-text-color, solid-state-layer-color);
-  .palette(danger, solid-text-color, solid-state-layer-color);
-  .palette(secondary, solid-text-color, solid-state-layer-color);
-  .palette(tertiary, tertiary-text-color, tertiary-state-layer-color);
-
-  --mp-internal-button-state-layer-color: var(--mp-button-state-layer-color);
-  --mp-internal-button-state-opacity-hover: var(--mp-button-state-opacity-hover);
-  --mp-internal-button-state-opacity-active: var(--mp-button-state-opacity-active);
-  isolation: isolate;
-  &--variant-text,
-  &--variant-outline {
-    --mp-internal-button-state-opacity-hover: var(--mp-button-plain-state-opacity-hover);
-    --mp-internal-button-state-opacity-active: var(--mp-button-plain-state-opacity-active);
   }
   > .mp-hover-overlay {
     z-index: -1;
@@ -205,45 +275,24 @@
     outline-offset: var(--mp-button-focus-ring-offset);
   }
   &&--disabled {
-    color: var(--mp-button-disabled-text-color);
-    background-color: var(--mp-button-disabled-color);
+    color: var(--mp-internal-button-disabled-fg);
     cursor: not-allowed;
     box-shadow: none !important;
+    &.mp-button--variant-default {
+      color: var(--mp-internal-button-disabled-solid-fg);
+      background-color: var(--mp-internal-button-disabled-solid-bg);
+    }
+    &.mp-button--variant-standard {
+      background-color: var(--mp-internal-button-disabled-standard-bg);
+      border-color: var(--mp-internal-button-disabled-standard-border);
+    }
+    &.mp-button--variant-tonal {
+      background-color: var(--mp-internal-button-tonal-bg);
+    }
     &.mp-button--variant-text,
     &.mp-button--variant-outline {
       background-color: transparent;
     }
-    .disabled-tonal(@status) {
-      &.mp-button--status-@{status}.mp-button--variant-tonal {
-        background-color: var(~'--mp-button-@{status}-tonal-color');
-      }
-    }
-    .disabled-tonal(default);
-    .disabled-tonal(primary);
-    .disabled-tonal(info);
-    .disabled-tonal(success);
-    .disabled-tonal(warning);
-    .disabled-tonal(danger);
-    .disabled-tonal(secondary);
-    .disabled-tonal(tertiary);
-    .semantic-disabled(@status) {
-      &.mp-button--status-@{status} {
-        color: var(~'--mp-button-@{status}-disabled-color');
-        &.mp-button--variant-default {
-          color: var(--mp-button-disabled-solid-text-color);
-          background-color: var(~'--mp-button-@{status}-disabled-color');
-        }
-        &.mp-button--variant-standard {
-          background-color: var(~'--mp-button-@{status}-tonal-color');
-          border-color: var(~'--mp-button-@{status}-disabled-color');
-        }
-      }
-    }
-    .semantic-disabled(primary);
-    .semantic-disabled(info);
-    .semantic-disabled(success);
-    .semantic-disabled(warning);
-    .semantic-disabled(danger);
   }
 
   &__loading {

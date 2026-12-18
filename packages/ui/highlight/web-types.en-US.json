@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/JetBrains/web-types/master/schema/web-types.json",
   "framework": "vue",
-  "version": "1.10.1",
+  "version": "1.11.0",
   "name": "Maple Design Mobile",
   "contributions": {
     "html": {
@@ -554,15 +554,6 @@
             {
               "name": "readonly",
               "description": "Readonly; focus/copy allowed, suggestions stay closed",
-              "default": "undefined",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "error",
-              "description": "Error state; inherits FormItem when unset",
               "default": "undefined",
               "value": {
                 "type": "`boolean`",
@@ -2191,15 +2182,6 @@
               }
             },
             {
-              "name": "error",
-              "description": "Error state; explicit values override inherited Form / Group state",
-              "default": "undefined",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "status",
               "description": "Semantic status color; inherits FormItem / Form when omitted and preserves default appearance",
               "default": "undefined",
@@ -2812,15 +2794,6 @@
             {
               "name": "readonly",
               "description": "Readonly state; inherits from the form/group when omitted",
-              "default": "undefined",
-              "value": {
-                "type": "boolean",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "error",
-              "description": "Error state; inherits from the form/group when omitted",
               "default": "undefined",
               "value": {
                 "type": "boolean",
@@ -3568,15 +3541,6 @@
               "default": "Inherited/family default",
               "value": {
                 "type": "`readonly unknown[]`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "error",
-              "description": "Field error presentation, inherited when unset",
-              "default": "Inherited, finally false",
-              "value": {
-                "type": "`boolean`",
                 "kind": "expression"
               }
             },
@@ -5443,15 +5407,6 @@
               }
             },
             {
-              "name": "error",
-              "description": "`boolean`",
-              "default": "",
-              "value": {
-                "type": "Consumer-supplied error state after merging Form / Group state",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "status",
               "description": "`SemanticStatus`",
               "default": "",
@@ -6635,15 +6590,6 @@
               }
             },
             {
-              "name": "error",
-              "description": "Show the error state",
-              "default": "false",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "status",
               "description": "Semantic status color; inherits FormItem / Form when omitted and preserves default appearance",
               "default": "undefined",
@@ -6963,15 +6909,6 @@
             {
               "name": "disabled",
               "description": "Whether disabled",
-              "default": "false",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "error",
-              "description": "Show the error state",
               "default": "false",
               "value": {
                 "type": "`boolean`",
@@ -7354,15 +7291,6 @@
             {
               "name": "disabled",
               "description": "Whether disabled",
-              "default": "-",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "error",
-              "description": "Whether it is an error state",
               "default": "-",
               "value": {
                 "type": "`boolean`",
@@ -8200,15 +8128,6 @@
               "default": "undefined",
               "value": {
                 "type": "`SemanticStatus`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "error",
-              "description": "Whether the field is in an error state; inherits FormItem when omitted",
-              "default": "false",
-              "value": {
-                "type": "boolean",
                 "kind": "expression"
               }
             },
@@ -9954,15 +9873,6 @@
               }
             },
             {
-              "name": "error",
-              "description": "boolean",
-              "default": "Whether the field is in an error state; inherits FormItem when omitted.",
-              "value": {
-                "type": "false",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "readonly",
               "description": "boolean",
               "default": "Inherited from the form when omitted; retains display reads and blocks editing.",
@@ -11350,15 +11260,6 @@
               }
             },
             {
-              "name": "error",
-              "description": "Error state; inherits from the form/group when omitted",
-              "default": "undefined",
-              "value": {
-                "type": "boolean",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "edit-mode",
               "description": "Editing mode, inherited from FormItem and Form",
               "default": "'direct'",
@@ -12304,15 +12205,6 @@
               }
             },
             {
-              "name": "error",
-              "description": "Error state; inherits FormItem",
-              "default": "undefined",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "status",
               "description": "Semantic status color; inherits FormItem / Form when omitted and preserves default appearance",
               "default": "undefined",
@@ -12645,15 +12537,6 @@
             {
               "name": "readonly",
               "description": "Read-only state; explicit values override inherited Form / Group state",
-              "default": "undefined",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "error",
-              "description": "Error state; explicit values override inherited Form / Group state",
               "default": "undefined",
               "value": {
                 "type": "`boolean`",
@@ -13373,15 +13256,6 @@
               "name": "readonly",
               "description": "boolean",
               "default": "Readonly retains focus and tooltips while blocking value changes.",
-              "value": {
-                "type": "undefined",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "error",
-              "description": "boolean",
-              "default": "Error appearance, inherited from the form when omitted.",
               "value": {
                 "type": "undefined",
                 "kind": "expression"
@@ -15806,15 +15680,6 @@
               }
             },
             {
-              "name": "error",
-              "description": "Show the error state",
-              "default": "false",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "status",
               "description": "Semantic status color; inherits FormItem / Form when omitted and preserves default appearance",
               "default": "undefined",
@@ -16240,15 +16105,6 @@
               }
             },
             {
-              "name": "error",
-              "description": "Field error presentation, inherited when unset",
-              "default": "Inherited, finally false",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "status",
               "description": "Semantic status color; inherits FormItem / Form when omitted and preserves default appearance",
               "default": "undefined",
@@ -16649,15 +16505,6 @@
               "default": "Inherited/family default",
               "value": {
                 "type": "`readonly unknown[]`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "error",
-              "description": "Field error presentation, inherited when unset",
-              "default": "Inherited, finally false",
-              "value": {
-                "type": "`boolean`",
                 "kind": "expression"
               }
             },
@@ -18140,15 +17987,6 @@
             {
               "name": "readonly",
               "description": "Read-only state; explicit values override inherited Form / Group state",
-              "default": "undefined",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "error",
-              "description": "Error state; explicit values override inherited Form / Group state",
               "default": "undefined",
               "value": {
                 "type": "`boolean`",

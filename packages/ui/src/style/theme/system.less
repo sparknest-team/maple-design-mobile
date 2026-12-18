@@ -1,12 +1,10 @@
 @import 'local-scope.less';
-// Stable semantic contract shared with Cedar. Component tokens should prefer
-// these roles over palette values or one-off literals.
+// Auto-generated from W3C DTCG 2025.10 Single Source of Truth (@sparknest/design-tokens).
+// Do not edit manually.
 :root {
   --mp-sys-font-family: initial;
-  // Dark hint surface is not the ordinary popup surface; scrim is not a surface.
   --mp-sys-color-surface-tooltip: #373739;
   --mp-sys-color-scrim: rgba(0, 0, 0, 0.6);
-  // Color roles
   --mp-sys-color-surface-page: var(--mp-color-bg-1);
   --mp-sys-color-surface-default: var(--mp-color-bg-2);
   --mp-sys-color-surface-raised: var(--mp-color-bg-3);
@@ -14,11 +12,6 @@
   --mp-sys-color-surface-muted: var(--mp-color-fill-1);
   --mp-sys-color-content-primary: var(--mp-color-text-1);
   --mp-sys-color-content-secondary: var(--mp-color-text-2);
-  --mp-sys-color-content-brand: var(--mp-sys-color-action-primary);
-  --mp-sys-color-content-info: var(--mp-sys-color-status-info);
-  --mp-sys-color-content-success: var(--mp-sys-color-status-success);
-  --mp-sys-color-content-warning: var(--mp-sys-color-status-warning);
-  --mp-sys-color-content-danger: var(--mp-sys-color-status-danger);
   --mp-sys-color-content-tertiary: var(--mp-color-text-3);
   --mp-sys-color-content-decorative: var(--mp-color-text-4);
   --mp-sys-color-content-disabled: var(--mp-color-text-disabled);
@@ -28,14 +21,45 @@
   --mp-sys-color-border-default: var(--mp-color-border-2);
   --mp-sys-color-border-strong: var(--mp-color-border-4);
   --mp-sys-color-action-primary: var(--mp-color-primary);
+  --mp-sys-color-accent: var(--mp-sys-color-action-primary);
+  --mp-sys-color-status-default: var(--mp-color-black);
+  --mp-sys-color-status-secondary: var(--mp-gray-7);
+  --mp-sys-color-status-tertiary: var(--mp-gray-6);
   --mp-sys-color-status-info: var(--mp-color-info);
   --mp-sys-color-status-success: var(--mp-color-success);
   --mp-sys-color-status-warning: var(--mp-color-warning);
   --mp-sys-color-status-danger: var(--mp-color-danger);
+  --mp-sys-color-content-brand: var(--mp-sys-color-action-primary);
+  --mp-sys-color-content-accent: var(--mp-sys-color-accent);
+  --mp-sys-color-content-info: var(--mp-sys-color-status-info);
+  --mp-sys-color-content-success: var(--mp-sys-color-status-success);
+  --mp-sys-color-content-warning: var(--mp-sys-color-status-warning);
+  --mp-sys-color-content-danger: var(--mp-sys-color-status-danger);
+  --mp-sys-color-content-on-action: var(--mp-sys-color-content-on-dark);
+  --mp-sys-color-content-on-accent: var(--mp-sys-color-content-on-dark);
+  --mp-sys-color-content-on-default: var(--mp-sys-color-content-on-dark);
+  --mp-sys-color-content-on-secondary: var(--mp-sys-color-content-on-dark);
+  --mp-sys-color-content-on-tertiary: var(--mp-sys-color-content-on-dark);
+  --mp-sys-color-content-on-info: var(--mp-sys-color-content-on-dark);
+  --mp-sys-color-content-on-success: var(--mp-sys-color-content-on-dark);
+  --mp-sys-color-content-on-warning: var(--mp-sys-color-content-on-dark);
+  --mp-sys-color-content-on-danger: var(--mp-sys-color-content-on-dark);
   --mp-sys-color-state-hover: var(--mp-color-fill-2);
-  --mp-sys-color-state-selected: var(--mp-color-primary-light-1);
-
-  // Spacing scale
+  --mp-sys-color-state-selected: color-mix(
+    in srgb,
+    var(--mp-sys-color-accent) 12%,
+    var(--mp-sys-color-surface-default)
+  );
+  --mp-sys-recipe-tonal-mix: 12%;
+  --mp-sys-recipe-tonal-neutral-default: 8%;
+  --mp-sys-recipe-tonal-neutral-secondary: 7%;
+  --mp-sys-recipe-tonal-neutral-tertiary: 5%;
+  --mp-sys-recipe-standard-bg-mix: 8%;
+  --mp-sys-recipe-standard-border-mix: 30%;
+  --mp-sys-state-opacity-hover: 0.08;
+  --mp-sys-state-opacity-active: 0.12;
+  --mp-sys-state-plain-opacity-hover: 0.5;
+  --mp-sys-state-plain-opacity-active: 1;
   --mp-sys-space-1: 2px;
   --mp-sys-space-2: 4px;
   --mp-sys-space-3: 6px;
@@ -44,14 +68,19 @@
   --mp-sys-space-6: 16px;
   --mp-sys-space-7: 20px;
   --mp-sys-space-8: 24px;
-
-  // Shape roles
   --mp-sys-radius-sm: 2px;
   --mp-sys-radius-md: 4px;
   --mp-sys-radius-lg: 8px;
   --mp-sys-radius-pill: 999px;
-
-  // Typography roles
+  --mp-sys-border-width: 1px;
+  --mp-sys-shadow-sm:
+    0 2px 1px -1px rgba(0, 0, 0, 0.14), 0 1px 1px 0 rgba(0, 0, 0, 0.1), 0 1px 3px 0 rgba(0, 0, 0, 0.08);
+  --mp-sys-shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.1), 0 2px 6px -2px rgba(0, 0, 0, 0.06);
+  --mp-sys-shadow-lg: 0 12px 28px -4px rgba(0, 0, 0, 0.14), 0 4px 12px -4px rgba(0, 0, 0, 0.08);
+  --mp-sys-backdrop-filter-popup: none;
+  --mp-sys-focus-ring-width: 2px;
+  --mp-sys-focus-ring-offset: 2px;
+  --mp-sys-focus-ring-color: color-mix(in srgb, var(--mp-sys-color-accent) 45%, transparent);
   --mp-sys-font-size-xs: 12px;
   --mp-sys-font-size-sm: 13px;
   --mp-sys-font-size-md: 14px;
@@ -60,25 +89,51 @@
   --mp-sys-font-weight-regular: 400;
   --mp-sys-font-weight-medium: 500;
   --mp-sys-font-weight-semibold: 600;
-
-  // Motion roles
   --mp-sys-motion-duration-fast: 120ms;
   --mp-sys-motion-duration-standard: 180ms;
   --mp-sys-motion-duration-slow: 240ms;
   --mp-sys-motion-easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
-
-  // Layer roles
   --mp-sys-layer-behind: -1;
   --mp-sys-layer-base: 0;
   --mp-sys-layer-raised: 1;
   --mp-sys-layer-popup: 2000;
   --mp-sys-layer-modal: 2000;
-
-  // Mobile control density
   --mp-sys-control-height-xs: 44px;
   --mp-sys-control-height-sm: 48px;
   --mp-sys-control-height-md: 52px;
   --mp-sys-control-height-lg: 56px;
   --mp-sys-control-height-xl: 60px;
   --mp-sys-control-touch-target: 44px;
+  --mp-sys-control-radius: var(--mp-sys-radius-md);
+  --mp-sys-control-border-width: var(--mp-sys-border-width);
+  --mp-sys-popup-radius: var(--mp-sys-radius-md);
+  --mp-sys-popup-border-color: var(--mp-sys-color-border-subtle);
+  --mp-sys-popup-border-width: var(--mp-sys-border-width);
+  --mp-sys-popup-shadow: var(--mp-sys-shadow-md);
+  --mp-sys-option-radius: var(--mp-sys-radius-sm);
+  --mp-sys-option-background-hover: var(--mp-sys-color-state-hover);
+  --mp-sys-option-background-selected: var(--mp-sys-color-state-selected);
+  --mp-sys-surface-card-radius: var(--mp-sys-radius-md);
+  --mp-sys-surface-card-border-color: var(--mp-sys-color-border-default);
+  --mp-sys-surface-card-border-width: var(--mp-sys-border-width);
+  --mp-sys-surface-card-shadow: none;
+}
+
+:root[maple-theme='dark'] {
+  --mp-sys-color-status-default: var(--mp-gray-9);
+  --mp-sys-color-status-secondary: var(--mp-gray-4);
+  --mp-sys-color-status-tertiary: var(--mp-gray-2);
+  --mp-sys-color-content-on-default: var(--mp-sys-color-content-on-bright);
+  --mp-sys-color-content-on-tertiary: var(--mp-sys-color-content-primary);
+  --mp-sys-color-state-selected: color-mix(
+    in srgb,
+    var(--mp-sys-color-accent) 20%,
+    var(--mp-sys-color-surface-default)
+  );
+  --mp-sys-recipe-tonal-mix: 18%;
+  --mp-sys-recipe-tonal-neutral-default: 12%;
+  --mp-sys-recipe-tonal-neutral-secondary: 8%;
+  --mp-sys-recipe-tonal-neutral-tertiary: 4%;
+  --mp-sys-recipe-standard-bg-mix: 14%;
+  --mp-sys-recipe-standard-border-mix: 38%;
 }

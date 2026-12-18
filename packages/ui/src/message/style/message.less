@@ -80,6 +80,7 @@
     font-size: var(--mp-message-font-size);
     border-radius: var(--mp-message-border-radius);
     box-shadow: var(--mp-message-box-shadow);
+    backdrop-filter: var(--mp-message-backdrop-filter);
   }
 
   &__icon {
@@ -137,280 +138,136 @@
   }
 }
 
-.mp-message--variant-text.mp-message__wrapper-default {
-  background-color: var(--mp-message-text-default-bg);
-  color: var(--mp-message-text-default-content-color);
-  border-color: var(--mp-message-text-default-border-color);
-}
-.mp-message--variant-text.mp-message__wrapper-default .mp-message__icon {
-  color: var(--mp-message-text-default-icon-color);
-}
-.mp-message--variant-text.mp-message__wrapper-default .mp-message__content {
-  color: var(--mp-message-text-default-content-color);
-}
-.mp-message--variant-text.mp-message__wrapper-default .mp-message__close {
-  color: var(--mp-message-text-default-close-color);
-}
-.mp-message--variant-text.mp-message__wrapper-primary {
-  background-color: var(--mp-message-text-primary-bg);
-  color: var(--mp-message-text-primary-content-color);
-  border-color: var(--mp-message-text-primary-border-color);
-}
-.mp-message--variant-text.mp-message__wrapper-primary .mp-message__icon {
-  color: var(--mp-message-text-primary-icon-color);
-}
-.mp-message--variant-text.mp-message__wrapper-primary .mp-message__content {
-  color: var(--mp-message-text-primary-content-color);
-}
-.mp-message--variant-text.mp-message__wrapper-primary .mp-message__close {
-  color: var(--mp-message-text-primary-close-color);
-}
-.mp-message--variant-text.mp-message__wrapper-info {
-  background-color: var(--mp-message-text-info-bg);
-  color: var(--mp-message-text-info-content-color);
-  border-color: var(--mp-message-text-info-border-color);
-}
-.mp-message--variant-text.mp-message__wrapper-info .mp-message__icon {
-  color: var(--mp-message-text-info-icon-color);
-}
-.mp-message--variant-text.mp-message__wrapper-info .mp-message__content {
-  color: var(--mp-message-text-info-content-color);
-}
-.mp-message--variant-text.mp-message__wrapper-info .mp-message__close {
-  color: var(--mp-message-text-info-close-color);
-}
-.mp-message--variant-text.mp-message__wrapper-success {
-  background-color: var(--mp-message-text-success-bg);
-  color: var(--mp-message-text-success-content-color);
-  border-color: var(--mp-message-text-success-border-color);
-}
-.mp-message--variant-text.mp-message__wrapper-success .mp-message__icon {
-  color: var(--mp-message-text-success-icon-color);
-}
-.mp-message--variant-text.mp-message__wrapper-success .mp-message__content {
-  color: var(--mp-message-text-success-content-color);
-}
-.mp-message--variant-text.mp-message__wrapper-success .mp-message__close {
-  color: var(--mp-message-text-success-close-color);
-}
-.mp-message--variant-text.mp-message__wrapper-warning {
-  background-color: var(--mp-message-text-warning-bg);
-  color: var(--mp-message-text-warning-content-color);
-  border-color: var(--mp-message-text-warning-border-color);
-}
-.mp-message--variant-text.mp-message__wrapper-warning .mp-message__icon {
-  color: var(--mp-message-text-warning-icon-color);
-}
-.mp-message--variant-text.mp-message__wrapper-warning .mp-message__content {
-  color: var(--mp-message-text-warning-content-color);
-}
-.mp-message--variant-text.mp-message__wrapper-warning .mp-message__close {
-  color: var(--mp-message-text-warning-close-color);
-}
-.mp-message--variant-text.mp-message__wrapper-danger {
-  background-color: var(--mp-message-text-danger-bg);
-  color: var(--mp-message-text-danger-content-color);
-  border-color: var(--mp-message-text-danger-border-color);
-}
-.mp-message--variant-text.mp-message__wrapper-danger .mp-message__icon {
-  color: var(--mp-message-text-danger-icon-color);
-}
-.mp-message--variant-text.mp-message__wrapper-danger .mp-message__content {
-  color: var(--mp-message-text-danger-content-color);
-}
-.mp-message--variant-text.mp-message__wrapper-danger .mp-message__close {
-  color: var(--mp-message-text-danger-close-color);
-}
-.mp-message--variant-tonal.mp-message__wrapper-default {
-  background-color: var(--mp-message-tonal-default-bg);
-  color: var(--mp-message-tonal-default-content-color);
-  border-color: var(--mp-message-tonal-default-border-color);
-}
-.mp-message--variant-tonal.mp-message__wrapper-default .mp-message__icon {
-  color: var(--mp-message-tonal-default-icon-color);
-}
-.mp-message--variant-tonal.mp-message__wrapper-default .mp-message__content {
-  color: var(--mp-message-tonal-default-content-color);
-}
-.mp-message--variant-tonal.mp-message__wrapper-default .mp-message__close {
-  color: var(--mp-message-tonal-default-close-color);
-}
-.mp-message--variant-tonal.mp-message__wrapper-primary {
-  background-color: var(--mp-message-tonal-primary-bg);
-  color: var(--mp-message-tonal-primary-content-color);
-  border-color: var(--mp-message-tonal-primary-border-color);
-}
-.mp-message--variant-tonal.mp-message__wrapper-primary .mp-message__icon {
-  color: var(--mp-message-tonal-primary-icon-color);
-}
-.mp-message--variant-tonal.mp-message__wrapper-primary .mp-message__content {
-  color: var(--mp-message-tonal-primary-content-color);
-}
-.mp-message--variant-tonal.mp-message__wrapper-primary .mp-message__close {
-  color: var(--mp-message-tonal-primary-close-color);
-}
-.mp-message--variant-tonal.mp-message__wrapper-info {
-  background-color: var(--mp-message-tonal-info-bg);
-  color: var(--mp-message-tonal-info-content-color);
-  border-color: var(--mp-message-tonal-info-border-color);
-}
-.mp-message--variant-tonal.mp-message__wrapper-info .mp-message__icon {
-  color: var(--mp-message-tonal-info-icon-color);
-}
-.mp-message--variant-tonal.mp-message__wrapper-info .mp-message__content {
-  color: var(--mp-message-tonal-info-content-color);
-}
-.mp-message--variant-tonal.mp-message__wrapper-info .mp-message__close {
-  color: var(--mp-message-tonal-info-close-color);
-}
-.mp-message--variant-tonal.mp-message__wrapper-success {
-  background-color: var(--mp-message-tonal-success-bg);
-  color: var(--mp-message-tonal-success-content-color);
-  border-color: var(--mp-message-tonal-success-border-color);
-}
-.mp-message--variant-tonal.mp-message__wrapper-success .mp-message__icon {
-  color: var(--mp-message-tonal-success-icon-color);
-}
-.mp-message--variant-tonal.mp-message__wrapper-success .mp-message__content {
-  color: var(--mp-message-tonal-success-content-color);
-}
-.mp-message--variant-tonal.mp-message__wrapper-success .mp-message__close {
-  color: var(--mp-message-tonal-success-close-color);
-}
-.mp-message--variant-tonal.mp-message__wrapper-warning {
-  background-color: var(--mp-message-tonal-warning-bg);
-  color: var(--mp-message-tonal-warning-content-color);
-  border-color: var(--mp-message-tonal-warning-border-color);
-}
-.mp-message--variant-tonal.mp-message__wrapper-warning .mp-message__icon {
-  color: var(--mp-message-tonal-warning-icon-color);
-}
-.mp-message--variant-tonal.mp-message__wrapper-warning .mp-message__content {
-  color: var(--mp-message-tonal-warning-content-color);
-}
-.mp-message--variant-tonal.mp-message__wrapper-warning .mp-message__close {
-  color: var(--mp-message-tonal-warning-close-color);
-}
-.mp-message--variant-tonal.mp-message__wrapper-danger {
-  background-color: var(--mp-message-tonal-danger-bg);
-  color: var(--mp-message-tonal-danger-content-color);
-  border-color: var(--mp-message-tonal-danger-border-color);
-}
-.mp-message--variant-tonal.mp-message__wrapper-danger .mp-message__icon {
-  color: var(--mp-message-tonal-danger-icon-color);
-}
-.mp-message--variant-tonal.mp-message__wrapper-danger .mp-message__content {
-  color: var(--mp-message-tonal-danger-content-color);
-}
-.mp-message--variant-tonal.mp-message__wrapper-danger .mp-message__close {
-  color: var(--mp-message-tonal-danger-close-color);
-}
-.mp-message--variant-default.mp-message__wrapper-default {
-  background-color: var(--mp-message-default-default-bg);
-  color: var(--mp-message-default-default-content-color);
-  border-color: var(--mp-message-default-default-border-color);
-}
-.mp-message--variant-default.mp-message__wrapper-default .mp-message__icon {
-  color: var(--mp-message-default-default-icon-color);
-}
-.mp-message--variant-default.mp-message__wrapper-default .mp-message__content {
-  color: var(--mp-message-default-default-content-color);
-}
-.mp-message--variant-default.mp-message__wrapper-default .mp-message__close {
-  color: var(--mp-message-default-default-close-color);
-}
-.mp-message--variant-default.mp-message__wrapper-primary {
-  background-color: var(--mp-message-default-primary-bg);
-  color: var(--mp-message-default-primary-content-color);
-  border-color: var(--mp-message-default-primary-border-color);
-}
-.mp-message--variant-default.mp-message__wrapper-primary .mp-message__icon {
-  color: var(--mp-message-default-primary-icon-color);
-}
-.mp-message--variant-default.mp-message__wrapper-primary .mp-message__content {
-  color: var(--mp-message-default-primary-content-color);
-}
-.mp-message--variant-default.mp-message__wrapper-primary .mp-message__close {
-  color: var(--mp-message-default-primary-close-color);
-}
-.mp-message--variant-default.mp-message__wrapper-info {
-  background-color: var(--mp-message-default-info-bg);
-  color: var(--mp-message-default-info-content-color);
-  border-color: var(--mp-message-default-info-border-color);
-}
-.mp-message--variant-default.mp-message__wrapper-info .mp-message__icon {
-  color: var(--mp-message-default-info-icon-color);
-}
-.mp-message--variant-default.mp-message__wrapper-info .mp-message__content {
-  color: var(--mp-message-default-info-content-color);
-}
-.mp-message--variant-default.mp-message__wrapper-info .mp-message__close {
-  color: var(--mp-message-default-info-close-color);
-}
-.mp-message--variant-default.mp-message__wrapper-success {
-  background-color: var(--mp-message-default-success-bg);
-  color: var(--mp-message-default-success-content-color);
-  border-color: var(--mp-message-default-success-border-color);
-}
-.mp-message--variant-default.mp-message__wrapper-success .mp-message__icon {
-  color: var(--mp-message-default-success-icon-color);
-}
-.mp-message--variant-default.mp-message__wrapper-success .mp-message__content {
-  color: var(--mp-message-default-success-content-color);
-}
-.mp-message--variant-default.mp-message__wrapper-success .mp-message__close {
-  color: var(--mp-message-default-success-close-color);
-}
-.mp-message--variant-default.mp-message__wrapper-warning {
-  background-color: var(--mp-message-default-warning-bg);
-  color: var(--mp-message-default-warning-content-color);
-  border-color: var(--mp-message-default-warning-border-color);
-}
-.mp-message--variant-default.mp-message__wrapper-warning .mp-message__icon {
-  color: var(--mp-message-default-warning-icon-color);
-}
-.mp-message--variant-default.mp-message__wrapper-warning .mp-message__content {
-  color: var(--mp-message-default-warning-content-color);
-}
-.mp-message--variant-default.mp-message__wrapper-warning .mp-message__close {
-  color: var(--mp-message-default-warning-close-color);
-}
-.mp-message--variant-default.mp-message__wrapper-danger {
-  background-color: var(--mp-message-default-danger-bg);
-  color: var(--mp-message-default-danger-content-color);
-  border-color: var(--mp-message-default-danger-border-color);
-}
-.mp-message--variant-default.mp-message__wrapper-danger .mp-message__icon {
-  color: var(--mp-message-default-danger-icon-color);
-}
-.mp-message--variant-default.mp-message__wrapper-danger .mp-message__content {
-  color: var(--mp-message-default-danger-content-color);
-}
-.mp-message--variant-default.mp-message__wrapper-danger .mp-message__close {
-  color: var(--mp-message-default-danger-close-color);
+// === Axis 1: Status Registers (write internal registers only) ===
+.message-standard-palette(@palette) when (@palette = neutral) {
+  --mp-internal-message-standard-bg: color-mix(
+    in srgb,
+    var(--mp-sys-color-content-primary) 5%,
+    var(--mp-sys-color-surface-default)
+  );
+  --mp-internal-message-standard-border: var(--mp-sys-color-border-default);
+}
+.message-standard-palette(@palette) when (@palette = primary) {
+  --mp-internal-message-standard-bg: color-mix(
+    in srgb,
+    var(--mp-sys-color-action-primary) var(--mp-sys-recipe-standard-bg-mix),
+    var(--mp-sys-color-surface-default)
+  );
+  --mp-internal-message-standard-border: color-mix(
+    in srgb,
+    var(--mp-sys-color-action-primary) var(--mp-sys-recipe-standard-border-mix),
+    var(--mp-sys-color-surface-default)
+  );
+}
+.message-standard-palette(@palette)
+  when (@palette = info), (@palette = success), (@palette = warning), (@palette = danger) {
+  --mp-internal-message-standard-bg: color-mix(
+    in srgb,
+    var(~'--mp-sys-color-status-@{palette}') var(--mp-sys-recipe-standard-bg-mix),
+    var(--mp-sys-color-surface-default)
+  );
+  --mp-internal-message-standard-border: color-mix(
+    in srgb,
+    var(~'--mp-sys-color-status-@{palette}') var(--mp-sys-recipe-standard-border-mix),
+    var(--mp-sys-color-surface-default)
+  );
 }
 
-.message-bordered(@status, @palette, @accent) {
-  .mp-message--variant-standard.mp-message__wrapper-@{status} {
-    border: 1px solid;
-    .standard-surface(@palette);
-    color: var(--mp-sys-color-content-primary);
-  }
-  .mp-message--variant-outline.mp-message__wrapper-@{status} {
-    border: 1px solid @accent;
-    background-color: var(--mp-sys-color-surface-overlay);
-    color: @accent;
-  }
-  .mp-message--variant-standard.mp-message__wrapper-@{status} .mp-message__icon {
-    color: @accent;
+.message-status-register(@status, @palette, @accent) {
+  .mp-message--status-@{status},
+  .mp-message__wrapper-@{status} {
+    --mp-internal-message-default-bg: var(~'--mp-message-default-@{status}-bg');
+    --mp-internal-message-default-fg: var(~'--mp-message-default-@{status}-content-color');
+    --mp-internal-message-default-border: var(~'--mp-message-default-@{status}-border-color');
+    --mp-internal-message-default-icon: var(~'--mp-message-default-@{status}-icon-color');
+    --mp-internal-message-default-close: var(~'--mp-message-default-@{status}-close-color');
+    --mp-internal-message-tonal-bg: var(~'--mp-message-tonal-@{status}-bg');
+    --mp-internal-message-tonal-fg: var(~'--mp-message-tonal-@{status}-content-color');
+    --mp-internal-message-tonal-border: var(~'--mp-message-tonal-@{status}-border-color');
+    --mp-internal-message-tonal-icon: var(~'--mp-message-tonal-@{status}-icon-color');
+    --mp-internal-message-tonal-close: var(~'--mp-message-tonal-@{status}-close-color');
+    --mp-internal-message-text-bg: var(~'--mp-message-text-@{status}-bg');
+    --mp-internal-message-text-fg: var(~'--mp-message-text-@{status}-content-color');
+    --mp-internal-message-text-border: var(~'--mp-message-text-@{status}-border-color');
+    --mp-internal-message-text-icon: var(~'--mp-message-text-@{status}-icon-color');
+    --mp-internal-message-text-close: var(~'--mp-message-text-@{status}-close-color');
+    --mp-internal-message-accent: @accent;
+    .message-standard-palette(@palette);
   }
 }
-.message-bordered(default, neutral, var(--mp-sys-color-content-primary));
-.message-bordered(primary, primary, var(--mp-sys-color-action-primary));
-.message-bordered(info, info, var(--mp-sys-color-content-info));
-.message-bordered(success, success, var(--mp-sys-color-status-success));
-.message-bordered(warning, warning, var(--mp-sys-color-status-warning));
-.message-bordered(danger, danger, var(--mp-sys-color-status-danger));
+
+.message-status-register(default, neutral, var(--mp-sys-color-content-primary));
+.message-status-register(primary, primary, var(--mp-sys-color-action-primary));
+.message-status-register(info, info, var(--mp-sys-color-content-info));
+.message-status-register(success, success, var(--mp-sys-color-status-success));
+.message-status-register(warning, warning, var(--mp-sys-color-status-warning));
+.message-status-register(danger, danger, var(--mp-sys-color-status-danger));
+
+// === Axis 2: Variant Renderers (consume internal registers only) ===
+.mp-message--variant-default {
+  background-color: var(--mp-internal-message-default-bg);
+  color: var(--mp-internal-message-default-fg);
+  border-color: var(--mp-internal-message-default-border);
+
+  .mp-message__icon {
+    color: var(--mp-internal-message-default-icon);
+  }
+  .mp-message__content {
+    color: var(--mp-internal-message-default-fg);
+  }
+  .mp-message__close {
+    color: var(--mp-internal-message-default-close);
+  }
+}
+
+.mp-message--variant-tonal {
+  background-color: var(--mp-internal-message-tonal-bg);
+  color: var(--mp-internal-message-tonal-fg);
+  border-color: var(--mp-internal-message-tonal-border);
+
+  .mp-message__icon {
+    color: var(--mp-internal-message-tonal-icon);
+  }
+  .mp-message__content {
+    color: var(--mp-internal-message-tonal-fg);
+  }
+  .mp-message__close {
+    color: var(--mp-internal-message-tonal-close);
+  }
+}
+
+.mp-message--variant-text {
+  background-color: var(--mp-internal-message-text-bg);
+  color: var(--mp-internal-message-text-fg);
+  border-color: var(--mp-internal-message-text-border);
+
+  .mp-message__icon {
+    color: var(--mp-internal-message-text-icon);
+  }
+  .mp-message__content {
+    color: var(--mp-internal-message-text-fg);
+  }
+  .mp-message__close {
+    color: var(--mp-internal-message-text-close);
+  }
+}
+
+.mp-message--variant-standard {
+  border: 1px solid;
+  background-color: var(--mp-internal-message-standard-bg);
+  border-color: var(--mp-internal-message-standard-border);
+  color: var(--mp-sys-color-content-primary);
+
+  .mp-message__icon {
+    color: var(--mp-internal-message-accent);
+  }
+}
+
+.mp-message--variant-outline {
+  border: 1px solid var(--mp-internal-message-accent);
+  background-color: var(--mp-sys-color-surface-overlay);
+  color: var(--mp-internal-message-accent);
+}
 
 .mp-message-spinner {
   animation: mp-message-spin var(--mp-icon-spin-duration, 1s) linear infinite;

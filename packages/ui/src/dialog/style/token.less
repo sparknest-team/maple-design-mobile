@@ -1,51 +1,54 @@
 @import '../../style/theme/local-scope.less';
+// Auto-generated from W3C DTCG 2025.10 Single Source of Truth.
 :root {
-  --mp-dialog-divider-color: var(--mp-sys-color-border-default);
-  --mp-dialog-divider-width: 1px;
-  --mp-dialog-background: var(--mp-sys-color-surface-raised);
-  --mp-dialog-overlay-background: var(--mp-sys-color-scrim);
-  --mp-dialog-border-color: transparent;
-  --mp-dialog-border-width: 0;
-  --mp-dialog-border-radius: 3px;
-  --mp-dialog-width: 280px;
-  --mp-dialog-margin-top: 0;
-  --mp-dialog-max-height: 90vh;
-  --mp-dialog-title-text-color: var(--mp-sys-color-content-primary);
-  --mp-dialog-title-font-size: var(--mp-sys-font-size-lg);
-  --mp-dialog-title-font-weight: var(--mp-sys-font-weight-regular);
-  --mp-dialog-title-padding: 20px 20px 0;
-  --mp-dialog-title-min-height: 0;
-  --mp-dialog-title-justify: space-between;
-  --mp-dialog-content-text-color: var(--mp-sys-color-content-primary);
-  --mp-dialog-content-font-size: var(--mp-sys-font-size-md);
-  --mp-dialog-content-line-height: 24px;
-  --mp-dialog-content-padding: 12px 20px;
-  --mp-dialog-actions-padding: 0 12px 12px;
   --mp-dialog-actions-button-gap: var(--mp-sys-space-3);
-  --mp-dialog-close-button-size: 40px;
+  --mp-dialog-actions-padding: 0 12px 12px;
+  --mp-dialog-animation-duration: var(--mp-sys-motion-duration-slow);
+  --mp-dialog-animation-easing: var(--mp-sys-motion-easing-standard);
+  --mp-dialog-background: var(--mp-sys-color-surface-raised);
+  --mp-dialog-border-color: var(--mp-sys-popup-border-color);
+  --mp-dialog-border-radius: var(--mp-sys-popup-radius);
+  --mp-dialog-border-width: var(--mp-sys-popup-border-width);
   --mp-dialog-close-button-color: var(--mp-sys-color-content-secondary);
   --mp-dialog-close-button-font-size: 20px;
   --mp-dialog-close-button-inset-inline-end: 0;
-  --mp-dialog-status-icon-size: 18px;
+  --mp-dialog-close-button-size: 40px;
+  --mp-dialog-content-font-size: var(--mp-sys-font-size-md);
+  --mp-dialog-content-line-height: 24px;
+  --mp-dialog-content-padding: 12px 20px;
+  --mp-dialog-content-text-color: var(--mp-sys-color-content-primary);
+  --mp-dialog-divider-color: var(--mp-sys-color-border-default);
+  --mp-dialog-divider-width: 1px;
+  --mp-dialog-fullscreen-height: 100vh;
+  --mp-dialog-fullscreen-width: 100vw;
+  --mp-dialog-margin-top: 0;
+  --mp-dialog-max-height: 90vh;
+  --mp-dialog-overlay-background: var(--mp-sys-color-scrim);
+  --mp-dialog-simple-actions-gap: 0;
+  --mp-dialog-simple-border-radius: var(--mp-sys-popup-radius);
+  --mp-dialog-simple-content-gap: 0;
+  --mp-dialog-simple-padding: 20px;
+  --mp-dialog-simple-width: 280px;
+  --mp-dialog-status-danger-color: var(--mp-sys-color-content-danger);
   --mp-dialog-status-icon-gap: var(--mp-sys-space-3);
+  --mp-dialog-status-icon-size: 18px;
   --mp-dialog-status-info-color: var(--mp-sys-color-content-info);
   --mp-dialog-status-success-color: var(--mp-sys-color-content-success);
   --mp-dialog-status-warning-color: var(--mp-sys-color-content-warning);
-  --mp-dialog-status-danger-color: var(--mp-sys-color-content-danger);
-  --mp-dialog-simple-width: 280px;
-  --mp-dialog-simple-border-radius: var(--mp-sys-radius-lg);
-  --mp-dialog-simple-padding: 20px;
-  --mp-dialog-simple-content-gap: 0;
-  --mp-dialog-simple-actions-gap: 0;
-  --mp-dialog-fullscreen-width: 100vw;
-  --mp-dialog-fullscreen-height: 100vh;
-  --mp-dialog-animation-duration: var(--mp-sys-motion-duration-slow);
-  --mp-dialog-animation-easing: var(--mp-sys-motion-easing-standard);
+  --mp-dialog-title-font-size: var(--mp-sys-font-size-lg);
+  --mp-dialog-title-font-weight: var(--mp-sys-font-weight-regular);
+  --mp-dialog-title-justify: space-between;
+  --mp-dialog-title-min-height: 0;
+  --mp-dialog-title-padding: 20px 20px 0;
+  --mp-dialog-title-text-color: var(--mp-sys-color-content-primary);
+  --mp-dialog-width: 280px;
+  --mp-dialog-box-shadow: var(--mp-sys-shadow-lg);
+  --mp-dialog-backdrop-filter: var(--mp-sys-backdrop-filter-popup);
 }
 
 @supports (height: 100dvh) {
   :root {
-    --mp-dialog-max-height: 90dvh;
+    --mp-dialog-max-height: 80dvh;
     --mp-dialog-fullscreen-height: 100dvh;
   }
 }

@@ -173,100 +173,100 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
 | `--mp-tag-bg-not-checked-hover` | `var(--mp-sys-color-state-hover)` | `background-color` |
-| `--mp-tag-blue-bg` | `rgb(var(--mp-blue-1))`<br>`rgba(var(--mp-blue-6), 0.2)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-tag-blue-bg-hover` | `rgb(var(--mp-blue-2))`<br>`rgba(var(--mp-blue-6), 0.35)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-tag-blue-border-color` | `transparent` | `border` |
+| `--mp-tag-blue-bg` | `var(--mp-blue-1)` | `background-color` |
+| `--mp-tag-blue-bg-hover` | `var(--mp-blue-2)` | `background-color` |
+| `--mp-tag-blue-border-color` | `transparent` | `border-color` |
 | `--mp-tag-blue-border-color-hover` | `transparent` | `border-color` |
-| `--mp-tag-blue-icon-color` | `rgb(var(--mp-blue-6))` | `color` |
-| `--mp-tag-blue-text-color` | `rgb(var(--mp-blue-6))` | `background-color`, `border-color`, `color` |
-| `--mp-tag-border-radius` | `var(--mp-sys-radius-md)` | `border-radius` |
+| `--mp-tag-blue-icon-color` | `var(--mp-blue-6)` | `color` |
+| `--mp-tag-blue-text-color` | `var(--mp-blue-6)` | `background-color`, `border`, `border-color`, `color` |
+| `--mp-tag-border-radius` | `var(--mp-sys-radius-sm)` | `border-radius` |
 | `--mp-tag-border-type` | `solid` | `border` |
-| `--mp-tag-border-width` | `1px` | `border`, `line-height` |
-| `--mp-tag-brand-bg` | `rgb(var(--mp-brand-1))`<br>`rgba(var(--mp-brand-6), 0.2)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-tag-brand-bg-hover` | `rgb(var(--mp-brand-2))`<br>`rgba(var(--mp-brand-6), 0.35)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-tag-brand-border-color` | `transparent` | `border` |
+| `--mp-tag-border-width` | `var(--mp-sys-border-width)` | `border`, `line-height` |
+| `--mp-tag-brand-bg` | `var(--mp-brand-1)` | `background-color` |
+| `--mp-tag-brand-bg-hover` | `var(--mp-brand-2)` | `background-color` |
+| `--mp-tag-brand-border-color` | `transparent` | `border-color` |
 | `--mp-tag-brand-border-color-hover` | `transparent` | `border-color` |
-| `--mp-tag-brand-icon-color` | `rgb(var(--mp-brand-6))` | `color` |
-| `--mp-tag-brand-text-color` | `rgb(var(--mp-brand-6))` | `background-color`, `border-color`, `color` |
+| `--mp-tag-brand-icon-color` | `var(--mp-brand-6)` | `color` |
+| `--mp-tag-brand-text-color` | `var(--mp-brand-6)` | `background-color`, `border`, `border-color`, `color` |
 | `--mp-tag-close-font-size` | `var(--mp-tag-size-md-font-size)` | `font-size` |
-| `--mp-tag-close-margin-left` | `var(--mp-sys-space-3)` | `margin-left`, `margin-right` |
+| `--mp-tag-close-margin-left` | `var(--mp-sys-space-3)` | `margin-inline-start` |
 | `--mp-tag-custom-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
-| `--mp-tag-cyan-bg` | `rgb(var(--mp-cyan-1))`<br>`rgba(var(--mp-cyan-6), 0.2)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-tag-cyan-bg-hover` | `rgb(var(--mp-cyan-2))`<br>`rgba(var(--mp-cyan-6), 0.35)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-tag-cyan-border-color` | `transparent` | `border` |
+| `--mp-tag-cyan-bg` | `var(--mp-cyan-1)` | `background-color` |
+| `--mp-tag-cyan-bg-hover` | `var(--mp-cyan-2)` | `background-color` |
+| `--mp-tag-cyan-border-color` | `transparent` | `border-color` |
 | `--mp-tag-cyan-border-color-hover` | `transparent` | `border-color` |
-| `--mp-tag-cyan-icon-color` | `rgb(var(--mp-cyan-6))` | `color` |
-| `--mp-tag-cyan-text-color` | `rgb(var(--mp-cyan-6))` | `background-color`, `border-color`, `color` |
-| `--mp-tag-default-bg` | `color-mix(in srgb, var(--mp-sys-color-content-primary) 8%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 12%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-tag-cyan-icon-color` | `var(--mp-cyan-6)` | `color` |
+| `--mp-tag-cyan-text-color` | `var(--mp-cyan-6)` | `background-color`, `border`, `border-color`, `color` |
+| `--mp-tag-default-bg` | `color-mix(in srgb, var(--mp-sys-color-content-primary) var(--mp-sys-recipe-tonal-neutral-default), transparent)` | `background-color` |
 | `--mp-tag-default-bg-hover` | `var(--mp-color-fill-3)` | `background-color` |
 | `--mp-tag-default-border-color` | `transparent` | `border-color` |
 | `--mp-tag-default-border-color-hover` | `transparent` | `border-color` |
 | `--mp-tag-default-icon-color` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-tag-default-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-tag-fade-duration` | `var(--mp-sys-motion-duration-fast)` | `transition` |
-| `--mp-tag-gold-bg` | `rgb(var(--mp-gold-1))`<br>`rgba(var(--mp-gold-6), 0.2)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-tag-gold-bg-hover` | `rgb(var(--mp-gold-2))`<br>`rgba(var(--mp-gold-6), 0.35)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-tag-gold-border-color` | `transparent` | `border` |
+| `--mp-tag-gold-bg` | `var(--mp-gold-1)` | `background-color` |
+| `--mp-tag-gold-bg-hover` | `var(--mp-gold-2)` | `background-color` |
+| `--mp-tag-gold-border-color` | `transparent` | `border-color` |
 | `--mp-tag-gold-border-color-hover` | `transparent` | `border-color` |
-| `--mp-tag-gold-icon-color` | `rgb(var(--mp-gold-6))` | `color` |
-| `--mp-tag-gold-text-color` | `rgb(var(--mp-gold-6))` | `background-color`, `border-color`, `color` |
-| `--mp-tag-gray-bg` | `rgb(var(--mp-gray-2))`<br>`rgba(var(--mp-gray-6), 0.2)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-tag-gray-bg-hover` | `rgb(var(--mp-gray-3))`<br>`rgba(var(--mp-gray-6), 0.35)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-tag-gray-border-color` | `transparent` | `border` |
+| `--mp-tag-gold-icon-color` | `var(--mp-gold-6)` | `color` |
+| `--mp-tag-gold-text-color` | `var(--mp-gold-6)` | `background-color`, `border`, `border-color`, `color` |
+| `--mp-tag-gray-bg` | `var(--mp-gray-2)` | `background-color` |
+| `--mp-tag-gray-bg-hover` | `var(--mp-gray-3)` | `background-color` |
+| `--mp-tag-gray-border-color` | `transparent` | `border-color` |
 | `--mp-tag-gray-border-color-hover` | `transparent` | `border-color` |
 | `--mp-tag-gray-icon-color` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-tag-gray-text-color` | `var(--mp-sys-color-content-secondary)` | `background-color`, `border-color`, `color` |
-| `--mp-tag-green-bg` | `rgb(var(--mp-green-1))`<br>`rgba(var(--mp-green-6), 0.2)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-tag-green-bg-hover` | `rgb(var(--mp-green-2))`<br>`rgba(var(--mp-green-6), 0.35)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-tag-green-border-color` | `transparent` | `border` |
+| `--mp-tag-gray-text-color` | `var(--mp-sys-color-content-secondary)` | `background-color`, `border`, `border-color`, `color` |
+| `--mp-tag-green-bg` | `var(--mp-green-1)` | `background-color` |
+| `--mp-tag-green-bg-hover` | `var(--mp-green-2)` | `background-color` |
+| `--mp-tag-green-border-color` | `transparent` | `border-color` |
 | `--mp-tag-green-border-color-hover` | `transparent` | `border-color` |
-| `--mp-tag-green-icon-color` | `rgb(var(--mp-green-6))` | `color` |
-| `--mp-tag-green-text-color` | `rgb(var(--mp-green-6))` | `background-color`, `border-color`, `color` |
-| `--mp-tag-icon-margin-right` | `var(--mp-sys-space-3)` | `margin-left`, `margin-right` |
-| `--mp-tag-lime-bg` | `rgb(var(--mp-lime-1))`<br>`rgba(var(--mp-lime-6), 0.2)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-tag-lime-bg-hover` | `rgb(var(--mp-lime-2))`<br>`rgba(var(--mp-lime-6), 0.35)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-tag-lime-border-color` | `transparent` | `border` |
+| `--mp-tag-green-icon-color` | `var(--mp-green-6)` | `color` |
+| `--mp-tag-green-text-color` | `var(--mp-green-6)` | `background-color`, `border`, `border-color`, `color` |
+| `--mp-tag-icon-margin-right` | `var(--mp-sys-space-3)` | `margin-inline-end` |
+| `--mp-tag-lime-bg` | `var(--mp-lime-1)` | `background-color` |
+| `--mp-tag-lime-bg-hover` | `var(--mp-lime-2)` | `background-color` |
+| `--mp-tag-lime-border-color` | `transparent` | `border-color` |
 | `--mp-tag-lime-border-color-hover` | `transparent` | `border-color` |
-| `--mp-tag-lime-icon-color` | `rgb(var(--mp-lime-6))` | `color` |
-| `--mp-tag-lime-text-color` | `rgb(var(--mp-lime-6))` | `background-color`, `border-color`, `color` |
-| `--mp-tag-magenta-bg` | `rgb(var(--mp-magenta-1))`<br>`rgba(var(--mp-magenta-6), 0.2)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-tag-magenta-bg-hover` | `rgb(var(--mp-magenta-2))`<br>`rgba(var(--mp-magenta-6), 0.35)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-tag-magenta-border-color` | `transparent` | `border` |
+| `--mp-tag-lime-icon-color` | `var(--mp-lime-6)` | `color` |
+| `--mp-tag-lime-text-color` | `var(--mp-lime-6)` | `background-color`, `border`, `border-color`, `color` |
+| `--mp-tag-magenta-bg` | `var(--mp-magenta-1)` | `background-color` |
+| `--mp-tag-magenta-bg-hover` | `var(--mp-magenta-2)` | `background-color` |
+| `--mp-tag-magenta-border-color` | `transparent` | `border-color` |
 | `--mp-tag-magenta-border-color-hover` | `transparent` | `border-color` |
-| `--mp-tag-magenta-icon-color` | `rgb(var(--mp-magenta-6))` | `color` |
-| `--mp-tag-magenta-text-color` | `rgb(var(--mp-magenta-6))` | `background-color`, `border-color`, `color` |
-| `--mp-tag-orange-bg` | `rgb(var(--mp-orange-1))`<br>`rgba(var(--mp-orange-6), 0.2)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-tag-orange-bg-hover` | `rgb(var(--mp-orange-2))`<br>`rgba(var(--mp-orange-6), 0.35)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-tag-orange-border-color` | `transparent` | `border` |
+| `--mp-tag-magenta-icon-color` | `var(--mp-magenta-6)` | `color` |
+| `--mp-tag-magenta-text-color` | `var(--mp-magenta-6)` | `background-color`, `border`, `border-color`, `color` |
+| `--mp-tag-orange-bg` | `var(--mp-orange-1)` | `background-color` |
+| `--mp-tag-orange-bg-hover` | `var(--mp-orange-2)` | `background-color` |
+| `--mp-tag-orange-border-color` | `transparent` | `border-color` |
 | `--mp-tag-orange-border-color-hover` | `transparent` | `border-color` |
-| `--mp-tag-orange-icon-color` | `rgb(var(--mp-orange-6))` | `color` |
-| `--mp-tag-orange-text-color` | `rgb(var(--mp-orange-6))` | `background-color`, `border-color`, `color` |
-| `--mp-tag-orangered-bg` | `rgb(var(--mp-orangered-1))`<br>`rgba(var(--mp-orangered-6), 0.2)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-tag-orangered-bg-hover` | `rgb(var(--mp-orangered-2))`<br>`rgba(var(--mp-orangered-6), 0.35)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-tag-orangered-border-color` | `transparent` | `border` |
+| `--mp-tag-orange-icon-color` | `var(--mp-orange-6)` | `color` |
+| `--mp-tag-orange-text-color` | `var(--mp-orange-6)` | `background-color`, `border`, `border-color`, `color` |
+| `--mp-tag-orangered-bg` | `var(--mp-orangered-1)` | `background-color` |
+| `--mp-tag-orangered-bg-hover` | `var(--mp-orangered-2)` | `background-color` |
+| `--mp-tag-orangered-border-color` | `transparent` | `border-color` |
 | `--mp-tag-orangered-border-color-hover` | `transparent` | `border-color` |
-| `--mp-tag-orangered-icon-color` | `rgb(var(--mp-orangered-6))` | `color` |
-| `--mp-tag-orangered-text-color` | `rgb(var(--mp-orangered-6))` | `background-color`, `border-color`, `color` |
+| `--mp-tag-orangered-icon-color` | `var(--mp-orangered-6)` | `color` |
+| `--mp-tag-orangered-text-color` | `var(--mp-orangered-6)` | `background-color`, `border`, `border-color`, `color` |
 | `--mp-tag-padding-horizontal` | `8px` | `padding` |
 | `--mp-tag-padding-vertical` | `0` | `line-height`, `padding` |
-| `--mp-tag-pinkpurple-bg` | `rgb(var(--mp-pinkpurple-1))`<br>`rgba(var(--mp-pinkpurple-6), 0.2)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-tag-pinkpurple-bg-hover` | `rgb(var(--mp-pinkpurple-2))`<br>`rgba(var(--mp-pinkpurple-6), 0.35)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-tag-pinkpurple-border-color` | `transparent` | `border` |
+| `--mp-tag-pinkpurple-bg` | `var(--mp-pinkpurple-1)` | `background-color` |
+| `--mp-tag-pinkpurple-bg-hover` | `var(--mp-pinkpurple-2)` | `background-color` |
+| `--mp-tag-pinkpurple-border-color` | `transparent` | `border-color` |
 | `--mp-tag-pinkpurple-border-color-hover` | `transparent` | `border-color` |
-| `--mp-tag-pinkpurple-icon-color` | `rgb(var(--mp-pinkpurple-6))` | `color` |
-| `--mp-tag-pinkpurple-text-color` | `rgb(var(--mp-pinkpurple-6))` | `background-color`, `border-color`, `color` |
-| `--mp-tag-purple-bg` | `rgb(var(--mp-purple-1))`<br>`rgba(var(--mp-purple-6), 0.2)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-tag-purple-bg-hover` | `rgb(var(--mp-purple-2))`<br>`rgba(var(--mp-purple-6), 0.35)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-tag-purple-border-color` | `transparent` | `border` |
+| `--mp-tag-pinkpurple-icon-color` | `var(--mp-pinkpurple-6)` | `color` |
+| `--mp-tag-pinkpurple-text-color` | `var(--mp-pinkpurple-6)` | `background-color`, `border`, `border-color`, `color` |
+| `--mp-tag-purple-bg` | `var(--mp-purple-1)` | `background-color` |
+| `--mp-tag-purple-bg-hover` | `var(--mp-purple-2)` | `background-color` |
+| `--mp-tag-purple-border-color` | `transparent` | `border-color` |
 | `--mp-tag-purple-border-color-hover` | `transparent` | `border-color` |
-| `--mp-tag-purple-icon-color` | `rgb(var(--mp-purple-6))` | `color` |
-| `--mp-tag-purple-text-color` | `rgb(var(--mp-purple-6))` | `background-color`, `border-color`, `color` |
-| `--mp-tag-red-bg` | `rgb(var(--mp-red-1))`<br>`rgba(var(--mp-red-6), 0.2)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-tag-red-bg-hover` | `rgb(var(--mp-red-2))`<br>`rgba(var(--mp-red-6), 0.35)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-tag-red-border-color` | `transparent` | `border` |
+| `--mp-tag-purple-icon-color` | `var(--mp-purple-6)` | `color` |
+| `--mp-tag-purple-text-color` | `var(--mp-purple-6)` | `background-color`, `border`, `border-color`, `color` |
+| `--mp-tag-red-bg` | `var(--mp-red-1)` | `background-color` |
+| `--mp-tag-red-bg-hover` | `var(--mp-red-2)` | `background-color` |
+| `--mp-tag-red-border-color` | `transparent` | `border-color` |
 | `--mp-tag-red-border-color-hover` | `transparent` | `border-color` |
-| `--mp-tag-red-icon-color` | `rgb(var(--mp-red-6))` | `color` |
-| `--mp-tag-red-text-color` | `rgb(var(--mp-red-6))` | `background-color`, `border-color`, `color` |
+| `--mp-tag-red-icon-color` | `var(--mp-red-6)` | `color` |
+| `--mp-tag-red-text-color` | `var(--mp-red-6)` | `background-color`, `border`, `border-color`, `color` |
 | `--mp-tag-size-lg` | `30px` | `height`, `line-height` |
 | `--mp-tag-size-lg-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |
 | `--mp-tag-size-md` | `26px` | `height`, `line-height` |
@@ -278,22 +278,22 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-tag-size-xs` | `18px` | `height`, `line-height` |
 | `--mp-tag-size-xs-font-size` | `var(--mp-sys-font-size-xs)` | `font-size` |
 | `--mp-tag-status-danger-bg-color` | `var(--mp-sys-color-status-danger)` | `background-color` |
-| `--mp-tag-status-danger-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-tag-status-danger-text-color` | `var(--mp-sys-color-content-on-danger)` | `color` |
 | `--mp-tag-status-info-bg-color` | `var(--mp-sys-color-status-info)` | `background-color` |
-| `--mp-tag-status-info-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-tag-status-info-text-color` | `var(--mp-sys-color-content-on-info)` | `color` |
 | `--mp-tag-status-primary-bg-color` | `var(--mp-sys-color-action-primary)` | `background-color` |
-| `--mp-tag-status-primary-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
-| `--mp-tag-status-secondary-bg-color` | `rgb(var(--mp-gray-7))`<br>`rgb(var(--mp-gray-4))` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-tag-status-secondary-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-tag-status-primary-text-color` | `var(--mp-sys-color-content-on-action)` | `color` |
+| `--mp-tag-status-secondary-bg-color` | `var(--mp-sys-color-status-secondary)` | `background-color` |
+| `--mp-tag-status-secondary-text-color` | `var(--mp-sys-color-content-on-secondary)` | `color` |
 | `--mp-tag-status-success-bg-color` | `var(--mp-sys-color-status-success)` | `background-color` |
-| `--mp-tag-status-success-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
-| `--mp-tag-status-tertiary-bg-color` | `rgb(var(--mp-gray-6))`<br>`rgb(var(--mp-gray-2))` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-tag-status-tertiary-text-color` | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-primary)` (`:root[maple-theme='dark']`) | `color` |
+| `--mp-tag-status-success-text-color` | `var(--mp-sys-color-content-on-success)` | `color` |
+| `--mp-tag-status-tertiary-bg-color` | `var(--mp-sys-color-status-tertiary)` | `background-color` |
+| `--mp-tag-status-tertiary-text-color` | `var(--mp-sys-color-content-on-tertiary)` | `color` |
 | `--mp-tag-status-warning-bg-color` | `var(--mp-sys-color-status-warning)` | `background-color` |
-| `--mp-tag-status-warning-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-tag-status-warning-text-color` | `var(--mp-sys-color-content-on-warning)` | `color` |
 | `--mp-tag-text-font-weight` | `var(--mp-sys-font-weight-medium)` | `font-weight` |
-| `--mp-tag-variant-default-default-bg-color` | `var(--mp-color-black)`<br>`rgb(var(--mp-gray-9))` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-tag-variant-default-default-text-color` | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | `color` |
+| `--mp-tag-variant-default-default-bg-color` | `var(--mp-sys-color-status-default)` | `background-color` |
+| `--mp-tag-variant-default-default-text-color` | `var(--mp-sys-color-content-on-default)` | `color` |
 | `--mp-tag-variant-outline-default-border-color` | `var(--mp-sys-color-border-default)` | `border` |
 | `--mp-tag-variant-outline-default-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-tag-variant-outline-status-danger-color` | `var(--mp-sys-color-content-danger)` | `border`, `color` |
@@ -303,19 +303,19 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-tag-variant-outline-status-success-color` | `var(--mp-sys-color-content-success)` | `border`, `color` |
 | `--mp-tag-variant-outline-status-tertiary-color` | `var(--mp-sys-color-content-tertiary)` | `border`, `color` |
 | `--mp-tag-variant-outline-status-warning-color` | `var(--mp-sys-color-content-warning)` | `border`, `color` |
-| `--mp-tag-variant-tonal-status-danger-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-danger) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-tag-variant-tonal-status-danger-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-danger) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
 | `--mp-tag-variant-tonal-status-danger-text-color` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-tag-variant-tonal-status-info-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-info) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-info) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-tag-variant-tonal-status-info-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-info) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
 | `--mp-tag-variant-tonal-status-info-text-color` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-tag-variant-tonal-status-primary-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-brand) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-brand) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-tag-variant-tonal-status-primary-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-brand) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
 | `--mp-tag-variant-tonal-status-primary-text-color` | `var(--mp-sys-color-content-brand)` | `color` |
-| `--mp-tag-variant-tonal-status-secondary-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-secondary) 7%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 8%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-tag-variant-tonal-status-secondary-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-secondary) var(--mp-sys-recipe-tonal-neutral-secondary), transparent)` | `background-color` |
 | `--mp-tag-variant-tonal-status-secondary-text-color` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-tag-variant-tonal-status-success-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-success) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-success) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-tag-variant-tonal-status-success-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-success) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
 | `--mp-tag-variant-tonal-status-success-text-color` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-tag-variant-tonal-status-tertiary-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-tertiary) 5%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 4%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-tag-variant-tonal-status-tertiary-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-tertiary) var(--mp-sys-recipe-tonal-neutral-tertiary), transparent)` | `background-color` |
 | `--mp-tag-variant-tonal-status-tertiary-text-color` | `var(--mp-sys-color-content-tertiary)` | `color` |
-| `--mp-tag-variant-tonal-status-warning-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-warning) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-warning) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-tag-variant-tonal-status-warning-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-warning) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
 | `--mp-tag-variant-tonal-status-warning-text-color` | `var(--mp-sys-color-content-warning)` | `color` |
 
 </div>

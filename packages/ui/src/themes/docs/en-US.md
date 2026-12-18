@@ -155,7 +155,7 @@ Maple separates control corner geometry into three orthogonal layers so brand pr
 | Semantic roles | `--mp-sys-color-content-primary`、`--mp-sys-color-surface-page` | General business text/page backgrounds |
 | Component variables | `--mp-button-primary-color`、`--mp-button-border-radius` | Target a particular component |
 
-Use RGB channels through `rgb(var(--mp-primary-6))`. Use complete color/dimension values as documented. `--mp-sys-font-family` is the font entry; applications supply font files.
+Use RGB channels through `var(--mp-primary-6)`. Use complete color/dimension values as documented. `--mp-sys-font-family` is the font entry; applications supply font files.
 
 See [Design Token layers](/en-US/guide/design-tokens/) and component style-variable tables. For form interaction, see [Form](/en-US/components/form/).
 

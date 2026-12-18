@@ -1,16 +1,19 @@
 @import './token.less';
 
 .mp-progress {
+  --mp-internal-progress-color: var(--mp-progress-default-color);
   position: relative;
   box-sizing: border-box;
   font-size: var(--mp-progress-font-size);
   line-height: 1;
-  color: var(--mp-progress-default-color);
+  color: var(--mp-internal-progress-color);
+  &--mode-line,
   &--line {
     display: inline-block;
     width: 100%;
     max-width: 100%;
   }
+  &--mode-circle,
   &--circle {
     display: inline-block;
   }
@@ -108,11 +111,19 @@
     width: 1em;
     height: 1em;
     fill: none;
+    color: var(--mp-internal-progress-color);
     stroke: currentColor;
     stroke-width: 2;
   }
+  &--status-default,
+  &--default {
+    --mp-internal-progress-color: var(--mp-progress-default-color);
+  }
   each(primary secondary tertiary info success warning danger, {
-    &--@{value}, &--@{value} &__status-icon { color: var(~'--mp-progress-@{value}-color'); }
+    &--status-@{value},
+    &--@{value} {
+      --mp-internal-progress-color: var(~'--mp-progress-@{value}-color');
+    }
   });
 }
 @keyframes mp-progress-shine {

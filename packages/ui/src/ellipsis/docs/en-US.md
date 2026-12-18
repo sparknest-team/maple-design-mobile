@@ -101,9 +101,9 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
-| `--mp-ellipsis-focus-color` | `var(--mp-sys-color-action-primary)` | `outline` |
-| `--mp-ellipsis-focus-offset` | `2px` | `outline-offset` |
-| `--mp-ellipsis-focus-width` | `2px` | `outline` |
+| `--mp-ellipsis-focus-color` | `var(--mp-sys-color-action-primary)` | Component styling |
+| `--mp-ellipsis-focus-offset` | `2px` | Component styling |
+| `--mp-ellipsis-focus-width` | `2px` | Component styling |
 
 </div>
 

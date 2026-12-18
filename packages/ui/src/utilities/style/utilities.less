@@ -20,23 +20,23 @@
   @hue: ~'@{hue-@{name}}';
 
   .@{util-prefix}-@{name} {
-    color: rgb(var(~'--mp-@{hue}-6')) !important;
+    color: var(~'--mp-@{hue}-6') !important;
   }
 
   .@{util-prefix}-@{name}-hover {
-    color: rgb(var(~'--mp-@{hue}-5')) !important;
+    color: var(~'--mp-@{hue}-5') !important;
   }
 
   .@{util-prefix}-@{name}-pressed {
-    color: rgb(var(~'--mp-@{hue}-7')) !important;
+    color: var(~'--mp-@{hue}-7') !important;
   }
 
   .@{util-prefix}-@{name}-disabled {
-    color: rgb(var(~'--mp-@{hue}-3')) !important;
+    color: var(~'--mp-@{hue}-3') !important;
   }
 
   .@{util-prefix}-bg-@{name} {
-    background-color: rgb(var(~'--mp-@{hue}-1')) !important;
+    background-color: var(~'--mp-@{hue}-1') !important;
   }
 
   .generate-status(@index - 1);

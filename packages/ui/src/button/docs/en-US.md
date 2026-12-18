@@ -253,75 +253,79 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
-| `--mp-button-border-radius` | `var(--mp-sys-radius-md)` | `border-bottom-left-radius`, `border-bottom-right-radius`, `border-radius`, `border-top-left-radius`, `border-top-right-radius` |
+| `--mp-button-border-radius` | `var(--mp-sys-control-radius)` | `border-bottom-left-radius`, `border-bottom-right-radius`, `border-radius`, `border-top-left-radius`, `border-top-right-radius` |
+| `--mp-button-border-width` | `var(--mp-sys-control-border-width)` | `border-left`, `border-right`, `border-top`, `border-width`, `margin-left`, `margin-right`, `margin-top` |
+| `--mp-button-box-shadow` | `none` | `box-shadow` |
 | `--mp-button-content-gap` | `var(--mp-sys-space-3)` | `gap` |
-| `--mp-button-danger-color` | `var(--mp-sys-color-status-danger)` | `background-color`, `color` |
-| `--mp-button-danger-disabled-color` | `rgb(var(--mp-danger-3))`<br>`rgba(var(--mp-danger-6), 0.5)` (`:root[maple-theme='dark']`) | `background-color`, `color` |
-| `--mp-button-danger-foreground-color` | `var(--mp-button-danger-color)`<br>`var(--mp-sys-color-status-danger)` (`:root[maple-theme='dark']`) | `background-color`, `color` |
+| `--mp-button-danger-color` | `var(--mp-sys-color-status-danger)` | `background-color`, `border-color`, `color` |
+| `--mp-button-danger-disabled-color` | `color-mix(in srgb, var(--mp-button-danger-color) 42%, var(--mp-sys-color-surface-default))` | `background-color`, `border-color`, `color` |
+| `--mp-button-danger-foreground-color` | `var(--mp-button-danger-color)` | `background-color`, `color` |
 | `--mp-button-danger-standard-text-color` | `var(--mp-button-danger-foreground-color)` | `color` |
-| `--mp-button-danger-tonal-color` | `color-mix(in srgb, var(--mp-button-danger-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-button-danger-foreground-color) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-button-default-color` | `var(--mp-color-black)`<br>`rgb(var(--mp-gray-9))` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-button-danger-tonal-color` | `color-mix(in srgb, var(--mp-button-danger-foreground-color) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
+| `--mp-button-default-color` | `var(--mp-sys-color-status-default)` | `background-color` |
 | `--mp-button-default-foreground-color` | `var(--mp-sys-color-content-primary)` | `background-color`, `color` |
 | `--mp-button-default-standard-text-color` | `var(--mp-button-default-foreground-color)` | `color` |
-| `--mp-button-default-state-layer-color` | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-button-default-text-color` | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | `color` |
-| `--mp-button-default-tonal-color` | `color-mix(in srgb, var(--mp-button-default-foreground-color) 8%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 12%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-button-default-state-layer-color` | `var(--mp-sys-color-content-on-default)` | `background-color` |
+| `--mp-button-default-text-color` | `var(--mp-sys-color-content-on-default)` | `color` |
+| `--mp-button-default-tonal-color` | `color-mix(in srgb, var(--mp-button-default-foreground-color) var(--mp-sys-recipe-tonal-neutral-default), transparent)` | `background-color` |
 | `--mp-button-disabled-color` | `var(--mp-color-fill-2)` | `background-color` |
 | `--mp-button-disabled-solid-text-color` | `var(--mp-sys-color-content-on-dark)`<br>`rgba(255, 255, 255, 0.3)` (`:root[maple-theme='dark']`) | `color` |
 | `--mp-button-disabled-text-color` | `var(--mp-sys-color-content-disabled)` | `color` |
-| `--mp-button-focus-color` | `var(--mp-sys-color-action-primary)` | `outline` |
-| `--mp-button-focus-ring-offset` | `2px` | `outline-offset` |
-| `--mp-button-focus-ring-width` | `2px` | `outline` |
-| `--mp-button-info-color` | `var(--mp-sys-color-status-info)` | `background-color`, `color` |
-| `--mp-button-info-disabled-color` | `rgb(var(--mp-info-3))`<br>`rgba(var(--mp-info-6), 0.5)` (`:root[maple-theme='dark']`) | `background-color`, `color` |
-| `--mp-button-info-foreground-color` | `var(--mp-button-info-color)`<br>`var(--mp-sys-color-status-info)` (`:root[maple-theme='dark']`) | `background-color`, `color` |
+| `--mp-button-focus-color` | `var(--mp-sys-color-accent)` | `outline` |
+| `--mp-button-focus-ring-color` | `var(--mp-sys-focus-ring-color)` | Component styling |
+| `--mp-button-focus-ring-offset` | `var(--mp-sys-focus-ring-offset)` | `outline-offset` |
+| `--mp-button-focus-ring-width` | `var(--mp-sys-focus-ring-width)` | `outline` |
+| `--mp-button-info-color` | `var(--mp-sys-color-status-info)` | `background-color`, `border-color`, `color` |
+| `--mp-button-info-disabled-color` | `color-mix(in srgb, var(--mp-button-info-color) 42%, var(--mp-sys-color-surface-default))` | `background-color`, `border-color`, `color` |
+| `--mp-button-info-foreground-color` | `var(--mp-button-info-color)` | `background-color`, `color` |
 | `--mp-button-info-standard-text-color` | `var(--mp-button-info-foreground-color)` | `color` |
-| `--mp-button-info-tonal-color` | `color-mix(in srgb, var(--mp-button-info-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-button-info-foreground-color) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-button-lg-height` | `56px` | `height`, `min-width`, `width` |
+| `--mp-button-info-tonal-color` | `color-mix(in srgb, var(--mp-button-info-foreground-color) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
+| `--mp-button-lg-height` | `var(--mp-sys-control-height-lg)` | `height`, `min-width`, `width` |
 | `--mp-button-lg-padding` | `0 var(--mp-sys-space-7)` | `padding` |
 | `--mp-button-loading-duration` | `1s` | `animation` |
 | `--mp-button-loading-line-height` | `3px` | `height` |
-| `--mp-button-md-height` | `48px` | `height`, `min-width`, `width` |
+| `--mp-button-md-height` | `var(--mp-sys-control-height-sm)` | `height`, `min-width`, `width` |
 | `--mp-button-md-padding` | `0 var(--mp-sys-space-6)` | `padding` |
-| `--mp-button-plain-state-opacity-active` | `1` | `opacity` |
-| `--mp-button-plain-state-opacity-hover` | `0.5` | `opacity` |
-| `--mp-button-primary-color` | `var(--mp-sys-color-action-primary)` | `background-color`, `color` |
-| `--mp-button-primary-disabled-color` | `rgb(var(--mp-primary-3))`<br>`rgba(var(--mp-primary-6), 0.5)` (`:root[maple-theme='dark']`) | `background-color`, `color` |
-| `--mp-button-primary-foreground-color` | `var(--mp-button-primary-color)`<br>`var(--mp-sys-color-action-primary)` (`:root[maple-theme='dark']`) | `background-color`, `color` |
+| `--mp-button-outline-border-color` | `var(--mp-sys-color-border-default)` | `border-color` |
+| `--mp-button-plain-state-opacity-active` | `var(--mp-sys-state-plain-opacity-active)` | `opacity` |
+| `--mp-button-plain-state-opacity-hover` | `var(--mp-sys-state-plain-opacity-hover)` | `opacity` |
+| `--mp-button-primary-color` | `var(--mp-sys-color-action-primary)` | `background-color`, `border-color`, `color` |
+| `--mp-button-primary-disabled-color` | `color-mix(in srgb, var(--mp-button-primary-color) 42%, var(--mp-sys-color-surface-default))` | `background-color`, `border-color`, `color` |
+| `--mp-button-primary-foreground-color` | `var(--mp-button-primary-color)` | `background-color`, `color` |
 | `--mp-button-primary-standard-text-color` | `var(--mp-button-primary-foreground-color)` | `color` |
 | `--mp-button-primary-state-layer-color` | `var(--mp-button-solid-state-layer-color)` | `background-color` |
-| `--mp-button-primary-tonal-color` | `color-mix(in srgb, var(--mp-button-primary-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-button-primary-foreground-color) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-button-secondary-color` | `rgb(var(--mp-gray-7))`<br>`rgb(var(--mp-gray-4))` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-button-primary-tonal-color` | `color-mix(in srgb, var(--mp-button-primary-foreground-color) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
+| `--mp-button-secondary-color` | `var(--mp-sys-color-status-secondary)` | `background-color` |
 | `--mp-button-secondary-foreground-color` | `var(--mp-sys-color-content-secondary)` | `background-color`, `color` |
 | `--mp-button-secondary-standard-text-color` | `var(--mp-button-secondary-foreground-color)` | `color` |
-| `--mp-button-secondary-tonal-color` | `color-mix(in srgb, var(--mp-button-secondary-foreground-color) 7%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 8%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-button-sm-height` | `40px` | `height`, `min-width`, `width` |
+| `--mp-button-secondary-tonal-color` | `color-mix(in srgb, var(--mp-button-secondary-foreground-color) var(--mp-sys-recipe-tonal-neutral-secondary), transparent)` | `background-color` |
+| `--mp-button-sm-height` | `calc(var(--mp-sys-control-height-xs) - 4px)` | `height`, `min-width`, `width` |
 | `--mp-button-sm-padding` | `0 var(--mp-sys-space-5)` | `padding` |
 | `--mp-button-solid-state-layer-color` | `var(--mp-sys-color-content-on-dark)` | `background-color` |
-| `--mp-button-solid-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-button-solid-text-color` | `var(--mp-sys-color-content-on-action)` | `color` |
 | `--mp-button-stacked-gap` | `var(--mp-sys-space-2)` | `gap`, `min-height`, `min-width` |
 | `--mp-button-state-layer-color` | `var(--mp-sys-color-surface-page)` | `background-color` |
-| `--mp-button-state-opacity-active` | `0.12` | `opacity` |
-| `--mp-button-state-opacity-hover` | `0.08` | `opacity` |
-| `--mp-button-success-color` | `var(--mp-sys-color-status-success)` | `background-color`, `color` |
-| `--mp-button-success-disabled-color` | `rgb(var(--mp-success-3))`<br>`rgba(var(--mp-success-6), 0.5)` (`:root[maple-theme='dark']`) | `background-color`, `color` |
-| `--mp-button-success-foreground-color` | `var(--mp-button-success-color)`<br>`var(--mp-sys-color-status-success)` (`:root[maple-theme='dark']`) | `background-color`, `color` |
+| `--mp-button-state-opacity-active` | `var(--mp-sys-state-opacity-active)` | `opacity` |
+| `--mp-button-state-opacity-hover` | `var(--mp-sys-state-opacity-hover)` | `opacity` |
+| `--mp-button-success-color` | `var(--mp-sys-color-status-success)` | `background-color`, `border-color`, `color` |
+| `--mp-button-success-disabled-color` | `color-mix(in srgb, var(--mp-button-success-color) 42%, var(--mp-sys-color-surface-default))` | `background-color`, `border-color`, `color` |
+| `--mp-button-success-foreground-color` | `var(--mp-button-success-color)` | `background-color`, `color` |
 | `--mp-button-success-standard-text-color` | `var(--mp-button-success-foreground-color)` | `color` |
-| `--mp-button-success-tonal-color` | `color-mix(in srgb, var(--mp-button-success-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-button-success-foreground-color) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-button-tertiary-color` | `rgb(var(--mp-gray-6))`<br>`rgb(var(--mp-gray-2))` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-button-success-tonal-color` | `color-mix(in srgb, var(--mp-button-success-foreground-color) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
+| `--mp-button-tertiary-color` | `var(--mp-sys-color-status-tertiary)` | `background-color` |
 | `--mp-button-tertiary-foreground-color` | `var(--mp-sys-color-content-tertiary)` | `background-color`, `color` |
 | `--mp-button-tertiary-standard-text-color` | `var(--mp-button-tertiary-foreground-color)` | `color` |
 | `--mp-button-tertiary-state-layer-color` | `var(--mp-sys-color-content-on-bright)`<br>`var(--mp-sys-color-content-on-dark)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-button-tertiary-text-color` | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-primary)` (`:root[maple-theme='dark']`) | `color` |
-| `--mp-button-tertiary-tonal-color` | `color-mix(in srgb, var(--mp-button-tertiary-foreground-color) 5%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 4%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-button-warning-color` | `var(--mp-sys-color-status-warning)` | `background-color`, `color` |
-| `--mp-button-warning-disabled-color` | `rgb(var(--mp-warning-3))`<br>`rgba(var(--mp-warning-6), 0.5)` (`:root[maple-theme='dark']`) | `background-color`, `color` |
-| `--mp-button-warning-foreground-color` | `var(--mp-button-warning-color)`<br>`var(--mp-sys-color-status-warning)` (`:root[maple-theme='dark']`) | `background-color`, `color` |
+| `--mp-button-tertiary-text-color` | `var(--mp-sys-color-content-on-tertiary)` | `color` |
+| `--mp-button-tertiary-tonal-color` | `color-mix(in srgb, var(--mp-button-tertiary-foreground-color) var(--mp-sys-recipe-tonal-neutral-tertiary), transparent)` | `background-color` |
+| `--mp-button-warning-color` | `var(--mp-sys-color-status-warning)` | `background-color`, `border-color`, `color` |
+| `--mp-button-warning-disabled-color` | `color-mix(in srgb, var(--mp-button-warning-color) 42%, var(--mp-sys-color-surface-default))` | `background-color`, `border-color`, `color` |
+| `--mp-button-warning-foreground-color` | `var(--mp-button-warning-color)` | `background-color`, `color` |
 | `--mp-button-warning-standard-text-color` | `var(--mp-button-warning-foreground-color)` | `color` |
-| `--mp-button-warning-tonal-color` | `color-mix(in srgb, var(--mp-button-warning-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-button-warning-foreground-color) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-button-xl-height` | `64px` | `height`, `min-width`, `width` |
+| `--mp-button-warning-tonal-color` | `color-mix(in srgb, var(--mp-button-warning-foreground-color) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
+| `--mp-button-xl-height` | `calc(var(--mp-sys-control-height-xl) + 4px)` | `height`, `min-width`, `width` |
 | `--mp-button-xl-padding` | `0 var(--mp-sys-space-8)` | `padding` |
-| `--mp-button-xs-height` | `32px` | `height`, `min-width`, `width` |
+| `--mp-button-xs-height` | `calc(var(--mp-sys-control-height-xs) - 12px)` | `height`, `min-width`, `width` |
 | `--mp-button-xs-padding` | `0 var(--mp-sys-space-4)` | `padding` |
 
 </div>
@@ -330,7 +334,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --mp-button-border-radius: var(--mp-sys-radius-md);
+  --mp-button-border-radius: var(--mp-sys-control-radius);
 }
 ```
 

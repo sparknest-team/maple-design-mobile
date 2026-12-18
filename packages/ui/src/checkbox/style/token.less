@@ -1,59 +1,52 @@
 @import '../../style/theme/local-scope.less';
+// Auto-generated from W3C DTCG 2025.10 Single Source of Truth.
 :root {
-  // Public theme contract. Keep this set aligned with Cedar Checkbox.
+  --mp-checkbox-action-padding: 6px;
+  --mp-checkbox-animation-duration: var(--mp-sys-motion-duration-standard);
+  --mp-checkbox-control-border-radius: var(--mp-sys-radius-sm);
   --mp-checkbox-control-color: var(--mp-sys-color-border-default);
-  --mp-checkbox-control-color-checked: var(--mp-sys-color-action-primary);
+  --mp-checkbox-control-color-checked: var(--mp-sys-color-accent);
   --mp-checkbox-control-color-disabled: var(--mp-sys-color-content-disabled);
   --mp-checkbox-control-color-error: var(--mp-sys-color-content-danger);
   --mp-checkbox-control-size: 24px;
-  --mp-checkbox-control-border-radius: 2px;
-  --mp-checkbox-label-text-color: var(--mp-sys-color-content-primary);
-  --mp-checkbox-label-text-color-disabled: var(--mp-sys-color-content-disabled);
+  --mp-checkbox-group-gap: 0;
   --mp-checkbox-label-font-size: var(--mp-font-size-md);
   --mp-checkbox-label-gap: 0;
-  --mp-checkbox-action-padding: 6px;
-  --mp-checkbox-group-gap: 0;
-  --mp-checkbox-animation-duration: var(--mp-sys-motion-duration-standard);
+  --mp-checkbox-label-text-color: var(--mp-sys-color-content-primary);
+  --mp-checkbox-label-text-color-disabled: var(--mp-sys-color-content-disabled);
   --mp-checkbox-mark-color: var(--mp-sys-color-content-on-dark);
-  --mp-checkbox-status-default-color: var(--mp-color-black);
-  --mp-checkbox-status-default-text-color: var(--mp-sys-color-content-on-dark);
-  --mp-checkbox-status-primary-color: var(--mp-sys-color-action-primary);
-  --mp-checkbox-status-primary-text-color: var(--mp-sys-color-content-on-dark);
-  --mp-checkbox-status-secondary-color: rgb(var(--mp-gray-7));
-  --mp-checkbox-status-secondary-text-color: var(--mp-sys-color-content-on-dark);
-  --mp-checkbox-status-tertiary-color: rgb(var(--mp-gray-6));
-  --mp-checkbox-status-tertiary-text-color: var(--mp-sys-color-content-on-dark);
-  --mp-checkbox-status-info-color: var(--mp-sys-color-status-info);
-  --mp-checkbox-status-info-text-color: var(--mp-sys-color-content-on-dark);
-  --mp-checkbox-status-success-color: var(--mp-sys-color-status-success);
-  --mp-checkbox-status-success-text-color: var(--mp-sys-color-content-on-dark);
-  --mp-checkbox-status-warning-color: var(--mp-sys-color-status-warning);
-  --mp-checkbox-status-warning-text-color: var(--mp-sys-color-content-on-dark);
   --mp-checkbox-status-danger-color: var(--mp-sys-color-status-danger);
-  --mp-checkbox-status-danger-text-color: var(--mp-sys-color-content-on-dark);
-  // Independent copies of rendering details; platform defaults live above.
-  --mp-internal-checkbox-border-width: 1px;
-  --mp-internal-checkbox-border-radius: var(--mp-checkbox-control-border-radius);
+  --mp-checkbox-status-danger-text-color: var(--mp-sys-color-content-on-danger);
+  --mp-checkbox-status-default-color: var(--mp-sys-color-status-default);
+  --mp-checkbox-status-default-text-color: var(--mp-sys-color-content-on-default);
+  --mp-checkbox-status-info-color: var(--mp-sys-color-status-info);
+  --mp-checkbox-status-info-text-color: var(--mp-sys-color-content-on-info);
+  --mp-checkbox-status-primary-color: var(--mp-sys-color-action-primary);
+  --mp-checkbox-status-primary-text-color: var(--mp-sys-color-content-on-action);
+  --mp-checkbox-status-secondary-color: var(--mp-sys-color-status-secondary);
+  --mp-checkbox-status-secondary-text-color: var(--mp-sys-color-content-on-secondary);
+  --mp-checkbox-status-success-color: var(--mp-sys-color-status-success);
+  --mp-checkbox-status-success-text-color: var(--mp-sys-color-content-on-success);
+  --mp-checkbox-status-tertiary-color: var(--mp-sys-color-status-tertiary);
+  --mp-checkbox-status-tertiary-text-color: var(--mp-sys-color-content-on-tertiary);
+  --mp-checkbox-status-warning-color: var(--mp-sys-color-status-warning);
+  --mp-checkbox-status-warning-text-color: var(--mp-sys-color-content-on-warning);
+  --mp-checkbox-control-border-width: var(--mp-sys-border-width);
+  --mp-checkbox-control-background: var(--mp-sys-color-surface-default);
   --mp-internal-checkbox-action-radius: 50%;
-  --mp-internal-checkbox-focus-width: 2px;
-  --mp-internal-checkbox-background: var(--mp-sys-color-surface-default);
+  --mp-internal-checkbox-background: var(--mp-checkbox-control-background);
   --mp-internal-checkbox-background-disabled: color-mix(
     in srgb,
     var(--mp-sys-color-surface-muted) 82%,
     var(--mp-sys-color-content-disabled)
   );
-  --mp-internal-checkbox-mark-size: 75%;
+  --mp-internal-checkbox-border-radius: var(--mp-checkbox-control-border-radius);
+  --mp-internal-checkbox-border-width: var(--mp-checkbox-control-border-width);
+  --mp-internal-checkbox-focus-width: 2px;
+  --mp-internal-checkbox-mark-color: var(--mp-checkbox-mark-color);
   --mp-internal-checkbox-mark-height: 2px;
   --mp-internal-checkbox-mark-radius: 1px;
-  --mp-internal-checkbox-mark-color: var(--mp-checkbox-mark-color);
-}
-
-:root[maple-theme='dark'] {
-  --mp-checkbox-status-default-color: rgb(var(--mp-gray-9));
-  --mp-checkbox-status-default-text-color: var(--mp-sys-color-content-on-bright);
-  --mp-checkbox-status-secondary-color: rgb(var(--mp-gray-4));
-  --mp-checkbox-status-tertiary-color: rgb(var(--mp-gray-2));
-  --mp-checkbox-status-tertiary-text-color: var(--mp-sys-color-content-primary);
+  --mp-internal-checkbox-mark-size: 75%;
 }
 
 @import './checkbox-segment-token.less';

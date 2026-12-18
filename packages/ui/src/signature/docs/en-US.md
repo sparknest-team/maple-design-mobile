@@ -99,7 +99,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-signature-background-color` | `var(--mp-color-fill-3)` | `background` |
 | `--mp-signature-border-color` | `transparent` | `border` |
 | `--mp-signature-border-radius` | `4px` | `border-radius` |
-| `--mp-signature-error-color` | `var(--mp-sys-color-status-danger)` | `border-color` |
+| `--mp-signature-error-color` | `var(--mp-sys-color-status-danger)` | Component styling |
 | `--mp-signature-height` | `200px` | `height` |
 | `--mp-signature-status-danger-color` | `var(--mp-sys-color-status-danger)` | `background`, `border-color` |
 | `--mp-signature-status-info-color` | `var(--mp-sys-color-status-info)` | `background`, `border-color` |

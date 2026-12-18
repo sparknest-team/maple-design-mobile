@@ -187,6 +187,11 @@ before-* 等待期间显示加载反馈并标记 aria-busy；拒绝或失败后�
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
+| `--mp-popup-backdrop-filter` | `var(--mp-sys-backdrop-filter-popup)` | `backdrop-filter` |
+| `--mp-popup-border-color` | `transparent` | `border` |
+| `--mp-popup-border-radius` | `0px` | `border-radius` |
+| `--mp-popup-border-width` | `var(--mp-sys-popup-border-width)` | `border` |
+| `--mp-popup-box-shadow` | `none` | `box-shadow` |
 | `--mp-popup-content-background-color` | `var(--mp-sys-color-surface-raised)` | `background-color` |
 | `--mp-popup-content-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-popup-overlay-background-color` | `var(--mp-sys-color-scrim)` | `background-color` |
@@ -199,7 +204,7 @@ before-* 等待期间显示加载反馈并标记 aria-busy；拒绝或失败后�
 
 ```css
 .component-theme {
-  --mp-popup-content-background-color: var(--mp-sys-color-surface-raised);
+  --mp-popup-border-color: transparent;
 }
 ```
 

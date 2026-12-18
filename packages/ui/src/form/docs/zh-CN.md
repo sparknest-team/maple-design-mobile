@@ -12,6 +12,16 @@
 ../example/demos/example.vue
 ```
 
+## 阅读方向
+
+### 紧凑账户表单
+
+在已绑定 `model` 的 Form 中，编辑时可用 `compact` 联动外层 FormItem 的 `layout` 与 `hide-label`。内层字段保持挂载，隐藏外层标签时，输入框仍需有可访问名称。
+
+```demo
+../example/demos/compact-account.vue
+```
+
 ## 表单外观与布局
 
 ### 布局切换与单项覆盖
@@ -26,14 +36,6 @@
 
 ```demo
 ../example/demos/layout-comparison.vue
-```
-
-### 紧凑账户表单
-
-在已绑定 `model` 的 Form 中，编辑时可用 `compact` 联动外层 FormItem 的 `layout` 与 `hide-label`。内层字段保持挂载，隐藏外层标签时，输入框仍需有可访问名称。
-
-```demo
-../example/demos/compact-account.vue
 ```
 
 ### 标签与内容装饰

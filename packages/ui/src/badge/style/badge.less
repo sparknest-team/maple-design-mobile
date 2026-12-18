@@ -94,48 +94,48 @@
     align-items: center;
   }
 
-  // variant=outline
-  &.mp-badge--variant-outline > &__wrapper > &__content-wrapper > &__content,
-  &.mp-badge--variant-outline > &__wrapper > &__content-wrapper > &__dot-content {
-    color: var(--mp-badge-variant-outline-text-color);
+  // ===== Orthogonal Axis 1: Status ONLY writes internal color registers =====
+  --mp-internal-badge-solid-bg: var(--mp-badge-bg-color);
+  --mp-internal-badge-solid-fg: var(--mp-badge-text-color);
+  --mp-internal-badge-tonal-bg: var(--mp-badge-variant-tonal-bg-color);
+  --mp-internal-badge-tonal-fg: var(--mp-badge-variant-tonal-text-color);
+  --mp-internal-badge-outline-fg: var(--mp-badge-variant-outline-text-color);
+
+  .status-register(@status) {
+    &--status-@{status} {
+      --mp-internal-badge-solid-bg: var(~'--mp-badge-status-@{status}-bg-color');
+      --mp-internal-badge-solid-fg: var(~'--mp-badge-status-@{status}-text-color');
+      --mp-internal-badge-tonal-bg: var(~'--mp-badge-variant-tonal-status-@{status}-bg-color');
+      --mp-internal-badge-tonal-fg: var(~'--mp-badge-variant-tonal-status-@{status}-text-color');
+      --mp-internal-badge-outline-fg: var(~'--mp-badge-variant-outline-status-@{status}-text-color');
+    }
+  }
+  .status-register(default);
+  .status-register(primary);
+  .status-register(secondary);
+  .status-register(tertiary);
+  .status-register(info);
+  .status-register(success);
+  .status-register(warning);
+  .status-register(danger);
+
+  // ===== Orthogonal Axis 2: Variant ONLY consumes internal registers =====
+  &--variant-default > &__wrapper > &__content-wrapper > &__content,
+  &--variant-default > &__wrapper > &__content-wrapper > &__dot-content {
+    background-color: var(--mp-internal-badge-solid-bg);
+    color: var(--mp-internal-badge-solid-fg);
+  }
+  &--variant-tonal > &__wrapper > &__content-wrapper > &__content,
+  &--variant-tonal > &__wrapper > &__content-wrapper > &__dot-content {
+    color: var(--mp-internal-badge-tonal-fg);
+    background-color: var(--mp-internal-badge-tonal-bg);
+  }
+  &--variant-outline > &__wrapper > &__content-wrapper > &__content,
+  &--variant-outline > &__wrapper > &__content-wrapper > &__dot-content {
+    color: var(--mp-internal-badge-outline-fg);
     background-color: var(--mp-badge-variant-outline-bg-color);
-    border: thin solid var(--mp-badge-variant-outline-text-color);
+    border: thin solid var(--mp-internal-badge-outline-fg);
   }
-
-  // variant=tonal
-  &.mp-badge--variant-tonal > &__wrapper > &__content-wrapper > &__content,
-  &.mp-badge--variant-tonal > &__wrapper > &__content-wrapper > &__dot-content {
-    color: var(--mp-badge-variant-tonal-text-color);
-    background-color: var(--mp-badge-variant-tonal-bg-color);
-  }
-
-  // status mixins
-  .status(@status) {
-    &--status-@{status} > &__wrapper > &__content-wrapper > &__content,
-    &--status-@{status} > &__wrapper > &__content-wrapper > &__dot-content {
-      background-color: var(~'--mp-badge-status-@{status}-bg-color');
-      color: var(~'--mp-badge-status-@{status}-text-color');
-    }
-    &.mp-badge--variant-outline.mp-badge--status-@{status} > &__wrapper > &__content-wrapper > &__content,
-    &.mp-badge--variant-outline.mp-badge--status-@{status} > &__wrapper > &__content-wrapper > &__dot-content {
-      color: var(~'--mp-badge-variant-outline-status-@{status}-text-color');
-      background-color: var(--mp-badge-variant-outline-bg-color);
-      border: thin solid var(~'--mp-badge-variant-outline-status-@{status}-text-color');
-    }
-    &.mp-badge--variant-tonal.mp-badge--status-@{status} > &__wrapper > &__content-wrapper > &__content,
-    &.mp-badge--variant-tonal.mp-badge--status-@{status} > &__wrapper > &__content-wrapper > &__dot-content {
-      color: var(~'--mp-badge-variant-tonal-status-@{status}-text-color');
-      background-color: var(~'--mp-badge-variant-tonal-status-@{status}-bg-color');
-    }
-  }
-  .status(default);
-  .status(info);
-  .status(success);
-  .status(warning);
-  .status(danger);
-  .status(primary);
-  .status(secondary);
-  .status(tertiary);
 
   // description
   &--mode-inline > &__wrapper > &__description-wrapper {

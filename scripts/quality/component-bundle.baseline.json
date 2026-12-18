@@ -101,13 +101,13 @@
   },
   {
     "name": "date",
-    "bytes": 308350,
-    "gzip": 97541
+    "bytes": 308396,
+    "gzip": 97550
   },
   {
     "name": "date-range",
-    "bytes": 324545,
-    "gzip": 101933
+    "bytes": 324591,
+    "gzip": 101945
   },
   {
     "name": "dialog",
@@ -256,8 +256,8 @@
   },
   {
     "name": "message",
-    "bytes": 24164,
-    "gzip": 7488
+    "bytes": 24209,
+    "gzip": 7500
   },
   {
     "name": "nav-menu",
@@ -316,13 +316,13 @@
   },
   {
     "name": "progress",
-    "bytes": 10031,
-    "gzip": 4082
+    "bytes": 10129,
+    "gzip": 4102
   },
   {
     "name": "progress-group",
-    "bytes": 10218,
-    "gzip": 3807
+    "bytes": 10345,
+    "gzip": 3829
   },
   {
     "name": "pull-refresh",
@@ -456,8 +456,8 @@
   },
   {
     "name": "time-range",
-    "bytes": 205100,
-    "gzip": 69112
+    "bytes": 205146,
+    "gzip": 69123
   },
   {
     "name": "timeline",

@@ -1,50 +1,46 @@
 @import '../../style/theme/local-scope.less';
+// Auto-generated from W3C DTCG 2025.10 Single Source of Truth.
 :root {
-  --mp-radio-control-color-checked: var(--mp-sys-color-action-primary);
+  --mp-radio-action-padding: 6px;
+  --mp-radio-animation-duration: var(--mp-sys-motion-duration-standard);
   --mp-radio-control-color: var(--mp-sys-color-border-default);
+  --mp-radio-control-color-checked: var(--mp-sys-color-accent);
   --mp-radio-control-color-disabled: var(--mp-sys-color-content-disabled);
   --mp-radio-control-color-error: var(--mp-sys-color-content-danger);
   --mp-radio-control-size: 24px;
-  --mp-radio-action-padding: 6px;
-  --mp-radio-label-text-color: var(--mp-sys-color-content-primary);
-  --mp-radio-label-text-color-disabled: var(--mp-sys-color-content-disabled);
+  --mp-radio-group-gap: 0;
   --mp-radio-label-font-size: var(--mp-font-size-md);
   --mp-radio-label-gap: 0;
-  --mp-radio-group-gap: 0;
-  --mp-radio-animation-duration: var(--mp-sys-motion-duration-standard);
-
-  --mp-radio-status-default-color: var(--mp-color-black);
-  --mp-radio-status-default-bg-color: var(--mp-radio-status-default-color);
-  --mp-radio-status-default-text-color: var(--mp-sys-color-content-on-dark);
-  --mp-radio-status-primary-color: var(--mp-sys-color-action-primary);
-  --mp-radio-status-primary-bg-color: var(--mp-radio-status-primary-color);
-  --mp-radio-status-primary-text-color: var(--mp-sys-color-content-on-dark);
-  --mp-radio-status-secondary-color: rgb(var(--mp-gray-7));
-  --mp-radio-status-secondary-bg-color: var(--mp-radio-status-secondary-color);
-  --mp-radio-status-secondary-text-color: var(--mp-sys-color-content-on-dark);
-  --mp-radio-status-tertiary-color: rgb(var(--mp-gray-6));
-  --mp-radio-status-tertiary-bg-color: var(--mp-radio-status-tertiary-color);
-  --mp-radio-status-tertiary-text-color: var(--mp-sys-color-content-on-dark);
-  --mp-radio-status-info-color: var(--mp-sys-color-status-info);
-  --mp-radio-status-info-bg-color: var(--mp-radio-status-info-color);
-  --mp-radio-status-info-text-color: var(--mp-sys-color-content-on-dark);
-  --mp-radio-status-success-color: var(--mp-sys-color-status-success);
-  --mp-radio-status-success-bg-color: var(--mp-radio-status-success-color);
-  --mp-radio-status-success-text-color: var(--mp-sys-color-content-on-dark);
-  --mp-radio-status-warning-color: var(--mp-sys-color-status-warning);
-  --mp-radio-status-warning-bg-color: var(--mp-radio-status-warning-color);
-  --mp-radio-status-warning-text-color: var(--mp-sys-color-content-on-dark);
-  --mp-radio-status-danger-color: var(--mp-sys-color-status-danger);
+  --mp-radio-label-text-color: var(--mp-sys-color-content-primary);
+  --mp-radio-label-text-color-disabled: var(--mp-sys-color-content-disabled);
   --mp-radio-status-danger-bg-color: var(--mp-radio-status-danger-color);
-  --mp-radio-status-danger-text-color: var(--mp-sys-color-content-on-dark);
-}
-
-:root[maple-theme='dark'] {
-  --mp-radio-status-default-color: rgb(var(--mp-gray-9));
-  --mp-radio-status-default-text-color: var(--mp-sys-color-content-on-bright);
-  --mp-radio-status-secondary-color: rgb(var(--mp-gray-4));
-  --mp-radio-status-tertiary-color: rgb(var(--mp-gray-2));
-  --mp-radio-status-tertiary-text-color: var(--mp-sys-color-content-primary);
+  --mp-radio-status-danger-color: var(--mp-sys-color-status-danger);
+  --mp-radio-status-danger-text-color: var(--mp-sys-color-content-on-danger);
+  --mp-radio-status-default-bg-color: var(--mp-radio-status-default-color);
+  --mp-radio-status-default-color: var(--mp-sys-color-status-default);
+  --mp-radio-status-default-text-color: var(--mp-sys-color-content-on-default);
+  --mp-radio-status-info-bg-color: var(--mp-radio-status-info-color);
+  --mp-radio-status-info-color: var(--mp-sys-color-status-info);
+  --mp-radio-status-info-text-color: var(--mp-sys-color-content-on-info);
+  --mp-radio-status-primary-bg-color: var(--mp-radio-status-primary-color);
+  --mp-radio-status-primary-color: var(--mp-sys-color-action-primary);
+  --mp-radio-status-primary-text-color: var(--mp-sys-color-content-on-action);
+  --mp-radio-status-secondary-bg-color: var(--mp-radio-status-secondary-color);
+  --mp-radio-status-secondary-color: var(--mp-sys-color-status-secondary);
+  --mp-radio-status-secondary-text-color: var(--mp-sys-color-content-on-secondary);
+  --mp-radio-status-success-bg-color: var(--mp-radio-status-success-color);
+  --mp-radio-status-success-color: var(--mp-sys-color-status-success);
+  --mp-radio-status-success-text-color: var(--mp-sys-color-content-on-success);
+  --mp-radio-status-tertiary-bg-color: var(--mp-radio-status-tertiary-color);
+  --mp-radio-status-tertiary-color: var(--mp-sys-color-status-tertiary);
+  --mp-radio-status-tertiary-text-color: var(--mp-sys-color-content-on-tertiary);
+  --mp-radio-status-warning-bg-color: var(--mp-radio-status-warning-color);
+  --mp-radio-status-warning-color: var(--mp-sys-color-status-warning);
+  --mp-radio-status-warning-text-color: var(--mp-sys-color-content-on-warning);
+  --mp-radio-control-border-width: 2px;
+  --mp-radio-control-background: var(--mp-sys-color-surface-default);
+  --mp-radio-segment-border-radius: var(--mp-sys-control-radius);
+  --mp-radio-outline-border-radius: var(--mp-sys-control-radius);
 }
 
 @import './radio-button-token.less';

@@ -34,8 +34,10 @@ export default defineComponent({
           id={id}
           class={classes(
             n(),
+            n(`--variant-${props.variant}`),
             n(`--${props.variant}`),
             n(`--size-${props.size}`),
+            [!!props.status, n(`--status-${props.status}`)],
             [!!props.status, n(`--${props.status}`)],
             [!!form, n('--form')],
           )}

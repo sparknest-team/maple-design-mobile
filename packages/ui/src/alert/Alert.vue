@@ -6,8 +6,10 @@
       :class="
         classes(
           n(),
+          n(`--status-${status}`),
+          n(`--variant-${variant}`),
           n(`--${status}`),
-          n(variant === 'default' || variant === 'text' ? `--variant-${variant}` : `--${variant}`),
+          [variant !== 'default' && variant !== 'text', n(`--${variant}`)],
           [hasTitle(), n('--with-title')],
           [banner, n('--banner')],
           [center, n('--center')],

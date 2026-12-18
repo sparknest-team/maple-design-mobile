@@ -331,8 +331,8 @@ import {
 | `--mp-input-control-padding-horizontal` | `0` | `padding` |
 | `--mp-input-counter-color` | `var(--mp-field-suffix-text-color)` | `color` |
 | `--mp-input-counter-font-size` | `12px` | `font-size` |
-| `--mp-input-feedback-duration` | `1s` | `animation` |
 | `--mp-input-feedback-danger-color` | `var(--mp-sys-color-content-danger)` | `color` |
+| `--mp-input-feedback-duration` | `1s` | `animation` |
 | `--mp-input-feedback-success-color` | `var(--mp-sys-color-content-success)` | `color` |
 | `--mp-input-feedback-validating-color` | `var(--mp-sys-color-content-brand)` | `color` |
 | `--mp-input-feedback-warning-color` | `var(--mp-sys-color-content-warning)` | `color` |

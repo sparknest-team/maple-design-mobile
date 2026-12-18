@@ -9,37 +9,60 @@
   border: var(--mp-notice-bar-border-width) solid transparent;
   overflow: hidden;
 
-  .notice-bar-variants(@type, @palette) {
-    &--@{type}&--variant-default {
-      color: var(~'--mp-notice-bar-@{type}-color');
-      background: var(~'--mp-notice-bar-@{type}-background');
-      border-color: transparent;
-    }
-    &--@{type}&--variant-tonal {
-      color: var(~'--mp-notice-bar-accent-@{type}-color');
-      background: var(~'--mp-notice-bar-tonal-@{type}-background');
-      border-color: transparent;
-    }
-    &--@{type}&--variant-standard {
-      color: var(~'--mp-notice-bar-accent-@{type}-color');
-      .standard-surface(@palette);
-    }
-    &--@{type}&--variant-outline {
-      color: var(~'--mp-notice-bar-accent-@{type}-color');
-      background: transparent;
-      border-color: var(~'--mp-notice-bar-accent-@{type}-color');
-    }
-    &--@{type}&--variant-text {
-      color: var(~'--mp-notice-bar-accent-@{type}-color');
-      background: transparent;
-      border-color: transparent;
+  .notice-bar-status-register(@type, @palette) {
+    &--status-@{type},
+    &--@{type} {
+      --mp-internal-notice-bar-solid-fg: var(~'--mp-notice-bar-@{type}-color');
+      --mp-internal-notice-bar-solid-bg: var(~'--mp-notice-bar-@{type}-background');
+      --mp-internal-notice-bar-accent-fg: var(~'--mp-notice-bar-accent-@{type}-color');
+      --mp-internal-notice-bar-tonal-bg: var(~'--mp-notice-bar-tonal-@{type}-background');
+      --mp-internal-notice-bar-standard-bg: color-mix(
+        in srgb,
+        var(~'--mp-sys-color-status-@{palette}') var(--mp-sys-recipe-standard-bg-mix),
+        var(--mp-sys-color-surface-default)
+      );
+      --mp-internal-notice-bar-standard-border: color-mix(
+        in srgb,
+        var(~'--mp-sys-color-status-@{palette}') var(--mp-sys-recipe-standard-border-mix),
+        var(--mp-sys-color-surface-default)
+      );
     }
   }
 
-  .notice-bar-variants(info, info);
-  .notice-bar-variants(success, success);
-  .notice-bar-variants(warning, warning);
-  .notice-bar-variants(danger, danger);
+  .notice-bar-status-register(info, info);
+  .notice-bar-status-register(success, success);
+  .notice-bar-status-register(warning, warning);
+  .notice-bar-status-register(danger, danger);
+
+  &--variant-default {
+    color: var(--mp-internal-notice-bar-solid-fg);
+    background: var(--mp-internal-notice-bar-solid-bg);
+    border-color: transparent;
+  }
+
+  &--variant-tonal {
+    color: var(--mp-internal-notice-bar-accent-fg);
+    background: var(--mp-internal-notice-bar-tonal-bg);
+    border-color: transparent;
+  }
+
+  &--variant-standard {
+    color: var(--mp-internal-notice-bar-accent-fg);
+    background-color: var(--mp-internal-notice-bar-standard-bg);
+    border-color: var(--mp-internal-notice-bar-standard-border);
+  }
+
+  &--variant-outline {
+    color: var(--mp-internal-notice-bar-accent-fg);
+    background: transparent;
+    border-color: var(--mp-internal-notice-bar-accent-fg);
+  }
+
+  &--variant-text {
+    color: var(--mp-internal-notice-bar-accent-fg);
+    background: transparent;
+    border-color: transparent;
+  }
 
   &__left,
   &__right {
