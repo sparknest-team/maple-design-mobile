@@ -19,7 +19,7 @@ describe('SafeArea native adapter', () => {
     const style = document.documentElement.style
     expect(style.getPropertyValue('--mp-safe-area-top')).toBe('')
     expect(style.getPropertyValue('--mp-safe-area-bottom')).toBe('0px')
-    expect(theme.element.style.getPropertyValue('--mp-primary-6')).toBe('1, 2, 3')
+    expect(theme.element.style.getPropertyValue('--mp-primary-6')).toBe('#010203')
     theme.unmount()
     expect(style.getPropertyValue('--mp-safe-area-bottom')).toBe('0px')
     SafeArea.setInsets(null)
