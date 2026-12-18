@@ -1,55 +1,24 @@
 # 表单
 
-
-横向 FormItem 默认不启用 Row 的栅格 gutter，表单项各尺寸均保留默认 16px 间距，size 控制控件高度和字号；显式 `row-props.gutter` 仍优先。表单输入与选择字段默认使用 `outline`，可按需指定 `filled` 或 `standard`。
-
-通过 `for` 将字段标签关联到输入框的 `id`。
-
-## 字段名称
-
-客户端挂载后，默认标签会关联内容区中唯一的文本输入框、文本域或下拉框。点击标签可聚焦该字段。增加第二个独立控件时，内容区使用可见标签作为分组名称，各控件应分别提供自己的名称。显式设置 `for` 与字段 `id` 可在服务端首屏就建立关联，也适用于需要指定目标的复合字段。只读展示会清除该目标。 流式渲染时，标签可能先于异步子组件的字段送达浏览器。需要首屏即可点击标签时，在父组件中确定稳定 ID，通过子组件传给实际输入元素；列表中的每一行使用各自的 ID。
-
-显式 `validate-status="error"` 且没有自动校验错误时，字段会通过 `aria-describedby` 关联可见的 `help` 文案或插槽；业务已有的描述会保留。自动错误出现时优先关联自动错误。
-
-在 Vue 3.2.47 的 SSR 场景中，如果多个异步表单项在服务端和客户端的完成顺序相反，后续单独更新某一项时，自动错误描述可能重复 ID 或指向其他字段。仅为 Input 设置稳定 `id` 不能避免此问题；Vue 3.5.45 的同场景对照正常。
-
-在 Shadow DOM 中使用延迟编辑 Slider 时，即使将弹层传送到 `body`，滑块和数字输入也能关联当前表单校验错误，或显式错误状态下的纯文本 `help`。若使用 `#help` 插槽或原 ShadowRoot 内的业务提示，可设置 `:popup-container="false"`，或将同一根内的元素传给 `popup-container`。
-
-嵌套的 `no-style` 字段进入 `read-pretty` 展示后，该字段的校验反馈会隐藏。此时用 `setFields` 更新它的错误，父项的错误描述只保留其他可编辑字段仍需展示的错误。
-
-用 `KeepAlive` 缓存嵌套的 `no-style` 字段时，字段停用期间父项会撤下它的错误说明。重新激活后，父项会展示该字段当前的错误，包括停用期间通过 `setFields` 更新的消息。
-
-FormItem 中只有一个延迟编辑的 Input 时，可见标签在关闭状态下关联触发按钮，打开后关联原生输入框。加入第二个输入框时，请分别提供字段名称，FormItem 标签用于命名整组。
-
-直接编辑模式下，为单个字段设置可见标签时，可将 FormItem 的 `for` 与控件的 `id` 对应；选择、日期和时间字段的原生输入不会用 placeholder 覆盖已关联的标签。显式 `aria-label` 或 `aria-labelledby` 仍按原生无障碍名称规则优先。placeholder 只是未提供标签时的回退，不能替代清晰的字段标签。日期和时间范围字段在 FormItem 中会将表单标签关联到范围分组；组件提供本地化的起止名称。若 `for` 指向其他控件，不会将该标签误关联到范围分组。 默认标签与单个范围字段关联。客户端识别到范围字段与独立输入并列时，可见标签命名整组，各字段应提供独立名称。单值 Slider 在 `for` 匹配组件 `id` 时为滑块及可选数字输入关联该标签；点击默认原生标签可聚焦未禁用的滑块；阻止标签点击默认行为可取消该聚焦。范围 Slider 的 `id` 与 `for` 匹配时，表单标签命名整个分组；仍应使用 `aria-label` 数组分别命名两个端点。 `tooltip` 提示按钮可单独聚焦，其名称不会合并到字段标签中。
+具有数据收集、校验和提交功能的表单，搭配 `FormItem` 使用。`FormItem` 设置 `label` 时渲染外置标签并关闭控件浮动提示，未设置时控件继续使用浮动占位文案；输入与选择字段默认使用 `outline` 外观。
 
 ## 基础示例
 
 ### 基础表单
 
-函数规则返回 true 表示通过，返回错误文字或 false 表示业务校验不通过。意外 throw 或 Promise 拒绝仍会使公开 `validate()` 拒绝，调用方需要处理该异常；当前任务会释放 validating，不合成新的业务错误，之前已有的业务错误消息继续保留。旧任务异常不会清理更新任务的等待状态。
+展示多类型表单控件的统一校验与提交、重置流程；函数规则返回 true 表示通过，返回错误文字或 false 表示业务校验不通过。
 
 ```demo
 ../example/demos/example.vue
-```
-
-## 阅读方向
-
-### 紧凑账户表单
-
-Form 与 FormItem 的 content-align 支持 start、center、end，label-align 支持 start、end；默认内容 start、标签 end。默认 LTR 位置保持不变，RTL 按阅读方向排列。字段覆盖优先于 Form，逐实例标签列样式保持最高优先级。切换方向不重置业务值、校验结果或只读/禁用状态。
-
-在已绑定 `model` 的 Form 中，编辑时可用 `compact` 联动外层 FormItem 的 `layout` 与 `hide-label`。内层字段保持挂载，隐藏外层标签时，输入框仍需有可访问名称。
-
-```demo
-../example/demos/compact-account.vue
 ```
 
 ## 表单外观与布局
 
 ### 布局切换与单项覆盖
 
-`edit-mode` 表示编辑模式：`direct` 始终显示控件；`popup` 打开移动编辑弹层。`readPretty` 是独立布尔属性。FormItem 和字段未设置时继承上层。
+`edit-mode` 表示编辑模式：`direct` 始终显示控件；`popup` 打开移动编辑弹层。`readPretty` 是独立布尔属性。FormItem 和字段未设置时继承上层。横向 FormItem 默认不启用 Row 的栅格 gutter，保留默认 16px 间距，可通过 `row-props.gutter` 显式覆盖。
+
+阅读方向与对齐：`content-align` 支持 `start`、`center`、`end`（默认 `start`），`label-align` 支持 `start`、`end`（默认 `end`）；LTR 下保持默认布局，RTL 按阅读方向排列，字段覆盖与逐实例标签列样式优先，切换方向不重置业务值、校验结果或只读/禁用状态。
 
 组合切换 `vertical`、`horizontal`、`inline` 布局与 `direct / popup` 编辑方式及独立的 `readPretty` 阅读开关，对比标签、控件、字段值及长文字换行的对齐效果，已有数据保持不变。备注项可单独覆盖布局或恢复继承。`popup` 点击字段值进入弹层并确认保存；`readPretty` 通过 `read-pretty` 展示纯文字。
 
@@ -57,6 +26,14 @@ Form 与 FormItem 的 content-align 支持 start、center、end，label-align �
 
 ```demo
 ../example/demos/layout-comparison.vue
+```
+
+### 紧凑账户表单
+
+在已绑定 `model` 的 Form 中，编辑时可用 `compact` 联动外层 FormItem 的 `layout` 与 `hide-label`。内层字段保持挂载，隐藏外层标签时，输入框仍需有可访问名称。
+
+```demo
+../example/demos/compact-account.vue
 ```
 
 ### 标签与内容装饰
@@ -131,13 +108,6 @@ horizontal 默认标签占 5/24、内容占 19/24；Cedar 默认 horizontal，Ma
 ```demo
 ../example/demos/selection-summary.vue
 ```
-
-### 介绍
-
-提供了对所有表单组件进行控制的能力，需要搭配 `FormItem` 组件使用。
-
-- `FormItem` 写了 `label`：外置标签（上下 / 左右），并自动关闭 Input / Select 的浮动 placeholder。
-- `FormItem` 未写 `label`：控件继续使用浮动 placeholder（`placeholder` + `hint`）。
 
 ### 层级选择字段
 
@@ -223,7 +193,7 @@ Form 支持 `direct / popup`，未设置时保留字段各自的默认值；Form
 
 ### 校验展示状态
 
-显式 validate-status 优先于自动状态；仅 error 显示错误，其他状态显示 help。它不改变 validate 的真实结果。自动校验经过 validating → success/error；clearValidate 恢复未校验状态。setFields 仅传 message 设为 error，status=''、message='' 可清空。
+显式 validate-status 优先于自动状态；仅 danger 显示错误，其他状态显示 help。它不改变 validate 的真实结果。自动校验经过 validating → success/danger；clearValidate 恢复未校验状态。setFields 仅传 message 设为 danger，status=''、message='' 可清空。显式 `validate-status="success"` 会使边框变绿，自动校验通过保持默认边框并在开启 `feedback` 时仅显示反馈图标；`validating` 保持默认边框且不触发控件 loading。
 
 ```demo
 ../example/demos/presentation-status.vue
@@ -362,7 +332,7 @@ Form 支持 `direct / popup`，未设置时保留字段各自的默认值；Form
 
 在 `setup` 中调用 `useFormErrorDescription()`，将返回的 `describe(existingIds)` 绑定到实际交互元素的 `aria-describedby`，可保留已有描述并随 FormItem 错误显示或清除同步错误 ID。控件不在 FormItem 内时仅保留已有描述。
 
-示例使用原生按钮提供 Enter/Space 操作与 checkbox 语义，读取 `mergedDisabled` / `mergedReadonly` 继承 Form 和 FormItem 状态。未传的布尔配置使用 `undefined`，避免覆盖父级；点击切换值后通知 `eventHandlers.onChange`，焦点事件也交给表单。
+示例使用原生按钮提供 Enter/Space 操作与 checkbox 语义，读取 `mergedDisabled` / `mergedReadonly` / `mergedStatus` 继承 Form 和 FormItem 状态，并在 `mergedStatus === 'danger'` 时绑定 `aria-invalid`。未传的布尔配置使用 `undefined`，避免覆盖父级；点击切换值后通知 `eventHandlers.onChange`，焦点事件也交给表单。
 
 ```demo
 ../example/demos/custom-control.vue
@@ -407,6 +377,27 @@ Form 支持 `direct / popup`，未设置时保留字段各自的默认值；Form
 ```demo
 ../example/demos/empty-text.vue
 ```
+
+## 无障碍与进阶说明
+
+<details>
+<summary>展开查看无障碍标签与特殊环境说明</summary>
+
+**标签与无障碍关联**
+
+- 单控件默认关联：客户端挂载后，默认标签会关联内容区中唯一的文本输入框、文本域或下拉框，点击标签即可聚焦；只读展示会清除该目标。
+- 显式 `for` 与 `id`：在 SSR 首屏、流式渲染（在父组件确定稳定 ID 并传给实际输入元素，列表行使用各自 ID）或复合字段指定目标时，显式设置 `for` 与控件 `id`；显式 `aria-label` 或 `aria-labelledby` 按原生规则优先，选择/日期/时间控件不会用 `placeholder` 覆盖已关联标签。
+- 错误与帮助描述：显式 `validate-status="danger"` 且无自动校验错误时，通过 `aria-describedby` 关联可见 `help` 文案或插槽并保留已有描述；自动错误出现时优先关联自动错误。
+- 多控件与分组命名：同一 `FormItem` 内存在多个独立控件（含范围字段与独立输入并列）时，可见标签作为整组名称，请为各控件分别提供独立名称。日期/时间范围字段会自动将表单标签关联到范围分组并提供本地化起止名称；单值/范围 Slider 在 `for` 匹配组件 `id` 时分别关联滑块或整个分组（范围 Slider 请使用 `aria-label` 数组命名两端），`tooltip` 按钮可单独聚焦且不并入字段标签。单个延迟编辑 Input 关闭时标签关联触发按钮，打开后关联原生输入框。
+
+**校验异常与特殊环境**
+
+- **函数规则异常与状态保留**：校验函数意外 throw 或返回的 Promise 拒绝时，公开 `validate()` 仍会拒绝并由调用方处理；当前任务会释放 `validating` 状态且不合成新的业务错误，保留此前已有的业务错误消息，旧任务异常不会清理新任务的等待状态。
+- **SSR 异步顺序（Vue 3.2.47 vs 3.5.45）**：在 Vue 3.2.47 的 SSR 场景中，若多个异步表单项在服务端与客户端完成顺序相反，后续单独更新某项时自动错误描述可能重复 ID 或指向其他字段（仅设稳定 Input `id` 不能避免）；Vue 3.5.45 同场景对照正常。
+- **Shadow DOM 延迟编辑 Slider**：即使弹层传送到 `body`，滑块和数字输入也能关联当前表单校验错误或显式错误状态下的纯文本 `help`；若使用 `#help` 插槽或原 ShadowRoot 内的提示，可设置 `:popup-container="false"` 或传入同一根内的容器元素。
+- **嵌套 `no-style` 与 `read-pretty` / `KeepAlive`**：嵌套 `no-style` 字段进入 `read-pretty` 后会隐藏校验反馈，用 `setFields` 更新其错误时父项仅保留其他可编辑字段的错误；被 `KeepAlive` 停用期间父项会撤下其错误说明，重新激活后恢复当前错误（含停用期间通过 `setFields` 更新的消息）。
+
+</details>
 
 ## API
 
@@ -525,7 +516,7 @@ import type {
 | `required`          | 是否必填（显示星号，并自动追加必填规则）                                                                | _boolean_                                              | `false`          |
 | `hide-label`        | 是否隐藏标签                                                                                            | _boolean_                                              | `false`          |
 | `feedback`          | 在输入框显示校验反馈图标，异步校验期间显示加载状态                                                      | _boolean_                                              | `false`          |
-| `validate-status`   | 手动指定反馈状态；省略时由校验结果决定                                                                  | _'success' \| 'warning' \| 'error' \| 'validating'_    | `-`              |
+| `validate-status`   | 手动指定反馈状态；省略时由校验结果决定                                                                  | _'success' \| 'warning' \| 'danger' \| 'validating'_   | `-`              |
 | `hide-asterisk`     | 是否隐藏必填星号                                                                                        | _boolean_                                              | `false`          |
 | `asterisk-position` | 必填星号在字段标签中的逻辑 start/end 位置，默认 start；不是表单或浮层位置                               | _'start' \| 'end'_                                     | `'start'`        |
 | `help`              | 帮助文案（无错误时展示）                                                                                | _string_                                               | `-`              |

@@ -232,7 +232,6 @@ InputPassword 透传 Input 的全部属性、事件和插槽。`open` 仅控制�
 | `word-slice`      | 自定义超长截取方法                                         | `function`                                 |     `-`     |
 | `readonly`        | 是否只读                                                   | `boolean`                                  |   `false`   |
 | `disabled`        | 是否禁用                                                   | `boolean`                                  |   `false`   |
-| `error`           | 是否显示错误状态                                           | `boolean`                                  |   `false`   |
 | `status` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | `undefined` |
 | `clearable`       | 是否可清除；有值且可编辑时清除图标常驻显示                 | `boolean`                                  |   `false`   |
 | empty-value       | 清空输出；省略时清空返回空字符串，不影响手动删除           | `string \| null \| (() => string \| null)` | `undefined` |
@@ -333,7 +332,7 @@ import {
 | `--mp-input-counter-color` | `var(--mp-field-suffix-text-color)` | `color` |
 | `--mp-input-counter-font-size` | `12px` | `font-size` |
 | `--mp-input-feedback-duration` | `1s` | `animation` |
-| `--mp-input-feedback-error-color` | `var(--mp-sys-color-content-danger)` | `color` |
+| `--mp-input-feedback-danger-color` | `var(--mp-sys-color-content-danger)` | `color` |
 | `--mp-input-feedback-success-color` | `var(--mp-sys-color-content-success)` | `color` |
 | `--mp-input-feedback-validating-color` | `var(--mp-sys-color-content-brand)` | `color` |
 | `--mp-input-feedback-warning-color` | `var(--mp-sys-color-content-warning)` | `color` |

@@ -129,11 +129,12 @@ describe('verification-code', () => {
     wrapper.unmount()
   })
 
-  test('error and size classes', async () => {
+  test('status and size classes', async () => {
     const wrapper = mount(VarVerificationCode, {
-      props: { editMode: 'direct', modelValue: '', length: 4, error: true, size: 'lg' },
+      props: { editMode: 'direct', modelValue: '', length: 4, status: 'danger', size: 'lg' },
     })
 
+    expect(wrapper.classes()).toContain('mp-verification-code--status-danger')
     expect(wrapper.classes()).toContain('mp-verification-code--size-lg')
 
     wrapper.unmount()

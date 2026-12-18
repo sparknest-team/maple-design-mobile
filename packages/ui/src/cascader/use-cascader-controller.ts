@@ -43,17 +43,8 @@ export function useCascaderController(
   const _inputValue = ref(props.defaultInputValue)
   const _open = ref(props.defaultOpen)
 
-  const {
-    mergedDisabled,
-    mergedReadonly,
-    mergedError,
-    mergedSize,
-    mergedStatus,
-    eventHandlers,
-    group,
-    hasOuterLabel,
-    feedback,
-  } = useInputForm(props)
+  const { mergedDisabled, mergedReadonly, mergedSize, mergedStatus, eventHandlers, group, hasOuterLabel, feedback } =
+    useInputForm(props)
   const source = useOptionRequest<CascaderOption>(
     () => props.options,
     () => mergedDisabled.value || !!props.readPretty,
@@ -694,7 +685,6 @@ export function useCascaderController(
     handleRemove,
     mergedDisabled,
     mergedReadonly,
-    mergedError,
     mergedSize,
     mergedStatus,
     handleKeyDown,

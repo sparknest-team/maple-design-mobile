@@ -160,13 +160,6 @@
       "kind": "boolean"
     },
     {
-      "name": "error",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "description": "未传时继承表单错误状态",
-      "kind": "boolean"
-    },
-    {
       "name": "active-color",
       "type": "string",
       "defaultValue": "undefined",

@@ -24,7 +24,7 @@ const cases = [
 test.each(cases)(
   '%s exposes explicit error help through its SSR and hydrated interactive target',
   async (_name, Component, selector, props) => {
-    const status = ref<'error' | 'success'>('error')
+    const status = ref<'danger' | 'success'>('danger')
     const Fixture = defineComponent({
       setup: () => () =>
         h(Form, { editMode: 'direct', model: { value: null } }, () =>
@@ -66,7 +66,7 @@ test.each(cases)(
       await nextTick()
       expect(target.getAttribute('aria-describedby')?.split(/\s+/)).not.toContain(id)
       expect(target.getAttribute('aria-describedby')?.split(/\s+/)).toContain('external')
-      status.value = 'error'
+      status.value = 'danger'
       await nextTick()
       expect(target.getAttribute('aria-describedby')?.split(/\s+/)).toContain(id)
     } finally {
@@ -86,7 +86,7 @@ test.each([
     createSSRApp({
       render: () =>
         h(Form, { editMode: 'direct', model: { value: null } }, () =>
-          h(FormItem, { field: 'value', label: 'Value', validateStatus: 'error', help: 'Explicit error' }, () =>
+          h(FormItem, { field: 'value', label: 'Value', validateStatus: 'danger', help: 'Explicit error' }, () =>
             h(Component as any, { editMode: 'direct', 'aria-describedby': 'external' }),
           ),
         ),

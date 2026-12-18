@@ -1,3 +1,10 @@
 @import './token.less';
 // Auto-migrated from SFC <style> / sibling less. Do not hand-edit path layout without care.
 @import './form-details';
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-form-details-leave-active,
+  .mp-form-details__message-leave-active {
+    transition: none;
+  }
+}

@@ -12,7 +12,7 @@ const MpCustomFormComponent = defineComponent({
   emits: ['update:modelValue'],
   setup(props, { attrs, emit, slots }) {
     const { describe } = useFormErrorDescription()
-    const { mergedDisabled, mergedReadonly, mergedError, eventHandlers } = Form.useFormItem({
+    const { mergedDisabled, mergedReadonly, mergedStatus, eventHandlers } = Form.useFormItem({
       disabled: computed(() => props.disabled),
       readonly: computed(() => props.readonly),
     })
@@ -31,7 +31,7 @@ const MpCustomFormComponent = defineComponent({
             'mp-custom-form-component',
             {
               'mp-custom-form-component--disabled': mergedDisabled.value || mergedReadonly.value,
-              'mp-custom-form-component--error': mergedError.value,
+              'mp-custom-form-component--status-danger': mergedStatus.value === 'danger',
             },
           ],
         },
@@ -44,6 +44,7 @@ const MpCustomFormComponent = defineComponent({
               class: 'mp-custom-form-component__container',
               'aria-checked': props.modelValue,
               'aria-readonly': mergedReadonly.value,
+              'aria-invalid': mergedStatus.value === 'danger' ? true : undefined,
               'aria-describedby': describe(attrs['aria-describedby']),
               disabled: mergedDisabled.value,
               onClick: toggle,
@@ -121,7 +122,7 @@ const readonly = ref(false)
     cursor: not-allowed;
   }
 
-  &--error {
+  &--status-danger {
     color: var(--mp-color-danger);
   }
 }

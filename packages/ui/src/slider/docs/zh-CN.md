@@ -148,7 +148,6 @@
 | orientation | 'horizontal' / 'vertical' | 'horizontal' | 轨道朝向；非法枚举在开发期提示。 |
 | disabled | boolean | undefined | 禁用交互，省略时继承表单。 |
 | readonly | boolean | undefined | 只读保留焦点和提示，禁止改变数值。 |
-| error | boolean | undefined | 错误外观，省略时继承表单。 |
 | status | `SemanticStatus` | undefined | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | marks | Record<number, string> | undefined | 范围内位置的文字标记。 |
 | show-ticks | boolean | false | 显示步长刻度，最多 1000 个。 |

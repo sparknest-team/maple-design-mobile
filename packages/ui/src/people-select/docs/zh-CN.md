@@ -108,7 +108,6 @@ setPropsDefaults 在挂载前配置一次，修改组件定义的默认属性；
 | edit-mode | FieldEditMode<br>`'direct' \| 'popup'` | undefined | 字段编辑入口，省略时继承 FormItem / Form，否则 direct。 |
 | disabled | boolean | undefined | 省略时继承表单；允许读取姓名，禁止打开、选择和清空。 |
 | status | `SemanticStatus` | undefined | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
-| error | boolean | false | 是否为错误状态；未设置时继承 FormItem |
 | readonly | boolean | undefined | 省略时继承表单；保留回显读取，禁止编辑。 |
 | filterable | boolean | true | 显示候选搜索输入。 |
 | filter-option | FilterOption | undefined | 本地过滤策略；函数候选默认不重复过滤，数组默认过滤。 |

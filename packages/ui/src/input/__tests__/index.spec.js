@@ -236,7 +236,7 @@ test('input maxLength errorOnly keeps the value and exposes error state', () => 
 
   expect(wrapper.find('.mp-input__inner').attributes('maxlength')).toBeUndefined()
   expect(wrapper.find('.mp-input__word-limit').text()).toBe('4/3')
-  expect(wrapper.find('.mp-field-decorator--error').exists()).toBe(true)
+  expect(wrapper.find('.mp-field-decorator--status-danger').exists()).toBe(true)
 
   wrapper.unmount()
 })

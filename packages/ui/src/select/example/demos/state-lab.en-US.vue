@@ -7,15 +7,22 @@ const options = [
   { label: 'Design', value: 'design' },
   { label: 'Operations', value: 'ops', disabled: true },
 ]
-const __demoState = __demoReactive({ disabled: false, readonly: false, error: false })
+const __demoState = __demoReactive({ disabled: false, readonly: false })
+const danger = ref(false)
 </script>
 <template>
   <mp-space direction="column" :size="16">
     <mp-space wrap>
       <mp-checkbox v-model="__demoState['disabled']">disabled</mp-checkbox>
       <mp-checkbox v-model="__demoState['readonly']">readonly</mp-checkbox>
-      <mp-checkbox v-model="__demoState['error']">error</mp-checkbox>
+      <mp-checkbox v-model="danger">danger</mp-checkbox>
     </mp-space>
-    <mp-select v-model="value" :options="options" clearable v-bind="__demoState"></mp-select>
+    <mp-select
+      v-model="value"
+      :options="options"
+      clearable
+      v-bind="__demoState"
+      :status="danger ? 'danger' : undefined"
+    ></mp-select>
   </mp-space>
 </template>

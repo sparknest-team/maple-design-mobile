@@ -56,7 +56,7 @@
     color: var(--mp-internal-radio-instance-checked, var(--mp-radio-control-color-checked));
   }
   .status(@status) {
-    &--status-@{status}.mp-radio--checked:not(.mp-radio--error):not(.mp-radio--disabled) &__control {
+    &--status-@{status}.mp-radio--checked:not(.mp-radio--disabled) &__control {
       color: var(--mp-internal-radio-instance-checked, var(~'--mp-radio-status-@{status}-color'));
     }
   }
@@ -71,7 +71,7 @@
   &--checked &__icon::after {
     transform: scale(1);
   }
-  &--error:not(.mp-radio--disabled) &__control {
+  &--status-danger:not(.mp-radio--disabled) &__control {
     color: var(--mp-radio-control-color-error);
   }
   &--disabled &__control {

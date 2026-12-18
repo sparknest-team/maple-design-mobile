@@ -143,13 +143,6 @@
       "initial": "default"
     },
     {
-      "name": "error",
-      "description": "是否为错误状态；未设置时继承 FormItem",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "kind": "boolean"
-    },
-    {
       "name": "readonly",
       "description": "未设置时继承 Form，显式 false 覆盖",
       "type": "boolean",

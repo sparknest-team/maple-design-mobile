@@ -47,7 +47,6 @@
       :hint="false"
       :disabled="mergedDisabled"
       :readonly="mergedReadonly"
-      :error="error"
     >
       <mp-select
         v-if="fields.length"
@@ -77,7 +76,7 @@
         :model-value="computedValue"
         :model-modifiers="modelModifiers"
         v-bind="getReferenceAttrs()"
-        :error="error"
+        :status="mergedStatus"
         :type="type"
         :ariaLabel="getLabel()"
         :placeholder="searchPlaceholder"

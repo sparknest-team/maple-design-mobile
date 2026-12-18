@@ -14,7 +14,6 @@
         :input-value="computedInputValue"
         :disabled="mergedDisabled"
         :readonly="mergedReadonly"
-        :error="mergedError"
         :multiple="multiple"
         :clearable="clearable && !loading"
         :searchable="filterable"
@@ -46,7 +45,9 @@
           <slot name="prefix" />
         </template>
         <template v-if="$slots.selected" #selected><slot name="selected" /></template>
-        <template v-if="$slots.suffix" #suffix><slot name="suffix" /></template>
+        <template v-if="$slots.suffix || feedback" #suffix
+          ><slot name="suffix" /><InputFeedback :status="feedback"
+        /></template>
         <template v-if="$slots['clear-icon']" #clear-icon="scope"><slot name="clear-icon" v-bind="scope" /></template>
         <template v-if="$slots['arrow-icon']" #arrow-icon="scope">
           <slot name="arrow-icon" v-bind="scope" />
@@ -89,6 +90,7 @@ import {
   watchPostEffect,
 } from 'vue'
 import SelectionField from '../_components/selection-field/SelectionField.vue'
+import InputFeedback from '../input/InputFeedback.vue'
 import { isShadowRoot } from '../_utils/is-shadow-root'
 import { createNamespace, getPrefixCls } from '../utils/components'
 import { useId } from '../utils/vue-compat'
@@ -109,11 +111,11 @@ const {
   computedInputValue,
   mergedDisabled,
   mergedReadonly,
-  mergedError,
   mergedSize,
   mergedStatus,
   mergedVariant,
   mergedHint,
+  feedback,
   computedOpen,
   showSearchPanel,
   filteredLeafOptions,

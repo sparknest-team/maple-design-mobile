@@ -1,21 +1,24 @@
 <template>
   <div
     ref="root"
-    :class="
-      classes(
-        n(),
-        [mergedStatus, n(`--status-${mergedStatus}`)],
-        [mergedError, n('--error')],
-        [mergedDisabled, n('--disabled')],
-      )
-    "
+    :aria-invalid="mergedStatus === 'danger' ? true : ($attrs['aria-invalid'] as HTMLAttributes['aria-invalid'])"
+    :class="classes(n(), [mergedStatus, n(`--status-${mergedStatus}`)], [mergedDisabled, n('--disabled')])"
   >
     <canvas ref="canvas" width="0" height="0"></canvas>
   </div>
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref } from 'vue'
+import {
+  computed,
+  defineComponent,
+  onActivated,
+  onBeforeUnmount,
+  onDeactivated,
+  onMounted,
+  ref,
+  type HTMLAttributes,
+} from 'vue'
 import { getRect, getStyle, toNumber } from '@maple-design/shared-vue'
 import { onWindowResize, useEventListener } from '@maple-design/use-vue'
 import { useFormItem } from '../form/item-provide'
@@ -29,7 +32,7 @@ export default defineComponent({
   props,
   emits: ['start', 'signing', 'end'],
   setup(props, { emit }) {
-    const { mergedStatus, mergedError, mergedDisabled } = useFormItem({
+    const { mergedStatus, mergedDisabled } = useFormItem({
       status: computed(() => props.status),
     })
     const root = ref<HTMLElement>()
@@ -298,7 +301,6 @@ export default defineComponent({
       n,
       classes,
       mergedStatus,
-      mergedError,
       mergedDisabled,
       confirm,
       reset,

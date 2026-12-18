@@ -98,16 +98,6 @@ onThemeChange()
     <ExampleDemo v-else />
   </section>
 
-  <h2 class="mobile-demo-group-heading" data-demo-group="reading-direction">
-    <span lang="zh-CN">阅读方向</span>
-    <span lang="en-US">Reading direction</span>
-  </h2>
-
-  <section data-demo="compact-account">
-    <app-type>{{ english ? 'Compact account field' : '紧凑账户字段' }}</app-type>
-    <component :is="english ? CompactAccountEn : CompactAccount" />
-  </section>
-
   <h2 class="mobile-demo-group-heading" data-demo-group="form-appearance-and-layout">
     <span lang="zh-CN">表单外观与布局</span>
     <span lang="en-US">Form appearance and layout</span>
@@ -116,6 +106,11 @@ onThemeChange()
   <section data-demo="layout-comparison">
     <app-type>{{ english ? 'Layout switching and item overrides' : '布局切换与单项覆盖' }}</app-type>
     <component :is="english ? LayoutComparisonEn : LayoutComparison" />
+  </section>
+
+  <section data-demo="compact-account">
+    <app-type>{{ english ? 'Compact account field' : '紧凑账户字段' }}</app-type>
+    <component :is="english ? CompactAccountEn : CompactAccount" />
   </section>
 
   <section data-demo="decoration">

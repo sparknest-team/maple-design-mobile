@@ -59,16 +59,15 @@ for (const state of ['disabled', 'readonly'] as const) {
   })
 }
 
-test('forwards variant, size, status, and error to the internal Select', () => {
+test('forwards variant, size, and status to the internal Select', () => {
   const owner = mount(PeopleSelect, {
-    props: { editMode: 'direct', variant: 'filled', size: 'lg', status: 'warning', error: true, options: [person] },
+    props: { editMode: 'direct', variant: 'filled', size: 'lg', status: 'danger', options: [person] },
   })
   try {
     const decorator = owner.get('.mp-field-decorator')
     expect(decorator.classes()).toContain('mp-field-decorator--variant-filled')
     expect(decorator.classes()).toContain('mp-field-decorator--size-lg')
-    expect(decorator.classes()).toContain('mp-field-decorator--status-warning')
-    expect(decorator.classes()).toContain('mp-field-decorator--error')
+    expect(decorator.classes()).toContain('mp-field-decorator--status-danger')
   } finally {
     owner.unmount()
   }

@@ -49,10 +49,9 @@
         :value="composition.isComposing.value ? inputRef?.value : value"
         :variant="mergedVariant"
         :size="mergedSize"
-        :status="mergedStatus"
+        :status="decoratorStatus"
         :disabled="mergedDisabled || inputSession.pending.value"
         :readonly="mergedReadonly"
-        :error="mergedError"
         :focused="focused"
         :placeholder="placeholder"
         :hint="mergedHint"
@@ -76,7 +75,7 @@
           :placeholder="mergedHint ? undefined : placeholder"
           :aria-label="ariaLabel ?? nativeAttrs['aria-label']"
           :aria-describedby="describeError(nativeAttrs['aria-describedby'])"
-          :aria-invalid="mergedError ? true : nativeAttrs['aria-invalid']"
+          :aria-invalid="decoratorStatus === 'danger' ? true : nativeAttrs['aria-invalid']"
           :autofocus="autofocus"
           :enterkeyhint="enterkeyhint"
           :inputmode="type === 'number' ? 'decimal' : nativeAttrs.inputmode"
@@ -131,17 +130,8 @@ const generatedId = useId()
 const splitAttrs = computed(() => splitInputAttrs(attrs))
 const nativeAttrs = computed(() => splitAttrs.value.native as InputHTMLAttributes & Record<string, unknown>)
 const inputId = computed(() => String(nativeAttrs.value.id ?? generatedId))
-const {
-  group,
-  mergedSize,
-  mergedStatus,
-  mergedDisabled,
-  mergedReadonly,
-  mergedError: formError,
-  feedback,
-  eventHandlers,
-  hasOuterLabel,
-} = useInputForm(props)
+const { group, mergedSize, mergedStatus, mergedDisabled, mergedReadonly, feedback, eventHandlers, hasOuterLabel } =
+  useInputForm(props)
 const mergedVariant = computed(() => props.variant ?? group?.variant.value ?? 'outline')
 const mergedHint = computed(
   () => !hasOuterLabel.value && (props.hint ?? group?.hint.value ?? fieldDecoratorProps.hint.default),
@@ -287,9 +277,8 @@ const { value, focused, maxLength, errorOnly, valueLength, updateValue, commitVa
     eventHandlers.value?.onChange?.(event)
   },
 )
-const mergedError = computed(
-  () => formError.value || Boolean(errorOnly.value && maxLength.value > 0 && valueLength.value > maxLength.value),
-)
+const overLimit = computed(() => Boolean(errorOnly.value && maxLength.value > 0 && valueLength.value > maxLength.value))
+const decoratorStatus = computed(() => (overLimit.value ? 'danger' : mergedStatus.value))
 
 function processInput(event: Event) {
   if (mergedDisabled.value || mergedReadonly.value) {

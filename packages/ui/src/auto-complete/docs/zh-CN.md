@@ -163,7 +163,6 @@ import type { AutoCompleteTriggerOptions } from '@maple-design/ui-vue'
 | `variant`            | 输入外观；未设置时继承 Group                        | `filled \| outline \| standard`                                                          | `outline`                    |
 | `disabled`           | 禁用；未设置时继承，显式 false 覆盖                 | `boolean`                                                                                | `undefined`                  |
 | `readonly`           | 只读，可聚焦复制，不展开候选                        | `boolean`                                                                                | `undefined`                  |
-| `error`              | 错误状态；未设置时继承 FormItem                     | `boolean`                                                                                | `undefined`                  |
 | `status` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | `undefined` |
 | `clearable`          | 允许清除可编辑的非空值                              | `boolean`                                                                                | `false`                      |
 | `placeholder`        | 占位文字或浮动提示内容                              | `string`                                                                                 | `—`                          |

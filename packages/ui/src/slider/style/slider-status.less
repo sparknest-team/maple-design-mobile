@@ -1,6 +1,6 @@
 .mp-slider {
   .slider-status(@status) {
-    &--status-@{status}:not(&--disabled):not(&--error) {
+    &--status-@{status}:not(&--disabled) {
       .mp-slider__fill,
       .mp-slider__tick--active {
         background: var(~'--mp-slider-status-@{status}-color');

@@ -41,7 +41,6 @@ export const props = {
   inputEditable: { type: Boolean, default: true },
   disabled: { type: Boolean, default: undefined },
   readonly: { type: Boolean, default: undefined },
-  error: { type: Boolean, default: undefined },
   clearable: { type: Boolean, default: true },
   placeholder: String,
   separator: { type: String, default: ', ' },

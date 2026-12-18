@@ -60,8 +60,8 @@ test.each([true, false])('SSR does not reference a missing error message with no
           { editMode: 'direct', model: { outer: '', inner: '' } },
           {
             default: () =>
-              h(FormItem, { field: 'outer', validateStatus: 'error' }, () =>
-                h(FormItem, { field: 'inner', noStyle, validateStatus: 'error' }, () =>
+              h(FormItem, { field: 'outer', validateStatus: 'danger' }, () =>
+                h(FormItem, { field: 'inner', noStyle, validateStatus: 'danger' }, () =>
                   h(Input, { 'aria-describedby': 'external' }),
                 ),
               ),

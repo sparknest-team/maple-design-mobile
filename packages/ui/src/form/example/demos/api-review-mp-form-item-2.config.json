@@ -154,13 +154,13 @@
     {
       "name": "validate-status",
       "description": "手动指定反馈状态；省略时由校验结果决定",
-      "type": "'success' | 'warning' | 'error' | 'validating'",
+      "type": "'success' | 'warning' | 'danger' | 'validating'",
       "defaultValue": "-",
       "kind": "enum",
       "options": [
         "success",
         "warning",
-        "error",
+        "danger",
         "validating"
       ],
       "initial": "success"

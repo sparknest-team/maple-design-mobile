@@ -97,12 +97,13 @@
 .mp-date-field-popover .mp-date-panel__main {
   display: flex;
   flex-direction: column;
-  max-height: var(--mp-date-picker-popover-max-height);
+  max-height: min(var(--mp-date-picker-popover-max-height), var(--mp-trigger-available-height, 100dvh));
   // Scroll only when the complete panel cannot fit the viewport; keep actions visible.
   > :first-child {
     flex: 1 1 auto;
     min-height: 0;
     overflow: auto;
+    overscroll-behavior-y: contain;
   }
   > .mp-date-panel-actions {
     flex-shrink: 0;
@@ -448,4 +449,12 @@
 
 .mp-date-period-picker__choices .mp-button__content {
   display: contents;
+}
+
+.mp-temporal-current--toggle-only {
+  flex-wrap: wrap;
+
+  .mp-temporal-current__toggle {
+    white-space: normal;
+  }
 }

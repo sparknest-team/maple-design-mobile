@@ -68,8 +68,6 @@ export const props = {
     type: Object as PropType<TimePopupPresentationProps<Partial<ExtractPropTypes<typeof triggerProps>>>>,
     default: () => ({}),
   },
-  /** 错误状态；undefined 继承 Form，显式 false 覆盖。 */
-  error: { type: Boolean, default: undefined },
   readonly: { type: Boolean, default: undefined },
   ...pickProps(fieldDecoratorProps, ['size', 'status', 'variant', 'placeholder', 'hint', 'disabled', 'clearable']),
   disabled: { type: Boolean, default: undefined },

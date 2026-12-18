@@ -332,13 +332,6 @@
       "kind": "boolean"
     },
     {
-      "name": "error",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "description": "@zh 是否为错误状态\n@en Whether it is an error state\n/",
-      "kind": "boolean"
-    },
-    {
       "name": "open",
       "type": "boolean",
       "defaultValue": "undefined",

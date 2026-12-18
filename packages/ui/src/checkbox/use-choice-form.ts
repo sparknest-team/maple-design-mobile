@@ -6,7 +6,6 @@ import type { ComponentSize, SemanticStatus } from '../utils/constants'
 export function useChoiceForm(props: {
   disabled?: boolean
   readonly?: boolean
-  error?: boolean
   size?: ComponentSize
   status?: SemanticStatus
 }) {
@@ -17,7 +16,6 @@ export function useChoiceForm(props: {
     status: toRef(props, 'status'),
     disabled: toRef(props, 'disabled'),
     readonly: toRef(props, 'readonly'),
-    error: toRef(props, 'error'),
     formDisabled: form?.disabled,
     formReadonly: form?.readonly,
   })

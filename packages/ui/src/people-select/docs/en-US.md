@@ -106,7 +106,6 @@ Type “Test” in the bottom popup to load 20 sample people. With the keyboard 
 | edit-mode | FieldEditMode<br>`'direct' \| 'popup'` | undefined | Field editing entry, inherited from FormItem / Form when omitted, otherwise direct. |
 | disabled | boolean | undefined | Inherited from the form when omitted; allows name reads but blocks opening, selection and clearing. |
 | status | `SemanticStatus` | undefined | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
-| error | boolean | false | Whether the field is in an error state; inherits FormItem when omitted. |
 | readonly | boolean | undefined | Inherited from the form when omitted; retains display reads and blocks editing. |
 | filterable | boolean | true | Show the candidate search input. |
 | filter-option | FilterOption | undefined | Local filtering policy; function candidates are not filtered again by default; arrays are filtered. |

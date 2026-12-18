@@ -63,8 +63,6 @@ export const inputProps = {
   disabled: { type: Boolean, default: undefined },
   /** 只读；未设置时继承。 */
   readonly: { type: Boolean, default: undefined },
-  /** 错误状态；未设置时继承 FormItem。 */
-  error: { type: Boolean, default: undefined },
   /** 提示文字。 */
   placeholder: String,
   /** 启用浮动提示；未设置时继承 Group 和库默认值。 */

@@ -94,7 +94,7 @@ Paste a URL or type one and press Enter to simulate fetching its title. The inpu
 
 ### Field state and native input
 
-Unset disabled, readonly and error inherit from FormItem / Form. InputGroup supplies disabled, readonly, size and variant; explicit field values, including false, take precedence. The standalone variant defaults to outline. Deferred editors follow the same state and discard their draft when disabled or readonly.
+Unset disabled, readonly and status inherit from FormItem / Form. InputGroup supplies disabled, readonly, size and variant; explicit field values take precedence (`'default'` overrides inherited status). The standalone variant defaults to outline. Deferred editors follow the same state and discard their draft when disabled or readonly.
 
 Native id, name, aria/data attributes, constraints and keyboard listeners belong to the actual input; class/style stay on the shell. The name submits the separate input draft, not the tag array. Controlled input drafts restore the accepted value. Composition publishes once and canceled sessions cannot publish later.
 
@@ -137,7 +137,6 @@ Public Props exclude the internal composition controls `baseCls`, `focused`, `di
 | auto-commit-single | Automatically commit the sole enabled result | `boolean` | `false` |
 | placeholder | Placeholder | `string` | `-` |
 | disabled | Whether disabled | `boolean` | `-` |
-| error | Whether it is an error state | `boolean` | `-` |
 | status | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | undefined |
 | readonly | Whether it is read-only mode | `boolean` | `-` |
 | clearable | Enables the clear action | `boolean` | `false` |

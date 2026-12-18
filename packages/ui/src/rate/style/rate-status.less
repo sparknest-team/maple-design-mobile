@@ -1,6 +1,6 @@
 .mp-rate {
   .rate-status(@status) {
-    &--status-@{status}:not(&--disabled):not(&--error) {
+    &--status-@{status}:not(&--disabled) {
       --mp-internal-rate-active-color: var(~'--mp-rate-status-@{status}-color');
       --mp-internal-rate-focus-color: var(~'--mp-rate-status-@{status}-color');
     }

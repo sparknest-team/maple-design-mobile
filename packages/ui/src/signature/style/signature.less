@@ -7,12 +7,8 @@
   height: var(--mp-signature-height);
   border-radius: var(--mp-signature-border-radius);
 
-  &--error:not(&--disabled) {
-    border-color: var(--mp-signature-error-color);
-  }
-
   .signature-status(@status) {
-    &--status-@{status}:not(&--disabled):not(&--error) {
+    &--status-@{status}:not(&--disabled) {
       border-color: var(~'--mp-signature-status-@{status}-color');
       background: color-mix(
         in srgb,

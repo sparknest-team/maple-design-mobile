@@ -136,14 +136,6 @@ export const selectProps = {
     default: undefined,
   },
   /**
-   * @zh 是否为错误状态
-   * @en Whether it is an error state
-   */
-  error: {
-    type: Boolean,
-    default: undefined,
-  },
-  /**
    * @zh 单选清空值；省略时保留 1.x 空值规则。函数可返回 undefined。
    * @en Single-select clear value; omitted preserves 1.x rules. A function may return undefined.
    */

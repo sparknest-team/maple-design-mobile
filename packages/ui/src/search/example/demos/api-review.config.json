@@ -308,13 +308,6 @@
       "kind": "boolean"
     },
     {
-      "name": "error",
-      "description": "错误状态；继承 FormItem",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "kind": "boolean"
-    },
-    {
       "name": "status",
       "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
       "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"info\" | \"success\" | \"warning\" | \"danger\"",

@@ -130,13 +130,6 @@
       "kind": "boolean"
     },
     {
-      "name": "error",
-      "description": "是否显示错误状态",
-      "type": "boolean",
-      "defaultValue": "undefined",
-      "kind": "boolean"
-    },
-    {
       "name": "clearable",
       "description": "是否可清除；有值且可编辑时清除图标常驻显示",
       "type": "boolean",

@@ -98,7 +98,7 @@ for (const brand of ['firefly']) {
           }
           const form = preview.locator('form')
           await form.evaluate((el) => el.requestSubmit())
-          await preview.locator('.mp-field-decorator--error').waitFor()
+          await preview.locator('.mp-field-decorator--status-danger').waitFor()
           assert.equal(await preview.getByRole('status').filter({ hasText: '预约信息校验通过' }).count(), 0)
           await name.fill('Theme preview')
           await form.evaluate((el) => el.requestSubmit())

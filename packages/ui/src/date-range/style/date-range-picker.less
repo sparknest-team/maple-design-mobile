@@ -179,3 +179,21 @@
     overflow: visible;
   }
 }
+
+.mp-date-range-picker__summaries,
+.mp-date-period-picker__endpoints {
+  background: var(--mp-date-range-picker-summary-background);
+
+  button {
+    min-height: var(--mp-date-range-picker-summary-touch-height);
+
+    &[aria-pressed='true'] {
+      background: var(--mp-date-range-picker-summary-active-background);
+    }
+
+    small {
+      font-size: var(--mp-date-range-picker-value-date-font-size);
+      font-weight: var(--mp-date-range-picker-values-font-weight);
+    }
+  }
+}

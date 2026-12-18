@@ -11,7 +11,7 @@ test('textarea leaves placeholder tokens inheritable', async () => {
   expect(localPlaceholder()).toBe('')
   await input.trigger('focus')
   expect(localPlaceholder()).toBe('')
-  await wrapper.setProps({ disabled: true, error: true })
+  await wrapper.setProps({ disabled: true, status: 'danger' })
   expect(localPlaceholder()).toBe('')
   expect(input.element.style.color).toBe('')
   expect(input.element.disabled).toBe(true)

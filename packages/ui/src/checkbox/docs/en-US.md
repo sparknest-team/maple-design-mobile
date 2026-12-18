@@ -48,7 +48,7 @@ Setting child elements via the `options` prop.
 ### Group state and readonly
 
 A defined `model-value` is controlled: rejected updates do not change the selection. `default-value` initializes uncontrolled state only. Only Group emits `update:model-value → change(value, event?)` and notifies FormItem once; children do not duplicate these notifications.
-Group inherits `disabled`, `readonly` and `error` from the form when omitted. An explicit `false` overrides the form; children cannot bypass a locked group.
+Group inherits `disabled`, `readonly` and `status` from the form when omitted. An explicit value (such as `false` or `'default'`) overrides the form; children cannot bypass a locked group.
 
 ```demo
 ../example/demos/en-US/group-state.vue
@@ -222,7 +222,6 @@ The nullable Checkbox model is preserved. checked in default / checkbox slots is
 | status | Semantic status color; inherits group when omitted | `SemanticStatus` | undefined |
 | disabled | Disabled state; inherits from the form/group when omitted | boolean | undefined |
 | readonly | Readonly state; inherits from the form/group when omitted | boolean | undefined |
-| error | Error state; inherits from the form/group when omitted | boolean | undefined |
 | indeterminate | Whether to display an indeterminate state | boolean | false |
 | checked-color | Instance checked color; error/disabled states take precedence | string | undefined |
 | unchecked-color | Instance unchecked color; error/disabled states take precedence | string | undefined |
@@ -259,7 +258,6 @@ During an explicit options request both group roots announce aria-busy and emit 
 | block | Whether to stretch to the parent width; equal-width items in horizontal segmented variants | boolean | false |
 | disabled | Disabled state; inherits from the form/group when omitted | boolean | undefined |
 | readonly | Readonly state; inherits from the form/group when omitted | boolean | undefined |
-| error | Error state; inherits from the form/group when omitted | boolean | undefined |
 | field-names | Option field mapping | ChoiceFieldNames | undefined |
 | name | Native input name within the group | string | undefined |
 | aria-label | Accessible group name | string | undefined |

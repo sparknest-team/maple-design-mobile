@@ -76,7 +76,6 @@ initial 表示未指定公开覆盖，实际 CSS 在组件元素处读取尺寸 
 | `variant`                               | `输入外观`                                                                | `filled / outline / standard`                   | `继承 / outline` |
 | `disabled` | 禁用状态；显式值优先于继承的 Form / Group 状态 | `boolean` | `undefined` |
 | `readonly` | 只读状态；显式值优先于继承的 Form / Group 状态 | `boolean` | `undefined` |
-| `error` | 错误状态；显式值优先于继承的 Form / Group 状态 | `boolean` | `undefined` |
 | `status` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | `undefined` |
 | `masked`                                | `仅视觉隐藏字符，不是加密`                                                | `boolean`                                       | `false`          |
 | `mask-symbol`                           | `取首个 Unicode 码点`                                                     | `string`                                        | `•`              |
@@ -138,7 +137,7 @@ initial 表示未指定公开覆盖，实际 CSS 在组件元素处读取尺寸 
 
 调用方提供的 `aria-invalid` 会传给每个输入框；组件或表单错误优先标记输入框为无效，错误清除后恢复调用方的值。组元素保留调用方显式属性，不自动增加错误状态。
 
-继承 InputGroup/Form 状态，显式 disabled/readonly/error/size 优先；内部每格 Input 不重复通知 Form，整体每次编辑仅通知一次 input/change。三种 variant 和五档 size 两端均实现；尺寸来自本库 FieldDecorator token。
+继承 InputGroup/Form 状态，显式 disabled/readonly/status/size 优先；内部每格 Input 不重复通知 Form，整体每次编辑仅通知一次 input/change。三种 variant 和五档 size 两端均实现；尺寸来自本库 FieldDecorator token。
 
 ## Types
 

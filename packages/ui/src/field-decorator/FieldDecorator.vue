@@ -11,7 +11,6 @@
         [status, n(`--status-${status}`)],
         [disabled, n('--disabled')],
         [readonly, n('--readonly')],
-        [error, n('--error')],
         [focused, n('--focus')],
         [hasHint, n('--hint')],
         [floating, n('--floating')],

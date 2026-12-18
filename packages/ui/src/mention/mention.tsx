@@ -80,12 +80,11 @@ export default defineComponent({
 
     const group = inject(inputGroupKey, undefined)
     const { form } = useForm()
-    const { mergedSize, mergedStatus, mergedDisabled, mergedReadonly, mergedError, eventHandlers } = useFormItem({
+    const { mergedSize, mergedStatus, mergedDisabled, mergedReadonly, eventHandlers } = useFormItem({
       size: computed(() => props.size ?? group?.size.value),
       status: computed(() => props.status ?? group?.status.value),
       disabled: computed(() => props.disabled ?? group?.disabled.value),
       readonly: computed(() => props.readonly ?? group?.readonly.value),
-      error: toRef(props, 'error'),
       formSize: form?.size,
       formDisabled: form?.disabled,
       formReadonly: form?.readonly,
@@ -1138,7 +1137,6 @@ export default defineComponent({
                 size={mergedSize.value}
                 variant={mergedVariant.value}
                 status={mergedStatus.value}
-                error={mergedError.value}
                 disabled={mergedDisabled.value}
                 readonly={mergedReadonly.value}
                 onInput={handleInput}
@@ -1202,7 +1200,6 @@ export default defineComponent({
             size={mergedSize.value}
             variant={mergedVariant.value}
             status={mergedStatus.value}
-            error={mergedError.value}
             disabled={mergedDisabled.value}
             readonly={mergedReadonly.value}
             onInput={handleInput}

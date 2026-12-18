@@ -140,7 +140,6 @@ popup 中输入即时更新 v-model；cancel 结束历史界面，业务负责�
 | `type` | 关键词输入类型；继承 Input 类型约束 | `InputType`<br>`'number' \| 'text' \| 'email' \| 'tel' \| 'password'` | `text` |
 | `aria-label` | 关键词输入的可访问名称，优先于 label | `string` | `undefined` |
 | `autofocus` | 初始自动聚焦 | `boolean` | `false` |
-| `error` | 错误状态；继承 FormItem | `boolean` | `undefined` |
 | `status` | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 | `SemanticStatus` | `undefined` |
 | `empty-value` | 清空输出；省略为空字符串，支持 null 或工厂 | `string \| null \| (() => string \| null)` | `undefined` |
 | `empty-values` | 判为空值的列表。字段优先于 FormItem 和 Form，显式列表整体替换继承值。内置必填校验使用此列表。 [空值规则](/zh-CN/guide/empty-values/) | `readonly unknown[]` | 继承 |

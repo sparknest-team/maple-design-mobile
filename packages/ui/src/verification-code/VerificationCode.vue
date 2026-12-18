@@ -38,7 +38,6 @@
             :clearable="false"
             :disabled="mergedDisabled"
             :readonly="mergedReadonly"
-            :error="mergedError"
             :ariaLabel="ariaLabel ? `${ariaLabel} ${index + 1}/${lengthValue}` : undefined"
             v-bind="{
               inputmode: resolvedType === 'digit' ? 'numeric' : 'text',
@@ -90,8 +89,7 @@ const emit = defineEmits<VerificationCodeEmits>()
 defineSlots<VerificationCodeSlots>()
 const slots = useSlots()
 const { n, classes } = createNamespace('verification-code')
-const { mergedDisabled, mergedReadonly, mergedError, mergedSize, mergedStatus, eventHandlers } =
-  useVerificationForm(props)
+const { mergedDisabled, mergedReadonly, mergedSize, mergedStatus, eventHandlers } = useVerificationForm(props)
 const rootEl = ref<HTMLElement>()
 const inputs = ref<Array<InputInstance | null>>([])
 const inner = ref(props.defaultValue)

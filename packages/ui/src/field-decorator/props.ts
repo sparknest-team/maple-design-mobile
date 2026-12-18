@@ -55,8 +55,6 @@ export const fieldDecoratorProps = {
   hintCenter: { type: Boolean, default: true },
   /** 焦点状态，由消费者管理。 */
   focused: Boolean,
-  /** 错误状态，由消费者管理。 */
-  error: Boolean,
   /** 禁用状态，由消费者合并 Form/Group 后传入。 */
   disabled: Boolean,
   /** 只读状态，禁止清除但保留展示。 */

@@ -34,8 +34,6 @@ export const textareaProps = {
   size: inputProps.size,
   /** 与 Input 保持一致的 status 契约。 */
   status: inputProps.status,
-  /** 与 Input 保持一致的 error 契约。 */
-  error: inputProps.error,
   /** 与 Input 保持一致的 maxLength 契约。 */
   maxLength: inputProps.maxLength,
   /** 与 Input 保持一致的 showWordLimit 契约。 */

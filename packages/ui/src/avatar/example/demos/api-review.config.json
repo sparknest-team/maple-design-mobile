@@ -113,13 +113,6 @@
       "kind": "string"
     },
     {
-      "name": "error",
-      "description": "图片加载失败的占位图地址",
-      "type": "string",
-      "defaultValue": "undefined",
-      "kind": "string"
-    },
-    {
       "name": "lazy",
       "description": "是否懒加载图片",
       "type": "boolean",

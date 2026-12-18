@@ -1382,10 +1382,10 @@ Use `mp:p-4`, `mp:bg-primary` and `mp:sm:p-4`. Tailwind v4 does not apply the v3
 
 ### Class catalog
 
-Colors: `mp-bg-primary` `mp-text-success` `mp-bg-body` …
-Font: Uno / Tailwind `mp-text-md`
-Spacing / Size: values map directly to pixels (`1 = 1px`), such as `mp-p-8` (8px), `mp-h-10` (10px), `mp-w-full` (100%)
-Overflow: `mp-overflow-hidden`, `mp-truncate`, `mp-line-clamp-2`
+Colors: `mp-bg-primary` `mp-text-success` `mp-bg-body` …  
+Font: Uno / Tailwind `mp-text-md`  
+Spacing / Size: values map directly to pixels (`1 = 1px`), such as `mp-p-8` (8px), `mp-h-10` (10px), `mp-w-full` (100%)  
+Overflow: `mp-overflow-hidden`, `mp-truncate`, `mp-line-clamp-2`  
 Breakpoints: `sm:` `md:` `lg:` `xl:` (768 / 992 / 1200 / 1920)
 
 The phone preview includes a numeric spacing demo for 4px, 8px, 16px, and independent horizontal/vertical padding.
@@ -2021,7 +2021,10 @@ const demoComparedOptions = demoComputed(
         />
       </mp-form-item>
     </mp-form>
-    <p class="demo-config-comparison-hint">Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
+    <p class="demo-config-comparison-hint">
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
+    </p>
     <mp-radio-group
       v-model="demoCompareAxis"
       aria-label="Compare configuration"
@@ -2032,7 +2035,14 @@ const demoComparedOptions = demoComputed(
         <p>
           <code>{{ demoCompareAxis }}={{ sample }}</code>
         </p>
-        <mp-auto-complete edit-mode="direct" v-model="value" :options="options" clearable :aria-label="`${demoCompareAxis}=${sample}`" v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }" />
+        <mp-auto-complete
+          edit-mode="direct"
+          v-model="value"
+          :options="options"
+          clearable
+          :aria-label="`${demoCompareAxis}=${sample}`"
+          v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
+        />
       </section>
     </div>
   </mp-space>
@@ -8611,7 +8621,10 @@ const demoComparedOptions = demoComputed(
         />
       </mp-form-item>
     </mp-form>
-    <p class="demo-config-comparison-hint">Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
+    <p class="demo-config-comparison-hint">
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
+    </p>
     <mp-radio-group
       v-model="demoCompareAxis"
       aria-label="Compare configuration"
@@ -8622,7 +8635,14 @@ const demoComparedOptions = demoComputed(
         <p>
           <code>{{ demoCompareAxis }}={{ sample }}</code>
         </p>
-        <mp-cascader edit-mode="direct" v-model="value" :options="options" clearable :aria-label="`${demoCompareAxis}=${sample}`" v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }" />
+        <mp-cascader
+          edit-mode="direct"
+          v-model="value"
+          :options="options"
+          clearable
+          :aria-label="`${demoCompareAxis}=${sample}`"
+          v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
+        />
       </section>
     </div>
   </mp-space>
@@ -9605,7 +9625,7 @@ const options = [
   { label: 'Week', value: 'week' },
   { label: 'Month', value: 'month' },
 ]
-const __demoAppearance = __demoReactive({ 'variant':'enclosed', 'size':'md', 'status':'primary' })
+const __demoAppearance = __demoReactive({ variant: 'enclosed', size: 'md', status: 'primary' })
 const demoCompareFields = [
   { name: 'variant', values: ['default', 'capsule', 'enclosed', 'outline'] },
   { name: 'size', values: ['xs', 'sm', 'md', 'lg', 'xl'] },
@@ -9667,7 +9687,10 @@ const demoComparedOptions = demoComputed(
         />
       </mp-form-item>
     </mp-form>
-    <p class="demo-config-comparison-hint">Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
+    <p class="demo-config-comparison-hint">
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
+    </p>
     <mp-radio-group
       v-model="demoCompareAxis"
       aria-label="Compare configuration"
@@ -9678,7 +9701,12 @@ const demoComparedOptions = demoComputed(
         <p>
           <code>{{ demoCompareAxis }}={{ sample }}</code>
         </p>
-        <mp-checkbox-group v-model="value" :aria-label="`${demoCompareAxis}=${sample}`" :options="options" v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }" />
+        <mp-checkbox-group
+          v-model="value"
+          :aria-label="`${demoCompareAxis}=${sample}`"
+          :options="options"
+          v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
+        />
       </section>
     </div>
   </mp-space>
@@ -12242,7 +12270,7 @@ Document: llms/en-US/color.md
 
 # Color
 
-Semantic color utilities with prefix `mp-` (Cedar uses `c-*`), variables `--mp-*`.
+Semantic color utilities with prefix `mp-` (Cedar uses `c-*`), variables `--mp-*`.  
 Full scales: [Palette](en-US/guide/style/palette).
 
 ```js
@@ -13766,7 +13794,10 @@ const demoComparedOptions = demoComputed(
         />
       </mp-form-item>
     </mp-form>
-    <p class="demo-config-comparison-hint">Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
+    <p class="demo-config-comparison-hint">
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
+    </p>
     <mp-radio-group
       v-model="demoCompareAxis"
       aria-label="Compare configuration"
@@ -13777,7 +13808,12 @@ const demoComparedOptions = demoComputed(
         <p>
           <code>{{ demoCompareAxis }}={{ sample }}</code>
         </p>
-        <mp-date-range v-model="value" value-format="YYYY-MM-DD" :aria-label="`${demoCompareAxis}=${sample}`" v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }" />
+        <mp-date-range
+          v-model="value"
+          value-format="YYYY-MM-DD"
+          :aria-label="`${demoCompareAxis}=${sample}`"
+          v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
+        />
       </section>
     </div>
   </mp-space>
@@ -15227,7 +15263,10 @@ const demoComparedOptions = demoComputed(
         />
       </mp-form-item>
     </mp-form>
-    <p class="demo-config-comparison-hint">Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
+    <p class="demo-config-comparison-hint">
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
+    </p>
     <mp-radio-group
       v-model="demoCompareAxis"
       aria-label="Compare configuration"
@@ -15238,7 +15277,12 @@ const demoComparedOptions = demoComputed(
         <p>
           <code>{{ demoCompareAxis }}={{ sample }}</code>
         </p>
-        <mp-date v-model="value" value-format="YYYY-MM-DD" :aria-label="`${demoCompareAxis}=${sample}`" v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }" />
+        <mp-date
+          v-model="value"
+          value-format="YYYY-MM-DD"
+          :aria-label="`${demoCompareAxis}=${sample}`"
+          v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
+        />
       </section>
     </div>
   </mp-space>
@@ -24459,7 +24503,10 @@ const demoComparedOptions = demoComputed(
         />
       </mp-form-item>
     </mp-form>
-    <p class="demo-config-comparison-hint">Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
+    <p class="demo-config-comparison-hint">
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
+    </p>
     <mp-radio-group
       v-model="demoCompareAxis"
       aria-label="Compare configuration"
@@ -24470,7 +24517,13 @@ const demoComparedOptions = demoComputed(
         <p>
           <code>{{ demoCompareAxis }}={{ sample }}</code>
         </p>
-        <mp-input v-model="value" :aria-label="`${demoCompareAxis}=${sample}`" placeholder="City" clearable v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }" />
+        <mp-input
+          v-model="value"
+          :aria-label="`${demoCompareAxis}=${sample}`"
+          placeholder="City"
+          clearable
+          v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
+        />
       </section>
     </div>
   </mp-space>
@@ -24512,7 +24565,12 @@ const text = ref('Editable while loading')
 <template>
   <mp-space direction="column" :size="16">
     <mp-space><mp-switch v-model="busy" />Loading</mp-space>
-    <mp-radio-group v-model="mode" :options="['default', 'line']" variant="enclosed" aria-label="Field loading layout" />
+    <mp-radio-group
+      v-model="mode"
+      :options="['default', 'line']"
+      variant="enclosed"
+      aria-label="Field loading layout"
+    />
     <mp-form layout="vertical">
       <mp-form-item label="Item"><mp-input v-model="text" :loading="busy" :loading-mode="mode" /></mp-form-item>
       <mp-form-item label="Multiline text"
@@ -24996,34 +25054,13 @@ Document: llms/en-US/form.md
 
 # Form
 
-
-Horizontal FormItem uses zero Row gutter by default, preserving 16px item spacing at every size; size controls field height and typography. Explicit `row-props.gutter` remains an override. Input and selection fields default to outline; filled and standard remain explicit options.
-
-Set `for` to the input ID to associate the field label with its control.
-
-## Field names
-
-After mounting, the default label focuses the only text input, textarea or select in the field content. Adding a second independent control gives the group the visible label’s name. Give each control its own accessible name. For the association to work in server-rendered HTML, or to target a specific control in a composite field, set `for` and the matching control `id`. Read-only display clears the target. In streamed HTML the label can reach the browser before an asynchronous child chooses which fields to render. For a clickable first-paint label, allocate a stable ID in the parent and forward it through the child component to its native input. Use distinct IDs for repeated rows.
-
-When `validate-status="error"` has no automatic validation error, the field associates visible `help` text or slot content through `aria-describedby`, preserving any supplied description. An automatic error takes precedence.
-
-In SSR with Vue 3.2.47, if multiple asynchronous form items resolve in opposite orders on the server and client, updating one item can duplicate generated description IDs or associate it with another field’s error. Giving the Input a stable `id` alone does not prevent this; the same scenario passed with Vue 3.5.45.
-
-For a deferred Slider inside Shadow DOM, the editor associates its slider and number input with the current form validation error or plain `help` text in an explicit error state, even when the popup is teleported to `body`. To reference a `#help` slot or application hints inside the shadow root, set `:popup-container="false"` or pass a container in that same root.
-
-A nested `no-style` field in `read-pretty` mode hides its validation feedback. Calling `setFields` for that field keeps the message out of the parent’s error description. Editable siblings continue to report their own errors.
-
-When `KeepAlive` deactivates a nested `no-style` field, the parent removes that field’s error from its description. Reactivating the field restores its current error, including updates made with `setFields` while it was inactive.
-
-For a single deferred Input, the visible FormItem label targets the trigger while closed and the native input while editing. When adding a second input, give each field its own accessible name. The FormItem label names their group.
-
-In direct edit mode, for a visible label on a single field, match FormItem `for` to the control `id`. The native inputs in selection, date and time fields do not let their placeholder override an associated label. An explicit `aria-label` or `aria-labelledby` retains its native accessible-name precedence. Placeholder is only a fallback when no label is supplied; provide clear labels. Date and time range fields in FormItem associate the form label with their group; the component supplies localized endpoint names. If `for` targets another control, the label is not associated with the range group. A range field on its own inherits the visible label. When the client identifies a range field alongside an independent input, the visible label names the whole group. Give the individual fields distinct names. When `for` matches a single-value Slider’s `id`, its thumb and optional numeric input use the label; clicking the default native label focuses the enabled thumb; preventing the label click default cancels that focus. When `for` matches a range Slider’s `id`, the form label names the group; use an `aria-label` array to name the endpoints separately. The `tooltip` button is independently focusable and its name is not added to the field label.
+Collects, validates, and submits field data together with `FormItem`. When `FormItem` provides a `label`, an external label is rendered and the control's floating placeholder is disabled; otherwise controls keep their floating placeholder. Input and selection fields default to the `outline` variant.
 
 ## Basic examples
 
 ### Basic Form
 
-A function rule returns true to pass, or an error string/false for business validation failure. Unexpected throws or Promise rejection still reject public `validate()`, and callers must handle that exception. The current task releases validating without synthesizing a business error; existing business error messages remain. An older task's exception cannot clear a newer task's wait.
+Demonstrates unified validation across multiple form controls with submit and reset. A function rule returns true to pass, or an error string / false for business validation failure.
 
 Example source: src/form/example/demos/en-US/example.vue
 
@@ -25057,41 +25094,13 @@ const formData = reactive({ username: '', email: '', department: '', confirmed: 
 </template>
 ```
 
-## Reading direction
-
-### Compact account form
-
-Form and FormItem accept start/center/end for content-align and start/end for label-align. Content defaults to start and labels to end: default LTR placement stays the same while RTL follows reading order. Item overrides and explicit label-column styles retain precedence. Direction changes preserve values, validation and disabled/readonly state.
-
-Inside a Form bound to `model`, use `compact` to switch the outer FormItem’s `layout` and `hide-label`. Keep the inner field mounted and give its input an accessible name that also works when the outer label is hidden.
-
-Example source: src/form/example/demos/en-US/compact-account.vue
-
-```vue
-<script setup>
-import { reactive, ref } from 'vue'
-
-const compact = ref(false)
-const model = reactive({ account: '' })
-</script>
-
-<template>
-  <mp-checkbox v-model="compact">Compact layout</mp-checkbox>
-  <mp-form :model="model">
-    <mp-form-item label="Account" :layout="compact ? 'vertical' : 'horizontal'" :hide-label="compact">
-      <mp-form-item field="account" no-style>
-        <mp-input v-model="model.account" aria-label="Account" />
-      </mp-form-item>
-    </mp-form-item>
-  </mp-form>
-</template>
-```
-
 ## Form appearance and layout
 
 ### Layout switching and item overrides
 
-`edit-mode` describes editing behavior: `direct` always shows the control; `popup` opens the mobile editor. `readPretty` is an independent boolean. FormItem and fields inherit the mode when omitted.
+`edit-mode` describes editing behavior: `direct` always shows the control; `popup` opens the mobile editor. `readPretty` is an independent boolean. FormItem and fields inherit the mode when omitted. Horizontal FormItem uses zero Row gutter by default, preserving 16px item spacing (explicit `row-props.gutter` remains an override).
+
+Reading direction and alignment: `content-align` accepts `start`, `center`, and `end` (default `start`), and `label-align` accepts `start` and `end` (default `end`). Default LTR placement stays unchanged while RTL follows reading order; item overrides and explicit label-column styles retain precedence, and direction changes preserve values, validation, and disabled/readonly state.
 
 Combine `vertical`, `horizontal` and `inline` layouts with `direct / popup` editing and the independent `readPretty` boolean to compare label, control, value and wrapped-text alignment while retaining the same data. Notes can override the layout or inherit it. In `popup`, click a value to edit and confirm to save; `readPretty` uses `read-pretty` to display plain text.
 
@@ -25140,7 +25149,13 @@ const itemLayoutOptions = computed(() => [{ label: 'Inherit', value: 'inherit' }
   <mp-space direction="column" align="stretch" :size="16" data-config-comparison="form-layout">
     <mp-form layout="vertical" edit-mode="direct">
       <mp-form-item label="Form layout">
-        <mp-radio-group v-model="layout" aria-label="Form layout" :options="layoutOptions" variant="enclosed" size="sm" />
+        <mp-radio-group
+          v-model="layout"
+          aria-label="Form layout"
+          :options="layoutOptions"
+          variant="enclosed"
+          size="sm"
+        />
       </mp-form-item>
       <mp-form-item label="Notes layout">
         <mp-radio-group v-model="itemLayout" aria-label="Notes layout" :options="itemLayoutOptions" size="sm" />
@@ -25206,6 +25221,32 @@ p {
   overflow-wrap: anywhere;
 }
 </style>
+```
+
+### Compact account form
+
+Inside a Form bound to `model`, use `compact` to switch the outer FormItem’s `layout` and `hide-label`. Keep the inner field mounted and give its input an accessible name that also works when the outer label is hidden.
+
+Example source: src/form/example/demos/en-US/compact-account.vue
+
+```vue
+<script setup>
+import { reactive, ref } from 'vue'
+
+const compact = ref(false)
+const model = reactive({ account: '' })
+</script>
+
+<template>
+  <mp-checkbox v-model="compact">Compact layout</mp-checkbox>
+  <mp-form :model="model">
+    <mp-form-item label="Account" :layout="compact ? 'vertical' : 'horizontal'" :hide-label="compact">
+      <mp-form-item field="account" no-style>
+        <mp-input v-model="model.account" aria-label="Account" />
+      </mp-form-item>
+    </mp-form-item>
+  </mp-form>
+</template>
 ```
 
 ### Label and content decoration
@@ -28206,6 +28247,27 @@ const model = reactive({
   </mp-space>
 </template>
 ```
+
+## Accessibility and advanced notes
+
+<details>
+<summary>Expand accessibility labels and environment notes</summary>
+
+**Label association and accessibility**
+
+- Default single-control association: After mounting, the default label focuses the only text input, textarea, or select in the field content; read-only display clears that target.
+- Explicit `for` and `id`: Set `for` and the matching control `id` for server-rendered HTML, streamed HTML (allocate a stable ID in the parent and forward it to the native input, using distinct IDs for repeated rows), or targeting a specific control in a composite field. Explicit `aria-label` or `aria-labelledby` retains native precedence, and selection/date/time controls do not let `placeholder` override an associated label.
+- Error and help descriptions: When `validate-status="error"` has no automatic validation error, visible `help` text or slot content is associated via `aria-describedby` while preserving supplied descriptions; automatic errors take precedence.
+- Multiple controls and groups: When a `FormItem` contains multiple independent controls (including a range field alongside an independent input), the visible label names the whole group—give each control its own accessible name. Date and time range fields associate the label with their range group and provide localized endpoint names. Single-value and range Sliders match `for` to `id` to label the thumb/numeric input or the group (use an `aria-label` array for range endpoints); the `tooltip` button is independently focusable and not merged into the field label. A single deferred Input targets the trigger while closed and the native input while editing.
+
+**Validation errors and special environments**
+
+- **Rule exceptions and state retention**: Unexpected throws or Promise rejections from a function rule still reject public `validate()`, which callers must handle. The current task releases validating without synthesizing a business error, existing business error messages remain, and an older task's exception cannot clear a newer task's wait.
+- **SSR async resolution order (Vue 3.2.47 vs 3.5.45)**: In SSR with Vue 3.2.47, if multiple asynchronous form items resolve in opposite orders on the server and client, updating one item can duplicate generated description IDs or associate it with another field's error (setting a stable Input `id` alone does not prevent this); the same scenario passes in Vue 3.5.45.
+- **Deferred Slider inside Shadow DOM**: Its slider and number input associate with the current form validation error or plain `help` text in an explicit error state even when the popup is teleported to `body`. To reference a `#help` slot or hints inside the shadow root, set `:popup-container="false"` or pass a container in that same root.
+- **Nested `no-style` with `read-pretty` and `KeepAlive`**: A nested `no-style` field in `read-pretty` mode hides its validation feedback, and `setFields` keeps its message out of the parent's error description so only editable siblings report errors. When `KeepAlive` deactivates a nested `no-style` field, the parent removes its error description and restores current errors (including updates via `setFields` while inactive) on reactivation.
+
+</details>
 
 ## API
 
@@ -31575,7 +31637,10 @@ const demoComparedOptions = demoComputed(
         />
       </mp-form-item>
     </mp-form>
-    <p class="demo-config-comparison-hint">Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
+    <p class="demo-config-comparison-hint">
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
+    </p>
     <mp-radio-group
       v-model="demoCompareAxis"
       aria-label="Compare configuration"
@@ -31586,7 +31651,13 @@ const demoComparedOptions = demoComputed(
         <p>
           <code>{{ demoCompareAxis }}={{ sample }}</code>
         </p>
-        <mp-input-number v-model="value" :min="0" :max="10" :aria-label="`${demoCompareAxis}=${sample}`" v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }" />
+        <mp-input-number
+          v-model="value"
+          :min="0"
+          :max="10"
+          :aria-label="`${demoCompareAxis}=${sample}`"
+          v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
+        />
       </section>
     </div>
   </mp-space>
@@ -32654,7 +32725,10 @@ const demoComparedOptions = demoComputed(
         />
       </mp-form-item>
     </mp-form>
-    <p class="demo-config-comparison-hint">Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
+    <p class="demo-config-comparison-hint">
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
+    </p>
     <mp-radio-group
       v-model="demoCompareAxis"
       aria-label="Compare configuration"
@@ -32665,7 +32739,13 @@ const demoComparedOptions = demoComputed(
         <p>
           <code>{{ demoCompareAxis }}={{ sample }}</code>
         </p>
-        <mp-input-tag v-model="value" clearable placeholder="Add tag" :aria-label="`${demoCompareAxis}=${sample}`" v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }" />
+        <mp-input-tag
+          v-model="value"
+          clearable
+          placeholder="Add tag"
+          :aria-label="`${demoCompareAxis}=${sample}`"
+          v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
+        />
       </section>
     </div>
   </mp-space>
@@ -33777,7 +33857,10 @@ const demoComparedOptions = demoComputed(
         />
       </mp-form-item>
     </mp-form>
-    <p class="demo-config-comparison-hint">Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
+    <p class="demo-config-comparison-hint">
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
+    </p>
     <mp-radio-group
       v-model="demoCompareAxis"
       aria-label="Compare configuration"
@@ -33788,7 +33871,11 @@ const demoComparedOptions = demoComputed(
         <p>
           <code>{{ demoCompareAxis }}={{ sample }}</code>
         </p>
-        <mp-input v-model="value" :aria-label="`${demoCompareAxis}=${sample}`" v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }" />
+        <mp-input
+          v-model="value"
+          :aria-label="`${demoCompareAxis}=${sample}`"
+          v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
+        />
       </section>
     </div>
   </mp-space>
@@ -34688,7 +34775,7 @@ You can modify the `loading`, `error` image, and `reload attempts` by using inli
 
 ```html
 <template>
-  <img class="lazy-example-cat"
+  <img class="lazy-example-cat" 
     v-lazy="'https://maplejs.org/cat.jpg'"
     lazy-loading="https://xxx.cn/loading.png"
     lazy-error="https://xxx.cn/error.png"
@@ -34722,12 +34809,12 @@ createApp().use(Lazy, {
   attempt: 3,
   throttleWait: 300,
   events: [
-    'scroll',
-    'wheel',
-    'mousewheel',
+    'scroll', 
+    'wheel', 
+    'mousewheel', 
     'resize',
     'animationend',
-    'transitionend',
+    'transitionend', 
     'touchmove'
   ],
   filter(lazy) {
@@ -36386,7 +36473,10 @@ Example source: src/mention/example/demos/appearance-lab.en-US.vue
 import { computed as demoComputed, reactive as __demoReactive, ref as demoRef, ref } from 'vue'
 
 const value = ref('@Ada ')
-const options = [{ value: 'ada', label: 'Ada' }, { value: 'bob', label: 'Bob' }]
+const options = [
+  { value: 'ada', label: 'Ada' },
+  { value: 'bob', label: 'Bob' },
+]
 const __demoAppearance = __demoReactive({ variant: 'outline', size: 'md', type: 'input', status: 'default' })
 const demoCompareFields = [
   { name: 'variant', values: ['filled', 'outline', 'standard'] },
@@ -36461,7 +36551,10 @@ const demoComparedOptions = demoComputed(
         />
       </mp-form-item>
     </mp-form>
-    <p class="demo-config-comparison-hint">Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
+    <p class="demo-config-comparison-hint">
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
+    </p>
     <mp-radio-group
       v-model="demoCompareAxis"
       aria-label="Compare configuration"
@@ -36472,7 +36565,13 @@ const demoComparedOptions = demoComputed(
         <p>
           <code>{{ demoCompareAxis }}={{ sample }}</code>
         </p>
-        <mp-mention v-model="value" :options="options" placeholder="Type @ to mention" :aria-label="`${demoCompareAxis}=${sample}`" v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }" />
+        <mp-mention
+          v-model="value"
+          :options="options"
+          placeholder="Type @ to mention"
+          :aria-label="`${demoCompareAxis}=${sample}`"
+          v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
+        />
       </section>
     </div>
   </mp-space>
@@ -40156,7 +40255,7 @@ Document: llms/en-US/palette.md
 
 # Palette
 
-Maple theme scales are exposed as CSS variables with the `--mp-*` prefix.
+Maple theme scales are exposed as CSS variables with the `--mp-*` prefix.  
 This page only documents raw scales. Text, fill, border, and background semantics live on [Color](en-US/guide/style/color), so the two pages do not duplicate each other.
 
 ### Color scales (1–10)
@@ -40715,7 +40814,10 @@ const demoComparedOptions = demoComputed(
         />
       </mp-form-item>
     </mp-form>
-    <p class="demo-config-comparison-hint">Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
+    <p class="demo-config-comparison-hint">
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
+    </p>
     <mp-radio-group
       v-model="demoCompareAxis"
       aria-label="Compare configuration"
@@ -40726,7 +40828,14 @@ const demoComparedOptions = demoComputed(
         <p>
           <code>{{ demoCompareAxis }}={{ sample }}</code>
         </p>
-        <mp-people-select edit-mode="direct" v-model="value" :options="people" clearable :aria-label="`${demoCompareAxis}=${sample}`" v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }" />
+        <mp-people-select
+          edit-mode="direct"
+          v-model="value"
+          :options="people"
+          clearable
+          :aria-label="`${demoCompareAxis}=${sample}`"
+          v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
+        />
       </section>
     </div>
   </mp-space>
@@ -46696,7 +46805,7 @@ const options = [
   { label: 'Week', value: 'week' },
   { label: 'Month', value: 'month' },
 ]
-const __demoAppearance = __demoReactive({ 'variant':'enclosed', 'size':'md', 'status':'primary' })
+const __demoAppearance = __demoReactive({ variant: 'enclosed', size: 'md', status: 'primary' })
 const demoCompareFields = [
   { name: 'variant', values: ['default', 'capsule', 'enclosed', 'outline'] },
   { name: 'size', values: ['xs', 'sm', 'md', 'lg', 'xl'] },
@@ -46758,7 +46867,10 @@ const demoComparedOptions = demoComputed(
         />
       </mp-form-item>
     </mp-form>
-    <p class="demo-config-comparison-hint">Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
+    <p class="demo-config-comparison-hint">
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
+    </p>
     <mp-radio-group
       v-model="demoCompareAxis"
       aria-label="Compare configuration"
@@ -46769,7 +46881,12 @@ const demoComparedOptions = demoComputed(
         <p>
           <code>{{ demoCompareAxis }}={{ sample }}</code>
         </p>
-        <mp-radio-group v-model="value" :aria-label="`${demoCompareAxis}=${sample}`" :options="options" v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }" />
+        <mp-radio-group
+          v-model="value"
+          :aria-label="`${demoCompareAxis}=${sample}`"
+          :options="options"
+          v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
+        />
       </section>
     </div>
   </mp-space>
@@ -47960,7 +48077,10 @@ const demoComparedOptions = demoComputed(
         />
       </mp-form-item>
     </mp-form>
-    <p class="demo-config-comparison-hint">Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
+    <p class="demo-config-comparison-hint">
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
+    </p>
     <mp-radio-group
       v-model="demoCompareAxis"
       aria-label="Compare configuration"
@@ -47971,7 +48091,12 @@ const demoComparedOptions = demoComputed(
         <p>
           <code>{{ demoCompareAxis }}={{ sample }}</code>
         </p>
-        <mp-rate v-model="value" allow-half :aria-label="`${demoCompareAxis}=${sample}`" v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }" />
+        <mp-rate
+          v-model="value"
+          allow-half
+          :aria-label="`${demoCompareAxis}=${sample}`"
+          v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
+        />
       </section>
     </div>
   </mp-space>
@@ -50793,7 +50918,10 @@ const demoComparedOptions = demoComputed(
         />
       </mp-form-item>
     </mp-form>
-    <p class="demo-config-comparison-hint">Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
+    <p class="demo-config-comparison-hint">
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
+    </p>
     <mp-radio-group
       v-model="demoCompareAxis"
       aria-label="Compare configuration"
@@ -50804,7 +50932,13 @@ const demoComparedOptions = demoComputed(
         <p>
           <code>{{ demoCompareAxis }}={{ sample }}</code>
         </p>
-        <mp-search v-model="value" :aria-label="`${demoCompareAxis}=${sample}`" placeholder="Search keywords" clearable v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }" />
+        <mp-search
+          v-model="value"
+          :aria-label="`${demoCompareAxis}=${sample}`"
+          placeholder="Search keywords"
+          clearable
+          v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
+        />
       </section>
     </div>
   </mp-space>
@@ -51484,7 +51618,7 @@ Example source: src/section/example/demos/appearance-lab.en-US.vue
 import { computed as demoComputed, reactive as __demoReactive, ref as demoRef, ref } from 'vue'
 
 const showMarker = ref(true)
-const __demoAppearance = __demoReactive({ 'variant':'heading-line', 'size':'md', 'status':'default' })
+const __demoAppearance = __demoReactive({ variant: 'heading-line', size: 'md', status: 'default' })
 const demoCompareFields = [
   { name: 'variant', values: ['heading-line', 'plain', 'tonal', 'outline'] },
   { name: 'size', values: ['xs', 'sm', 'md', 'lg', 'xl'] },
@@ -51543,7 +51677,10 @@ const demoComparedOptions = demoComputed(
         />
       </mp-form-item>
     </mp-form>
-    <p class="demo-config-comparison-hint">Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
+    <p class="demo-config-comparison-hint">
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
+    </p>
     <mp-radio-group
       v-model="demoCompareAxis"
       aria-label="Compare configuration"
@@ -51554,7 +51691,13 @@ const demoComparedOptions = demoComputed(
         <p>
           <code>{{ demoCompareAxis }}={{ sample }}</code>
         </p>
-        <mp-section title="Deployment summary" description="Compare section surface, divider and marker styles." :show-marker="showMarker" v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }">Region: ap-east-1</mp-section>
+        <mp-section
+          title="Deployment summary"
+          description="Compare section surface, divider and marker styles."
+          :show-marker="showMarker"
+          v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
+          >Region: ap-east-1</mp-section
+        >
       </section>
     </div>
   </mp-space>
@@ -51921,7 +52064,10 @@ const demoComparedOptions = demoComputed(
         />
       </mp-form-item>
     </mp-form>
-    <p class="demo-config-comparison-hint">Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
+    <p class="demo-config-comparison-hint">
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
+    </p>
     <mp-radio-group
       v-model="demoCompareAxis"
       aria-label="Compare configuration"
@@ -51932,7 +52078,14 @@ const demoComparedOptions = demoComputed(
         <p>
           <code>{{ demoCompareAxis }}={{ sample }}</code>
         </p>
-        <mp-select edit-mode="direct" v-model="value" :options="options" clearable :aria-label="`${demoCompareAxis}=${sample}`" v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }" />
+        <mp-select
+          edit-mode="direct"
+          v-model="value"
+          :options="options"
+          clearable
+          :aria-label="`${demoCompareAxis}=${sample}`"
+          v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
+        />
       </section>
     </div>
   </mp-space>
@@ -55095,7 +55248,13 @@ const presentationHint = computed(() =>
 <template>
   <mp-space direction="column" align="stretch" :size="16">
     <mp-form-item layout="vertical" size="sm" label="Form 展示方式">
-      <mp-radio-group v-model="editMode" aria-label="Form 展示方式" :options="modeOptions" variant="enclosed" size="sm" />
+      <mp-radio-group
+        v-model="editMode"
+        aria-label="Form 展示方式"
+        :options="modeOptions"
+        variant="enclosed"
+        size="sm"
+      />
     </mp-form-item>
     <mp-form-item layout="vertical" size="sm" label="layout">
       <mp-radio-group v-model="layout" aria-label="layout" :options="layoutOptions" variant="enclosed" size="sm" />
@@ -56411,7 +56570,6 @@ Example source: src/signature/example/demos/appearance-lab.en-US.vue
 <script setup>
 import { computed as demoComputed, reactive as __demoReactive, ref as demoRef, ref } from 'vue'
 
-
 const __demoAppearance = __demoReactive({ lineWidth: '2', status: 'default' })
 const demoCompareFields = [
   { name: 'lineWidth', values: ['2', '4', '6'] },
@@ -56457,7 +56615,10 @@ const demoComparedOptions = demoComputed(
         />
       </mp-form-item>
     </mp-form>
-    <p class="demo-config-comparison-hint">Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
+    <p class="demo-config-comparison-hint">
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
+    </p>
     <mp-radio-group
       v-model="demoCompareAxis"
       aria-label="Compare configuration"
@@ -56468,7 +56629,10 @@ const demoComparedOptions = demoComputed(
         <p>
           <code>{{ demoCompareAxis }}={{ sample }}</code>
         </p>
-        <mp-signature :aria-label="`${demoCompareAxis}=${sample}`" v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }" />
+        <mp-signature
+          :aria-label="`${demoCompareAxis}=${sample}`"
+          v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
+        />
       </section>
     </div>
   </mp-space>
@@ -57105,7 +57269,10 @@ const demoComparedOptions = demoComputed(
         />
       </mp-form-item>
     </mp-form>
-    <p class="demo-config-comparison-hint">Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
+    <p class="demo-config-comparison-hint">
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
+    </p>
     <mp-radio-group
       v-model="demoCompareAxis"
       aria-label="Compare configuration"
@@ -57116,7 +57283,11 @@ const demoComparedOptions = demoComputed(
         <p>
           <code>{{ demoCompareAxis }}={{ sample }}</code>
         </p>
-        <mp-slider v-model="value" :aria-label="`${demoCompareAxis}=${sample}`" v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }" />
+        <mp-slider
+          v-model="value"
+          :aria-label="`${demoCompareAxis}=${sample}`"
+          v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
+        />
       </section>
     </div>
   </mp-space>
@@ -59773,7 +59944,7 @@ Document: llms/en-US/style.md
 
 # Elevation
 
-Shadow elevation levels (`mp-elevation--0` … `mp-elevation--24`) for dimensional surfaces, included in the full Maple stylesheet.
+Shadow elevation levels (`mp-elevation--0` … `mp-elevation--24`) for dimensional surfaces, included in the full Maple stylesheet.  
 Cedar counterpart: `c-elevation--0` … `--24` (ships with box-shadow tools).
 
 ### Import Style
@@ -60159,7 +60330,7 @@ Example source: src/switch/example/demos/appearance-lab.en-US.vue
 import { computed as demoComputed, reactive as __demoReactive, ref as demoRef, ref } from 'vue'
 
 const value = ref(true)
-const __demoAppearance = __demoReactive({ 'variant':'default', 'shape':'default', 'size':'md', 'status':'primary' })
+const __demoAppearance = __demoReactive({ variant: 'default', shape: 'default', size: 'md', status: 'primary' })
 const demoCompareFields = [
   { name: 'variant', values: ['default', 'outline', 'tonal', 'line'] },
   { name: 'shape', values: ['default', 'rounded', 'pill'] },
@@ -60233,7 +60404,10 @@ const demoComparedOptions = demoComputed(
         />
       </mp-form-item>
     </mp-form>
-    <p class="demo-config-comparison-hint">Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
+    <p class="demo-config-comparison-hint">
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
+    </p>
     <mp-radio-group
       v-model="demoCompareAxis"
       aria-label="Compare configuration"
@@ -60244,7 +60418,11 @@ const demoComparedOptions = demoComputed(
         <p>
           <code>{{ demoCompareAxis }}={{ sample }}</code>
         </p>
-        <mp-switch v-model="value" :aria-label="`${demoCompareAxis}=${sample}`" v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }" />
+        <mp-switch
+          v-model="value"
+          :aria-label="`${demoCompareAxis}=${sample}`"
+          v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
+        />
       </section>
     </div>
   </mp-space>
@@ -64067,7 +64245,10 @@ const demoComparedOptions = demoComputed(
         />
       </mp-form-item>
     </mp-form>
-    <p class="demo-config-comparison-hint">Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
+    <p class="demo-config-comparison-hint">
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
+    </p>
     <mp-radio-group
       v-model="demoCompareAxis"
       aria-label="Compare configuration"
@@ -64078,7 +64259,11 @@ const demoComparedOptions = demoComputed(
         <p>
           <code>{{ demoCompareAxis }}={{ sample }}</code>
         </p>
-        <mp-textarea v-model="value" :aria-label="`${demoCompareAxis}=${sample}`" v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }" />
+        <mp-textarea
+          v-model="value"
+          :aria-label="`${demoCompareAxis}=${sample}`"
+          v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
+        />
       </section>
     </div>
   </mp-space>
@@ -65821,7 +66006,10 @@ const demoComparedOptions = demoComputed(
         />
       </mp-form-item>
     </mp-form>
-    <p class="demo-config-comparison-hint">Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
+    <p class="demo-config-comparison-hint">
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
+    </p>
     <mp-radio-group
       v-model="demoCompareAxis"
       aria-label="Compare configuration"
@@ -65832,7 +66020,13 @@ const demoComparedOptions = demoComputed(
         <p>
           <code>{{ demoCompareAxis }}={{ sample }}</code>
         </p>
-        <mp-time-range edit-mode="direct" v-model="value" format="HH:mm" :aria-label="`${demoCompareAxis}=${sample}`" v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }" />
+        <mp-time-range
+          edit-mode="direct"
+          v-model="value"
+          format="HH:mm"
+          :aria-label="`${demoCompareAxis}=${sample}`"
+          v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
+        />
       </section>
     </div>
   </mp-space>
@@ -66941,7 +67135,10 @@ const demoComparedOptions = demoComputed(
         />
       </mp-form-item>
     </mp-form>
-    <p class="demo-config-comparison-hint">Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
+    <p class="demo-config-comparison-hint">
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
+    </p>
     <mp-radio-group
       v-model="demoCompareAxis"
       aria-label="Compare configuration"
@@ -66952,7 +67149,13 @@ const demoComparedOptions = demoComputed(
         <p>
           <code>{{ demoCompareAxis }}={{ sample }}</code>
         </p>
-        <mp-time edit-mode="direct" v-model="value" format="HH:mm" :aria-label="`${demoCompareAxis}=${sample}`" v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }" />
+        <mp-time
+          edit-mode="direct"
+          v-model="value"
+          format="HH:mm"
+          :aria-label="`${demoCompareAxis}=${sample}`"
+          v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
+        />
       </section>
     </div>
   </mp-space>
@@ -67355,14 +67558,7 @@ const error = ref(false)
   <mp-space direction="column" :size="12" style="width: 100%">
     <mp-checkbox v-model="hint">Floating hint</mp-checkbox>
     <mp-checkbox v-model="error">Explicit error state</mp-checkbox>
-    <mp-time
-      v-model="value"
-      format="HH:mm"
-      variant="outline"
-      placeholder="Choose time"
-      :hint="hint"
-      :error="error"
-    />
+    <mp-time v-model="value" format="HH:mm" variant="outline" placeholder="Choose time" :hint="hint" :error="error" />
     <span>{{ value }}</span>
   </mp-space>
 </template>
@@ -69913,7 +70109,7 @@ Document: llms/en-US/typography.md
 
 # Typography
 
-Cedar (PC) ships a full typography utility set (alignment, type scale recipes, size, family, weight, line-height; prefix `c-`).
+Cedar (PC) ships a full typography utility set (alignment, type scale recipes, size, family, weight, line-height; prefix `c-`).  
 Maple (Mobile) **does not** duplicate that pack: mobile type is covered by components and `--mp-font-size-*` tokens; use [Atomic CSS](en-US/guide/style/atomic-css) Uno / TW presets when you need atomic classes.
 
 Shared semantic text-color utilities remain in Utilities: `mp-text-1` … `mp-text-4` (`--mp-color-text-*`).
@@ -70098,7 +70294,11 @@ const files = ref([
     uid: 'sample-1',
     name: 'preview.svg',
     type: 'image/svg+xml',
-    url: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><rect width="120" height="80" fill="#e0e7ff"/><circle cx="88" cy="24" r="10" fill="#fbbf24"/><path d="M0 80L40 28L75 68L95 44L120 80Z" fill="#6750a4"/></svg>'),
+    url:
+      'data:image/svg+xml,' +
+      encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><rect width="120" height="80" fill="#e0e7ff"/><circle cx="88" cy="24" r="10" fill="#fbbf24"/><path d="M0 80L40 28L75 68L95 44L120 80Z" fill="#6750a4"/></svg>',
+      ),
     status: 'success',
     percent: 100,
   },
@@ -70148,7 +70348,10 @@ const demoComparedOptions = demoComputed(
         />
       </mp-form-item>
     </mp-form>
-    <p class="demo-config-comparison-hint">Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
+    <p class="demo-config-comparison-hint">
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
+    </p>
     <mp-radio-group
       v-model="demoCompareAxis"
       aria-label="Compare configuration"
@@ -70159,7 +70362,12 @@ const demoComparedOptions = demoComputed(
         <p>
           <code>{{ demoCompareAxis }}={{ sample }}</code>
         </p>
-        <mp-upload v-model="files" :auto-upload="false" :aria-label="`${demoCompareAxis}=${sample}`" v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }" />
+        <mp-upload
+          v-model="files"
+          :auto-upload="false"
+          :aria-label="`${demoCompareAxis}=${sample}`"
+          v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
+        />
       </section>
     </div>
   </mp-space>
@@ -71414,7 +71622,10 @@ const demoComparedOptions = demoComputed(
         />
       </mp-form-item>
     </mp-form>
-    <p class="demo-config-comparison-hint">Compare one dimension while keeping the other settings and content identical. Input specimens share the same value.</p>
+    <p class="demo-config-comparison-hint">
+      Compare one dimension while keeping the other settings and content identical. Input specimens share the same
+      value.
+    </p>
     <mp-radio-group
       v-model="demoCompareAxis"
       aria-label="Compare configuration"
@@ -71425,7 +71636,13 @@ const demoComparedOptions = demoComputed(
         <p>
           <code>{{ demoCompareAxis }}={{ sample }}</code>
         </p>
-        <mp-verification-code v-model="value" :length="4" align="start" :aria-label="`${demoCompareAxis}=${sample}`" v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }" />
+        <mp-verification-code
+          v-model="value"
+          :length="4"
+          align="start"
+          :aria-label="`${demoCompareAxis}=${sample}`"
+          v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
+        />
       </section>
     </div>
   </mp-space>

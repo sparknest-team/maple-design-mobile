@@ -234,7 +234,6 @@ InputPassword forwards all Input props, events and slots. `open` controls only t
 | `word-slice` | Custom truncation function | `function` | `-` |
 | `readonly` | Whether readonly | `boolean` | `false` |
 | `disabled` | Whether disabled | `boolean` | `false` |
-| `error` | Show the error state | `boolean` | `false` |
 | `status` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | `undefined` |
 | `clearable` | Show a persistent clear icon while editable and nonempty | `boolean` | `false` |
 | empty-value | Clear output; omission clears to an empty string and manual deletion is unchanged | `string \| null \| (() => string \| null)` | `undefined` |
@@ -335,7 +334,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-input-counter-color` | `var(--mp-field-suffix-text-color)` | `color` |
 | `--mp-input-counter-font-size` | `12px` | `font-size` |
 | `--mp-input-feedback-duration` | `1s` | `animation` |
-| `--mp-input-feedback-error-color` | `var(--mp-sys-color-content-danger)` | `color` |
+| `--mp-input-feedback-danger-color` | `var(--mp-sys-color-content-danger)` | `color` |
 | `--mp-input-feedback-success-color` | `var(--mp-sys-color-content-success)` | `color` |
 | `--mp-input-feedback-validating-color` | `var(--mp-sys-color-content-brand)` | `color` |
 | `--mp-input-feedback-warning-color` | `var(--mp-sys-color-content-warning)` | `color` |

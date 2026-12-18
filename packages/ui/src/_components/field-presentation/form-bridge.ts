@@ -11,7 +11,6 @@ export function isolateEditorForm() {
       ...parent,
       eventHandlers: computed(() => ({})),
       hasOuterLabel: computed(() => false),
-      error: computed(() => false),
       status: computed(() => undefined),
       errorMessage: computed(() => ''),
       feedback: computed(() => undefined),

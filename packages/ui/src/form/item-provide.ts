@@ -13,7 +13,6 @@ export interface FormItemEventHandlers {
 }
 
 export interface FormItemProvider {
-  error: ComputedRef<boolean>
   errorMessage: ComputedRef<string>
   disabled: ComputedRef<boolean>
   readonly: ComputedRef<boolean>
@@ -33,7 +32,6 @@ export function useFormItem(
     readonly?: Ref<boolean | undefined> | ComputedRef<boolean | undefined>
     size?: Ref<ComponentSize | undefined> | ComputedRef<ComponentSize | undefined>
     status?: Ref<SemanticStatus | undefined> | ComputedRef<SemanticStatus | undefined>
-    error?: Ref<boolean | undefined> | ComputedRef<boolean | undefined>
     formDisabled?: Ref<boolean | undefined> | ComputedRef<boolean | undefined>
     formReadonly?: Ref<boolean | undefined> | ComputedRef<boolean | undefined>
     formSize?: Ref<ComponentSize | undefined> | ComputedRef<ComponentSize | undefined>
@@ -72,9 +70,6 @@ export function useFormItem(
   const mergedStatus = computed(() =>
     resolveFormControlState(options.status?.value, formItem?.status?.value, undefined, undefined),
   )
-  const mergedError = computed(() =>
-    resolveFormControlState(options.error?.value, formItem?.error.value, undefined, false),
-  )
   const errorMessage = computed(() => formItem?.errorMessage.value || '')
   const eventHandlers = computed(() => formItem?.eventHandlers.value || {})
   const hasOuterLabel = computed(() => formItem?.hasOuterLabel.value || false)
@@ -86,7 +81,6 @@ export function useFormItem(
     mergedReadonly,
     mergedSize,
     mergedStatus,
-    mergedError,
     errorMessage,
     eventHandlers,
     hasOuterLabel,

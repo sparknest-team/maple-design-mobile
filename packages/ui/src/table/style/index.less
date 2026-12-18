@@ -93,6 +93,11 @@
   // 不超过视口，列宽之和超出时走内部横向滚动（实测 max(100%,100vw) 在百分比
   // 不可解析时整条失效，必须用 min）。
   max-width: ~'min(100%, 100vw)';
+
+  &[data-constrained-width] {
+    // The probe removes this cap before measuring authored sizes.
+    max-width: var(--mp-table-ancestor-width) !important;
+  }
   // flex 子项默认 min-width:auto，会被表格内容撑开并与列宽计算形成正反馈
   min-width: 0;
   overflow: hidden;
@@ -153,6 +158,18 @@
 
   &-th-title {
     min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &-th-label,
+  &-th-tooltip-trigger {
+    display: block;
+    min-width: 0;
+  }
+
+  &-th-label {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -506,6 +523,7 @@
 
   &-sorter {
     display: inline-block;
+    flex-shrink: 0;
     margin-inline-start: var(~'--mp-table-header-sorter-icon-margin-left');
     vertical-align: -3px;
   }
@@ -633,6 +651,11 @@
         overflow-y: hidden;
       }
     }
+  }
+
+  &-container,
+  &-scroll-frame {
+    position: relative;
 
     &::before,
     &::after {
@@ -689,7 +712,9 @@
     position: sticky;
     top: 0;
     z-index: var(--mp-z-index-local-sticky);
+    box-sizing: border-box;
     background-color: var(~'--mp-table-header-cell-bg');
+    border-radius: var(~'--mp-table-border-radius') var(~'--mp-table-border-radius') 0 0;
   }
 
   &-header::-webkit-scrollbar {
@@ -769,6 +794,19 @@
         var(~'--mp-table-border-color');
     }
 
+    .mp-table-sticky-split {
+      > .mp-table-header-sticky {
+        border-top: var(~'--mp-table-border-width') var(~'--mp-table-border-style') var(~'--mp-table-border-color');
+        border-inline-start: var(~'--mp-table-border-width') var(~'--mp-table-border-style')
+          var(~'--mp-table-border-color');
+      }
+
+      .mp-table-container {
+        border-top: 0;
+        border-radius: 0;
+      }
+    }
+
     .mp-table-split {
       border-bottom: var(~'--mp-table-border-width') var(~'--mp-table-border-style') var(~'--mp-table-border-color');
 
@@ -794,7 +832,8 @@
   }
 
   &-border:not(&-border-cell) {
-    .mp-table-container {
+    .mp-table-container,
+    .mp-table-sticky-split > .mp-table-header-sticky {
       border-inline-end: var(~'--mp-table-border-width') var(~'--mp-table-border-style') var(~'--mp-table-border-color');
     }
   }
@@ -838,7 +877,11 @@
 
   // stripe: true
   &-stripe {
-    &:not(.mp-table-dragging) .mp-table-tr:not(.mp-table-tr-empty):not(.mp-table-tr-summary):nth-child(even),
+    &:not(.mp-table-dragging)
+      tbody:not([data-virtual-index])
+      > .mp-table-tr:not(.mp-table-tr-empty):not(.mp-table-tr-summary):nth-child(even),
+    &:not(.mp-table-dragging) tbody[data-virtual-index]:not([data-even-start]) > .mp-table-tr:nth-child(even),
+    &:not(.mp-table-dragging) tbody[data-even-start] > .mp-table-tr:nth-child(odd),
     .mp-table-tr-drag {
       .mp-table-td:not(.mp-table-col-fixed-left):not(.mp-table-col-fixed-right) {
         background-color: var(~'--mp-table-body-stripe-row-bg');
@@ -1081,7 +1124,16 @@
   .mp-table-col-fixed-left-last::after,
   .mp-table-col-fixed-right-first::after,
   .mp-table-container::before,
-  .mp-table-container::after {
+  .mp-table-container::after,
+  .mp-table-scroll-frame::before,
+  .mp-table-scroll-frame::after {
     transition: none;
   }
+}
+
+.mp-table-thead-sticky {
+  position: sticky;
+  top: var(--mp-table-sticky-header-offset, 0px);
+  z-index: var(--mp-z-index-local-sticky);
+  background-color: var(--mp-table-header-cell-bg);
 }

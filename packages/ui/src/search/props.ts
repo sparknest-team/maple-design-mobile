@@ -107,7 +107,6 @@ export const searchProps = {
   variant: { ...inputProps.variant, default: 'outline' },
   /** 是否允许清空 */
   clearable: { type: Boolean, default: false },
-  error: inputProps.error,
 }
 
 export type SearchProps = ExtractPublicPropTypes<typeof searchProps>

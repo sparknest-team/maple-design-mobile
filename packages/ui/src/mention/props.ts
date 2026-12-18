@@ -90,5 +90,4 @@ export const mentionProps = {
   size: inputProps.size,
   variant: inputProps.variant,
   status: fieldDecoratorProps.status,
-  error: inputProps.error,
 }

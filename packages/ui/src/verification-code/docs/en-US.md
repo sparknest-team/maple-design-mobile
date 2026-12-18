@@ -77,7 +77,6 @@ In deferred mode input / paste describe editing, while finish describes the fina
 | `variant` | Input variant | `filled / outline / standard` | Inherited / outline |
 | `disabled` | Disabled state; explicit values override inherited Form / Group state | `boolean` | `undefined` |
 | `readonly` | Read-only state; explicit values override inherited Form / Group state | `boolean` | `undefined` |
-| `error` | Error state; explicit values override inherited Form / Group state | `boolean` | `undefined` |
 | `status` | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | `undefined` |
 | `masked` | Visual character masking only, not encryption | `boolean` | `false` |
 | `mask-symbol` | Use the first Unicode code point | `string` | `•` |
@@ -139,7 +138,7 @@ Left/Right move cells. Backspace removes the current character, or the previous 
 
 A supplied `aria-invalid` is forwarded to each input. Component or form errors take precedence and mark inputs invalid; when errors clear, the supplied value is restored. The group retains explicit caller attributes and does not add an error state automatically.
 
-InputGroup/Form state is inherited, with explicit disabled/readonly/error/size taking precedence. Internal cell Inputs do not duplicate Form notifications; the complete control notifies input/change once per edit. Both platforms implement three variants/five sizes using local FieldDecorator tokens.
+InputGroup/Form state is inherited, with explicit disabled/readonly/status/size taking precedence. Internal cell Inputs do not duplicate Form notifications; the complete control notifies input/change once per edit. Both platforms implement three variants/five sizes using local FieldDecorator tokens.
 
 ## Types
 

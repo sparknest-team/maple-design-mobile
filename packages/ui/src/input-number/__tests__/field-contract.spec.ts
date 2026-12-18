@@ -119,14 +119,14 @@ describe('InputNumber field contract', () => {
   })
 
   test('inherits form state and allows explicit false/size overrides', async () => {
-    const state = reactive({ disabled: true, readonly: true, error: true, size: 'xl' })
+    const state = reactive({ disabled: true, readonly: true, status: 'danger', size: 'xl' })
     const override = ref(false)
     const wrapper = render(
       formHost(state, {}, () =>
         h(InputNumber, {
           editMode: 'direct',
           defaultValue: 1,
-          ...(override.value ? { disabled: false, readonly: false, error: false, size: 'xs' } : {}),
+          ...(override.value ? { disabled: false, readonly: false, status: 'default', size: 'xs' } : {}),
         }),
       ),
     )
@@ -145,7 +145,7 @@ describe('InputNumber field contract', () => {
 
   test('only the numeric field notifies FormItem, once per semantic event', async () => {
     const handlers = { onInput: vi.fn(), onChange: vi.fn(), onClear: vi.fn(), onFocus: vi.fn(), onBlur: vi.fn() }
-    const state = reactive({ disabled: false, readonly: false, error: false, size: 'md' })
+    const state = reactive({ disabled: false, readonly: false, size: 'md' })
     const wrapper = render(
       formHost(state, handlers, () => h(InputNumber, { editMode: 'direct', defaultValue: 1, clearable: true })),
     )

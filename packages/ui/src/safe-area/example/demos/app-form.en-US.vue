@@ -813,7 +813,7 @@ defineExpose({
                       :variant="fieldVariant"
                       :popup-container="previewRoot || undefined"
                       model-value="Invalid format"
-                      error
+                      status="danger"
                       aria-label="Invalid field"
                     />
                   </mp-space>

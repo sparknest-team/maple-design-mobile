@@ -12,7 +12,7 @@ const emit = defineEmits(['update:modelValue'])
 const attrs = useAttrs()
 const { describe: describeError } = useFormErrorDescription()
 
-const { mergedDisabled, mergedReadonly, mergedError, eventHandlers } = Form.useFormItem({
+const { mergedDisabled, mergedReadonly, mergedStatus, eventHandlers } = Form.useFormItem({
   disabled: computed(() => props.disabled),
   readonly: computed(() => props.readonly),
 })
@@ -32,7 +32,7 @@ function handleClick(event) {
     class="mp-custom-form-component"
     :class="{
       'mp-custom-form-component--disabled': mergedDisabled || mergedReadonly,
-      'mp-custom-form-component--error': mergedError,
+      'mp-custom-form-component--status-danger': mergedStatus === 'danger',
     }"
   >
     <mp-button
@@ -41,6 +41,7 @@ function handleClick(event) {
       class="mp-custom-form-component__container"
       :aria-checked="modelValue"
       :aria-readonly="mergedReadonly"
+      :aria-invalid="mergedStatus === 'danger' ? true : undefined"
       :aria-describedby="describeError(attrs['aria-describedby'])"
       :disabled="mergedDisabled"
       @click="handleClick"
@@ -84,7 +85,7 @@ function handleClick(event) {
     cursor: not-allowed;
   }
 
-  &--error {
+  &--status-danger {
     color: var(--mp-color-danger);
   }
 }

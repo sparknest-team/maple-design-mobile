@@ -21,8 +21,6 @@ export const checkboxProps = {
   disabled: { type: Boolean, default: undefined },
   /** 是否只读；未设置时继承分组或表单 */
   readonly: { type: Boolean, default: undefined },
-  /** 错误态；未设置时继承分组或表单 */
-  error: { type: Boolean, default: undefined },
   /** 是否半选 */
   indeterminate: { type: Boolean, default: false },
   /** 是否脱离外层 CheckboxGroup */
@@ -59,8 +57,6 @@ export const checkboxGroupProps = {
   disabled: { type: Boolean, default: undefined },
   /** 是否只读；未设置时继承表单 */
   readonly: { type: Boolean, default: undefined },
-  /** 错误态；未设置时继承表单 */
-  error: { type: Boolean, default: undefined },
   /** 传递给组内原生输入的字段名 */
   name: String,
   /** 分组无障碍名称 */
