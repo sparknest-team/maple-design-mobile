@@ -36,6 +36,7 @@
             :class="[
               n('wrapper'),
               n(`--variant-${variant}`),
+              n(`--status-${status}`),
               n(`wrapper-${status}`),
               { [n('wrapper--closable')]: closable },
             ]"

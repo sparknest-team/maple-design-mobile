@@ -159,7 +159,7 @@ Maple 将控件圆角拆分为三层正交职责，兼顾品牌皮肤的一键�
 | 语义角色 | `--mp-sys-color-content-primary`、`--mp-sys-color-surface-page` | 业务文字、页面背景等通用角色    |
 | 组件变量 | `--mp-button-primary-color`、`--mp-button-border-radius`        | 定向调整某个组件                |
 
-RGB 通道通过 `rgb(var(--mp-primary-6))` 使用；颜色成品值和尺寸按组件变量表填写。字体入口为 `--mp-sys-font-family`，字体文件由应用自行提供。
+RGB 通道通过 `var(--mp-primary-6)` 使用；颜色成品值和尺寸按组件变量表填写。字体入口为 `--mp-sys-font-family`，字体文件由应用自行提供。
 
 更多变量见 [Design Token 分层](/zh-CN/guide/design-tokens/) 和各组件文档底部的样式变量表；表单交互见 [Form](/zh-CN/components/form/)。
 

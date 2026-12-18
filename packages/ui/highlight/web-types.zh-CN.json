@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/JetBrains/web-types/master/schema/web-types.json",
   "framework": "vue",
-  "version": "1.10.1",
+  "version": "1.11.0",
   "name": "Maple Design Mobile",
   "contributions": {
     "html": {
@@ -554,15 +554,6 @@
             {
               "name": "readonly",
               "description": "只读，可聚焦复制，不展开候选",
-              "default": "undefined",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "error",
-              "description": "错误状态；未设置时继承 FormItem",
               "default": "undefined",
               "value": {
                 "type": "`boolean`",
@@ -2191,15 +2182,6 @@
               }
             },
             {
-              "name": "error",
-              "description": "错误状态；显式值优先于继承的 Form / Group 状态",
-              "default": "undefined",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "status",
               "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
               "default": "undefined",
@@ -2812,15 +2794,6 @@
             {
               "name": "readonly",
               "description": "是否只读；未设置时继承表单/分组",
-              "default": "undefined",
-              "value": {
-                "type": "boolean",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "error",
-              "description": "错误态；未设置时继承表单/分组",
               "default": "undefined",
               "value": {
                 "type": "boolean",
@@ -3568,15 +3541,6 @@
               "default": "继承/组件族默认",
               "value": {
                 "type": "`readonly unknown[]`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "error",
-              "description": "字段错误展示；未设时继承",
-              "default": "继承，最终 false",
-              "value": {
-                "type": "`boolean`",
                 "kind": "expression"
               }
             },
@@ -5443,15 +5407,6 @@
               }
             },
             {
-              "name": "error",
-              "description": "`boolean`",
-              "default": "",
-              "value": {
-                "type": "消费者合并 Form / Group 后传入的错误状态",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "status",
               "description": "`SemanticStatus`",
               "default": "",
@@ -6635,15 +6590,6 @@
               }
             },
             {
-              "name": "error",
-              "description": "是否显示错误状态",
-              "default": "false",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "status",
               "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
               "default": "undefined",
@@ -6963,15 +6909,6 @@
             {
               "name": "disabled",
               "description": "是否禁用",
-              "default": "false",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "error",
-              "description": "是否显示错误状态",
               "default": "false",
               "value": {
                 "type": "`boolean`",
@@ -7354,15 +7291,6 @@
             {
               "name": "disabled",
               "description": "是否禁用",
-              "default": "-",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "error",
-              "description": "是否为错误状态",
               "default": "-",
               "value": {
                 "type": "`boolean`",
@@ -8200,15 +8128,6 @@
               "default": "undefined",
               "value": {
                 "type": "`SemanticStatus`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "error",
-              "description": "是否为错误状态；未设置时继承 FormItem",
-              "default": "false",
-              "value": {
-                "type": "boolean",
                 "kind": "expression"
               }
             },
@@ -9954,15 +9873,6 @@
               }
             },
             {
-              "name": "error",
-              "description": "boolean",
-              "default": "是否为错误状态；未设置时继承 FormItem",
-              "value": {
-                "type": "false",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "readonly",
               "description": "boolean",
               "default": "省略时继承表单；保留回显读取，禁止编辑。",
@@ -11350,15 +11260,6 @@
               }
             },
             {
-              "name": "error",
-              "description": "错误态；未设置时继承表单/分组",
-              "default": "undefined",
-              "value": {
-                "type": "boolean",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "edit-mode",
               "description": "编辑模式，继承 FormItem 和 Form",
               "default": "'direct'",
@@ -12304,15 +12205,6 @@
               }
             },
             {
-              "name": "error",
-              "description": "错误状态；继承 FormItem",
-              "default": "undefined",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "status",
               "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
               "default": "undefined",
@@ -12645,15 +12537,6 @@
             {
               "name": "readonly",
               "description": "只读状态；显式值优先于继承的 Form / Group 状态",
-              "default": "undefined",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "error",
-              "description": "错误状态；显式值优先于继承的 Form / Group 状态",
               "default": "undefined",
               "value": {
                 "type": "`boolean`",
@@ -13373,15 +13256,6 @@
               "name": "readonly",
               "description": "boolean",
               "default": "只读保留焦点和提示，禁止改变数值。",
-              "value": {
-                "type": "undefined",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "error",
-              "description": "boolean",
-              "default": "错误外观，省略时继承表单。",
               "value": {
                 "type": "undefined",
                 "kind": "expression"
@@ -15806,15 +15680,6 @@
               }
             },
             {
-              "name": "error",
-              "description": "是否显示错误状态",
-              "default": "false",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "status",
               "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
               "default": "undefined",
@@ -16240,15 +16105,6 @@
               }
             },
             {
-              "name": "error",
-              "description": "字段错误展示；未设时继承",
-              "default": "继承，最终 false",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
               "name": "status",
               "description": "语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观",
               "default": "undefined",
@@ -16649,15 +16505,6 @@
               "default": "继承/组件族默认",
               "value": {
                 "type": "`readonly unknown[]`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "error",
-              "description": "字段错误展示；未设时继承",
-              "default": "继承，最终 false",
-              "value": {
-                "type": "`boolean`",
                 "kind": "expression"
               }
             },
@@ -18140,15 +17987,6 @@
             {
               "name": "readonly",
               "description": "只读状态；显式值优先于继承的 Form / Group 状态",
-              "default": "undefined",
-              "value": {
-                "type": "`boolean`",
-                "kind": "expression"
-              }
-            },
-            {
-              "name": "error",
-              "description": "错误状态；显式值优先于继承的 Form / Group 状态",
               "default": "undefined",
               "value": {
                 "type": "`boolean`",

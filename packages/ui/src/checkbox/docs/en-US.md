@@ -372,11 +372,13 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | --- | --- | --- |
 | `--mp-checkbox-action-padding` | `6px` | `padding` |
 | `--mp-checkbox-animation-duration` | `var(--mp-sys-motion-duration-standard)` | `transition` |
-| `--mp-checkbox-control-border-radius` | `2px` | `border-radius` |
-| `--mp-checkbox-control-color` | `var(--mp-sys-color-border-default)` | `color` |
-| `--mp-checkbox-control-color-checked` | `var(--mp-sys-color-action-primary)` | `background`, `border-color`, `color` |
+| `--mp-checkbox-control-background` | `var(--mp-sys-color-surface-default)` | `background-color` |
+| `--mp-checkbox-control-border-radius` | `var(--mp-sys-radius-sm)` | `border-radius` |
+| `--mp-checkbox-control-border-width` | `var(--mp-sys-border-width)` | `border` |
+| `--mp-checkbox-control-color` | `var(--mp-sys-color-border-default)` | `border-color`, `color` |
+| `--mp-checkbox-control-color-checked` | `var(--mp-sys-color-accent)` | `background`, `border-color`, `color` |
 | `--mp-checkbox-control-color-disabled` | `var(--mp-sys-color-content-disabled)` | `color` |
-| `--mp-checkbox-control-color-error` | `var(--mp-sys-color-content-danger)` | `box-shadow`, `color` |
+| `--mp-checkbox-control-color-error` | `var(--mp-sys-color-content-danger)` | `border-color`, `box-shadow`, `color` |
 | `--mp-checkbox-control-size` | `24px` | `height`, `width` |
 | `--mp-checkbox-group-gap` | `0` | `gap` |
 | `--mp-checkbox-label-font-size` | `var(--mp-font-size-md)` | `font-size` |
@@ -384,22 +386,22 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-checkbox-label-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-checkbox-label-text-color-disabled` | `var(--mp-sys-color-content-disabled)` | `color` |
 | `--mp-checkbox-mark-color` | `var(--mp-sys-color-content-on-dark)` | `background-color`, `color` |
-| `--mp-checkbox-status-danger-color` | `var(--mp-sys-color-status-danger)` | `background`, `color` |
-| `--mp-checkbox-status-danger-text-color` | `var(--mp-sys-color-content-on-dark)` | `background-color`, `color` |
-| `--mp-checkbox-status-default-color` | `var(--mp-color-black)`<br>`rgb(var(--mp-gray-9))` (`:root[maple-theme='dark']`) | `background`, `color` |
-| `--mp-checkbox-status-default-text-color` | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | `background-color`, `color` |
-| `--mp-checkbox-status-info-color` | `var(--mp-sys-color-status-info)` | `background`, `color` |
-| `--mp-checkbox-status-info-text-color` | `var(--mp-sys-color-content-on-dark)` | `background-color`, `color` |
-| `--mp-checkbox-status-primary-color` | `var(--mp-sys-color-action-primary)` | `background`, `color` |
-| `--mp-checkbox-status-primary-text-color` | `var(--mp-sys-color-content-on-dark)` | `background-color`, `color` |
-| `--mp-checkbox-status-secondary-color` | `rgb(var(--mp-gray-7))`<br>`rgb(var(--mp-gray-4))` (`:root[maple-theme='dark']`) | `background`, `color` |
-| `--mp-checkbox-status-secondary-text-color` | `var(--mp-sys-color-content-on-dark)` | `background-color`, `color` |
-| `--mp-checkbox-status-success-color` | `var(--mp-sys-color-status-success)` | `background`, `color` |
-| `--mp-checkbox-status-success-text-color` | `var(--mp-sys-color-content-on-dark)` | `background-color`, `color` |
-| `--mp-checkbox-status-tertiary-color` | `rgb(var(--mp-gray-6))`<br>`rgb(var(--mp-gray-2))` (`:root[maple-theme='dark']`) | `background`, `color` |
-| `--mp-checkbox-status-tertiary-text-color` | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-primary)` (`:root[maple-theme='dark']`) | `background-color`, `color` |
-| `--mp-checkbox-status-warning-color` | `var(--mp-sys-color-status-warning)` | `background`, `color` |
-| `--mp-checkbox-status-warning-text-color` | `var(--mp-sys-color-content-on-dark)` | `background-color`, `color` |
+| `--mp-checkbox-status-danger-color` | `var(--mp-sys-color-status-danger)` | `background`, `border-color`, `color` |
+| `--mp-checkbox-status-danger-text-color` | `var(--mp-sys-color-content-on-danger)` | `background-color`, `color` |
+| `--mp-checkbox-status-default-color` | `var(--mp-sys-color-status-default)` | `background`, `border-color`, `color` |
+| `--mp-checkbox-status-default-text-color` | `var(--mp-sys-color-content-on-default)` | `background-color`, `color` |
+| `--mp-checkbox-status-info-color` | `var(--mp-sys-color-status-info)` | `background`, `border-color`, `color` |
+| `--mp-checkbox-status-info-text-color` | `var(--mp-sys-color-content-on-info)` | `background-color`, `color` |
+| `--mp-checkbox-status-primary-color` | `var(--mp-sys-color-action-primary)` | `background`, `border-color`, `color` |
+| `--mp-checkbox-status-primary-text-color` | `var(--mp-sys-color-content-on-action)` | `background-color`, `color` |
+| `--mp-checkbox-status-secondary-color` | `var(--mp-sys-color-status-secondary)` | `background`, `border-color`, `color` |
+| `--mp-checkbox-status-secondary-text-color` | `var(--mp-sys-color-content-on-secondary)` | `background-color`, `color` |
+| `--mp-checkbox-status-success-color` | `var(--mp-sys-color-status-success)` | `background`, `border-color`, `color` |
+| `--mp-checkbox-status-success-text-color` | `var(--mp-sys-color-content-on-success)` | `background-color`, `color` |
+| `--mp-checkbox-status-tertiary-color` | `var(--mp-sys-color-status-tertiary)` | `background`, `border-color`, `color` |
+| `--mp-checkbox-status-tertiary-text-color` | `var(--mp-sys-color-content-on-tertiary)` | `background-color`, `color` |
+| `--mp-checkbox-status-warning-color` | `var(--mp-sys-color-status-warning)` | `background`, `border-color`, `color` |
+| `--mp-checkbox-status-warning-text-color` | `var(--mp-sys-color-content-on-warning)` | `background-color`, `color` |
 
 </div>
 
@@ -414,9 +416,6 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 Explicit inline styles and props that write the same CSS property take precedence over stylesheet defaults. After Teleport, ordinary CSS variables inherit from the actual mount location. When using ThemeProvider, follow its local-theme and popup configuration rules. Override the component variable directly for local styling; root-level aliases are not recalculated merely because a descendant system variable changes. Internal variables are not public APIs.
 
 <!-- component-css-variables:end -->
-
-
-
 
 ### Reduced motion
 

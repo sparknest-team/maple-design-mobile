@@ -78,9 +78,13 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
+| `--mp-floating-panel-backdrop-filter` | `var(--mp-sys-backdrop-filter-popup)` | `backdrop-filter` |
 | `--mp-floating-panel-background` | `var(--mp-sys-color-surface-overlay)` | `background-color`, `box-shadow` |
-| `--mp-floating-panel-border-radius` | `0` | `border-top-left-radius`, `border-top-right-radius` |
-| `--mp-floating-panel-border-top` | `none` | `border-top` |
+| `--mp-floating-panel-border-color` | `var(--mp-sys-popup-border-color)` | `border-top` |
+| `--mp-floating-panel-border-radius` | `var(--mp-sys-radius-lg)` | `border-top-left-radius`, `border-top-right-radius` |
+| `--mp-floating-panel-border-top` | `none` | Component styling |
+| `--mp-floating-panel-border-width` | `var(--mp-sys-popup-border-width)` | `border-top` |
+| `--mp-floating-panel-box-shadow` | `var(--mp-sys-shadow-lg)` | `box-shadow` |
 | `--mp-floating-panel-header-height` | `30px` | `height` |
 | `--mp-floating-panel-toolbar-background` | `#ddd` | `background` |
 | `--mp-floating-panel-toolbar-border-radius` | `10px` | `border-radius` |

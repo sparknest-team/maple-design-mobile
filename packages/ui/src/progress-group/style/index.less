@@ -151,10 +151,12 @@
     margin-inline-start: auto;
     color: var(~'--mp-progress-group-muted-color');
   }
+  &--mode-circle,
   &--circle {
     align-items: center;
     width: max-content;
   }
+  &--mode-circle &__legend,
   &--circle &__legend {
     width: 100%;
   }
@@ -196,35 +198,33 @@
     left: 50%;
     transform: translateX(-50%);
   }
-  &--horizontal&--xs &__track {
-    height: var(--mp-progress-group-size-xs-thickness);
+  &--size-xs,
+  &--xs {
+    --mp-internal-progress-group-thickness: var(--mp-progress-group-size-xs-thickness);
   }
-  &--horizontal&--sm &__track {
-    height: var(--mp-progress-group-size-sm-thickness);
+  &--size-sm,
+  &--sm {
+    --mp-internal-progress-group-thickness: var(--mp-progress-group-size-sm-thickness);
   }
-  &--horizontal&--md &__track {
-    height: var(--mp-progress-group-size-md-thickness);
+  &--size-md,
+  &--md {
+    --mp-internal-progress-group-thickness: var(--mp-progress-group-size-md-thickness);
   }
-  &--horizontal&--lg &__track {
-    height: var(--mp-progress-group-size-lg-thickness);
+  &--size-lg,
+  &--lg {
+    --mp-internal-progress-group-thickness: var(--mp-progress-group-size-lg-thickness);
   }
-  &--horizontal&--xl &__track {
-    height: var(--mp-progress-group-size-xl-thickness);
+  &--size-xl,
+  &--xl {
+    --mp-internal-progress-group-thickness: var(--mp-progress-group-size-xl-thickness);
   }
-  &--vertical&--xs &__track {
-    width: var(--mp-progress-group-size-xs-thickness);
+  &--orientation-horizontal &__track,
+  &--horizontal &__track {
+    height: var(--mp-internal-progress-group-thickness, var(--mp-progress-group-size-md-thickness));
   }
-  &--vertical&--sm &__track {
-    width: var(--mp-progress-group-size-sm-thickness);
-  }
-  &--vertical&--md &__track {
-    width: var(--mp-progress-group-size-md-thickness);
-  }
-  &--vertical&--lg &__track {
-    width: var(--mp-progress-group-size-lg-thickness);
-  }
-  &--vertical&--xl &__track {
-    width: var(--mp-progress-group-size-xl-thickness);
+  &--orientation-vertical &__track,
+  &--vertical &__track {
+    width: var(--mp-internal-progress-group-thickness, var(--mp-progress-group-size-md-thickness));
   }
 }
 

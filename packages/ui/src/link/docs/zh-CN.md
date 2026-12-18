@@ -144,10 +144,10 @@ import { Link, type LinkProps, type LinkInstance } from '@maple-design/ui-vue'
 | `--mp-link-danger-color` | `var(--mp-sys-color-content-danger)` | `color` |
 | `--mp-link-default-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-link-disabled-color` | `var(--mp-sys-color-content-disabled)` | `color` |
-| `--mp-link-focus-color` | `currentColor` | `outline` |
-| `--mp-link-focus-offset` | `2px` | `outline-offset` |
-| `--mp-link-focus-opacity` | `0.8` | `opacity` |
-| `--mp-link-focus-width` | `2px` | `outline` |
+| `--mp-link-focus-color` | `currentColor` | 组件样式 |
+| `--mp-link-focus-offset` | `2px` | 组件样式 |
+| `--mp-link-focus-opacity` | `0.8` | 组件样式 |
+| `--mp-link-focus-width` | `2px` | 组件样式 |
 | `--mp-link-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |
 | `--mp-link-icon-size` | `1em` | `font-size` |
 | `--mp-link-info-color` | `var(--mp-sys-color-content-info)` | `color` |

@@ -555,10 +555,10 @@ import {
 | `--mp-date-calendar-scroll-height` | `320px` | `height` |
 | `--mp-date-calendar-selected-background` | `var(--mp-sys-color-action-primary)` | `background` |
 | `--mp-date-calendar-selected-color` | `var(--mp-button-solid-text-color)` | `color` |
-| `--mp-date-calendar-today-color` | `var(--mp-sys-color-content-brand)` | `background`, `color` |
-| `--mp-date-input-trigger-outline-color` | `var(--mp-sys-color-action-primary)` | `outline` |
-| `--mp-date-input-trigger-outline-offset` | `var(--mp-sys-space-1)` | `outline-offset` |
-| `--mp-date-input-trigger-outline-width` | `var(--mp-sys-space-1)` | `outline` |
+| `--mp-date-calendar-today-color` | `var(--mp-sys-color-content-brand)` | `background` |
+| `--mp-date-input-trigger-outline-color` | `var(--mp-sys-color-action-primary)` | 组件样式 |
+| `--mp-date-input-trigger-outline-offset` | `var(--mp-sys-space-1)` | 组件样式 |
+| `--mp-date-input-trigger-outline-width` | `var(--mp-sys-space-1)` | 组件样式 |
 | `--mp-date-input-trigger-padding` | `0` | `padding` |
 | `--mp-date-picker-actions-padding` | `0 8px 12px 8px` | `padding` |
 | `--mp-date-picker-body-background-color` | `#fff` | `background`, `background-color` |
@@ -570,16 +570,16 @@ import {
 | `--mp-date-picker-header-color` | `#555` | `color` |
 | `--mp-date-picker-header-padding` | `4px 16px` | `padding` |
 | `--mp-date-picker-main-color` | `rgba(0, 0, 0, 0.87)` | `color` |
-| `--mp-date-picker-min-width` | `290px` | `flex`, `min-width` |
-| `--mp-date-picker-panel-background` | `var(--mp-sys-color-surface-overlay)` | `background` |
+| `--mp-date-picker-min-width` | `290px` | `min-width` |
+| `--mp-date-picker-panel-background` | `var(--mp-sys-color-surface-overlay)` | `background`, `box-shadow` |
 | `--mp-date-picker-panel-border` | `var(--mp-color-border-2)` | `border` |
 | `--mp-date-picker-panel-date-width` | `265px` | `flex`, `min-width`, `width` |
-| `--mp-date-picker-panel-preferred-width` | `var(--mp-date-picker-popover-width)` | `flex`, `width` |
+| `--mp-date-picker-panel-preferred-width` | `var(--mp-date-picker-popover-width)` | `width` |
 | `--mp-date-picker-panel-radius` | `8px` | `border-radius` |
 | `--mp-date-picker-popover-gap` | `32px` | `max-height`, `max-width` |
 | `--mp-date-picker-popover-max-height` | `calc(100dvh - var(--mp-date-picker-popover-gap))` | `max-height` |
-| `--mp-date-picker-popover-width` | `calc(var(--mp-date-picker-panel-date-width) + 2px)` | `flex`, `width` |
-| `--mp-date-picker-range-background` | `var(--mp-color-primary-light-1)` | `background` |
+| `--mp-date-picker-popover-width` | `calc(var(--mp-date-picker-panel-date-width) + 2px)` | `width` |
+| `--mp-date-picker-range-background` | `var(--mp-sys-color-state-selected)` | `background` |
 | `--mp-date-picker-range-disabled-background` | `var(--mp-color-fill-1)` | `background` |
 | `--mp-date-picker-range-preview-background` | `var(--mp-color-fill-2)` | `background` |
 | `--mp-date-picker-range-preview-outline` | `1px dashed var(--mp-sys-color-action-primary)` | `outline` |
@@ -604,7 +604,7 @@ import {
 | `--mp-date-toolbar-height` | `var(--mp-picker-toolbar-height, 44px)` | `height` |
 | `--mp-date-toolbar-padding` | `var(--mp-picker-toolbar-padding, 0 4px)` | `padding` |
 | `--mp-day-picker-content-item-button-font-size` | `var(--mp-font-size-sm)` | `font-size` |
-| `--mp-day-picker-content-item-button-height` | `32px` | `height` |
+| `--mp-day-picker-content-item-button-height` | `32px` | `height`, `inset-inline-end`, `inset-inline-start`, `top`, `width` |
 | `--mp-day-picker-content-item-button-width` | `32px` | `width` |
 | `--mp-day-picker-content-item-font-size` | `var(--mp-font-size-sm)` | `font-size` |
 | `--mp-day-picker-content-item-min-height` | `21px` | `min-height` |

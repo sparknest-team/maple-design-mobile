@@ -29,8 +29,8 @@ test('field color roles consume system semantics', () => {
   const tokens = readFileSync('src/field-decorator/style/token.less', 'utf8')
 
   assert.match(tokens, /--mp-field-control-text-color: var\(--mp-sys-color-content-primary\);/)
-  assert.match(tokens, /--mp-field-focus-color: var\(--mp-sys-color-action-primary\);/)
+  assert.match(tokens, /--mp-field-focus-color: var\(--mp-sys-color-accent\);/)
   assert.match(tokens, /--mp-field-error-color: var\(--mp-sys-color-status-danger\);/)
   assert.match(tokens, /--mp-field-variant-outline-border-color: var\(--mp-sys-color-border-default\);/)
-  assert.match(tokens, /--mp-field-variant-outline-border-color-focus: var\(--mp-sys-color-action-primary\);/)
+  assert.match(tokens, /--mp-field-variant-outline-border-color-focus: var\(--mp-sys-color-accent\);/)
 })

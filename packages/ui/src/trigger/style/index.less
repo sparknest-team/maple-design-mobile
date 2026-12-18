@@ -1,5 +1,7 @@
 @import './token.less';
 
+@trigger-arrow-tip-radius: ~'min(var(--mp-trigger-arrow-radius), calc(var(--mp-trigger-arrow-size) * 0.25))';
+
 .mp-trigger {
   &__arrow {
     z-index: var(--mp-sys-layer-behind);
@@ -8,8 +10,44 @@
     width: var(--mp-trigger-arrow-size);
     height: var(--mp-trigger-arrow-size);
     background-color: var(--mp-trigger-arrow-background);
-    border-radius: var(--mp-trigger-arrow-radius);
+    border-radius: @trigger-arrow-tip-radius;
     pointer-events: none;
+  }
+
+  &__popup[trigger-placement^='top'] &__arrow,
+  &__popup&--placement-top &__arrow,
+  &__popup&--placement-top-start &__arrow,
+  &__popup&--placement-top-end &__arrow {
+    border-top: none;
+    border-left: none;
+    border-radius: 0 0 @trigger-arrow-tip-radius 0;
+  }
+
+  &__popup[trigger-placement^='bottom'] &__arrow,
+  &__popup&--placement-bottom &__arrow,
+  &__popup&--placement-bottom-start &__arrow,
+  &__popup&--placement-bottom-end &__arrow {
+    border-right: none;
+    border-bottom: none;
+    border-radius: @trigger-arrow-tip-radius 0 0 0;
+  }
+
+  &__popup[trigger-placement^='left'] &__arrow,
+  &__popup&--placement-left &__arrow,
+  &__popup&--placement-left-start &__arrow,
+  &__popup&--placement-left-end &__arrow {
+    border-bottom: none;
+    border-left: none;
+    border-radius: 0 @trigger-arrow-tip-radius 0 0;
+  }
+
+  &__popup[trigger-placement^='right'] &__arrow,
+  &__popup&--placement-right &__arrow,
+  &__popup&--placement-right-start &__arrow,
+  &__popup&--placement-right-end &__arrow {
+    border-top: none;
+    border-right: none;
+    border-radius: 0 0 0 @trigger-arrow-tip-radius;
   }
 }
 

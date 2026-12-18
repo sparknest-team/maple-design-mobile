@@ -27,6 +27,13 @@ export interface PresetMapleColors {
   danger?: string
   success?: string
   disabled?: string
+  accent?: string
+  surface?: string
+  'surface-raised'?: string
+  'surface-muted'?: string
+  content?: string
+  'content-secondary'?: string
+  border?: string
 }
 
 function getSpacing() {
@@ -94,6 +101,13 @@ function getColors(options: PresetMapleOptions = {}) {
     warning: 'var(--mp-color-warning)',
     danger: 'var(--mp-color-danger)',
     success: 'var(--mp-color-success)',
+    accent: 'var(--mp-sys-color-accent)',
+    surface: 'var(--mp-sys-color-surface-default)',
+    'surface-raised': 'var(--mp-sys-color-surface-raised)',
+    'surface-muted': 'var(--mp-sys-color-surface-muted)',
+    content: 'var(--mp-sys-color-content-primary)',
+    'content-secondary': 'var(--mp-sys-color-content-secondary)',
+    border: 'var(--mp-sys-color-border-default)',
   }
 
   if (colors === true) {
@@ -138,6 +152,15 @@ export function presetMaple(options: PresetMapleOptions = {}) {
         screens: getScreens(options),
         fontSize: getFontSize(options),
         spacing: getSpacing(),
+        borderRadius: {
+          sm: 'var(--mp-sys-radius-sm)',
+          md: 'var(--mp-sys-radius-md)',
+          lg: 'var(--mp-sys-radius-lg)',
+          pill: 'var(--mp-sys-radius-pill)',
+          control: 'var(--mp-sys-control-radius)',
+          popup: 'var(--mp-sys-popup-radius)',
+          card: 'var(--mp-sys-surface-card-radius)',
+        },
       },
     },
   }

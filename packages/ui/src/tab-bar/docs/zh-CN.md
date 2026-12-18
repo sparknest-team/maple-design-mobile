@@ -215,9 +215,9 @@ import {
 | `--mp-tab-bar-height` | `50px` | `height`, `inset-inline-end`, `margin-inline-end`, `margin-inline-start`, `width` |
 | `--mp-tab-bar-item-active-background-color` | `transparent` | `background-color` |
 | `--mp-tab-bar-item-active-color` | `var(--mp-sys-color-action-primary)` | `color` |
-| `--mp-tab-bar-item-focus-color` | `currentColor` | `outline` |
-| `--mp-tab-bar-item-focus-offset` | `-2px` | `outline-offset` |
-| `--mp-tab-bar-item-focus-width` | `2px` | `outline` |
+| `--mp-tab-bar-item-focus-color` | `currentColor` | 组件样式 |
+| `--mp-tab-bar-item-focus-offset` | `-2px` | 组件样式 |
+| `--mp-tab-bar-item-focus-width` | `2px` | 组件样式 |
 | `--mp-tab-bar-item-font-size` | `var(--mp-font-size-sm)` | `font-size` |
 | `--mp-tab-bar-item-icon-margin-bottom` | `5px` | `margin-top` |
 | `--mp-tab-bar-item-icon-size` | `22px` | `font-size` |

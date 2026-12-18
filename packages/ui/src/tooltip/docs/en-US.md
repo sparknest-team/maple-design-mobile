@@ -163,8 +163,12 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
 | `--mp-tooltip-animation-duration` | `var(--mp-sys-motion-duration-standard)` | `transition` |
+| `--mp-tooltip-backdrop-filter` | `var(--mp-sys-backdrop-filter-popup)` | `backdrop-filter` |
 | `--mp-tooltip-background` | `var(--mp-sys-color-surface-tooltip)` | `background-color` |
-| `--mp-tooltip-border-radius` | `var(--mp-sys-radius-md)` | `border-radius` |
+| `--mp-tooltip-border-color` | `transparent` | `border` |
+| `--mp-tooltip-border-radius` | `var(--mp-sys-radius-sm)` | `border-radius` |
+| `--mp-tooltip-border-width` | `var(--mp-sys-popup-border-width)` | `border` |
+| `--mp-tooltip-box-shadow` | `var(--mp-sys-shadow-sm)` | `box-shadow` |
 | `--mp-tooltip-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |
 | `--mp-tooltip-line-height` | `var(--mp-line-height)` | `line-height` |
 | `--mp-tooltip-max-width` | `350px` | `max-width` |
@@ -175,15 +179,15 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-tooltip-size-xs-padding-horizontal` | `var(--mp-sys-space-4)` | `padding` |
 | `--mp-tooltip-size-xs-padding-vertical` | `var(--mp-sys-space-2)` | `padding` |
 | `--mp-tooltip-status-danger-background` | `var(--mp-sys-color-status-danger)` | `background-color` |
-| `--mp-tooltip-status-danger-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-tooltip-status-danger-text-color` | `var(--mp-sys-color-content-on-danger)` | `color` |
 | `--mp-tooltip-status-info-background` | `var(--mp-sys-color-status-info)` | `background-color` |
-| `--mp-tooltip-status-info-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-tooltip-status-info-text-color` | `var(--mp-sys-color-content-on-info)` | `color` |
 | `--mp-tooltip-status-primary-background` | `var(--mp-sys-color-action-primary)` | `background-color` |
-| `--mp-tooltip-status-primary-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-tooltip-status-primary-text-color` | `var(--mp-sys-color-content-on-action)` | `color` |
 | `--mp-tooltip-status-success-background` | `var(--mp-sys-color-status-success)` | `background-color` |
-| `--mp-tooltip-status-success-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-tooltip-status-success-text-color` | `var(--mp-sys-color-content-on-success)` | `color` |
 | `--mp-tooltip-status-warning-background` | `var(--mp-sys-color-status-warning)` | `background-color` |
-| `--mp-tooltip-status-warning-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
+| `--mp-tooltip-status-warning-text-color` | `var(--mp-sys-color-content-on-warning)` | `color` |
 | `--mp-tooltip-text-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
 
 </div>

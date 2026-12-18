@@ -98,6 +98,9 @@ import { NumberKeyboard, type NumberKeyboardProps, type NumberKeyboardInstance }
 | `--mp-number-keyboard-header-height` | `34px` | `height` |
 | `--mp-number-keyboard-key-active-color` | `var(--mp-color-text-1)` | `color` |
 | `--mp-number-keyboard-key-background` | `var(--mp-color-fill-3)` | `background` |
+| `--mp-number-keyboard-key-border-color` | `transparent` | `border` |
+| `--mp-number-keyboard-key-border-radius` | `var(--mp-sys-radius-sm)` | `border-radius` |
+| `--mp-number-keyboard-key-border-width` | `var(--mp-sys-border-width)` | `border` |
 | `--mp-number-keyboard-key-color` | `var(--mp-color-text-1)` | `color` |
 | `--mp-number-keyboard-key-font-size` | `22px` | `font-size` |
 | `--mp-number-keyboard-key-gap` | `6px` | `gap` |

@@ -153,7 +153,7 @@
 | `--mp-internal-temporal-panel-selection-background` | 内部 | `var(--mp-color-fill-2)` | 跨组件 CSS<br>`background` |
 | `--mp-internal-temporal-panel-summary-active-background` | 内部 | `var(--mp-sys-color-surface-overlay)` | 待审查，不应依赖 |
 | `--mp-internal-temporal-panel-summary-active-color` | 内部 | `var(--mp-sys-color-content-primary)` | 待审查，不应依赖 |
-| `--mp-internal-temporal-panel-summary-background` | 内部 | `var(--mp-color-fill-1)` | 待审查，不应依赖 |
+| `--mp-internal-temporal-panel-summary-background` | 内部 | `var(--mp-color-fill-1)` | 跨组件 CSS<br>`background` |
 | `--mp-internal-temporal-panel-summary-height` | 内部 | `56px` | 待审查，不应依赖 |
 | `--mp-internal-temporal-panel-summary-separator-stroke` | 内部 | `1px` | 本组件 CSS<br>`border-block-start` |
 | `--mp-internal-temporal-panel-summary-separator-width` | 内部 | `4px` | 待审查，不应依赖 |
@@ -173,9 +173,13 @@
 | `--mp-action-sheet-action-item-disabled-color` | 公开 | `var(--mp-color-text-disabled)` | 本组件 CSS<br>`color` |
 | `--mp-action-sheet-action-item-height` | 公开 | `48px` | 本组件 CSS<br>`height`, `max-height` |
 | `--mp-action-sheet-action-item-padding` | 公开 | `0 18px` | 本组件 CSS<br>`padding` |
+| `--mp-action-sheet-backdrop-filter` | 公开 | `var(--mp-sys-backdrop-filter-popup)` | 本组件 CSS<br>`backdrop-filter` |
 | `--mp-action-sheet-background` | 公开 | `var(--mp-sys-color-surface-overlay)` | 本组件 CSS<br>`background` |
-| `--mp-action-sheet-border-radius` | 公开 | `2px` | 本组件 CSS<br>`border-radius` |
-| `--mp-action-sheet-border-top` | 公开 | `none` | 本组件 CSS<br>`border-top` |
+| `--mp-action-sheet-border-color` | 公开 | `var(--mp-sys-popup-border-color)` | 本组件 CSS<br>`border-top` |
+| `--mp-action-sheet-border-radius` | 公开 | `var(--mp-sys-radius-lg)` | 本组件 CSS<br>`border-radius` |
+| `--mp-action-sheet-border-top` | 公开 | `none` | 待审查，不应依赖 |
+| `--mp-action-sheet-border-width` | 公开 | `var(--mp-sys-popup-border-width)` | 本组件 CSS<br>`border-top` |
+| `--mp-action-sheet-box-shadow` | 公开 | `var(--mp-sys-shadow-lg)` | 本组件 CSS<br>`box-shadow` |
 | `--mp-action-sheet-icon-margin` | 公开 | `0 20px 0 0` | 本组件 CSS<br>`margin` |
 | `--mp-action-sheet-icon-size` | 公开 | `24px` | 本组件 CSS<br>`font-size`, `height`, `width` |
 | `--mp-action-sheet-title-color` | 公开 | `var(--mp-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
@@ -194,14 +198,15 @@
 | --- | --- | --- | --- |
 | `--mp-alert-action-margin-left` | 公开 | `var(--mp-sys-space-5)` | 本组件 CSS<br>`margin-inline-start` |
 | `--mp-alert-border-radius` | 公开 | `var(--mp-sys-radius-md)` | 本组件 CSS<br>`border-radius` |
-| `--mp-alert-border-width` | 公开 | `1px` | 本组件 CSS<br>`border` |
+| `--mp-alert-border-width` | 公开 | `var(--mp-sys-border-width)` | 本组件 CSS<br>`border` |
+| `--mp-alert-box-shadow` | 公开 | `none` | 本组件 CSS<br>`box-shadow` |
 | `--mp-alert-close-duration` | 公开 | `var(--mp-sys-motion-duration-slow)` | 本组件 CSS<br>`transition` |
 | `--mp-alert-close-margin-left` | 公开 | `var(--mp-sys-space-4)` | 本组件 CSS<br>`margin-inline-start` |
 | `--mp-alert-default-danger-bg` | 公开 | `var(--mp-sys-color-status-danger)` | 本组件 CSS<br>`background-color` |
-| `--mp-alert-default-default-bg` | 公开 | `var(--mp-color-black)`<br>`rgb(var(--mp-gray-9))` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-alert-default-default-color` | 公开 | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`color` |
+| `--mp-alert-default-default-bg` | 公开 | `var(--mp-sys-color-status-default)` | 本组件 CSS<br>`background-color` |
+| `--mp-alert-default-default-color` | 公开 | `var(--mp-sys-color-content-on-default)` | 本组件 CSS<br>`color` |
 | `--mp-alert-default-info-bg` | 公开 | `var(--mp-sys-color-status-info)` | 本组件 CSS<br>`background-color` |
-| `--mp-alert-default-solid-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--mp-alert-default-solid-color` | 公开 | `var(--mp-sys-color-content-on-action)` | 本组件 CSS<br>`color` |
 | `--mp-alert-default-success-bg` | 公开 | `var(--mp-sys-color-status-success)` | 本组件 CSS<br>`background-color` |
 | `--mp-alert-default-warning-bg` | 公开 | `var(--mp-sys-color-status-warning)` | 本组件 CSS<br>`background-color` |
 | `--mp-alert-font-size-content` | 公开 | `var(--mp-sys-font-size-md)` | 本组件 CSS<br>`font-size` |
@@ -235,49 +240,49 @@
 | `--mp-alert-padding-horizontal-with-title` | 公开 | `var(--mp-sys-space-6)` | 本组件 CSS<br>`padding` |
 | `--mp-alert-padding-vertical` | 公开 | `var(--mp-sys-space-4)` | 本组件 CSS<br>`padding` |
 | `--mp-alert-padding-vertical-with-title` | 公开 | `var(--mp-sys-space-6)` | 本组件 CSS<br>`padding` |
-| `--mp-alert-standard-danger-bg` | 公开 | `color-mix(in srgb, rgb(var(--mp-danger-1)) 45%, var(--mp-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
-| `--mp-alert-standard-danger-border` | 公开 | `rgb(var(--mp-danger-3))` | 本组件 CSS<br>`border-color` |
+| `--mp-alert-standard-danger-bg` | 公开 | `color-mix(in srgb, var(--mp-sys-color-status-danger) var(--mp-sys-recipe-standard-bg-mix), var(--mp-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
+| `--mp-alert-standard-danger-border` | 公开 | `color-mix(in srgb, var(--mp-sys-color-status-danger) var(--mp-sys-recipe-standard-border-mix), var(--mp-sys-color-surface-default))` | 本组件 CSS<br>`border-color` |
 | `--mp-alert-standard-danger-content` | 公开 | `var(--mp-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--mp-alert-standard-danger-icon` | 公开 | `var(--mp-sys-color-status-danger)` | 本组件 CSS<br>`color` |
 | `--mp-alert-standard-danger-title` | 公开 | `var(--mp-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--mp-alert-standard-default-bg` | 公开 | `color-mix(in srgb, rgb(var(--mp-gray-2)) 60%, var(--mp-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
+| `--mp-alert-standard-default-bg` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-primary) 5%, var(--mp-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
 | `--mp-alert-standard-default-border` | 公开 | `var(--mp-sys-color-border-default)` | 本组件 CSS<br>`border-color` |
 | `--mp-alert-standard-default-content` | 公开 | `var(--mp-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--mp-alert-standard-default-icon` | 公开 | `var(--mp-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--mp-alert-standard-default-title` | 公开 | `var(--mp-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--mp-alert-standard-info-bg` | 公开 | `color-mix(in srgb, rgb(var(--mp-info-1)) 45%, var(--mp-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
-| `--mp-alert-standard-info-border` | 公开 | `rgb(var(--mp-info-3))` | 本组件 CSS<br>`border-color` |
+| `--mp-alert-standard-info-bg` | 公开 | `color-mix(in srgb, var(--mp-sys-color-status-info) var(--mp-sys-recipe-standard-bg-mix), var(--mp-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
+| `--mp-alert-standard-info-border` | 公开 | `color-mix(in srgb, var(--mp-sys-color-status-info) var(--mp-sys-recipe-standard-border-mix), var(--mp-sys-color-surface-default))` | 本组件 CSS<br>`border-color` |
 | `--mp-alert-standard-info-content` | 公开 | `var(--mp-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--mp-alert-standard-info-icon` | 公开 | `var(--mp-sys-color-status-info)` | 本组件 CSS<br>`color` |
 | `--mp-alert-standard-info-title` | 公开 | `var(--mp-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--mp-alert-standard-success-bg` | 公开 | `color-mix(in srgb, rgb(var(--mp-success-1)) 45%, var(--mp-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
-| `--mp-alert-standard-success-border` | 公开 | `rgb(var(--mp-success-3))` | 本组件 CSS<br>`border-color` |
+| `--mp-alert-standard-success-bg` | 公开 | `color-mix(in srgb, var(--mp-sys-color-status-success) var(--mp-sys-recipe-standard-bg-mix), var(--mp-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
+| `--mp-alert-standard-success-border` | 公开 | `color-mix(in srgb, var(--mp-sys-color-status-success) var(--mp-sys-recipe-standard-border-mix), var(--mp-sys-color-surface-default))` | 本组件 CSS<br>`border-color` |
 | `--mp-alert-standard-success-content` | 公开 | `var(--mp-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--mp-alert-standard-success-icon` | 公开 | `var(--mp-sys-color-status-success)` | 本组件 CSS<br>`color` |
 | `--mp-alert-standard-success-title` | 公开 | `var(--mp-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--mp-alert-standard-warning-bg` | 公开 | `color-mix(in srgb, rgb(var(--mp-warning-1)) 45%, var(--mp-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
-| `--mp-alert-standard-warning-border` | 公开 | `rgb(var(--mp-warning-3))` | 本组件 CSS<br>`border-color` |
+| `--mp-alert-standard-warning-bg` | 公开 | `color-mix(in srgb, var(--mp-sys-color-status-warning) var(--mp-sys-recipe-standard-bg-mix), var(--mp-sys-color-surface-default))` | 本组件 CSS<br>`background-color` |
+| `--mp-alert-standard-warning-border` | 公开 | `color-mix(in srgb, var(--mp-sys-color-status-warning) var(--mp-sys-recipe-standard-border-mix), var(--mp-sys-color-surface-default))` | 本组件 CSS<br>`border-color` |
 | `--mp-alert-standard-warning-content` | 公开 | `var(--mp-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--mp-alert-standard-warning-icon` | 公开 | `var(--mp-sys-color-status-warning)` | 本组件 CSS<br>`color` |
 | `--mp-alert-standard-warning-title` | 公开 | `var(--mp-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--mp-alert-title-margin-bottom` | 公开 | `var(--mp-sys-space-2)` | 本组件 CSS<br>`margin-top` |
-| `--mp-alert-tonal-danger-bg` | 公开 | `color-mix(in srgb, var(--mp-sys-color-status-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-danger) 18%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
+| `--mp-alert-tonal-danger-bg` | 公开 | `color-mix(in srgb, var(--mp-sys-color-status-danger) var(--mp-sys-recipe-tonal-mix), transparent)` | 本组件 CSS<br>`background-color` |
 | `--mp-alert-tonal-danger-content` | 公开 | `var(--mp-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--mp-alert-tonal-danger-icon` | 公开 | `var(--mp-sys-color-status-danger)` | 本组件 CSS<br>`color` |
 | `--mp-alert-tonal-danger-title` | 公开 | `var(--mp-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--mp-alert-tonal-default-bg` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-primary) 8%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 12%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
+| `--mp-alert-tonal-default-bg` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-primary) var(--mp-sys-recipe-tonal-neutral-default), transparent)` | 本组件 CSS<br>`background-color` |
 | `--mp-alert-tonal-default-content` | 公开 | `var(--mp-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--mp-alert-tonal-default-icon` | 公开 | `var(--mp-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--mp-alert-tonal-default-title` | 公开 | `var(--mp-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--mp-alert-tonal-info-bg` | 公开 | `color-mix(in srgb, var(--mp-sys-color-status-info) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-info) 18%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
+| `--mp-alert-tonal-info-bg` | 公开 | `color-mix(in srgb, var(--mp-sys-color-status-info) var(--mp-sys-recipe-tonal-mix), transparent)` | 本组件 CSS<br>`background-color` |
 | `--mp-alert-tonal-info-content` | 公开 | `var(--mp-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--mp-alert-tonal-info-icon` | 公开 | `var(--mp-sys-color-status-info)` | 本组件 CSS<br>`color` |
 | `--mp-alert-tonal-info-title` | 公开 | `var(--mp-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--mp-alert-tonal-success-bg` | 公开 | `color-mix(in srgb, var(--mp-sys-color-status-success) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-success) 18%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
+| `--mp-alert-tonal-success-bg` | 公开 | `color-mix(in srgb, var(--mp-sys-color-status-success) var(--mp-sys-recipe-tonal-mix), transparent)` | 本组件 CSS<br>`background-color` |
 | `--mp-alert-tonal-success-content` | 公开 | `var(--mp-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--mp-alert-tonal-success-icon` | 公开 | `var(--mp-sys-color-status-success)` | 本组件 CSS<br>`color` |
 | `--mp-alert-tonal-success-title` | 公开 | `var(--mp-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--mp-alert-tonal-warning-bg` | 公开 | `color-mix(in srgb, var(--mp-sys-color-status-warning) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-warning) 18%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
+| `--mp-alert-tonal-warning-bg` | 公开 | `color-mix(in srgb, var(--mp-sys-color-status-warning) var(--mp-sys-recipe-tonal-mix), transparent)` | 本组件 CSS<br>`background-color` |
 | `--mp-alert-tonal-warning-content` | 公开 | `var(--mp-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--mp-alert-tonal-warning-icon` | 公开 | `var(--mp-sys-color-status-warning)` | 本组件 CSS<br>`color` |
 | `--mp-alert-tonal-warning-title` | 公开 | `var(--mp-sys-color-content-primary)` | 本组件 CSS<br>`color` |
@@ -388,7 +393,7 @@
 
 | 变量 | 层级 | 声明值／条件 | 消费路径／CSS 属性 |
 | --- | --- | --- | --- |
-| `--mp-badge-bg-color` | 公开 | `rgb(var(--mp-danger-7))` | 本组件 CSS<br>`background-color` |
+| `--mp-badge-bg-color` | 公开 | `var(--mp-danger-7)` | 本组件 CSS<br>`background-color` |
 | `--mp-badge-border-color` | 公开 | `var(--mp-sys-color-surface-default)` | 本组件 CSS<br>`background-color`, `box-shadow` |
 | `--mp-badge-description-size-lg-font-size` | 公开 | `var(--mp-sys-font-size-lg)` | 本组件 CSS<br>`font-size` |
 | `--mp-badge-description-size-md-font-size` | 公开 | `var(--mp-sys-font-size-md)` | 本组件 CSS<br>`font-size` |
@@ -439,23 +444,23 @@
 | `--mp-badge-size-xs-padding` | 公开 | `0 var(--mp-sys-space-3)` | 本组件 CSS<br>`padding` |
 | `--mp-badge-size-xs-scale` | 公开 | `0.6667` | 本组件 CSS<br>`transform` |
 | `--mp-badge-size-xs-space` | 公开 | `0px` | 本组件 CSS<br>`margin-inline` |
-| `--mp-badge-status-danger-bg-color` | 公开 | `rgb(var(--mp-danger-7))`<br>`var(--mp-sys-color-status-danger)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-badge-status-danger-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
-| `--mp-badge-status-default-bg-color` | 公开 | `var(--mp-color-black)`<br>`rgb(var(--mp-gray-9))` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-badge-status-default-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`color` |
+| `--mp-badge-status-danger-bg-color` | 公开 | `var(--mp-sys-color-status-danger)` | 本组件 CSS<br>`background-color` |
+| `--mp-badge-status-danger-text-color` | 公开 | `var(--mp-sys-color-content-on-danger)` | 本组件 CSS<br>`color` |
+| `--mp-badge-status-default-bg-color` | 公开 | `var(--mp-sys-color-status-default)` | 本组件 CSS<br>`background-color` |
+| `--mp-badge-status-default-text-color` | 公开 | `var(--mp-sys-color-content-on-default)` | 本组件 CSS<br>`color` |
 | `--mp-badge-status-info-bg-color` | 公开 | `var(--mp-sys-color-status-info)` | 本组件 CSS<br>`background-color` |
-| `--mp-badge-status-info-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--mp-badge-status-info-text-color` | 公开 | `var(--mp-sys-color-content-on-info)` | 本组件 CSS<br>`color` |
 | `--mp-badge-status-primary-bg-color` | 公开 | `var(--mp-sys-color-action-primary)` | 本组件 CSS<br>`background-color` |
-| `--mp-badge-status-primary-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
-| `--mp-badge-status-secondary-bg-color` | 公开 | `rgb(var(--mp-gray-7))`<br>`rgb(var(--mp-gray-4))` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-badge-status-secondary-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--mp-badge-status-primary-text-color` | 公开 | `var(--mp-sys-color-content-on-action)` | 本组件 CSS<br>`color` |
+| `--mp-badge-status-secondary-bg-color` | 公开 | `var(--mp-sys-color-status-secondary)` | 本组件 CSS<br>`background-color` |
+| `--mp-badge-status-secondary-text-color` | 公开 | `var(--mp-sys-color-content-on-secondary)` | 本组件 CSS<br>`color` |
 | `--mp-badge-status-success-bg-color` | 公开 | `var(--mp-sys-color-status-success)` | 本组件 CSS<br>`background-color` |
-| `--mp-badge-status-success-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
-| `--mp-badge-status-tertiary-bg-color` | 公开 | `rgb(var(--mp-gray-6))`<br>`rgb(var(--mp-gray-2))` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-badge-status-tertiary-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-primary)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`color` |
+| `--mp-badge-status-success-text-color` | 公开 | `var(--mp-sys-color-content-on-success)` | 本组件 CSS<br>`color` |
+| `--mp-badge-status-tertiary-bg-color` | 公开 | `var(--mp-sys-color-status-tertiary)` | 本组件 CSS<br>`background-color` |
+| `--mp-badge-status-tertiary-text-color` | 公开 | `var(--mp-sys-color-content-on-tertiary)` | 本组件 CSS<br>`color` |
 | `--mp-badge-status-warning-bg-color` | 公开 | `var(--mp-sys-color-status-warning)` | 本组件 CSS<br>`background-color` |
-| `--mp-badge-status-warning-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
-| `--mp-badge-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--mp-badge-status-warning-text-color` | 公开 | `var(--mp-sys-color-content-on-warning)` | 本组件 CSS<br>`color` |
+| `--mp-badge-text-color` | 公开 | `var(--mp-sys-color-content-on-action)` | 本组件 CSS<br>`color` |
 | `--mp-badge-variant-outline-bg-color` | 公开 | `transparent` | 本组件 CSS<br>`background-color` |
 | `--mp-badge-variant-outline-status-danger-text-color` | 公开 | `var(--mp-sys-color-content-danger)` | 本组件 CSS<br>`border`, `color` |
 | `--mp-badge-variant-outline-status-default-text-color` | 公开 | `var(--mp-sys-color-content-primary)` | 本组件 CSS<br>`border`, `color` |
@@ -467,21 +472,21 @@
 | `--mp-badge-variant-outline-status-warning-text-color` | 公开 | `var(--mp-sys-color-content-warning)` | 本组件 CSS<br>`border`, `color` |
 | `--mp-badge-variant-outline-text-color` | 公开 | `var(--mp-sys-color-content-danger)` | 本组件 CSS<br>`border`, `color` |
 | `--mp-badge-variant-tonal-bg-color` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-danger) 18%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-badge-variant-tonal-status-danger-bg-color` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-danger) 18%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
+| `--mp-badge-variant-tonal-status-danger-bg-color` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-danger) var(--mp-sys-recipe-tonal-mix), transparent)` | 本组件 CSS<br>`background-color` |
 | `--mp-badge-variant-tonal-status-danger-text-color` | 公开 | `var(--mp-sys-color-content-danger)` | 本组件 CSS<br>`color` |
 | `--mp-badge-variant-tonal-status-default-bg-color` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-primary) 8%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 12%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
 | `--mp-badge-variant-tonal-status-default-text-color` | 公开 | `var(--mp-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--mp-badge-variant-tonal-status-info-bg-color` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-info) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-info) 18%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
+| `--mp-badge-variant-tonal-status-info-bg-color` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-info) var(--mp-sys-recipe-tonal-mix), transparent)` | 本组件 CSS<br>`background-color` |
 | `--mp-badge-variant-tonal-status-info-text-color` | 公开 | `var(--mp-sys-color-content-info)` | 本组件 CSS<br>`color` |
-| `--mp-badge-variant-tonal-status-primary-bg-color` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-brand) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-brand) 18%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
+| `--mp-badge-variant-tonal-status-primary-bg-color` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-brand) var(--mp-sys-recipe-tonal-mix), transparent)` | 本组件 CSS<br>`background-color` |
 | `--mp-badge-variant-tonal-status-primary-text-color` | 公开 | `var(--mp-sys-color-content-brand)` | 本组件 CSS<br>`color` |
-| `--mp-badge-variant-tonal-status-secondary-bg-color` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-secondary) 7%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 8%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
+| `--mp-badge-variant-tonal-status-secondary-bg-color` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-secondary) var(--mp-sys-recipe-tonal-neutral-secondary), transparent)` | 本组件 CSS<br>`background-color` |
 | `--mp-badge-variant-tonal-status-secondary-text-color` | 公开 | `var(--mp-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
-| `--mp-badge-variant-tonal-status-success-bg-color` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-success) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-success) 18%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
+| `--mp-badge-variant-tonal-status-success-bg-color` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-success) var(--mp-sys-recipe-tonal-mix), transparent)` | 本组件 CSS<br>`background-color` |
 | `--mp-badge-variant-tonal-status-success-text-color` | 公开 | `var(--mp-sys-color-content-success)` | 本组件 CSS<br>`color` |
-| `--mp-badge-variant-tonal-status-tertiary-bg-color` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-tertiary) 5%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 4%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
+| `--mp-badge-variant-tonal-status-tertiary-bg-color` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-tertiary) var(--mp-sys-recipe-tonal-neutral-tertiary), transparent)` | 本组件 CSS<br>`background-color` |
 | `--mp-badge-variant-tonal-status-tertiary-text-color` | 公开 | `var(--mp-sys-color-content-tertiary)` | 本组件 CSS<br>`color` |
-| `--mp-badge-variant-tonal-status-warning-bg-color` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-warning) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-warning) 18%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
+| `--mp-badge-variant-tonal-status-warning-bg-color` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-warning) var(--mp-sys-recipe-tonal-mix), transparent)` | 本组件 CSS<br>`background-color` |
 | `--mp-badge-variant-tonal-status-warning-text-color` | 公开 | `var(--mp-sys-color-content-warning)` | 本组件 CSS<br>`color` |
 | `--mp-badge-variant-tonal-text-color` | 公开 | `var(--mp-sys-color-content-danger)` | 本组件 CSS<br>`color` |
 
@@ -530,75 +535,79 @@
 
 | 变量 | 层级 | 声明值／条件 | 消费路径／CSS 属性 |
 | --- | --- | --- | --- |
-| `--mp-button-border-radius` | 公开 | `var(--mp-sys-radius-md)` | 本组件 CSS<br>`border-bottom-left-radius`, `border-bottom-right-radius`, `border-radius`, `border-top-left-radius`, `border-top-right-radius` |
+| `--mp-button-border-radius` | 公开 | `var(--mp-sys-control-radius)` | 本组件 CSS<br>`border-bottom-left-radius`, `border-bottom-right-radius`, `border-radius`, `border-top-left-radius`, `border-top-right-radius` |
+| `--mp-button-border-width` | 公开 | `var(--mp-sys-control-border-width)` | 本组件 CSS<br>`border-left`, `border-right`, `border-top`, `border-width`, `margin-left`, `margin-right`, `margin-top` |
+| `--mp-button-box-shadow` | 公开 | `none` | 本组件 CSS<br>`box-shadow` |
 | `--mp-button-content-gap` | 公开 | `var(--mp-sys-space-3)` | 本组件 CSS<br>`gap` |
-| `--mp-button-danger-color` | 公开 | `var(--mp-sys-color-status-danger)` | 本组件 CSS<br>`background-color`, `color` |
-| `--mp-button-danger-disabled-color` | 公开 | `rgb(var(--mp-danger-3))`<br>`rgba(var(--mp-danger-6), 0.5)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color`, `color` |
-| `--mp-button-danger-foreground-color` | 公开 | `var(--mp-button-danger-color)`<br>`var(--mp-sys-color-status-danger)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color`, `color` |
+| `--mp-button-danger-color` | 公开 | `var(--mp-sys-color-status-danger)` | 本组件 CSS<br>`background-color`, `border-color`, `color` |
+| `--mp-button-danger-disabled-color` | 公开 | `color-mix(in srgb, var(--mp-button-danger-color) 42%, var(--mp-sys-color-surface-default))` | 本组件 CSS<br>`background-color`, `border-color`, `color` |
+| `--mp-button-danger-foreground-color` | 公开 | `var(--mp-button-danger-color)` | 本组件 CSS<br>`background-color`, `color` |
 | `--mp-button-danger-standard-text-color` | 公开 | `var(--mp-button-danger-foreground-color)` | 本组件 CSS<br>`color` |
-| `--mp-button-danger-tonal-color` | 公开 | `color-mix(in srgb, var(--mp-button-danger-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-button-danger-foreground-color) 18%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-button-default-color` | 公开 | `var(--mp-color-black)`<br>`rgb(var(--mp-gray-9))` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
+| `--mp-button-danger-tonal-color` | 公开 | `color-mix(in srgb, var(--mp-button-danger-foreground-color) var(--mp-sys-recipe-tonal-mix), transparent)` | 本组件 CSS<br>`background-color` |
+| `--mp-button-default-color` | 公开 | `var(--mp-sys-color-status-default)` | 本组件 CSS<br>`background-color` |
 | `--mp-button-default-foreground-color` | 公开 | `var(--mp-sys-color-content-primary)` | 本组件 CSS<br>`background-color`, `color` |
 | `--mp-button-default-standard-text-color` | 公开 | `var(--mp-button-default-foreground-color)` | 本组件 CSS<br>`color` |
-| `--mp-button-default-state-layer-color` | 公开 | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-button-default-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`color` |
-| `--mp-button-default-tonal-color` | 公开 | `color-mix(in srgb, var(--mp-button-default-foreground-color) 8%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 12%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
+| `--mp-button-default-state-layer-color` | 公开 | `var(--mp-sys-color-content-on-default)` | 本组件 CSS<br>`background-color` |
+| `--mp-button-default-text-color` | 公开 | `var(--mp-sys-color-content-on-default)` | 本组件 CSS<br>`color` |
+| `--mp-button-default-tonal-color` | 公开 | `color-mix(in srgb, var(--mp-button-default-foreground-color) var(--mp-sys-recipe-tonal-neutral-default), transparent)` | 本组件 CSS<br>`background-color` |
 | `--mp-button-disabled-color` | 公开 | `var(--mp-color-fill-2)` | 本组件 CSS<br>`background-color` |
 | `--mp-button-disabled-solid-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)`<br>`rgba(255, 255, 255, 0.3)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`color` |
 | `--mp-button-disabled-text-color` | 公开 | `var(--mp-sys-color-content-disabled)` | 本组件 CSS<br>`color` |
-| `--mp-button-focus-color` | 公开 | `var(--mp-sys-color-action-primary)` | 本组件 CSS<br>`outline` |
-| `--mp-button-focus-ring-offset` | 公开 | `2px` | 本组件 CSS<br>`outline-offset` |
-| `--mp-button-focus-ring-width` | 公开 | `2px` | 本组件 CSS<br>`outline` |
-| `--mp-button-info-color` | 公开 | `var(--mp-sys-color-status-info)` | 本组件 CSS<br>`background-color`, `color` |
-| `--mp-button-info-disabled-color` | 公开 | `rgb(var(--mp-info-3))`<br>`rgba(var(--mp-info-6), 0.5)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color`, `color` |
-| `--mp-button-info-foreground-color` | 公开 | `var(--mp-button-info-color)`<br>`var(--mp-sys-color-status-info)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color`, `color` |
+| `--mp-button-focus-color` | 公开 | `var(--mp-sys-color-accent)` | 本组件 CSS<br>`outline` |
+| `--mp-button-focus-ring-color` | 公开 | `var(--mp-sys-focus-ring-color)` | 待审查，不应依赖 |
+| `--mp-button-focus-ring-offset` | 公开 | `var(--mp-sys-focus-ring-offset)` | 本组件 CSS<br>`outline-offset` |
+| `--mp-button-focus-ring-width` | 公开 | `var(--mp-sys-focus-ring-width)` | 本组件 CSS<br>`outline` |
+| `--mp-button-info-color` | 公开 | `var(--mp-sys-color-status-info)` | 本组件 CSS<br>`background-color`, `border-color`, `color` |
+| `--mp-button-info-disabled-color` | 公开 | `color-mix(in srgb, var(--mp-button-info-color) 42%, var(--mp-sys-color-surface-default))` | 本组件 CSS<br>`background-color`, `border-color`, `color` |
+| `--mp-button-info-foreground-color` | 公开 | `var(--mp-button-info-color)` | 本组件 CSS<br>`background-color`, `color` |
 | `--mp-button-info-standard-text-color` | 公开 | `var(--mp-button-info-foreground-color)` | 本组件 CSS<br>`color` |
-| `--mp-button-info-tonal-color` | 公开 | `color-mix(in srgb, var(--mp-button-info-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-button-info-foreground-color) 18%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-button-lg-height` | 公开 | `56px` | 本组件 CSS<br>`height`, `min-width`, `width` |
+| `--mp-button-info-tonal-color` | 公开 | `color-mix(in srgb, var(--mp-button-info-foreground-color) var(--mp-sys-recipe-tonal-mix), transparent)` | 本组件 CSS<br>`background-color` |
+| `--mp-button-lg-height` | 公开 | `var(--mp-sys-control-height-lg)` | 本组件 CSS<br>`height`, `min-width`, `width` |
 | `--mp-button-lg-padding` | 公开 | `0 var(--mp-sys-space-7)` | 本组件 CSS<br>`padding` |
 | `--mp-button-loading-duration` | 公开 | `1s` | 本组件 CSS<br>`animation` |
 | `--mp-button-loading-line-height` | 公开 | `3px` | 本组件 CSS<br>`height` |
-| `--mp-button-md-height` | 公开 | `48px` | 本组件 CSS<br>`height`, `min-width`, `width` |
+| `--mp-button-md-height` | 公开 | `var(--mp-sys-control-height-sm)` | 本组件 CSS<br>`height`, `min-width`, `width` |
 | `--mp-button-md-padding` | 公开 | `0 var(--mp-sys-space-6)` | 本组件 CSS<br>`padding` |
-| `--mp-button-plain-state-opacity-active` | 公开 | `1` | 本组件 CSS<br>`opacity` |
-| `--mp-button-plain-state-opacity-hover` | 公开 | `0.5` | 本组件 CSS<br>`opacity` |
-| `--mp-button-primary-color` | 公开 | `var(--mp-sys-color-action-primary)` | 本组件 CSS<br>`background-color`, `color` |
-| `--mp-button-primary-disabled-color` | 公开 | `rgb(var(--mp-primary-3))`<br>`rgba(var(--mp-primary-6), 0.5)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color`, `color` |
-| `--mp-button-primary-foreground-color` | 公开 | `var(--mp-button-primary-color)`<br>`var(--mp-sys-color-action-primary)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color`, `color` |
+| `--mp-button-outline-border-color` | 公开 | `var(--mp-sys-color-border-default)` | 本组件 CSS<br>`border-color` |
+| `--mp-button-plain-state-opacity-active` | 公开 | `var(--mp-sys-state-plain-opacity-active)` | 本组件 CSS<br>`opacity` |
+| `--mp-button-plain-state-opacity-hover` | 公开 | `var(--mp-sys-state-plain-opacity-hover)` | 本组件 CSS<br>`opacity` |
+| `--mp-button-primary-color` | 公开 | `var(--mp-sys-color-action-primary)` | 本组件 CSS<br>`background-color`, `border-color`, `color` |
+| `--mp-button-primary-disabled-color` | 公开 | `color-mix(in srgb, var(--mp-button-primary-color) 42%, var(--mp-sys-color-surface-default))` | 本组件 CSS<br>`background-color`, `border-color`, `color` |
+| `--mp-button-primary-foreground-color` | 公开 | `var(--mp-button-primary-color)` | 本组件 CSS<br>`background-color`, `color` |
 | `--mp-button-primary-standard-text-color` | 公开 | `var(--mp-button-primary-foreground-color)` | 本组件 CSS<br>`color` |
 | `--mp-button-primary-state-layer-color` | 公开 | `var(--mp-button-solid-state-layer-color)` | 本组件 CSS<br>`background-color` |
-| `--mp-button-primary-tonal-color` | 公开 | `color-mix(in srgb, var(--mp-button-primary-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-button-primary-foreground-color) 18%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-button-secondary-color` | 公开 | `rgb(var(--mp-gray-7))`<br>`rgb(var(--mp-gray-4))` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
+| `--mp-button-primary-tonal-color` | 公开 | `color-mix(in srgb, var(--mp-button-primary-foreground-color) var(--mp-sys-recipe-tonal-mix), transparent)` | 本组件 CSS<br>`background-color` |
+| `--mp-button-secondary-color` | 公开 | `var(--mp-sys-color-status-secondary)` | 本组件 CSS<br>`background-color` |
 | `--mp-button-secondary-foreground-color` | 公开 | `var(--mp-sys-color-content-secondary)` | 本组件 CSS<br>`background-color`, `color` |
 | `--mp-button-secondary-standard-text-color` | 公开 | `var(--mp-button-secondary-foreground-color)` | 本组件 CSS<br>`color` |
-| `--mp-button-secondary-tonal-color` | 公开 | `color-mix(in srgb, var(--mp-button-secondary-foreground-color) 7%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 8%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-button-sm-height` | 公开 | `40px` | 本组件 CSS<br>`height`, `min-width`, `width` |
+| `--mp-button-secondary-tonal-color` | 公开 | `color-mix(in srgb, var(--mp-button-secondary-foreground-color) var(--mp-sys-recipe-tonal-neutral-secondary), transparent)` | 本组件 CSS<br>`background-color` |
+| `--mp-button-sm-height` | 公开 | `calc(var(--mp-sys-control-height-xs) - 4px)` | 本组件 CSS<br>`height`, `min-width`, `width` |
 | `--mp-button-sm-padding` | 公开 | `0 var(--mp-sys-space-5)` | 本组件 CSS<br>`padding` |
 | `--mp-button-solid-state-layer-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`background-color` |
-| `--mp-button-solid-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--mp-button-solid-text-color` | 公开 | `var(--mp-sys-color-content-on-action)` | 本组件 CSS<br>`color` |
 | `--mp-button-stacked-gap` | 公开 | `var(--mp-sys-space-2)` | 本组件 CSS<br>`gap`, `min-height`, `min-width` |
 | `--mp-button-state-layer-color` | 公开 | `var(--mp-sys-color-surface-page)` | 本组件 CSS<br>`background-color` |
-| `--mp-button-state-opacity-active` | 公开 | `0.12` | 本组件 CSS<br>`opacity` |
-| `--mp-button-state-opacity-hover` | 公开 | `0.08` | 本组件 CSS<br>`opacity` |
-| `--mp-button-success-color` | 公开 | `var(--mp-sys-color-status-success)` | 本组件 CSS<br>`background-color`, `color` |
-| `--mp-button-success-disabled-color` | 公开 | `rgb(var(--mp-success-3))`<br>`rgba(var(--mp-success-6), 0.5)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color`, `color` |
-| `--mp-button-success-foreground-color` | 公开 | `var(--mp-button-success-color)`<br>`var(--mp-sys-color-status-success)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color`, `color` |
+| `--mp-button-state-opacity-active` | 公开 | `var(--mp-sys-state-opacity-active)` | 本组件 CSS<br>`opacity` |
+| `--mp-button-state-opacity-hover` | 公开 | `var(--mp-sys-state-opacity-hover)` | 本组件 CSS<br>`opacity` |
+| `--mp-button-success-color` | 公开 | `var(--mp-sys-color-status-success)` | 本组件 CSS<br>`background-color`, `border-color`, `color` |
+| `--mp-button-success-disabled-color` | 公开 | `color-mix(in srgb, var(--mp-button-success-color) 42%, var(--mp-sys-color-surface-default))` | 本组件 CSS<br>`background-color`, `border-color`, `color` |
+| `--mp-button-success-foreground-color` | 公开 | `var(--mp-button-success-color)` | 本组件 CSS<br>`background-color`, `color` |
 | `--mp-button-success-standard-text-color` | 公开 | `var(--mp-button-success-foreground-color)` | 本组件 CSS<br>`color` |
-| `--mp-button-success-tonal-color` | 公开 | `color-mix(in srgb, var(--mp-button-success-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-button-success-foreground-color) 18%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-button-tertiary-color` | 公开 | `rgb(var(--mp-gray-6))`<br>`rgb(var(--mp-gray-2))` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
+| `--mp-button-success-tonal-color` | 公开 | `color-mix(in srgb, var(--mp-button-success-foreground-color) var(--mp-sys-recipe-tonal-mix), transparent)` | 本组件 CSS<br>`background-color` |
+| `--mp-button-tertiary-color` | 公开 | `var(--mp-sys-color-status-tertiary)` | 本组件 CSS<br>`background-color` |
 | `--mp-button-tertiary-foreground-color` | 公开 | `var(--mp-sys-color-content-tertiary)` | 本组件 CSS<br>`background-color`, `color` |
 | `--mp-button-tertiary-standard-text-color` | 公开 | `var(--mp-button-tertiary-foreground-color)` | 本组件 CSS<br>`color` |
 | `--mp-button-tertiary-state-layer-color` | 公开 | `var(--mp-sys-color-content-on-bright)`<br>`var(--mp-sys-color-content-on-dark)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-button-tertiary-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-primary)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`color` |
-| `--mp-button-tertiary-tonal-color` | 公开 | `color-mix(in srgb, var(--mp-button-tertiary-foreground-color) 5%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 4%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-button-warning-color` | 公开 | `var(--mp-sys-color-status-warning)` | 本组件 CSS<br>`background-color`, `color` |
-| `--mp-button-warning-disabled-color` | 公开 | `rgb(var(--mp-warning-3))`<br>`rgba(var(--mp-warning-6), 0.5)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color`, `color` |
-| `--mp-button-warning-foreground-color` | 公开 | `var(--mp-button-warning-color)`<br>`var(--mp-sys-color-status-warning)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color`, `color` |
+| `--mp-button-tertiary-text-color` | 公开 | `var(--mp-sys-color-content-on-tertiary)` | 本组件 CSS<br>`color` |
+| `--mp-button-tertiary-tonal-color` | 公开 | `color-mix(in srgb, var(--mp-button-tertiary-foreground-color) var(--mp-sys-recipe-tonal-neutral-tertiary), transparent)` | 本组件 CSS<br>`background-color` |
+| `--mp-button-warning-color` | 公开 | `var(--mp-sys-color-status-warning)` | 本组件 CSS<br>`background-color`, `border-color`, `color` |
+| `--mp-button-warning-disabled-color` | 公开 | `color-mix(in srgb, var(--mp-button-warning-color) 42%, var(--mp-sys-color-surface-default))` | 本组件 CSS<br>`background-color`, `border-color`, `color` |
+| `--mp-button-warning-foreground-color` | 公开 | `var(--mp-button-warning-color)` | 本组件 CSS<br>`background-color`, `color` |
 | `--mp-button-warning-standard-text-color` | 公开 | `var(--mp-button-warning-foreground-color)` | 本组件 CSS<br>`color` |
-| `--mp-button-warning-tonal-color` | 公开 | `color-mix(in srgb, var(--mp-button-warning-foreground-color) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-button-warning-foreground-color) 18%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-button-xl-height` | 公开 | `64px` | 本组件 CSS<br>`height`, `min-width`, `width` |
+| `--mp-button-warning-tonal-color` | 公开 | `color-mix(in srgb, var(--mp-button-warning-foreground-color) var(--mp-sys-recipe-tonal-mix), transparent)` | 本组件 CSS<br>`background-color` |
+| `--mp-button-xl-height` | 公开 | `calc(var(--mp-sys-control-height-xl) + 4px)` | 本组件 CSS<br>`height`, `min-width`, `width` |
 | `--mp-button-xl-padding` | 公开 | `0 var(--mp-sys-space-8)` | 本组件 CSS<br>`padding` |
-| `--mp-button-xs-height` | 公开 | `32px` | 本组件 CSS<br>`height`, `min-width`, `width` |
+| `--mp-button-xs-height` | 公开 | `calc(var(--mp-sys-control-height-xs) - 12px)` | 本组件 CSS<br>`height`, `min-width`, `width` |
 | `--mp-button-xs-padding` | 公开 | `0 var(--mp-sys-space-4)` | 本组件 CSS<br>`padding` |
 
 </div>
@@ -614,7 +623,10 @@
 | `--mp-card-animation-duration` | 公开 | `var(--mp-sys-motion-duration-slow)` | 本组件 CSS<br>`transition` |
 | `--mp-card-animation-easing` | 公开 | `var(--mp-sys-motion-easing-standard)` | 本组件 CSS<br>`transition-timing-function` |
 | `--mp-card-background` | 公开 | `var(--mp-sys-color-surface-default)` | 本组件 CSS<br>`background` |
-| `--mp-card-border-radius` | 公开 | `4px` | 本组件 CSS<br>`border-radius` |
+| `--mp-card-border-color` | 公开 | `var(--mp-sys-surface-card-border-color)` | 本组件 CSS<br>`border` |
+| `--mp-card-border-radius` | 公开 | `var(--mp-sys-surface-card-radius)` | 本组件 CSS<br>`border-radius` |
+| `--mp-card-border-width` | 公开 | `var(--mp-sys-surface-card-border-width)` | 本组件 CSS<br>`border` |
+| `--mp-card-box-shadow` | 公开 | `var(--mp-sys-surface-card-shadow)` | 本组件 CSS<br>`box-shadow` |
 | `--mp-card-close-button-background` | 公开 | `#212121` | 本组件 CSS<br>`background-color` |
 | `--mp-card-close-button-border-radius` | 公开 | `50%` | 本组件 CSS<br>`border-radius` |
 | `--mp-card-close-button-icon-size` | 公开 | `24px` | 本组件 CSS<br>`font-size` |
@@ -638,11 +650,11 @@
 | `--mp-card-footer-padding` | 公开 | `0 16px` | 本组件 CSS<br>`padding` |
 | `--mp-card-footer-right` | 公开 | `13px` | 本组件 CSS<br>`inset-inline-end`, `inset-inline-start` |
 | `--mp-card-heading-size-step` | 公开 | `1px` | 本组件 CSS<br>`font-size` |
-| `--mp-card-hover-shadow` | 公开 | `0 2px 1px -1px var(--mp-shadow-key-umbra-opacity), 0 1px 1px 0 var(--mp-shadow-key-penumbra-opacity), 0 1px 3px 0 var(--mp-shadow-key-ambient-opacity)` | 本组件 CSS<br>`box-shadow` |
+| `--mp-card-hover-shadow` | 公开 | `var(--mp-sys-shadow-sm)` | 本组件 CSS<br>`box-shadow` |
 | `--mp-card-image-height` | 公开 | `200px` | 本组件 CSS<br>`height` |
 | `--mp-card-image-width` | 公开 | `100%` | 本组件 CSS<br>`width` |
 | `--mp-card-line-height` | 公开 | `22px` | 本组件 CSS<br>`line-height` |
-| `--mp-card-outline-color` | 公开 | `var(--mp-sys-color-border-default)` | 本组件 CSS<br>`border` |
+| `--mp-card-outline-color` | 公开 | `var(--mp-card-border-color)` | 本组件 CSS<br>`border` |
 | `--mp-card-padding` | 公开 | `0 0 15px 0` | 本组件 CSS<br>`padding` |
 | `--mp-card-row-height` | 公开 | `140px` | 本组件 CSS<br>`min-height` |
 | `--mp-card-row-image-width` | 公开 | `140px` | 本组件 CSS<br>`width` |
@@ -782,11 +794,13 @@
 | --- | --- | --- | --- |
 | `--mp-checkbox-action-padding` | 公开 | `6px` | 本组件 CSS<br>`padding` |
 | `--mp-checkbox-animation-duration` | 公开 | `var(--mp-sys-motion-duration-standard)` | 本组件 CSS<br>`transition` |
-| `--mp-checkbox-control-border-radius` | 公开 | `2px` | 本组件 CSS<br>`border-radius` |
-| `--mp-checkbox-control-color` | 公开 | `var(--mp-sys-color-border-default)` | 本组件 CSS<br>`color` |
-| `--mp-checkbox-control-color-checked` | 公开 | `var(--mp-sys-color-action-primary)` | 本组件 CSS<br>`background`, `border-color`, `color` |
+| `--mp-checkbox-control-background` | 公开 | `var(--mp-sys-color-surface-default)` | 本组件 CSS<br>`background-color` |
+| `--mp-checkbox-control-border-radius` | 公开 | `var(--mp-sys-radius-sm)` | 本组件 CSS<br>`border-radius` |
+| `--mp-checkbox-control-border-width` | 公开 | `var(--mp-sys-border-width)` | 本组件 CSS<br>`border` |
+| `--mp-checkbox-control-color` | 公开 | `var(--mp-sys-color-border-default)` | 本组件 CSS<br>`border-color`, `color` |
+| `--mp-checkbox-control-color-checked` | 公开 | `var(--mp-sys-color-accent)` | 本组件 CSS<br>`background`, `border-color`, `color` |
 | `--mp-checkbox-control-color-disabled` | 公开 | `var(--mp-sys-color-content-disabled)` | 本组件 CSS<br>`color` |
-| `--mp-checkbox-control-color-error` | 公开 | `var(--mp-sys-color-content-danger)` | 本组件 CSS<br>`box-shadow`, `color` |
+| `--mp-checkbox-control-color-error` | 公开 | `var(--mp-sys-color-content-danger)` | 本组件 CSS<br>`border-color`, `box-shadow`, `color` |
 | `--mp-checkbox-control-size` | 公开 | `24px` | 本组件 CSS<br>`height`, `width` |
 | `--mp-checkbox-group-gap` | 公开 | `0` | 本组件 CSS<br>`gap` |
 | `--mp-checkbox-label-font-size` | 公开 | `var(--mp-font-size-md)` | 本组件 CSS<br>`font-size` |
@@ -794,32 +808,40 @@
 | `--mp-checkbox-label-text-color` | 公开 | `var(--mp-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--mp-checkbox-label-text-color-disabled` | 公开 | `var(--mp-sys-color-content-disabled)` | 本组件 CSS<br>`color` |
 | `--mp-checkbox-mark-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`background-color`, `color` |
-| `--mp-checkbox-status-danger-color` | 公开 | `var(--mp-sys-color-status-danger)` | 本组件 CSS<br>`background`, `color` |
-| `--mp-checkbox-status-danger-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`background-color`, `color` |
-| `--mp-checkbox-status-default-color` | 公开 | `var(--mp-color-black)`<br>`rgb(var(--mp-gray-9))` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background`, `color` |
-| `--mp-checkbox-status-default-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color`, `color` |
-| `--mp-checkbox-status-info-color` | 公开 | `var(--mp-sys-color-status-info)` | 本组件 CSS<br>`background`, `color` |
-| `--mp-checkbox-status-info-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`background-color`, `color` |
-| `--mp-checkbox-status-primary-color` | 公开 | `var(--mp-sys-color-action-primary)` | 本组件 CSS<br>`background`, `color` |
-| `--mp-checkbox-status-primary-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`background-color`, `color` |
-| `--mp-checkbox-status-secondary-color` | 公开 | `rgb(var(--mp-gray-7))`<br>`rgb(var(--mp-gray-4))` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background`, `color` |
-| `--mp-checkbox-status-secondary-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`background-color`, `color` |
-| `--mp-checkbox-status-success-color` | 公开 | `var(--mp-sys-color-status-success)` | 本组件 CSS<br>`background`, `color` |
-| `--mp-checkbox-status-success-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`background-color`, `color` |
-| `--mp-checkbox-status-tertiary-color` | 公开 | `rgb(var(--mp-gray-6))`<br>`rgb(var(--mp-gray-2))` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background`, `color` |
-| `--mp-checkbox-status-tertiary-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-primary)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color`, `color` |
-| `--mp-checkbox-status-warning-color` | 公开 | `var(--mp-sys-color-status-warning)` | 本组件 CSS<br>`background`, `color` |
-| `--mp-checkbox-status-warning-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`background-color`, `color` |
+| `--mp-checkbox-status-danger-color` | 公开 | `var(--mp-sys-color-status-danger)` | 本组件 CSS<br>`background`, `border-color`, `color` |
+| `--mp-checkbox-status-danger-text-color` | 公开 | `var(--mp-sys-color-content-on-danger)` | 本组件 CSS<br>`background-color`, `color` |
+| `--mp-checkbox-status-default-color` | 公开 | `var(--mp-sys-color-status-default)` | 本组件 CSS<br>`background`, `border-color`, `color` |
+| `--mp-checkbox-status-default-text-color` | 公开 | `var(--mp-sys-color-content-on-default)` | 本组件 CSS<br>`background-color`, `color` |
+| `--mp-checkbox-status-info-color` | 公开 | `var(--mp-sys-color-status-info)` | 本组件 CSS<br>`background`, `border-color`, `color` |
+| `--mp-checkbox-status-info-text-color` | 公开 | `var(--mp-sys-color-content-on-info)` | 本组件 CSS<br>`background-color`, `color` |
+| `--mp-checkbox-status-primary-color` | 公开 | `var(--mp-sys-color-action-primary)` | 本组件 CSS<br>`background`, `border-color`, `color` |
+| `--mp-checkbox-status-primary-text-color` | 公开 | `var(--mp-sys-color-content-on-action)` | 本组件 CSS<br>`background-color`, `color` |
+| `--mp-checkbox-status-secondary-color` | 公开 | `var(--mp-sys-color-status-secondary)` | 本组件 CSS<br>`background`, `border-color`, `color` |
+| `--mp-checkbox-status-secondary-text-color` | 公开 | `var(--mp-sys-color-content-on-secondary)` | 本组件 CSS<br>`background-color`, `color` |
+| `--mp-checkbox-status-success-color` | 公开 | `var(--mp-sys-color-status-success)` | 本组件 CSS<br>`background`, `border-color`, `color` |
+| `--mp-checkbox-status-success-text-color` | 公开 | `var(--mp-sys-color-content-on-success)` | 本组件 CSS<br>`background-color`, `color` |
+| `--mp-checkbox-status-tertiary-color` | 公开 | `var(--mp-sys-color-status-tertiary)` | 本组件 CSS<br>`background`, `border-color`, `color` |
+| `--mp-checkbox-status-tertiary-text-color` | 公开 | `var(--mp-sys-color-content-on-tertiary)` | 本组件 CSS<br>`background-color`, `color` |
+| `--mp-checkbox-status-warning-color` | 公开 | `var(--mp-sys-color-status-warning)` | 本组件 CSS<br>`background`, `border-color`, `color` |
+| `--mp-checkbox-status-warning-text-color` | 公开 | `var(--mp-sys-color-content-on-warning)` | 本组件 CSS<br>`background-color`, `color` |
 | `--mp-internal-checkbox-action-radius` | 内部 | `50%` | 本组件 CSS<br>`border-radius` |
-| `--mp-internal-checkbox-background` | 内部 | `var(--mp-sys-color-surface-default)` | 本组件 CSS<br>`background-color` |
+| `--mp-internal-checkbox-background` | 内部 | `var(--mp-checkbox-control-background)` | 本组件 CSS<br>`background-color` |
 | `--mp-internal-checkbox-background-disabled` | 内部 | `color-mix(in srgb, var(--mp-sys-color-surface-muted) 82%, var(--mp-sys-color-content-disabled))` | 本组件 CSS<br>`background-color` |
 | `--mp-internal-checkbox-border-radius` | 内部 | `var(--mp-checkbox-control-border-radius)` | 本组件 CSS<br>`border-radius` |
-| `--mp-internal-checkbox-border-width` | 内部 | `1px` | 本组件 CSS<br>`border` |
+| `--mp-internal-checkbox-border-width` | 内部 | `var(--mp-checkbox-control-border-width)` | 本组件 CSS<br>`border` |
 | `--mp-internal-checkbox-focus-width` | 内部 | `2px` | 本组件 CSS<br>`box-shadow` |
 | `--mp-internal-checkbox-mark-color` | 内部 | `var(--mp-checkbox-mark-color)` | 本组件 CSS<br>`background-color`, `color` |
 | `--mp-internal-checkbox-mark-height` | 内部 | `2px` | 本组件 CSS<br>`height` |
 | `--mp-internal-checkbox-mark-radius` | 内部 | `1px` | 本组件 CSS<br>`border-radius` |
 | `--mp-internal-checkbox-mark-size` | 内部 | `75%` | 本组件 CSS<br>`height`, `width` |
+| `--mp-internal-checkbox-outline-bg` | 内部 | `transparent` | 本组件 CSS<br>`background` |
+| `--mp-internal-checkbox-outline-border-color` | 内部 | `var(--mp-checkbox-control-color)` | 本组件 CSS<br>`border-color` |
+| `--mp-internal-checkbox-outline-border-color-checked` | 内部 | `var(--mp-checkbox-control-color-checked)` | 本组件 CSS<br>`border-color` |
+| `--mp-internal-checkbox-outline-border-color-disabled` | 内部 | `var(--mp-sys-color-border-subtle)` | 本组件 CSS<br>`border-color` |
+| `--mp-internal-checkbox-outline-border-color-hover` | 内部 | `var(--mp-checkbox-control-color-checked)` | 本组件 CSS<br>`border-color` |
+| `--mp-internal-checkbox-outline-border-width` | 内部 | `1px` | 本组件 CSS<br>`border`, `margin-block-start`, `margin-inline-start` |
+| `--mp-internal-checkbox-outline-checked-bg` | 内部 | `color-mix(in srgb, var(--mp-checkbox-control-color-checked) 10%, transparent)` | 本组件 CSS<br>`background` |
+| `--mp-internal-checkbox-outline-radius` | 内部 | `var(--mp-sys-radius-md)` | 本组件 CSS<br>`border-bottom-left-radius`, `border-bottom-right-radius`, `border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius`, `border-top-left-radius`, `border-top-right-radius` |
 | `--mp-internal-checkbox-segment-active-weight` | 内部 | `var(--mp-sys-font-weight-medium)` | 本组件 CSS<br>`font-weight` |
 | `--mp-internal-checkbox-segment-bg` | 内部 | `var(--mp-sys-color-surface-default)` | 本组件 CSS<br>`background` |
 | `--mp-internal-checkbox-segment-capsule-radius` | 内部 | `var(--mp-sys-radius-pill)` | 本组件 CSS<br>`border-radius` |
@@ -855,9 +877,10 @@
 
 | 变量 | 层级 | 声明值／条件 | 消费路径／CSS 属性 |
 | --- | --- | --- | --- |
-| `--mp-collapse-border-color` | 公开 | `var(--mp-sys-color-border-default)` | 本组件 CSS<br>`border` |
-| `--mp-collapse-border-radius` | 公开 | `4px` | 本组件 CSS<br>`border-radius` |
-| `--mp-collapse-border-width` | 公开 | `1px` | 本组件 CSS<br>`border` |
+| `--mp-collapse-border-color` | 公开 | `var(--mp-sys-surface-card-border-color)` | 本组件 CSS<br>`border` |
+| `--mp-collapse-border-radius` | 公开 | `var(--mp-sys-surface-card-radius)` | 本组件 CSS<br>`border-bottom-left-radius`, `border-bottom-right-radius`, `border-radius`, `border-top-left-radius`, `border-top-right-radius` |
+| `--mp-collapse-border-width` | 公开 | `var(--mp-sys-surface-card-border-width)` | 本组件 CSS<br>`border`, `margin-top` |
+| `--mp-collapse-box-shadow` | 公开 | `var(--mp-sys-surface-card-shadow)` | 本组件 CSS<br>`box-shadow` |
 | `--mp-collapse-content-bg` | 公开 | `var(--mp-sys-color-surface-muted)` | 本组件 CSS<br>`background-color` |
 | `--mp-collapse-content-font-size` | 公开 | `var(--mp-font-size-md)` | 本组件 CSS<br>`font-size` |
 | `--mp-collapse-content-padding-vertical` | 公开 | `10px` | 本组件 CSS<br>`padding` |
@@ -957,7 +980,7 @@
 | `--mp-date-picker-popover-gap` | 公开 | `32px` | 本组件 CSS<br>`max-height`, `max-width` |
 | `--mp-date-picker-popover-max-height` | 公开 | `calc(100dvh - var(--mp-date-picker-popover-gap))` | 本组件 CSS<br>`max-height` |
 | `--mp-date-picker-popover-width` | 公开 | `calc(var(--mp-date-picker-panel-date-width) + 2px)` | 本组件 CSS<br>`width` |
-| `--mp-date-picker-range-background` | 公开 | `var(--mp-color-primary-light-1)` | 本组件 CSS<br>`background` |
+| `--mp-date-picker-range-background` | 公开 | `var(--mp-sys-color-state-selected)` | 本组件 CSS<br>`background` |
 | `--mp-date-picker-range-disabled-background` | 公开 | `var(--mp-color-fill-1)` | 本组件 CSS<br>`background` |
 | `--mp-date-picker-range-preview-background` | 公开 | `var(--mp-color-fill-2)` | 本组件 CSS<br>`background` |
 | `--mp-date-picker-range-preview-outline` | 公开 | `1px dashed var(--mp-sys-color-action-primary)` | 本组件 CSS<br>`outline` |
@@ -1016,12 +1039,12 @@
 | `--mp-date-range-picker-column-label-font-size` | 公开 | `var(--mp-internal-temporal-panel-column-label-font-size)` | 本组件 CSS<br>`font-size` |
 | `--mp-date-range-picker-column-label-height` | 公开 | `var(--mp-internal-temporal-panel-column-label-height)` | 本组件 CSS<br>`height` |
 | `--mp-date-range-picker-quick-time-width` | 公开 | `calc(var(--mp-internal-temporal-panel-quick-time-width) - 20px)` | 本组件 CSS<br>`flex`, `width` |
-| `--mp-date-range-picker-summary-active-background` | 公开 | `var(--mp-sys-color-state-selected)` | 待审查，不应依赖 |
-| `--mp-date-range-picker-summary-background` | 公开 | `var(--mp-internal-temporal-panel-summary-background)` | 待审查，不应依赖 |
-| `--mp-date-range-picker-summary-touch-height` | 公开 | `var(--mp-internal-temporal-panel-touch-height)` | 待审查，不应依赖 |
+| `--mp-date-range-picker-summary-active-background` | 公开 | `var(--mp-sys-color-state-selected)` | 本组件 CSS<br>`background` |
+| `--mp-date-range-picker-summary-background` | 公开 | `var(--mp-internal-temporal-panel-summary-background)` | 本组件 CSS<br>`background` |
+| `--mp-date-range-picker-summary-touch-height` | 公开 | `var(--mp-internal-temporal-panel-touch-height)` | 本组件 CSS<br>`min-height` |
 | `--mp-date-range-picker-value-active-color` | 公开 | `var(--mp-sys-color-content-brand)` | 本组件 CSS<br>`background`, `color` |
-| `--mp-date-range-picker-value-date-font-size` | 公开 | `var(--mp-sys-font-size-md)` | 待审查，不应依赖 |
-| `--mp-date-range-picker-values-font-weight` | 公开 | `500` | 待审查，不应依赖 |
+| `--mp-date-range-picker-value-date-font-size` | 公开 | `var(--mp-sys-font-size-md)` | 本组件 CSS<br>`font-size` |
+| `--mp-date-range-picker-values-font-weight` | 公开 | `500` | 本组件 CSS<br>`font-weight` |
 | `--mp-date-range-title-font-size` | 公开 | `var(--mp-picker-title-font-size, 16px)` | 本组件 CSS<br>`font-size` |
 | `--mp-date-range-title-text-color` | 公开 | `var(--mp-picker-title-text-color, #555)` | 本组件 CSS<br>`color` |
 | `--mp-date-range-toolbar-height` | 公开 | `var(--mp-picker-toolbar-height, 44px)` | 本组件 CSS<br>`height` |
@@ -1041,10 +1064,12 @@
 | `--mp-dialog-actions-padding` | 公开 | `0 12px 12px` | 本组件 CSS<br>`padding` |
 | `--mp-dialog-animation-duration` | 公开 | `var(--mp-sys-motion-duration-slow)` | 本组件 CSS<br>`transition` |
 | `--mp-dialog-animation-easing` | 公开 | `var(--mp-sys-motion-easing-standard)` | 本组件 CSS<br>`transition` |
+| `--mp-dialog-backdrop-filter` | 公开 | `var(--mp-sys-backdrop-filter-popup)` | 本组件 CSS<br>`backdrop-filter` |
 | `--mp-dialog-background` | 公开 | `var(--mp-sys-color-surface-raised)` | 本组件 CSS<br>`background` |
-| `--mp-dialog-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border` |
-| `--mp-dialog-border-radius` | 公开 | `3px` | 本组件 CSS<br>`border-radius` |
-| `--mp-dialog-border-width` | 公开 | `0` | 本组件 CSS<br>`border` |
+| `--mp-dialog-border-color` | 公开 | `var(--mp-sys-popup-border-color)` | 本组件 CSS<br>`border` |
+| `--mp-dialog-border-radius` | 公开 | `var(--mp-sys-popup-radius)` | 本组件 CSS<br>`border-radius` |
+| `--mp-dialog-border-width` | 公开 | `var(--mp-sys-popup-border-width)` | 本组件 CSS<br>`border` |
+| `--mp-dialog-box-shadow` | 公开 | `var(--mp-sys-shadow-lg)` | 本组件 CSS<br>`box-shadow` |
 | `--mp-dialog-close-button-color` | 公开 | `var(--mp-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--mp-dialog-close-button-font-size` | 公开 | `20px` | 本组件 CSS<br>`font-size` |
 | `--mp-dialog-close-button-inset-inline-end` | 公开 | `0` | 本组件 CSS<br>`margin-inline-end` |
@@ -1058,10 +1083,10 @@
 | `--mp-dialog-fullscreen-height` | 公开 | `100vh`<br>`100dvh` | 本组件 CSS<br>`height` |
 | `--mp-dialog-fullscreen-width` | 公开 | `100vw` | 本组件 CSS<br>`width` |
 | `--mp-dialog-margin-top` | 公开 | `0` | 本组件 CSS<br>`margin-top` |
-| `--mp-dialog-max-height` | 公开 | `90vh`<br>`90dvh` | 本组件 CSS<br>`max-height` |
+| `--mp-dialog-max-height` | 公开 | `90vh`<br>`80dvh` | 本组件 CSS<br>`max-height` |
 | `--mp-dialog-overlay-background` | 公开 | `var(--mp-sys-color-scrim)` | 本组件 CSS<br>`background-color` |
 | `--mp-dialog-simple-actions-gap` | 公开 | `0` | 本组件 CSS<br>`margin-top` |
-| `--mp-dialog-simple-border-radius` | 公开 | `var(--mp-sys-radius-lg)` | 本组件 CSS<br>`border-radius` |
+| `--mp-dialog-simple-border-radius` | 公开 | `var(--mp-sys-popup-radius)` | 本组件 CSS<br>`border-radius` |
 | `--mp-dialog-simple-content-gap` | 公开 | `0` | 本组件 CSS<br>`margin-top` |
 | `--mp-dialog-simple-padding` | 公开 | `20px` | 本组件 CSS<br>`padding` |
 | `--mp-dialog-simple-width` | 公开 | `280px` | 本组件 CSS<br>`width` |
@@ -1187,8 +1212,9 @@
 | 变量 | 层级 | 声明值／条件 | 消费路径／CSS 属性 |
 | --- | --- | --- | --- |
 | `--mp-field-blur-color` | 公开 | `var(--mp-sys-color-content-tertiary)` | 本组件 CSS<br>`border-bottom`, `color` |
-| `--mp-field-border-radius` | 公开 | `var(--mp-sys-radius-md)` | 本组件 CSS<br>`border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius` |
-| `--mp-field-border-width` | 公开 | `1px` | 本组件 CSS<br>`border`, `border-bottom`, `margin-inline-start`, `min-height`, `padding-inline-start` |
+| `--mp-field-border-radius` | 公开 | `var(--mp-sys-control-radius)` | 本组件 CSS<br>`border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius` |
+| `--mp-field-border-width` | 公开 | `var(--mp-sys-control-border-width)` | 本组件 CSS<br>`border`, `border-bottom`, `margin-inline-start`, `margin-left`, `min-height`, `padding-inline-start` |
+| `--mp-field-box-shadow` | 公开 | `none` | 本组件 CSS<br>`box-shadow` |
 | `--mp-field-caret-color` | 公开 | `currentColor` | 跨组件 CSS<br>`caret-color` |
 | `--mp-field-clear-icon-color` | 公开 | `var(--mp-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--mp-field-clear-icon-size` | 公开 | `var(--mp-field-icon-size)` | 本组件 CSS<br>`font-size` |
@@ -1200,7 +1226,7 @@
 | `--mp-field-control-text-color` | 公开 | `var(--mp-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--mp-field-control-text-color-disabled` | 公开 | `var(--mp-sys-color-content-disabled)` | 本组件 CSS<br>`-webkit-text-fill-color`, `color` |
 | `--mp-field-error-color` | 公开 | `var(--mp-sys-color-status-danger)` | 本组件 CSS<br>`border-bottom-color`, `border-color`, `color` |
-| `--mp-field-focus-color` | 公开 | `var(--mp-sys-color-action-primary)` | 本组件 CSS<br>`border-bottom-color`, `color` |
+| `--mp-field-focus-color` | 公开 | `var(--mp-sys-color-accent)` | 本组件 CSS<br>`border-bottom-color`, `color` |
 | `--mp-field-hint-duration` | 公开 | `0.2s` | 本组件 CSS<br>`transition` |
 | `--mp-field-hint-scale` | 公开 | `0.75` | 本组件 CSS<br>`font-size`, `top`, `transform` |
 | `--mp-field-hint-space` | 公开 | `4px` | 本组件 CSS<br>`padding`, `padding-inline-start` |
@@ -1213,17 +1239,17 @@
 | `--mp-field-placeholder-text-color` | 公开 | `var(--mp-sys-color-content-tertiary)` | 本组件 CSS<br>`color` |
 | `--mp-field-prefix-text-color` | 公开 | `var(--mp-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--mp-field-size-lg-font-size` | 公开 | `16px` | 本组件 CSS<br>`font-size` |
-| `--mp-field-size-lg-height` | 公开 | `56px` | 本组件 CSS<br>`flex`, `height`, `min-height` |
+| `--mp-field-size-lg-height` | 公开 | `var(--mp-sys-control-height-lg)` | 本组件 CSS<br>`flex`, `height`, `min-height` |
 | `--mp-field-size-md-font-size` | 公开 | `16px` | 本组件 CSS<br>`font-size` |
-| `--mp-field-size-md-height` | 公开 | `48px` | 本组件 CSS<br>`flex`, `height`, `min-height` |
+| `--mp-field-size-md-height` | 公开 | `var(--mp-sys-control-height-sm)` | 本组件 CSS<br>`flex`, `height`, `min-height` |
 | `--mp-field-size-sm-font-size` | 公开 | `14px` | 本组件 CSS<br>`font-size` |
-| `--mp-field-size-sm-height` | 公开 | `40px` | 本组件 CSS<br>`flex`, `height`, `min-height` |
+| `--mp-field-size-sm-height` | 公开 | `calc(var(--mp-sys-control-height-xs) - 4px)` | 本组件 CSS<br>`flex`, `height`, `min-height` |
 | `--mp-field-size-xl-font-size` | 公开 | `18px` | 本组件 CSS<br>`font-size` |
-| `--mp-field-size-xl-height` | 公开 | `64px` | 本组件 CSS<br>`flex`, `height`, `min-height` |
+| `--mp-field-size-xl-height` | 公开 | `calc(var(--mp-sys-control-height-xl) + 4px)` | 本组件 CSS<br>`flex`, `height`, `min-height` |
 | `--mp-field-size-xs-font-size` | 公开 | `12px` | 本组件 CSS<br>`font-size` |
-| `--mp-field-size-xs-height` | 公开 | `32px` | 本组件 CSS<br>`flex`, `height`, `min-height` |
+| `--mp-field-size-xs-height` | 公开 | `calc(var(--mp-sys-control-height-xs) - 12px)` | 本组件 CSS<br>`flex`, `height`, `min-height` |
 | `--mp-field-status-danger-background` | 公开 | `var(--mp-field-variant-filled-background-error)` | 本组件 CSS<br>`background` |
-| `--mp-field-status-danger-color` | 公开 | `var(--mp-sys-color-status-danger)` | 本组件 CSS<br>`border-bottom-color`, `border-color`, `color` |
+| `--mp-field-status-danger-color` | 公开 | `var(--mp-field-error-color)` | 本组件 CSS<br>`border-bottom-color`, `border-color`, `color` |
 | `--mp-field-status-info-background` | 公开 | `color-mix(in srgb, var(--mp-field-status-info-color) 12%, var(--mp-field-variant-filled-background))` | 本组件 CSS<br>`background` |
 | `--mp-field-status-info-color` | 公开 | `var(--mp-sys-color-status-info)` | 本组件 CSS<br>`background`, `border-bottom-color`, `border-color`, `color` |
 | `--mp-field-status-primary-background` | 公开 | `color-mix(in srgb, var(--mp-field-status-primary-color) 12%, var(--mp-field-variant-filled-background))` | 本组件 CSS<br>`background` |
@@ -1239,18 +1265,18 @@
 | `--mp-field-suffix-text-color` | 公开 | `var(--mp-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--mp-field-variant-filled-background` | 公开 | `var(--mp-sys-color-surface-muted)` | 本组件 CSS<br>`background` |
 | `--mp-field-variant-filled-background-disabled` | 公开 | `var(--mp-color-fill-2)` | 本组件 CSS<br>`background` |
-| `--mp-field-variant-filled-background-error` | 公开 | `var(--mp-color-danger-light-1)` | 本组件 CSS<br>`background` |
-| `--mp-field-variant-filled-background-focus` | 公开 | `var(--mp-color-fill-3)` | 待审查，不应依赖 |
+| `--mp-field-variant-filled-background-error` | 公开 | `color-mix(in srgb, var(--mp-sys-color-status-danger) var(--mp-sys-recipe-tonal-mix), var(--mp-sys-color-surface-default))` | 本组件 CSS<br>`background` |
+| `--mp-field-variant-filled-background-focus` | 公开 | `var(--mp-color-fill-3)` | 本组件 CSS<br>`background` |
 | `--mp-field-variant-filled-background-hover` | 公开 | `var(--mp-sys-color-state-hover)` | 本组件 CSS<br>`background` |
 | `--mp-field-variant-outline-background` | 公开 | `transparent` | 本组件 CSS<br>`background` |
 | `--mp-field-variant-outline-border-color` | 公开 | `var(--mp-sys-color-border-default)` | 本组件 CSS<br>`border`, `border-color` |
 | `--mp-field-variant-outline-border-color-disabled` | 公开 | `var(--mp-sys-color-border-subtle)` | 本组件 CSS<br>`border-color` |
-| `--mp-field-variant-outline-border-color-error` | 公开 | `var(--mp-sys-color-status-danger)` | 本组件 CSS<br>`border-color` |
-| `--mp-field-variant-outline-border-color-focus` | 公开 | `var(--mp-sys-color-action-primary)` | 待审查，不应依赖 |
+| `--mp-field-variant-outline-border-color-error` | 公开 | `var(--mp-sys-color-status-danger)` | 待审查，不应依赖 |
+| `--mp-field-variant-outline-border-color-focus` | 公开 | `var(--mp-sys-color-accent)` | 本组件 CSS<br>`border-color` |
 | `--mp-field-variant-outline-border-color-hover` | 公开 | `color-mix(in srgb, var(--mp-field-variant-outline-border-color) 80%, var(--mp-sys-color-border-strong))` | 本组件 CSS<br>`border-color` |
 | `--mp-field-variant-standard-line-color` | 公开 | `var(--mp-field-blur-color)` | 本组件 CSS<br>`border-bottom` |
 | `--mp-field-variant-standard-line-color-disabled` | 公开 | `var(--mp-sys-color-border-subtle)` | 本组件 CSS<br>`border-bottom-color` |
-| `--mp-field-variant-standard-line-color-error` | 公开 | `var(--mp-field-error-color)` | 本组件 CSS<br>`border-bottom-color` |
+| `--mp-field-variant-standard-line-color-error` | 公开 | `var(--mp-field-error-color)` | 待审查，不应依赖 |
 | `--mp-field-variant-standard-line-color-focus` | 公开 | `var(--mp-field-focus-color)` | 本组件 CSS<br>`border-bottom-color` |
 | `--mp-field-variant-standard-line-size` | 公开 | `1px` | 本组件 CSS<br>`border-bottom` |
 | `--mp-field-variant-standard-line-size-focus` | 公开 | `2px` | 本组件 CSS<br>`border-bottom-width` |
@@ -1265,9 +1291,13 @@
 
 | 变量 | 层级 | 声明值／条件 | 消费路径／CSS 属性 |
 | --- | --- | --- | --- |
+| `--mp-floating-panel-backdrop-filter` | 公开 | `var(--mp-sys-backdrop-filter-popup)` | 本组件 CSS<br>`backdrop-filter` |
 | `--mp-floating-panel-background` | 公开 | `var(--mp-sys-color-surface-overlay)` | 本组件 CSS<br>`background-color`, `box-shadow` |
-| `--mp-floating-panel-border-radius` | 公开 | `0` | 本组件 CSS<br>`border-top-left-radius`, `border-top-right-radius` |
-| `--mp-floating-panel-border-top` | 公开 | `none` | 本组件 CSS<br>`border-top` |
+| `--mp-floating-panel-border-color` | 公开 | `var(--mp-sys-popup-border-color)` | 本组件 CSS<br>`border-top` |
+| `--mp-floating-panel-border-radius` | 公开 | `var(--mp-sys-radius-lg)` | 本组件 CSS<br>`border-top-left-radius`, `border-top-right-radius` |
+| `--mp-floating-panel-border-top` | 公开 | `none` | 待审查，不应依赖 |
+| `--mp-floating-panel-border-width` | 公开 | `var(--mp-sys-popup-border-width)` | 本组件 CSS<br>`border-top` |
+| `--mp-floating-panel-box-shadow` | 公开 | `var(--mp-sys-shadow-lg)` | 本组件 CSS<br>`box-shadow` |
 | `--mp-floating-panel-header-height` | 公开 | `30px` | 本组件 CSS<br>`height` |
 | `--mp-floating-panel-toolbar-background` | 公开 | `#ddd` | 本组件 CSS<br>`background` |
 | `--mp-floating-panel-toolbar-border-radius` | 公开 | `10px` | 本组件 CSS<br>`border-radius` |
@@ -1363,7 +1393,7 @@
 | `--mp-image-preview-close-icon-top` | 公开 | `14px` | 本组件 CSS<br>`top` |
 | `--mp-image-preview-swipe-indicators-padding` | 公开 | `16px 0` | 本组件 CSS<br>`padding` |
 | `--mp-image-preview-swipe-indicators-text-color` | 公开 | `#ddd` | 本组件 CSS<br>`color` |
-| `--mp-image-preview-zoom-container-background` | 公开 | `#000` | 跨组件 CSS<br>`background-color` |
+| `--mp-image-preview-zoom-container-background` | 公开 | `#000` | 跨组件 CSS<br>`background`, `background-color` |
 
 </div>
 
@@ -1420,8 +1450,8 @@
 | `--mp-input-control-padding-horizontal` | 公开 | `0` | 本组件 CSS<br>`padding` |
 | `--mp-input-counter-color` | 公开 | `var(--mp-field-suffix-text-color)` | 本组件 CSS<br>`color` |
 | `--mp-input-counter-font-size` | 公开 | `12px` | 本组件 CSS<br>`font-size` |
+| `--mp-input-feedback-danger-color` | 公开 | `var(--mp-sys-color-content-danger)` | 本组件 CSS<br>`color` |
 | `--mp-input-feedback-duration` | 公开 | `1s` | 本组件 CSS<br>`animation` |
-| `--mp-input-feedback-error-color` | 公开 | `var(--mp-sys-color-content-danger)` | 本组件 CSS<br>`color` |
 | `--mp-input-feedback-success-color` | 公开 | `var(--mp-sys-color-content-success)` | 本组件 CSS<br>`color` |
 | `--mp-input-feedback-validating-color` | 公开 | `var(--mp-sys-color-content-brand)` | 本组件 CSS<br>`color` |
 | `--mp-input-feedback-warning-color` | 公开 | `var(--mp-sys-color-content-warning)` | 本组件 CSS<br>`color` |
@@ -1440,7 +1470,7 @@
 | `--mp-input-number-addon-border-color` | 公开 | `var(--mp-sys-color-border-default)` | 本组件 CSS<br>`border` |
 | `--mp-input-number-addon-color` | 公开 | `var(--mp-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--mp-input-number-border-radius` | 公开 | `var(--mp-field-border-radius)` | 本组件 CSS<br>`border-end-end-radius`, `border-end-start-radius`, `border-start-end-radius`, `border-start-start-radius` |
-| `--mp-input-number-border-width` | 公开 | `1px` | 本组件 CSS<br>`border`, `border-inline-end`, `border-inline-start`, `border-top` |
+| `--mp-input-number-border-width` | 公开 | `1px` | 本组件 CSS<br>`border`, `border-bottom`, `border-end-end-radius`, `border-end-start-radius`, `border-inline-end`, `border-inline-start`, `border-start-end-radius`, `border-start-start-radius`, `border-top`, `margin-inline-start` |
 | `--mp-input-number-caret-color` | 公开 | `var(--mp-field-caret-color)` | 本组件 CSS<br>`caret-color` |
 | `--mp-input-number-size-lg-step-button-width` | 公开 | `var(--mp-sys-control-height-lg)` | 本组件 CSS<br>`width` |
 | `--mp-input-number-size-md-step-button-width` | 公开 | `var(--mp-sys-control-height-md)` | 本组件 CSS<br>`width` |
@@ -1572,9 +1602,10 @@
 | 变量 | 层级 | 声明值／条件 | 消费路径／CSS 属性 |
 | --- | --- | --- | --- |
 | `--mp-list-background` | 公开 | `var(--mp-color-bg-1)` | 本组件 CSS<br>`background` |
-| `--mp-list-border-color` | 公开 | `var(--mp-color-border-2)` | 本组件 CSS<br>`border`, `border-bottom`, `border-top` |
-| `--mp-list-border-radius` | 公开 | `4px` | 本组件 CSS<br>`border-radius` |
-| `--mp-list-border-width` | 公开 | `1px` | 本组件 CSS<br>`border`, `border-bottom`, `border-top` |
+| `--mp-list-border-color` | 公开 | `var(--mp-sys-surface-card-border-color)` | 本组件 CSS<br>`border`, `border-bottom`, `border-top` |
+| `--mp-list-border-radius` | 公开 | `var(--mp-sys-surface-card-radius)` | 本组件 CSS<br>`border-radius` |
+| `--mp-list-border-width` | 公开 | `var(--mp-sys-surface-card-border-width)` | 本组件 CSS<br>`border`, `border-bottom`, `border-top` |
+| `--mp-list-box-shadow` | 公开 | `var(--mp-sys-surface-card-shadow)` | 本组件 CSS<br>`box-shadow` |
 | `--mp-list-empty-color` | 公开 | `var(--mp-color-text-3)` | 本组件 CSS<br>`color` |
 | `--mp-list-empty-padding` | 公开 | `24px 16px` | 本组件 CSS<br>`padding` |
 | `--mp-list-font-size` | 公开 | `var(--mp-sys-font-size-md)` | 本组件 CSS<br>`font-size` |
@@ -1662,9 +1693,12 @@
 
 | 变量 | 层级 | 声明值／条件 | 消费路径／CSS 属性 |
 | --- | --- | --- | --- |
+| `--mp-menu-backdrop-filter` | 公开 | `var(--mp-sys-backdrop-filter-popup)` | 本组件 CSS<br>`backdrop-filter` |
 | `--mp-menu-background-color` | 公开 | `var(--mp-sys-color-surface-overlay)` | 本组件 CSS<br>`background-color` |
 | `--mp-menu-border-color` | 公开 | `var(--mp-color-fill-3)` | 本组件 CSS<br>`background-color`, `border`, `border-top` |
-| `--mp-menu-border-radius` | 公开 | `2px` | 本组件 CSS<br>`border-radius` |
+| `--mp-menu-border-radius` | 公开 | `var(--mp-sys-popup-radius)` | 本组件 CSS<br>`border-radius` |
+| `--mp-menu-border-width` | 公开 | `var(--mp-sys-popup-border-width)` | 本组件 CSS<br>`border` |
+| `--mp-menu-box-shadow` | 公开 | `var(--mp-sys-popup-shadow)` | 本组件 CSS<br>`box-shadow` |
 | `--mp-menu-group-title-font-size` | 公开 | `var(--mp-font-size-sm)` | 本组件 CSS<br>`font-size` |
 | `--mp-menu-group-title-height` | 公开 | `20px` | 本组件 CSS<br>`line-height` |
 | `--mp-menu-group-title-padding` | 公开 | `4px 12px` | 本组件 CSS<br>`padding` |
@@ -1706,42 +1740,44 @@
 | 变量 | 层级 | 声明值／条件 | 消费路径／CSS 属性 |
 | --- | --- | --- | --- |
 | `--mp-message-action-margin` | 公开 | `0 8px` | 本组件 CSS<br>`margin` |
-| `--mp-message-border-radius` | 公开 | `4px` | 本组件 CSS<br>`border-radius` |
-| `--mp-message-box-shadow` | 公开 | `0 4px 12px rgba(0, 0, 0, 0.2)` | 本组件 CSS<br>`box-shadow` |
+| `--mp-message-backdrop-filter` | 公开 | `var(--mp-sys-backdrop-filter-popup)` | 本组件 CSS<br>`backdrop-filter` |
+| `--mp-message-border-radius` | 公开 | `var(--mp-sys-popup-radius)` | 本组件 CSS<br>`border-radius` |
+| `--mp-message-border-width` | 公开 | `var(--mp-sys-popup-border-width)` | 待审查，不应依赖 |
+| `--mp-message-box-shadow` | 公开 | `var(--mp-sys-popup-shadow)` | 本组件 CSS<br>`box-shadow` |
 | `--mp-message-close-border-radius` | 公开 | `50%` | 本组件 CSS<br>`border-radius` |
 | `--mp-message-close-margin-right` | 公开 | `4px` | 本组件 CSS<br>`margin-inline-end` |
 | `--mp-message-close-size` | 公开 | `32px` | 本组件 CSS<br>`height`, `width` |
 | `--mp-message-content-padding` | 公开 | `14px 16px` | 本组件 CSS<br>`padding` |
 | `--mp-message-default-danger-bg` | 公开 | `var(--mp-sys-color-status-danger)` | 本组件 CSS<br>`background-color` |
 | `--mp-message-default-danger-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
-| `--mp-message-default-danger-close-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
-| `--mp-message-default-danger-content-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
-| `--mp-message-default-danger-icon-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
-| `--mp-message-default-default-bg` | 公开 | `var(--mp-color-black)`<br>`rgb(var(--mp-gray-9))` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
+| `--mp-message-default-danger-close-color` | 公开 | `var(--mp-sys-color-content-on-danger)` | 本组件 CSS<br>`color` |
+| `--mp-message-default-danger-content-color` | 公开 | `var(--mp-sys-color-content-on-danger)` | 本组件 CSS<br>`color` |
+| `--mp-message-default-danger-icon-color` | 公开 | `var(--mp-sys-color-content-on-danger)` | 本组件 CSS<br>`color` |
+| `--mp-message-default-default-bg` | 公开 | `var(--mp-sys-color-status-default)` | 本组件 CSS<br>`background-color` |
 | `--mp-message-default-default-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
-| `--mp-message-default-default-close-color` | 公开 | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`color` |
-| `--mp-message-default-default-content-color` | 公开 | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`color` |
-| `--mp-message-default-default-icon-color` | 公开 | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`color` |
+| `--mp-message-default-default-close-color` | 公开 | `var(--mp-sys-color-content-on-default)` | 本组件 CSS<br>`color` |
+| `--mp-message-default-default-content-color` | 公开 | `var(--mp-sys-color-content-on-default)` | 本组件 CSS<br>`color` |
+| `--mp-message-default-default-icon-color` | 公开 | `var(--mp-sys-color-content-on-default)` | 本组件 CSS<br>`color` |
 | `--mp-message-default-info-bg` | 公开 | `var(--mp-sys-color-status-info)` | 本组件 CSS<br>`background-color` |
 | `--mp-message-default-info-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
-| `--mp-message-default-info-close-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
-| `--mp-message-default-info-content-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
-| `--mp-message-default-info-icon-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--mp-message-default-info-close-color` | 公开 | `var(--mp-sys-color-content-on-info)` | 本组件 CSS<br>`color` |
+| `--mp-message-default-info-content-color` | 公开 | `var(--mp-sys-color-content-on-info)` | 本组件 CSS<br>`color` |
+| `--mp-message-default-info-icon-color` | 公开 | `var(--mp-sys-color-content-on-info)` | 本组件 CSS<br>`color` |
 | `--mp-message-default-primary-bg` | 公开 | `var(--mp-sys-color-action-primary)` | 本组件 CSS<br>`background-color` |
 | `--mp-message-default-primary-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
-| `--mp-message-default-primary-close-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
-| `--mp-message-default-primary-content-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
-| `--mp-message-default-primary-icon-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--mp-message-default-primary-close-color` | 公开 | `var(--mp-sys-color-content-on-action)` | 本组件 CSS<br>`color` |
+| `--mp-message-default-primary-content-color` | 公开 | `var(--mp-sys-color-content-on-action)` | 本组件 CSS<br>`color` |
+| `--mp-message-default-primary-icon-color` | 公开 | `var(--mp-sys-color-content-on-action)` | 本组件 CSS<br>`color` |
 | `--mp-message-default-success-bg` | 公开 | `var(--mp-sys-color-status-success)` | 本组件 CSS<br>`background-color` |
 | `--mp-message-default-success-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
-| `--mp-message-default-success-close-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
-| `--mp-message-default-success-content-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
-| `--mp-message-default-success-icon-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--mp-message-default-success-close-color` | 公开 | `var(--mp-sys-color-content-on-success)` | 本组件 CSS<br>`color` |
+| `--mp-message-default-success-content-color` | 公开 | `var(--mp-sys-color-content-on-success)` | 本组件 CSS<br>`color` |
+| `--mp-message-default-success-icon-color` | 公开 | `var(--mp-sys-color-content-on-success)` | 本组件 CSS<br>`color` |
 | `--mp-message-default-warning-bg` | 公开 | `var(--mp-sys-color-status-warning)` | 本组件 CSS<br>`background-color` |
 | `--mp-message-default-warning-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
-| `--mp-message-default-warning-close-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
-| `--mp-message-default-warning-content-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
-| `--mp-message-default-warning-icon-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--mp-message-default-warning-close-color` | 公开 | `var(--mp-sys-color-content-on-warning)` | 本组件 CSS<br>`color` |
+| `--mp-message-default-warning-content-color` | 公开 | `var(--mp-sys-color-content-on-warning)` | 本组件 CSS<br>`color` |
+| `--mp-message-default-warning-icon-color` | 公开 | `var(--mp-sys-color-content-on-warning)` | 本组件 CSS<br>`color` |
 | `--mp-message-focus-outline-offset` | 公开 | `-4px` | 待审查，不应依赖 |
 | `--mp-message-focus-outline-width` | 公开 | `2px` | 待审查，不应依赖 |
 | `--mp-message-font-size` | 公开 | `var(--mp-font-size-md)` | 本组件 CSS<br>`font-size` |
@@ -1778,32 +1814,32 @@
 | `--mp-message-text-warning-close-color` | 公开 | `var(--mp-sys-color-content-warning)` | 本组件 CSS<br>`color` |
 | `--mp-message-text-warning-content-color` | 公开 | `var(--mp-sys-color-content-warning)` | 本组件 CSS<br>`color` |
 | `--mp-message-text-warning-icon-color` | 公开 | `var(--mp-sys-color-content-warning)` | 本组件 CSS<br>`color` |
-| `--mp-message-tonal-danger-bg` | 公开 | `color-mix(in srgb, var(--mp-sys-color-status-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-danger) 18%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
+| `--mp-message-tonal-danger-bg` | 公开 | `color-mix(in srgb, var(--mp-sys-color-status-danger) var(--mp-sys-recipe-tonal-mix), transparent)` | 本组件 CSS<br>`background-color` |
 | `--mp-message-tonal-danger-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--mp-message-tonal-danger-close-color` | 公开 | `var(--mp-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--mp-message-tonal-danger-content-color` | 公开 | `var(--mp-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--mp-message-tonal-danger-icon-color` | 公开 | `var(--mp-sys-color-content-danger)` | 本组件 CSS<br>`color` |
-| `--mp-message-tonal-default-bg` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-primary) 8%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 12%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
+| `--mp-message-tonal-default-bg` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-primary) var(--mp-sys-recipe-tonal-neutral-default), transparent)` | 本组件 CSS<br>`background-color` |
 | `--mp-message-tonal-default-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--mp-message-tonal-default-close-color` | 公开 | `var(--mp-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--mp-message-tonal-default-content-color` | 公开 | `var(--mp-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--mp-message-tonal-default-icon-color` | 公开 | `var(--mp-sys-color-content-primary)` | 本组件 CSS<br>`color` |
-| `--mp-message-tonal-info-bg` | 公开 | `color-mix(in srgb, var(--mp-sys-color-status-info) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-info) 18%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
+| `--mp-message-tonal-info-bg` | 公开 | `color-mix(in srgb, var(--mp-sys-color-status-info) var(--mp-sys-recipe-tonal-mix), transparent)` | 本组件 CSS<br>`background-color` |
 | `--mp-message-tonal-info-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--mp-message-tonal-info-close-color` | 公开 | `var(--mp-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--mp-message-tonal-info-content-color` | 公开 | `var(--mp-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--mp-message-tonal-info-icon-color` | 公开 | `var(--mp-sys-color-content-info)` | 本组件 CSS<br>`color` |
-| `--mp-message-tonal-primary-bg` | 公开 | `color-mix(in srgb, var(--mp-sys-color-action-primary) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-action-primary) 18%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
+| `--mp-message-tonal-primary-bg` | 公开 | `color-mix(in srgb, var(--mp-sys-color-action-primary) var(--mp-sys-recipe-tonal-mix), transparent)` | 本组件 CSS<br>`background-color` |
 | `--mp-message-tonal-primary-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--mp-message-tonal-primary-close-color` | 公开 | `var(--mp-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--mp-message-tonal-primary-content-color` | 公开 | `var(--mp-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--mp-message-tonal-primary-icon-color` | 公开 | `var(--mp-sys-color-content-brand)` | 本组件 CSS<br>`color` |
-| `--mp-message-tonal-success-bg` | 公开 | `color-mix(in srgb, var(--mp-sys-color-status-success) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-success) 18%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
+| `--mp-message-tonal-success-bg` | 公开 | `color-mix(in srgb, var(--mp-sys-color-status-success) var(--mp-sys-recipe-tonal-mix), transparent)` | 本组件 CSS<br>`background-color` |
 | `--mp-message-tonal-success-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--mp-message-tonal-success-close-color` | 公开 | `var(--mp-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--mp-message-tonal-success-content-color` | 公开 | `var(--mp-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--mp-message-tonal-success-icon-color` | 公开 | `var(--mp-sys-color-content-success)` | 本组件 CSS<br>`color` |
-| `--mp-message-tonal-warning-bg` | 公开 | `color-mix(in srgb, var(--mp-sys-color-status-warning) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-warning) 18%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
+| `--mp-message-tonal-warning-bg` | 公开 | `color-mix(in srgb, var(--mp-sys-color-status-warning) var(--mp-sys-recipe-tonal-mix), transparent)` | 本组件 CSS<br>`background-color` |
 | `--mp-message-tonal-warning-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--mp-message-tonal-warning-close-color` | 公开 | `var(--mp-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--mp-message-tonal-warning-content-color` | 公开 | `var(--mp-sys-color-content-primary)` | 本组件 CSS<br>`color` |
@@ -1835,13 +1871,13 @@
 | `--mp-nav-menu-disabled-color` | 公开 | `var(--mp-color-text-disabled)` | 本组件 CSS<br>`color` |
 | `--mp-nav-menu-font-size` | 公开 | `var(--mp-font-size-md)` | 本组件 CSS<br>`font-size` |
 | `--mp-nav-menu-gap` | 公开 | `8px` | 本组件 CSS<br>`gap` |
-| `--mp-nav-menu-height` | 公开 | `48px` | 本组件 CSS<br>`min-height` |
+| `--mp-nav-menu-height` | 公开 | `48px` | 本组件 CSS<br>`inset`, `min-height` |
 | `--mp-nav-menu-padding` | 公开 | `12px 16px` | 本组件 CSS<br>`padding` |
 | `--mp-nav-menu-panel-padding` | 公开 | `12px` | 本组件 CSS<br>`padding`, `padding-bottom` |
-| `--mp-nav-menu-size-lg-height` | 公开 | `56px` | 本组件 CSS<br>`min-height` |
-| `--mp-nav-menu-size-sm-height` | 公开 | `40px` | 本组件 CSS<br>`min-height` |
-| `--mp-nav-menu-size-xl-height` | 公开 | `64px` | 本组件 CSS<br>`min-height` |
-| `--mp-nav-menu-size-xs-height` | 公开 | `32px` | 本组件 CSS<br>`min-height` |
+| `--mp-nav-menu-size-lg-height` | 公开 | `56px` | 本组件 CSS<br>`inset`, `min-height` |
+| `--mp-nav-menu-size-sm-height` | 公开 | `40px` | 本组件 CSS<br>`inset`, `min-height` |
+| `--mp-nav-menu-size-xl-height` | 公开 | `64px` | 本组件 CSS<br>`inset`, `min-height` |
+| `--mp-nav-menu-size-xs-height` | 公开 | `32px` | 本组件 CSS<br>`inset`, `min-height` |
 | `--mp-nav-menu-transition-duration` | 公开 | `200ms` | 本组件 CSS<br>`transition` |
 
 </div>
@@ -1854,6 +1890,11 @@
 
 | 变量 | 层级 | 声明值／条件 | 消费路径／CSS 属性 |
 | --- | --- | --- | --- |
+| `--mp-notice-bar-accent-danger-color` | 公开 | `var(--mp-sys-color-content-danger)` | 本组件 CSS<br>`border-color`, `color` |
+| `--mp-notice-bar-accent-info-color` | 公开 | `var(--mp-sys-color-content-info)` | 本组件 CSS<br>`border-color`, `color` |
+| `--mp-notice-bar-accent-success-color` | 公开 | `var(--mp-sys-color-content-success)` | 本组件 CSS<br>`border-color`, `color` |
+| `--mp-notice-bar-accent-warning-color` | 公开 | `var(--mp-sys-color-content-warning)` | 本组件 CSS<br>`border-color`, `color` |
+| `--mp-notice-bar-border-width` | 公开 | `1px` | 本组件 CSS<br>`border` |
 | `--mp-notice-bar-close-margin` | 公开 | `0 0 0 8px` | 本组件 CSS<br>`margin` |
 | `--mp-notice-bar-close-margin-rtl` | 公开 | `0 8px 0 0` | 本组件 CSS<br>`margin` |
 | `--mp-notice-bar-danger-background` | 公开 | `var(--mp-sys-color-status-danger)` | 本组件 CSS<br>`background` |
@@ -1868,6 +1909,10 @@
 | `--mp-notice-bar-padding` | 公开 | `0 12px` | 本组件 CSS<br>`padding` |
 | `--mp-notice-bar-success-background` | 公开 | `var(--mp-sys-color-status-success)` | 本组件 CSS<br>`background` |
 | `--mp-notice-bar-success-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--mp-notice-bar-tonal-danger-background` | 公开 | `color-mix(in srgb, var(--mp-sys-color-status-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-danger) 18%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background` |
+| `--mp-notice-bar-tonal-info-background` | 公开 | `color-mix(in srgb, var(--mp-sys-color-status-info) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-info) 18%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background` |
+| `--mp-notice-bar-tonal-success-background` | 公开 | `color-mix(in srgb, var(--mp-sys-color-status-success) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-success) 18%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background` |
+| `--mp-notice-bar-tonal-warning-background` | 公开 | `color-mix(in srgb, var(--mp-sys-color-status-warning) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-warning) 18%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background` |
 | `--mp-notice-bar-warning-background` | 公开 | `var(--mp-sys-color-status-warning)` | 本组件 CSS<br>`background` |
 | `--mp-notice-bar-warning-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
 
@@ -1881,6 +1926,7 @@
 
 | 变量 | 层级 | 声明值／条件 | 消费路径／CSS 属性 |
 | --- | --- | --- | --- |
+| `--mp-internal-number-keyboard-key-border-radius` | 内部 | `var(--mp-number-keyboard-key-border-radius)` | 本组件 CSS<br>`border-radius` |
 | `--mp-number-keyboard-background` | 公开 | `var(--mp-color-bg-1)` | 本组件 CSS<br>`background` |
 | `--mp-number-keyboard-close-color` | 公开 | `var(--mp-sys-color-content-brand)` | 本组件 CSS<br>`color` |
 | `--mp-number-keyboard-close-font-size` | 公开 | `var(--mp-font-size-lg, 16px)` | 本组件 CSS<br>`font-size` |
@@ -1890,6 +1936,9 @@
 | `--mp-number-keyboard-header-height` | 公开 | `34px` | 本组件 CSS<br>`height` |
 | `--mp-number-keyboard-key-active-color` | 公开 | `var(--mp-color-text-1)` | 本组件 CSS<br>`color` |
 | `--mp-number-keyboard-key-background` | 公开 | `var(--mp-color-fill-3)` | 本组件 CSS<br>`background` |
+| `--mp-number-keyboard-key-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border` |
+| `--mp-number-keyboard-key-border-radius` | 公开 | `var(--mp-sys-radius-sm)` | 本组件 CSS<br>`border-radius` |
+| `--mp-number-keyboard-key-border-width` | 公开 | `var(--mp-sys-border-width)` | 本组件 CSS<br>`border` |
 | `--mp-number-keyboard-key-color` | 公开 | `var(--mp-color-text-1)` | 本组件 CSS<br>`color` |
 | `--mp-number-keyboard-key-font-size` | 公开 | `22px` | 本组件 CSS<br>`font-size` |
 | `--mp-number-keyboard-key-gap` | 公开 | `6px` | 本组件 CSS<br>`gap` |
@@ -1908,7 +1957,7 @@
 | 变量 | 层级 | 声明值／条件 | 消费路径／CSS 属性 |
 | --- | --- | --- | --- |
 | `--mp-overlay-animation-duration` | 公开 | `var(--mp-sys-motion-duration-slow)` | 本组件 CSS<br>`transition` |
-| `--mp-overlay-background-color` | 公开 | `var(--mp-sys-color-scrim)` | 本组件 CSS<br>`background-color` |
+| `--mp-overlay-background-color` | 公开 | `var(--mp-sys-color-scrim)` | 本组件 CSS<br>`background`, `background-color` |
 | `--mp-overlay-content-z-index` | 公开 | `var(--mp-sys-layer-raised)` | 本组件 CSS<br>`z-index` |
 
 </div>
@@ -1945,11 +1994,11 @@
 
 | 变量 | 层级 | 声明值／条件 | 消费路径／CSS 属性 |
 | --- | --- | --- | --- |
-| `--mp-pagination-active-background` | 公开 | `var(--mp-color-primary-light-1)` | 本组件 CSS<br>`background` |
-| `--mp-pagination-active-color` | 公开 | `var(--mp-sys-color-action-primary)` | 本组件 CSS<br>`color` |
+| `--mp-pagination-active-background` | 公开 | `var(--mp-sys-color-state-selected)` | 本组件 CSS<br>`background` |
+| `--mp-pagination-active-color` | 公开 | `var(--mp-sys-color-content-accent)` | 本组件 CSS<br>`color` |
 | `--mp-pagination-disabled-background` | 公开 | `var(--mp-color-fill-1)` | 本组件 CSS<br>`background` |
 | `--mp-pagination-disabled-color` | 公开 | `var(--mp-color-text-disabled)` | 本组件 CSS<br>`color` |
-| `--mp-pagination-focus-color` | 公开 | `var(--mp-sys-color-action-primary)` | 待审查，不应依赖 |
+| `--mp-pagination-focus-color` | 公开 | `var(--mp-sys-color-accent)` | 待审查，不应依赖 |
 | `--mp-pagination-focus-offset` | 公开 | `1px` | 待审查，不应依赖 |
 | `--mp-pagination-focus-space` | 公开 | `3px` | 本组件 CSS<br>`padding` |
 | `--mp-pagination-focus-width` | 公开 | `2px` | 待审查，不应依赖 |
@@ -1959,7 +2008,9 @@
 | `--mp-pagination-icon-size` | 公开 | `16px` | 本组件 CSS<br>`height`, `width` |
 | `--mp-pagination-input-width` | 公开 | `32px` | 本组件 CSS<br>`width` |
 | `--mp-pagination-item-background` | 公开 | `transparent` | 本组件 CSS<br>`background` |
-| `--mp-pagination-item-border-radius` | 公开 | `var(--mp-sys-radius-md)` | 本组件 CSS<br>`border-radius` |
+| `--mp-pagination-item-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border` |
+| `--mp-pagination-item-border-radius` | 公开 | `var(--mp-sys-control-radius)` | 本组件 CSS<br>`border-radius` |
+| `--mp-pagination-item-border-width` | 公开 | `var(--mp-sys-control-border-width)` | 本组件 CSS<br>`border` |
 | `--mp-pagination-item-gap` | 公开 | `var(--mp-sys-space-2)` | 本组件 CSS<br>`gap`, `padding-inline-start` |
 | `--mp-pagination-item-padding` | 公开 | `var(--mp-sys-space-4)` | 本组件 CSS<br>`padding` |
 | `--mp-pagination-select-width` | 公开 | `max-content` | 本组件 CSS<br>`width` |
@@ -1982,9 +2033,10 @@
 | 变量 | 层级 | 声明值／条件 | 消费路径／CSS 属性 |
 | --- | --- | --- | --- |
 | `--mp-paper-background` | 公开 | `var(--mp-sys-color-surface-default)` | 本组件 CSS<br>`background` |
-| `--mp-paper-border-color` | 公开 | `var(--mp-sys-color-border-default)` | 本组件 CSS<br>`border` |
-| `--mp-paper-border-radius` | 公开 | `var(--mp-sys-radius-md)` | 本组件 CSS<br>`border-radius` |
-| `--mp-paper-border-width` | 公开 | `1px` | 本组件 CSS<br>`border` |
+| `--mp-paper-border-color` | 公开 | `var(--mp-sys-surface-card-border-color)` | 本组件 CSS<br>`border` |
+| `--mp-paper-border-radius` | 公开 | `var(--mp-sys-surface-card-radius)` | 本组件 CSS<br>`border-radius` |
+| `--mp-paper-border-width` | 公开 | `var(--mp-sys-surface-card-border-width)` | 本组件 CSS<br>`border` |
+| `--mp-paper-box-shadow` | 公开 | `var(--mp-sys-surface-card-shadow)` | 本组件 CSS<br>`box-shadow` |
 | `--mp-paper-transition-duration` | 公开 | `var(--mp-sys-motion-duration-slow)` | 本组件 CSS<br>`transition` |
 
 </div>
@@ -2042,11 +2094,12 @@
 | --- | --- | --- | --- |
 | `--mp-popover-animation-duration` | 公开 | `var(--mp-sys-motion-duration-standard)` | 本组件 CSS<br>`transition` |
 | `--mp-popover-arrow-z-index` | 公开 | `1` | 本组件 CSS<br>`z-index` |
+| `--mp-popover-backdrop-filter` | 公开 | `var(--mp-sys-backdrop-filter-popup)` | 本组件 CSS<br>`backdrop-filter` |
 | `--mp-popover-background` | 公开 | `var(--mp-sys-color-surface-overlay)` | 本组件 CSS<br>`background-color` |
-| `--mp-popover-border-color` | 公开 | `var(--mp-sys-color-border-default)` | 本组件 CSS<br>`border` |
-| `--mp-popover-border-radius` | 公开 | `var(--mp-sys-radius-md)` | 本组件 CSS<br>`border-radius` |
-| `--mp-popover-border-width` | 公开 | `1px` | 本组件 CSS<br>`border` |
-| `--mp-popover-box-shadow` | 公开 | `0 3px 3px -2px var(--mp-shadow-key-umbra-opacity), 0 3px 4px 0 var(--mp-shadow-key-penumbra-opacity), 0 1px 8px 0 var(--mp-shadow-key-ambient-opacity)` | 本组件 CSS<br>`box-shadow` |
+| `--mp-popover-border-color` | 公开 | `var(--mp-sys-popup-border-color)` | 本组件 CSS<br>`border` |
+| `--mp-popover-border-radius` | 公开 | `var(--mp-sys-popup-radius)` | 本组件 CSS<br>`border-radius` |
+| `--mp-popover-border-width` | 公开 | `var(--mp-sys-popup-border-width)` | 本组件 CSS<br>`border` |
+| `--mp-popover-box-shadow` | 公开 | `var(--mp-sys-popup-shadow)` | 本组件 CSS<br>`box-shadow` |
 | `--mp-popover-font-size` | 公开 | `var(--mp-sys-font-size-md)` | 本组件 CSS<br>`font-size` |
 | `--mp-popover-line-height` | 公开 | `var(--mp-line-height)` | 本组件 CSS<br>`line-height` |
 | `--mp-popover-padding-horizontal` | 公开 | `var(--mp-sys-space-7)` | 本组件 CSS<br>`padding` |
@@ -2067,6 +2120,11 @@
 
 | 变量 | 层级 | 声明值／条件 | 消费路径／CSS 属性 |
 | --- | --- | --- | --- |
+| `--mp-popup-backdrop-filter` | 公开 | `var(--mp-sys-backdrop-filter-popup)` | 本组件 CSS<br>`backdrop-filter` |
+| `--mp-popup-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border` |
+| `--mp-popup-border-radius` | 公开 | `0px` | 本组件 CSS<br>`border-radius` |
+| `--mp-popup-border-width` | 公开 | `var(--mp-sys-popup-border-width)` | 本组件 CSS<br>`border` |
+| `--mp-popup-box-shadow` | 公开 | `none` | 本组件 CSS<br>`box-shadow` |
 | `--mp-popup-content-background-color` | 公开 | `var(--mp-sys-color-surface-raised)` | 本组件 CSS<br>`background-color` |
 | `--mp-popup-content-text-color` | 公开 | `var(--mp-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--mp-popup-overlay-background-color` | 公开 | `var(--mp-sys-color-scrim)` | 本组件 CSS<br>`background-color` |
@@ -2163,6 +2221,14 @@
 | 变量 | 层级 | 声明值／条件 | 消费路径／CSS 属性 |
 | --- | --- | --- | --- |
 | `--mp-internal-radio-focus-width` | 内部 | `2px` | 本组件 CSS<br>`box-shadow` |
+| `--mp-internal-radio-outline-bg` | 内部 | `var(--mp-radio-control-background)` | 本组件 CSS<br>`background` |
+| `--mp-internal-radio-outline-border-color` | 内部 | `var(--mp-radio-control-color)` | 本组件 CSS<br>`border-color` |
+| `--mp-internal-radio-outline-border-color-checked` | 内部 | `var(--mp-radio-control-color-checked)` | 本组件 CSS<br>`border-color` |
+| `--mp-internal-radio-outline-border-color-disabled` | 内部 | `var(--mp-sys-color-border-subtle)` | 本组件 CSS<br>`border-color` |
+| `--mp-internal-radio-outline-border-color-hover` | 内部 | `var(--mp-radio-control-color-checked)` | 本组件 CSS<br>`border-color` |
+| `--mp-internal-radio-outline-border-width` | 内部 | `var(--mp-sys-border-width)` | 本组件 CSS<br>`border`, `margin-block-start`, `margin-inline-start` |
+| `--mp-internal-radio-outline-checked-bg` | 内部 | `color-mix(in srgb, var(--mp-radio-control-color-checked) 10%, transparent)` | 本组件 CSS<br>`background` |
+| `--mp-internal-radio-outline-radius` | 内部 | `var(--mp-radio-outline-border-radius)` | 本组件 CSS<br>`border-bottom-left-radius`, `border-bottom-right-radius`, `border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius`, `border-top-left-radius`, `border-top-right-radius` |
 | `--mp-internal-radio-segment-active-weight` | 内部 | `var(--mp-sys-font-weight-medium)` | 本组件 CSS<br>`font-weight` |
 | `--mp-internal-radio-segment-bg` | 内部 | `var(--mp-sys-color-surface-default)` | 本组件 CSS<br>`background` |
 | `--mp-internal-radio-segment-capsule-radius` | 内部 | `var(--mp-sys-radius-pill)` | 本组件 CSS<br>`border-radius` |
@@ -2173,43 +2239,47 @@
 | `--mp-internal-radio-segment-hover` | 内部 | `var(--mp-sys-color-state-hover)` | 本组件 CSS<br>`background` |
 | `--mp-internal-radio-segment-min-width-ratio` | 内部 | `1.5` | 本组件 CSS<br>`min-width` |
 | `--mp-internal-radio-segment-padding` | 内部 | `var(--mp-sys-space-6)` | 本组件 CSS<br>`padding-inline` |
-| `--mp-internal-radio-segment-radius` | 内部 | `min(12px, var(--mp-sys-radius-md))` | 本组件 CSS<br>`border-radius` |
+| `--mp-internal-radio-segment-radius` | 内部 | `var(--mp-radio-segment-border-radius)` | 本组件 CSS<br>`border-radius` |
 | `--mp-radio-action-padding` | 公开 | `6px` | 本组件 CSS<br>`padding` |
 | `--mp-radio-animation-duration` | 公开 | `var(--mp-sys-motion-duration-standard)` | 本组件 CSS<br>`transition` |
-| `--mp-radio-control-color` | 公开 | `var(--mp-sys-color-border-default)` | 本组件 CSS<br>`color` |
-| `--mp-radio-control-color-checked` | 公开 | `var(--mp-sys-color-action-primary)` | 本组件 CSS<br>`color` |
+| `--mp-radio-control-background` | 公开 | `var(--mp-sys-color-surface-default)` | 本组件 CSS<br>`background` |
+| `--mp-radio-control-border-width` | 公开 | `2px` | 本组件 CSS<br>`border` |
+| `--mp-radio-control-color` | 公开 | `var(--mp-sys-color-border-default)` | 本组件 CSS<br>`border-color`, `color` |
+| `--mp-radio-control-color-checked` | 公开 | `var(--mp-sys-color-accent)` | 本组件 CSS<br>`background`, `border-color`, `color` |
 | `--mp-radio-control-color-disabled` | 公开 | `var(--mp-sys-color-content-disabled)` | 本组件 CSS<br>`color` |
-| `--mp-radio-control-color-error` | 公开 | `var(--mp-sys-color-content-danger)` | 本组件 CSS<br>`box-shadow`, `color` |
+| `--mp-radio-control-color-error` | 公开 | `var(--mp-sys-color-content-danger)` | 本组件 CSS<br>`border-color`, `box-shadow`, `color` |
 | `--mp-radio-control-size` | 公开 | `24px` | 本组件 CSS<br>`font-size`, `height`, `width` |
 | `--mp-radio-group-gap` | 公开 | `0` | 本组件 CSS<br>`gap` |
 | `--mp-radio-label-font-size` | 公开 | `var(--mp-font-size-md)` | 本组件 CSS<br>`font-size` |
 | `--mp-radio-label-gap` | 公开 | `0` | 本组件 CSS<br>`margin-inline-start` |
 | `--mp-radio-label-text-color` | 公开 | `var(--mp-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--mp-radio-label-text-color-disabled` | 公开 | `var(--mp-sys-color-content-disabled)` | 本组件 CSS<br>`color` |
+| `--mp-radio-outline-border-radius` | 公开 | `var(--mp-sys-control-radius)` | 本组件 CSS<br>`border-bottom-left-radius`, `border-bottom-right-radius`, `border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius`, `border-top-left-radius`, `border-top-right-radius` |
+| `--mp-radio-segment-border-radius` | 公开 | `var(--mp-sys-control-radius)` | 本组件 CSS<br>`border-radius` |
 | `--mp-radio-status-danger-bg-color` | 公开 | `var(--mp-radio-status-danger-color)` | 本组件 CSS<br>`background` |
-| `--mp-radio-status-danger-color` | 公开 | `var(--mp-sys-color-status-danger)` | 本组件 CSS<br>`background`, `color` |
-| `--mp-radio-status-danger-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--mp-radio-status-danger-color` | 公开 | `var(--mp-sys-color-status-danger)` | 本组件 CSS<br>`background`, `border-color`, `color` |
+| `--mp-radio-status-danger-text-color` | 公开 | `var(--mp-sys-color-content-on-danger)` | 本组件 CSS<br>`color` |
 | `--mp-radio-status-default-bg-color` | 公开 | `var(--mp-radio-status-default-color)` | 本组件 CSS<br>`background` |
-| `--mp-radio-status-default-color` | 公开 | `var(--mp-color-black)`<br>`rgb(var(--mp-gray-9))` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background`, `color` |
-| `--mp-radio-status-default-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`color` |
+| `--mp-radio-status-default-color` | 公开 | `var(--mp-sys-color-status-default)` | 本组件 CSS<br>`background`, `border-color`, `color` |
+| `--mp-radio-status-default-text-color` | 公开 | `var(--mp-sys-color-content-on-default)` | 本组件 CSS<br>`color` |
 | `--mp-radio-status-info-bg-color` | 公开 | `var(--mp-radio-status-info-color)` | 本组件 CSS<br>`background` |
-| `--mp-radio-status-info-color` | 公开 | `var(--mp-sys-color-status-info)` | 本组件 CSS<br>`background`, `color` |
-| `--mp-radio-status-info-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--mp-radio-status-info-color` | 公开 | `var(--mp-sys-color-status-info)` | 本组件 CSS<br>`background`, `border-color`, `color` |
+| `--mp-radio-status-info-text-color` | 公开 | `var(--mp-sys-color-content-on-info)` | 本组件 CSS<br>`color` |
 | `--mp-radio-status-primary-bg-color` | 公开 | `var(--mp-radio-status-primary-color)` | 本组件 CSS<br>`background` |
-| `--mp-radio-status-primary-color` | 公开 | `var(--mp-sys-color-action-primary)` | 本组件 CSS<br>`background`, `color` |
-| `--mp-radio-status-primary-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--mp-radio-status-primary-color` | 公开 | `var(--mp-sys-color-action-primary)` | 本组件 CSS<br>`background`, `border-color`, `color` |
+| `--mp-radio-status-primary-text-color` | 公开 | `var(--mp-sys-color-content-on-action)` | 本组件 CSS<br>`color` |
 | `--mp-radio-status-secondary-bg-color` | 公开 | `var(--mp-radio-status-secondary-color)` | 本组件 CSS<br>`background` |
-| `--mp-radio-status-secondary-color` | 公开 | `rgb(var(--mp-gray-7))`<br>`rgb(var(--mp-gray-4))` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background`, `color` |
-| `--mp-radio-status-secondary-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--mp-radio-status-secondary-color` | 公开 | `var(--mp-sys-color-status-secondary)` | 本组件 CSS<br>`background`, `border-color`, `color` |
+| `--mp-radio-status-secondary-text-color` | 公开 | `var(--mp-sys-color-content-on-secondary)` | 本组件 CSS<br>`color` |
 | `--mp-radio-status-success-bg-color` | 公开 | `var(--mp-radio-status-success-color)` | 本组件 CSS<br>`background` |
-| `--mp-radio-status-success-color` | 公开 | `var(--mp-sys-color-status-success)` | 本组件 CSS<br>`background`, `color` |
-| `--mp-radio-status-success-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--mp-radio-status-success-color` | 公开 | `var(--mp-sys-color-status-success)` | 本组件 CSS<br>`background`, `border-color`, `color` |
+| `--mp-radio-status-success-text-color` | 公开 | `var(--mp-sys-color-content-on-success)` | 本组件 CSS<br>`color` |
 | `--mp-radio-status-tertiary-bg-color` | 公开 | `var(--mp-radio-status-tertiary-color)` | 本组件 CSS<br>`background` |
-| `--mp-radio-status-tertiary-color` | 公开 | `rgb(var(--mp-gray-6))`<br>`rgb(var(--mp-gray-2))` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background`, `color` |
-| `--mp-radio-status-tertiary-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-primary)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`color` |
+| `--mp-radio-status-tertiary-color` | 公开 | `var(--mp-sys-color-status-tertiary)` | 本组件 CSS<br>`background`, `border-color`, `color` |
+| `--mp-radio-status-tertiary-text-color` | 公开 | `var(--mp-sys-color-content-on-tertiary)` | 本组件 CSS<br>`color` |
 | `--mp-radio-status-warning-bg-color` | 公开 | `var(--mp-radio-status-warning-color)` | 本组件 CSS<br>`background` |
-| `--mp-radio-status-warning-color` | 公开 | `var(--mp-sys-color-status-warning)` | 本组件 CSS<br>`background`, `color` |
-| `--mp-radio-status-warning-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--mp-radio-status-warning-color` | 公开 | `var(--mp-sys-color-status-warning)` | 本组件 CSS<br>`background`, `border-color`, `color` |
+| `--mp-radio-status-warning-text-color` | 公开 | `var(--mp-sys-color-content-on-warning)` | 本组件 CSS<br>`color` |
 
 </div>
 
@@ -2309,10 +2379,10 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 
 | 变量 | 层级 | 声明值／条件 | 消费路径／CSS 属性 |
 | --- | --- | --- | --- |
-| `--mp-safe-area-bottom` | 公开 | `env(safe-area-inset-bottom, 0px)` (`html`) | 本组件 CSS<br>`margin-bottom`, `padding-bottom` |
-| `--mp-safe-area-left` | 公开 | `env(safe-area-inset-left, 0px)` (`html`) | 本组件 CSS<br>`inset-inline-end`, `margin-left`, `padding-left`, `width` |
-| `--mp-safe-area-right` | 公开 | `env(safe-area-inset-right, 0px)` (`html`) | 本组件 CSS<br>`inset-inline-end`, `margin-right`, `padding-right`, `width` |
-| `--mp-safe-area-top` | 公开 | `env(safe-area-inset-top, 0px)` (`html`) | 本组件 CSS<br>`margin-top`, `padding-top` |
+| `--mp-safe-area-bottom` | 公开 | `env(safe-area-inset-bottom, 0px)` | 本组件 CSS<br>`margin-bottom`, `padding-bottom` |
+| `--mp-safe-area-left` | 公开 | `env(safe-area-inset-left, 0px)` | 本组件 CSS<br>`inset-inline-end`, `margin-left`, `padding-left`, `width` |
+| `--mp-safe-area-right` | 公开 | `env(safe-area-inset-right, 0px)` | 本组件 CSS<br>`inset-inline-end`, `margin-right`, `padding-right`, `width` |
+| `--mp-safe-area-top` | 公开 | `env(safe-area-inset-top, 0px)` | 本组件 CSS<br>`margin-top`, `padding-top` |
 
 </div>
 
@@ -2360,19 +2430,20 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 
 | 变量 | 层级 | 声明值／条件 | 消费路径／CSS 属性 |
 | --- | --- | --- | --- |
-| `--mp-section-accent-color` | 公开 | `var(--mp-sys-color-action-primary)` | 本组件 CSS<br>`background`, `border`, `border-inline-start` |
+| `--mp-section-accent-color` | 公开 | `var(--mp-sys-color-action-primary)` | 本组件 CSS<br>`background`, `background-color`, `border`, `border-inline-start` |
 | `--mp-section-after-gap` | 公开 | `24px` | 本组件 CSS<br>`margin-block`, `padding-block-start` |
 | `--mp-section-before-gap` | 公开 | `32px` | 本组件 CSS<br>`padding-block-start` |
 | `--mp-section-card-background` | 公开 | `var(--mp-sys-color-surface-default)` | 本组件 CSS<br>`background-color` |
+| `--mp-section-card-box-shadow` | 公开 | `var(--mp-sys-surface-card-shadow)` | 本组件 CSS<br>`box-shadow` |
 | `--mp-section-card-padding` | 公开 | `16px` | 本组件 CSS<br>`padding` |
-| `--mp-section-card-radius` | 公开 | `6px` | 本组件 CSS<br>`border-radius` |
+| `--mp-section-card-radius` | 公开 | `var(--mp-sys-surface-card-radius)` | 本组件 CSS<br>`border-radius` |
 | `--mp-section-content-size` | 公开 | `14px` | 本组件 CSS<br>`font-size` |
 | `--mp-section-description-color` | 公开 | `var(--mp-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--mp-section-description-gap` | 公开 | `4px` | 本组件 CSS<br>`margin-block-start` |
 | `--mp-section-description-line-height` | 公开 | `20px` | 本组件 CSS<br>`line-height` |
 | `--mp-section-description-size` | 公开 | `13px` | 本组件 CSS<br>`font-size` |
 | `--mp-section-divider-color` | 公开 | `var(--mp-sys-color-border-default)` | 本组件 CSS<br>`border-block-start` |
-| `--mp-section-divider-width` | 公开 | `1px` | 本组件 CSS<br>`border`, `border-block-start`, `border-radius` |
+| `--mp-section-divider-width` | 公开 | `var(--mp-sys-surface-card-border-width)` | 本组件 CSS<br>`border`, `border-block-start`, `border-radius` |
 | `--mp-section-header-gap` | 公开 | `16px` | 本组件 CSS<br>`margin-block-start` |
 | `--mp-section-heading-gap` | 公开 | `16px` | 本组件 CSS<br>`margin-inline-start` |
 | `--mp-section-heading-size-step` | 公开 | `1px` | 本组件 CSS<br>`font-size`, `line-height` |
@@ -2417,10 +2488,12 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 
 | 变量 | 层级 | 声明值／条件 | 消费路径／CSS 属性 |
 | --- | --- | --- | --- |
+| `--mp-select-popup-backdrop-filter` | 公开 | `var(--mp-sys-backdrop-filter-popup)` | 本组件 CSS<br>`backdrop-filter` |
 | `--mp-select-popup-bg` | 公开 | `var(--mp-sys-color-surface-overlay)` | 本组件 CSS<br>`background-color` |
-| `--mp-select-popup-border-color` | 公开 | `var(--mp-sys-color-border-subtle)` | 本组件 CSS<br>`border`, `border-bottom`, `border-top` |
-| `--mp-select-popup-border-radius` | 公开 | `var(--mp-sys-radius-lg)` | 本组件 CSS<br>`border-radius` |
-| `--mp-select-popup-box-shadow` | 公开 | `0 8px 24px rgba(0, 0, 0, 0.08)` | 本组件 CSS<br>`box-shadow` |
+| `--mp-select-popup-border-color` | 公开 | `var(--mp-sys-popup-border-color)` | 本组件 CSS<br>`border`, `border-bottom`, `border-top` |
+| `--mp-select-popup-border-radius` | 公开 | `var(--mp-sys-popup-radius)` | 本组件 CSS<br>`border-radius` |
+| `--mp-select-popup-border-width` | 公开 | `var(--mp-sys-popup-border-width)` | 本组件 CSS<br>`border` |
+| `--mp-select-popup-box-shadow` | 公开 | `var(--mp-sys-popup-shadow)` | 本组件 CSS<br>`box-shadow` |
 | `--mp-select-popup-font-size` | 公开 | `var(--mp-sys-font-size-md)` | 本组件 CSS<br>`font-size` |
 | `--mp-select-popup-group-title-font-size` | 公开 | `var(--mp-sys-font-size-xs)` | 本组件 CSS<br>`font-size` |
 | `--mp-select-popup-group-title-height` | 公开 | `20px` | 本组件 CSS<br>`line-height` |
@@ -2431,11 +2504,11 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | `--mp-select-popup-max-height` | 公开 | `200px` | 本组件 CSS<br>`max-height` |
 | `--mp-select-popup-option-bg` | 公开 | `transparent` | 本组件 CSS<br>`background-color` |
 | `--mp-select-popup-option-bg-disabled` | 公开 | `transparent` | 本组件 CSS<br>`background-color` |
-| `--mp-select-popup-option-bg-hover` | 公开 | `var(--mp-sys-color-state-hover)` | 本组件 CSS<br>`background`, `background-color` |
-| `--mp-select-popup-option-bg-selected` | 公开 | `transparent` | 本组件 CSS<br>`background`, `background-color` |
-| `--mp-select-popup-option-bg-selected-hover` | 公开 | `var(--mp-select-popup-option-bg-hover)` | 本组件 CSS<br>`background`, `background-color` |
-| `--mp-select-popup-option-border-radius` | 公开 | `0` | 本组件 CSS<br>`border-radius` |
-| `--mp-select-popup-option-check-color` | 公开 | `var(--mp-sys-color-action-primary)` | 本组件 CSS<br>`color` |
+| `--mp-select-popup-option-bg-hover` | 公开 | `var(--mp-sys-option-background-hover)` | 本组件 CSS<br>`background-color` |
+| `--mp-select-popup-option-bg-selected` | 公开 | `var(--mp-sys-option-background-selected)` | 本组件 CSS<br>`background`, `background-color` |
+| `--mp-select-popup-option-bg-selected-hover` | 公开 | `var(--mp-sys-option-background-selected)` | 本组件 CSS<br>`background`, `background-color` |
+| `--mp-select-popup-option-border-radius` | 公开 | `var(--mp-sys-option-radius)` | 本组件 CSS<br>`border-radius` |
+| `--mp-select-popup-option-check-color` | 公开 | `var(--mp-sys-color-content-accent)` | 本组件 CSS<br>`color` |
 | `--mp-select-popup-option-check-gap` | 公开 | `var(--mp-sys-space-4)` | 本组件 CSS<br>`margin-inline-start` |
 | `--mp-select-popup-option-check-size` | 公开 | `var(--mp-sys-font-size-md)` | 本组件 CSS<br>`height`, `width` |
 | `--mp-select-popup-option-font-weight-selected` | 公开 | `var(--mp-sys-font-weight-medium)` | 本组件 CSS<br>`font-weight` |
@@ -2463,7 +2536,7 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | `--mp-signature-background-color` | 公开 | `var(--mp-color-fill-3)` | 本组件 CSS<br>`background` |
 | `--mp-signature-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border` |
 | `--mp-signature-border-radius` | 公开 | `4px` | 本组件 CSS<br>`border-radius` |
-| `--mp-signature-error-color` | 公开 | `var(--mp-sys-color-status-danger)` | 本组件 CSS<br>`border-color` |
+| `--mp-signature-error-color` | 公开 | `var(--mp-sys-color-status-danger)` | 待审查，不应依赖 |
 | `--mp-signature-height` | 公开 | `200px` | 本组件 CSS<br>`height` |
 | `--mp-signature-status-danger-color` | 公开 | `var(--mp-sys-color-status-danger)` | 本组件 CSS<br>`background`, `border-color` |
 | `--mp-signature-status-info-color` | 公开 | `var(--mp-sys-color-status-info)` | 本组件 CSS<br>`background`, `border-color` |
@@ -2517,13 +2590,13 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 
 | 变量 | 层级 | 声明值／条件 | 消费路径／CSS 属性 |
 | --- | --- | --- | --- |
-| `--mp-internal-slider-border-width` | 内部 | `2px` | 本组件 CSS<br>`border` |
+| `--mp-internal-slider-border-width` | 内部 | `var(--mp-slider-thumb-border-width)` | 本组件 CSS<br>`border` |
 | `--mp-internal-slider-focus-offset` | 内部 | `3px` | 待审查，不应依赖 |
 | `--mp-internal-slider-mark-offset` | 内部 | `8px` | 本组件 CSS<br>`left`, `top` |
-| `--mp-slider-active-color` | 公开 | `var(--mp-sys-color-action-primary)` | 本组件 CSS<br>`background` |
+| `--mp-slider-active-color` | 公开 | `var(--mp-sys-color-accent)` | 本组件 CSS<br>`background` |
 | `--mp-slider-control-height` | 公开 | `var(--mp-sys-control-height-md)` | 本组件 CSS<br>`height`, `min-height`, `padding-bottom`, `padding-inline-end`, `width` |
 | `--mp-slider-disabled-color` | 公开 | `var(--mp-sys-color-content-disabled)` | 本组件 CSS<br>`background`, `border-color` |
-| `--mp-slider-error-color` | 公开 | `var(--mp-sys-color-content-danger)` | 本组件 CSS<br>`background`, `border-color` |
+| `--mp-slider-error-color` | 公开 | `var(--mp-sys-color-content-danger)` | 待审查，不应依赖 |
 | `--mp-slider-font-size` | 公开 | `var(--mp-sys-font-size-sm)` | 本组件 CSS<br>`font-size` |
 | `--mp-slider-gap` | 公开 | `var(--mp-sys-space-4)` | 本组件 CSS<br>`bottom`, `gap`, `left`, `padding` |
 | `--mp-slider-input-width` | 公开 | `80px` | 本组件 CSS<br>`width` |
@@ -2537,7 +2610,8 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | `--mp-slider-status-tertiary-color` | 公开 | `var(--mp-sys-color-content-tertiary)` | 本组件 CSS<br>`background`, `border-color` |
 | `--mp-slider-status-warning-color` | 公开 | `var(--mp-sys-color-status-warning)` | 本组件 CSS<br>`background`, `border-color` |
 | `--mp-slider-text-color` | 公开 | `var(--mp-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
-| `--mp-slider-thumb-border-color` | 公开 | `var(--mp-sys-color-action-primary)` | 本组件 CSS<br>`border` |
+| `--mp-slider-thumb-border-color` | 公开 | `var(--mp-sys-color-accent)` | 本组件 CSS<br>`border` |
+| `--mp-slider-thumb-border-width` | 公开 | `2px` | 本组件 CSS<br>`border` |
 | `--mp-slider-thumb-color` | 公开 | `var(--mp-sys-color-surface-default)` | 本组件 CSS<br>`background` |
 | `--mp-slider-thumb-size` | 公开 | `16px` | 本组件 CSS<br>`height`, `width` |
 | `--mp-slider-tooltip-background` | 公开 | `var(--mp-sys-color-surface-tooltip)` | 本组件 CSS<br>`background` |
@@ -2744,13 +2818,14 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | 变量 | 层级 | 声明值／条件 | 消费路径／CSS 属性 |
 | --- | --- | --- | --- |
 | `--mp-internal-switch-error-text-color` | 内部 | `var(--mp-switch-text-color)` | 本组件 CSS<br>`color` |
+| `--mp-switch-border-radius` | 公开 | `var(--mp-sys-radius-pill)` | 本组件 CSS<br>`border-radius` |
 | `--mp-switch-checked-text-color` | 公开 | `var(--mp-switch-text-color)` | 本组件 CSS<br>`color` |
 | `--mp-switch-disabled-opacity` | 公开 | `0.5` | 本组件 CSS<br>`opacity` |
 | `--mp-switch-duration` | 公开 | `var(--mp-sys-motion-duration-standard)` | 本组件 CSS<br>`transition` |
 | `--mp-switch-focus-width` | 公开 | `2px` | 待审查，不应依赖 |
 | `--mp-switch-font-size` | 公开 | `var(--mp-sys-font-size-xs)` | 本组件 CSS<br>`font-size` |
 | `--mp-switch-gap` | 公开 | `var(--mp-sys-space-2)` | 本组件 CSS<br>`inset-inline-start`, `padding-inline` |
-| `--mp-switch-handle-background` | 公开 | `var(--mp-sys-color-surface-default)` | 本组件 CSS<br>`background` |
+| `--mp-switch-handle-background` | 公开 | `var(--mp-sys-color-surface-default)` | 本组件 CSS<br>`background`, `color` |
 | `--mp-switch-handle-color` | 公开 | `var(--mp-sys-color-content-brand)` | 本组件 CSS<br>`color` |
 | `--mp-switch-handle-size` | 公开 | `16px` | 本组件 CSS<br>`height`, `inset-inline-start`, `padding-inline`, `width` |
 | `--mp-switch-height` | 公开 | `24px` | 本组件 CSS<br>`height` |
@@ -2758,55 +2833,51 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | `--mp-switch-line-handle-size` | 公开 | `20px` | 本组件 CSS<br>`height`, `inset-inline-start`, `padding-inline`, `width` |
 | `--mp-switch-line-height` | 公开 | `12px` | 本组件 CSS<br>`height` |
 | `--mp-switch-loading-duration` | 公开 | `1s` | 本组件 CSS<br>`animation` |
-| `--mp-switch-radius` | 公开 | `var(--mp-sys-radius-pill)` | 本组件 CSS<br>`border-radius` |
+| `--mp-switch-outline-border-color` | 公开 | `var(--mp-sys-color-content-secondary)` | 本组件 CSS<br>`background`, `border` |
+| `--mp-switch-outline-border-width` | 公开 | `var(--mp-sys-border-width)` | 本组件 CSS<br>`border` |
 | `--mp-switch-ripple-duration` | 公开 | `400ms` | 本组件 CSS<br>`animation` |
 | `--mp-switch-ripple-scale` | 公开 | `2.4` | 本组件 CSS<br>`transform` |
-| `--mp-switch-round-radius` | 公开 | `var(--mp-sys-radius-md)` | 本组件 CSS<br>`border-radius` |
 | `--mp-switch-shadow-color` | 公开 | `#0003` | 运行时引用（不代表可见性证明）<br>`switch/Switch.vue` |
 | `--mp-switch-size-lg-scale` | 公开 | `1.2` | 本组件 CSS<br>`font-size`, `height`, `inset-inline-start`, `min-width`, `padding-inline`, `width` |
 | `--mp-switch-size-sm-scale` | 公开 | `0.8` | 本组件 CSS<br>`font-size`, `height`, `inset-inline-start`, `min-width`, `padding-inline`, `width` |
-| `--mp-switch-status-danger-color` | 公开 | `var(--mp-sys-color-status-danger)` | 本组件 CSS<br>`background`, `color` |
+| `--mp-switch-status-danger-color` | 公开 | `var(--mp-sys-color-status-danger)` | 本组件 CSS<br>`background`, `border-color`, `color` |
 | `--mp-switch-status-danger-handle-background` | 公开 | `var(--mp-switch-handle-background)` | 本组件 CSS<br>`background` |
 | `--mp-switch-status-danger-handle-color` | 公开 | `var(--mp-switch-status-danger-color)` | 本组件 CSS<br>`color` |
-| `--mp-switch-status-danger-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
-| `--mp-switch-status-default-color` | 公开 | `var(--mp-color-black)`<br>`rgb(var(--mp-gray-9))` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background`, `color` |
+| `--mp-switch-status-danger-text-color` | 公开 | `var(--mp-sys-color-content-on-danger)` | 本组件 CSS<br>`color` |
+| `--mp-switch-status-default-color` | 公开 | `var(--mp-sys-color-status-default)` | 本组件 CSS<br>`background`, `border-color`, `color` |
 | `--mp-switch-status-default-handle-background` | 公开 | `var(--mp-switch-handle-background)`<br>`var(--mp-sys-color-surface-default)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background` |
 | `--mp-switch-status-default-handle-color` | 公开 | `var(--mp-switch-status-default-color)`<br>`var(--mp-sys-color-content-primary)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`color` |
-| `--mp-switch-status-default-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-on-bright)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`color` |
-| `--mp-switch-status-info-color` | 公开 | `var(--mp-sys-color-status-info)` | 本组件 CSS<br>`background`, `color` |
+| `--mp-switch-status-default-text-color` | 公开 | `var(--mp-sys-color-content-on-default)` | 本组件 CSS<br>`color` |
+| `--mp-switch-status-info-color` | 公开 | `var(--mp-sys-color-status-info)` | 本组件 CSS<br>`background`, `border-color`, `color` |
 | `--mp-switch-status-info-handle-background` | 公开 | `var(--mp-switch-handle-background)` | 本组件 CSS<br>`background` |
 | `--mp-switch-status-info-handle-color` | 公开 | `var(--mp-switch-status-info-color)` | 本组件 CSS<br>`color` |
-| `--mp-switch-status-info-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
-| `--mp-switch-status-primary-color` | 公开 | `var(--mp-sys-color-action-primary)` | 本组件 CSS<br>`background`, `color` |
+| `--mp-switch-status-info-text-color` | 公开 | `var(--mp-sys-color-content-on-info)` | 本组件 CSS<br>`color` |
+| `--mp-switch-status-primary-color` | 公开 | `var(--mp-sys-color-action-primary)` | 本组件 CSS<br>`background`, `border-color`, `color` |
 | `--mp-switch-status-primary-handle-background` | 公开 | `var(--mp-switch-handle-background)` | 本组件 CSS<br>`background` |
 | `--mp-switch-status-primary-handle-color` | 公开 | `var(--mp-switch-status-primary-color)` | 本组件 CSS<br>`color` |
-| `--mp-switch-status-primary-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
-| `--mp-switch-status-secondary-color` | 公开 | `rgb(var(--mp-gray-7))`<br>`rgb(var(--mp-gray-4))` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background`, `color` |
+| `--mp-switch-status-primary-text-color` | 公开 | `var(--mp-sys-color-content-on-action)` | 本组件 CSS<br>`color` |
+| `--mp-switch-status-secondary-color` | 公开 | `var(--mp-sys-color-status-secondary)` | 本组件 CSS<br>`background`, `border-color`, `color` |
 | `--mp-switch-status-secondary-handle-background` | 公开 | `var(--mp-switch-handle-background)` | 本组件 CSS<br>`background` |
 | `--mp-switch-status-secondary-handle-color` | 公开 | `var(--mp-switch-status-secondary-color)` | 本组件 CSS<br>`color` |
-| `--mp-switch-status-secondary-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
-| `--mp-switch-status-success-color` | 公开 | `var(--mp-sys-color-status-success)` | 本组件 CSS<br>`background`, `color` |
+| `--mp-switch-status-secondary-text-color` | 公开 | `var(--mp-sys-color-content-on-secondary)` | 本组件 CSS<br>`color` |
+| `--mp-switch-status-success-color` | 公开 | `var(--mp-sys-color-status-success)` | 本组件 CSS<br>`background`, `border-color`, `color` |
 | `--mp-switch-status-success-handle-background` | 公开 | `var(--mp-switch-handle-background)` | 本组件 CSS<br>`background` |
 | `--mp-switch-status-success-handle-color` | 公开 | `var(--mp-switch-status-success-color)` | 本组件 CSS<br>`color` |
-| `--mp-switch-status-success-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
-| `--mp-switch-status-tertiary-color` | 公开 | `rgb(var(--mp-gray-6))`<br>`rgb(var(--mp-gray-2))` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background`, `color` |
+| `--mp-switch-status-success-text-color` | 公开 | `var(--mp-sys-color-content-on-success)` | 本组件 CSS<br>`color` |
+| `--mp-switch-status-tertiary-color` | 公开 | `var(--mp-sys-color-status-tertiary)` | 本组件 CSS<br>`background`, `border-color`, `color` |
 | `--mp-switch-status-tertiary-handle-background` | 公开 | `var(--mp-switch-handle-background)` | 本组件 CSS<br>`background` |
 | `--mp-switch-status-tertiary-handle-color` | 公开 | `var(--mp-switch-status-tertiary-color)`<br>`var(--mp-sys-color-content-secondary)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`color` |
-| `--mp-switch-status-tertiary-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)`<br>`var(--mp-sys-color-content-primary)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`color` |
-| `--mp-switch-status-warning-color` | 公开 | `var(--mp-sys-color-status-warning)` | 本组件 CSS<br>`background`, `color` |
+| `--mp-switch-status-tertiary-text-color` | 公开 | `var(--mp-sys-color-content-on-tertiary)` | 本组件 CSS<br>`color` |
+| `--mp-switch-status-warning-color` | 公开 | `var(--mp-sys-color-status-warning)` | 本组件 CSS<br>`background`, `border-color`, `color` |
 | `--mp-switch-status-warning-handle-background` | 公开 | `var(--mp-switch-handle-background)` | 本组件 CSS<br>`background` |
 | `--mp-switch-status-warning-handle-color` | 公开 | `var(--mp-switch-status-warning-color)` | 本组件 CSS<br>`color` |
-| `--mp-switch-status-warning-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--mp-switch-status-warning-text-color` | 公开 | `var(--mp-sys-color-content-on-warning)` | 本组件 CSS<br>`color` |
 | `--mp-switch-text-color` | 公开 | `var(--mp-sys-color-surface-default)` | 本组件 CSS<br>`color` |
-| `--mp-switch-tonal-border-color` | 公开 | `var(--mp-sys-color-content-secondary)` | 本组件 CSS<br>`background`, `border` |
-| `--mp-switch-tonal-border-width` | 公开 | `2px` | 本组件 CSS<br>`border` |
 | `--mp-switch-tonal-handle-color` | 公开 | `var(--mp-sys-color-surface-default)` | 本组件 CSS<br>`color` |
-| `--mp-switch-tonal-handle-size` | 公开 | `24px` | 本组件 CSS<br>`height`, `inset-inline-start`, `padding-inline`, `width` |
-| `--mp-switch-tonal-height` | 公开 | `32px` | 本组件 CSS<br>`height` |
 | `--mp-switch-tonal-text-color` | 公开 | `var(--mp-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--mp-switch-tonal-track-background` | 公开 | `var(--mp-sys-color-surface-muted)` | 本组件 CSS<br>`background` |
-| `--mp-switch-tonal-width` | 公开 | `52px` | 本组件 CSS<br>`min-width` |
-| `--mp-switch-track-active-background` | 公开 | `var(--mp-sys-color-action-primary)` | 本组件 CSS<br>`background` |
+| `--mp-switch-tonal-unchecked-handle-background` | 公开 | `var(--mp-sys-color-content-secondary)` | 本组件 CSS<br>`background` |
+| `--mp-switch-track-active-background` | 公开 | `var(--mp-sys-color-accent)` | 本组件 CSS<br>`background`, `border-color` |
 | `--mp-switch-track-background` | 公开 | `var(--mp-sys-color-content-secondary)` | 本组件 CSS<br>`background` |
 | `--mp-switch-track-error-background` | 公开 | `var(--mp-sys-color-content-danger)` | 本组件 CSS<br>`background`, `border-color` |
 | `--mp-switch-width` | 公开 | `40px` | 本组件 CSS<br>`min-width` |
@@ -2856,17 +2927,17 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | --- | --- | --- | --- |
 | `--mp-table-body-bg` | 公开 | `var(--mp-color-bg-2)` | 本组件 CSS<br>`background-color` |
 | `--mp-table-body-cell-bg` | 公开 | `var(--mp-color-bg-2)` | 本组件 CSS<br>`background-color` |
-| `--mp-table-body-cell-text-color` | 公开 | `rgb(var(--mp-gray-10))` | 本组件 CSS<br>`color` |
+| `--mp-table-body-cell-text-color` | 公开 | `var(--mp-gray-10)` | 本组件 CSS<br>`color` |
 | `--mp-table-body-min-height` | 公开 | `40px` | 本组件 CSS<br>`min-height` |
 | `--mp-table-body-row-active-bg` | 公开 | `var(--mp-color-fill-1)` | 本组件 CSS<br>`background-color` |
-| `--mp-table-body-row-active-dark-bg` | 公开 | `rgb(var(--mp-gray-2))` | 本组件 CSS<br>`background-color` |
+| `--mp-table-body-row-active-dark-bg` | 公开 | `var(--mp-gray-2)` | 本组件 CSS<br>`background-color` |
 | `--mp-table-body-row-hover-bg` | 公开 | `var(--mp-color-fill-1)` | 本组件 CSS<br>`background-color` |
 | `--mp-table-body-sorted-cell-bg` | 公开 | `var(--mp-color-fill-1)` | 本组件 CSS<br>`background-color` |
 | `--mp-table-body-stripe-row-bg` | 公开 | `var(--mp-color-fill-1)` | 本组件 CSS<br>`background-color` |
-| `--mp-table-border-color` | 公开 | `rgb(var(--mp-gray-3))` | 本组件 CSS<br>`border`, `border-bottom`, `border-left`, `border-right`, `border-top`, `box-shadow` |
-| `--mp-table-border-radius` | 公开 | `var(--mp-sys-radius-md)` | 本组件 CSS<br>`border-radius`, `border-top-left-radius`, `border-top-right-radius` |
-| `--mp-table-border-style` | 公开 | `solid` | 本组件 CSS<br>`border`, `border-bottom`, `border-left`, `border-right`, `border-top` |
-| `--mp-table-border-width` | 公开 | `1px` | 本组件 CSS<br>`border`, `border-bottom`, `border-left`, `border-right`, `border-top`, `bottom`, `box-shadow`, `margin` |
+| `--mp-table-border-color` | 公开 | `var(--mp-sys-color-border-default)` | 本组件 CSS<br>`border`, `border-bottom`, `border-inline-end`, `border-inline-start`, `border-top`, `box-shadow` |
+| `--mp-table-border-radius` | 公开 | `var(--mp-sys-surface-card-radius)` | 本组件 CSS<br>`border-radius`, `border-top-left-radius`, `border-top-right-radius` |
+| `--mp-table-border-style` | 公开 | `solid` | 本组件 CSS<br>`border`, `border-bottom`, `border-inline-end`, `border-inline-start`, `border-top` |
+| `--mp-table-border-width` | 公开 | `var(--mp-sys-surface-card-border-width)` | 本组件 CSS<br>`border`, `border-bottom`, `border-inline-end`, `border-inline-start`, `border-top`, `bottom`, `box-shadow`, `margin` |
 | `--mp-table-column-handle-right` | 公开 | `-4px` | 本组件 CSS<br>`inset-inline-end` |
 | `--mp-table-column-handle-width` | 公开 | `8px` | 本组件 CSS<br>`width` |
 | `--mp-table-column-insert-empty-font-size` | 公开 | `14px` | 本组件 CSS<br>`font-size` |
@@ -2890,12 +2961,12 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | `--mp-table-expand-button-size` | 公开 | `14px` | 本组件 CSS<br>`height`, `line-height`, `width` |
 | `--mp-table-expand-content-bg` | 公开 | `var(--mp-color-fill-1)` | 本组件 CSS<br>`background-color` |
 | `--mp-table-expand-content-hover-bg` | 公开 | `var(--mp-color-fill-1)` | 本组件 CSS<br>`background-color` |
-| `--mp-table-expand-icon-bg` | 公开 | `rgb(var(--mp-gray-3))` | 本组件 CSS<br>`background-color` |
+| `--mp-table-expand-icon-bg` | 公开 | `var(--mp-gray-3)` | 本组件 CSS<br>`background-color` |
 | `--mp-table-expand-icon-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border` |
 | `--mp-table-expand-icon-border-width` | 公开 | `1px` | 本组件 CSS<br>`border` |
 | `--mp-table-expand-icon-col-width` | 公开 | `40px` | 本组件 CSS<br>`max-width`, `min-width`, `width` |
 | `--mp-table-expand-icon-color` | 公开 | `var(--mp-color-text-2)` | 本组件 CSS<br>`color` |
-| `--mp-table-expand-icon-hover-bg` | 公开 | `rgb(var(--mp-gray-4))` | 本组件 CSS<br>`background-color` |
+| `--mp-table-expand-icon-hover-bg` | 公开 | `var(--mp-gray-4)` | 本组件 CSS<br>`background-color` |
 | `--mp-table-expand-icon-hover-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--mp-table-expand-icon-hover-color` | 公开 | `var(--mp-color-text-1)` | 本组件 CSS<br>`color` |
 | `--mp-table-expand-loading-icon-color` | 公开 | `var(--mp-sys-color-content-brand)` | 本组件 CSS<br>`color` |
@@ -2907,21 +2978,21 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | `--mp-table-header-cell-action-color` | 公开 | `var(--mp-color-text-3)` | 本组件 CSS<br>`color` |
 | `--mp-table-header-cell-action-hover-color` | 公开 | `var(--mp-color-text-1)` | 本组件 CSS<br>`color` |
 | `--mp-table-header-cell-action-margin-left` | 公开 | `2px` | 本组件 CSS<br>`margin-inline-start` |
-| `--mp-table-header-cell-bg` | 公开 | `rgb(var(--mp-gray-2))` | 本组件 CSS<br>`background-color` |
-| `--mp-table-header-cell-text-color` | 公开 | `rgb(var(--mp-gray-10))` | 本组件 CSS<br>`color` |
+| `--mp-table-header-cell-bg` | 公开 | `var(--mp-gray-2)` | 本组件 CSS<br>`background-color` |
+| `--mp-table-header-cell-text-color` | 公开 | `var(--mp-gray-10)` | 本组件 CSS<br>`color` |
 | `--mp-table-header-filters-icon-active-color` | 公开 | `var(--mp-sys-color-action-primary)` | 本组件 CSS<br>`color` |
 | `--mp-table-header-filters-icon-color` | 公开 | `var(--mp-color-text-2)` | 本组件 CSS<br>`color` |
-| `--mp-table-header-filters-icon-hover-bg` | 公开 | `rgb(var(--mp-gray-4))` | 本组件 CSS<br>`background-color` |
-| `--mp-table-header-sorted-cell-bg` | 公开 | `rgb(var(--mp-gray-3))` | 本组件 CSS<br>`background-color` |
-| `--mp-table-header-sorted-cell-hover-bg` | 公开 | `rgba(var(--mp-gray-4), 0.5)` | 本组件 CSS<br>`background-color` |
+| `--mp-table-header-filters-icon-hover-bg` | 公开 | `var(--mp-gray-4)` | 本组件 CSS<br>`background-color` |
+| `--mp-table-header-sorted-cell-bg` | 公开 | `var(--mp-gray-3)` | 本组件 CSS<br>`background-color` |
+| `--mp-table-header-sorted-cell-hover-bg` | 公开 | `color-mix(in srgb, var(--mp-gray-4) 50%, transparent)` | 本组件 CSS<br>`background-color` |
 | `--mp-table-header-sorter-icon-active-color` | 公开 | `var(--mp-sys-color-action-primary)` | 本组件 CSS<br>`color` |
-| `--mp-table-header-sorter-icon-color` | 公开 | `rgb(var(--mp-gray-5))` | 本组件 CSS<br>`color` |
+| `--mp-table-header-sorter-icon-color` | 公开 | `var(--mp-gray-5)` | 本组件 CSS<br>`color` |
 | `--mp-table-header-sorter-icon-down-top` | 公开 | `-3px` | 本组件 CSS<br>`top` |
 | `--mp-table-header-sorter-icon-font-size` | 公开 | `12px` | 本组件 CSS<br>`font-size` |
 | `--mp-table-header-sorter-icon-height` | 公开 | `8px` | 本组件 CSS<br>`height`, `line-height` |
 | `--mp-table-header-sorter-icon-left` | 公开 | `1px` | 本组件 CSS<br>`left` |
 | `--mp-table-header-sorter-icon-margin-left` | 公开 | `var(--mp-sys-space-4)` | 本组件 CSS<br>`margin-inline-start` |
-| `--mp-table-header-sorter-icon-next-color` | 公开 | `rgb(var(--mp-gray-6))` | 本组件 CSS<br>`color` |
+| `--mp-table-header-sorter-icon-next-color` | 公开 | `var(--mp-gray-6)` | 本组件 CSS<br>`color` |
 | `--mp-table-header-sorter-icon-up-top` | 公开 | `-2px` | 本组件 CSS<br>`top` |
 | `--mp-table-header-sorter-icon-width` | 公开 | `14px` | 本组件 CSS<br>`width` |
 | `--mp-table-header-text-font-weight` | 公开 | `var(--mp-sys-font-weight-medium)` | 本组件 CSS<br>`font-weight` |
@@ -2929,7 +3000,7 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | `--mp-table-pagination-margin` | 公开 | `var(--mp-sys-space-5)` | 本组件 CSS<br>`margin-bottom`, `margin-top` |
 | `--mp-table-pagination-sticky-bg` | 公开 | `var(--mp-color-bg-1)` | 本组件 CSS<br>`background`, `background-color` |
 | `--mp-table-pagination-sticky-padding` | 公开 | `12px 0` | 本组件 CSS<br>`padding` |
-| `--mp-table-resizing-border-color` | 公开 | `var(--mp-sys-color-action-primary)` | 本组件 CSS<br>`border-right-color` |
+| `--mp-table-resizing-border-color` | 公开 | `var(--mp-sys-color-action-primary)` | 本组件 CSS<br>`border-inline-end-color` |
 | `--mp-table-selection-col-width` | 公开 | `40px` | 本组件 CSS<br>`max-width`, `min-width`, `width` |
 | `--mp-table-shadow-left` | 公开 | `inset 6px 0 8px -3px rgba(0, 0, 0, 0.15)` | 本组件 CSS<br>`box-shadow` |
 | `--mp-table-shadow-right` | 公开 | `inset -6px 0 8px -3px rgba(0, 0, 0, 0.15)` | 本组件 CSS<br>`box-shadow` |
@@ -2960,7 +3031,7 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | `--mp-table-size-xs-padding-vertical` | 公开 | `2px` | 本组件 CSS<br>`margin`, `padding` |
 | `--mp-table-sticky-scrollbar-height` | 公开 | `16px` | 本组件 CSS<br>`height` |
 | `--mp-table-sticky-scrollbar-opacity` | 公开 | `0.8` | 本组件 CSS<br>`opacity` |
-| `--mp-table-tfoot-bg` | 公开 | `rgb(var(--mp-gray-2))` | 本组件 CSS<br>`background-color` |
+| `--mp-table-tfoot-bg` | 公开 | `var(--mp-gray-2)` | 本组件 CSS<br>`background-color` |
 | `--mp-table-th-actions-margin-left` | 公开 | `8px` | 本组件 CSS<br>`margin-inline-start` |
 | `--mp-table-transition-duration` | 公开 | `var(--mp-sys-motion-duration-fast)` | 本组件 CSS<br>`transition` |
 | `--mp-table-transition-timing-function` | 公开 | `linear` | 本组件 CSS<br>`transition` |
@@ -2980,8 +3051,8 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | `--mp-tabs-animation-duration` | 公开 | `var(--mp-sys-motion-duration-standard)` | 本组件 CSS<br>`animation` |
 | `--mp-tabs-background` | 公开 | `var(--mp-sys-color-surface-default)` | 本组件 CSS<br>`background` |
 | `--mp-tabs-border-color` | 公开 | `var(--mp-sys-color-border-default)` | 本组件 CSS<br>`background`, `border-color` |
-| `--mp-tabs-border-width` | 公开 | `1px` | 本组件 CSS<br>`border`, `bottom`, `height` |
-| `--mp-tabs-capsule-radius` | 公开 | `12px` | 本组件 CSS<br>`border-radius` |
+| `--mp-tabs-border-width` | 公开 | `var(--mp-sys-border-width)` | 本组件 CSS<br>`border`, `bottom`, `height`, `margin-inline-start` |
+| `--mp-tabs-capsule-radius` | 公开 | `var(--mp-sys-radius-lg)` | 本组件 CSS<br>`border-radius` |
 | `--mp-tabs-content-padding` | 公开 | `var(--mp-sys-space-5)` | 本组件 CSS<br>`padding-block`, `padding-inline-start` |
 | `--mp-tabs-control-height` | 公开 | `var(--mp-sys-control-height-xs)` | 本组件 CSS<br>`min-height`, `min-width` |
 | `--mp-tabs-focus-offset` | 公开 | `-3px` | 待审查，不应依赖 |
@@ -3010,9 +3081,9 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | `--mp-tabs-size-xs-tab-font-size` | 公开 | `var(--mp-sys-font-size-xs)` | 本组件 CSS<br>`font-size` |
 | `--mp-tabs-size-xs-tab-height` | 公开 | `var(--mp-sys-control-height-xs)` | 本组件 CSS<br>`min-height` |
 | `--mp-tabs-size-xs-tab-padding` | 公开 | `var(--mp-sys-space-2) var(--mp-sys-space-4)` | 本组件 CSS<br>`padding` |
-| `--mp-tabs-tab-gap` | 公开 | `var(--mp-sys-space-2)` | 本组件 CSS<br>`gap` |
+| `--mp-tabs-tab-gap` | 公开 | `var(--mp-sys-space-2)` | 本组件 CSS<br>`gap`, `margin-inline-start` |
 | `--mp-tabs-title-text-color` | 公开 | `var(--mp-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
-| `--mp-tabs-title-text-color-active` | 公开 | `var(--mp-sys-color-action-primary)` | 本组件 CSS<br>`background`, `border-bottom-color`, `color` |
+| `--mp-tabs-title-text-color-active` | 公开 | `var(--mp-sys-color-content-accent)` | 本组件 CSS<br>`background`, `border-bottom-color`, `color` |
 | `--mp-tabs-title-text-color-disabled` | 公开 | `var(--mp-sys-color-content-disabled)` | 本组件 CSS<br>`color` |
 | `--mp-tabs-touch-target` | 公开 | `var(--mp-sys-control-touch-target)` | 本组件 CSS<br>`min-height`, `min-width` |
 
@@ -3027,100 +3098,100 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | 变量 | 层级 | 声明值／条件 | 消费路径／CSS 属性 |
 | --- | --- | --- | --- |
 | `--mp-tag-bg-not-checked-hover` | 公开 | `var(--mp-sys-color-state-hover)` | 本组件 CSS<br>`background-color` |
-| `--mp-tag-blue-bg` | 公开 | `rgb(var(--mp-blue-1))`<br>`rgba(var(--mp-blue-6), 0.2)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-tag-blue-bg-hover` | 公开 | `rgb(var(--mp-blue-2))`<br>`rgba(var(--mp-blue-6), 0.35)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-tag-blue-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border` |
+| `--mp-tag-blue-bg` | 公开 | `var(--mp-blue-1)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-blue-bg-hover` | 公开 | `var(--mp-blue-2)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-blue-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--mp-tag-blue-border-color-hover` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
-| `--mp-tag-blue-icon-color` | 公开 | `rgb(var(--mp-blue-6))` | 本组件 CSS<br>`color` |
-| `--mp-tag-blue-text-color` | 公开 | `rgb(var(--mp-blue-6))` | 本组件 CSS<br>`border-color`, `color` |
-| `--mp-tag-border-radius` | 公开 | `var(--mp-sys-radius-md)` | 本组件 CSS<br>`border-radius` |
+| `--mp-tag-blue-icon-color` | 公开 | `var(--mp-blue-6)` | 本组件 CSS<br>`color` |
+| `--mp-tag-blue-text-color` | 公开 | `var(--mp-blue-6)` | 本组件 CSS<br>`background-color`, `border`, `border-color`, `color` |
+| `--mp-tag-border-radius` | 公开 | `var(--mp-sys-radius-sm)` | 本组件 CSS<br>`border-radius` |
 | `--mp-tag-border-type` | 公开 | `solid` | 本组件 CSS<br>`border` |
-| `--mp-tag-border-width` | 公开 | `1px` | 本组件 CSS<br>`border`, `line-height` |
-| `--mp-tag-brand-bg` | 公开 | `rgb(var(--mp-brand-1))`<br>`rgba(var(--mp-brand-6), 0.2)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-tag-brand-bg-hover` | 公开 | `rgb(var(--mp-brand-2))`<br>`rgba(var(--mp-brand-6), 0.35)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-tag-brand-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border` |
+| `--mp-tag-border-width` | 公开 | `var(--mp-sys-border-width)` | 本组件 CSS<br>`border`, `line-height` |
+| `--mp-tag-brand-bg` | 公开 | `var(--mp-brand-1)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-brand-bg-hover` | 公开 | `var(--mp-brand-2)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-brand-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--mp-tag-brand-border-color-hover` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
-| `--mp-tag-brand-icon-color` | 公开 | `rgb(var(--mp-brand-6))` | 本组件 CSS<br>`color` |
-| `--mp-tag-brand-text-color` | 公开 | `rgb(var(--mp-brand-6))` | 本组件 CSS<br>`border-color`, `color` |
+| `--mp-tag-brand-icon-color` | 公开 | `var(--mp-brand-6)` | 本组件 CSS<br>`color` |
+| `--mp-tag-brand-text-color` | 公开 | `var(--mp-brand-6)` | 本组件 CSS<br>`background-color`, `border`, `border-color`, `color` |
 | `--mp-tag-close-font-size` | 公开 | `var(--mp-tag-size-md-font-size)` | 本组件 CSS<br>`font-size` |
-| `--mp-tag-close-margin-left` | 公开 | `var(--mp-sys-space-3)` | 本组件 CSS<br>`margin-left`, `margin-right` |
+| `--mp-tag-close-margin-left` | 公开 | `var(--mp-sys-space-3)` | 本组件 CSS<br>`margin-inline-start` |
 | `--mp-tag-custom-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
-| `--mp-tag-cyan-bg` | 公开 | `rgb(var(--mp-cyan-1))`<br>`rgba(var(--mp-cyan-6), 0.2)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-tag-cyan-bg-hover` | 公开 | `rgb(var(--mp-cyan-2))`<br>`rgba(var(--mp-cyan-6), 0.35)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-tag-cyan-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border` |
+| `--mp-tag-cyan-bg` | 公开 | `var(--mp-cyan-1)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-cyan-bg-hover` | 公开 | `var(--mp-cyan-2)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-cyan-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--mp-tag-cyan-border-color-hover` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
-| `--mp-tag-cyan-icon-color` | 公开 | `rgb(var(--mp-cyan-6))` | 本组件 CSS<br>`color` |
-| `--mp-tag-cyan-text-color` | 公开 | `rgb(var(--mp-cyan-6))` | 本组件 CSS<br>`border-color`, `color` |
-| `--mp-tag-default-bg` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-primary) 8%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 12%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
+| `--mp-tag-cyan-icon-color` | 公开 | `var(--mp-cyan-6)` | 本组件 CSS<br>`color` |
+| `--mp-tag-cyan-text-color` | 公开 | `var(--mp-cyan-6)` | 本组件 CSS<br>`background-color`, `border`, `border-color`, `color` |
+| `--mp-tag-default-bg` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-primary) var(--mp-sys-recipe-tonal-neutral-default), transparent)` | 本组件 CSS<br>`background-color` |
 | `--mp-tag-default-bg-hover` | 公开 | `var(--mp-color-fill-3)` | 本组件 CSS<br>`background-color` |
 | `--mp-tag-default-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--mp-tag-default-border-color-hover` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--mp-tag-default-icon-color` | 公开 | `var(--mp-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
 | `--mp-tag-default-text-color` | 公开 | `var(--mp-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--mp-tag-fade-duration` | 公开 | `var(--mp-sys-motion-duration-fast)` | 本组件 CSS<br>`transition` |
-| `--mp-tag-gold-bg` | 公开 | `rgb(var(--mp-gold-1))`<br>`rgba(var(--mp-gold-6), 0.2)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-tag-gold-bg-hover` | 公开 | `rgb(var(--mp-gold-2))`<br>`rgba(var(--mp-gold-6), 0.35)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-tag-gold-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border` |
+| `--mp-tag-gold-bg` | 公开 | `var(--mp-gold-1)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-gold-bg-hover` | 公开 | `var(--mp-gold-2)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-gold-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--mp-tag-gold-border-color-hover` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
-| `--mp-tag-gold-icon-color` | 公开 | `rgb(var(--mp-gold-6))` | 本组件 CSS<br>`color` |
-| `--mp-tag-gold-text-color` | 公开 | `rgb(var(--mp-gold-6))` | 本组件 CSS<br>`border-color`, `color` |
-| `--mp-tag-gray-bg` | 公开 | `rgb(var(--mp-gray-2))`<br>`rgba(var(--mp-gray-6), 0.2)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-tag-gray-bg-hover` | 公开 | `rgb(var(--mp-gray-3))`<br>`rgba(var(--mp-gray-6), 0.35)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-tag-gray-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border` |
+| `--mp-tag-gold-icon-color` | 公开 | `var(--mp-gold-6)` | 本组件 CSS<br>`color` |
+| `--mp-tag-gold-text-color` | 公开 | `var(--mp-gold-6)` | 本组件 CSS<br>`background-color`, `border`, `border-color`, `color` |
+| `--mp-tag-gray-bg` | 公开 | `var(--mp-gray-2)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-gray-bg-hover` | 公开 | `var(--mp-gray-3)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-gray-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--mp-tag-gray-border-color-hover` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--mp-tag-gray-icon-color` | 公开 | `var(--mp-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
-| `--mp-tag-gray-text-color` | 公开 | `var(--mp-sys-color-content-secondary)` | 本组件 CSS<br>`border-color`, `color` |
-| `--mp-tag-green-bg` | 公开 | `rgb(var(--mp-green-1))`<br>`rgba(var(--mp-green-6), 0.2)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-tag-green-bg-hover` | 公开 | `rgb(var(--mp-green-2))`<br>`rgba(var(--mp-green-6), 0.35)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-tag-green-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border` |
+| `--mp-tag-gray-text-color` | 公开 | `var(--mp-sys-color-content-secondary)` | 本组件 CSS<br>`background-color`, `border`, `border-color`, `color` |
+| `--mp-tag-green-bg` | 公开 | `var(--mp-green-1)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-green-bg-hover` | 公开 | `var(--mp-green-2)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-green-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--mp-tag-green-border-color-hover` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
-| `--mp-tag-green-icon-color` | 公开 | `rgb(var(--mp-green-6))` | 本组件 CSS<br>`color` |
-| `--mp-tag-green-text-color` | 公开 | `rgb(var(--mp-green-6))` | 本组件 CSS<br>`border-color`, `color` |
-| `--mp-tag-icon-margin-right` | 公开 | `var(--mp-sys-space-3)` | 本组件 CSS<br>`margin-left`, `margin-right` |
-| `--mp-tag-lime-bg` | 公开 | `rgb(var(--mp-lime-1))`<br>`rgba(var(--mp-lime-6), 0.2)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-tag-lime-bg-hover` | 公开 | `rgb(var(--mp-lime-2))`<br>`rgba(var(--mp-lime-6), 0.35)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-tag-lime-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border` |
+| `--mp-tag-green-icon-color` | 公开 | `var(--mp-green-6)` | 本组件 CSS<br>`color` |
+| `--mp-tag-green-text-color` | 公开 | `var(--mp-green-6)` | 本组件 CSS<br>`background-color`, `border`, `border-color`, `color` |
+| `--mp-tag-icon-margin-right` | 公开 | `var(--mp-sys-space-3)` | 本组件 CSS<br>`margin-inline-end` |
+| `--mp-tag-lime-bg` | 公开 | `var(--mp-lime-1)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-lime-bg-hover` | 公开 | `var(--mp-lime-2)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-lime-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--mp-tag-lime-border-color-hover` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
-| `--mp-tag-lime-icon-color` | 公开 | `rgb(var(--mp-lime-6))` | 本组件 CSS<br>`color` |
-| `--mp-tag-lime-text-color` | 公开 | `rgb(var(--mp-lime-6))` | 本组件 CSS<br>`border-color`, `color` |
-| `--mp-tag-magenta-bg` | 公开 | `rgb(var(--mp-magenta-1))`<br>`rgba(var(--mp-magenta-6), 0.2)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-tag-magenta-bg-hover` | 公开 | `rgb(var(--mp-magenta-2))`<br>`rgba(var(--mp-magenta-6), 0.35)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-tag-magenta-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border` |
+| `--mp-tag-lime-icon-color` | 公开 | `var(--mp-lime-6)` | 本组件 CSS<br>`color` |
+| `--mp-tag-lime-text-color` | 公开 | `var(--mp-lime-6)` | 本组件 CSS<br>`background-color`, `border`, `border-color`, `color` |
+| `--mp-tag-magenta-bg` | 公开 | `var(--mp-magenta-1)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-magenta-bg-hover` | 公开 | `var(--mp-magenta-2)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-magenta-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--mp-tag-magenta-border-color-hover` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
-| `--mp-tag-magenta-icon-color` | 公开 | `rgb(var(--mp-magenta-6))` | 本组件 CSS<br>`color` |
-| `--mp-tag-magenta-text-color` | 公开 | `rgb(var(--mp-magenta-6))` | 本组件 CSS<br>`border-color`, `color` |
-| `--mp-tag-orange-bg` | 公开 | `rgb(var(--mp-orange-1))`<br>`rgba(var(--mp-orange-6), 0.2)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-tag-orange-bg-hover` | 公开 | `rgb(var(--mp-orange-2))`<br>`rgba(var(--mp-orange-6), 0.35)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-tag-orange-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border` |
+| `--mp-tag-magenta-icon-color` | 公开 | `var(--mp-magenta-6)` | 本组件 CSS<br>`color` |
+| `--mp-tag-magenta-text-color` | 公开 | `var(--mp-magenta-6)` | 本组件 CSS<br>`background-color`, `border`, `border-color`, `color` |
+| `--mp-tag-orange-bg` | 公开 | `var(--mp-orange-1)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-orange-bg-hover` | 公开 | `var(--mp-orange-2)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-orange-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--mp-tag-orange-border-color-hover` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
-| `--mp-tag-orange-icon-color` | 公开 | `rgb(var(--mp-orange-6))` | 本组件 CSS<br>`color` |
-| `--mp-tag-orange-text-color` | 公开 | `rgb(var(--mp-orange-6))` | 本组件 CSS<br>`border-color`, `color` |
-| `--mp-tag-orangered-bg` | 公开 | `rgb(var(--mp-orangered-1))`<br>`rgba(var(--mp-orangered-6), 0.2)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-tag-orangered-bg-hover` | 公开 | `rgb(var(--mp-orangered-2))`<br>`rgba(var(--mp-orangered-6), 0.35)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-tag-orangered-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border` |
+| `--mp-tag-orange-icon-color` | 公开 | `var(--mp-orange-6)` | 本组件 CSS<br>`color` |
+| `--mp-tag-orange-text-color` | 公开 | `var(--mp-orange-6)` | 本组件 CSS<br>`background-color`, `border`, `border-color`, `color` |
+| `--mp-tag-orangered-bg` | 公开 | `var(--mp-orangered-1)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-orangered-bg-hover` | 公开 | `var(--mp-orangered-2)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-orangered-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--mp-tag-orangered-border-color-hover` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
-| `--mp-tag-orangered-icon-color` | 公开 | `rgb(var(--mp-orangered-6))` | 本组件 CSS<br>`color` |
-| `--mp-tag-orangered-text-color` | 公开 | `rgb(var(--mp-orangered-6))` | 本组件 CSS<br>`border-color`, `color` |
+| `--mp-tag-orangered-icon-color` | 公开 | `var(--mp-orangered-6)` | 本组件 CSS<br>`color` |
+| `--mp-tag-orangered-text-color` | 公开 | `var(--mp-orangered-6)` | 本组件 CSS<br>`background-color`, `border`, `border-color`, `color` |
 | `--mp-tag-padding-horizontal` | 公开 | `8px` | 本组件 CSS<br>`padding` |
 | `--mp-tag-padding-vertical` | 公开 | `0` | 本组件 CSS<br>`line-height`, `padding` |
-| `--mp-tag-pinkpurple-bg` | 公开 | `rgb(var(--mp-pinkpurple-1))`<br>`rgba(var(--mp-pinkpurple-6), 0.2)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-tag-pinkpurple-bg-hover` | 公开 | `rgb(var(--mp-pinkpurple-2))`<br>`rgba(var(--mp-pinkpurple-6), 0.35)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-tag-pinkpurple-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border` |
+| `--mp-tag-pinkpurple-bg` | 公开 | `var(--mp-pinkpurple-1)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-pinkpurple-bg-hover` | 公开 | `var(--mp-pinkpurple-2)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-pinkpurple-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--mp-tag-pinkpurple-border-color-hover` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
-| `--mp-tag-pinkpurple-icon-color` | 公开 | `rgb(var(--mp-pinkpurple-6))` | 本组件 CSS<br>`color` |
-| `--mp-tag-pinkpurple-text-color` | 公开 | `rgb(var(--mp-pinkpurple-6))` | 本组件 CSS<br>`border-color`, `color` |
-| `--mp-tag-purple-bg` | 公开 | `rgb(var(--mp-purple-1))`<br>`rgba(var(--mp-purple-6), 0.2)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-tag-purple-bg-hover` | 公开 | `rgb(var(--mp-purple-2))`<br>`rgba(var(--mp-purple-6), 0.35)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-tag-purple-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border` |
+| `--mp-tag-pinkpurple-icon-color` | 公开 | `var(--mp-pinkpurple-6)` | 本组件 CSS<br>`color` |
+| `--mp-tag-pinkpurple-text-color` | 公开 | `var(--mp-pinkpurple-6)` | 本组件 CSS<br>`background-color`, `border`, `border-color`, `color` |
+| `--mp-tag-purple-bg` | 公开 | `var(--mp-purple-1)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-purple-bg-hover` | 公开 | `var(--mp-purple-2)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-purple-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--mp-tag-purple-border-color-hover` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
-| `--mp-tag-purple-icon-color` | 公开 | `rgb(var(--mp-purple-6))` | 本组件 CSS<br>`color` |
-| `--mp-tag-purple-text-color` | 公开 | `rgb(var(--mp-purple-6))` | 本组件 CSS<br>`border-color`, `color` |
-| `--mp-tag-red-bg` | 公开 | `rgb(var(--mp-red-1))`<br>`rgba(var(--mp-red-6), 0.2)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-tag-red-bg-hover` | 公开 | `rgb(var(--mp-red-2))`<br>`rgba(var(--mp-red-6), 0.35)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-tag-red-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border` |
+| `--mp-tag-purple-icon-color` | 公开 | `var(--mp-purple-6)` | 本组件 CSS<br>`color` |
+| `--mp-tag-purple-text-color` | 公开 | `var(--mp-purple-6)` | 本组件 CSS<br>`background-color`, `border`, `border-color`, `color` |
+| `--mp-tag-red-bg` | 公开 | `var(--mp-red-1)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-red-bg-hover` | 公开 | `var(--mp-red-2)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-red-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
 | `--mp-tag-red-border-color-hover` | 公开 | `transparent` | 本组件 CSS<br>`border-color` |
-| `--mp-tag-red-icon-color` | 公开 | `rgb(var(--mp-red-6))` | 本组件 CSS<br>`color` |
-| `--mp-tag-red-text-color` | 公开 | `rgb(var(--mp-red-6))` | 本组件 CSS<br>`border-color`, `color` |
+| `--mp-tag-red-icon-color` | 公开 | `var(--mp-red-6)` | 本组件 CSS<br>`color` |
+| `--mp-tag-red-text-color` | 公开 | `var(--mp-red-6)` | 本组件 CSS<br>`background-color`, `border`, `border-color`, `color` |
 | `--mp-tag-size-lg` | 公开 | `30px` | 本组件 CSS<br>`height`, `line-height` |
 | `--mp-tag-size-lg-font-size` | 公开 | `var(--mp-sys-font-size-md)` | 本组件 CSS<br>`font-size` |
 | `--mp-tag-size-md` | 公开 | `26px` | 本组件 CSS<br>`height`, `line-height` |
@@ -3131,21 +3202,23 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | `--mp-tag-size-xl-font-size` | 公开 | `var(--mp-sys-font-size-lg)` | 本组件 CSS<br>`font-size` |
 | `--mp-tag-size-xs` | 公开 | `18px` | 本组件 CSS<br>`height`, `line-height` |
 | `--mp-tag-size-xs-font-size` | 公开 | `var(--mp-sys-font-size-xs)` | 本组件 CSS<br>`font-size` |
-| `--mp-tag-status-danger-bg-color` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-danger) 18%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-tag-status-danger-text-color` | 公开 | `var(--mp-sys-color-content-danger)` | 本组件 CSS<br>`color` |
-| `--mp-tag-status-info-bg-color` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-info) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-info) 18%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-tag-status-info-text-color` | 公开 | `var(--mp-sys-color-content-info)` | 本组件 CSS<br>`color` |
-| `--mp-tag-status-primary-bg-color` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-brand) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-brand) 18%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-tag-status-primary-text-color` | 公开 | `var(--mp-sys-color-content-brand)` | 本组件 CSS<br>`color` |
-| `--mp-tag-status-secondary-bg-color` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-secondary) 7%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 8%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-tag-status-secondary-text-color` | 公开 | `var(--mp-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
-| `--mp-tag-status-success-bg-color` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-success) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-success) 18%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-tag-status-success-text-color` | 公开 | `var(--mp-sys-color-content-success)` | 本组件 CSS<br>`color` |
-| `--mp-tag-status-tertiary-bg-color` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-tertiary) 5%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 4%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-tag-status-tertiary-text-color` | 公开 | `var(--mp-sys-color-content-tertiary)` | 本组件 CSS<br>`color` |
-| `--mp-tag-status-warning-bg-color` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-warning) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-warning) 18%, transparent)` (`:root[maple-theme='dark']`) | 本组件 CSS<br>`background-color` |
-| `--mp-tag-status-warning-text-color` | 公开 | `var(--mp-sys-color-content-warning)` | 本组件 CSS<br>`color` |
+| `--mp-tag-status-danger-bg-color` | 公开 | `var(--mp-sys-color-status-danger)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-status-danger-text-color` | 公开 | `var(--mp-sys-color-content-on-danger)` | 本组件 CSS<br>`color` |
+| `--mp-tag-status-info-bg-color` | 公开 | `var(--mp-sys-color-status-info)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-status-info-text-color` | 公开 | `var(--mp-sys-color-content-on-info)` | 本组件 CSS<br>`color` |
+| `--mp-tag-status-primary-bg-color` | 公开 | `var(--mp-sys-color-action-primary)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-status-primary-text-color` | 公开 | `var(--mp-sys-color-content-on-action)` | 本组件 CSS<br>`color` |
+| `--mp-tag-status-secondary-bg-color` | 公开 | `var(--mp-sys-color-status-secondary)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-status-secondary-text-color` | 公开 | `var(--mp-sys-color-content-on-secondary)` | 本组件 CSS<br>`color` |
+| `--mp-tag-status-success-bg-color` | 公开 | `var(--mp-sys-color-status-success)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-status-success-text-color` | 公开 | `var(--mp-sys-color-content-on-success)` | 本组件 CSS<br>`color` |
+| `--mp-tag-status-tertiary-bg-color` | 公开 | `var(--mp-sys-color-status-tertiary)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-status-tertiary-text-color` | 公开 | `var(--mp-sys-color-content-on-tertiary)` | 本组件 CSS<br>`color` |
+| `--mp-tag-status-warning-bg-color` | 公开 | `var(--mp-sys-color-status-warning)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-status-warning-text-color` | 公开 | `var(--mp-sys-color-content-on-warning)` | 本组件 CSS<br>`color` |
 | `--mp-tag-text-font-weight` | 公开 | `var(--mp-sys-font-weight-medium)` | 本组件 CSS<br>`font-weight` |
+| `--mp-tag-variant-default-default-bg-color` | 公开 | `var(--mp-sys-color-status-default)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-variant-default-default-text-color` | 公开 | `var(--mp-sys-color-content-on-default)` | 本组件 CSS<br>`color` |
 | `--mp-tag-variant-outline-default-border-color` | 公开 | `var(--mp-sys-color-border-default)` | 本组件 CSS<br>`border` |
 | `--mp-tag-variant-outline-default-color` | 公开 | `var(--mp-sys-color-content-primary)` | 本组件 CSS<br>`color` |
 | `--mp-tag-variant-outline-status-danger-color` | 公开 | `var(--mp-sys-color-content-danger)` | 本组件 CSS<br>`border`, `color` |
@@ -3155,6 +3228,20 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | `--mp-tag-variant-outline-status-success-color` | 公开 | `var(--mp-sys-color-content-success)` | 本组件 CSS<br>`border`, `color` |
 | `--mp-tag-variant-outline-status-tertiary-color` | 公开 | `var(--mp-sys-color-content-tertiary)` | 本组件 CSS<br>`border`, `color` |
 | `--mp-tag-variant-outline-status-warning-color` | 公开 | `var(--mp-sys-color-content-warning)` | 本组件 CSS<br>`border`, `color` |
+| `--mp-tag-variant-tonal-status-danger-bg-color` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-danger) var(--mp-sys-recipe-tonal-mix), transparent)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-variant-tonal-status-danger-text-color` | 公开 | `var(--mp-sys-color-content-danger)` | 本组件 CSS<br>`color` |
+| `--mp-tag-variant-tonal-status-info-bg-color` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-info) var(--mp-sys-recipe-tonal-mix), transparent)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-variant-tonal-status-info-text-color` | 公开 | `var(--mp-sys-color-content-info)` | 本组件 CSS<br>`color` |
+| `--mp-tag-variant-tonal-status-primary-bg-color` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-brand) var(--mp-sys-recipe-tonal-mix), transparent)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-variant-tonal-status-primary-text-color` | 公开 | `var(--mp-sys-color-content-brand)` | 本组件 CSS<br>`color` |
+| `--mp-tag-variant-tonal-status-secondary-bg-color` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-secondary) var(--mp-sys-recipe-tonal-neutral-secondary), transparent)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-variant-tonal-status-secondary-text-color` | 公开 | `var(--mp-sys-color-content-secondary)` | 本组件 CSS<br>`color` |
+| `--mp-tag-variant-tonal-status-success-bg-color` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-success) var(--mp-sys-recipe-tonal-mix), transparent)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-variant-tonal-status-success-text-color` | 公开 | `var(--mp-sys-color-content-success)` | 本组件 CSS<br>`color` |
+| `--mp-tag-variant-tonal-status-tertiary-bg-color` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-tertiary) var(--mp-sys-recipe-tonal-neutral-tertiary), transparent)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-variant-tonal-status-tertiary-text-color` | 公开 | `var(--mp-sys-color-content-tertiary)` | 本组件 CSS<br>`color` |
+| `--mp-tag-variant-tonal-status-warning-bg-color` | 公开 | `color-mix(in srgb, var(--mp-sys-color-content-warning) var(--mp-sys-recipe-tonal-mix), transparent)` | 本组件 CSS<br>`background-color` |
+| `--mp-tag-variant-tonal-status-warning-text-color` | 公开 | `var(--mp-sys-color-content-warning)` | 本组件 CSS<br>`color` |
 
 </div>
 
@@ -3237,7 +3324,7 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | --- | --- | --- | --- |
 | `--mp-timeline-alternate-horizontal-min-height` | 公开 | `200px` | 本组件 CSS<br>`min-height` |
 | `--mp-timeline-content-text-color` | 公开 | `var(--mp-color-text-1)` | 本组件 CSS<br>`color` |
-| `--mp-timeline-dot-bg` | 公开 | `rgb(var(--mp-primary-6))` | 本组件 CSS<br>`background-color`, `border`, `color` |
+| `--mp-timeline-dot-bg` | 公开 | `var(--mp-primary-6)` | 本组件 CSS<br>`background-color`, `border`, `color` |
 | `--mp-timeline-dot-bg-hollow` | 公开 | `var(--mp-color-bg-2)` | 本组件 CSS<br>`background-color` |
 | `--mp-timeline-dot-border-radius` | 公开 | `50%` | 本组件 CSS<br>`border-radius` |
 | `--mp-timeline-dot-border-width-hollow` | 公开 | `2px` | 本组件 CSS<br>`border` |
@@ -3271,8 +3358,12 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | 变量 | 层级 | 声明值／条件 | 消费路径／CSS 属性 |
 | --- | --- | --- | --- |
 | `--mp-tooltip-animation-duration` | 公开 | `var(--mp-sys-motion-duration-standard)` | 本组件 CSS<br>`transition` |
+| `--mp-tooltip-backdrop-filter` | 公开 | `var(--mp-sys-backdrop-filter-popup)` | 本组件 CSS<br>`backdrop-filter` |
 | `--mp-tooltip-background` | 公开 | `var(--mp-sys-color-surface-tooltip)` | 本组件 CSS<br>`background-color` |
-| `--mp-tooltip-border-radius` | 公开 | `var(--mp-sys-radius-md)` | 本组件 CSS<br>`border-radius` |
+| `--mp-tooltip-border-color` | 公开 | `transparent` | 本组件 CSS<br>`border` |
+| `--mp-tooltip-border-radius` | 公开 | `var(--mp-sys-radius-sm)` | 本组件 CSS<br>`border-radius` |
+| `--mp-tooltip-border-width` | 公开 | `var(--mp-sys-popup-border-width)` | 本组件 CSS<br>`border` |
+| `--mp-tooltip-box-shadow` | 公开 | `var(--mp-sys-shadow-sm)` | 本组件 CSS<br>`box-shadow` |
 | `--mp-tooltip-font-size` | 公开 | `var(--mp-sys-font-size-md)` | 本组件 CSS<br>`font-size` |
 | `--mp-tooltip-line-height` | 公开 | `var(--mp-line-height)` | 本组件 CSS<br>`line-height` |
 | `--mp-tooltip-max-width` | 公开 | `350px` | 本组件 CSS<br>`max-width` |
@@ -3283,15 +3374,15 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | `--mp-tooltip-size-xs-padding-horizontal` | 公开 | `var(--mp-sys-space-4)` | 本组件 CSS<br>`padding` |
 | `--mp-tooltip-size-xs-padding-vertical` | 公开 | `var(--mp-sys-space-2)` | 本组件 CSS<br>`padding` |
 | `--mp-tooltip-status-danger-background` | 公开 | `var(--mp-sys-color-status-danger)` | 本组件 CSS<br>`background-color` |
-| `--mp-tooltip-status-danger-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--mp-tooltip-status-danger-text-color` | 公开 | `var(--mp-sys-color-content-on-danger)` | 本组件 CSS<br>`color` |
 | `--mp-tooltip-status-info-background` | 公开 | `var(--mp-sys-color-status-info)` | 本组件 CSS<br>`background-color` |
-| `--mp-tooltip-status-info-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--mp-tooltip-status-info-text-color` | 公开 | `var(--mp-sys-color-content-on-info)` | 本组件 CSS<br>`color` |
 | `--mp-tooltip-status-primary-background` | 公开 | `var(--mp-sys-color-action-primary)` | 本组件 CSS<br>`background-color` |
-| `--mp-tooltip-status-primary-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--mp-tooltip-status-primary-text-color` | 公开 | `var(--mp-sys-color-content-on-action)` | 本组件 CSS<br>`color` |
 | `--mp-tooltip-status-success-background` | 公开 | `var(--mp-sys-color-status-success)` | 本组件 CSS<br>`background-color` |
-| `--mp-tooltip-status-success-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--mp-tooltip-status-success-text-color` | 公开 | `var(--mp-sys-color-content-on-success)` | 本组件 CSS<br>`color` |
 | `--mp-tooltip-status-warning-background` | 公开 | `var(--mp-sys-color-status-warning)` | 本组件 CSS<br>`background-color` |
-| `--mp-tooltip-status-warning-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
+| `--mp-tooltip-status-warning-text-color` | 公开 | `var(--mp-sys-color-content-on-warning)` | 本组件 CSS<br>`color` |
 | `--mp-tooltip-text-color` | 公开 | `var(--mp-sys-color-content-on-dark)` | 本组件 CSS<br>`color` |
 
 </div>
@@ -3306,7 +3397,7 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 | --- | --- | --- | --- |
 | `--mp-trigger-arrow-background` | 公开 | `var(--mp-sys-color-surface-overlay)` | 本组件 CSS<br>`background-color` |
 | `--mp-trigger-arrow-radius` | 公开 | `var(--mp-sys-radius-sm)` | 本组件 CSS<br>`border-radius` |
-| `--mp-trigger-arrow-size` | 公开 | `var(--mp-sys-space-4)` | 本组件 CSS<br>`height`, `width` |
+| `--mp-trigger-arrow-size` | 公开 | `var(--mp-sys-space-4)` | 本组件 CSS<br>`border-radius`, `height`, `width` |
 | `--mp-trigger-transition-duration` | 公开 | `var(--mp-sys-motion-duration-fast)` | 本组件 CSS<br>`transition` |
 | `--mp-trigger-transition-easing` | 公开 | `var(--mp-sys-motion-easing-standard)` | 本组件 CSS<br>`transition` |
 
@@ -3364,10 +3455,15 @@ expand-duration／fade-duration 消费到 transform／opacity 过渡；运行时
 
 | 变量 | 层级 | 声明值／条件 | 消费路径／CSS 属性 |
 | --- | --- | --- | --- |
+| `--mp-verification-code-cell-background` | 公开 | `var(--mp-field-variant-outline-background)` | 跨组件 CSS<br>`background` |
+| `--mp-verification-code-cell-border-color` | 公开 | `var(--mp-field-variant-outline-border-color)` | 跨组件 CSS<br>`border`, `border-color` |
+| `--mp-verification-code-cell-border-radius` | 公开 | `var(--mp-field-border-radius)` | 跨组件 CSS<br>`border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius` |
+| `--mp-verification-code-cell-border-width` | 公开 | `var(--mp-field-border-width)` | 本组件 CSS<br>`border`, `border-bottom`, `margin-inline-start`, `margin-left`, `min-height`, `padding-inline-start` |
 | `--mp-verification-code-cell-height` | 公开 | `initial` | 本组件 CSS<br>`height` |
 | `--mp-verification-code-cell-max-width` | 公开 | `initial` | 本组件 CSS<br>`flex` |
 | `--mp-verification-code-gutter` | 公开 | `var(--mp-sys-space-2)` | 本组件 CSS<br>`gap` |
 | `--mp-verification-code-input-font-size` | 公开 | `initial` | 本组件 CSS<br>`font-size` |
+| `--mp-verification-code-input-text-color` | 公开 | `var(--mp-field-control-text-color)` | 跨组件 CSS<br>`color` |
 
 </div>
 

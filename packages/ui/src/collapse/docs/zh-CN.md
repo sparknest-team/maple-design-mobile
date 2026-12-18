@@ -230,9 +230,10 @@ import type { CollapseInstance, CollapseToggleAllOptions, ExpandIconPosition } f
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--mp-collapse-border-color` | `var(--mp-sys-color-border-default)` | `border` |
-| `--mp-collapse-border-radius` | `4px` | `border-radius` |
-| `--mp-collapse-border-width` | `1px` | `border` |
+| `--mp-collapse-border-color` | `var(--mp-sys-surface-card-border-color)` | `border` |
+| `--mp-collapse-border-radius` | `var(--mp-sys-surface-card-radius)` | `border-bottom-left-radius`, `border-bottom-right-radius`, `border-radius`, `border-top-left-radius`, `border-top-right-radius` |
+| `--mp-collapse-border-width` | `var(--mp-sys-surface-card-border-width)` | `border`, `margin-top` |
+| `--mp-collapse-box-shadow` | `var(--mp-sys-surface-card-shadow)` | `box-shadow` |
 | `--mp-collapse-content-bg` | `var(--mp-sys-color-surface-muted)` | `background-color` |
 | `--mp-collapse-content-font-size` | `var(--mp-font-size-md)` | `font-size` |
 | `--mp-collapse-content-padding-vertical` | `10px` | `padding` |
@@ -245,9 +246,9 @@ import type { CollapseInstance, CollapseToggleAllOptions, ExpandIconPosition } f
 | `--mp-collapse-expand-icon-size` | `16px` | `font-size` |
 | `--mp-collapse-expand-icon-spacing-text` | `8px` | `gap` |
 | `--mp-collapse-expand-icon-transform` | `rotate(0deg)` | `transform` |
-| `--mp-collapse-focus-color` | `currentColor` | `outline` |
-| `--mp-collapse-focus-offset` | `-2px` | `outline-offset` |
-| `--mp-collapse-focus-width` | `2px` | `outline` |
+| `--mp-collapse-focus-color` | `currentColor` | 组件样式 |
+| `--mp-collapse-focus-offset` | `-2px` | 组件样式 |
+| `--mp-collapse-focus-width` | `2px` | 组件样式 |
 | `--mp-collapse-item-border-color` | `var(--mp-sys-color-border-default)` | `border-bottom` |
 | `--mp-collapse-item-border-width` | `1px` | `border-bottom` |
 | `--mp-collapse-item-margin-top` | `16px` | `margin-top` |
@@ -271,7 +272,7 @@ import type { CollapseInstance, CollapseToggleAllOptions, ExpandIconPosition } f
 
 ```css
 .component-theme {
-  --mp-collapse-border-color: var(--mp-sys-color-border-default);
+  --mp-collapse-border-color: var(--mp-sys-surface-card-border-color);
 }
 ```
 

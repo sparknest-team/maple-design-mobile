@@ -464,17 +464,17 @@ import {
 | --- | --- | --- |
 | `--mp-table-body-bg` | `var(--mp-color-bg-2)` | `background-color` |
 | `--mp-table-body-cell-bg` | `var(--mp-color-bg-2)` | `background-color` |
-| `--mp-table-body-cell-text-color` | `rgb(var(--mp-gray-10))` | `color` |
+| `--mp-table-body-cell-text-color` | `var(--mp-gray-10)` | `color` |
 | `--mp-table-body-min-height` | `40px` | `min-height` |
 | `--mp-table-body-row-active-bg` | `var(--mp-color-fill-1)` | `background-color` |
-| `--mp-table-body-row-active-dark-bg` | `rgb(var(--mp-gray-2))` | `background-color` |
+| `--mp-table-body-row-active-dark-bg` | `var(--mp-gray-2)` | `background-color` |
 | `--mp-table-body-row-hover-bg` | `var(--mp-color-fill-1)` | `background-color` |
 | `--mp-table-body-sorted-cell-bg` | `var(--mp-color-fill-1)` | `background-color` |
 | `--mp-table-body-stripe-row-bg` | `var(--mp-color-fill-1)` | `background-color` |
-| `--mp-table-border-color` | `rgb(var(--mp-gray-3))` | `border`, `border-bottom`, `border-left`, `border-right`, `border-top`, `box-shadow` |
-| `--mp-table-border-radius` | `var(--mp-sys-radius-md)` | `border-radius`, `border-top-left-radius`, `border-top-right-radius` |
-| `--mp-table-border-style` | `solid` | `border`, `border-bottom`, `border-left`, `border-right`, `border-top` |
-| `--mp-table-border-width` | `1px` | `border`, `border-bottom`, `border-left`, `border-right`, `border-top`, `bottom`, `box-shadow`, `margin` |
+| `--mp-table-border-color` | `var(--mp-sys-color-border-default)` | `border`, `border-bottom`, `border-inline-end`, `border-inline-start`, `border-top`, `box-shadow` |
+| `--mp-table-border-radius` | `var(--mp-sys-surface-card-radius)` | `border-radius`, `border-top-left-radius`, `border-top-right-radius` |
+| `--mp-table-border-style` | `solid` | `border`, `border-bottom`, `border-inline-end`, `border-inline-start`, `border-top` |
+| `--mp-table-border-width` | `var(--mp-sys-surface-card-border-width)` | `border`, `border-bottom`, `border-inline-end`, `border-inline-start`, `border-top`, `bottom`, `box-shadow`, `margin` |
 | `--mp-table-column-handle-right` | `-4px` | `inset-inline-end` |
 | `--mp-table-column-handle-width` | `8px` | `width` |
 | `--mp-table-column-insert-empty-font-size` | `14px` | `font-size` |
@@ -498,12 +498,12 @@ import {
 | `--mp-table-expand-button-size` | `14px` | `height`, `line-height`, `width` |
 | `--mp-table-expand-content-bg` | `var(--mp-color-fill-1)` | `background-color` |
 | `--mp-table-expand-content-hover-bg` | `var(--mp-color-fill-1)` | `background-color` |
-| `--mp-table-expand-icon-bg` | `rgb(var(--mp-gray-3))` | `background-color` |
+| `--mp-table-expand-icon-bg` | `var(--mp-gray-3)` | `background-color` |
 | `--mp-table-expand-icon-border-color` | `transparent` | `border` |
 | `--mp-table-expand-icon-border-width` | `1px` | `border` |
 | `--mp-table-expand-icon-col-width` | `40px` | `max-width`, `min-width`, `width` |
 | `--mp-table-expand-icon-color` | `var(--mp-color-text-2)` | `color` |
-| `--mp-table-expand-icon-hover-bg` | `rgb(var(--mp-gray-4))` | `background-color` |
+| `--mp-table-expand-icon-hover-bg` | `var(--mp-gray-4)` | `background-color` |
 | `--mp-table-expand-icon-hover-border-color` | `transparent` | `border-color` |
 | `--mp-table-expand-icon-hover-color` | `var(--mp-color-text-1)` | `color` |
 | `--mp-table-expand-loading-icon-color` | `var(--mp-sys-color-content-brand)` | `color` |
@@ -515,21 +515,21 @@ import {
 | `--mp-table-header-cell-action-color` | `var(--mp-color-text-3)` | `color` |
 | `--mp-table-header-cell-action-hover-color` | `var(--mp-color-text-1)` | `color` |
 | `--mp-table-header-cell-action-margin-left` | `2px` | `margin-inline-start` |
-| `--mp-table-header-cell-bg` | `rgb(var(--mp-gray-2))` | `background-color` |
-| `--mp-table-header-cell-text-color` | `rgb(var(--mp-gray-10))` | `color` |
+| `--mp-table-header-cell-bg` | `var(--mp-gray-2)` | `background-color` |
+| `--mp-table-header-cell-text-color` | `var(--mp-gray-10)` | `color` |
 | `--mp-table-header-filters-icon-active-color` | `var(--mp-sys-color-action-primary)` | `color` |
 | `--mp-table-header-filters-icon-color` | `var(--mp-color-text-2)` | `color` |
-| `--mp-table-header-filters-icon-hover-bg` | `rgb(var(--mp-gray-4))` | `background-color` |
-| `--mp-table-header-sorted-cell-bg` | `rgb(var(--mp-gray-3))` | `background-color` |
-| `--mp-table-header-sorted-cell-hover-bg` | `rgba(var(--mp-gray-4), 0.5)` | `background-color` |
+| `--mp-table-header-filters-icon-hover-bg` | `var(--mp-gray-4)` | `background-color` |
+| `--mp-table-header-sorted-cell-bg` | `var(--mp-gray-3)` | `background-color` |
+| `--mp-table-header-sorted-cell-hover-bg` | `color-mix(in srgb, var(--mp-gray-4) 50%, transparent)` | `background-color` |
 | `--mp-table-header-sorter-icon-active-color` | `var(--mp-sys-color-action-primary)` | `color` |
-| `--mp-table-header-sorter-icon-color` | `rgb(var(--mp-gray-5))` | `color` |
+| `--mp-table-header-sorter-icon-color` | `var(--mp-gray-5)` | `color` |
 | `--mp-table-header-sorter-icon-down-top` | `-3px` | `top` |
 | `--mp-table-header-sorter-icon-font-size` | `12px` | `font-size` |
 | `--mp-table-header-sorter-icon-height` | `8px` | `height`, `line-height` |
 | `--mp-table-header-sorter-icon-left` | `1px` | `left` |
 | `--mp-table-header-sorter-icon-margin-left` | `var(--mp-sys-space-4)` | `margin-inline-start` |
-| `--mp-table-header-sorter-icon-next-color` | `rgb(var(--mp-gray-6))` | `color` |
+| `--mp-table-header-sorter-icon-next-color` | `var(--mp-gray-6)` | `color` |
 | `--mp-table-header-sorter-icon-up-top` | `-2px` | `top` |
 | `--mp-table-header-sorter-icon-width` | `14px` | `width` |
 | `--mp-table-header-text-font-weight` | `var(--mp-sys-font-weight-medium)` | `font-weight` |
@@ -537,7 +537,7 @@ import {
 | `--mp-table-pagination-margin` | `var(--mp-sys-space-5)` | `margin-bottom`, `margin-top` |
 | `--mp-table-pagination-sticky-bg` | `var(--mp-color-bg-1)` | `background`, `background-color` |
 | `--mp-table-pagination-sticky-padding` | `12px 0` | `padding` |
-| `--mp-table-resizing-border-color` | `var(--mp-sys-color-action-primary)` | `border-right-color` |
+| `--mp-table-resizing-border-color` | `var(--mp-sys-color-action-primary)` | `border-inline-end-color` |
 | `--mp-table-selection-col-width` | `40px` | `max-width`, `min-width`, `width` |
 | `--mp-table-shadow-left` | `inset 6px 0 8px -3px rgba(0, 0, 0, 0.15)` | `box-shadow` |
 | `--mp-table-shadow-right` | `inset -6px 0 8px -3px rgba(0, 0, 0, 0.15)` | `box-shadow` |
@@ -568,7 +568,7 @@ import {
 | `--mp-table-size-xs-padding-vertical` | `2px` | `margin`, `padding` |
 | `--mp-table-sticky-scrollbar-height` | `16px` | `height` |
 | `--mp-table-sticky-scrollbar-opacity` | `0.8` | `opacity` |
-| `--mp-table-tfoot-bg` | `rgb(var(--mp-gray-2))` | `background-color` |
+| `--mp-table-tfoot-bg` | `var(--mp-gray-2)` | `background-color` |
 | `--mp-table-th-actions-margin-left` | `8px` | `margin-inline-start` |
 | `--mp-table-transition-duration` | `var(--mp-sys-motion-duration-fast)` | `transition` |
 | `--mp-table-transition-timing-function` | `linear` | `transition` |
@@ -579,7 +579,7 @@ import {
 
 ```css
 .component-theme {
-  --mp-table-body-cell-text-color: rgb(var(--mp-gray-10));
+  --mp-table-body-cell-text-color: var(--mp-gray-10);
 }
 ```
 

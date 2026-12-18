@@ -127,6 +127,7 @@ const cls = computed(() => {
     [props.status && !isBuiltInColor.value && !isCustomColor.value, n(`--status-${props.status}`)],
     [props.loading, n('--loading')],
     [!computedShow.value, n('--hide')],
+    [isBuiltInColor.value, n(`--color-${props.color}`)],
     [isBuiltInColor.value, n(`--${props.color}`)],
     [props.checkable, n('--checkable')],
     [computedChecked.value, n('--checked')],

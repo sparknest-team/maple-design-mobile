@@ -5,6 +5,12 @@
   --mp-switch-local-width: var(--mp-switch-width);
   --mp-switch-local-height: var(--mp-switch-height);
   --mp-switch-local-handle: var(--mp-switch-handle-size);
+  --mp-internal-switch-active-color: var(--mp-switch-track-active-background);
+  --mp-internal-switch-solid-handle-bg: var(--mp-switch-handle-background);
+  --mp-internal-switch-solid-handle-fg: var(--mp-switch-handle-color);
+  --mp-internal-switch-solid-text-color: var(--mp-switch-checked-text-color);
+  --mp-internal-switch-accent-handle-fg: var(--mp-switch-handle-background);
+  --mp-internal-switch-accent-text-color: var(--mp-sys-color-content-brand);
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -49,7 +55,7 @@
     pointer-events: none;
   }
   &--checked &__track {
-    background: var(--mp-switch-current-track, var(--mp-switch-track-active-background));
+    background: var(--mp-switch-current-track, var(--mp-internal-switch-active-color));
   }
   &__handle {
     position: absolute;
@@ -71,6 +77,8 @@
   }
   &--checked &__handle {
     inset-inline-start: calc(100% - (var(--mp-switch-local-handle) + var(--mp-switch-gap)) * var(--mp-switch-scale));
+    background: var(--mp-internal-switch-solid-handle-bg);
+    color: var(--mp-internal-switch-solid-handle-fg);
   }
   &__text {
     position: relative;
@@ -80,22 +88,18 @@
       calc(2 * var(--mp-switch-gap) * var(--mp-switch-scale));
   }
   &--checked &__text {
-    color: var(--mp-switch-checked-text-color);
+    color: var(--mp-internal-switch-solid-text-color);
     padding-inline: calc(2 * var(--mp-switch-gap) * var(--mp-switch-scale))
       calc((var(--mp-switch-local-handle) + 2 * var(--mp-switch-gap)) * var(--mp-switch-scale));
   }
   .status(@status) {
-    &--status-@{status}.mp-switch--checked {
-      .mp-switch__track {
-        background: var(--mp-switch-current-track, var(~'--mp-switch-status-@{status}-color'));
-      }
-      .mp-switch__handle {
-        background: var(~'--mp-switch-status-@{status}-handle-background');
-        color: var(~'--mp-switch-status-@{status}-handle-color');
-      }
-      .mp-switch__text {
-        color: var(~'--mp-switch-status-@{status}-text-color');
-      }
+    &--status-@{status} {
+      --mp-internal-switch-active-color: var(~'--mp-switch-status-@{status}-color');
+      --mp-internal-switch-solid-handle-bg: var(~'--mp-switch-status-@{status}-handle-background');
+      --mp-internal-switch-solid-handle-fg: var(~'--mp-switch-status-@{status}-handle-color');
+      --mp-internal-switch-solid-text-color: var(~'--mp-switch-status-@{status}-text-color');
+      --mp-internal-switch-accent-handle-fg: var(~'--mp-switch-status-@{status}-text-color');
+      --mp-internal-switch-accent-text-color: var(~'--mp-switch-status-@{status}-color');
     }
   }
   .status(default);
@@ -149,15 +153,15 @@
     .mp-switch__track {
       background: var(
         --mp-switch-current-track,
-        color-mix(in srgb, var(--mp-switch-track-active-background) 18%, transparent)
+        color-mix(in srgb, var(--mp-internal-switch-active-color) 18%, transparent)
       );
     }
     .mp-switch__handle {
-      background: var(--mp-switch-track-active-background);
-      color: var(--mp-switch-handle-background);
+      background: var(--mp-internal-switch-active-color);
+      color: var(--mp-internal-switch-accent-handle-fg);
     }
     .mp-switch__text {
-      color: var(--mp-sys-color-content-brand);
+      color: var(--mp-internal-switch-accent-text-color);
     }
   }
   &--variant-outline &__track {
@@ -176,54 +180,16 @@
   &--variant-outline.mp-switch--checked {
     .mp-switch__track {
       background: transparent;
-      border-color: var(--mp-switch-current-track, var(--mp-switch-track-active-background));
+      border-color: var(--mp-switch-current-track, var(--mp-internal-switch-active-color));
     }
     .mp-switch__handle {
-      background: var(--mp-switch-track-active-background);
-      color: var(--mp-switch-handle-background);
+      background: var(--mp-internal-switch-active-color);
+      color: var(--mp-internal-switch-accent-handle-fg);
     }
     .mp-switch__text {
-      color: var(--mp-sys-color-content-brand);
+      color: var(--mp-internal-switch-accent-text-color);
     }
   }
-  .variant-status(@status) {
-    &--variant-tonal&--status-@{status}.mp-switch--checked {
-      .mp-switch__track {
-        background: var(
-          --mp-switch-current-track,
-          color-mix(in srgb, var(~'--mp-switch-status-@{status}-color') 18%, transparent)
-        );
-      }
-      .mp-switch__handle {
-        background: var(~'--mp-switch-status-@{status}-color');
-        color: var(~'--mp-switch-status-@{status}-text-color');
-      }
-      .mp-switch__text {
-        color: var(~'--mp-switch-status-@{status}-color');
-      }
-    }
-    &--variant-outline&--status-@{status}.mp-switch--checked {
-      .mp-switch__track {
-        background: transparent;
-        border-color: var(--mp-switch-current-track, var(~'--mp-switch-status-@{status}-color'));
-      }
-      .mp-switch__handle {
-        background: var(~'--mp-switch-status-@{status}-color');
-        color: var(~'--mp-switch-status-@{status}-text-color');
-      }
-      .mp-switch__text {
-        color: var(~'--mp-switch-status-@{status}-color');
-      }
-    }
-  }
-  .variant-status(default);
-  .variant-status(primary);
-  .variant-status(secondary);
-  .variant-status(tertiary);
-  .variant-status(info);
-  .variant-status(success);
-  .variant-status(warning);
-  .variant-status(danger);
   &--status-danger:not(.mp-switch--disabled):not(.mp-switch--loading) &__handle {
     background: var(--mp-switch-handle-background);
     color: var(--mp-switch-handle-color);

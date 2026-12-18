@@ -1,5 +1,7 @@
 <template>
-  <span v-if="icon" :class="classes(n(), n(`--${status}`))" aria-hidden="true"><component :is="icon" /></span>
+  <span v-if="icon" :class="classes(n(), n(`--status-${status}`), n(`--${status}`))" aria-hidden="true"
+    ><component :is="icon"
+  /></span>
 </template>
 <script setup lang="ts">
 import { computed } from 'vue'

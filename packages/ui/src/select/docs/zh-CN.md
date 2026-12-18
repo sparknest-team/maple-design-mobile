@@ -488,10 +488,12 @@ SelectEditMode 在根入口和 select 子入口一致导出，值沿用各端 ed
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
+| `--mp-select-popup-backdrop-filter` | `var(--mp-sys-backdrop-filter-popup)` | `backdrop-filter` |
 | `--mp-select-popup-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
-| `--mp-select-popup-border-color` | `var(--mp-sys-color-border-subtle)` | `border`, `border-bottom`, `border-top` |
-| `--mp-select-popup-border-radius` | `var(--mp-sys-radius-lg)` | `border-radius` |
-| `--mp-select-popup-box-shadow` | `0 8px 24px rgba(0, 0, 0, 0.08)` | `box-shadow` |
+| `--mp-select-popup-border-color` | `var(--mp-sys-popup-border-color)` | `border`, `border-bottom`, `border-top` |
+| `--mp-select-popup-border-radius` | `var(--mp-sys-popup-radius)` | `border-radius` |
+| `--mp-select-popup-border-width` | `var(--mp-sys-popup-border-width)` | `border` |
+| `--mp-select-popup-box-shadow` | `var(--mp-sys-popup-shadow)` | `box-shadow` |
 | `--mp-select-popup-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |
 | `--mp-select-popup-group-title-font-size` | `var(--mp-sys-font-size-xs)` | `font-size` |
 | `--mp-select-popup-group-title-height` | `20px` | `line-height` |
@@ -502,11 +504,11 @@ SelectEditMode 在根入口和 select 子入口一致导出，值沿用各端 ed
 | `--mp-select-popup-max-height` | `200px` | `max-height` |
 | `--mp-select-popup-option-bg` | `transparent` | `background-color` |
 | `--mp-select-popup-option-bg-disabled` | `transparent` | `background-color` |
-| `--mp-select-popup-option-bg-hover` | `var(--mp-sys-color-state-hover)` | `background`, `background-color` |
-| `--mp-select-popup-option-bg-selected` | `transparent` | `background`, `background-color` |
-| `--mp-select-popup-option-bg-selected-hover` | `var(--mp-select-popup-option-bg-hover)` | `background`, `background-color` |
-| `--mp-select-popup-option-border-radius` | `0` | `border-radius` |
-| `--mp-select-popup-option-check-color` | `var(--mp-sys-color-action-primary)` | `color` |
+| `--mp-select-popup-option-bg-hover` | `var(--mp-sys-option-background-hover)` | `background-color` |
+| `--mp-select-popup-option-bg-selected` | `var(--mp-sys-option-background-selected)` | `background`, `background-color` |
+| `--mp-select-popup-option-bg-selected-hover` | `var(--mp-sys-option-background-selected)` | `background`, `background-color` |
+| `--mp-select-popup-option-border-radius` | `var(--mp-sys-option-radius)` | `border-radius` |
+| `--mp-select-popup-option-check-color` | `var(--mp-sys-color-content-accent)` | `color` |
 | `--mp-select-popup-option-check-gap` | `var(--mp-sys-space-4)` | `margin-inline-start` |
 | `--mp-select-popup-option-check-size` | `var(--mp-sys-font-size-md)` | `height`, `width` |
 | `--mp-select-popup-option-font-weight-selected` | `var(--mp-sys-font-weight-medium)` | `font-weight` |
@@ -527,7 +529,7 @@ SelectEditMode 在根入口和 select 子入口一致导出，值沿用各端 ed
 
 ```css
 .component-theme {
-  --mp-select-popup-border-color: var(--mp-sys-color-border-subtle);
+  --mp-select-popup-border-color: var(--mp-sys-popup-border-color);
 }
 ```
 

@@ -218,7 +218,10 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-card-animation-duration` | `var(--mp-sys-motion-duration-slow)` | `transition` |
 | `--mp-card-animation-easing` | `var(--mp-sys-motion-easing-standard)` | `transition-timing-function` |
 | `--mp-card-background` | `var(--mp-sys-color-surface-default)` | `background` |
-| `--mp-card-border-radius` | `4px` | `border-radius` |
+| `--mp-card-border-color` | `var(--mp-sys-surface-card-border-color)` | `border` |
+| `--mp-card-border-radius` | `var(--mp-sys-surface-card-radius)` | `border-radius` |
+| `--mp-card-border-width` | `var(--mp-sys-surface-card-border-width)` | `border` |
+| `--mp-card-box-shadow` | `var(--mp-sys-surface-card-shadow)` | `box-shadow` |
 | `--mp-card-close-button-background` | `#212121` | `background-color` |
 | `--mp-card-close-button-border-radius` | `50%` | `border-radius` |
 | `--mp-card-close-button-icon-size` | `24px` | `font-size` |
@@ -242,11 +245,11 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-card-footer-padding` | `0 16px` | `padding` |
 | `--mp-card-footer-right` | `13px` | `inset-inline-end`, `inset-inline-start` |
 | `--mp-card-heading-size-step` | `1px` | `font-size` |
-| `--mp-card-hover-shadow` | `0 2px 1px -1px var(--mp-shadow-key-umbra-opacity), 0 1px 1px 0 var(--mp-shadow-key-penumbra-opacity), 0 1px 3px 0 var(--mp-shadow-key-ambient-opacity)` | `box-shadow` |
+| `--mp-card-hover-shadow` | `var(--mp-sys-shadow-sm)` | `box-shadow` |
 | `--mp-card-image-height` | `200px` | `height` |
 | `--mp-card-image-width` | `100%` | `width` |
 | `--mp-card-line-height` | `22px` | `line-height` |
-| `--mp-card-outline-color` | `var(--mp-sys-color-border-default)` | `border` |
+| `--mp-card-outline-color` | `var(--mp-card-border-color)` | `border` |
 | `--mp-card-padding` | `0 0 15px 0` | `padding` |
 | `--mp-card-row-height` | `140px` | `min-height` |
 | `--mp-card-row-image-width` | `140px` | `width` |

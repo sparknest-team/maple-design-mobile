@@ -101,19 +101,20 @@ import { Section, type SectionProps, type SectionInstance } from '@maple-design/
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--mp-section-accent-color` | `var(--mp-sys-color-action-primary)` | `background`, `border`, `border-inline-start` |
+| `--mp-section-accent-color` | `var(--mp-sys-color-action-primary)` | `background`, `background-color`, `border`, `border-inline-start` |
 | `--mp-section-after-gap` | `24px` | `margin-block`, `padding-block-start` |
 | `--mp-section-before-gap` | `32px` | `padding-block-start` |
 | `--mp-section-card-background` | `var(--mp-sys-color-surface-default)` | `background-color` |
+| `--mp-section-card-box-shadow` | `var(--mp-sys-surface-card-shadow)` | `box-shadow` |
 | `--mp-section-card-padding` | `16px` | `padding` |
-| `--mp-section-card-radius` | `6px` | `border-radius` |
+| `--mp-section-card-radius` | `var(--mp-sys-surface-card-radius)` | `border-radius` |
 | `--mp-section-content-size` | `14px` | `font-size` |
 | `--mp-section-description-color` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-section-description-gap` | `4px` | `margin-block-start` |
 | `--mp-section-description-line-height` | `20px` | `line-height` |
 | `--mp-section-description-size` | `13px` | `font-size` |
 | `--mp-section-divider-color` | `var(--mp-sys-color-border-default)` | `border-block-start` |
-| `--mp-section-divider-width` | `1px` | `border`, `border-block-start`, `border-radius` |
+| `--mp-section-divider-width` | `var(--mp-sys-surface-card-border-width)` | `border`, `border-block-start`, `border-radius` |
 | `--mp-section-header-gap` | `16px` | `margin-block-start` |
 | `--mp-section-heading-gap` | `16px` | `margin-inline-start` |
 | `--mp-section-heading-size-step` | `1px` | `font-size`, `line-height` |

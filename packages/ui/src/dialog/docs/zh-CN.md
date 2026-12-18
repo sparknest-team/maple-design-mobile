@@ -417,10 +417,12 @@ import { Dialog, type DialogProps, type DialogInstance } from '@maple-design/ui-
 | `--mp-dialog-actions-padding` | `0 12px 12px` | `padding` |
 | `--mp-dialog-animation-duration` | `var(--mp-sys-motion-duration-slow)` | `transition` |
 | `--mp-dialog-animation-easing` | `var(--mp-sys-motion-easing-standard)` | `transition` |
+| `--mp-dialog-backdrop-filter` | `var(--mp-sys-backdrop-filter-popup)` | `backdrop-filter` |
 | `--mp-dialog-background` | `var(--mp-sys-color-surface-raised)` | `background` |
-| `--mp-dialog-border-color` | `transparent` | `border` |
-| `--mp-dialog-border-radius` | `3px` | `border-radius` |
-| `--mp-dialog-border-width` | `0` | `border` |
+| `--mp-dialog-border-color` | `var(--mp-sys-popup-border-color)` | `border` |
+| `--mp-dialog-border-radius` | `var(--mp-sys-popup-radius)` | `border-radius` |
+| `--mp-dialog-border-width` | `var(--mp-sys-popup-border-width)` | `border` |
+| `--mp-dialog-box-shadow` | `var(--mp-sys-shadow-lg)` | `box-shadow` |
 | `--mp-dialog-close-button-color` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-dialog-close-button-font-size` | `20px` | `font-size` |
 | `--mp-dialog-close-button-inset-inline-end` | `0` | `margin-inline-end` |
@@ -434,10 +436,10 @@ import { Dialog, type DialogProps, type DialogInstance } from '@maple-design/ui-
 | `--mp-dialog-fullscreen-height` | `100vh`<br>`100dvh` | `height` |
 | `--mp-dialog-fullscreen-width` | `100vw` | `width` |
 | `--mp-dialog-margin-top` | `0` | `margin-top` |
-| `--mp-dialog-max-height` | `90vh`<br>`90dvh` | `max-height` |
+| `--mp-dialog-max-height` | `90vh`<br>`80dvh` | `max-height` |
 | `--mp-dialog-overlay-background` | `var(--mp-sys-color-scrim)` | `background-color` |
 | `--mp-dialog-simple-actions-gap` | `0` | `margin-top` |
-| `--mp-dialog-simple-border-radius` | `var(--mp-sys-radius-lg)` | `border-radius` |
+| `--mp-dialog-simple-border-radius` | `var(--mp-sys-popup-radius)` | `border-radius` |
 | `--mp-dialog-simple-content-gap` | `0` | `margin-top` |
 | `--mp-dialog-simple-padding` | `20px` | `padding` |
 | `--mp-dialog-simple-width` | `280px` | `width` |

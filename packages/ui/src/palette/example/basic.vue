@@ -20,7 +20,7 @@ const steps = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
           v-for="step in steps"
           :key="`${hue.name}-${step}`"
           class="swatch"
-          :style="{ background: `rgb(var(--mp-${hue.name}-${step}))` }"
+          :style="{ background: `var(--mp-${hue.name}-${step})` }"
           :title="`--mp-${hue.name}-${step}`"
         >
           {{ step }}

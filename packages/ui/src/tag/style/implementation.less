@@ -41,13 +41,6 @@
     border-color: var(~'--mp-tag-default-border-color');
   }
 
-  &--status-default&--checkable&--checked:not(.mp-tag--loading):not(.mp-tag--variant-outline):not(
-      .mp-tag--variant-text
-    ):hover {
-    background-color: var(~'--mp-tag-default-bg-hover');
-    border-color: var(~'--mp-tag-default-border-color-hover');
-  }
-
   // Size
   &--size-xs {
     height: var(~'--mp-tag-size-xs');
@@ -100,59 +93,6 @@
     text-overflow: ellipsis;
   }
 
-  each(@colors, {
-    &&--checked&--variant-tonal&--@{value} {
-      color: var(~'--mp-tag-@{value}-text-color');
-      background-color: var(~'--mp-tag-@{value}-bg');
-      border: var(~'--mp-tag-border-width') var(~'--mp-tag-border-type') var(~'--mp-tag-@{value}-border-color');
-    }
-
-    &&--checkable&--checked&--variant-tonal&--@{value}:not(.mp-tag--loading):hover {
-      background-color: var(~'--mp-tag-@{value}-bg-hover');
-      border-color: var(~'--mp-tag-@{value}-border-color-hover');
-    }
-
-    &&--checked&--variant-default&--@{value} {
-      color: var(--mp-sys-color-content-on-dark);
-      background-color: var(~'--mp-tag-@{value}-text-color');
-      border-color: transparent;
-    }
-
-    &&--checked&--variant-standard&--@{value} {
-      color: var(~'--mp-tag-@{value}-text-color');
-      background-color: var(~'--mp-tag-@{value}-bg');
-      border-color: color-mix(in srgb, var(~'--mp-tag-@{value}-text-color') 35%, transparent);
-    }
-
-    &&--checked&--variant-outline&--@{value} {
-      color: var(~'--mp-tag-@{value}-text-color');
-      background-color: transparent;
-      border-color: var(~'--mp-tag-@{value}-text-color');
-    }
-
-    &&--checked&--variant-text&--@{value} {
-      color: var(~'--mp-tag-@{value}-text-color');
-      background-color: transparent;
-      border-color: transparent;
-    }
-
-    &&--checked:not(&--variant-default)&--@{value} &__icon,
-    &&--checked:not(&--variant-default)&--@{value} &__close-btn,
-    &&--checked:not(&--variant-default)&--@{value} &__loading-icon {
-      color: var(~'--mp-tag-@{value}-icon-color');
-    }
-
-    &&--checked&--variant-default&--@{value} &__icon,
-    &&--checked&--variant-default&--@{value} &__close-btn,
-    &&--checked&--variant-default&--@{value} &__loading-icon {
-      color: inherit;
-    }
-  });
-
-  &&--custom-color {
-    color: var(~'--mp-tag-custom-text-color');
-  }
-
   & &__close-btn {
     display: inline-flex;
     align-items: center;
@@ -170,10 +110,118 @@
     font-size: var(~'--mp-tag-close-font-size');
   }
 
-  // === variant=default × status: solid filled ===
-  &--checked&--variant-default&--status-default {
-    color: var(~'--mp-tag-variant-default-default-text-color');
-    background-color: var(~'--mp-tag-variant-default-default-bg-color');
+  // === Axis 1: Status & Color Palette Registers (write internal registers only) ===
+  &--status-default {
+    --mp-internal-tag-solid-fg: var(~'--mp-tag-variant-default-default-text-color');
+    --mp-internal-tag-solid-bg: var(~'--mp-tag-variant-default-default-bg-color');
+    --mp-internal-tag-solid-bg-hover: var(~'--mp-tag-default-bg-hover');
+    --mp-internal-tag-solid-border-hover: var(~'--mp-tag-default-border-color-hover');
+    --mp-internal-tag-tonal-fg: var(~'--mp-tag-default-text-color');
+    --mp-internal-tag-tonal-bg: var(~'--mp-tag-default-bg');
+    --mp-internal-tag-tonal-border: var(~'--mp-tag-default-border-color');
+    --mp-internal-tag-tonal-bg-hover: var(~'--mp-tag-default-bg-hover');
+    --mp-internal-tag-tonal-border-hover: var(~'--mp-tag-default-border-color-hover');
+    --mp-internal-tag-standard-fg: var(--mp-tag-default-text-color);
+    --mp-internal-tag-standard-bg: color-mix(
+      in srgb,
+      var(--mp-sys-color-content-primary) 5%,
+      var(--mp-sys-color-surface-default)
+    );
+    --mp-internal-tag-standard-border: var(--mp-sys-color-border-default);
+    --mp-internal-tag-standard-bg-hover: var(~'--mp-tag-default-bg-hover');
+    --mp-internal-tag-standard-border-hover: var(~'--mp-tag-default-border-color-hover');
+    --mp-internal-tag-outline-fg: var(~'--mp-tag-variant-outline-default-color');
+    --mp-internal-tag-outline-border: var(~'--mp-tag-variant-outline-default-border-color');
+    --mp-internal-tag-icon-color: var(~'--mp-tag-default-icon-color');
+    --mp-internal-tag-action-icon-color: inherit;
+  }
+
+  .tagStatusStandardPalette(@palette) when (@palette = primary) {
+    --mp-internal-tag-standard-bg: color-mix(
+      in srgb,
+      var(--mp-sys-color-action-primary) var(--mp-sys-recipe-standard-bg-mix),
+      var(--mp-sys-color-surface-default)
+    );
+    --mp-internal-tag-standard-border: color-mix(
+      in srgb,
+      var(--mp-sys-color-action-primary) var(--mp-sys-recipe-standard-border-mix),
+      var(--mp-sys-color-surface-default)
+    );
+  }
+  .tagStatusStandardPalette(@palette) when (@palette = neutral) {
+    --mp-internal-tag-standard-bg: color-mix(
+      in srgb,
+      var(--mp-sys-color-content-primary) 5%,
+      var(--mp-sys-color-surface-default)
+    );
+    --mp-internal-tag-standard-border: var(--mp-sys-color-border-default);
+  }
+  .tagStatusStandardPalette(@palette)
+    when (@palette = info), (@palette = success), (@palette = warning), (@palette = danger) {
+    --mp-internal-tag-standard-bg: color-mix(
+      in srgb,
+      var(~'--mp-sys-color-status-@{palette}') var(--mp-sys-recipe-standard-bg-mix),
+      var(--mp-sys-color-surface-default)
+    );
+    --mp-internal-tag-standard-border: color-mix(
+      in srgb,
+      var(~'--mp-sys-color-status-@{palette}') var(--mp-sys-recipe-standard-border-mix),
+      var(--mp-sys-color-surface-default)
+    );
+  }
+
+  .tagStatusRegister(@status, @palette) {
+    &--status-@{status} {
+      --mp-internal-tag-solid-fg: var(~'--mp-tag-status-@{status}-text-color');
+      --mp-internal-tag-solid-bg: var(~'--mp-tag-status-@{status}-bg-color');
+      --mp-internal-tag-tonal-fg: var(~'--mp-tag-variant-tonal-status-@{status}-text-color');
+      --mp-internal-tag-tonal-bg: var(~'--mp-tag-variant-tonal-status-@{status}-bg-color');
+      --mp-internal-tag-tonal-border: transparent;
+      --mp-internal-tag-standard-fg: var(~'--mp-tag-variant-tonal-status-@{status}-text-color');
+      .tagStatusStandardPalette(@palette);
+      --mp-internal-tag-outline-fg: var(~'--mp-tag-variant-outline-status-@{status}-color');
+      --mp-internal-tag-outline-border: var(~'--mp-tag-variant-outline-status-@{status}-color');
+      --mp-internal-tag-icon-color: var(~'--mp-tag-default-icon-color');
+      --mp-internal-tag-action-icon-color: inherit;
+    }
+  }
+  .tagStatusRegister(primary, primary);
+  .tagStatusRegister(secondary, neutral);
+  .tagStatusRegister(tertiary, neutral);
+  .tagStatusRegister(info, info);
+  .tagStatusRegister(success, success);
+  .tagStatusRegister(warning, warning);
+  .tagStatusRegister(danger, danger);
+
+  each(@colors, {
+    &--color-@{value},
+    &--@{value} {
+      --mp-internal-tag-solid-fg: var(--mp-sys-color-content-on-dark);
+      --mp-internal-tag-solid-bg: var(~'--mp-tag-@{value}-text-color');
+      --mp-internal-tag-tonal-fg: var(~'--mp-tag-@{value}-text-color');
+      --mp-internal-tag-tonal-bg: var(~'--mp-tag-@{value}-bg');
+      --mp-internal-tag-tonal-border: var(~'--mp-tag-@{value}-border-color');
+      --mp-internal-tag-tonal-bg-hover: var(~'--mp-tag-@{value}-bg-hover');
+      --mp-internal-tag-tonal-border-hover: var(~'--mp-tag-@{value}-border-color-hover');
+      --mp-internal-tag-standard-fg: var(~'--mp-tag-@{value}-text-color');
+      --mp-internal-tag-standard-bg: var(~'--mp-tag-@{value}-bg');
+      --mp-internal-tag-standard-border: color-mix(in srgb, var(~'--mp-tag-@{value}-text-color') 35%, transparent);
+      --mp-internal-tag-outline-fg: var(~'--mp-tag-@{value}-text-color');
+      --mp-internal-tag-outline-border: var(~'--mp-tag-@{value}-text-color');
+      --mp-internal-tag-icon-color: var(~'--mp-tag-@{value}-icon-color');
+      --mp-internal-tag-action-icon-color: var(~'--mp-tag-@{value}-icon-color');
+    }
+  });
+
+  &&--custom-color {
+    --mp-internal-tag-solid-fg: var(~'--mp-tag-custom-text-color');
+    color: var(~'--mp-tag-custom-text-color');
+  }
+
+  // === Axis 2: Variant Renderers (consume internal registers only) ===
+  &--checked&--variant-default {
+    color: var(--mp-internal-tag-solid-fg);
+    background-color: var(--mp-internal-tag-solid-bg);
     border-color: transparent;
 
     .mp-tag__icon,
@@ -182,105 +230,67 @@
       color: inherit;
     }
   }
-  .tagFilledStatus(@status) {
-    &--checked&--variant-default&--status-@{status} {
-      color: var(~'--mp-tag-status-@{status}-text-color');
-      background-color: var(~'--mp-tag-status-@{status}-bg-color');
-      border-color: transparent;
 
-      .mp-tag__icon,
-      .mp-tag__close-btn,
-      .mp-tag__loading-icon {
-        color: inherit;
-      }
-    }
+  &--checkable&--checked&--variant-default:not(.mp-tag--loading):hover {
+    background-color: var(--mp-internal-tag-solid-bg-hover, var(--mp-internal-tag-solid-bg));
+    border-color: var(--mp-internal-tag-solid-border-hover, transparent);
   }
-  .tagFilledStatus(primary);
-  .tagFilledStatus(secondary);
-  .tagFilledStatus(tertiary);
-  .tagFilledStatus(info);
-  .tagFilledStatus(success);
-  .tagFilledStatus(warning);
-  .tagFilledStatus(danger);
 
-  // === variant=tonal × status: soft translucent ===
-  .tagTonalStatus(@status) {
-    &--checked&--variant-tonal&--status-@{status} {
-      color: var(~'--mp-tag-variant-tonal-status-@{status}-text-color');
-      background-color: var(~'--mp-tag-variant-tonal-status-@{status}-bg-color');
-      border-color: transparent;
-    }
+  &--checked&--variant-tonal {
+    color: var(--mp-internal-tag-tonal-fg);
+    background-color: var(--mp-internal-tag-tonal-bg);
+    border-color: var(--mp-internal-tag-tonal-border);
   }
-  .tagTonalStatus(primary);
-  .tagTonalStatus(secondary);
-  .tagTonalStatus(tertiary);
-  .tagTonalStatus(info);
-  .tagTonalStatus(success);
-  .tagTonalStatus(warning);
-  .tagTonalStatus(danger);
 
-  // === variant=standard × status: tinted + border ===
-  &--checked&--variant-standard&--status-default {
-    color: var(--mp-tag-default-text-color);
-    .standard-surface(neutral);
+  &--checkable&--checked&--variant-tonal:not(.mp-tag--loading):hover {
+    background-color: var(--mp-internal-tag-tonal-bg-hover, var(--mp-internal-tag-tonal-bg));
+    border-color: var(--mp-internal-tag-tonal-border-hover, var(--mp-internal-tag-tonal-border));
   }
-  .tagStandardStatus(@status, @palette) {
-    &--checked&--variant-standard&--status-@{status} {
-      color: var(~'--mp-tag-variant-tonal-status-@{status}-text-color');
-      .standard-surface(@palette);
-    }
-  }
-  .tagStandardStatus(primary, primary);
-  .tagStandardStatus(secondary, neutral);
-  .tagStandardStatus(tertiary, neutral);
-  .tagStandardStatus(info, info);
-  .tagStandardStatus(success, success);
-  .tagStandardStatus(warning, warning);
-  .tagStandardStatus(danger, danger);
 
-  // === variant=outline ===
+  &--checked&--variant-standard {
+    color: var(--mp-internal-tag-standard-fg);
+    background-color: var(--mp-internal-tag-standard-bg);
+    border-color: var(--mp-internal-tag-standard-border);
+  }
+
+  &--checkable&--checked&--variant-standard:not(.mp-tag--loading):hover {
+    background-color: var(--mp-internal-tag-standard-bg-hover, var(--mp-internal-tag-standard-bg));
+    border-color: var(--mp-internal-tag-standard-border-hover, var(--mp-internal-tag-standard-border));
+  }
+
   &--variant-outline {
     background-color: transparent;
     color: var(~'--mp-tag-variant-outline-default-color');
     border: var(~'--mp-tag-border-width') var(~'--mp-tag-border-type')
       var(~'--mp-tag-variant-outline-default-border-color');
   }
-  .tagOutlineStatus(@status) {
-    &--checked&--variant-outline&--status-@{status} {
-      color: var(~'--mp-tag-variant-outline-status-@{status}-color');
-      background-color: transparent;
-      border: var(~'--mp-tag-border-width') var(~'--mp-tag-border-type')
-        var(~'--mp-tag-variant-outline-status-@{status}-color');
-    }
-  }
-  .tagOutlineStatus(primary);
-  .tagOutlineStatus(secondary);
-  .tagOutlineStatus(tertiary);
-  .tagOutlineStatus(info);
-  .tagOutlineStatus(success);
-  .tagOutlineStatus(warning);
-  .tagOutlineStatus(danger);
 
-  // === variant=text ===
+  &--checked&--variant-outline {
+    color: var(--mp-internal-tag-outline-fg);
+    background-color: transparent;
+    border: var(~'--mp-tag-border-width') var(~'--mp-tag-border-type') var(--mp-internal-tag-outline-border);
+  }
+
   &--variant-text {
     background-color: transparent;
     color: var(~'--mp-tag-variant-outline-default-color');
     border-color: transparent;
   }
-  .tagTextStatus(@status) {
-    &--checked&--variant-text&--status-@{status} {
-      color: var(~'--mp-tag-variant-outline-status-@{status}-color');
-      background-color: transparent;
-      border-color: transparent;
-    }
+
+  &--checked&--variant-text {
+    color: var(--mp-internal-tag-outline-fg);
+    background-color: transparent;
+    border-color: transparent;
   }
-  .tagTextStatus(primary);
-  .tagTextStatus(secondary);
-  .tagTextStatus(tertiary);
-  .tagTextStatus(info);
-  .tagTextStatus(success);
-  .tagTextStatus(warning);
-  .tagTextStatus(danger);
+
+  &--checked:not(&--variant-default) &__icon {
+    color: var(--mp-internal-tag-icon-color, var(~'--mp-tag-default-icon-color'));
+  }
+
+  &--checked:not(&--variant-default) &__close-btn,
+  &--checked:not(&--variant-default) &__loading-icon {
+    color: var(--mp-internal-tag-action-icon-color, inherit);
+  }
 }
 
 .mp-tag-fade-enter-active,

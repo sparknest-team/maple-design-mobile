@@ -78,7 +78,7 @@ import { Overlay, type OverlayProps, type OverlayInstance } from '@maple-design/
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
 | `--mp-overlay-animation-duration` | `var(--mp-sys-motion-duration-slow)` | `transition` |
-| `--mp-overlay-background-color` | `var(--mp-sys-color-scrim)` | `background-color` |
+| `--mp-overlay-background-color` | `var(--mp-sys-color-scrim)` | `background`, `background-color` |
 | `--mp-overlay-content-z-index` | `var(--mp-sys-layer-raised)` | `z-index` |
 
 </div>

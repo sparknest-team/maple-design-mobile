@@ -221,10 +221,10 @@ import { Slider, type SliderProps, type SliderInstance } from '@maple-design/ui-
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--mp-slider-active-color` | `var(--mp-sys-color-action-primary)` | `background` |
+| `--mp-slider-active-color` | `var(--mp-sys-color-accent)` | `background` |
 | `--mp-slider-control-height` | `var(--mp-sys-control-height-md)` | `height`, `min-height`, `padding-bottom`, `padding-inline-end`, `width` |
 | `--mp-slider-disabled-color` | `var(--mp-sys-color-content-disabled)` | `background`, `border-color` |
-| `--mp-slider-error-color` | `var(--mp-sys-color-content-danger)` | `background`, `border-color` |
+| `--mp-slider-error-color` | `var(--mp-sys-color-content-danger)` | 组件样式 |
 | `--mp-slider-font-size` | `var(--mp-sys-font-size-sm)` | `font-size` |
 | `--mp-slider-gap` | `var(--mp-sys-space-4)` | `bottom`, `gap`, `left`, `padding` |
 | `--mp-slider-input-width` | `80px` | `width` |
@@ -238,7 +238,8 @@ import { Slider, type SliderProps, type SliderInstance } from '@maple-design/ui-
 | `--mp-slider-status-tertiary-color` | `var(--mp-sys-color-content-tertiary)` | `background`, `border-color` |
 | `--mp-slider-status-warning-color` | `var(--mp-sys-color-status-warning)` | `background`, `border-color` |
 | `--mp-slider-text-color` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-slider-thumb-border-color` | `var(--mp-sys-color-action-primary)` | `border` |
+| `--mp-slider-thumb-border-color` | `var(--mp-sys-color-accent)` | `border` |
+| `--mp-slider-thumb-border-width` | `2px` | `border` |
 | `--mp-slider-thumb-color` | `var(--mp-sys-color-surface-default)` | `background` |
 | `--mp-slider-thumb-size` | `16px` | `height`, `width` |
 | `--mp-slider-tooltip-background` | `var(--mp-sys-color-surface-tooltip)` | `background` |
@@ -253,7 +254,7 @@ import { Slider, type SliderProps, type SliderInstance } from '@maple-design/ui-
 
 ```css
 .component-theme {
-  --mp-slider-active-color: var(--mp-sys-color-action-primary);
+  --mp-slider-active-color: var(--mp-sys-color-accent);
 }
 ```
 
