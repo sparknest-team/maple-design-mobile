@@ -1,6 +1,5 @@
 import { pathToFileURL } from 'url'
 import { isArray, mergeWith } from '@maple-design/shared-vue'
-import { type CopyOptions } from '@maple-design/vite-plugins-vue'
 import fse from 'fs-extra'
 import type { ProxyOptions } from 'vite'
 import type { DocumentationSection } from '../documentation-sections.js'
@@ -8,6 +7,16 @@ import { COMPONENT_REUSE_JSON, MAPLE_CONFIG, SITE_CONFIG } from '../shared/const
 import { outputFileSyncOnChange } from '../shared/fsUtils.js'
 
 const { pathExistsSync, statSync } = fse
+
+export interface CopyPath {
+  from: string
+  to: string
+  type: 'folder' | 'file'
+}
+
+export interface CopyOptions {
+  paths: CopyPath[]
+}
 
 export interface MapleConfigIcons {
   /** SVG source directory owned by the product icon package. */

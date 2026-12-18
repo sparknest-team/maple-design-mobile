@@ -18,7 +18,6 @@
       "@maple-design/touch-emulator-vue",
       "@maple-design/ui-vue",
       "@maple-design/use-vue",
-      "@maple-design/vite-plugins-vue",
       "maple-vscode-extension-vue"
     ]
   ],
