@@ -1,5 +1,12 @@
 # @maple-design/use-vue
 
+## 1.12.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @maple-design/shared-vue@1.12.0
+
 ## 1.11.0
 
 ### Patch Changes

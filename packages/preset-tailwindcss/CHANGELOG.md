@@ -1,5 +1,11 @@
 # @maple-design/preset-tailwindcss-vue
 
+## 1.12.0
+
+### Minor Changes
+
+- [#130](https://github.com/sparknest-team/maple-design-mobile/pull/130) [`4d05c4d`](https://github.com/sparknest-team/maple-design-mobile/commit/4d05c4d8efa23f2bdb084726a8a2de892bc24286) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Upgrade CSS tokens to W3C DTCG 2025.10 with OKLCH `Themes.fromSeed()`, retire bare RGB channel tokens, and refactor multi-axis components (`Button`, `Alert`, `NoticeBar`, `Tag`, `Badge`, `Message`, `Switch`, `Section`, `Progress`, `ProgressGroup`, `InputFeedback`) to explicit prefixed BEM modifiers and orthogonal internal custom property registers.
+
 ## 1.11.0
 
 No changes in this release.

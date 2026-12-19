@@ -1,5 +1,20 @@
 # @maple-design/ui-vue
 
+## 1.12.0
+
+### Minor Changes
+
+- [#130](https://github.com/sparknest-team/maple-design-mobile/pull/130) [`4d05c4d`](https://github.com/sparknest-team/maple-design-mobile/commit/4d05c4d8efa23f2bdb084726a8a2de892bc24286) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Upgrade CSS tokens to W3C DTCG 2025.10 with OKLCH `Themes.fromSeed()`, retire bare RGB channel tokens, and refactor multi-axis components (`Button`, `Alert`, `NoticeBar`, `Tag`, `Badge`, `Message`, `Switch`, `Section`, `Progress`, `ProgressGroup`, `InputFeedback`) to explicit prefixed BEM modifiers and orthogonal internal custom property registers.
+
+- [#132](https://github.com/sparknest-team/maple-design-mobile/pull/132) [`79b4a65`](https://github.com/sparknest-team/maple-design-mobile/commit/79b4a65d5a73f43285f0df608ebbc8ddaad5b50e) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Enforce strict zero-abbreviation CSS variable naming across all component tokens and internal registers (`-background-color`, `-border-radius`, `-padding-horizontal`/`-padding-vertical`, property-suffix ordering, full-word internal registers) and bump `@sparknest/*` tooling dependencies to `^1.17.0`.
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @maple-design/icons-vue@1.12.0
+  - @maple-design/shared-vue@1.12.0
+  - @maple-design/use-vue@1.12.0
+
 ## 1.11.0
 
 ### Minor Changes
