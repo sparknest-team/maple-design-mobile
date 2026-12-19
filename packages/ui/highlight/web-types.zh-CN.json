@@ -13666,7 +13666,7 @@
               "description": "主按钮属性，支持原生属性及事件",
               "default": "undefined",
               "value": {
-                "type": "`SplitButtonButtonProps`",
+                "type": "`SplitButtonActionProps`",
                 "kind": "expression"
               }
             },
@@ -13675,7 +13675,7 @@
               "description": "菜单触发按钮属性，支持原生属性及事件",
               "default": "undefined",
               "value": {
-                "type": "`SplitButtonButtonProps`",
+                "type": "`SplitButtonActionProps`",
                 "kind": "expression"
               }
             },

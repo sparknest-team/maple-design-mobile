@@ -124,8 +124,8 @@
 | `color`                | 自定义背景色                         | _string_                         | `undefined`        |
 | `text-color`           | 自定义文字色                         | _string_                         | `''`        |
 | `elevation`            | 按钮组海拔阴影                       | _boolean \| number_              | `true`      |
-| `button-props`         | 主按钮属性，支持原生属性及事件       | `SplitButtonButtonProps`           | `undefined` |
-| `trigger-button-props` | 菜单触发按钮属性，支持原生属性及事件 | `SplitButtonButtonProps`           | `undefined` |
+| `button-props`         | 主按钮属性，支持原生属性及事件       | `SplitButtonActionProps`           | `undefined` |
+| `trigger-button-props` | 菜单触发按钮属性，支持原生属性及事件 | `SplitButtonActionProps`           | `undefined` |
 | `trigger`              | 菜单触发方式                         | _TriggerEvent \| TriggerEvent[]_<br>`TriggerEvent: 'manual' \| 'focus' \| 'hover' \| 'click' \| 'contextMenu'` | `click`     |
 | `placement`            | 浮层相对触发元素的首选方位，默认 bottom；启用默认的 auto-fit-position 时，空间不足会自动翻转并约束到可视区域，不保证最终停在该侧 | `MenuPlacement`<br>`'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end' \| 'left' \| 'left-start' \| 'left-end' \| 'right' \| 'right-start' \| 'right-end'`               | `bottom`    |
 | `popup-container`      | 菜单挂载容器                         | _PopupContainer_                 | `body`      |

@@ -13666,7 +13666,7 @@
               "description": "Primary button props, including native attributes and events",
               "default": "undefined",
               "value": {
-                "type": "`SplitButtonButtonProps`",
+                "type": "`SplitButtonActionProps`",
                 "kind": "expression"
               }
             },
@@ -13675,7 +13675,7 @@
               "description": "Menu trigger button props, including native attributes and events",
               "default": "undefined",
               "value": {
-                "type": "`SplitButtonButtonProps`",
+                "type": "`SplitButtonActionProps`",
                 "kind": "expression"
               }
             },
