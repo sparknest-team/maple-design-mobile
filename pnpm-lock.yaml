@@ -97,6 +97,9 @@ importers:
       '@maple-design/icons-vue':
         specifier: workspace:*
         version: link:packages/icons
+      '@sparknest/design-tokens-vue':
+        specifier: ^1.17.0
+        version: 1.17.0
       '@sparknest/theme-contract-vue':
         specifier: ^1.17.0
         version: 1.17.0
@@ -2219,6 +2222,11 @@ packages:
   '@simple-libs/stream-utils@2.0.0':
     resolution: {integrity: sha512-fCTuZK4QBa+39Oz9l4OGfJfz+GpwCp3AqO7Zch3to99xHPgstVsRFpeQ8LNd2o1Gv8raL2mCFwiaHh7bFSp5DQ==}
     engines: {node: '>=22'}
+
+  '@sparknest/design-tokens-vue@1.17.0':
+    resolution: {integrity: sha512-Dru/JfeKHTudWOSZpAFvV83xlP3nAS2DsSPsuiagPiUHU3LM3dUtL1lfnbaIBuvZjv+/WmFaqeT4YzB35XJqog==}
+    engines: {node: '>=20'}
+    hasBin: true
 
   '@sparknest/theme-contract-vue@1.17.0':
     resolution: {integrity: sha512-ktQF/3V1jvFf8tc26Fh+pD0vAF5rBe4kX5S67z6/OhHzJyF5O/538X8HvF6K1evm7BX4meAIx24f+s0rN1KkBA==}
@@ -7305,6 +7313,8 @@ snapshots:
       semver: 7.8.6
 
   '@simple-libs/stream-utils@2.0.0': {}
+
+  '@sparknest/design-tokens-vue@1.17.0': {}
 
   '@sparknest/theme-contract-vue@1.17.0': {}
 
