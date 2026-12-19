@@ -66,7 +66,7 @@
   },
   {
     "name": "checkbox",
-    "bytes": 96285,
+    "bytes": 96299,
     "gzip": 32946
   },
   {
@@ -101,13 +101,13 @@
   },
   {
     "name": "date",
-    "bytes": 308398,
-    "gzip": 97550
+    "bytes": 308761,
+    "gzip": 97643
   },
   {
     "name": "date-range",
-    "bytes": 324593,
-    "gzip": 101945
+    "bytes": 324956,
+    "gzip": 102030
   },
   {
     "name": "dialog",
@@ -196,12 +196,12 @@
   },
   {
     "name": "input",
-    "bytes": 99577,
+    "bytes": 99715,
     "gzip": 31982
   },
   {
     "name": "input-number",
-    "bytes": 149850,
+    "bytes": 149941,
     "gzip": 50784
   },
   {
@@ -261,8 +261,8 @@
   },
   {
     "name": "nav-menu",
-    "bytes": 30529,
-    "gzip": 11715
+    "bytes": 30809,
+    "gzip": 11817
   },
   {
     "name": "notice-bar",
@@ -276,8 +276,8 @@
   },
   {
     "name": "overlay",
-    "bytes": 13941,
-    "gzip": 5818
+    "bytes": 14147,
+    "gzip": 5919
   },
   {
     "name": "page-header",
@@ -312,7 +312,7 @@
   {
     "name": "popup",
     "bytes": 30147,
-    "gzip": 11588
+    "gzip": 11687
   },
   {
     "name": "progress",
@@ -331,13 +331,13 @@
   },
   {
     "name": "radio",
-    "bytes": 94739,
+    "bytes": 94751,
     "gzip": 32752
   },
   {
     "name": "rate",
-    "bytes": 98321,
-    "gzip": 32213
+    "bytes": 98507,
+    "gzip": 32219
   },
   {
     "name": "result",
@@ -416,7 +416,7 @@
   },
   {
     "name": "switch",
-    "bytes": 84784,
+    "bytes": 84939,
     "gzip": 29046
   },
   {
@@ -441,8 +441,8 @@
   },
   {
     "name": "textarea",
-    "bytes": 106917,
-    "gzip": 35361
+    "bytes": 107044,
+    "gzip": 35373
   },
   {
     "name": "theme-provider",
@@ -456,8 +456,8 @@
   },
   {
     "name": "time-range",
-    "bytes": 205146,
-    "gzip": 69123
+    "bytes": 205493,
+    "gzip": 69209
   },
   {
     "name": "timeline",
@@ -476,8 +476,8 @@
   },
   {
     "name": "upload",
-    "bytes": 151852,
-    "gzip": 50280
+    "bytes": 152143,
+    "gzip": 50296
   },
   {
     "name": "verification-code",
