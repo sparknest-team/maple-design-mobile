@@ -100,7 +100,7 @@ test('dark badge keeps governed status roles', () => {
     expect(theme['--mp-badge-text-color']).toBe('var(--mp-sys-color-content-on-action)')
     expect(theme['--mp-badge-status-tertiary-text-color']).toBe('var(--mp-sys-color-content-on-tertiary)')
     for (const status of ['info', 'success', 'warning', 'danger']) {
-      expect(theme[`--mp-badge-status-${status}-bg-color`]).toBe(`var(--mp-sys-color-status-${status})`)
+      expect(theme[`--mp-badge-status-${status}-background-color`]).toBe(`var(--mp-sys-color-status-${status})`)
       expect(theme[`--mp-badge-status-${status}-text-color`]).toBe(`var(--mp-sys-color-content-on-${status})`)
       expect(theme[`--mp-badge-variant-outline-status-${status}-text-color`]).toBe(
         `var(--mp-sys-color-content-${status})`,
@@ -467,7 +467,7 @@ test('Firefly links match the corresponding Button text foreground in both modes
         expect(resolve(`--${prefix}-radio-status-${status}-color`)).toBe(
           resolve(`--${prefix}-button-${status}-foreground-color`),
         )
-        expect(resolve(`--${prefix}-radio-status-${status}-bg-color`)).toBe(
+        expect(resolve(`--${prefix}-radio-status-${status}-background-color`)).toBe(
           resolve(`--${prefix}-button-${status}-color`),
         )
       }
