@@ -4,10 +4,50 @@
 
 ## 基础示例
 
-### 基本使用
+### 日期
 
 ```demo
 ../example/demos/basic-usage.vue
+```
+
+### 日期时间
+
+只显示时、分时，设置 `:time-fields="['hour', 'minute']"`。要让输入框和保存的字符串也只显示到分钟，同时设置 `format` 和 `value-format`。
+
+```demo
+../example/demos/date-time.vue
+```
+
+### 使用格式化的值
+
+用 value-format 选择保存格式。年份、月份、日期分别默认保存为 YYYY、YYYY-MM、YYYY-MM-DD。
+
+```demo
+../example/demos/value-formats.vue
+```
+
+### 月份
+
+```demo
+../example/demos/month.vue
+```
+
+### 年份
+
+```demo
+../example/demos/year.vue
+```
+
+### 季度
+
+```demo
+../example/demos/quarter.vue
+```
+
+### 周
+
+```demo
+../example/demos/week.vue
 ```
 
 ## 外观与日期展示
@@ -32,7 +72,7 @@
 
 表单日期字段。direct 使用锚定输入框的 popover；edit-mode="popup" / "dialog" 使用统一编辑外壳，关闭丢弃草稿，底部确认后写回模型。
 
-### 选择类型
+### 选择类型总览
 
 ```demo
 ../example/demos/type.vue
@@ -72,23 +112,7 @@
 ../example/demos/multiple.vue
 ```
 
-### 日期时间
-
-只显示时、分时，设置 `:time-fields="['hour', 'minute']"`。要让输入框和保存的字符串也只显示到分钟，同时设置 `format` 和 `value-format`。
-
-```demo
-../example/demos/date-time.vue
-```
-
 ## 值模型与输入
-
-### 模型格式与显示格式
-
-用 value-format 选择保存格式。年份、月份、日期分别默认保存为 YYYY、YYYY-MM、YYYY-MM-DD。
-
-```demo
-../example/demos/value-formats.vue
-```
 
 ### 字符串模型：年月日、年月与月日范围
 
