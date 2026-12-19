@@ -57,19 +57,47 @@ function lockOverflow(element: HTMLElement, state: LockState, reserveScrollBar: 
       beforeWidth -
       (parseFloat(styles.borderLeftWidth) || 0) -
       (parseFloat(styles.borderRightWidth) || 0)
+  // Pre-reserve root scrollbar space before hide() triggers a synchronous reflow via clientWidth.
+  // Otherwise body briefly widens without padding, shrinking scrollHeight and shifting scrollY.
+  const preReserved: Array<() => void> = []
+  const preApply = (property: string, value: number) => {
+    const prevValue = paddingTarget.style.getPropertyValue(property)
+    const prevPriority = paddingTarget.style.getPropertyPriority(property)
+    preReserved.push(() => paddingTarget.style.setProperty(property, prevValue, prevPriority))
+    paddingTarget.style.setProperty(property, value + 'px', 'important')
+  }
+  const revertPreReserved = () => {
+    for (const undo of preReserved) {
+      undo()
+    }
+    preReserved.length = 0
+  }
+  if (isRoot && available > 0) {
+    if (bothEdges) {
+      preApply('padding-left', left + available)
+      preApply('padding-right', right + available)
+    } else if (view.getComputedStyle(element).direction === 'rtl') {
+      preApply('padding-left', left + available)
+    } else {
+      preApply('padding-right', right + available)
+    }
+  }
   hide()
   const released = Math.min(available, element.clientWidth - beforeWidth)
   if (released <= 0) {
+    revertPreReserved()
     return
   }
   // Padding can enlarge a content-box container. Keep its native scrollbar track instead.
   if (!isRoot && styles.boxSizing === 'content-box' && view.CSS?.supports('scrollbar-gutter', 'stable')) {
+    revertPreReserved()
     remember(style, 'scrollbar-gutter', state)
     style.setProperty('scrollbar-gutter', bothEdges ? 'stable both-edges' : 'stable', 'important')
     return
   }
   const leftReleased = beforeLeft - element.clientLeft
   const after = beforeRect && paddingTarget.getBoundingClientRect()
+  revertPreReserved()
   let leftSpace = beforeRect && after ? beforeRect.left - after.left : 0
   let rightSpace = beforeRect && after ? after.right - beforeRect.right : 0
   if (leftSpace <= 0.5) {
