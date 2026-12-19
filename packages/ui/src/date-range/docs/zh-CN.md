@@ -4,18 +4,40 @@
 
 ## 基础示例
 
-### 基础用法
+### 日期范围
 
 ```demo
 ../example/demos/basic-usage.vue
 ```
 
-### 日期时间范围分组
+### 日期时间范围
 
-`part` 模式下，底部按钮显示开始和结束时间。`endpoint` 模式下，点击顶部日期切换起止端，底部按钮随之显示该端的时间。点击时间可打开滚轮。按钮随即显示起止日期或当前端的日期，点击即可返回日历。
+只显示时、分时，设置 `:time-fields="['hour', 'minute']"`。要让输入框和保存的字符串也只显示到分钟，同时设置 `format` 和 `value-format`。
 
 ```demo
-../example/demos/datetime-grouping.vue
+../example/demos/date-time.vue
+```
+
+### 使用格式化的值
+
+`format` 决定显示，`value-format` 决定提交值。下面直接得到 `"2026-09-10"`、`"2026-09"` 或 `["09-10", "10-10"]`，无需将 Date 再转换。日期范围使用数组。`MM-DD` 没有年份，解析时使用当前年，不能表示跨年先后或某个明确年份的 2 月 29 日；有跨年、时区或闰年要求时保留 `YYYY-MM-DD`，在业务提交时单独映射月日。默认仍是 page，未指定 timeZone 使用浏览器本地时区。
+
+用 value-format 选择保存格式。年份、月份、日期分别默认保存为 YYYY、YYYY-MM、YYYY-MM-DD。
+
+```demo
+../example/demos/string-values.vue
+```
+
+### 月份范围
+
+```demo
+../example/demos/month-range.vue
+```
+
+### 年份范围
+
+```demo
+../example/demos/year-range.vue
 ```
 
 ### 季度范围
@@ -24,6 +46,22 @@
 
 ```demo
 ../example/demos/quarter-range.vue
+```
+
+### 周范围
+
+```demo
+../example/demos/week-range.vue
+```
+
+## 范围分组与规则
+
+### 日期时间范围分组
+
+`part` 模式下，底部按钮显示开始和结束时间。`endpoint` 模式下，点击顶部日期切换起止端，底部按钮随之显示该端的时间。点击时间可打开滚轮。按钮随即显示起止日期或当前端的日期，点击即可返回日历。
+
+```demo
+../example/demos/datetime-grouping.vue
 ```
 
 ### 范围分组
@@ -38,6 +76,18 @@
 
 ```demo
 ../example/demos/range-grouping.vue
+```
+
+### 边界和端点禁用
+
+移动端可单独调整结束端；确认后才回写范围模型，取消会丢弃草稿。示例仅允许九月，且结束端不能选周日。
+
+分别选择起点和终点可检查范围限制。
+
+调整 min 或 max 会立即改变可选范围，已选日期由绑定值决定。
+
+```demo
+../example/demos/boundaries.vue
 ```
 
 ## 外观与日期展示
@@ -56,20 +106,6 @@
 ../example/demos/separator.vue
 ```
 
-## 时间与范围规则
-
-### 边界和端点禁用
-
-移动端可单独调整结束端；确认后才回写范围模型，取消会丢弃草稿。示例仅允许九月，且结束端不能选周日。
-
-分别选择起点和终点可检查范围限制。
-
-调整 min 或 max 会立即改变可选范围，已选日期由绑定值决定。
-
-```demo
-../example/demos/boundaries.vue
-```
-
 ### 介绍
 
 日期范围选择**面板**，可单独嵌入页面使用。
@@ -86,30 +122,12 @@
 
 ## 值模型与输入
 
-### 字符串模型：年月日、年月与月日范围
-
-`format` 决定显示，`value-format` 决定提交值。下面直接得到 `"2026-09-10"`、`"2026-09"` 或 `["09-10", "10-10"]`，无需将 Date 再转换。日期范围使用数组。`MM-DD` 没有年份，解析时使用当前年，不能表示跨年先后或某个明确年份的 2 月 29 日；有跨年、时区或闰年要求时保留 `YYYY-MM-DD`，在业务提交时单独映射月日。默认仍是 page，未指定 timeZone 使用浏览器本地时区。
-
-用 value-format 选择保存格式。年份、月份、日期分别默认保存为 YYYY、YYYY-MM、YYYY-MM-DD。
-
-```demo
-../example/demos/string-values.vue
-```
-
 ### 手输与面板选择
 
 手动输入按 format 解析，按 value-format 保存。函数形式的 format 只负责展示。
 
 ```demo
 ../example/demos/text-entry.vue
-```
-
-### 日期时间
-
-只显示时、分时，设置 `:time-fields="['hour', 'minute']"`。要让输入框和保存的字符串也只显示到分钟，同时设置 `format` 和 `value-format`。
-
-```demo
-../example/demos/date-time.vue
 ```
 
 独立 `DateRangePicker` 开启 `show-time` 后，点闪电按钮可展开「最近 7 天」等快捷范围。选择预设会暂存起止两端，确认后提交。传入 `shortcuts` 会替换内置预设。起止模式下，日历右侧的半小时时间列表只修改当前端点的时刻。
