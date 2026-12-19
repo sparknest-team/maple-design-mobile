@@ -4,7 +4,7 @@ Select a start and end date.
 
 ## Basic examples
 
-### Basic Usage
+### Date Range
 
 In `endpoint` mode, click either summary at the top to switch the edited endpoint. Each opening selects the start endpoint (or the end when only the start is locked) and returns the calendar to the start date when available, clamped to date bounds; explicitly controlled picker-value remains owned by the caller. Confirm changes the edited endpoint and cancel preserves committed values.
 
@@ -20,20 +20,58 @@ Form date-range **field** that opens DateRangePicker. Range panel demos are incl
 ../example/demos/en-US/basic-usage.vue
 ```
 
+### Date Time Range
+
+Use `:time-fields="['hour', 'minute']"` to show hours and minutes. Set `format` and `value-format` to minute precision for the displayed text and saved string.
+
+```demo
+../example/demos/en-US/date-time.vue
+```
+
+### Formatted Value
+
+`format` controls display; `value-format` controls the model and emitted value. The examples produce `"2026-09-10"`, `"2026-09"` and `["09-10", "10-10"]` directly. `MM-DD` has no year and parsing uses the current year; it cannot express cross-year ordering or a leap day in a specific year. For those cases retain `YYYY-MM-DD` and map the submitted payload in application code. The default calendar remains page mode and the default timezone remains browser-local.
+
+Choose the saved format with value-format. Year, month and day precision default to YYYY, YYYY-MM and YYYY-MM-DD.
+
+```demo
+../example/demos/en-US/string-values.vue
+```
+
+### Month Range
+
+```demo
+../example/demos/en-US/month-range.vue
+```
+
+### Year Range
+
+```demo
+../example/demos/en-US/year-range.vue
+```
+
+### Quarter Range
+
+Edit one endpoint with `endpoint`, or select both quarters in sequence with the default `part` grouping. The arrows move one year at a time.
+
+```demo
+../example/demos/en-US/quarter-range.vue
+```
+
+### Week Range
+
+```demo
+../example/demos/en-US/week-range.vue
+```
+
+## Range grouping and rules
+
 ### Date-time grouping
 
 In `part` mode, the footer button shows the start and end times. In `endpoint` mode, select a date at the top to see its time on the button. Select the time to open the time wheels, then select the date range or active date on the same button to return to the calendar.
 
 ```demo
 ../example/demos/en-US/datetime-grouping.vue
-```
-
-### Quarter range
-
-Edit one endpoint with `endpoint`, or select both quarters in sequence with the default `part` grouping. The arrows move one year at a time.
-
-```demo
-../example/demos/en-US/quarter-range.vue
 ```
 
 ### Range grouping
@@ -48,6 +86,17 @@ With the default grouping, picking dates in reverse swaps the dates and keeps ea
 
 ```demo
 ../example/demos/en-US/range-grouping.vue
+```
+
+### Bounds and endpoint rules
+
+
+On mobile, you can adjust the end date independently. Confirm commits the range; Cancel discards the draft. This demo allows September only and disables Sundays for the end date.
+
+Changing min or max updates the selectable dates immediately. The bound selection keeps its value.
+
+```demo
+../example/demos/en-US/boundaries.vue
 ```
 
 ## Appearance and date presentation
@@ -67,19 +116,6 @@ Use this example for booking and query date ranges. Adjust variant, size and com
 ../example/demos/en-US/separator.vue
 ```
 
-## Time and range rules
-
-### Bounds and endpoint rules
-
-
-On mobile, you can adjust the end date independently. Confirm commits the range; Cancel discards the draft. This demo allows September only and disables Sundays for the end date.
-
-Changing min or max updates the selectable dates immediately. The bound selection keeps its value.
-
-```demo
-../example/demos/en-US/boundaries.vue
-```
-
 ### Intro
 
 Date range selection **panel**. Embed alone when you only need the panel.
@@ -96,31 +132,12 @@ Form field: [`DateRange`](/en-US/components/date-range/). Single date panel: [`D
 
 ## Value model and text input
 
-### String models: date, month and month/day ranges
-
-
-`format` controls display; `value-format` controls the model and emitted value. The examples produce `"2026-09-10"`, `"2026-09"` and `["09-10", "10-10"]` directly. `MM-DD` has no year and parsing uses the current year; it cannot express cross-year ordering or a leap day in a specific year. For those cases retain `YYYY-MM-DD` and map the submitted payload in application code. The default calendar remains page mode and the default timezone remains browser-local.
-
-Choose the saved format with value-format. Year, month and day precision default to YYYY, YYYY-MM and YYYY-MM-DD.
-
-```demo
-../example/demos/en-US/string-values.vue
-```
-
 ### Text entry and panel selection
 
 Typed input follows format and is saved using value-format. A formatting function only supplies the display text.
 
 ```demo
 ../example/demos/en-US/text-entry.vue
-```
-
-### Date Time
-
-Use `:time-fields="['hour', 'minute']"` to show hours and minutes. Set `format` and `value-format` to minute precision for the displayed text and saved string.
-
-```demo
-../example/demos/en-US/date-time.vue
 ```
 
 ## Content and presentation

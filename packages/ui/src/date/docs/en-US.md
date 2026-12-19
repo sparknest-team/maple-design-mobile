@@ -4,10 +4,50 @@ Select a date, or enable time selection with show-time.
 
 ## Basic examples
 
-### Basic Usage
+### Date
 
 ```demo
 ../example/demos/en-US/basic-usage.vue
+```
+
+### Date Time
+
+Use `:time-fields="['hour', 'minute']"` to show hours and minutes. Set `format` and `value-format` to minute precision for the displayed text and saved string.
+
+```demo
+../example/demos/en-US/date-time.vue
+```
+
+### Formatted Value
+
+Choose the saved format with value-format. Year, month and day precision default to YYYY, YYYY-MM and YYYY-MM-DD.
+
+```demo
+../example/demos/en-US/value-formats.vue
+```
+
+### Month
+
+```demo
+../example/demos/en-US/month.vue
+```
+
+### Year
+
+```demo
+../example/demos/en-US/year.vue
+```
+
+### Quarter
+
+```demo
+../example/demos/en-US/quarter.vue
+```
+
+### Week
+
+```demo
+../example/demos/en-US/week.vue
 ```
 
 ## Appearance and date presentation
@@ -33,7 +73,7 @@ Compare Input, Button, Select, date/time fields and other single-line controls a
 
 Form date field that opens `DatePicker` in a bottom popup. Interaction matches Select picker mode: Cancel discards the draft; Confirm writes `v-model`.
 
-### Type
+### Type Overview
 
 ```demo
 ../example/demos/en-US/type.vue
@@ -71,24 +111,7 @@ Virtual months have equal height and six week rows. Customize `--mp-date-calenda
 ../example/demos/en-US/multiple.vue
 ```
 
-### Date Time
-
-Use `:time-fields="['hour', 'minute']"` to show hours and minutes. Set `format` and `value-format` to minute precision for the displayed text and saved string.
-
-```demo
-../example/demos/en-US/date-time.vue
-```
-
 ## Value model and text input
-
-### Model and display formats
-
-
-Choose the saved format with value-format. Year, month and day precision default to YYYY, YYYY-MM and YYYY-MM-DD.
-
-```demo
-../example/demos/en-US/value-formats.vue
-```
 
 ### String models: date, month and month/day ranges
 
