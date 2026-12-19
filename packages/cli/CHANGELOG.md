@@ -1,5 +1,13 @@
 # @maple-design/cli-vue
 
+## 1.12.1
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @maple-design/resolver-vue@1.12.1
+  - @maple-design/shared-vue@1.12.1
+
 ## 1.12.0
 
 ### Patch Changes
