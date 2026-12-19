@@ -1,5 +1,15 @@
 # @maple-design/ui-vue
 
+## 1.12.1
+
+### Patch Changes
+
+- [#134](https://github.com/sparknest-team/maple-design-mobile/pull/134) [`827fec6`](https://github.com/sparknest-team/maple-design-mobile/commit/827fec606ae33e1f33ed87a24a4a6c8c02ea2572) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Pre-reserve root scrollbar padding before applying overflow hidden to prevent scroll position jumps.
+- Updated dependencies []:
+  - @maple-design/icons-vue@1.12.1
+  - @maple-design/shared-vue@1.12.1
+  - @maple-design/use-vue@1.12.1
+
 ## 1.12.0
 
 ### Minor Changes
