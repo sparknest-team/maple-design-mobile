@@ -101,12 +101,12 @@
   },
   {
     "name": "date",
-    "bytes": 308396,
+    "bytes": 308398,
     "gzip": 97550
   },
   {
     "name": "date-range",
-    "bytes": 324591,
+    "bytes": 324593,
     "gzip": 101945
   },
   {

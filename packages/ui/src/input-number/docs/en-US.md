@@ -246,7 +246,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
-| `--mp-input-number-addon-background` | `var(--mp-sys-color-surface-muted)` | `background` |
+| `--mp-input-number-addon-background-color` | `var(--mp-sys-color-surface-muted)` | `background` |
 | `--mp-input-number-addon-border-color` | `var(--mp-sys-color-border-default)` | `border` |
 | `--mp-input-number-addon-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-input-number-border-radius` | `var(--mp-field-border-radius)` | `border-end-end-radius`, `border-end-start-radius`, `border-start-end-radius`, `border-start-start-radius` |
@@ -257,12 +257,12 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-input-number-size-sm-step-button-width` | `var(--mp-sys-control-height-sm)` | `width` |
 | `--mp-input-number-size-xl-step-button-width` | `var(--mp-sys-control-height-xl)` | `width` |
 | `--mp-input-number-size-xs-step-button-width` | `var(--mp-sys-control-height-xs)` | `width` |
-| `--mp-input-number-step-button-active-background` | `var(--mp-sys-color-state-selected)` | `background` |
-| `--mp-input-number-step-button-background` | `var(--mp-sys-color-surface-muted)` | `background` |
+| `--mp-input-number-step-button-active-background-color` | `var(--mp-sys-color-state-selected)` | `background` |
+| `--mp-input-number-step-button-background-color` | `var(--mp-sys-color-surface-muted)` | `background` |
 | `--mp-input-number-step-button-border-color` | `var(--mp-sys-color-border-subtle)` | `border-inline-end`, `border-inline-start`, `border-top` |
 | `--mp-input-number-step-button-color` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-input-number-step-button-disabled-color` | `var(--mp-sys-color-content-disabled)` | `color` |
-| `--mp-input-number-step-button-hover-background` | `var(--mp-sys-color-state-hover)` | `background` |
+| `--mp-input-number-step-button-hover-background-color` | `var(--mp-sys-color-state-hover)` | `background` |
 | `--mp-input-number-step-button-icon-size` | `14px` | `font-size` |
 | `--mp-input-number-step-button-transition-duration` | `0.2s` | `transition` |
 | `--mp-input-number-step-button-width` | `var(--mp-sys-control-height-md)` | `width` |
@@ -273,7 +273,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --mp-input-number-addon-background: var(--mp-sys-color-surface-muted);
+  --mp-input-number-addon-background-color: var(--mp-sys-color-surface-muted);
 }
 ```
 

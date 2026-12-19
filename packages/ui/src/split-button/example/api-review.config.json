@@ -87,14 +87,14 @@
     {
       "name": "button-props",
       "description": "主按钮属性，支持原生属性及事件",
-      "type": "SplitButtonButtonProps",
+      "type": "SplitButtonActionProps",
       "defaultValue": "undefined",
       "kind": "scenario"
     },
     {
       "name": "trigger-button-props",
       "description": "菜单触发按钮属性，支持原生属性及事件",
-      "type": "SplitButtonButtonProps",
+      "type": "SplitButtonActionProps",
       "defaultValue": "undefined",
       "kind": "scenario"
     },

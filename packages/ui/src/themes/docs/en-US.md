@@ -137,7 +137,7 @@ Maple separates control corner geometry into three orthogonal layers so brand pr
 
 | Layer | Control | Design intent & when to use |
 | --- | --- | --- |
-| Theme default radius | `--mp-sys-radius-sm / md / lg / pill` and `--mp-button-border-radius`, `--mp-tag-border-radius`, `--mp-search-field-radius` | Owns platform and brand corner defaults (for example mobile `Search` defaults to `sys-radius-pill`, and `Themes.firefly` sets capsule buttons via `--mp-button-border-radius`) without requiring template changes. |
+| Theme default radius | `--mp-sys-radius-sm / md / lg / pill` and `--mp-button-border-radius`, `--mp-tag-border-radius`, `--mp-search-field-border-radius` | Owns platform and brand corner defaults (for example mobile `Search` defaults to `sys-radius-pill`, and `Themes.firefly` sets capsule buttons via `--mp-button-border-radius`) without requiring template changes. |
 | Local geometric intent | Component `shape` prop (`'default' \| 'rounded' \| 'pill' \| 'circle'` on `Button`; `'default' \| 'rounded' \| 'pill'` on `ButtonGroup`, `Tag`, and `Search`) | `'default'` inherits the active theme radius token; pass `shape="circle"`, `shape="pill"`, or `shape="rounded"` for circular icon buttons, pill tags, or rectangular overrides inside `Themes.firefly`. |
 | Visual surface hierarchy | Component `variant` prop (`default`, `outline`, `tonal`, `text`, etc.) | Controls fill, border, and foreground emphasis only, never outer corner roundness, and composes freely with any `shape`. |
 

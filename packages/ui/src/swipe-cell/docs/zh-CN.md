@@ -135,7 +135,7 @@ import { SwipeCell, type SwipeCellProps, type SwipeCellInstance } from '@maple-d
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--mp-swipe-cell-background` | `transparent` | `background` |
+| `--mp-swipe-cell-background-color` | `transparent` | `background` |
 | `--mp-swipe-cell-transition` | `transform 0.2s ease` | `transition` |
 
 </div>
@@ -144,7 +144,7 @@ import { SwipeCell, type SwipeCellProps, type SwipeCellInstance } from '@maple-d
 
 ```css
 .component-theme {
-  --mp-swipe-cell-background: transparent;
+  --mp-swipe-cell-background-color: transparent;
 }
 ```
 

@@ -110,7 +110,7 @@ Card 不再提供 loading 属性，也不替换正文或因加载状态拦截 cl
 
 ## Loading overlay 命名（2026-09-08）
 
-加载覆盖层的类名由 `.mp-loading__content-mask` 改为 `.mp-loading__content-overlay`，背景 token 由 `--mp-loading-mask-background` 改为 `--mp-loading-overlay-background`。自定义样式需要同步更新；不保留旧别名。指令 `background` 配置不变，遮罩点击拦截行为不变。
+加载覆盖层的类名由 `.mp-loading__content-mask` 改为 `.mp-loading__content-overlay`，背景 token 由 `--mp-loading-mask-background` 改为 `--mp-loading-overlay-background-color`。自定义样式需要同步更新；不保留旧别名。指令 `background` 配置不变，遮罩点击拦截行为不变。
 
 ## Button 同源实现（2026-09-08）
 

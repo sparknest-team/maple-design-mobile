@@ -48,7 +48,7 @@
     margin: 0;
     min-height: var(--mp-tabs-control-height);
     min-width: var(--mp-tabs-control-height);
-    border-radius: var(--mp-tabs-radius);
+    border-radius: var(--mp-tabs-border-radius);
     &:disabled {
       cursor: not-allowed;
       color: var(--mp-tabs-title-text-color-disabled);
@@ -115,7 +115,7 @@
     bottom: 0;
     height: var(--mp-tabs-indicator-size);
     background: var(--mp-tabs-title-text-color-active);
-    border-radius: var(--mp-tabs-indicator-radius);
+    border-radius: var(--mp-tabs-indicator-border-radius);
     pointer-events: none;
   }
   &--variant-line&--indicator-reverse &--tab-active::after {
@@ -123,9 +123,9 @@
     bottom: auto;
   }
   &--variant-card &__tab {
-    background: var(--mp-tabs-muted-background);
+    background: var(--mp-tabs-muted-background-color);
     border-color: var(--mp-tabs-border-color);
-    border-radius: var(--mp-tabs-radius) var(--mp-tabs-radius) 0 0;
+    border-radius: var(--mp-tabs-border-radius) var(--mp-tabs-border-radius) 0 0;
   }
   &--variant-card:not(&--vertical) &__tab + &__tab {
     margin-inline-start: ~'min(0px, calc(var(--mp-tabs-tab-gap) - var(--mp-tabs-border-width)))';
@@ -135,7 +135,7 @@
   }
   &--variant-card &--tab-active {
     z-index: 2;
-    background: var(--mp-tabs-background);
+    background: var(--mp-tabs-background-color);
     border-bottom-color: transparent;
   }
   &--variant-card &--tab-active::after {
@@ -144,12 +144,12 @@
     inset-inline: 0;
     bottom: calc(-1 * var(--mp-tabs-border-width));
     height: var(--mp-tabs-border-width);
-    background: var(--mp-tabs-background);
+    background: var(--mp-tabs-background-color);
     pointer-events: none;
   }
   &--variant-outline &__tab {
     border-color: transparent;
-    border-radius: var(--mp-tabs-radius) var(--mp-tabs-radius) 0 0;
+    border-radius: var(--mp-tabs-border-radius) var(--mp-tabs-border-radius) 0 0;
   }
   &--variant-outline &--tab-active {
     z-index: 1;
@@ -162,7 +162,7 @@
     inset-inline: 0;
     bottom: calc(-1 * var(--mp-tabs-border-width));
     height: var(--mp-tabs-border-width);
-    background: var(--mp-tabs-background);
+    background: var(--mp-tabs-background-color);
     pointer-events: none;
   }
   &--variant-plain &--tab-active {
@@ -170,26 +170,26 @@
   }
   &--variant-capsule &__nav-list {
     padding: var(--mp-tabs-group-padding);
-    border-radius: var(--mp-tabs-capsule-radius);
-    background: var(--mp-tabs-muted-background);
+    border-radius: var(--mp-tabs-capsule-border-radius);
+    background: var(--mp-tabs-muted-background-color);
   }
   &--variant-capsule &__tab {
-    border-radius: var(--mp-tabs-capsule-radius);
+    border-radius: var(--mp-tabs-capsule-border-radius);
   }
   &--variant-capsule &--tab-active {
-    background: var(--mp-tabs-background);
+    background: var(--mp-tabs-background-color);
     box-shadow: var(--mp-tabs-active-shadow);
   }
   &--variant-enclosed &__nav-list {
     padding: var(--mp-tabs-group-padding);
-    background: var(--mp-tabs-muted-background);
-    border-radius: var(--mp-tabs-radius);
+    background: var(--mp-tabs-muted-background-color);
+    border-radius: var(--mp-tabs-border-radius);
   }
   &--variant-enclosed &__tab {
-    border-radius: var(--mp-tabs-radius);
+    border-radius: var(--mp-tabs-border-radius);
   }
   &--variant-enclosed &--tab-active {
-    background: var(--mp-tabs-background);
+    background: var(--mp-tabs-background-color);
     box-shadow: var(--mp-tabs-active-shadow);
   }
   &--vertical {
@@ -254,7 +254,7 @@
 @media (hover: hover) and (pointer: fine) {
   .mp-tabs:not(.mp-tabs--variant-line):not(.mp-tabs--variant-outline)
     .mp-tabs__tab:not(.mp-tabs--tab-disabled):not(.mp-tabs--tab-active):hover {
-    background: var(--mp-tabs-hover-background);
+    background: var(--mp-tabs-hover-background-color);
   }
   .mp-tabs--variant-line .mp-tabs__tab:not(.mp-tabs--tab-disabled):hover,
   .mp-tabs--variant-outline .mp-tabs__tab:not(.mp-tabs--tab-disabled):hover {

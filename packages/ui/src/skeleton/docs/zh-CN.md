@@ -127,7 +127,7 @@ import {
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--mp-skeleton-animation-background` | `linear-gradient(90deg, transparent, var(--mp-sys-color-surface-default), transparent)` | `background` |
+| `--mp-skeleton-animation-background-color` | `linear-gradient(90deg, transparent, var(--mp-sys-color-surface-default), transparent)` | `background` |
 | `--mp-skeleton-animation-duration` | `1s` | `animation` |
 | `--mp-skeleton-avatar-background-color` | `var(--mp-sys-color-state-hover)` | `background-color` |
 | `--mp-skeleton-avatar-border-radius` | `50%` | `border-radius` |
@@ -156,7 +156,7 @@ import {
 
 ```css
 .component-theme {
-  --mp-skeleton-animation-background: linear-gradient(90deg, transparent, var(--mp-sys-color-surface-default), transparent);
+  --mp-skeleton-animation-background-color: linear-gradient(90deg, transparent, var(--mp-sys-color-surface-default), transparent);
 }
 ```
 

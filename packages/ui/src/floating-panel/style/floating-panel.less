@@ -11,7 +11,7 @@
   border-top-right-radius: var(--mp-floating-panel-border-radius);
   border-bottom-right-radius: 0;
   border-bottom-left-radius: 0;
-  background-color: var(--mp-floating-panel-background);
+  background-color: var(--mp-floating-panel-background-color);
   box-shadow: var(--mp-floating-panel-box-shadow);
   backdrop-filter: var(--mp-floating-panel-backdrop-filter);
   will-change: transform;
@@ -27,7 +27,7 @@
     width: 100%;
     background-color: inherit;
     // cover the bottom shadow of the panel
-    box-shadow: 0 -1px var(--mp-floating-panel-background);
+    box-shadow: 0 -1px var(--mp-floating-panel-background-color);
   }
 
   &__header {
@@ -42,7 +42,7 @@
       width: var(--mp-floating-panel-toolbar-width);
       height: var(--mp-floating-panel-toolbar-height);
       border-radius: var(--mp-floating-panel-toolbar-border-radius);
-      background: var(--mp-floating-panel-toolbar-background);
+      background: var(--mp-floating-panel-toolbar-background-color);
     }
   }
 

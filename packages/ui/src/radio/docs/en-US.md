@@ -346,7 +346,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | --- | --- | --- |
 | `--mp-radio-action-padding` | `6px` | `padding` |
 | `--mp-radio-animation-duration` | `var(--mp-sys-motion-duration-standard)` | `transition` |
-| `--mp-radio-control-background` | `var(--mp-sys-color-surface-default)` | `background` |
+| `--mp-radio-control-background-color` | `var(--mp-sys-color-surface-default)` | `background` |
 | `--mp-radio-control-border-width` | `2px` | `border` |
 | `--mp-radio-control-color` | `var(--mp-sys-color-border-default)` | `border-color`, `color` |
 | `--mp-radio-control-color-checked` | `var(--mp-sys-color-accent)` | `background`, `border-color`, `color` |
@@ -360,28 +360,28 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-radio-label-text-color-disabled` | `var(--mp-sys-color-content-disabled)` | `color` |
 | `--mp-radio-outline-border-radius` | `var(--mp-sys-control-radius)` | `border-bottom-left-radius`, `border-bottom-right-radius`, `border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius`, `border-top-left-radius`, `border-top-right-radius` |
 | `--mp-radio-segment-border-radius` | `var(--mp-sys-control-radius)` | `border-radius` |
-| `--mp-radio-status-danger-bg-color` | `var(--mp-radio-status-danger-color)` | `background` |
+| `--mp-radio-status-danger-background-color` | `var(--mp-radio-status-danger-color)` | `background` |
 | `--mp-radio-status-danger-color` | `var(--mp-sys-color-status-danger)` | `background`, `border-color`, `color` |
 | `--mp-radio-status-danger-text-color` | `var(--mp-sys-color-content-on-danger)` | `color` |
-| `--mp-radio-status-default-bg-color` | `var(--mp-radio-status-default-color)` | `background` |
+| `--mp-radio-status-default-background-color` | `var(--mp-radio-status-default-color)` | `background` |
 | `--mp-radio-status-default-color` | `var(--mp-sys-color-status-default)` | `background`, `border-color`, `color` |
 | `--mp-radio-status-default-text-color` | `var(--mp-sys-color-content-on-default)` | `color` |
-| `--mp-radio-status-info-bg-color` | `var(--mp-radio-status-info-color)` | `background` |
+| `--mp-radio-status-info-background-color` | `var(--mp-radio-status-info-color)` | `background` |
 | `--mp-radio-status-info-color` | `var(--mp-sys-color-status-info)` | `background`, `border-color`, `color` |
 | `--mp-radio-status-info-text-color` | `var(--mp-sys-color-content-on-info)` | `color` |
-| `--mp-radio-status-primary-bg-color` | `var(--mp-radio-status-primary-color)` | `background` |
+| `--mp-radio-status-primary-background-color` | `var(--mp-radio-status-primary-color)` | `background` |
 | `--mp-radio-status-primary-color` | `var(--mp-sys-color-action-primary)` | `background`, `border-color`, `color` |
 | `--mp-radio-status-primary-text-color` | `var(--mp-sys-color-content-on-action)` | `color` |
-| `--mp-radio-status-secondary-bg-color` | `var(--mp-radio-status-secondary-color)` | `background` |
+| `--mp-radio-status-secondary-background-color` | `var(--mp-radio-status-secondary-color)` | `background` |
 | `--mp-radio-status-secondary-color` | `var(--mp-sys-color-status-secondary)` | `background`, `border-color`, `color` |
 | `--mp-radio-status-secondary-text-color` | `var(--mp-sys-color-content-on-secondary)` | `color` |
-| `--mp-radio-status-success-bg-color` | `var(--mp-radio-status-success-color)` | `background` |
+| `--mp-radio-status-success-background-color` | `var(--mp-radio-status-success-color)` | `background` |
 | `--mp-radio-status-success-color` | `var(--mp-sys-color-status-success)` | `background`, `border-color`, `color` |
 | `--mp-radio-status-success-text-color` | `var(--mp-sys-color-content-on-success)` | `color` |
-| `--mp-radio-status-tertiary-bg-color` | `var(--mp-radio-status-tertiary-color)` | `background` |
+| `--mp-radio-status-tertiary-background-color` | `var(--mp-radio-status-tertiary-color)` | `background` |
 | `--mp-radio-status-tertiary-color` | `var(--mp-sys-color-status-tertiary)` | `background`, `border-color`, `color` |
 | `--mp-radio-status-tertiary-text-color` | `var(--mp-sys-color-content-on-tertiary)` | `color` |
-| `--mp-radio-status-warning-bg-color` | `var(--mp-radio-status-warning-color)` | `background` |
+| `--mp-radio-status-warning-background-color` | `var(--mp-radio-status-warning-color)` | `background` |
 | `--mp-radio-status-warning-color` | `var(--mp-sys-color-status-warning)` | `background`, `border-color`, `color` |
 | `--mp-radio-status-warning-text-color` | `var(--mp-sys-color-content-on-warning)` | `color` |
 

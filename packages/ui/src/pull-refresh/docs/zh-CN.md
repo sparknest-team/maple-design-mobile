@@ -64,7 +64,7 @@ import { PullRefresh, type PullRefreshProps, type PullRefreshInstance } from '@m
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--mp-pull-refresh-background` | `#fff` | `background-color` |
+| `--mp-pull-refresh-background-color` | `#fff` | `background-color` |
 | `--mp-pull-refresh-color` | `var(--mp-sys-color-content-brand)` | `color` |
 | `--mp-pull-refresh-icon-size` | `25px` | `font-size` |
 | `--mp-pull-refresh-size` | `40px` | `height`, `width` |
@@ -76,7 +76,7 @@ import { PullRefresh, type PullRefreshProps, type PullRefreshInstance } from '@m
 
 ```css
 .component-theme {
-  --mp-pull-refresh-background: #fff;
+  --mp-pull-refresh-background-color: #fff;
 }
 ```
 

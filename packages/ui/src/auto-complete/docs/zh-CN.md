@@ -268,10 +268,10 @@ refresh 可在编辑器未打开时重试组件自有的异步选项读取，沿
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--mp-auto-complete-option-bg-default` | `var(--mp-select-popup-option-bg)` | `background-color` |
-| `--mp-auto-complete-option-bg-disabled` | `var(--mp-select-popup-option-bg-disabled)` | `background-color` |
-| `--mp-auto-complete-option-bg-hover` | `var(--mp-select-popup-option-bg-hover)` | `background-color` |
-| `--mp-auto-complete-option-bg-selected` | `var(--mp-select-popup-option-bg-selected)` | `background-color` |
+| `--mp-auto-complete-option-background-color-default` | `var(--mp-select-popup-option-background-color)` | `background-color` |
+| `--mp-auto-complete-option-background-color-disabled` | `var(--mp-select-popup-option-background-color-disabled)` | `background-color` |
+| `--mp-auto-complete-option-background-color-hover` | `var(--mp-select-popup-option-background-color-hover)` | `background-color` |
+| `--mp-auto-complete-option-background-color-selected` | `var(--mp-select-popup-option-background-color-selected)` | `background-color` |
 | `--mp-auto-complete-option-font-weight-selected` | `var(--mp-select-popup-option-font-weight-selected)` | `font-weight` |
 | `--mp-auto-complete-option-height` | `var(--mp-select-popup-option-height)` | `line-height` |
 | `--mp-auto-complete-option-padding-horizontal` | `var(--mp-select-popup-option-padding-horizontal)` | `padding-inline` |
@@ -279,7 +279,7 @@ refresh 可在编辑器未打开时重试组件自有的异步选项读取，沿
 | `--mp-auto-complete-option-text-color-disabled` | `var(--mp-select-popup-option-text-color-disabled)` | `color` |
 | `--mp-auto-complete-option-text-color-hover` | `var(--mp-select-popup-option-text-color-hover)` | `color` |
 | `--mp-auto-complete-option-text-color-selected` | `var(--mp-select-popup-option-text-color-selected)` | `color` |
-| `--mp-auto-complete-popup-bg` | `var(--mp-select-popup-bg)` | `background-color` |
+| `--mp-auto-complete-popup-background-color` | `var(--mp-select-popup-background-color)` | `background-color` |
 | `--mp-auto-complete-popup-border-color` | `var(--mp-select-popup-border-color)` | `border` |
 | `--mp-auto-complete-popup-border-radius` | `var(--mp-select-popup-border-radius)` | `border-radius` |
 | `--mp-auto-complete-popup-box-shadow` | `var(--mp-select-popup-box-shadow)` | `box-shadow` |

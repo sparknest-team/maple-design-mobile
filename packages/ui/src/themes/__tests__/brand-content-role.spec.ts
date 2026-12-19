@@ -26,6 +26,8 @@ test.each(['firefly'] as const)('%s semantic text follows its action and status 
       mode === 'dark' ? 'var(--mp-sys-color-status-info)' : 'var(--mp-sys-color-content-info)',
     )
     expect(theme['--mp-checkbox-control-color-checked']).toBe(mode === 'dark' ? '#CFC7FF' : 'rgb(207, 199, 255)')
-    expect(theme['--mp-date-calendar-selected-background']).toBe(mode === 'dark' ? '#CFC7FF' : 'rgb(207, 199, 255)')
+    expect(theme['--mp-date-calendar-selected-background-color']).toBe(
+      mode === 'dark' ? '#CFC7FF' : 'rgb(207, 199, 255)',
+    )
   }
 })

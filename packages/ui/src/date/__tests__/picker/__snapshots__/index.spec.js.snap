@@ -41,7 +41,7 @@ exports[`datePicker disabledDate 1`] = `
                             <!--v-if--><span class="mp-button__content"></span>
                             <div class="mp-hover-overlay"></div><span class="mp-button__border" aria-hidden="true"></span><span class="mp-button__border-state" aria-hidden="true"></span>
                           </button></li>
-                        <li class=""><button mp-day-picker-cover="" aria-pressed="true" mp-date-picker-color-cover="false" class="mp-button mp-button--size-md mp-button--status-primary mp-button--variant-default mp-button--shape-circle mp-elevation--1 mp-day-picker__button mp-day-picker__button--usable" style="color: var(--mp-date-calendar-selected-color); background: var(--mp-date-calendar-selected-background);" type="button">
+                        <li class=""><button mp-day-picker-cover="" aria-pressed="true" mp-date-picker-color-cover="false" class="mp-button mp-button--size-md mp-button--status-primary mp-button--variant-default mp-button--shape-circle mp-elevation--1 mp-day-picker__button mp-day-picker__button--usable" style="color: var(--mp-date-calendar-selected-color); background: var(--mp-date-calendar-selected-background-color);" type="button">
                             <!--v-if-->
                             <!--v-if--><span class="mp-button__content">1</span>
                             <div class="mp-hover-overlay"></div><span class="mp-button__border" aria-hidden="true"></span><span class="mp-button__border-state" aria-hidden="true"></span>
@@ -379,7 +379,7 @@ exports[`datePicker rerender date panel when max or min changes 1`] = `
                             <!--v-if--><span class="mp-button__content">22</span>
                             <div class="mp-hover-overlay"></div><span class="mp-button__border" aria-hidden="true"></span><span class="mp-button__border-state" aria-hidden="true"></span>
                           </button></li>
-                        <li class=""><button mp-day-picker-cover="" aria-pressed="true" mp-date-picker-color-cover="false" class="mp-button mp-button--size-md mp-button--status-primary mp-button--variant-default mp-button--shape-circle mp-elevation--1 mp-day-picker__button mp-day-picker__button--usable" style="color: var(--mp-date-calendar-selected-color); background: var(--mp-date-calendar-selected-background);" type="button">
+                        <li class=""><button mp-day-picker-cover="" aria-pressed="true" mp-date-picker-color-cover="false" class="mp-button mp-button--size-md mp-button--status-primary mp-button--variant-default mp-button--shape-circle mp-elevation--1 mp-day-picker__button mp-day-picker__button--usable" style="color: var(--mp-date-calendar-selected-color); background: var(--mp-date-calendar-selected-background-color);" type="button">
                             <!--v-if-->
                             <!--v-if--><span class="mp-button__content">23</span>
                             <div class="mp-hover-overlay"></div><span class="mp-button__border" aria-hidden="true"></span><span class="mp-button__border-state" aria-hidden="true"></span>

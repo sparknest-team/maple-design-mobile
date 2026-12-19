@@ -166,32 +166,32 @@ import { Message, type MessageProps, type MessageInstance } from '@maple-design/
 | `--mp-message-close-margin-right` | `4px` | `margin-inline-end` |
 | `--mp-message-close-size` | `32px` | `height`, `width` |
 | `--mp-message-content-padding` | `14px 16px` | `padding` |
-| `--mp-message-default-danger-bg` | `var(--mp-sys-color-status-danger)` | `background-color` |
+| `--mp-message-default-danger-background-color` | `var(--mp-sys-color-status-danger)` | `background-color` |
 | `--mp-message-default-danger-border-color` | `transparent` | `border-color` |
 | `--mp-message-default-danger-close-color` | `var(--mp-sys-color-content-on-danger)` | `color` |
 | `--mp-message-default-danger-content-color` | `var(--mp-sys-color-content-on-danger)` | `color` |
 | `--mp-message-default-danger-icon-color` | `var(--mp-sys-color-content-on-danger)` | `color` |
-| `--mp-message-default-default-bg` | `var(--mp-sys-color-status-default)` | `background-color` |
+| `--mp-message-default-default-background-color` | `var(--mp-sys-color-status-default)` | `background-color` |
 | `--mp-message-default-default-border-color` | `transparent` | `border-color` |
 | `--mp-message-default-default-close-color` | `var(--mp-sys-color-content-on-default)` | `color` |
 | `--mp-message-default-default-content-color` | `var(--mp-sys-color-content-on-default)` | `color` |
 | `--mp-message-default-default-icon-color` | `var(--mp-sys-color-content-on-default)` | `color` |
-| `--mp-message-default-info-bg` | `var(--mp-sys-color-status-info)` | `background-color` |
+| `--mp-message-default-info-background-color` | `var(--mp-sys-color-status-info)` | `background-color` |
 | `--mp-message-default-info-border-color` | `transparent` | `border-color` |
 | `--mp-message-default-info-close-color` | `var(--mp-sys-color-content-on-info)` | `color` |
 | `--mp-message-default-info-content-color` | `var(--mp-sys-color-content-on-info)` | `color` |
 | `--mp-message-default-info-icon-color` | `var(--mp-sys-color-content-on-info)` | `color` |
-| `--mp-message-default-primary-bg` | `var(--mp-sys-color-action-primary)` | `background-color` |
+| `--mp-message-default-primary-background-color` | `var(--mp-sys-color-action-primary)` | `background-color` |
 | `--mp-message-default-primary-border-color` | `transparent` | `border-color` |
 | `--mp-message-default-primary-close-color` | `var(--mp-sys-color-content-on-action)` | `color` |
 | `--mp-message-default-primary-content-color` | `var(--mp-sys-color-content-on-action)` | `color` |
 | `--mp-message-default-primary-icon-color` | `var(--mp-sys-color-content-on-action)` | `color` |
-| `--mp-message-default-success-bg` | `var(--mp-sys-color-status-success)` | `background-color` |
+| `--mp-message-default-success-background-color` | `var(--mp-sys-color-status-success)` | `background-color` |
 | `--mp-message-default-success-border-color` | `transparent` | `border-color` |
 | `--mp-message-default-success-close-color` | `var(--mp-sys-color-content-on-success)` | `color` |
 | `--mp-message-default-success-content-color` | `var(--mp-sys-color-content-on-success)` | `color` |
 | `--mp-message-default-success-icon-color` | `var(--mp-sys-color-content-on-success)` | `color` |
-| `--mp-message-default-warning-bg` | `var(--mp-sys-color-status-warning)` | `background-color` |
+| `--mp-message-default-warning-background-color` | `var(--mp-sys-color-status-warning)` | `background-color` |
 | `--mp-message-default-warning-border-color` | `transparent` | `border-color` |
 | `--mp-message-default-warning-close-color` | `var(--mp-sys-color-content-on-warning)` | `color` |
 | `--mp-message-default-warning-content-color` | `var(--mp-sys-color-content-on-warning)` | `color` |
@@ -202,62 +202,62 @@ import { Message, type MessageProps, type MessageInstance } from '@maple-design/
 | `--mp-message-icon-font-size` | `20px` | `font-size` |
 | `--mp-message-icon-margin` | `0 8px` | `margin` |
 | `--mp-message-margin` | `6px 24px` | `margin` |
-| `--mp-message-text-danger-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
+| `--mp-message-text-danger-background-color` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
 | `--mp-message-text-danger-border-color` | `transparent` | `border-color` |
 | `--mp-message-text-danger-close-color` | `var(--mp-sys-color-content-danger)` | `color` |
 | `--mp-message-text-danger-content-color` | `var(--mp-sys-color-content-danger)` | `color` |
 | `--mp-message-text-danger-icon-color` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-message-text-default-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
+| `--mp-message-text-default-background-color` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
 | `--mp-message-text-default-border-color` | `transparent` | `border-color` |
 | `--mp-message-text-default-close-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-message-text-default-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-message-text-default-icon-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-message-text-info-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
+| `--mp-message-text-info-background-color` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
 | `--mp-message-text-info-border-color` | `transparent` | `border-color` |
 | `--mp-message-text-info-close-color` | `var(--mp-sys-color-content-info)` | `color` |
 | `--mp-message-text-info-content-color` | `var(--mp-sys-color-content-info)` | `color` |
 | `--mp-message-text-info-icon-color` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-message-text-primary-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
+| `--mp-message-text-primary-background-color` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
 | `--mp-message-text-primary-border-color` | `transparent` | `border-color` |
 | `--mp-message-text-primary-close-color` | `var(--mp-sys-color-content-brand)` | `color` |
 | `--mp-message-text-primary-content-color` | `var(--mp-sys-color-content-brand)` | `color` |
 | `--mp-message-text-primary-icon-color` | `var(--mp-sys-color-content-brand)` | `color` |
-| `--mp-message-text-success-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
+| `--mp-message-text-success-background-color` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
 | `--mp-message-text-success-border-color` | `transparent` | `border-color` |
 | `--mp-message-text-success-close-color` | `var(--mp-sys-color-content-success)` | `color` |
 | `--mp-message-text-success-content-color` | `var(--mp-sys-color-content-success)` | `color` |
 | `--mp-message-text-success-icon-color` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-message-text-warning-bg` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
+| `--mp-message-text-warning-background-color` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
 | `--mp-message-text-warning-border-color` | `transparent` | `border-color` |
 | `--mp-message-text-warning-close-color` | `var(--mp-sys-color-content-warning)` | `color` |
 | `--mp-message-text-warning-content-color` | `var(--mp-sys-color-content-warning)` | `color` |
 | `--mp-message-text-warning-icon-color` | `var(--mp-sys-color-content-warning)` | `color` |
-| `--mp-message-tonal-danger-bg` | `color-mix(in srgb, var(--mp-sys-color-status-danger) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
+| `--mp-message-tonal-danger-background-color` | `color-mix(in srgb, var(--mp-sys-color-status-danger) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
 | `--mp-message-tonal-danger-border-color` | `transparent` | `border-color` |
 | `--mp-message-tonal-danger-close-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-message-tonal-danger-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-message-tonal-danger-icon-color` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-message-tonal-default-bg` | `color-mix(in srgb, var(--mp-sys-color-content-primary) var(--mp-sys-recipe-tonal-neutral-default), transparent)` | `background-color` |
+| `--mp-message-tonal-default-background-color` | `color-mix(in srgb, var(--mp-sys-color-content-primary) var(--mp-sys-recipe-tonal-neutral-default), transparent)` | `background-color` |
 | `--mp-message-tonal-default-border-color` | `transparent` | `border-color` |
 | `--mp-message-tonal-default-close-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-message-tonal-default-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-message-tonal-default-icon-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-message-tonal-info-bg` | `color-mix(in srgb, var(--mp-sys-color-status-info) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
+| `--mp-message-tonal-info-background-color` | `color-mix(in srgb, var(--mp-sys-color-status-info) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
 | `--mp-message-tonal-info-border-color` | `transparent` | `border-color` |
 | `--mp-message-tonal-info-close-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-message-tonal-info-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-message-tonal-info-icon-color` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-message-tonal-primary-bg` | `color-mix(in srgb, var(--mp-sys-color-action-primary) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
+| `--mp-message-tonal-primary-background-color` | `color-mix(in srgb, var(--mp-sys-color-action-primary) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
 | `--mp-message-tonal-primary-border-color` | `transparent` | `border-color` |
 | `--mp-message-tonal-primary-close-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-message-tonal-primary-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-message-tonal-primary-icon-color` | `var(--mp-sys-color-content-brand)` | `color` |
-| `--mp-message-tonal-success-bg` | `color-mix(in srgb, var(--mp-sys-color-status-success) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
+| `--mp-message-tonal-success-background-color` | `color-mix(in srgb, var(--mp-sys-color-status-success) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
 | `--mp-message-tonal-success-border-color` | `transparent` | `border-color` |
 | `--mp-message-tonal-success-close-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-message-tonal-success-content-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-message-tonal-success-icon-color` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-message-tonal-warning-bg` | `color-mix(in srgb, var(--mp-sys-color-status-warning) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
+| `--mp-message-tonal-warning-background-color` | `color-mix(in srgb, var(--mp-sys-color-status-warning) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
 | `--mp-message-tonal-warning-border-color` | `transparent` | `border-color` |
 | `--mp-message-tonal-warning-close-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-message-tonal-warning-content-color` | `var(--mp-sys-color-content-primary)` | `color` |

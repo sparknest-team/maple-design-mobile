@@ -113,7 +113,7 @@ const surface: PaperProps = { onClick: (event: MouseEvent) => event.preventDefau
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--mp-paper-background` | `var(--mp-sys-color-surface-default)` | `background` |
+| `--mp-paper-background-color` | `var(--mp-sys-color-surface-default)` | `background` |
 | `--mp-paper-border-color` | `var(--mp-sys-surface-card-border-color)` | `border` |
 | `--mp-paper-border-radius` | `var(--mp-sys-surface-card-radius)` | `border-radius` |
 | `--mp-paper-border-width` | `var(--mp-sys-surface-card-border-width)` | `border` |
@@ -126,7 +126,7 @@ const surface: PaperProps = { onClick: (event: MouseEvent) => event.preventDefau
 
 ```css
 .component-theme {
-  --mp-paper-background: var(--mp-sys-color-surface-default);
+  --mp-paper-background-color: var(--mp-sys-color-surface-default);
 }
 ```
 

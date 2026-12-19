@@ -123,7 +123,7 @@ outline 变体通过边框、filled 通过背景、standard 通过底线反馈�
 | `--mp-field-clear-icon-color` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-field-clear-icon-size` | `var(--mp-field-icon-size)` | `font-size` |
 | `--mp-field-clear-padding` | `4px` | `padding` |
-| `--mp-field-clear-radius` | `50%` | `border-radius` |
+| `--mp-field-clear-border-radius` | `50%` | `border-radius` |
 | `--mp-field-clear-visibility` | `visible` | `visibility` |
 | `--mp-field-content-gap` | `8px` | `gap`, `padding-inline-end`, `padding-inline-start` |
 | `--mp-field-content-padding-vertical` | `8px` | `padding`, `top` |
@@ -152,27 +152,27 @@ outline 变体通过边框、filled 通过背景、standard 通过底线反馈�
 | `--mp-field-size-xl-height` | `calc(var(--mp-sys-control-height-xl) + 4px)` | `flex`, `height`, `min-height` |
 | `--mp-field-size-xs-font-size` | `12px` | `font-size` |
 | `--mp-field-size-xs-height` | `calc(var(--mp-sys-control-height-xs) - 12px)` | `flex`, `height`, `min-height` |
-| `--mp-field-status-danger-background` | `var(--mp-field-variant-filled-background-error)` | `background` |
+| `--mp-field-status-danger-background-color` | `var(--mp-field-variant-filled-background-color-error)` | `background` |
 | `--mp-field-status-danger-color` | `var(--mp-field-error-color)` | `border-bottom-color`, `border-color`, `color` |
-| `--mp-field-status-info-background` | `color-mix(in srgb, var(--mp-field-status-info-color) 12%, var(--mp-field-variant-filled-background))` | `background` |
+| `--mp-field-status-info-background-color` | `color-mix(in srgb, var(--mp-field-status-info-color) 12%, var(--mp-field-variant-filled-background-color))` | `background` |
 | `--mp-field-status-info-color` | `var(--mp-sys-color-status-info)` | `background`, `border-bottom-color`, `border-color`, `color` |
-| `--mp-field-status-primary-background` | `color-mix(in srgb, var(--mp-field-status-primary-color) 12%, var(--mp-field-variant-filled-background))` | `background` |
+| `--mp-field-status-primary-background-color` | `color-mix(in srgb, var(--mp-field-status-primary-color) 12%, var(--mp-field-variant-filled-background-color))` | `background` |
 | `--mp-field-status-primary-color` | `var(--mp-sys-color-action-primary)` | `background`, `border-bottom-color`, `border-color`, `color` |
-| `--mp-field-status-secondary-background` | `color-mix(in srgb, var(--mp-field-status-secondary-color) 10%, var(--mp-field-variant-filled-background))` | `background` |
+| `--mp-field-status-secondary-background-color` | `color-mix(in srgb, var(--mp-field-status-secondary-color) 10%, var(--mp-field-variant-filled-background-color))` | `background` |
 | `--mp-field-status-secondary-color` | `var(--mp-sys-color-content-secondary)` | `background`, `border-bottom-color`, `border-color`, `color` |
-| `--mp-field-status-success-background` | `color-mix(in srgb, var(--mp-field-status-success-color) 12%, var(--mp-field-variant-filled-background))` | `background` |
+| `--mp-field-status-success-background-color` | `color-mix(in srgb, var(--mp-field-status-success-color) 12%, var(--mp-field-variant-filled-background-color))` | `background` |
 | `--mp-field-status-success-color` | `var(--mp-sys-color-status-success)` | `background`, `border-bottom-color`, `border-color`, `color` |
-| `--mp-field-status-tertiary-background` | `color-mix(in srgb, var(--mp-field-status-tertiary-color) 10%, var(--mp-field-variant-filled-background))` | `background` |
+| `--mp-field-status-tertiary-background-color` | `color-mix(in srgb, var(--mp-field-status-tertiary-color) 10%, var(--mp-field-variant-filled-background-color))` | `background` |
 | `--mp-field-status-tertiary-color` | `var(--mp-sys-color-content-tertiary)` | `background`, `border-bottom-color`, `border-color`, `color` |
-| `--mp-field-status-warning-background` | `color-mix(in srgb, var(--mp-field-status-warning-color) 12%, var(--mp-field-variant-filled-background))` | `background` |
+| `--mp-field-status-warning-background-color` | `color-mix(in srgb, var(--mp-field-status-warning-color) 12%, var(--mp-field-variant-filled-background-color))` | `background` |
 | `--mp-field-status-warning-color` | `var(--mp-sys-color-status-warning)` | `background`, `border-bottom-color`, `border-color`, `color` |
 | `--mp-field-suffix-text-color` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-field-variant-filled-background` | `var(--mp-sys-color-surface-muted)` | `background` |
-| `--mp-field-variant-filled-background-disabled` | `var(--mp-color-fill-2)` | `background` |
-| `--mp-field-variant-filled-background-error` | `color-mix(in srgb, var(--mp-sys-color-status-danger) var(--mp-sys-recipe-tonal-mix), var(--mp-sys-color-surface-default))` | `background` |
-| `--mp-field-variant-filled-background-focus` | `var(--mp-color-fill-3)` | `background` |
-| `--mp-field-variant-filled-background-hover` | `var(--mp-sys-color-state-hover)` | `background` |
-| `--mp-field-variant-outline-background` | `transparent` | `background` |
+| `--mp-field-variant-filled-background-color` | `var(--mp-sys-color-surface-muted)` | `background` |
+| `--mp-field-variant-filled-background-color-disabled` | `var(--mp-color-fill-2)` | `background` |
+| `--mp-field-variant-filled-background-color-error` | `color-mix(in srgb, var(--mp-sys-color-status-danger) var(--mp-sys-recipe-tonal-mix), var(--mp-sys-color-surface-default))` | `background` |
+| `--mp-field-variant-filled-background-color-focus` | `var(--mp-color-fill-3)` | `background` |
+| `--mp-field-variant-filled-background-color-hover` | `var(--mp-sys-color-state-hover)` | `background` |
+| `--mp-field-variant-outline-background-color` | `transparent` | `background` |
 | `--mp-field-variant-outline-border-color` | `var(--mp-sys-color-border-default)` | `border`, `border-color` |
 | `--mp-field-variant-outline-border-color-disabled` | `var(--mp-sys-color-border-subtle)` | `border-color` |
 | `--mp-field-variant-outline-border-color-error` | `var(--mp-sys-color-status-danger)` | 组件样式 |

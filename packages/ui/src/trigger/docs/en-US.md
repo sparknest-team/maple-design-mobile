@@ -175,8 +175,8 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
-| `--mp-trigger-arrow-background` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
-| `--mp-trigger-arrow-radius` | `var(--mp-sys-radius-sm)` | `border-radius` |
+| `--mp-trigger-arrow-background-color` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
+| `--mp-trigger-arrow-border-radius` | `var(--mp-sys-radius-sm)` | `border-radius` |
 | `--mp-trigger-arrow-size` | `var(--mp-sys-space-4)` | `height`, `width` |
 | `--mp-trigger-transition-duration` | `var(--mp-sys-motion-duration-fast)` | `transition` |
 | `--mp-trigger-transition-easing` | `var(--mp-sys-motion-easing-standard)` | `transition` |
@@ -187,7 +187,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --mp-trigger-arrow-background: var(--mp-sys-color-surface-overlay);
+  --mp-trigger-arrow-background-color: var(--mp-sys-color-surface-overlay);
 }
 ```
 

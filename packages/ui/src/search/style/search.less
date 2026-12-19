@@ -4,7 +4,7 @@
   width: 100%;
   min-height: var(--mp-search-size-min-height);
   padding: var(--mp-search-spacing-padding);
-  background: var(--mp-search-color-bg);
+  background: var(--mp-search-background-color);
   text-align: start;
 
   &--shape-rounded {
@@ -31,14 +31,14 @@
     min-width: 0;
     min-height: var(--mp-search-field-size-min-height);
     padding: var(--mp-search-field-spacing-padding);
-    border-radius: var(--mp-search-field-radius);
-    background: var(--mp-search-field-color-bg);
+    border-radius: var(--mp-search-field-border-radius);
+    background: var(--mp-search-field-background-color);
   }
 
   &__label {
     flex: none;
     margin-inline-end: var(--mp-search-label-spacing-inline-end);
-    color: var(--mp-search-label-color-text);
+    color: var(--mp-search-label-text-color);
     font-size: var(--mp-search-label-font-size);
     line-height: var(--mp-search-field-size-min-height);
     white-space: nowrap;
@@ -96,7 +96,7 @@
     border: none;
 
     background: transparent;
-    color: var(--mp-search-color-icon);
+    color: var(--mp-search-icon-color);
     font: inherit;
     cursor: pointer;
 
@@ -118,7 +118,7 @@
     border: none;
 
     background: transparent;
-    color: var(--mp-search-action-color-text);
+    color: var(--mp-search-action-text-color);
     font: inherit;
     font-size: var(--mp-search-action-font-size);
     cursor: pointer;
@@ -132,7 +132,7 @@
     width: 100vw !important;
     height: 100vh !important;
     overflow: hidden !important;
-    background: var(--mp-search-color-bg);
+    background: var(--mp-search-background-color);
   }
 
   &__popup-content {
@@ -140,7 +140,7 @@
     min-height: 100vh;
     max-height: 100vh;
     overflow: auto;
-    background: var(--mp-search-color-bg);
+    background: var(--mp-search-background-color);
   }
 
   &__history {
@@ -154,10 +154,10 @@
     min-height: var(--mp-search-history-item-size-min-height);
     padding: 0;
     border: none;
-    border-bottom: 1px solid var(--mp-search-history-item-color-border);
+    border-bottom: 1px solid var(--mp-search-history-item-border-color);
 
     background: transparent;
-    color: var(--mp-search-history-item-color-text);
+    color: var(--mp-search-history-item-text-color);
     font: inherit;
     text-align: start;
     cursor: pointer;

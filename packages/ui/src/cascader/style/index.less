@@ -11,7 +11,7 @@
     white-space: nowrap;
     list-style: none;
     background-color: var(~'--mp-sys-color-surface-overlay');
-    border: 1px solid var(~'--mp-cascader-popup-color-border');
+    border: 1px solid var(~'--mp-cascader-popup-border-color');
     border-radius: var(~'--mp-cascader-popup-border-radius');
     box-shadow: var(~'--mp-cascader-popup-box-shadow');
   }
@@ -48,7 +48,7 @@
     }
 
     &:not(:last-of-type) {
-      border-inline-end: 1px solid var(~'--mp-cascader-popup-color-border');
+      border-inline-end: 1px solid var(~'--mp-cascader-popup-border-color');
     }
   }
 
@@ -118,7 +118,7 @@
     height: var(~'--mp-cascader-size-item-height');
     padding-inline-start: var(~'--mp-cascader-padding-item-left');
     line-height: var(~'--mp-cascader-size-item-height');
-    border-top: 1px solid var(~'--mp-cascader-popup-color-border');
+    border-top: 1px solid var(~'--mp-cascader-popup-border-color');
   }
 
   &-option,
@@ -186,14 +186,14 @@
   &-option:hover,
   &-search-option-hover {
     color: var(~'--mp-cascader-item-text-color-hover');
-    background-color: var(~'--mp-cascader-item-bg-hover');
+    background-color: var(~'--mp-cascader-item-background-color-hover');
 
     .mp-checkbox:not(.mp-checkbox--disabled):not(.mp-checkbox--checked):hover .mp-checkbox__control {
-      background-color: var(~'--mp-cascader-checkbox-bg-hover');
+      background-color: var(~'--mp-cascader-checkbox-background-color-hover');
     }
 
     .mp-radio:not(.mp-radio--disabled):not(.mp-radio--checked):hover .mp-radio__control {
-      background-color: var(~'--mp-cascader-checkbox-bg-hover');
+      background-color: var(~'--mp-cascader-checkbox-background-color-hover');
     }
   }
 
@@ -202,7 +202,7 @@
     &-disabled,
     &-disabled:hover {
       color: var(~'--mp-cascader-item-text-color-disabled');
-      background-color: var(~'--mp-cascader-item-bg-disabled');
+      background-color: var(~'--mp-cascader-item-background-color-disabled');
       cursor: not-allowed;
 
       .mp-cascader-option-expand-icon {
@@ -219,20 +219,20 @@
   &-search-option {
     &-active {
       color: var(~'--mp-cascader-item-text-color-hover');
-      background-color: var(~'--mp-cascader-item-bg-hover');
+      background-color: var(~'--mp-cascader-item-background-color-hover');
       transition: all var(~'--mp-sys-motion-duration-standard') var(~'--mp-sys-motion-easing-standard');
     }
 
     &-selected {
       color: var(~'--mp-cascader-item-text-color-active');
-      background-color: var(~'--mp-cascader-item-bg-active');
+      background-color: var(~'--mp-cascader-item-background-color-active');
 
       &:hover,
       &.mp-cascader-option-active,
       &.mp-cascader-search-option-active,
       &.mp-cascader-search-option-hover {
         color: var(~'--mp-cascader-item-text-color-active');
-        background-color: var(~'--mp-cascader-item-bg-hover');
+        background-color: var(~'--mp-cascader-item-background-color-hover');
       }
     }
 
@@ -241,7 +241,7 @@
     &-selected&-disabled,
     &-selected&-disabled:hover {
       color: var(~'--mp-cascader-item-text-color-disabled-active');
-      background-color: var(~'--mp-cascader-item-bg-disabled-active');
+      background-color: var(~'--mp-cascader-item-background-color-disabled-active');
     }
   }
 }

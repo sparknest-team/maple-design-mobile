@@ -322,20 +322,20 @@ import { Upload, type UploadProps, type UploadInstance } from '@maple-design/ui-
 | --- | --- | --- |
 | `--mp-upload-action-size` | `var(--mp-sys-control-touch-target)` | `height`, `width` |
 | `--mp-upload-active-color` | `var(--mp-sys-color-action-primary)` | `accent-color`, `border-color` |
-| `--mp-upload-background` | `var(--mp-sys-color-surface-default)` | `background` |
+| `--mp-upload-background-color` | `var(--mp-sys-color-surface-default)` | `background` |
 | `--mp-upload-border-color` | `var(--mp-sys-color-border-default)` | `border` |
 | `--mp-upload-border-radius` | `var(--mp-sys-radius-md)` | `border-radius` |
 | `--mp-upload-card-size` | `calc(var(--mp-sys-control-height-md) * 2)` | `height`, `min-height`, `width` |
 | `--mp-upload-disabled-opacity` | `0.56` | `opacity` |
-| `--mp-upload-duration-background` | `var(--mp-sys-color-surface-tooltip)` | `background` |
+| `--mp-upload-duration-background-color` | `var(--mp-sys-color-surface-tooltip)` | `background` |
 | `--mp-upload-duration-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
 | `--mp-upload-duration-font-size` | `var(--mp-sys-font-size-sm)` | `font-size` |
 | `--mp-upload-duration-padding` | `var(--mp-sys-space-1) var(--mp-sys-space-2)` | `padding` |
-| `--mp-upload-duration-radius` | `var(--mp-sys-radius-sm)` | `border-radius` |
+| `--mp-upload-duration-border-radius` | `var(--mp-sys-radius-sm)` | `border-radius` |
 | `--mp-upload-error-color` | `var(--mp-sys-color-content-danger)` | `border-color`, `color` |
 | `--mp-upload-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |
 | `--mp-upload-gap` | `var(--mp-sys-space-4)` | `gap` |
-| `--mp-upload-hover-background` | `var(--mp-sys-color-state-hover)` | `background` |
+| `--mp-upload-hover-background-color` | `var(--mp-sys-color-state-hover)` | `background` |
 | `--mp-upload-item-min-height` | `var(--mp-sys-control-height-md)` | `min-height` |
 | `--mp-upload-item-padding` | `var(--mp-sys-space-4)` | `padding` |
 | `--mp-upload-progress-height` | `var(--mp-sys-space-2)` | `height` |

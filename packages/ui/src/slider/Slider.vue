@@ -201,7 +201,7 @@ const customStyle = computed(() => ({
   '--mp-slider-active-color': props.activeColor,
   '--mp-slider-track-color': props.trackColor,
   '--mp-slider-thumb-color': props.thumbColor,
-  '--mp-slider-tooltip-background': props.labelColor,
+  '--mp-slider-tooltip-background-color': props.labelColor,
   '--mp-slider-tooltip-color': props.labelTextColor,
   '--mp-slider-track-height':
     props.trackHeight == null ? undefined : positiveLength(props.trackHeight, '') || undefined,

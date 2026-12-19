@@ -12,7 +12,7 @@ test('teleported Dialog exposes its own backdrop scope without changing Popup', 
     props: {
       open: true,
       popupContainer: target,
-      overlayStyle: { '--mp-dialog-overlay-background': 'rgba(0, 0, 0, 0.3)' },
+      overlayStyle: { '--mp-dialog-overlay-background-color': 'rgba(0, 0, 0, 0.3)' },
     },
   })
   const popup = mount(Popup, {
@@ -23,11 +23,11 @@ test('teleported Dialog exposes its own backdrop scope without changing Popup', 
     await nextTick()
     const backdrop = target.querySelector('.mp-dialog__popup > .mp-popup__overlay')
     expect(backdrop).not.toBeNull()
-    expect(backdrop.style.getPropertyValue('--mp-dialog-overlay-background')).toBe('rgba(0, 0, 0, 0.3)')
+    expect(backdrop.style.getPropertyValue('--mp-dialog-overlay-background-color')).toBe('rgba(0, 0, 0, 0.3)')
     expect(target.querySelector('.mp-dialog').style.opacity).toBe('')
     const standalone = target.querySelector('.mp-popup:not(.mp-dialog__popup) > .mp-popup__overlay')
     expect(standalone).not.toBeNull()
-    expect(standalone.style.getPropertyValue('--mp-dialog-overlay-background')).toBe('')
+    expect(standalone.style.getPropertyValue('--mp-dialog-overlay-background-color')).toBe('')
     await dialog.setProps({ overlayStyle: { backgroundColor: 'red' } })
     expect(backdrop.style.backgroundColor).toBe('red')
   } finally {

@@ -35,7 +35,7 @@ Run `pnpm check:style-vars` before submitting changes.
 
 Corner roundness and control geometry follow three orthogonal layers:
 
-1. **Theme & Design Tokens (`sys-radius-*` + component `*-radius`)**: Global brand and platform default corners belong in CSS tokens (`--mp-sys-radius-sm | md | lg | pill` and component tokens such as `--mp-button-border-radius`, `--mp-tag-border-radius`, `--mp-search-field-radius`). Platform differences (for example `--mp-search-field-radius: var(--mp-sys-radius-pill)`) and capsule-default themes (`Themes.firefly`) live strictly in token values, never in JS prop defaults.
+1. **Theme & Design Tokens (`sys-radius-*` + component `*-radius`)**: Global brand and platform default corners belong in CSS tokens (`--mp-sys-radius-sm | md | lg | pill` and component tokens such as `--mp-button-border-radius`, `--mp-tag-border-radius`, `--mp-search-field-border-radius`). Platform differences (for example `--mp-search-field-border-radius: var(--mp-sys-radius-pill)`) and capsule-default themes (`Themes.firefly`) live strictly in token values, never in JS prop defaults.
 2. **Component `shape` prop**: Controls local geometric intent on an instance (`'default' | 'rounded' | 'pill' | 'circle'` on `Button`, `'default' | 'rounded' | 'pill'` on `ButtonGroup`, `Tag`, and `Search`). `'default'` inherits the active theme's component radius token; explicit `'rounded'`, `'pill'`, and `'circle'` support bidirectional overrides (including opting back into `'rounded'` inside `Themes.firefly`).
 3. **Component `variant` prop**: Strictly expresses visual surface hierarchy (fill, outline, tonal, text) and never controls outer corner roundness.
 

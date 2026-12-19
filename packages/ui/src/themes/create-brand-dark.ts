@@ -33,7 +33,7 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
 
   aliases(['color-body', 'sys-color-surface-page', 'color-bg-1'], page)
   aliases(['color-bg-2', 'sys-color-surface-default'], surface)
-  set('switch-handle-background', text)
+  set('switch-handle-background-color', text)
   set('switch-handle-color', onAction)
   aliases(['color-bg-3', 'sys-color-surface-raised'], muted)
   aliases(['color-bg-4', 'color-bg-5', 'sys-color-surface-overlay'], overlay)
@@ -44,7 +44,7 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
       'color-fill-3',
       'color-fill-4',
       'sys-color-surface-muted',
-      'switch-track-background',
+      'switch-track-background-color',
       'slider-track-color',
       'progress-track-color',
       'progress-group-track-color',
@@ -69,7 +69,10 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
     ],
     disabled,
   )
-  aliases(['checkbox-control-color-checked', 'radio-control-color-checked', 'switch-track-active-background'], accent)
+  aliases(
+    ['checkbox-control-color-checked', 'radio-control-color-checked', 'switch-track-active-background-color'],
+    accent,
+  )
   aliases(['color-border-1', 'sys-color-border-subtle'], divider)
   aliases(['color-border-2', 'sys-color-border-default'], border)
   aliases(['color-border-3', 'color-border-4', 'sys-color-border-strong'], tertiary)
@@ -142,35 +145,35 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
   aliases(
     [
       'button-default-color',
-      'alert-default-default-bg',
-      'message-default-default-bg',
-      'badge-status-default-bg-color',
-      'tag-variant-default-default-bg-color',
+      'alert-default-default-background-color',
+      'message-default-default-background-color',
+      'badge-status-default-background-color',
+      'tag-variant-default-default-background-color',
     ],
     text,
   )
-  aliases(['badge-status-secondary-bg-color', 'tag-status-secondary-bg-color'], secondary)
-  aliases(['badge-status-tertiary-bg-color', 'tag-status-tertiary-bg-color'], '#4D437A')
+  aliases(['badge-status-secondary-background-color', 'tag-status-secondary-background-color'], secondary)
+  aliases(['badge-status-tertiary-background-color', 'tag-status-tertiary-background-color'], '#4D437A')
   set(
-    'badge-variant-tonal-status-primary-bg-color',
+    'badge-variant-tonal-status-primary-background-color',
     'color-mix(in srgb, var(--mp-sys-color-action-primary) 18%, transparent)',
   )
   set('badge-variant-tonal-status-primary-text-color', 'var(--mp-sys-color-action-primary)')
   set(
-    'badge-variant-tonal-status-tertiary-bg-color',
+    'badge-variant-tonal-status-tertiary-background-color',
     'color-mix(in srgb, var(--mp-button-tertiary-foreground-color) 18%, transparent)',
   )
   aliases(
     ['badge-variant-tonal-status-tertiary-text-color', 'badge-variant-outline-status-tertiary-text-color'],
     accent,
   )
-  set('tag-default-bg-hover', 'var(--mp-sys-color-state-selected)')
+  set('tag-default-background-color-hover', 'var(--mp-sys-color-state-selected)')
   set(
-    'tag-variant-tonal-status-primary-bg-color',
+    'tag-variant-tonal-status-primary-background-color',
     'color-mix(in srgb, var(--mp-sys-color-action-primary) 18%, transparent)',
   )
   set('tag-variant-tonal-status-primary-text-color', 'var(--mp-sys-color-action-primary)')
-  set('tag-variant-tonal-status-tertiary-bg-color', 'color-mix(in srgb, #C5B8FF 18%, transparent)')
+  set('tag-variant-tonal-status-tertiary-background-color', 'color-mix(in srgb, #C5B8FF 18%, transparent)')
   aliases(['tag-variant-tonal-status-tertiary-text-color', 'tag-variant-outline-status-tertiary-color'], accent)
   aliases(['button-primary-disabled-color'], border)
   aliases(['button-disabled-solid-text-color'], secondary)
@@ -186,12 +189,12 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
   set('button-tertiary-tonal-color', 'color-mix(in srgb, var(--mp-button-tertiary-foreground-color) 18%, transparent)')
   aliases(['radio-control-color-checked', 'checkbox-control-color-checked', 'slider-active-color'], '#CFC7FF')
   set('checkbox-mark-color', onAction)
-  set('switch-track-active-background', '#B6A8FB')
+  set('switch-track-active-background-color', '#B6A8FB')
   aliases(
     [
       'checkbox-status-default-color',
       'radio-status-default-color',
-      'radio-status-default-bg-color',
+      'radio-status-default-background-color',
       'switch-status-default-color',
     ],
     text,
@@ -228,21 +231,21 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
     ],
     onAction,
   )
-  set('switch-status-default-handle-background', surface)
+  set('switch-status-default-handle-background-color', surface)
   set('switch-status-default-handle-color', text)
-  aliases(['radio-status-primary-color', 'radio-status-primary-bg-color'], action)
+  aliases(['radio-status-primary-color', 'radio-status-primary-background-color'], action)
   aliases(
     [
       'checkbox-status-secondary-color',
       'radio-status-secondary-color',
-      'radio-status-secondary-bg-color',
+      'radio-status-secondary-background-color',
       'switch-status-secondary-color',
     ],
     secondary,
   )
   set('radio-status-tertiary-color', accent)
   aliases(
-    ['checkbox-status-tertiary-color', 'radio-status-tertiary-bg-color', 'switch-status-tertiary-color'],
+    ['checkbox-status-tertiary-color', 'radio-status-tertiary-background-color', 'switch-status-tertiary-color'],
     '#4D437A',
   )
   aliases(
@@ -250,11 +253,11 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
     text,
   )
   set('switch-status-tertiary-handle-color', onAction)
-  aliases(['radio-status-info-color', 'radio-status-info-bg-color'], info)
+  aliases(['radio-status-info-color', 'radio-status-info-background-color'], info)
   set('slider-thumb-border-color', accent)
-  set('date-picker-range-background', '#322D49')
-  set('field-variant-outline-background', field)
-  aliases(['field-variant-filled-background', 'field-variant-filled-background-disabled'], muted)
+  set('date-picker-range-background-color', '#322D49')
+  set('field-variant-outline-background-color', field)
+  aliases(['field-variant-filled-background-color', 'field-variant-filled-background-color-disabled'], muted)
   aliases(
     [
       'field-variant-outline-border-color',
@@ -296,17 +299,22 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
   set('date-picker-range-preview-outline', `1px dashed ${focus}`)
   aliases(
     [
-      'menu-option-selected-background',
-      'select-popup-option-bg-selected',
-      'select-popup-option-bg-selected-hover',
-      'cascader-item-bg-active',
+      'menu-option-selected-background-color',
+      'select-popup-option-background-color-selected',
+      'select-popup-option-background-color-selected-hover',
+      'cascader-item-background-color-active',
       'tab-bar-item-variant-active-background-color',
-      'pagination-active-background',
+      'pagination-active-background-color',
     ],
     'var(--mp-sys-color-state-selected)',
   )
   aliases(
-    ['cascader-item-bg-hover', 'cascader-checkbox-bg-hover', 'pagination-hover-background', 'breadcrumb-bg-hover'],
+    [
+      'cascader-item-background-color-hover',
+      'cascader-checkbox-background-color-hover',
+      'pagination-hover-background-color',
+      'breadcrumb-background-color-hover',
+    ],
     'var(--mp-sys-color-state-hover)',
   )
   aliases(
@@ -318,9 +326,9 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
     ],
     'var(--mp-sys-color-content-primary)',
   )
-  set('field-variant-filled-background-hover', '#2E2B46')
-  set('field-variant-filled-background-focus', '#3C4764')
-  set('field-variant-filled-background-error', 'var(--mp-color-danger-light-1)')
+  set('field-variant-filled-background-color-hover', '#2E2B46')
+  set('field-variant-filled-background-color-focus', '#3C4764')
+  set('field-variant-filled-background-color-error', 'var(--mp-color-danger-light-1)')
   aliases(['field-variant-standard-line-color'], tertiary)
   aliases(['field-error-color', 'field-variant-outline-border-color-error', 'field-status-danger-color'], danger)
   set('field-status-primary-color', action)
@@ -335,19 +343,19 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
   set('temporal-panel-summary-active-color', accent)
   aliases(['date-picker-main-color', 'date-picker-header-color'], text)
   set('date-picker-body-background-color', overlay)
-  set('date-picker-title-background', overlay)
+  set('date-picker-title-background-color', overlay)
   set('date-picker-title-color', text)
   set('date-picker-title-hint-color', tertiary)
   set('day-picker-head-item-color', secondary)
-  set('time-picker-body-background', overlay)
-  set('date-calendar-selected-background', '#CFC7FF')
+  set('time-picker-body-background-color', overlay)
+  set('date-calendar-selected-background-color', '#CFC7FF')
   set('date-calendar-selected-color', '#111625')
   set('date-calendar-today-color', accent)
   set('picker-option-text-color', tertiary)
   set('picker-option-active-text-color', text)
-  set('upload-duration-background', 'rgba(0, 0, 0, 0.72)')
+  set('upload-duration-background-color', 'rgba(0, 0, 0, 0.72)')
   set('upload-duration-color', '#FFFFFF')
-  set('upload-background', muted)
+  set('upload-background-color', muted)
   set('upload-active-color', accent)
   set('upload-error-color', danger)
   aliases(

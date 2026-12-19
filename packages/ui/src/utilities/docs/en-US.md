@@ -34,7 +34,7 @@ Palette scales: [Palette](/en-US/guide/style/palette/). Phone preview shows a qu
 ## Corner Radius and Component Shape Boundaries
 
 - **Custom layout containers**: Use atomic radius utilities or System radius tokens (`--mp-sys-radius-sm / md / lg / pill`).
-- **Component defaults & brand skins**: Driven by theme presets (`Themes.default`, `Themes.firefly`) and public component radius tokens (`--mp-button-border-radius`, `--mp-tag-border-radius`, `--mp-search-field-radius`); see [Theme Customization](/en-US/themes/) and [Design Token layers](/en-US/guide/design-tokens/).
+- **Component defaults & brand skins**: Driven by theme presets (`Themes.default`, `Themes.firefly`) and public component radius tokens (`--mp-button-border-radius`, `--mp-tag-border-radius`, `--mp-search-field-border-radius`); see [Theme Customization](/en-US/themes/) and [Design Token layers](/en-US/guide/design-tokens/).
 - **Per-instance geometry**: Use the component `shape` prop (`'default' | 'rounded' | 'pill' | 'circle'`) for bidirectional local overrides rather than overriding component shells with utility classes; `variant` controls surface hierarchy only.
 
 ## Basic examples

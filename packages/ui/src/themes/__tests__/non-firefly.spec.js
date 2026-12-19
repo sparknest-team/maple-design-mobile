@@ -19,7 +19,7 @@ test('non-Firefly theme palettes preserve the current semantic token contract', 
   }
   expect(hashes).toMatchInlineSnapshot(`
     {
-      "default.dark": "0447b31a217f84a11c91f0ce16e6a93647947bcd443d0214f2e432376854e896",
+      "default.dark": "47f0f26fcdc8326ee8dc6efaa3f83fe8f8523615325ea1fc4b985f9c9a876f4e",
       "default.light": "234256a58194185dda938f65083e0b4a6f06c578ad366a3422f96550506193e6",
     }
   `)
@@ -29,6 +29,8 @@ test('non-Firefly theme palettes preserve the current semantic token contract', 
 test.each(['firefly'])('%s retains rounded popup options', (brand) => {
   for (const mode of ['light', 'dark']) {
     expect(Themes[brand][mode]['--mp-select-popup-option-border-radius']).toBe('var(--mp-sys-radius-lg)')
-    expect(Themes[brand][mode]['--mp-selection-editor-option-radius']).toBe('var(--mp-selection-editor-radius)')
+    expect(Themes[brand][mode]['--mp-selection-editor-option-border-radius']).toBe(
+      'var(--mp-selection-editor-border-radius)',
+    )
   }
 })

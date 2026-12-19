@@ -249,7 +249,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
-| `--mp-people-select-avatar-radius` | `50%` | `border-radius` |
+| `--mp-people-select-avatar-border-radius` | `50%` | `border-radius` |
 | `--mp-people-select-avatar-size` | `24px` | `height`, `width` |
 | `--mp-people-select-content-gap` | `8px` | `gap` |
 

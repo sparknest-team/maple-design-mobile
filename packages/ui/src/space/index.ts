@@ -5,7 +5,7 @@ import SpaceSource from './Space'
 const Space = withInstall(SpaceSource)
 
 export type SpaceInstance = InstanceType<typeof Space>
-export type { SpaceProps, SpaceAlign, SpaceDirection, SpaceJustify, SpaceInternalSize, SpaceSize } from './props'
+export type { SpaceProps, SpaceAlign, SpaceDirection, SpaceJustify, SpaceSize } from './props'
 
 export { Space, spaceProps }
 

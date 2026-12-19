@@ -10,9 +10,7 @@ export type SpaceAlign = (typeof spaceAligns)[number]
 export type SpaceDirection = (typeof spaceDirections)[number]
 export type SpaceJustify = (typeof spaceJustifies)[number]
 
-export type SpaceInternalSize = ComponentSize
-
-export type SpaceSize = SpaceInternalSize | number | string | [number | string, number | string]
+export type SpaceSize = ComponentSize | number | string | [number | string, number | string]
 
 /** Structural validation only: CSS expressions remain browser-owned. */
 export function isValidSpaceSize(value: unknown): value is SpaceSize {

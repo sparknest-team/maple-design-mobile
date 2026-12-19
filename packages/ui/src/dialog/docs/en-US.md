@@ -280,9 +280,9 @@ import { Dialog, type DialogProps, type DialogInstance } from '@maple-design/ui-
 
 Normal and simple modes grow with their content up to `90dvh`, falling back to `90vh` when unsupported. Beyond this height, only the body scrolls; the title and actions remain visible. Override the limit with `--mp-dialog-max-height` or `dialogStyle.maxHeight`; fullscreen mode uses the full viewport height. A custom footer also stays inside the non-scrolling actions container.
 
-Variables use `--mp-`, e.g. `--mp-dialog-width`, `--mp-dialog-background`, `--mp-dialog-border-radius`, `--mp-dialog-simple-width`, `--mp-dialog-fullscreen-width` and `--mp-dialog-close-button-color`.
+Variables use `--mp-`, e.g. `--mp-dialog-width`, `--mp-dialog-background-color`, `--mp-dialog-border-radius`, `--mp-dialog-simple-width`, `--mp-dialog-fullscreen-width` and `--mp-dialog-close-button-color`.
 
-Color semantics match Cedar: `--mp-dialog-background` uses `surface-raised`; `--mp-dialog-overlay-background` controls scrim; titles/body use primary content and close controls secondary content. `--mp-dialog-status-{info|success|warning|danger}-color` uses readable content-info/success/warning/danger, not status fill. Business themes should override component variables; shared themes override system variables. Mobile borderless geometry/layout remain independent.
+Color semantics match Cedar: `--mp-dialog-background-color` uses `surface-raised`; `--mp-dialog-overlay-background-color` controls scrim; titles/body use primary content and close controls secondary content. `--mp-dialog-status-{info|success|warning|danger}-color` uses readable content-info/success/warning/danger, not status fill. Business themes should override component variables; shared themes override system variables. Mobile borderless geometry/layout remain independent.
 
 The backdrop consumes `sys-color-scrim` through the Dialog component variable. Dialog uses its own backdrop variables. Set a per-instance backdrop variable via `overlay-style`; a variable on the panel (`dialog-style`) does not inherit to its sibling backdrop. Explicit `overlay-style.backgroundColor` wins. Teleported content needs variables on its actual DOM ancestors. Dark themes inherit the same semantic colors; geometry remains platform-specific. Status icons use readable content colors.
 
@@ -301,7 +301,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-dialog-animation-duration` | `var(--mp-sys-motion-duration-slow)` | `transition` |
 | `--mp-dialog-animation-easing` | `var(--mp-sys-motion-easing-standard)` | `transition` |
 | `--mp-dialog-backdrop-filter` | `var(--mp-sys-backdrop-filter-popup)` | `backdrop-filter` |
-| `--mp-dialog-background` | `var(--mp-sys-color-surface-raised)` | `background` |
+| `--mp-dialog-background-color` | `var(--mp-sys-color-surface-raised)` | `background` |
 | `--mp-dialog-border-color` | `var(--mp-sys-popup-border-color)` | `border` |
 | `--mp-dialog-border-radius` | `var(--mp-sys-popup-radius)` | `border-radius` |
 | `--mp-dialog-border-width` | `var(--mp-sys-popup-border-width)` | `border` |
@@ -320,7 +320,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-dialog-fullscreen-width` | `100vw` | `width` |
 | `--mp-dialog-margin-top` | `0` | `margin-top` |
 | `--mp-dialog-max-height` | `90vh`<br>`80dvh` | `max-height` |
-| `--mp-dialog-overlay-background` | `var(--mp-sys-color-scrim)` | `background-color` |
+| `--mp-dialog-overlay-background-color` | `var(--mp-sys-color-scrim)` | `background-color` |
 | `--mp-dialog-simple-actions-gap` | `0` | `margin-top` |
 | `--mp-dialog-simple-border-radius` | `var(--mp-sys-popup-radius)` | `border-radius` |
 | `--mp-dialog-simple-content-gap` | `0` | `margin-top` |

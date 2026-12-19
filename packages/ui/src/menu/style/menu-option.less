@@ -12,7 +12,7 @@
   &:hover:not(&--disabled):not(&--selected-color),
   &--active:not(&--disabled):not(&--selected-color) {
     color: var(--mp-menu-option-selected-text-color);
-    background-color: var(--mp-menu-option-bg-hover);
+    background-color: var(--mp-menu-option-background-color-hover);
   }
 
   &__icon {
@@ -77,17 +77,17 @@
   &--selected-color {
     color: var(--mp-menu-option-selected-text-color);
     font-weight: var(--mp-sys-font-weight-medium);
-    background-color: var(--mp-menu-option-selected-background);
+    background-color: var(--mp-menu-option-selected-background-color);
   }
 
   &--selected-color:not(&--disabled):hover,
   &--selected-color&--active:not(&--disabled) {
-    background-color: var(--mp-menu-option-bg-selected-hover);
+    background-color: var(--mp-menu-option-background-color-selected-hover);
   }
 
   &--disabled {
     color: var(--mp-menu-option-disabled-color);
-    background: var(--mp-menu-option-bg-disabled);
+    background: var(--mp-menu-option-background-color-disabled);
     cursor: not-allowed;
   }
 }

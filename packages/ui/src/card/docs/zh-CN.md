@@ -209,12 +209,12 @@ import { Card, type CardProps, type CardInstance } from '@maple-design/ui-vue'
 | --- | --- | --- |
 | `--mp-card-animation-duration` | `var(--mp-sys-motion-duration-slow)` | `transition` |
 | `--mp-card-animation-easing` | `var(--mp-sys-motion-easing-standard)` | `transition-timing-function` |
-| `--mp-card-background` | `var(--mp-sys-color-surface-default)` | `background` |
+| `--mp-card-background-color` | `var(--mp-sys-color-surface-default)` | `background` |
 | `--mp-card-border-color` | `var(--mp-sys-surface-card-border-color)` | `border` |
 | `--mp-card-border-radius` | `var(--mp-sys-surface-card-radius)` | `border-radius` |
 | `--mp-card-border-width` | `var(--mp-sys-surface-card-border-width)` | `border` |
 | `--mp-card-box-shadow` | `var(--mp-sys-surface-card-shadow)` | `box-shadow` |
-| `--mp-card-close-button-background` | `#212121` | `background-color` |
+| `--mp-card-close-button-background-color` | `#212121` | `background-color` |
 | `--mp-card-close-button-border-radius` | `50%` | `border-radius` |
 | `--mp-card-close-button-icon-size` | `24px` | `font-size` |
 | `--mp-card-close-button-size` | `56px` | `height`, `width` |
@@ -228,7 +228,7 @@ import { Card, type CardProps, type CardInstance } from '@maple-design/ui-vue'
 | `--mp-card-description-font-size` | `15px` | `font-size` |
 | `--mp-card-description-margin` | `6px 0 0 0` | `margin` |
 | `--mp-card-description-padding` | `0 16px` | `padding` |
-| `--mp-card-filled-background` | `var(--mp-sys-color-surface-muted)` | `background-color` |
+| `--mp-card-filled-background-color` | `var(--mp-sys-color-surface-muted)` | `background-color` |
 | `--mp-card-floating-buttons-bottom` | `16px` | `bottom` |
 | `--mp-card-floating-buttons-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-card-floating-buttons-right` | `16px` | `inset-inline-end` |
@@ -275,7 +275,7 @@ import { Card, type CardProps, type CardInstance } from '@maple-design/ui-vue'
 
 ```css
 .component-theme {
-  --mp-card-background: var(--mp-sys-color-surface-default);
+  --mp-card-background-color: var(--mp-sys-color-surface-default);
 }
 ```
 

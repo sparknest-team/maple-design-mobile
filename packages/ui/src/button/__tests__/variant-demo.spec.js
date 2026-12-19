@@ -51,7 +51,9 @@ test('button catalog controls update variant and size while preserving every sem
     await nextTick()
     controls[2].vm.$emit('update:modelValue', 'light')
     await nextTick()
-    expect(wrapper.find('.button-variant-card').element.style.getPropertyValue('--mp-card-background')).toBe('#FFFFFF')
+    expect(wrapper.find('.button-variant-card').element.style.getPropertyValue('--mp-card-background-color')).toBe(
+      '#FFFFFF',
+    )
 
     for (const [index, button] of buttons().entries()) {
       expect(button.classes()).toContain('mp-button--variant-outline')
