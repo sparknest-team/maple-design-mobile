@@ -524,14 +524,14 @@ import {
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--mp-date-range-picker-background` | `var(--mp-sys-color-surface-overlay)` | `background`, `background-color`, `background-image` |
+| `--mp-date-range-picker-background-color` | `var(--mp-sys-color-surface-overlay)` | `background`, `background-color`, `background-image` |
 | `--mp-date-range-picker-border-radius` | `var(--mp-date-picker-border-radius, 4px)` | `border-radius` |
 | `--mp-date-range-picker-column-label-color` | `var(--mp-color-text-3)` | `color` |
 | `--mp-date-range-picker-column-label-font-size` | `var(--mp-internal-temporal-panel-column-label-font-size)` | `font-size` |
 | `--mp-date-range-picker-column-label-height` | `var(--mp-internal-temporal-panel-column-label-height)` | `height` |
 | `--mp-date-range-picker-quick-time-width` | `calc(var(--mp-internal-temporal-panel-quick-time-width) - 20px)` | `flex`, `width` |
-| `--mp-date-range-picker-summary-active-background` | `var(--mp-sys-color-state-selected)` | `background` |
-| `--mp-date-range-picker-summary-background` | `var(--mp-internal-temporal-panel-summary-background)` | `background` |
+| `--mp-date-range-picker-summary-active-background-color` | `var(--mp-sys-color-state-selected)` | `background` |
+| `--mp-date-range-picker-summary-background-color` | `var(--mp-internal-temporal-panel-summary-background-color)` | `background` |
 | `--mp-date-range-picker-summary-touch-height` | `var(--mp-internal-temporal-panel-touch-height)` | `min-height` |
 | `--mp-date-range-picker-value-active-color` | `var(--mp-sys-color-content-brand)` | `background`, `color` |
 | `--mp-date-range-picker-value-date-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |
@@ -547,7 +547,7 @@ import {
 
 ```css
 .component-theme {
-  --mp-date-range-picker-background: var(--mp-sys-color-surface-overlay);
+  --mp-date-range-picker-background-color: var(--mp-sys-color-surface-overlay);
 }
 ```
 

@@ -133,8 +133,8 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | --- | --- | --- |
 | `--mp-timeline-alternate-horizontal-min-height` | `200px` | `min-height` |
 | `--mp-timeline-content-text-color` | `var(--mp-color-text-1)` | `color` |
-| `--mp-timeline-dot-bg` | `var(--mp-primary-6)` | `background-color`, `border`, `color` |
-| `--mp-timeline-dot-bg-hollow` | `var(--mp-color-bg-2)` | `background-color` |
+| `--mp-timeline-dot-background-color` | `var(--mp-primary-6)` | `background-color`, `border`, `color` |
+| `--mp-timeline-dot-background-color-hollow` | `var(--mp-color-bg-2)` | `background-color` |
 | `--mp-timeline-dot-border-radius` | `50%` | `border-radius` |
 | `--mp-timeline-dot-border-width-hollow` | `2px` | `border` |
 | `--mp-timeline-dot-size-width` | `6px` | `bottom`, `height`, `inset-inline-start`, `left`, `margin-left`, `margin-top`, `padding-bottom`, `padding-left`, `padding-right`, `padding-top`, `top`, `width` |
@@ -149,7 +149,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-timeline-label-relative-margin` | `100px` | `margin-left`, `margin-right` |
 | `--mp-timeline-label-relative-max-width` | `100px` | `max-width` |
 | `--mp-timeline-label-text-color` | `var(--mp-color-text-3)` | `color` |
-| `--mp-timeline-line-bg` | `var(--mp-sys-color-border-default)` | `border-color` |
+| `--mp-timeline-line-background-color` | `var(--mp-sys-color-border-default)` | `border-color` |
 | `--mp-timeline-size-line-width` | `1px` | `border-left-width`, `border-top-width`, `height`, `width` |
 | `--mp-timeline-vertical-margin-content-bottom` | `4px` | `margin-bottom` |
 | `--mp-timeline-vertical-margin-content-left` | `16px` | `margin-left`, `margin-right`, `padding-left`, `padding-right` |

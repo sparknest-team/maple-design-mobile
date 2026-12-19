@@ -128,7 +128,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-progress-group-gap` | `var(--mp-sys-space-3)` | `gap` |
 | `--mp-progress-group-item-gap` | `var(--mp-sys-space-2)` | `gap` |
 | `--mp-progress-group-muted-color` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-progress-group-radius` | `9999px` | `border-radius`, `clip-path` |
+| `--mp-progress-group-border-radius` | `9999px` | `border-radius`, `clip-path` |
 | `--mp-progress-group-size-lg-thickness` | `12px` | `height`, `width` |
 | `--mp-progress-group-size-md-thickness` | `8px` | `height`, `width` |
 | `--mp-progress-group-size-sm-thickness` | `4px` | `height`, `width` |
@@ -136,7 +136,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-progress-group-size-xs-thickness` | `2px` | `height`, `width` |
 | `--mp-progress-group-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-progress-group-text-font-weight` | `var(--mp-sys-font-weight-medium)` | `font-weight` |
-| `--mp-progress-group-tooltip-bg` | `var(--mp-sys-color-surface-tooltip)` | `background` |
+| `--mp-progress-group-tooltip-background-color` | `var(--mp-sys-color-surface-tooltip)` | `background` |
 | `--mp-progress-group-tooltip-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
 | `--mp-progress-group-tooltip-duration` | `var(--mp-sys-motion-duration-fast)` | `animation` |
 | `--mp-progress-group-tooltip-font-size` | `var(--mp-sys-font-size-xs)` | `font-size` |
@@ -144,7 +144,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-progress-group-tooltip-max-width` | `240px` | `max-width` |
 | `--mp-progress-group-tooltip-offset` | `var(--mp-sys-space-4)` | `bottom`, `height`, `inset-inline-start`, `width` |
 | `--mp-progress-group-tooltip-padding` | `5px var(--mp-sys-space-4)` | `padding` |
-| `--mp-progress-group-tooltip-radius` | `var(--mp-sys-radius-md)` | `border-radius` |
+| `--mp-progress-group-tooltip-border-radius` | `var(--mp-sys-radius-md)` | `border-radius` |
 | `--mp-progress-group-track-color` | `var(--mp-sys-color-state-hover)` | `background`, `stroke` |
 | `--mp-progress-group-transition-duration` | `var(--mp-sys-motion-duration-standard)` | `animation`, `transition` |
 

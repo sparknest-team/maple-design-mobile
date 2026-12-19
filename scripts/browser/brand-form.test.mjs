@@ -131,7 +131,7 @@ for (const brand of ['firefly']) {
       )
       assert.equal(samples.caret, m['--mp-field-caret-color'].value)
       assert.equal(samples.fieldRadius, m['--mp-field-border-radius'].value)
-      assert.equal(samples.fieldBackground, m['--mp-field-variant-outline-background'].value)
+      assert.equal(samples.fieldBackground, m['--mp-field-variant-outline-background-color'].value)
       assert.equal(samples.checkboxRadius, m['--mp-checkbox-control-border-radius'].value)
       assert.equal(
         samples.switchColor,

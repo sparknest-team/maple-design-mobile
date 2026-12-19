@@ -104,10 +104,10 @@ import { Section, type SectionProps, type SectionInstance } from '@maple-design/
 | `--mp-section-accent-color` | `var(--mp-sys-color-action-primary)` | `background`, `background-color`, `border`, `border-inline-start` |
 | `--mp-section-after-gap` | `24px` | `margin-block`, `padding-block-start` |
 | `--mp-section-before-gap` | `32px` | `padding-block-start` |
-| `--mp-section-card-background` | `var(--mp-sys-color-surface-default)` | `background-color` |
+| `--mp-section-card-background-color` | `var(--mp-sys-color-surface-default)` | `background-color` |
 | `--mp-section-card-box-shadow` | `var(--mp-sys-surface-card-shadow)` | `box-shadow` |
 | `--mp-section-card-padding` | `16px` | `padding` |
-| `--mp-section-card-radius` | `var(--mp-sys-surface-card-radius)` | `border-radius` |
+| `--mp-section-card-border-radius` | `var(--mp-sys-surface-card-radius)` | `border-radius` |
 | `--mp-section-content-size` | `14px` | `font-size` |
 | `--mp-section-description-color` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-section-description-gap` | `4px` | `margin-block-start` |
@@ -120,7 +120,7 @@ import { Section, type SectionProps, type SectionInstance } from '@maple-design/
 | `--mp-section-heading-size-step` | `1px` | `font-size`, `line-height` |
 | `--mp-section-marker-gap` | `12px` | `padding-inline-end`, `padding-inline-start`, `row-gap` |
 | `--mp-section-marker-height` | `calc(100% - 1lh + 1em)` | `height` |
-| `--mp-section-marker-radius` | `2px` | `border-radius` |
+| `--mp-section-marker-border-radius` | `2px` | `border-radius` |
 | `--mp-section-marker-width` | `3px` | `border-inline-start`, `padding-inline-start`, `width` |
 | `--mp-section-outline-color` | `var(--mp-sys-color-border-default)` | `border` |
 | `--mp-section-size-lg-card-padding` | `20px` | `padding` |
@@ -147,7 +147,7 @@ import { Section, type SectionProps, type SectionInstance } from '@maple-design/
 | `--mp-section-title-line-height` | `24px` | `line-height` |
 | `--mp-section-title-size` | `16px` | `font-size` |
 | `--mp-section-title-weight` | `600` | `font-weight` |
-| `--mp-section-tonal-background` | `color-mix(in srgb, var(--mp-sys-color-surface-muted) 60%, var(--mp-section-card-background))` | `background-color` |
+| `--mp-section-tonal-background-color` | `color-mix(in srgb, var(--mp-sys-color-surface-muted) 60%, var(--mp-section-card-background-color))` | `background-color` |
 
 </div>
 

@@ -19,9 +19,9 @@ test('filled field interaction surfaces match Cedar and preserve focus precedenc
   const tokens = readFileSync('src/field-decorator/style/token.less', 'utf8')
   const styles = readFileSync('src/field-decorator/style/field-decorator.less', 'utf8')
 
-  assert.match(tokens, /--mp-field-variant-filled-background: var\(--mp-sys-color-surface-muted\);/)
-  assert.match(tokens, /--mp-field-variant-filled-background-hover: var\(--mp-sys-color-state-hover\);/)
-  assert.match(tokens, /--mp-field-variant-filled-background-focus: var\(--mp-color-fill-3\);/)
+  assert.match(tokens, /--mp-field-variant-filled-background-color: var\(--mp-sys-color-surface-muted\);/)
+  assert.match(tokens, /--mp-field-variant-filled-background-color-hover: var\(--mp-sys-color-state-hover\);/)
+  assert.match(tokens, /--mp-field-variant-filled-background-color-focus: var\(--mp-color-fill-3\);/)
   assert.match(styles, /&--variant-filled:where\(:hover\):not\(&--disabled\)/)
 })
 

@@ -99,7 +99,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
 | `--mp-page-header-back-color` | `var(--mp-color-text-2)` | `color` |
-| `--mp-page-header-back-hover-bg` | `var(--mp-sys-color-state-hover)` | `background` |
+| `--mp-page-header-back-hover-background-color` | `var(--mp-sys-color-state-hover)` | `background` |
 | `--mp-page-header-back-hover-size` | `30px` | `height`, `width` |
 | `--mp-page-header-back-size` | `22px` | `font-size` |
 | `--mp-page-header-content-margin-top` | `16px` | `margin-top` |

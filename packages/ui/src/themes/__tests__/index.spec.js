@@ -6,15 +6,15 @@ import Themes from '..'
 test('selection dark themes use current component tokens and semantic roles', () => {
   for (const theme of [Themes.default.dark]) {
     expect(theme['--mp-cascader-item-text-color']).toBe('var(--mp-sys-color-content-primary)')
-    expect(theme).not.toHaveProperty('--mp-cascader-item-bg-active')
-    expect(theme['--mp-cascader-item-bg-hover']).toBe('var(--mp-sys-color-state-selected)')
+    expect(theme).not.toHaveProperty('--mp-cascader-item-background-color-active')
+    expect(theme['--mp-cascader-item-background-color-hover']).toBe('var(--mp-sys-color-state-selected)')
     expect(theme).not.toHaveProperty('--mp-cascader-option-text-color')
     // Select resolves these roles from token.less in every theme, like Cedar.
-    expect(theme).not.toHaveProperty('--mp-select-popup-bg')
-    expect(theme).not.toHaveProperty('--mp-select-popup-option-bg-selected')
+    expect(theme).not.toHaveProperty('--mp-select-popup-background-color')
+    expect(theme).not.toHaveProperty('--mp-select-popup-option-background-color-selected')
     expect(theme).not.toHaveProperty('--mp-select-popup-option-text-color-selected')
     for (const suffix of ['', '-hover', '-focus']) {
-      expect(theme).not.toHaveProperty(`--mp-field-variant-filled-background${suffix}`)
+      expect(theme).not.toHaveProperty(`--mp-field-variant-filled-background-color${suffix}`)
     }
     expect(theme).not.toHaveProperty('--mp-field-suffix-text-color')
     expect(theme['--mp-field-error-color']).toBe('var(--mp-sys-color-content-danger)')
@@ -65,7 +65,7 @@ test('default dark theme', () => {
 test('dark card keeps semantic contrast roles', () => {
   for (const theme of [Themes.default.dark]) {
     expect(theme['--mp-card-floating-buttons-color']).toBe('var(--mp-sys-color-content-primary)')
-    expect(theme['--mp-card-close-button-background']).toBe('#212121')
+    expect(theme['--mp-card-close-button-background-color']).toBe('#212121')
     expect(theme['--mp-card-close-button-text-color']).toBe('var(--mp-sys-color-content-on-dark)')
     expect(theme).not.toHaveProperty('--mp-card-close-button-primary-color')
   }
@@ -80,7 +80,7 @@ test('dark divider keeps semantic line and label roles', () => {
 
 test('dark avatar keeps semantic content and surface roles', () => {
   for (const theme of [Themes.default.dark]) {
-    expect(theme['--mp-avatar-bg']).toBe('#303030')
+    expect(theme['--mp-avatar-background-color']).toBe('#303030')
     expect(theme['--mp-avatar-border-color']).toBe('var(--mp-sys-color-surface-default)')
     expect(theme['--mp-avatar-text-color']).toBe('var(--mp-sys-color-content-primary)')
   }
@@ -95,7 +95,7 @@ test('dark badge keeps governed status roles', () => {
   for (const overrides of [Themes.default.dark]) {
     const theme = { ...defaults, ...overrides }
     expect(theme['--mp-badge-description-text-color']).toBe('var(--mp-sys-color-content-primary)')
-    expect(theme['--mp-badge-status-default-bg-color']).toBe('var(--mp-sys-color-status-default)')
+    expect(theme['--mp-badge-status-default-background-color']).toBe('var(--mp-sys-color-status-default)')
     expect(theme['--mp-badge-status-default-text-color']).toBe('var(--mp-sys-color-content-on-default)')
     expect(theme['--mp-badge-text-color']).toBe('var(--mp-sys-color-content-on-action)')
     expect(theme['--mp-badge-status-tertiary-text-color']).toBe('var(--mp-sys-color-content-on-tertiary)')
@@ -106,7 +106,7 @@ test('dark badge keeps governed status roles', () => {
         `var(--mp-sys-color-content-${status})`,
       )
     }
-    expect(theme['--mp-badge-status-primary-bg-color']).toBe('var(--mp-sys-color-action-primary)')
+    expect(theme['--mp-badge-status-primary-background-color']).toBe('var(--mp-sys-color-action-primary)')
     expect(theme['--mp-badge-status-primary-text-color']).toBe('var(--mp-sys-color-content-on-action)')
     expect(theme['--mp-badge-variant-outline-status-primary-text-color']).toBe('var(--mp-sys-color-content-brand)')
     expect(theme['--mp-badge-variant-outline-status-default-text-color']).toBe('var(--mp-sys-color-content-primary)')
@@ -331,7 +331,7 @@ test('dark breadcrumb themes keep the documented semantic text and brand roles',
 test('Firefly keeps popover geometry across light and dark themes without rounding the arrow into a dot', () => {
   for (const theme of [Themes.firefly.light, Themes.firefly.dark]) {
     expect(theme['--mp-popover-border-radius']).toBe('var(--mp-sys-radius-md)')
-    expect(theme['--mp-trigger-arrow-radius']).toBe('min(2px, var(--mp-sys-radius-sm))')
+    expect(theme['--mp-trigger-arrow-border-radius']).toBe('min(2px, var(--mp-sys-radius-sm))')
   }
   expect(Themes.default.dark['--mp-popover-border-radius']).toBe('2px')
 })
@@ -340,9 +340,9 @@ test('brand forms separate action backgrounds from readable content colors', () 
   for (const brand of [Themes.firefly]) {
     for (const theme of [brand.light, brand.dark]) {
       expect(theme['--mp-selection-editor-accent']).toBe('var(--mp-sys-color-content-primary)')
-      expect(theme['--mp-selection-editor-selected-background']).toBe('var(--mp-sys-color-state-selected)')
+      expect(theme['--mp-selection-editor-selected-background-color']).toBe('var(--mp-sys-color-state-selected)')
       expect(theme['--mp-selected-options-clear-color']).toBe('var(--mp-sys-color-content-primary)')
-      expect(theme['--mp-select-popup-option-bg-selected']).toBe('var(--mp-sys-color-state-selected)')
+      expect(theme['--mp-select-popup-option-background-color-selected']).toBe('var(--mp-sys-color-state-selected)')
       expect(theme['--mp-select-popup-option-text-color-selected']).toBe('var(--mp-sys-color-content-primary)')
       expect(theme['--mp-select-popup-option-check-color']).not.toBe('var(--mp-sys-color-action-primary)')
     }
@@ -352,15 +352,15 @@ test('brand forms separate action backgrounds from readable content colors', () 
 test('brand field variants keep distinct surfaces and readable focus/error roles', () => {
   for (const brand of [Themes.firefly]) {
     for (const theme of [brand.light, brand.dark]) {
-      expect(theme['--mp-field-variant-filled-background']).not.toBe('transparent')
-      expect(theme['--mp-field-variant-filled-background-hover']).not.toBe(
-        theme['--mp-field-variant-filled-background-focus'],
+      expect(theme['--mp-field-variant-filled-background-color']).not.toBe('transparent')
+      expect(theme['--mp-field-variant-filled-background-color-hover']).not.toBe(
+        theme['--mp-field-variant-filled-background-color-focus'],
       )
-      expect(theme['--mp-field-variant-filled-background-focus']).not.toBe(
-        theme['--mp-field-variant-filled-background'],
+      expect(theme['--mp-field-variant-filled-background-color-focus']).not.toBe(
+        theme['--mp-field-variant-filled-background-color'],
       )
       expect(theme['--mp-field-variant-standard-line-color']).not.toBe('transparent')
-      expect(theme['--mp-field-variant-filled-background-error']).toBe('var(--mp-color-danger-light-1)')
+      expect(theme['--mp-field-variant-filled-background-color-error']).toBe('var(--mp-color-danger-light-1)')
       expect(theme['--mp-field-placeholder-text-color']).toBeDefined()
     }
   }
@@ -428,15 +428,15 @@ test('Firefly selection, hover and focus use tertiary violet roles while reservi
     ]) {
       expect(theme[`--mp-${suffix}`], `firefly/${mode}/${suffix}`).not.toBe('var(--mp-sys-color-action-primary)')
     }
-    expect(theme['--mp-menu-option-selected-background']).toBe('var(--mp-sys-color-state-selected)')
+    expect(theme['--mp-menu-option-selected-background-color']).toBe('var(--mp-sys-color-state-selected)')
     expect(theme['--mp-skeleton-card-background-color']).not.toBe(theme['--mp-sys-color-state-hover'])
   }
   expect(light['--mp-checkbox-control-color-checked']).toBe('rgb(207, 199, 255)')
   expect(light['--mp-radio-control-color-checked']).toBe('rgb(129, 108, 224)')
-  expect(light['--mp-switch-track-active-background']).toBe('rgb(182, 168, 251)')
+  expect(light['--mp-switch-track-active-background-color']).toBe('rgb(182, 168, 251)')
   expect(dark['--mp-checkbox-control-color-checked']).toBe('#CFC7FF')
   expect(dark['--mp-radio-control-color-checked']).toBe('#CFC7FF')
-  expect(dark['--mp-switch-track-active-background']).toBe('#B6A8FB')
+  expect(dark['--mp-switch-track-active-background-color']).toBe('#B6A8FB')
   expect(light['--mp-date-calendar-selected-color']).toBe('rgba(23, 34, 75, 1)')
   expect(dark['--mp-date-calendar-selected-color']).toBe('#111625')
 })

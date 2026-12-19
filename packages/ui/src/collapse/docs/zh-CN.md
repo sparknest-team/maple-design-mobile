@@ -234,7 +234,7 @@ import type { CollapseInstance, CollapseToggleAllOptions, ExpandIconPosition } f
 | `--mp-collapse-border-radius` | `var(--mp-sys-surface-card-radius)` | `border-bottom-left-radius`, `border-bottom-right-radius`, `border-radius`, `border-top-left-radius`, `border-top-right-radius` |
 | `--mp-collapse-border-width` | `var(--mp-sys-surface-card-border-width)` | `border`, `margin-top` |
 | `--mp-collapse-box-shadow` | `var(--mp-sys-surface-card-shadow)` | `box-shadow` |
-| `--mp-collapse-content-bg` | `var(--mp-sys-color-surface-muted)` | `background-color` |
+| `--mp-collapse-content-background-color` | `var(--mp-sys-color-surface-muted)` | `background-color` |
 | `--mp-collapse-content-font-size` | `var(--mp-font-size-md)` | `font-size` |
 | `--mp-collapse-content-padding-vertical` | `10px` | `padding` |
 | `--mp-collapse-content-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
@@ -255,9 +255,9 @@ import type { CollapseInstance, CollapseToggleAllOptions, ExpandIconPosition } f
 | `--mp-collapse-line-height` | `1.5` | `line-height` |
 | `--mp-collapse-motion-duration` | `0.25s` | `transition` |
 | `--mp-collapse-motion-easing` | `ease` | `transition` |
-| `--mp-collapse-title-bg` | `var(--mp-sys-color-surface-default)` | `background`, `background-color` |
-| `--mp-collapse-title-bg-active` | `var(--mp-sys-color-surface-default)` | `background-color` |
-| `--mp-collapse-title-bg-disabled` | `var(--mp-sys-color-surface-default)` | `background-color` |
+| `--mp-collapse-title-background-color` | `var(--mp-sys-color-surface-default)` | `background`, `background-color` |
+| `--mp-collapse-title-background-color-active` | `var(--mp-sys-color-surface-default)` | `background-color` |
+| `--mp-collapse-title-background-color-disabled` | `var(--mp-sys-color-surface-default)` | `background-color` |
 | `--mp-collapse-title-font-size` | `var(--mp-font-size-lg)` | `font-size` |
 | `--mp-collapse-title-font-weight-active` | `500` | `font-weight` |
 | `--mp-collapse-title-line-height` | `24px` | `line-height` |
@@ -287,14 +287,14 @@ Collapse 的公开颜色变量使用 system 语义作为默认值，Maple 与 Ce
 | 变量 | 默认语义 |
 | --- | --- |
 | `--mp-collapse-border-color` | `--mp-sys-color-border-default` |
-| `--mp-collapse-title-bg` | `--mp-sys-color-surface-default` |
-| `--mp-collapse-title-bg-active` | `--mp-sys-color-surface-default` |
-| `--mp-collapse-title-bg-disabled` | `--mp-sys-color-surface-default` |
+| `--mp-collapse-title-background-color` | `--mp-sys-color-surface-default` |
+| `--mp-collapse-title-background-color-active` | `--mp-sys-color-surface-default` |
+| `--mp-collapse-title-background-color-disabled` | `--mp-sys-color-surface-default` |
 | `--mp-collapse-title-text-color` | `--mp-sys-color-content-primary` |
 | `--mp-collapse-title-text-color-disabled` | `--mp-sys-color-content-disabled` |
 | `--mp-collapse-content-text-color` | `--mp-sys-color-content-primary` |
 | `--mp-collapse-content-text-color-disabled` | `--mp-sys-color-content-disabled` |
-| `--mp-collapse-content-bg` | `--mp-sys-color-surface-muted` |
+| `--mp-collapse-content-background-color` | `--mp-sys-color-surface-muted` |
 | `--mp-collapse-expand-icon` | `var(--mp-sys-color-content-secondary)` |
 | `--mp-collapse-item-border-color` | `--mp-sys-color-border-default` |
 

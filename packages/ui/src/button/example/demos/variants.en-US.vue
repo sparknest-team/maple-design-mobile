@@ -32,7 +32,7 @@ const cardBackground = computed(() => backgrounds.find((item) => item.value === 
       class="button-variant-card"
       :data-background="background"
       :elevation="false"
-      :style="{ '--mp-card-background': cardBackground, backgroundColor: cardBackground }"
+      :style="{ '--mp-card-background-color': cardBackground, backgroundColor: cardBackground }"
     >
       <mp-space wrap>
         <mp-button v-for="status in statuses" :key="status" :status="status" :variant="variant" :size="size">{{

@@ -36,8 +36,8 @@
   }
 
   &.@{cls}--has-tag {
-    padding-inline-end: var(~'--mp-input-tag-padding-x');
-    padding-inline-start: var(~'--mp-input-tag-padding-x');
+    padding-inline-end: var(~'--mp-input-tag-padding-horizontal');
+    padding-inline-start: var(~'--mp-input-tag-padding-horizontal');
   }
 
   &.@{cls}--has-prefix {
@@ -69,9 +69,9 @@
 
       // 仅未通过 tagProps 指定颜色/状态/变体时，使用输入框内 Tag 的默认皮肤
       &.mp-tag--status-default.mp-tag--variant-default:not(.mp-tag--custom-color) {
-        color: var(~'--mp-input-tag-color-text-default');
-        background-color: var(~'--mp-input-tag-tag-color-bg');
-        border-color: var(~'--mp-input-tag-tag-color-border');
+        color: var(~'--mp-input-tag-default-text-color');
+        background-color: var(~'--mp-input-tag-tag-background-color');
+        border-color: var(~'--mp-input-tag-tag-border-color');
       }
 
       &.mp-tag--nowrap {
@@ -101,9 +101,9 @@
 
   &.mp-field-decorator--disabled {
     .@{cls}__tag.mp-tag--status-default.mp-tag--variant-default:not(.mp-tag--custom-color) {
-      color: var(~'--mp-input-tag-color-text-disabled');
-      background-color: var(~'--mp-input-tag-tag-color-bg-disabled');
-      border-color: var(~'--mp-input-tag-tag-color-border-disabled');
+      color: var(~'--mp-input-tag-disabled-text-color');
+      background-color: var(~'--mp-input-tag-tag-disabled-background-color');
+      border-color: var(~'--mp-input-tag-tag-disabled-border-color');
     }
   }
 

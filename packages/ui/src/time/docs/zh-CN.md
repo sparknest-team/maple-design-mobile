@@ -466,11 +466,11 @@ export type TimeValue = string | number | Date
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
 | `--mp-time-panel-actions-padding` | `8px` | `padding` |
-| `--mp-time-panel-background` | `var(--mp-sys-color-surface-overlay)` | `background` |
+| `--mp-time-panel-background-color` | `var(--mp-sys-color-surface-overlay)` | `background` |
 | `--mp-time-panel-border` | `var(--mp-color-border-2)` | `border`, `border-top` |
-| `--mp-time-panel-radius` | `8px` | `border-radius` |
+| `--mp-time-panel-border-radius` | `8px` | `border-radius` |
 | `--mp-time-picker-actions-padding` | `0 8px 12px 8px` | `padding` |
-| `--mp-time-picker-body-background` | `#fff` | `background` |
+| `--mp-time-picker-body-background-color` | `#fff` | `background` |
 | `--mp-time-picker-border-radius` | `4px` | `border-radius` |
 | `--mp-time-picker-column-label-height` | `var(--mp-internal-temporal-panel-column-label-height)` | `height` |
 | `--mp-time-picker-font-size` | `var(--mp-font-size-md)` | `font-size` |

@@ -261,23 +261,23 @@ import {
 | `--mp-tabs-active-font-weight` | `var(--mp-sys-font-weight-semibold)` | `font-weight` |
 | `--mp-tabs-active-shadow` | `none` | `box-shadow` |
 | `--mp-tabs-animation-duration` | `var(--mp-sys-motion-duration-standard)` | `animation` |
-| `--mp-tabs-background` | `var(--mp-sys-color-surface-default)` | `background` |
+| `--mp-tabs-background-color` | `var(--mp-sys-color-surface-default)` | `background` |
 | `--mp-tabs-border-color` | `var(--mp-sys-color-border-default)` | `background`, `border-color` |
 | `--mp-tabs-border-width` | `var(--mp-sys-border-width)` | `border`, `bottom`, `height`, `margin-inline-start` |
-| `--mp-tabs-capsule-radius` | `var(--mp-sys-radius-lg)` | `border-radius` |
+| `--mp-tabs-capsule-border-radius` | `var(--mp-sys-radius-lg)` | `border-radius` |
 | `--mp-tabs-content-padding` | `var(--mp-sys-space-5)` | `padding-block`, `padding-inline-start` |
 | `--mp-tabs-control-height` | `var(--mp-sys-control-height-xs)` | `min-height`, `min-width` |
 | `--mp-tabs-focus-offset` | `-3px` | 组件样式 |
 | `--mp-tabs-focus-width` | `2px` | 组件样式 |
 | `--mp-tabs-group-padding` | `var(--mp-sys-space-2)` | `padding` |
 | `--mp-tabs-header-padding` | `var(--mp-sys-space-4)` | `padding-inline` |
-| `--mp-tabs-hover-background` | `var(--mp-sys-color-state-hover)` | `background` |
+| `--mp-tabs-hover-background-color` | `var(--mp-sys-color-state-hover)` | `background` |
 | `--mp-tabs-icon-gap` | `var(--mp-sys-space-3)` | `gap` |
-| `--mp-tabs-indicator-radius` | `1px` | `border-radius` |
+| `--mp-tabs-indicator-border-radius` | `1px` | `border-radius` |
 | `--mp-tabs-indicator-size` | `2px` | `height`, `width` |
-| `--mp-tabs-muted-background` | `var(--mp-sys-color-surface-muted)` | `background` |
+| `--mp-tabs-muted-background-color` | `var(--mp-sys-color-surface-muted)` | `background` |
 | `--mp-tabs-nav-gap` | `var(--mp-sys-space-2)` | `gap` |
-| `--mp-tabs-radius` | `var(--mp-sys-radius-md)` | `border-radius` |
+| `--mp-tabs-border-radius` | `var(--mp-sys-radius-md)` | `border-radius` |
 | `--mp-tabs-size-lg-tab-font-size` | `var(--mp-sys-font-size-lg)` | `font-size` |
 | `--mp-tabs-size-lg-tab-height` | `var(--mp-sys-control-height-lg)` | `min-height` |
 | `--mp-tabs-size-lg-tab-padding` | `10px var(--mp-sys-space-7)` | `padding` |
@@ -305,7 +305,7 @@ import {
 
 ```css
 .component-theme {
-  --mp-tabs-background: var(--mp-sys-color-surface-default);
+  --mp-tabs-background-color: var(--mp-sys-color-surface-default);
 }
 ```
 

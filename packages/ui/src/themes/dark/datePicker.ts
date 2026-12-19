@@ -10,7 +10,7 @@ export default {
   '--mp-date-picker-title-hint-font-size': 'var(--mp-font-size-md)',
   '--mp-date-picker-title-height': '105px',
   '--mp-date-picker-title-padding': '16px',
-  '--mp-date-picker-title-background': 'var(--mp-color-primary)',
+  '--mp-date-picker-title-background-color': 'var(--mp-color-primary)',
   '--mp-date-picker-title-color': '#fff',
   '--mp-date-picker-title-year-font-size': 'var(--mp-font-size-md)',
   '--mp-date-picker-title-year-font-weight': '500',

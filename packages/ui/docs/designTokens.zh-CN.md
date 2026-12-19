@@ -22,14 +22,14 @@ Maple 使用四层 CSS 变量（Design Token）体系管理颜色、排版、间
 
 ## 覆盖与选用建议
 
-1. **只改单个组件或局部区域**：优先覆盖对应的公开 **Component Token**（如 `--mp-dialog-background`、`--mp-button-border-radius`），影响范围最可控。
+1. **只改单个组件或局部区域**：优先覆盖对应的公开 **Component Token**（如 `--mp-dialog-background-color`、`--mp-button-border-radius`），影响范围最可控。
 2. **切换整套品牌或明暗风格**：使用 `<mp-theme-provider>` 切换内置主题预设（如 `Themes.default`、`Themes.firefly`），或在主题层覆盖 **System Token**。
 3. **避免越层硬编码**：不要在业务中依赖 `--mp-internal-*` 内部变量；修改任何背景表面时，请成对检查文字、图标、边框与交互态的对比度。
 
 ```css
 /* 定向定制单个弹窗，不影响其他浮层 */
 .custom-dialog {
-  --mp-dialog-background: #fff8ef;
+  --mp-dialog-background-color: #fff8ef;
 }
 
 /* 在自定义主题作用域统一调整浮层表面语义色 */
@@ -93,7 +93,7 @@ Maple 使用四层 CSS 变量（Design Token）体系管理颜色、排版、间
 
 | 层级 | 控制入口 | 职责与适用场景 |
 | --- | --- | --- |
-| 皮肤默认圆角 | `--mp-sys-radius-sm / md / lg / pill` 与 `--mp-button-border-radius`、`--mp-tag-border-radius`、`--mp-search-field-radius` | 决定品牌或平台默认圆角基调（如移动端 `Search` 默认引用 `sys-radius-pill`，`Themes.firefly` 默认将按钮设为胶囊圆角），切换皮肤无需改动业务模板。 |
+| 皮肤默认圆角 | `--mp-sys-radius-sm / md / lg / pill` 与 `--mp-button-border-radius`、`--mp-tag-border-radius`、`--mp-search-field-border-radius` | 决定品牌或平台默认圆角基调（如移动端 `Search` 默认引用 `sys-radius-pill`，`Themes.firefly` 默认将按钮设为胶囊圆角），切换皮肤无需改动业务模板。 |
 | 局部几何语义 | 组件 `shape` 属性（`Button` 支持 `'default' \| 'rounded' \| 'pill' \| 'circle'`；`ButtonGroup`、`Tag`、`Search` 支持 `'default' \| 'rounded' \| 'pill'`） | `'default'` 跟随当前主题圆角变量；显式传入 `'rounded'`、`'pill'` 或 `'circle'` 可双向指定局部几何形态（例如在 `Themes.firefly` 下通过 `shape="rounded"` 局部切回常规圆角矩形）。 |
 | 视觉表面层级 | 组件 `variant` 属性（`default`、`standard`、`outline`、`tonal`、`text` 等） | 仅控制背景填充、描边与文字层次，与外轮廓圆角完全正交，可任意自由组合。 |
 
@@ -107,11 +107,11 @@ Maple 使用四层 CSS 变量（Design Token）体系管理颜色、排版、间
 
 | 维度 | 说明 | 示例 |
 | --- | --- | --- |
-| `part` | 组件内可独立定制的子部位（无子部位可省略） | `--mp-dialog-title-text-color`、`--mp-card-close-button-background` |
-| `variant` | 外观变体（如 `outline`、`filled`、`standard`、`tonal`） | `--mp-field-variant-filled-background` |
+| `part` | 组件内可独立定制的子部位（无子部位可省略） | `--mp-dialog-title-text-color`、`--mp-card-close-button-background-color` |
+| `variant` | 外观变体（如 `outline`、`filled`、`standard`、`tonal`） | `--mp-field-variant-filled-background-color` |
 | `status` | 语义状态（如 `primary`、`info`、`success`、`warning`、`danger`） | `--mp-dialog-status-danger-color` |
 | `size` | 尺寸档位（`xs`、`sm`、`md`、`lg`、`xl`） | `--mp-card-size-sm-title-font-size` |
-| `state` | 交互或可用性状态（`hover`、`focus-visible`、`active`、`disabled`、`selected`、`error`） | `--mp-field-variant-filled-background-hover` |
+| `state` | 交互或可用性状态（`hover`、`focus-visible`、`active`、`disabled`、`selected`、`error`） | `--mp-field-variant-filled-background-color-hover` |
 | `property` | 实际控制的样式属性 | `background`、`border-color`、`text-color`、`padding` |
 
 常见交互态优先级约定：

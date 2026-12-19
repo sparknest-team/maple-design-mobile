@@ -168,9 +168,9 @@ describe('real Teleport scope and target ownership', () => {
         const sibling = document.createElement('div')
         const token =
           kind === 'trigger'
-            ? '--mp-trigger-arrow-background'
+            ? '--mp-trigger-arrow-background-color'
             : kind === 'dialog'
-              ? '--mp-dialog-background'
+              ? '--mp-dialog-background-color'
               : '--mp-popup-content-background-color'
         caller.setAttribute('data-portal-owner', 'caller')
         host.setAttribute('data-portal-owner', 'host')

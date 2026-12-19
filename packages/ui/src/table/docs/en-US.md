@@ -462,15 +462,15 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
-| `--mp-table-body-bg` | `var(--mp-color-bg-2)` | `background-color` |
-| `--mp-table-body-cell-bg` | `var(--mp-color-bg-2)` | `background-color` |
+| `--mp-table-body-background-color` | `var(--mp-color-bg-2)` | `background-color` |
+| `--mp-table-body-cell-background-color` | `var(--mp-color-bg-2)` | `background-color` |
 | `--mp-table-body-cell-text-color` | `var(--mp-gray-10)` | `color` |
 | `--mp-table-body-min-height` | `40px` | `min-height` |
-| `--mp-table-body-row-active-bg` | `var(--mp-color-fill-1)` | `background-color` |
-| `--mp-table-body-row-active-dark-bg` | `var(--mp-gray-2)` | `background-color` |
-| `--mp-table-body-row-hover-bg` | `var(--mp-color-fill-1)` | `background-color` |
-| `--mp-table-body-sorted-cell-bg` | `var(--mp-color-fill-1)` | `background-color` |
-| `--mp-table-body-stripe-row-bg` | `var(--mp-color-fill-1)` | `background-color` |
+| `--mp-table-body-row-active-background-color` | `var(--mp-color-fill-1)` | `background-color` |
+| `--mp-table-body-row-active-dark-background-color` | `var(--mp-gray-2)` | `background-color` |
+| `--mp-table-body-row-hover-background-color` | `var(--mp-color-fill-1)` | `background-color` |
+| `--mp-table-body-sorted-cell-background-color` | `var(--mp-color-fill-1)` | `background-color` |
+| `--mp-table-body-stripe-row-background-color` | `var(--mp-color-fill-1)` | `background-color` |
 | `--mp-table-border-color` | `var(--mp-sys-color-border-default)` | `border`, `border-bottom`, `border-inline-end`, `border-inline-start`, `border-top`, `box-shadow` |
 | `--mp-table-border-radius` | `var(--mp-sys-surface-card-radius)` | `border-radius`, `border-top-left-radius`, `border-top-right-radius` |
 | `--mp-table-border-style` | `solid` | `border`, `border-bottom`, `border-inline-end`, `border-inline-start`, `border-top` |
@@ -496,32 +496,32 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-table-expand-button-font-size` | `12px` | `font-size` |
 | `--mp-table-expand-button-margin-right` | `var(--mp-sys-space-2)` | `margin-inline-end` |
 | `--mp-table-expand-button-size` | `14px` | `height`, `line-height`, `width` |
-| `--mp-table-expand-content-bg` | `var(--mp-color-fill-1)` | `background-color` |
-| `--mp-table-expand-content-hover-bg` | `var(--mp-color-fill-1)` | `background-color` |
-| `--mp-table-expand-icon-bg` | `var(--mp-gray-3)` | `background-color` |
+| `--mp-table-expand-content-background-color` | `var(--mp-color-fill-1)` | `background-color` |
+| `--mp-table-expand-content-hover-background-color` | `var(--mp-color-fill-1)` | `background-color` |
+| `--mp-table-expand-icon-background-color` | `var(--mp-gray-3)` | `background-color` |
 | `--mp-table-expand-icon-border-color` | `transparent` | `border` |
 | `--mp-table-expand-icon-border-width` | `1px` | `border` |
 | `--mp-table-expand-icon-col-width` | `40px` | `max-width`, `min-width`, `width` |
 | `--mp-table-expand-icon-color` | `var(--mp-color-text-2)` | `color` |
-| `--mp-table-expand-icon-hover-bg` | `var(--mp-gray-4)` | `background-color` |
+| `--mp-table-expand-icon-hover-background-color` | `var(--mp-gray-4)` | `background-color` |
 | `--mp-table-expand-icon-hover-border-color` | `transparent` | `border-color` |
 | `--mp-table-expand-icon-hover-color` | `var(--mp-color-text-1)` | `color` |
 | `--mp-table-expand-loading-icon-color` | `var(--mp-sys-color-content-brand)` | `color` |
 | `--mp-table-extra-column-icon-color` | `var(--mp-color-text-2)` | `color` |
 | `--mp-table-extra-column-icon-hover-color` | `var(--mp-color-text-1)` | `color` |
 | `--mp-table-filters-icon-font-size` | `16px` | `font-size` |
-| `--mp-table-filters-icon-hover-bg` | `var(--mp-color-fill-4)` | `background` |
+| `--mp-table-filters-icon-hover-background-color` | `var(--mp-color-fill-4)` | `background` |
 | `--mp-table-filters-width` | `24px` | `width` |
 | `--mp-table-header-cell-action-color` | `var(--mp-color-text-3)` | `color` |
 | `--mp-table-header-cell-action-hover-color` | `var(--mp-color-text-1)` | `color` |
 | `--mp-table-header-cell-action-margin-left` | `2px` | `margin-inline-start` |
-| `--mp-table-header-cell-bg` | `var(--mp-gray-2)` | `background-color` |
+| `--mp-table-header-cell-background-color` | `var(--mp-gray-2)` | `background-color` |
 | `--mp-table-header-cell-text-color` | `var(--mp-gray-10)` | `color` |
 | `--mp-table-header-filters-icon-active-color` | `var(--mp-sys-color-action-primary)` | `color` |
 | `--mp-table-header-filters-icon-color` | `var(--mp-color-text-2)` | `color` |
-| `--mp-table-header-filters-icon-hover-bg` | `var(--mp-gray-4)` | `background-color` |
-| `--mp-table-header-sorted-cell-bg` | `var(--mp-gray-3)` | `background-color` |
-| `--mp-table-header-sorted-cell-hover-bg` | `color-mix(in srgb, var(--mp-gray-4) 50%, transparent)` | `background-color` |
+| `--mp-table-header-filters-icon-hover-background-color` | `var(--mp-gray-4)` | `background-color` |
+| `--mp-table-header-sorted-cell-background-color` | `var(--mp-gray-3)` | `background-color` |
+| `--mp-table-header-sorted-cell-hover-background-color` | `color-mix(in srgb, var(--mp-gray-4) 50%, transparent)` | `background-color` |
 | `--mp-table-header-sorter-icon-active-color` | `var(--mp-sys-color-action-primary)` | `color` |
 | `--mp-table-header-sorter-icon-color` | `var(--mp-gray-5)` | `color` |
 | `--mp-table-header-sorter-icon-down-top` | `-3px` | `top` |
@@ -535,7 +535,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-table-header-text-font-weight` | `var(--mp-sys-font-weight-medium)` | `font-weight` |
 | `--mp-table-line-height` | `var(--mp-line-height)` | `line-height` |
 | `--mp-table-pagination-margin` | `var(--mp-sys-space-5)` | `margin-bottom`, `margin-top` |
-| `--mp-table-pagination-sticky-bg` | `var(--mp-color-bg-1)` | `background`, `background-color` |
+| `--mp-table-pagination-sticky-background-color` | `var(--mp-color-bg-1)` | `background`, `background-color` |
 | `--mp-table-pagination-sticky-padding` | `12px 0` | `padding` |
 | `--mp-table-resizing-border-color` | `var(--mp-sys-color-action-primary)` | `border-inline-end-color` |
 | `--mp-table-selection-col-width` | `40px` | `max-width`, `min-width`, `width` |
@@ -568,7 +568,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-table-size-xs-padding-vertical` | `2px` | `margin`, `padding` |
 | `--mp-table-sticky-scrollbar-height` | `16px` | `height` |
 | `--mp-table-sticky-scrollbar-opacity` | `0.8` | `opacity` |
-| `--mp-table-tfoot-bg` | `var(--mp-gray-2)` | `background-color` |
+| `--mp-table-tfoot-background-color` | `var(--mp-gray-2)` | `background-color` |
 | `--mp-table-th-actions-margin-left` | `8px` | `margin-inline-start` |
 | `--mp-table-transition-duration` | `var(--mp-sys-motion-duration-fast)` | `transition` |
 | `--mp-table-transition-timing-function` | `linear` | `transition` |

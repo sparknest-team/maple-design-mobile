@@ -84,23 +84,23 @@ import { NoticeBar, type NoticeBarProps, type NoticeBarInstance } from '@maple-d
 | `--mp-notice-bar-border-width` | `1px` | `border` |
 | `--mp-notice-bar-close-margin` | `0 0 0 8px` | `margin` |
 | `--mp-notice-bar-close-margin-rtl` | `0 8px 0 0` | `margin` |
-| `--mp-notice-bar-danger-background` | `var(--mp-sys-color-status-danger)` | `background` |
+| `--mp-notice-bar-danger-background-color` | `var(--mp-sys-color-status-danger)` | `background` |
 | `--mp-notice-bar-danger-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
 | `--mp-notice-bar-font-size` | `var(--mp-font-size-md)` | `font-size` |
 | `--mp-notice-bar-height` | `40px` | `min-height` |
 | `--mp-notice-bar-icon-margin` | `0 8px 0 0` | `margin` |
 | `--mp-notice-bar-icon-margin-rtl` | `0 0 0 8px` | `margin` |
 | `--mp-notice-bar-icon-size` | `18px` | `font-size` |
-| `--mp-notice-bar-info-background` | `var(--mp-sys-color-status-info)` | `background` |
+| `--mp-notice-bar-info-background-color` | `var(--mp-sys-color-status-info)` | `background` |
 | `--mp-notice-bar-info-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
 | `--mp-notice-bar-padding` | `0 12px` | `padding` |
-| `--mp-notice-bar-success-background` | `var(--mp-sys-color-status-success)` | `background` |
+| `--mp-notice-bar-success-background-color` | `var(--mp-sys-color-status-success)` | `background` |
 | `--mp-notice-bar-success-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
-| `--mp-notice-bar-tonal-danger-background` | `color-mix(in srgb, var(--mp-sys-color-status-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-danger) 18%, transparent)` (`:root[maple-theme='dark']`) | `background` |
-| `--mp-notice-bar-tonal-info-background` | `color-mix(in srgb, var(--mp-sys-color-status-info) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-info) 18%, transparent)` (`:root[maple-theme='dark']`) | `background` |
-| `--mp-notice-bar-tonal-success-background` | `color-mix(in srgb, var(--mp-sys-color-status-success) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-success) 18%, transparent)` (`:root[maple-theme='dark']`) | `background` |
-| `--mp-notice-bar-tonal-warning-background` | `color-mix(in srgb, var(--mp-sys-color-status-warning) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-warning) 18%, transparent)` (`:root[maple-theme='dark']`) | `background` |
-| `--mp-notice-bar-warning-background` | `var(--mp-sys-color-status-warning)` | `background` |
+| `--mp-notice-bar-tonal-danger-background-color` | `color-mix(in srgb, var(--mp-sys-color-status-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-danger) 18%, transparent)` (`:root[maple-theme='dark']`) | `background` |
+| `--mp-notice-bar-tonal-info-background-color` | `color-mix(in srgb, var(--mp-sys-color-status-info) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-info) 18%, transparent)` (`:root[maple-theme='dark']`) | `background` |
+| `--mp-notice-bar-tonal-success-background-color` | `color-mix(in srgb, var(--mp-sys-color-status-success) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-success) 18%, transparent)` (`:root[maple-theme='dark']`) | `background` |
+| `--mp-notice-bar-tonal-warning-background-color` | `color-mix(in srgb, var(--mp-sys-color-status-warning) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-status-warning) 18%, transparent)` (`:root[maple-theme='dark']`) | `background` |
+| `--mp-notice-bar-warning-background-color` | `var(--mp-sys-color-status-warning)` | `background` |
 | `--mp-notice-bar-warning-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
 
 </div>

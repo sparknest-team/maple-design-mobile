@@ -301,9 +301,9 @@ import type {
 | `--mp-menu-max-height` | `278px` | `max-height` |
 | `--mp-menu-option-arrow-icon-size` | `18px` | `font-size` |
 | `--mp-menu-option-arrow-padding` | `0 6px 0 8px` | `padding` |
-| `--mp-menu-option-bg-disabled` | `transparent` | `background` |
-| `--mp-menu-option-bg-hover` | `var(--mp-sys-color-state-hover)` | `background-color` |
-| `--mp-menu-option-bg-selected-hover` | `var(--mp-menu-option-selected-background)` | `background-color` |
+| `--mp-menu-option-background-color-disabled` | `transparent` | `background` |
+| `--mp-menu-option-background-color-hover` | `var(--mp-sys-color-state-hover)` | `background-color` |
+| `--mp-menu-option-background-color-selected-hover` | `var(--mp-menu-option-selected-background-color)` | `background-color` |
 | `--mp-menu-option-disabled-color` | `var(--mp-color-text-disabled)` | `color` |
 | `--mp-menu-option-icon-margin-right` | `8px` | `margin-inline-end` |
 | `--mp-menu-option-lg-font-size` | `var(--mp-font-size-lg)` | `font-size` |
@@ -311,7 +311,7 @@ import type {
 | `--mp-menu-option-md-font-size` | `var(--mp-font-size-md)` | `font-size` |
 | `--mp-menu-option-md-height` | `38px` | `height` |
 | `--mp-menu-option-padding` | `0 12px` | `padding` |
-| `--mp-menu-option-selected-background` | `var(--mp-sys-color-state-hover)` | `background-color` |
+| `--mp-menu-option-selected-background-color` | `var(--mp-sys-color-state-hover)` | `background-color` |
 | `--mp-menu-option-selected-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-menu-option-sm-font-size` | `var(--mp-font-size-sm)` | `font-size` |
 | `--mp-menu-option-sm-height` | `30px` | `height` |
@@ -340,7 +340,7 @@ import type {
 
 ### 选项状态颜色
 
-通过 `--mp-menu-option-selected-background` 设置选中背景，`--mp-menu-option-bg-selected-hover` 设置选中后的悬停背景。禁用样式优先于选中、悬停和聚焦样式。
+通过 `--mp-menu-option-selected-background-color` 设置选中背景，`--mp-menu-option-background-color-selected-hover` 设置选中后的悬停背景。禁用样式优先于选中、悬停和聚焦样式。
 
 ### 分组样式
 

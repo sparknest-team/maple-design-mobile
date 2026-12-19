@@ -75,19 +75,19 @@
   .alert-status-register(@type, @solid-bg, @solid-fg, @text-fg) {
     &--status-@{type},
     &--@{type} {
-      --mp-internal-alert-solid-bg: @solid-bg;
-      --mp-internal-alert-solid-fg: @solid-fg;
-      --mp-internal-alert-text-fg: @text-fg;
-      --mp-internal-alert-standard-bg: var(~'--mp-alert-standard-@{type}-bg');
-      --mp-internal-alert-standard-border: var(~'--mp-alert-standard-@{type}-border');
+      --mp-internal-alert-solid-background-color: @solid-bg;
+      --mp-internal-alert-solid-text-color: @solid-fg;
+      --mp-internal-alert-text-color: @text-fg;
+      --mp-internal-alert-standard-background-color: var(~'--mp-alert-standard-@{type}-bg');
+      --mp-internal-alert-standard-border-color: var(~'--mp-alert-standard-@{type}-border');
       --mp-internal-alert-standard-icon: var(~'--mp-alert-standard-@{type}-icon');
       --mp-internal-alert-standard-title: var(~'--mp-alert-standard-@{type}-title');
       --mp-internal-alert-standard-content: var(~'--mp-alert-standard-@{type}-content');
-      --mp-internal-alert-tonal-bg: var(~'--mp-alert-tonal-@{type}-bg');
+      --mp-internal-alert-tonal-background-color: var(~'--mp-alert-tonal-@{type}-bg');
       --mp-internal-alert-tonal-icon: var(~'--mp-alert-tonal-@{type}-icon');
       --mp-internal-alert-tonal-title: var(~'--mp-alert-tonal-@{type}-title');
       --mp-internal-alert-tonal-content: var(~'--mp-alert-tonal-@{type}-content');
-      --mp-internal-alert-outline-border: var(~'--mp-alert-outline-@{type}-border');
+      --mp-internal-alert-outline-border-color: var(~'--mp-alert-outline-@{type}-border');
       --mp-internal-alert-outline-icon: var(~'--mp-alert-outline-@{type}-icon');
       --mp-internal-alert-outline-title: var(~'--mp-alert-outline-@{type}-title');
       --mp-internal-alert-outline-content: var(~'--mp-alert-outline-@{type}-content');
@@ -96,29 +96,29 @@
 
   .alert-status-register(
     default,
-    var(--mp-alert-default-default-bg),
+    var(--mp-alert-default-default-background-color),
     var(--mp-alert-default-default-color),
     var(--mp-sys-color-content-primary)
   );
-  .alert-status-register(info, var(--mp-alert-default-info-bg), var(--mp-alert-default-solid-color), var(--mp-sys-color-status-info));
-  .alert-status-register(success, var(--mp-alert-default-success-bg), var(--mp-alert-default-solid-color), var(--mp-sys-color-status-success));
-  .alert-status-register(warning, var(--mp-alert-default-warning-bg), var(--mp-alert-default-solid-color), var(--mp-sys-color-status-warning));
-  .alert-status-register(danger, var(--mp-alert-default-danger-bg), var(--mp-alert-default-solid-color), var(--mp-sys-color-status-danger));
+  .alert-status-register(info, var(--mp-alert-default-info-background-color), var(--mp-alert-default-solid-color), var(--mp-sys-color-status-info));
+  .alert-status-register(success, var(--mp-alert-default-success-background-color), var(--mp-alert-default-solid-color), var(--mp-sys-color-status-success));
+  .alert-status-register(warning, var(--mp-alert-default-warning-background-color), var(--mp-alert-default-solid-color), var(--mp-sys-color-status-warning));
+  .alert-status-register(danger, var(--mp-alert-default-danger-background-color), var(--mp-alert-default-solid-color), var(--mp-sys-color-status-danger));
 
   // ===== Orthogonal Axis 2: Variant ONLY consumes internal registers =====
   &--variant-default {
-    color: var(--mp-internal-alert-solid-fg);
-    background-color: var(--mp-internal-alert-solid-bg);
+    color: var(--mp-internal-alert-solid-text-color);
+    background-color: var(--mp-internal-alert-solid-background-color);
   }
   &--variant-text {
-    color: var(--mp-internal-alert-text-fg);
+    color: var(--mp-internal-alert-text-color);
     background-color: transparent;
   }
   &--variant-standard,
   &--standard {
     color: var(--mp-internal-alert-standard-content);
-    background-color: var(--mp-internal-alert-standard-bg);
-    border-color: var(--mp-internal-alert-standard-border);
+    background-color: var(--mp-internal-alert-standard-background-color);
+    border-color: var(--mp-internal-alert-standard-border-color);
 
     .mp-alert__icon {
       color: var(--mp-internal-alert-standard-icon);
@@ -133,7 +133,7 @@
   &--variant-tonal,
   &--tonal {
     color: var(--mp-internal-alert-tonal-content);
-    background-color: var(--mp-internal-alert-tonal-bg);
+    background-color: var(--mp-internal-alert-tonal-background-color);
     border-color: transparent;
 
     .mp-alert__icon {
@@ -150,7 +150,7 @@
   &--outline {
     color: var(--mp-internal-alert-outline-content);
     background-color: transparent;
-    border-color: var(--mp-internal-alert-outline-border);
+    border-color: var(--mp-internal-alert-outline-border-color);
 
     .mp-alert__icon {
       color: var(--mp-internal-alert-outline-icon);

@@ -1,6 +1,6 @@
 .mp-radio-group--segment {
-  --mp-internal-radio-segment-current-radius: var(--mp-internal-radio-segment-radius);
-  --mp-internal-radio-segment-item-radius: ~'min(var(--mp-internal-radio-segment-current-radius), max(2px, calc(var(--mp-internal-radio-segment-current-radius) - var(--mp-internal-radio-segment-gap))))';
+  --mp-internal-radio-segment-current-border-radius: var(--mp-internal-radio-segment-border-radius);
+  --mp-internal-radio-segment-item-border-radius: ~'min(var(--mp-internal-radio-segment-current-border-radius), max(2px, calc(var(--mp-internal-radio-segment-current-border-radius) - var(--mp-internal-radio-segment-gap))))';
   --mp-internal-radio-segment-item-height: calc(
     var(--mp-internal-radio-segment-height) - var(--mp-internal-radio-segment-gap) * 2
   );
@@ -19,13 +19,13 @@
     }
   }
   &.mp-radio-group--variant-capsule {
-    --mp-internal-radio-segment-current-radius: var(--mp-internal-radio-segment-capsule-radius);
-    --mp-internal-radio-segment-item-radius: var(--mp-internal-radio-segment-capsule-radius);
+    --mp-internal-radio-segment-current-border-radius: var(--mp-internal-radio-segment-capsule-border-radius);
+    --mp-internal-radio-segment-item-border-radius: var(--mp-internal-radio-segment-capsule-border-radius);
   }
   gap: var(--mp-internal-radio-segment-gap);
   padding: var(--mp-internal-radio-segment-gap);
-  background: var(--mp-internal-radio-segment-group-bg);
-  border-radius: var(--mp-internal-radio-segment-current-radius);
+  background: var(--mp-internal-radio-segment-group-background-color);
+  border-radius: var(--mp-internal-radio-segment-current-border-radius);
 }
 
 .mp-radio-segment-size(@size, @padding, @gap) {
@@ -45,7 +45,7 @@
 .mp-radio-segment-size(xl, var(--mp-sys-space-8), 3px);
 
 .mp-radio--segment {
-  background: var(--mp-internal-radio-segment-group-bg);
+  background: var(--mp-internal-radio-segment-group-background-color);
 }
 
 .mp-radio-group--segment .mp-radio--segment {
@@ -70,11 +70,11 @@
   color: var(--mp-radio-label-text-color);
   font-size: var(--mp-internal-radio-segment-font-size);
   line-height: 1.2;
-  border-radius: var(--mp-internal-radio-segment-item-radius, var(--mp-internal-radio-segment-radius));
+  border-radius: var(--mp-internal-radio-segment-item-border-radius, var(--mp-internal-radio-segment-border-radius));
   cursor: pointer;
 
   &.mp-radio--variant-capsule {
-    border-radius: var(--mp-internal-radio-segment-capsule-radius);
+    border-radius: var(--mp-internal-radio-segment-capsule-border-radius);
   }
 
   .mp-radio__action {
@@ -94,7 +94,7 @@
   &.mp-radio--checked {
     color: var(--mp-radio-label-text-color);
     font-weight: var(--mp-internal-radio-segment-active-weight);
-    background: var(--mp-internal-radio-segment-bg);
+    background: var(--mp-internal-radio-segment-background-color);
   }
   .status(@status) {
     &.mp-radio--status-@{status}.mp-radio--checked:not(.mp-radio--disabled) {
@@ -145,16 +145,16 @@
     }
     &:dir(ltr) > .mp-radio--variant-outline:first-child,
     &:dir(rtl) > .mp-radio--variant-outline:last-child {
-      border-top-left-radius: var(--mp-internal-radio-outline-radius);
-      border-bottom-left-radius: var(--mp-internal-radio-outline-radius);
+      border-top-left-radius: var(--mp-internal-radio-outline-border-radius);
+      border-bottom-left-radius: var(--mp-internal-radio-outline-border-radius);
     }
     &:dir(ltr) > .mp-radio--variant-outline:last-child,
     &:dir(rtl) > .mp-radio--variant-outline:first-child {
-      border-top-right-radius: var(--mp-internal-radio-outline-radius);
-      border-bottom-right-radius: var(--mp-internal-radio-outline-radius);
+      border-top-right-radius: var(--mp-internal-radio-outline-border-radius);
+      border-bottom-right-radius: var(--mp-internal-radio-outline-border-radius);
     }
     > .mp-radio--variant-outline:only-child {
-      border-radius: var(--mp-internal-radio-outline-radius);
+      border-radius: var(--mp-internal-radio-outline-border-radius);
     }
     > .mp-radio--variant-outline + .mp-radio--variant-outline {
       margin-inline-start: calc(-1 * var(--mp-internal-radio-outline-border-width));
@@ -170,15 +170,15 @@
       border-radius: 0;
     }
     > .mp-radio--variant-outline:first-child {
-      border-start-start-radius: var(--mp-internal-radio-outline-radius);
-      border-start-end-radius: var(--mp-internal-radio-outline-radius);
+      border-start-start-radius: var(--mp-internal-radio-outline-border-radius);
+      border-start-end-radius: var(--mp-internal-radio-outline-border-radius);
     }
     > .mp-radio--variant-outline:last-child {
-      border-end-start-radius: var(--mp-internal-radio-outline-radius);
-      border-end-end-radius: var(--mp-internal-radio-outline-radius);
+      border-end-start-radius: var(--mp-internal-radio-outline-border-radius);
+      border-end-end-radius: var(--mp-internal-radio-outline-border-radius);
     }
     > .mp-radio--variant-outline:only-child {
-      border-radius: var(--mp-internal-radio-outline-radius);
+      border-radius: var(--mp-internal-radio-outline-border-radius);
     }
     > .mp-radio--variant-outline + .mp-radio--variant-outline {
       margin-block-start: calc(-1 * var(--mp-internal-radio-outline-border-width));
@@ -200,11 +200,11 @@
   min-width: calc(var(--mp-internal-radio-segment-height) * var(--mp-internal-radio-segment-min-width-ratio));
   margin: 0;
   padding: 0;
-  background: var(--mp-internal-radio-outline-bg);
+  background: var(--mp-internal-radio-outline-background-color);
   color: var(--mp-radio-label-text-color);
   font-size: var(--mp-internal-radio-segment-font-size);
   line-height: 1.2;
-  border-radius: var(--mp-internal-radio-outline-radius);
+  border-radius: var(--mp-internal-radio-outline-border-radius);
   cursor: pointer;
 
   .mp-radio__button-label {
@@ -239,7 +239,7 @@
   &.mp-radio--checked {
     z-index: 2;
     font-weight: var(--mp-internal-radio-segment-active-weight);
-    background: var(--mp-internal-radio-outline-checked-bg);
+    background: var(--mp-internal-radio-outline-checked-background-color);
     > .mp-radio__border-state {
       opacity: 1;
       border-color: var(--mp-internal-radio-instance-checked, var(--mp-internal-radio-outline-border-color-checked));

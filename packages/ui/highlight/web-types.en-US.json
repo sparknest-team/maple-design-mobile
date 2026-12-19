@@ -12071,7 +12071,7 @@
             },
             {
               "name": "shape",
-              "description": "Inner field shape; `default` follows theme `--mp-search-field-radius`, or explicitly set `rounded` / `pill`",
+              "description": "Inner field shape; `default` follows theme `--mp-search-field-border-radius`, or explicitly set `rounded` / `pill`",
               "default": "'default'",
               "value": {
                 "type": "`'default' | 'rounded' | 'pill'`",

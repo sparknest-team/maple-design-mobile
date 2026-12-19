@@ -156,7 +156,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
-| `--mp-verification-code-cell-background` | `var(--mp-field-variant-outline-background)` | `background` |
+| `--mp-verification-code-cell-background-color` | `var(--mp-field-variant-outline-background-color)` | `background` |
 | `--mp-verification-code-cell-border-color` | `var(--mp-field-variant-outline-border-color)` | `border`, `border-color` |
 | `--mp-verification-code-cell-border-radius` | `var(--mp-field-border-radius)` | `border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius` |
 | `--mp-verification-code-cell-border-width` | `var(--mp-field-border-width)` | `border`, `border-bottom`, `margin-inline-start`, `margin-left`, `min-height`, `padding-inline-start` |
@@ -172,7 +172,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --mp-verification-code-cell-background: var(--mp-field-variant-outline-background);
+  --mp-verification-code-cell-background-color: var(--mp-field-variant-outline-background-color);
 }
 ```
 

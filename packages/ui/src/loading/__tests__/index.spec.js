@@ -195,10 +195,10 @@ test('directive updates and clears the overlay background token', async () => {
   })
   const wrapper = mount(Host)
   const overlay = wrapper.find('.mp-loading-directive').element
-  expect(overlay.style.getPropertyValue('--mp-loading-overlay-background')).toBe('blue')
+  expect(overlay.style.getPropertyValue('--mp-loading-overlay-background-color')).toBe('blue')
   await wrapper.setData({ options: { loading: true, background: 'red' } })
-  expect(overlay.style.getPropertyValue('--mp-loading-overlay-background')).toBe('red')
+  expect(overlay.style.getPropertyValue('--mp-loading-overlay-background-color')).toBe('red')
   await wrapper.setData({ options: { loading: true, background: '' } })
-  expect(overlay.style.getPropertyValue('--mp-loading-overlay-background')).toBe('')
+  expect(overlay.style.getPropertyValue('--mp-loading-overlay-background-color')).toBe('')
   wrapper.unmount()
 })

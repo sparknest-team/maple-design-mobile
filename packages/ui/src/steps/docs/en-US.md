@@ -144,10 +144,10 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
-| `--mp-steps-arrow-item-bg-error` | `var(--mp-sys-color-content-danger)` | `background-color`, `border-inline-start` |
-| `--mp-steps-arrow-item-bg-finish` | `var(--mp-sys-color-state-selected)` | `background-color`, `border-inline-start` |
-| `--mp-steps-arrow-item-bg-process` | `var(--mp-sys-color-action-primary)` | `background-color`, `border-inline-start` |
-| `--mp-steps-arrow-item-bg-wait` | `var(--mp-sys-color-surface-muted)` | `background-color`, `border-inline-start` |
+| `--mp-steps-arrow-item-background-color-error` | `var(--mp-sys-color-content-danger)` | `background-color`, `border-inline-start` |
+| `--mp-steps-arrow-item-background-color-finish` | `var(--mp-sys-color-state-selected)` | `background-color`, `border-inline-start` |
+| `--mp-steps-arrow-item-background-color-process` | `var(--mp-sys-color-action-primary)` | `background-color`, `border-inline-start` |
+| `--mp-steps-arrow-item-background-color-wait` | `var(--mp-sys-color-surface-muted)` | `background-color`, `border-inline-start` |
 | `--mp-steps-arrow-item-description-color-error` | `var(--mp-sys-color-surface-default)` | `color` |
 | `--mp-steps-arrow-item-description-color-finish` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-steps-arrow-item-description-color-process` | `var(--mp-sys-color-surface-default)` | `color` |
@@ -163,10 +163,10 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-steps-arrow-size-sm-title-padding-left` | `20px` | `padding-inline-start` |
 | `--mp-steps-changeable-hover-text-color` | `var(--mp-sys-color-content-brand)` | `color` |
 | `--mp-steps-circle-horizontal-item-description-margin-top` | `2px` | `margin-top` |
-| `--mp-steps-circle-item-bg-error` | `var(--mp-sys-color-content-danger)` | `background-color` |
-| `--mp-steps-circle-item-bg-finish` | `var(--mp-sys-color-state-selected)` | `background-color` |
-| `--mp-steps-circle-item-bg-process` | `var(--mp-sys-color-action-primary)` | `background-color` |
-| `--mp-steps-circle-item-bg-wait` | `var(--mp-sys-color-surface-muted)` | `background-color` |
+| `--mp-steps-circle-item-background-color-error` | `var(--mp-sys-color-content-danger)` | `background-color` |
+| `--mp-steps-circle-item-background-color-finish` | `var(--mp-sys-color-state-selected)` | `background-color` |
+| `--mp-steps-circle-item-background-color-process` | `var(--mp-sys-color-action-primary)` | `background-color` |
+| `--mp-steps-circle-item-background-color-wait` | `var(--mp-sys-color-surface-muted)` | `background-color` |
 | `--mp-steps-circle-item-border-color-error` | `transparent` | `border` |
 | `--mp-steps-circle-item-border-color-finish` | `transparent` | `border` |
 | `--mp-steps-circle-item-border-color-process` | `transparent` | `border` |
@@ -196,10 +196,10 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-steps-direction-horizontal-description-width` | `140px` | `max-width` |
 | `--mp-steps-dot-horizontal-item-description-margin-top` | `4px` | `margin-top` |
 | `--mp-steps-dot-horizontal-item-title-margin-top` | `4px` | `margin-top` |
-| `--mp-steps-dot-item-bg-error` | `var(--mp-sys-color-content-danger)` | `background-color` |
-| `--mp-steps-dot-item-bg-finish` | `var(--mp-sys-color-action-primary)` | `background-color` |
-| `--mp-steps-dot-item-bg-process` | `var(--mp-sys-color-action-primary)` | `background-color` |
-| `--mp-steps-dot-item-bg-wait` | `var(--mp-sys-color-content-secondary)` | `background-color` |
+| `--mp-steps-dot-item-background-color-error` | `var(--mp-sys-color-content-danger)` | `background-color` |
+| `--mp-steps-dot-item-background-color-finish` | `var(--mp-sys-color-action-primary)` | `background-color` |
+| `--mp-steps-dot-item-background-color-process` | `var(--mp-sys-color-action-primary)` | `background-color` |
+| `--mp-steps-dot-item-background-color-wait` | `var(--mp-sys-color-content-secondary)` | `background-color` |
 | `--mp-steps-dot-item-border-color-error` | `var(--mp-sys-color-content-danger)` | `border-color` |
 | `--mp-steps-dot-item-border-color-finish` | `var(--mp-sys-color-action-primary)` | `border-color` |
 | `--mp-steps-dot-item-border-color-process` | `var(--mp-sys-color-action-primary)` | `border-color` |
@@ -237,7 +237,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-steps-navigation-arrow-top` | `10px` | `top` |
 | `--mp-steps-navigation-content-margin-bottom` | `20px` | `margin-bottom` |
 | `--mp-steps-navigation-description-padding-right` | `20px` | `padding-inline-end` |
-| `--mp-steps-navigation-ink-bg` | `var(--mp-sys-color-action-primary)` | `background-color` |
+| `--mp-steps-navigation-ink-background-color` | `var(--mp-sys-color-action-primary)` | `background-color` |
 | `--mp-steps-navigation-ink-height` | `2px` | `height` |
 | `--mp-steps-navigation-ink-spacing-left` | `0` | `inset-inline-start` |
 | `--mp-steps-navigation-ink-spacing-right` | `30px` | `inset-inline-end` |

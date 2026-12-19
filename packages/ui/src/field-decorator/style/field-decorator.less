@@ -65,7 +65,7 @@
     align-self: center;
     padding: var(--mp-field-clear-padding);
     border: 0;
-    border-radius: var(--mp-field-clear-radius);
+    border-radius: var(--mp-field-clear-border-radius);
     background: transparent;
     color: var(--mp-field-clear-icon-color);
     font: inherit;
@@ -159,7 +159,7 @@
   }
 
   &--variant-outline {
-    background: var(--mp-field-variant-outline-background);
+    background: var(--mp-field-variant-outline-background-color);
   }
 
   &--variant-outline &__border {
@@ -176,14 +176,14 @@
   }
 
   &--variant-filled {
-    background: var(--mp-field-variant-filled-background);
+    background: var(--mp-field-variant-filled-background-color);
   }
   &--variant-filled:where(:hover):not(&--disabled) {
-    background: var(--mp-field-variant-filled-background-hover);
+    background: var(--mp-field-variant-filled-background-color-hover);
   }
   &&--variant-filled&--focus,
   &&--variant-filled:focus-within {
-    background: var(--mp-field-variant-filled-background-focus);
+    background: var(--mp-field-variant-filled-background-color-focus);
   }
   &&--variant-filled&--focus:where(:not(&--disabled)) > &__border-state,
   &&--variant-filled:focus-within:where(:not(&--disabled)) > &__border-state {
@@ -240,7 +240,7 @@
     border-bottom-color: var(--mp-field-variant-standard-line-color-disabled);
   }
   &--variant-filled&--disabled {
-    background: var(--mp-field-variant-filled-background-disabled);
+    background: var(--mp-field-variant-filled-background-color-disabled);
   }
 }
 

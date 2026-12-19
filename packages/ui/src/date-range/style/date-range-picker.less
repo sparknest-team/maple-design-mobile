@@ -1,12 +1,12 @@
 @import '../../_components/picker-field/style/temporal-mixins.less';
 @import '../../_components/temporal-panel/style/paired-time-wheel.less';
 .mp-date-range-picker {
-  --mp-picker-background: var(--mp-date-range-picker-background);
-  --mp-date-picker-body-background-color: var(--mp-date-range-picker-background);
+  --mp-picker-background-color: var(--mp-date-range-picker-background-color);
+  --mp-date-picker-body-background-color: var(--mp-date-range-picker-background-color);
   width: 100%;
   overflow: hidden;
   border-radius: var(--mp-date-range-picker-border-radius);
-  background: var(--mp-date-range-picker-background);
+  background: var(--mp-date-range-picker-background-color);
 
   &--calendar,
   &--calendar-time {
@@ -67,11 +67,11 @@
     flex: 0 0 var(--mp-date-range-picker-quick-time-width);
     min-width: 0;
     margin-inline-end: var(--mp-internal-temporal-panel-inset);
-    border-radius: var(--mp-internal-temporal-panel-radius);
+    border-radius: var(--mp-internal-temporal-panel-border-radius);
     overflow: hidden;
   }
   &__quick-time-wheel {
-    --mp-picker-background: var(--mp-color-fill-1);
+    --mp-picker-background-color: var(--mp-color-fill-1);
     .temporal-wheel();
   }
   &__time-wheel {
@@ -112,7 +112,7 @@
     inset-block-start: 50%;
     transform: translateY(-50%);
     height: var(--mp-day-picker-content-item-button-height);
-    background: var(--mp-date-picker-range-background);
+    background: var(--mp-date-picker-range-background-color);
   }
   .mp-day-picker__body li.mp-day-picker__range--start::before,
   .mp-calendar-viewport__grid button[data-range-start]::before {
@@ -151,7 +151,7 @@
     border-radius: 50%;
   }
   .mp-calendar-viewport__grid button[aria-pressed='true'] .mp-calendar-viewport__day-value {
-    background: var(--mp-date-calendar-selected-background);
+    background: var(--mp-date-calendar-selected-background-color);
     color: var(--mp-date-calendar-selected-color);
   }
 }
@@ -182,13 +182,13 @@
 
 .mp-date-range-picker__summaries,
 .mp-date-period-picker__endpoints {
-  background: var(--mp-date-range-picker-summary-background);
+  background: var(--mp-date-range-picker-summary-background-color);
 
   button {
     min-height: var(--mp-date-range-picker-summary-touch-height);
 
     &[aria-pressed='true'] {
-      background: var(--mp-date-range-picker-summary-active-background);
+      background: var(--mp-date-range-picker-summary-active-background-color);
     }
 
     small {

@@ -9,7 +9,7 @@ const elevations = Array.from({ length: 25 }).map((_, index) => index)
       :key="e"
       class="elevation-example-item"
       :class="`mp-elevation--${e}`"
-      :style="{ background: 'var(--mp-paper-background)' }"
+      :style="{ background: 'var(--mp-paper-background-color)' }"
     >
       {{ e }}
     </div>

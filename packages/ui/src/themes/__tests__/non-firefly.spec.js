@@ -29,6 +29,8 @@ test('non-Firefly theme palettes preserve the current semantic token contract', 
 test.each(['firefly'])('%s retains rounded popup options', (brand) => {
   for (const mode of ['light', 'dark']) {
     expect(Themes[brand][mode]['--mp-select-popup-option-border-radius']).toBe('var(--mp-sys-radius-lg)')
-    expect(Themes[brand][mode]['--mp-selection-editor-option-radius']).toBe('var(--mp-selection-editor-radius)')
+    expect(Themes[brand][mode]['--mp-selection-editor-option-border-radius']).toBe(
+      'var(--mp-selection-editor-border-radius)',
+    )
   }
 })

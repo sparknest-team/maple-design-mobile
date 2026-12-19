@@ -13,7 +13,7 @@
   font-size: var(~'--mp-avatar-font-size-text');
   line-height: 1;
   vertical-align: middle;
-  background-color: var(~'--mp-avatar-bg');
+  background-color: var(~'--mp-avatar-background-color');
 
   &--circle,
   &--circle &__image,
@@ -87,7 +87,7 @@
     height: var(~'--mp-avatar-size-trigger-button');
     color: var(~'--mp-avatar-trigger-icon-button');
     font-size: var(~'--mp-avatar-size-trigger-icon');
-    background-color: var(~'--mp-avatar-trigger-button-bg');
+    background-color: var(~'--mp-avatar-trigger-button-background-color');
     border-radius: var(~'--mp-avatar-trigger-button-border-radius');
     transition: background-color var(~'--mp-avatar-motion-duration') var(~'--mp-bezier');
   }
@@ -101,7 +101,7 @@
     justify-content: center;
     color: var(~'--mp-avatar-trigger-overlay-icon');
     font-size: var(~'--mp-avatar-trigger-overlay-font-size');
-    background-color: var(~'--mp-avatar-trigger-overlay-bg');
+    background-color: var(~'--mp-avatar-trigger-overlay-background-color');
     opacity: 0;
     transition: opacity var(~'--mp-avatar-motion-duration') var(~'--mp-bezier');
   }
@@ -118,7 +118,7 @@
   }
 
   &--with-trigger:hover &__trigger-icon-button {
-    background-color: var(~'--mp-avatar-trigger-button-bg-hover');
+    background-color: var(~'--mp-avatar-trigger-button-background-color-hover');
   }
 }
 

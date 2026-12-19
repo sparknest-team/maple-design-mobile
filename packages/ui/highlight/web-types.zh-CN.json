@@ -12071,7 +12071,7 @@
             },
             {
               "name": "shape",
-              "description": "内层搜索框形状；`default` 跟随主题 `--mp-search-field-radius`，可显式指定 `rounded` 或 `pill`",
+              "description": "内层搜索框形状；`default` 跟随主题 `--mp-search-field-border-radius`，可显式指定 `rounded` 或 `pill`",
               "default": "'default'",
               "value": {
                 "type": "`'default' | 'rounded' | 'pill'`",

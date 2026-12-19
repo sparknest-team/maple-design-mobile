@@ -16,9 +16,9 @@
     width: var(--mp-time-popover-width);
     max-width: calc(100vw - var(--mp-time-popover-gap));
     max-height: min(var(--mp-time-popover-max-height), var(--mp-trigger-available-height, 100dvh));
-    background: var(--mp-time-panel-background);
+    background: var(--mp-time-panel-background-color);
     border: 1px solid var(--mp-time-panel-border);
-    border-radius: var(--mp-time-panel-radius);
+    border-radius: var(--mp-time-panel-border-radius);
     overflow: auto;
     --mp-time-picker-min-width: 0px;
 
@@ -49,7 +49,7 @@
     position: sticky;
     inset-block-end: 0;
     z-index: 1;
-    background: var(--mp-time-panel-background);
+    background: var(--mp-time-panel-background-color);
   }
   .mp-time-picker,
   .mp-time-range-picker {

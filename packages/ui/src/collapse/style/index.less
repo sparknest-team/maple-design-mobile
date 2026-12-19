@@ -58,7 +58,7 @@
 .mp-collapse-item {
   box-sizing: border-box;
   border-bottom: var(~'--mp-collapse-item-border-width') solid var(~'--mp-collapse-item-border-color');
-  background: var(~'--mp-collapse-title-bg');
+  background: var(~'--mp-collapse-title-background-color');
   color: var(~'--mp-collapse-title-text-color');
   transition: margin-top var(~'--mp-collapse-motion-duration');
 
@@ -68,7 +68,7 @@
 
   &--active {
     > .mp-collapse-item__header {
-      background-color: var(~'--mp-collapse-title-bg-active');
+      background-color: var(~'--mp-collapse-title-background-color-active');
       font-weight: var(~'--mp-collapse-title-font-weight-active');
     }
 
@@ -87,7 +87,7 @@
 
     > .mp-collapse-item__header {
       color: var(~'--mp-collapse-title-text-color-disabled');
-      background-color: var(~'--mp-collapse-title-bg-disabled');
+      background-color: var(~'--mp-collapse-title-background-color-disabled');
       cursor: not-allowed;
     }
   }
@@ -103,7 +103,7 @@
     color: var(~'--mp-collapse-title-text-color');
     font-size: var(~'--mp-collapse-title-font-size');
     line-height: var(~'--mp-collapse-title-line-height');
-    background-color: var(~'--mp-collapse-title-bg');
+    background-color: var(~'--mp-collapse-title-background-color');
     cursor: pointer;
     outline: none;
     -webkit-tap-highlight-color: transparent;
@@ -154,7 +154,7 @@
     overflow: hidden;
     color: var(~'--mp-collapse-content-text-color');
     font-size: var(~'--mp-collapse-content-font-size');
-    background-color: var(~'--mp-collapse-content-bg');
+    background-color: var(~'--mp-collapse-content-background-color');
   }
 
   &__content-box {

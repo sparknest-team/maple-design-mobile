@@ -140,20 +140,20 @@
 
 // === Axis 1: Status Registers (write internal registers only) ===
 .message-standard-palette(@palette) when (@palette = neutral) {
-  --mp-internal-message-standard-bg: color-mix(
+  --mp-internal-message-standard-background-color: color-mix(
     in srgb,
     var(--mp-sys-color-content-primary) 5%,
     var(--mp-sys-color-surface-default)
   );
-  --mp-internal-message-standard-border: var(--mp-sys-color-border-default);
+  --mp-internal-message-standard-border-color: var(--mp-sys-color-border-default);
 }
 .message-standard-palette(@palette) when (@palette = primary) {
-  --mp-internal-message-standard-bg: color-mix(
+  --mp-internal-message-standard-background-color: color-mix(
     in srgb,
     var(--mp-sys-color-action-primary) var(--mp-sys-recipe-standard-bg-mix),
     var(--mp-sys-color-surface-default)
   );
-  --mp-internal-message-standard-border: color-mix(
+  --mp-internal-message-standard-border-color: color-mix(
     in srgb,
     var(--mp-sys-color-action-primary) var(--mp-sys-recipe-standard-border-mix),
     var(--mp-sys-color-surface-default)
@@ -161,12 +161,12 @@
 }
 .message-standard-palette(@palette)
   when (@palette = info), (@palette = success), (@palette = warning), (@palette = danger) {
-  --mp-internal-message-standard-bg: color-mix(
+  --mp-internal-message-standard-background-color: color-mix(
     in srgb,
     var(~'--mp-sys-color-status-@{palette}') var(--mp-sys-recipe-standard-bg-mix),
     var(--mp-sys-color-surface-default)
   );
-  --mp-internal-message-standard-border: color-mix(
+  --mp-internal-message-standard-border-color: color-mix(
     in srgb,
     var(~'--mp-sys-color-status-@{palette}') var(--mp-sys-recipe-standard-border-mix),
     var(--mp-sys-color-surface-default)
@@ -176,19 +176,19 @@
 .message-status-register(@status, @palette, @accent) {
   .mp-message--status-@{status},
   .mp-message__wrapper-@{status} {
-    --mp-internal-message-default-bg: var(~'--mp-message-default-@{status}-bg');
-    --mp-internal-message-default-fg: var(~'--mp-message-default-@{status}-content-color');
-    --mp-internal-message-default-border: var(~'--mp-message-default-@{status}-border-color');
+    --mp-internal-message-default-background-color: var(~'--mp-message-default-@{status}-bg');
+    --mp-internal-message-default-foreground-color: var(~'--mp-message-default-@{status}-content-color');
+    --mp-internal-message-default-border-color: var(~'--mp-message-default-@{status}-border-color');
     --mp-internal-message-default-icon: var(~'--mp-message-default-@{status}-icon-color');
     --mp-internal-message-default-close: var(~'--mp-message-default-@{status}-close-color');
-    --mp-internal-message-tonal-bg: var(~'--mp-message-tonal-@{status}-bg');
-    --mp-internal-message-tonal-fg: var(~'--mp-message-tonal-@{status}-content-color');
-    --mp-internal-message-tonal-border: var(~'--mp-message-tonal-@{status}-border-color');
+    --mp-internal-message-tonal-background-color: var(~'--mp-message-tonal-@{status}-bg');
+    --mp-internal-message-tonal-foreground-color: var(~'--mp-message-tonal-@{status}-content-color');
+    --mp-internal-message-tonal-border-color: var(~'--mp-message-tonal-@{status}-border-color');
     --mp-internal-message-tonal-icon: var(~'--mp-message-tonal-@{status}-icon-color');
     --mp-internal-message-tonal-close: var(~'--mp-message-tonal-@{status}-close-color');
-    --mp-internal-message-text-bg: var(~'--mp-message-text-@{status}-bg');
-    --mp-internal-message-text-fg: var(~'--mp-message-text-@{status}-content-color');
-    --mp-internal-message-text-border: var(~'--mp-message-text-@{status}-border-color');
+    --mp-internal-message-text-background-color: var(~'--mp-message-text-@{status}-bg');
+    --mp-internal-message-text-color: var(~'--mp-message-text-@{status}-content-color');
+    --mp-internal-message-text-border-color: var(~'--mp-message-text-@{status}-border-color');
     --mp-internal-message-text-icon: var(~'--mp-message-text-@{status}-icon-color');
     --mp-internal-message-text-close: var(~'--mp-message-text-@{status}-close-color');
     --mp-internal-message-accent: @accent;
@@ -205,15 +205,15 @@
 
 // === Axis 2: Variant Renderers (consume internal registers only) ===
 .mp-message--variant-default {
-  background-color: var(--mp-internal-message-default-bg);
-  color: var(--mp-internal-message-default-fg);
-  border-color: var(--mp-internal-message-default-border);
+  background-color: var(--mp-internal-message-default-background-color);
+  color: var(--mp-internal-message-default-foreground-color);
+  border-color: var(--mp-internal-message-default-border-color);
 
   .mp-message__icon {
     color: var(--mp-internal-message-default-icon);
   }
   .mp-message__content {
-    color: var(--mp-internal-message-default-fg);
+    color: var(--mp-internal-message-default-foreground-color);
   }
   .mp-message__close {
     color: var(--mp-internal-message-default-close);
@@ -221,15 +221,15 @@
 }
 
 .mp-message--variant-tonal {
-  background-color: var(--mp-internal-message-tonal-bg);
-  color: var(--mp-internal-message-tonal-fg);
-  border-color: var(--mp-internal-message-tonal-border);
+  background-color: var(--mp-internal-message-tonal-background-color);
+  color: var(--mp-internal-message-tonal-foreground-color);
+  border-color: var(--mp-internal-message-tonal-border-color);
 
   .mp-message__icon {
     color: var(--mp-internal-message-tonal-icon);
   }
   .mp-message__content {
-    color: var(--mp-internal-message-tonal-fg);
+    color: var(--mp-internal-message-tonal-foreground-color);
   }
   .mp-message__close {
     color: var(--mp-internal-message-tonal-close);
@@ -237,15 +237,15 @@
 }
 
 .mp-message--variant-text {
-  background-color: var(--mp-internal-message-text-bg);
-  color: var(--mp-internal-message-text-fg);
-  border-color: var(--mp-internal-message-text-border);
+  background-color: var(--mp-internal-message-text-background-color);
+  color: var(--mp-internal-message-text-color);
+  border-color: var(--mp-internal-message-text-border-color);
 
   .mp-message__icon {
     color: var(--mp-internal-message-text-icon);
   }
   .mp-message__content {
-    color: var(--mp-internal-message-text-fg);
+    color: var(--mp-internal-message-text-color);
   }
   .mp-message__close {
     color: var(--mp-internal-message-text-close);
@@ -254,8 +254,8 @@
 
 .mp-message--variant-standard {
   border: 1px solid;
-  background-color: var(--mp-internal-message-standard-bg);
-  border-color: var(--mp-internal-message-standard-border);
+  background-color: var(--mp-internal-message-standard-background-color);
+  border-color: var(--mp-internal-message-standard-border-color);
   color: var(--mp-sys-color-content-primary);
 
   .mp-message__icon {

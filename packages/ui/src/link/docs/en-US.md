@@ -139,8 +139,8 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
-| `--mp-link-bg-active` | `var(--mp-color-fill-3)` | `background-color` |
-| `--mp-link-bg-hover` | `var(--mp-color-fill-2)` | `background-color` |
+| `--mp-link-background-color-active` | `var(--mp-color-fill-3)` | `background-color` |
+| `--mp-link-background-color-hover` | `var(--mp-color-fill-2)` | `background-color` |
 | `--mp-link-border-radius` | `var(--mp-sys-radius-md)` | `border-radius` |
 | `--mp-link-danger-color` | `var(--mp-sys-color-content-danger)` | `color` |
 | `--mp-link-default-color` | `var(--mp-sys-color-content-primary)` | `color` |

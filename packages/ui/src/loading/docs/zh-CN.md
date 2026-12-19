@@ -114,7 +114,7 @@ import { Loading, type LoadingProps, type LoadingInstance } from '@maple-design/
 | `--mp-loading-directive-z-index` | `2000` | `z-index` |
 | `--mp-loading-indicator-size` | `20px` | `font-size` |
 | `--mp-loading-opacity` | `0.38` | `opacity` |
-| `--mp-loading-overlay-background` | `color-mix(in srgb, var(--mp-color-bg-white) 62%, transparent)` | `background` |
+| `--mp-loading-overlay-background-color` | `color-mix(in srgb, var(--mp-color-bg-white) 62%, transparent)` | `background` |
 
 </div>
 
@@ -134,4 +134,4 @@ import { Loading, type LoadingProps, type LoadingInstance } from '@maple-design/
 
 | 变量 | 说明 |
 | --- | --- |
-| `--mp-loading-overlay-background` | 指令覆盖层背景色；background 选项可覆盖该值。 |
+| `--mp-loading-overlay-background-color` | 指令覆盖层背景色；background 选项可覆盖该值。 |
