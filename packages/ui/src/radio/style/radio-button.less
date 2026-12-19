@@ -99,7 +99,7 @@
   .status(@status) {
     &.mp-radio--status-@{status}.mp-radio--checked:not(.mp-radio--disabled) {
       color: var(~'--mp-radio-status-@{status}-text-color');
-      background: var(--mp-internal-radio-instance-checked, var(~'--mp-radio-status-@{status}-bg-color'));
+      background: var(--mp-internal-radio-instance-checked, var(~'--mp-radio-status-@{status}-background-color'));
     }
   }
   .status(default);
@@ -250,7 +250,7 @@
     &.mp-radio--status-@{status}.mp-radio--checked:not(.mp-radio--disabled) {
       background: color-mix(
         in srgb,
-        var(--mp-internal-radio-instance-checked, var(~'--mp-radio-status-@{status}-bg-color')) 14%,
+        var(--mp-internal-radio-instance-checked, var(~'--mp-radio-status-@{status}-background-color')) 14%,
         transparent
       );
       > .mp-radio__border-state {
