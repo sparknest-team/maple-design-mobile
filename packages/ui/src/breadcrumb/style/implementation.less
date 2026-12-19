@@ -35,21 +35,21 @@
       color: var(~'--mp-breadcrumb-link-text-color');
       text-decoration: none;
       border-radius: var(~'--mp-breadcrumb-text-border-radius-hover');
-      background-color: var(~'--mp-breadcrumb-bg');
+      background-color: var(~'--mp-breadcrumb-background-color');
       cursor: pointer;
       touch-action: manipulation;
 
       &:active,
       &.mp-breadcrumb-item--pressed {
         color: var(~'--mp-breadcrumb-link-text-color-hover');
-        background-color: var(~'--mp-breadcrumb-bg-hover');
+        background-color: var(~'--mp-breadcrumb-background-color-hover');
         text-decoration: underline;
       }
 
       @media (hover: hover) and (pointer: fine) {
         &:hover {
           color: var(~'--mp-breadcrumb-link-text-color-hover');
-          background-color: var(~'--mp-breadcrumb-bg-hover');
+          background-color: var(~'--mp-breadcrumb-background-color-hover');
           text-decoration: underline;
         }
       }
@@ -65,7 +65,7 @@
 
         &:hover:not(:active):not(.mp-breadcrumb-item--pressed) {
           color: var(~'--mp-breadcrumb-link-text-color');
-          background-color: var(~'--mp-breadcrumb-bg');
+          background-color: var(~'--mp-breadcrumb-background-color');
           text-decoration: none;
         }
       }

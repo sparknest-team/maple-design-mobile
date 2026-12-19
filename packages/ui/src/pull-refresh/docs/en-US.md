@@ -62,7 +62,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
-| `--mp-pull-refresh-background` | `#fff` | `background-color` |
+| `--mp-pull-refresh-background-color` | `#fff` | `background-color` |
 | `--mp-pull-refresh-color` | `var(--mp-sys-color-content-brand)` | `color` |
 | `--mp-pull-refresh-icon-size` | `25px` | `font-size` |
 | `--mp-pull-refresh-size` | `40px` | `height`, `width` |
@@ -74,7 +74,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --mp-pull-refresh-background: #fff;
+  --mp-pull-refresh-background-color: #fff;
 }
 ```
 

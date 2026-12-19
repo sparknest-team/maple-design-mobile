@@ -59,7 +59,7 @@
     border-inline-start-color: transparent;
   }
   &:has(> &__field.mp-field-decorator--variant-filled) &__addon {
-    background: var(--mp-field-variant-filled-background);
+    background: var(--mp-field-variant-filled-background-color);
     border-color: transparent;
   }
   &:has(> &__field.mp-field-decorator--variant-standard) &__addon {
@@ -98,7 +98,7 @@
     flex: 0 0 auto;
     padding: 0 var(--mp-field-padding-horizontal);
     color: var(--mp-input-number-addon-color);
-    background: var(--mp-input-number-addon-background);
+    background: var(--mp-input-number-addon-background-color);
     border: var(--mp-input-number-border-width) solid var(--mp-input-number-addon-border-color);
   }
   &__prepend {
@@ -125,7 +125,7 @@
     padding: 0;
     border: 0;
     color: var(--mp-input-number-step-button-color);
-    background: var(--mp-input-number-step-button-background);
+    background: var(--mp-input-number-step-button-background-color);
     font: inherit;
     font-size: var(--mp-input-number-step-button-icon-size);
     cursor: pointer;
@@ -139,11 +139,11 @@
       height: 1em;
     }
     &:active {
-      background: var(--mp-input-number-step-button-active-background);
+      background: var(--mp-input-number-step-button-active-background-color);
     }
     &:disabled {
       color: var(--mp-input-number-step-button-disabled-color);
-      background: var(--mp-input-number-step-button-background);
+      background: var(--mp-input-number-step-button-background-color);
       cursor: not-allowed;
     }
   }
@@ -197,7 +197,7 @@
 }
 @media (hover: hover) {
   .mp-input-number__step-button:not(:disabled):hover {
-    background: var(--mp-input-number-step-button-hover-background);
+    background: var(--mp-input-number-step-button-hover-background-color);
   }
 }
 @media (prefers-reduced-motion: reduce) {

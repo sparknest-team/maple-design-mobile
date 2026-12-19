@@ -2,7 +2,7 @@
   .upload-status(@status) {
     &--status-@{status} .mp-upload__trigger:not([aria-disabled='true']) {
       border-color: var(~'--mp-upload-status-@{status}-color');
-      background: color-mix(in srgb, var(~'--mp-upload-status-@{status}-color') 8%, var(--mp-upload-background));
+      background: color-mix(in srgb, var(~'--mp-upload-status-@{status}-color') 8%, var(--mp-upload-background-color));
     }
   }
 

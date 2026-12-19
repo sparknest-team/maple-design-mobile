@@ -5,7 +5,7 @@ import { props as menuProps } from '../menu/props'
 import { popupContainerProp } from '../utils/popup-container'
 
 /** Props and native attributes forwarded to either nested button. */
-export type SplitButtonButtonProps = Partial<ButtonProps> &
+export type SplitButtonActionProps = Partial<ButtonProps> &
   Omit<ButtonHTMLAttributes, keyof ButtonProps | 'onClick'> & { onClick?: (event: MouseEvent) => void }
 
 export const splitButtonProps = {
@@ -16,9 +16,9 @@ export const splitButtonProps = {
   /** 是否禁用整个分裂按钮 */
   disabled: buttonGroupProps.disabled,
   /** 主按钮属性 */
-  buttonProps: Object as PropType<SplitButtonButtonProps>,
+  buttonProps: Object as PropType<SplitButtonActionProps>,
   /** 菜单触发按钮属性 */
-  triggerButtonProps: Object as PropType<SplitButtonButtonProps>,
+  triggerButtonProps: Object as PropType<SplitButtonActionProps>,
   /** 按钮组主题色 */
   status: buttonGroupProps.status,
   /** 按钮组尺寸 */

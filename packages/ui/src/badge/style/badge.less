@@ -62,7 +62,7 @@
   &__content {
     display: inline-block;
     text-align: center;
-    background-color: var(--mp-badge-bg-color);
+    background-color: var(--mp-badge-background-color);
     color: var(--mp-badge-text-color);
     font-weight: var(--mp-badge-font-weight);
     box-shadow: 0 0 0 var(--mp-badge-ring-width) var(--mp-badge-border-color);
@@ -70,7 +70,7 @@
 
   &__dot-content {
     display: block;
-    background-color: var(--mp-badge-bg-color);
+    background-color: var(--mp-badge-background-color);
     border-radius: 50%;
     box-shadow: 0 0 0 var(--mp-badge-ring-width) var(--mp-badge-border-color);
   }
@@ -95,19 +95,19 @@
   }
 
   // ===== Orthogonal Axis 1: Status ONLY writes internal color registers =====
-  --mp-internal-badge-solid-bg: var(--mp-badge-bg-color);
-  --mp-internal-badge-solid-fg: var(--mp-badge-text-color);
-  --mp-internal-badge-tonal-bg: var(--mp-badge-variant-tonal-bg-color);
-  --mp-internal-badge-tonal-fg: var(--mp-badge-variant-tonal-text-color);
-  --mp-internal-badge-outline-fg: var(--mp-badge-variant-outline-text-color);
+  --mp-internal-badge-solid-background-color: var(--mp-badge-background-color);
+  --mp-internal-badge-solid-text-color: var(--mp-badge-text-color);
+  --mp-internal-badge-tonal-background-color: var(--mp-badge-variant-tonal-background-color);
+  --mp-internal-badge-tonal-foreground-color: var(--mp-badge-variant-tonal-text-color);
+  --mp-internal-badge-outline-foreground-color: var(--mp-badge-variant-outline-text-color);
 
   .status-register(@status) {
     &--status-@{status} {
-      --mp-internal-badge-solid-bg: var(~'--mp-badge-status-@{status}-bg-color');
-      --mp-internal-badge-solid-fg: var(~'--mp-badge-status-@{status}-text-color');
-      --mp-internal-badge-tonal-bg: var(~'--mp-badge-variant-tonal-status-@{status}-bg-color');
-      --mp-internal-badge-tonal-fg: var(~'--mp-badge-variant-tonal-status-@{status}-text-color');
-      --mp-internal-badge-outline-fg: var(~'--mp-badge-variant-outline-status-@{status}-text-color');
+      --mp-internal-badge-solid-background-color: var(~'--mp-badge-status-@{status}-bg-color');
+      --mp-internal-badge-solid-text-color: var(~'--mp-badge-status-@{status}-text-color');
+      --mp-internal-badge-tonal-background-color: var(~'--mp-badge-variant-tonal-status-@{status}-bg-color');
+      --mp-internal-badge-tonal-foreground-color: var(~'--mp-badge-variant-tonal-status-@{status}-text-color');
+      --mp-internal-badge-outline-foreground-color: var(~'--mp-badge-variant-outline-status-@{status}-text-color');
     }
   }
   .status-register(default);
@@ -122,19 +122,19 @@
   // ===== Orthogonal Axis 2: Variant ONLY consumes internal registers =====
   &--variant-default > &__wrapper > &__content-wrapper > &__content,
   &--variant-default > &__wrapper > &__content-wrapper > &__dot-content {
-    background-color: var(--mp-internal-badge-solid-bg);
-    color: var(--mp-internal-badge-solid-fg);
+    background-color: var(--mp-internal-badge-solid-background-color);
+    color: var(--mp-internal-badge-solid-text-color);
   }
   &--variant-tonal > &__wrapper > &__content-wrapper > &__content,
   &--variant-tonal > &__wrapper > &__content-wrapper > &__dot-content {
-    color: var(--mp-internal-badge-tonal-fg);
-    background-color: var(--mp-internal-badge-tonal-bg);
+    color: var(--mp-internal-badge-tonal-foreground-color);
+    background-color: var(--mp-internal-badge-tonal-background-color);
   }
   &--variant-outline > &__wrapper > &__content-wrapper > &__content,
   &--variant-outline > &__wrapper > &__content-wrapper > &__dot-content {
-    color: var(--mp-internal-badge-outline-fg);
-    background-color: var(--mp-badge-variant-outline-bg-color);
-    border: thin solid var(--mp-internal-badge-outline-fg);
+    color: var(--mp-internal-badge-outline-foreground-color);
+    background-color: var(--mp-badge-variant-outline-background-color);
+    border: thin solid var(--mp-internal-badge-outline-foreground-color);
   }
 
   // description

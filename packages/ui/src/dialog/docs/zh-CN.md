@@ -397,9 +397,9 @@ import { Dialog, type DialogProps, type DialogInstance } from '@maple-design/ui-
 
 普通和简洁模式随内容自然撑开，最大高度为 `90dvh`（不支持时回退 `90vh`）。超出时仅正文滚动，标题和操作区保持可见。通过 `--mp-dialog-max-height` 或 `dialogStyle.maxHeight` 覆盖；全屏模式使用完整视口高度。自定义 footer 同样放在不滚动的操作区容器中。
 
-变量均以 `--mp-` 开头，例如 `--mp-dialog-width`、`--mp-dialog-background`、`--mp-dialog-border-radius`、`--mp-dialog-simple-width`、`--mp-dialog-fullscreen-width` 和 `--mp-dialog-close-button-color`。
+变量均以 `--mp-` 开头，例如 `--mp-dialog-width`、`--mp-dialog-background-color`、`--mp-dialog-border-radius`、`--mp-dialog-simple-width`、`--mp-dialog-fullscreen-width` 和 `--mp-dialog-close-button-color`。
 
-与 Cedar 一致的颜色语义：`--mp-dialog-background` 使用浮层背景（`surface-raised`），`--mp-dialog-overlay-background` 控制遮罩，标题与正文使用主要内容色，关闭按钮使用次要内容色；`--mp-dialog-status-{info|success|warning|danger}-color` 对应可读状态内容色（content-info/success/warning/danger），不是状态填充色。业务主题优先覆盖组件变量，跨组件主题覆盖对应 system 变量。移动端无边框、尺寸与布局差异保持独立。
+与 Cedar 一致的颜色语义：`--mp-dialog-background-color` 使用浮层背景（`surface-raised`），`--mp-dialog-overlay-background-color` 控制遮罩，标题与正文使用主要内容色，关闭按钮使用次要内容色；`--mp-dialog-status-{info|success|warning|danger}-color` 对应可读状态内容色（content-info/success/warning/danger），不是状态填充色。业务主题优先覆盖组件变量，跨组件主题覆盖对应 system 变量。移动端无边框、尺寸与布局差异保持独立。
 
 遮罩通过 Dialog 组件变量消费 `sys-color-scrim`；Dialog 的遮罩颜色由自身变量控制。实例遮罩变量可放在 `overlay-style` 上；放在面板 `dialog-style` 上的变量不会继承给兄弟遮罩节点。显式 `overlay-style.backgroundColor` 优先。Teleport 场景需要在实际 DOM 祖先作用域设置变量。暗色主题继承同一套颜色语义；几何保留平台差异。状态图标使用可读的 content 状态色。
 
@@ -418,7 +418,7 @@ import { Dialog, type DialogProps, type DialogInstance } from '@maple-design/ui-
 | `--mp-dialog-animation-duration` | `var(--mp-sys-motion-duration-slow)` | `transition` |
 | `--mp-dialog-animation-easing` | `var(--mp-sys-motion-easing-standard)` | `transition` |
 | `--mp-dialog-backdrop-filter` | `var(--mp-sys-backdrop-filter-popup)` | `backdrop-filter` |
-| `--mp-dialog-background` | `var(--mp-sys-color-surface-raised)` | `background` |
+| `--mp-dialog-background-color` | `var(--mp-sys-color-surface-raised)` | `background` |
 | `--mp-dialog-border-color` | `var(--mp-sys-popup-border-color)` | `border` |
 | `--mp-dialog-border-radius` | `var(--mp-sys-popup-radius)` | `border-radius` |
 | `--mp-dialog-border-width` | `var(--mp-sys-popup-border-width)` | `border` |
@@ -437,7 +437,7 @@ import { Dialog, type DialogProps, type DialogInstance } from '@maple-design/ui-
 | `--mp-dialog-fullscreen-width` | `100vw` | `width` |
 | `--mp-dialog-margin-top` | `0` | `margin-top` |
 | `--mp-dialog-max-height` | `90vh`<br>`80dvh` | `max-height` |
-| `--mp-dialog-overlay-background` | `var(--mp-sys-color-scrim)` | `background-color` |
+| `--mp-dialog-overlay-background-color` | `var(--mp-sys-color-scrim)` | `background-color` |
 | `--mp-dialog-simple-actions-gap` | `0` | `margin-top` |
 | `--mp-dialog-simple-border-radius` | `var(--mp-sys-popup-radius)` | `border-radius` |
 | `--mp-dialog-simple-content-gap` | `0` | `margin-top` |

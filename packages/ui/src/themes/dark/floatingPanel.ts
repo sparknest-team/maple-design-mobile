@@ -6,6 +6,6 @@ export default {
   '--mp-floating-panel-toolbar-width': '20px',
   '--mp-floating-panel-toolbar-height': '3px',
   '--mp-floating-panel-toolbar-border-radius': '10px',
-  '--mp-floating-panel-toolbar-background': '#ddd',
+  '--mp-floating-panel-toolbar-background-color': '#ddd',
   '--mp-floating-panel-transition-timing-function': 'cubic-bezier(0.18, 0.89, 0.32, 1.28)',
 }

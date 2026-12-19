@@ -134,7 +134,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
-| `--mp-list-background` | `var(--mp-color-bg-1)` | `background` |
+| `--mp-list-background-color` | `var(--mp-color-bg-1)` | `background` |
 | `--mp-list-border-color` | `var(--mp-sys-surface-card-border-color)` | `border`, `border-bottom`, `border-top` |
 | `--mp-list-border-radius` | `var(--mp-sys-surface-card-radius)` | `border-radius` |
 | `--mp-list-border-width` | `var(--mp-sys-surface-card-border-width)` | `border`, `border-bottom`, `border-top` |
@@ -176,7 +176,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --mp-list-background: var(--mp-color-bg-1);
+  --mp-list-background-color: var(--mp-color-bg-1);
 }
 ```
 

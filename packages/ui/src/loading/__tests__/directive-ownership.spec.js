@@ -47,7 +47,9 @@ test('a new configuration replaces omitted values and boolean true uses defaults
   expect(el.textContent).not.toContain('Old tip')
   expect(el.querySelector(`.${prefix}__wave, .${prefix}-wave`)).toBeNull()
   expect(el.querySelector(`.${prefix}__circle`)).not.toBeNull()
-  expect(el.querySelector(`.${prefix}-directive`).style.getPropertyValue(`--mp-loading-overlay-background`)).toBe('')
+  expect(el.querySelector(`.${prefix}-directive`).style.getPropertyValue(`--mp-loading-overlay-background-color`)).toBe(
+    '',
+  )
   await update(el, { loading: true, type: 'wave', tip: 'Other' })
   await update(el, true)
   expect(el.textContent).not.toContain('Other')

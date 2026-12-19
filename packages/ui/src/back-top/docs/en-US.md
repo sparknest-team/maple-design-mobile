@@ -114,7 +114,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
-| `--mp-back-top-background` | `var(--mp-sys-color-surface-raised)` | `background` |
+| `--mp-back-top-background-color` | `var(--mp-sys-color-surface-raised)` | `background` |
 | `--mp-back-top-bottom` | `40px` | `bottom` |
 | `--mp-back-top-button-border-radius` | `50%` | `border-radius` |
 | `--mp-back-top-button-size` | `var(--mp-sys-control-touch-target)` | `height`, `width` |
@@ -122,7 +122,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-back-top-focus-offset` | `2px` | Component styling |
 | `--mp-back-top-focus-width` | `2px` | Component styling |
 | `--mp-back-top-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |
-| `--mp-back-top-hover-background` | `var(--mp-sys-color-state-hover)` | `background` |
+| `--mp-back-top-hover-background-color` | `var(--mp-sys-color-state-hover)` | `background` |
 | `--mp-back-top-icon-size` | `20px` | `height`, `width` |
 | `--mp-back-top-right` | `40px` | `right` |
 | `--mp-back-top-text-color` | `var(--mp-sys-color-content-brand)` | `color` |
@@ -134,7 +134,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --mp-back-top-background: var(--mp-sys-color-surface-raised);
+  --mp-back-top-background-color: var(--mp-sys-color-surface-raised);
 }
 ```
 

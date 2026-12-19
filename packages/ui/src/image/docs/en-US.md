@@ -515,14 +515,14 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
-| `--mp-image-preview-arrow-background` | `rgba(38, 38, 38, 0.92)` | `background-color` |
-| `--mp-image-preview-arrow-background-hover` | `rgba(56, 56, 56, 0.96)` | `background-color` |
+| `--mp-image-preview-arrow-background-color` | `rgba(38, 38, 38, 0.92)` | `background-color` |
+| `--mp-image-preview-arrow-background-color-hover` | `rgba(56, 56, 56, 0.96)` | `background-color` |
 | `--mp-image-preview-arrow-color` | `#fff` | `color` |
 | `--mp-image-preview-close-icon-right` | `14px` | `inset-inline-end` |
 | `--mp-image-preview-close-icon-top` | `14px` | `top` |
 | `--mp-image-preview-swipe-indicators-padding` | `16px 0` | `padding` |
 | `--mp-image-preview-swipe-indicators-text-color` | `#ddd` | `color` |
-| `--mp-image-preview-zoom-container-background` | `#000` | `background`, `background-color` |
+| `--mp-image-preview-zoom-container-background-color` | `#000` | `background`, `background-color` |
 
 </div>
 
@@ -530,7 +530,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --mp-image-preview-arrow-background: rgba(38, 38, 38, 0.92);
+  --mp-image-preview-arrow-background-color: rgba(38, 38, 38, 0.92);
 }
 ```
 

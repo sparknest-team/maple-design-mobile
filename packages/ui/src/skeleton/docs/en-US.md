@@ -127,7 +127,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
-| `--mp-skeleton-animation-background` | `linear-gradient(90deg, transparent, var(--mp-sys-color-surface-default), transparent)` | `background` |
+| `--mp-skeleton-animation-background-color` | `linear-gradient(90deg, transparent, var(--mp-sys-color-surface-default), transparent)` | `background` |
 | `--mp-skeleton-animation-duration` | `1s` | `animation` |
 | `--mp-skeleton-avatar-background-color` | `var(--mp-sys-color-state-hover)` | `background-color` |
 | `--mp-skeleton-avatar-border-radius` | `50%` | `border-radius` |
@@ -156,7 +156,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --mp-skeleton-animation-background: linear-gradient(90deg, transparent, var(--mp-sys-color-surface-default), transparent);
+  --mp-skeleton-animation-background-color: linear-gradient(90deg, transparent, var(--mp-sys-color-surface-default), transparent);
 }
 ```
 

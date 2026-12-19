@@ -142,7 +142,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | --- | --- | --- |
 | `--mp-nav-menu-active-color` | `var(--mp-sys-color-action-primary)` | `color` |
 | `--mp-nav-menu-arrow-size` | `6px` | `height`, `width` |
-| `--mp-nav-menu-background` | `var(--mp-sys-color-surface-overlay)` | `background` |
+| `--mp-nav-menu-background-color` | `var(--mp-sys-color-surface-overlay)` | `background` |
 | `--mp-nav-menu-border-color` | `var(--mp-sys-color-border-default)` | `border-top` |
 | `--mp-nav-menu-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-nav-menu-disabled-color` | `var(--mp-color-text-disabled)` | `color` |

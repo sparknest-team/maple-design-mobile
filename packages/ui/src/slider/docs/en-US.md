@@ -231,7 +231,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-slider-font-size` | `var(--mp-sys-font-size-sm)` | `font-size` |
 | `--mp-slider-gap` | `var(--mp-sys-space-4)` | `bottom`, `gap`, `left`, `padding` |
 | `--mp-slider-input-width` | `80px` | `width` |
-| `--mp-slider-radius` | `var(--mp-sys-radius-md)` | `border-radius` |
+| `--mp-slider-border-radius` | `var(--mp-sys-radius-md)` | `border-radius` |
 | `--mp-slider-status-danger-color` | `var(--mp-sys-color-status-danger)` | `background`, `border-color` |
 | `--mp-slider-status-default-color` | `var(--mp-sys-color-content-primary)` | `background`, `border-color` |
 | `--mp-slider-status-info-color` | `var(--mp-sys-color-status-info)` | `background`, `border-color` |
@@ -245,7 +245,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-slider-thumb-border-width` | `2px` | `border` |
 | `--mp-slider-thumb-color` | `var(--mp-sys-color-surface-default)` | `background` |
 | `--mp-slider-thumb-size` | `16px` | `height`, `width` |
-| `--mp-slider-tooltip-background` | `var(--mp-sys-color-surface-tooltip)` | `background` |
+| `--mp-slider-tooltip-background-color` | `var(--mp-sys-color-surface-tooltip)` | `background` |
 | `--mp-slider-tooltip-color` | `var(--mp-sys-color-content-on-dark)` | `color` |
 | `--mp-slider-track-color` | `var(--mp-sys-color-state-hover)` | `background` |
 | `--mp-slider-track-height` | `4px` | `height`, `width` |

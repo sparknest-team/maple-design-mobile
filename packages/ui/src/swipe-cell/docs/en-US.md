@@ -135,7 +135,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
-| `--mp-swipe-cell-background` | `transparent` | `background` |
+| `--mp-swipe-cell-background-color` | `transparent` | `background` |
 | `--mp-swipe-cell-transition` | `transform 0.2s ease` | `transition` |
 
 </div>
@@ -144,7 +144,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --mp-swipe-cell-background: transparent;
+  --mp-swipe-cell-background-color: transparent;
 }
 ```
 

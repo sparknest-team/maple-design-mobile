@@ -120,7 +120,7 @@ function mountLoading(el: LoadingElement, binding: DirectiveBinding<boolean | Lo
 
   container.className = fullscreen ? 'mp-loading-directive mp-loading-directive--fullscreen' : 'mp-loading-directive'
   if (options.background) {
-    container.style.setProperty('--mp-loading-overlay-background', options.background)
+    container.style.setProperty('--mp-loading-overlay-background-color', options.background)
   }
 
   const vnode = h(DirectiveLoading, { options })
@@ -188,9 +188,9 @@ export const vLoading: Directive<LoadingElement, boolean | LoadingDirectiveOptio
       }
       Object.assign(current, options)
       if (options.background) {
-        el[INSTANCE_KEY].container.style.setProperty('--mp-loading-overlay-background', options.background)
+        el[INSTANCE_KEY].container.style.setProperty('--mp-loading-overlay-background-color', options.background)
       } else {
-        el[INSTANCE_KEY].container.style.removeProperty('--mp-loading-overlay-background')
+        el[INSTANCE_KEY].container.style.removeProperty('--mp-loading-overlay-background-color')
       }
     }
   },

@@ -12,16 +12,16 @@
   .notice-bar-status-register(@type, @palette) {
     &--status-@{type},
     &--@{type} {
-      --mp-internal-notice-bar-solid-fg: var(~'--mp-notice-bar-@{type}-color');
-      --mp-internal-notice-bar-solid-bg: var(~'--mp-notice-bar-@{type}-background');
-      --mp-internal-notice-bar-accent-fg: var(~'--mp-notice-bar-accent-@{type}-color');
-      --mp-internal-notice-bar-tonal-bg: var(~'--mp-notice-bar-tonal-@{type}-background');
-      --mp-internal-notice-bar-standard-bg: color-mix(
+      --mp-internal-notice-bar-solid-text-color: var(~'--mp-notice-bar-@{type}-color');
+      --mp-internal-notice-bar-solid-background-color: var(~'--mp-notice-bar-@{type}-background');
+      --mp-internal-notice-bar-accent-foreground-color: var(~'--mp-notice-bar-accent-@{type}-color');
+      --mp-internal-notice-bar-tonal-background-color: var(~'--mp-notice-bar-tonal-@{type}-background');
+      --mp-internal-notice-bar-standard-background-color: color-mix(
         in srgb,
         var(~'--mp-sys-color-status-@{palette}') var(--mp-sys-recipe-standard-bg-mix),
         var(--mp-sys-color-surface-default)
       );
-      --mp-internal-notice-bar-standard-border: color-mix(
+      --mp-internal-notice-bar-standard-border-color: color-mix(
         in srgb,
         var(~'--mp-sys-color-status-@{palette}') var(--mp-sys-recipe-standard-border-mix),
         var(--mp-sys-color-surface-default)
@@ -35,31 +35,31 @@
   .notice-bar-status-register(danger, danger);
 
   &--variant-default {
-    color: var(--mp-internal-notice-bar-solid-fg);
-    background: var(--mp-internal-notice-bar-solid-bg);
+    color: var(--mp-internal-notice-bar-solid-text-color);
+    background: var(--mp-internal-notice-bar-solid-background-color);
     border-color: transparent;
   }
 
   &--variant-tonal {
-    color: var(--mp-internal-notice-bar-accent-fg);
-    background: var(--mp-internal-notice-bar-tonal-bg);
+    color: var(--mp-internal-notice-bar-accent-foreground-color);
+    background: var(--mp-internal-notice-bar-tonal-background-color);
     border-color: transparent;
   }
 
   &--variant-standard {
-    color: var(--mp-internal-notice-bar-accent-fg);
-    background-color: var(--mp-internal-notice-bar-standard-bg);
-    border-color: var(--mp-internal-notice-bar-standard-border);
+    color: var(--mp-internal-notice-bar-accent-foreground-color);
+    background-color: var(--mp-internal-notice-bar-standard-background-color);
+    border-color: var(--mp-internal-notice-bar-standard-border-color);
   }
 
   &--variant-outline {
-    color: var(--mp-internal-notice-bar-accent-fg);
+    color: var(--mp-internal-notice-bar-accent-foreground-color);
     background: transparent;
-    border-color: var(--mp-internal-notice-bar-accent-fg);
+    border-color: var(--mp-internal-notice-bar-accent-foreground-color);
   }
 
   &--variant-text {
-    color: var(--mp-internal-notice-bar-accent-fg);
+    color: var(--mp-internal-notice-bar-accent-foreground-color);
     background: transparent;
     border-color: transparent;
   }

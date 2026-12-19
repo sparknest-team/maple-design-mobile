@@ -553,7 +553,7 @@ import {
 | `--mp-date-calendar-month-height` | `320px` | `height` |
 | `--mp-date-calendar-row-height` | `38px` | `grid-auto-rows`, `line-height` |
 | `--mp-date-calendar-scroll-height` | `320px` | `height` |
-| `--mp-date-calendar-selected-background` | `var(--mp-sys-color-action-primary)` | `background` |
+| `--mp-date-calendar-selected-background-color` | `var(--mp-sys-color-action-primary)` | `background` |
 | `--mp-date-calendar-selected-color` | `var(--mp-button-solid-text-color)` | `color` |
 | `--mp-date-calendar-today-color` | `var(--mp-sys-color-content-brand)` | `background` |
 | `--mp-date-input-trigger-outline-color` | `var(--mp-sys-color-action-primary)` | 组件样式 |
@@ -571,19 +571,19 @@ import {
 | `--mp-date-picker-header-padding` | `4px 16px` | `padding` |
 | `--mp-date-picker-main-color` | `rgba(0, 0, 0, 0.87)` | `color` |
 | `--mp-date-picker-min-width` | `290px` | `min-width` |
-| `--mp-date-picker-panel-background` | `var(--mp-sys-color-surface-overlay)` | `background`, `box-shadow` |
+| `--mp-date-picker-panel-background-color` | `var(--mp-sys-color-surface-overlay)` | `background`, `box-shadow` |
 | `--mp-date-picker-panel-border` | `var(--mp-color-border-2)` | `border` |
 | `--mp-date-picker-panel-date-width` | `265px` | `flex`, `min-width`, `width` |
 | `--mp-date-picker-panel-preferred-width` | `var(--mp-date-picker-popover-width)` | `width` |
-| `--mp-date-picker-panel-radius` | `8px` | `border-radius` |
+| `--mp-date-picker-panel-border-radius` | `8px` | `border-radius` |
 | `--mp-date-picker-popover-gap` | `32px` | `max-height`, `max-width` |
 | `--mp-date-picker-popover-max-height` | `calc(100dvh - var(--mp-date-picker-popover-gap))` | `max-height` |
 | `--mp-date-picker-popover-width` | `calc(var(--mp-date-picker-panel-date-width) + 2px)` | `width` |
-| `--mp-date-picker-range-background` | `var(--mp-sys-color-state-selected)` | `background` |
-| `--mp-date-picker-range-disabled-background` | `var(--mp-color-fill-1)` | `background` |
-| `--mp-date-picker-range-preview-background` | `var(--mp-color-fill-2)` | `background` |
+| `--mp-date-picker-range-background-color` | `var(--mp-sys-color-state-selected)` | `background` |
+| `--mp-date-picker-range-disabled-background-color` | `var(--mp-color-fill-1)` | `background` |
+| `--mp-date-picker-range-preview-background-color` | `var(--mp-color-fill-2)` | `background` |
 | `--mp-date-picker-range-preview-outline` | `1px dashed var(--mp-sys-color-action-primary)` | `outline` |
-| `--mp-date-picker-title-background` | `var(--mp-date-picker-body-background-color)` | `background` |
+| `--mp-date-picker-title-background-color` | `var(--mp-date-picker-body-background-color)` | `background` |
 | `--mp-date-picker-title-color` | `var(--mp-color-text-1)` | `color` |
 | `--mp-date-picker-title-date-font-size` | `34px` | `font-size` |
 | `--mp-date-picker-title-date-font-weight` | `500` | `font-weight` |
@@ -628,7 +628,7 @@ import {
 
 ```css
 .component-theme {
-  --mp-date-calendar-selected-background: var(--mp-sys-color-action-primary);
+  --mp-date-calendar-selected-background-color: var(--mp-sys-color-action-primary);
 }
 ```
 

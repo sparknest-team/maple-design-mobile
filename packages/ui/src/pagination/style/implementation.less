@@ -60,7 +60,7 @@
     padding: 0 var(--mp-pagination-item-padding);
     border: var(--mp-pagination-item-border-width) solid var(--mp-pagination-item-border-color);
     border-radius: var(--mp-pagination-item-border-radius);
-    background: var(--mp-pagination-item-background);
+    background: var(--mp-pagination-item-background-color);
     color: inherit;
     font: inherit;
     cursor: pointer;
@@ -69,11 +69,11 @@
       height: var(--mp-pagination-icon-size);
     }
     &:hover:not(:disabled) {
-      background: var(--mp-pagination-hover-background);
+      background: var(--mp-pagination-hover-background-color);
     }
     &--active,
     &--active:hover:not(:disabled) {
-      background: var(--mp-pagination-active-background);
+      background: var(--mp-pagination-active-background-color);
       color: var(--mp-pagination-active-color);
     }
     &:disabled {
@@ -82,7 +82,7 @@
       box-shadow: none;
     }
     &--active:disabled {
-      background: var(--mp-pagination-disabled-background);
+      background: var(--mp-pagination-disabled-background-color);
     }
   }
   &__input {

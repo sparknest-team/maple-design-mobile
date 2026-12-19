@@ -79,14 +79,14 @@ import { FloatingPanel, type FloatingPanelProps, type FloatingPanelInstance } fr
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
 | `--mp-floating-panel-backdrop-filter` | `var(--mp-sys-backdrop-filter-popup)` | `backdrop-filter` |
-| `--mp-floating-panel-background` | `var(--mp-sys-color-surface-overlay)` | `background-color`, `box-shadow` |
+| `--mp-floating-panel-background-color` | `var(--mp-sys-color-surface-overlay)` | `background-color`, `box-shadow` |
 | `--mp-floating-panel-border-color` | `var(--mp-sys-popup-border-color)` | `border-top` |
 | `--mp-floating-panel-border-radius` | `var(--mp-sys-radius-lg)` | `border-top-left-radius`, `border-top-right-radius` |
 | `--mp-floating-panel-border-top` | `none` | 组件样式 |
 | `--mp-floating-panel-border-width` | `var(--mp-sys-popup-border-width)` | `border-top` |
 | `--mp-floating-panel-box-shadow` | `var(--mp-sys-shadow-lg)` | `box-shadow` |
 | `--mp-floating-panel-header-height` | `30px` | `height` |
-| `--mp-floating-panel-toolbar-background` | `#ddd` | `background` |
+| `--mp-floating-panel-toolbar-background-color` | `#ddd` | `background` |
 | `--mp-floating-panel-toolbar-border-radius` | `10px` | `border-radius` |
 | `--mp-floating-panel-toolbar-height` | `3px` | `height` |
 | `--mp-floating-panel-toolbar-width` | `20px` | `width` |
@@ -99,7 +99,7 @@ import { FloatingPanel, type FloatingPanelProps, type FloatingPanelInstance } fr
 
 ```css
 .component-theme {
-  --mp-floating-panel-background: var(--mp-sys-color-surface-overlay);
+  --mp-floating-panel-background-color: var(--mp-sys-color-surface-overlay);
 }
 ```
 

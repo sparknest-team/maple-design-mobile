@@ -115,7 +115,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-loading-directive-z-index` | `2000` | `z-index` |
 | `--mp-loading-indicator-size` | `20px` | `font-size` |
 | `--mp-loading-opacity` | `0.38` | `opacity` |
-| `--mp-loading-overlay-background` | `color-mix(in srgb, var(--mp-color-bg-white) 62%, transparent)` | `background` |
+| `--mp-loading-overlay-background-color` | `color-mix(in srgb, var(--mp-color-bg-white) 62%, transparent)` | `background` |
 
 </div>
 
@@ -135,4 +135,4 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 | Variable | Description |
 | --- | --- |
-| `--mp-loading-overlay-background` | Directive overlay background; the background option overrides this value. |
+| `--mp-loading-overlay-background-color` | Directive overlay background; the background option overrides this value. |

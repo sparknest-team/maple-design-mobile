@@ -162,7 +162,7 @@ Popup 原因为 overlay、escape、route、swipe、close、api、model。拒绝�
 | `--mp-action-sheet-action-item-height` | `48px` | `height`, `max-height` |
 | `--mp-action-sheet-action-item-padding` | `0 18px` | `padding` |
 | `--mp-action-sheet-backdrop-filter` | `var(--mp-sys-backdrop-filter-popup)` | `backdrop-filter` |
-| `--mp-action-sheet-background` | `var(--mp-sys-color-surface-overlay)` | `background` |
+| `--mp-action-sheet-background-color` | `var(--mp-sys-color-surface-overlay)` | `background` |
 | `--mp-action-sheet-border-color` | `var(--mp-sys-popup-border-color)` | `border-top` |
 | `--mp-action-sheet-border-radius` | `var(--mp-sys-radius-lg)` | `border-radius` |
 | `--mp-action-sheet-border-top` | `none` | 组件样式 |

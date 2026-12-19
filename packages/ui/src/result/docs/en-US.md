@@ -61,7 +61,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
-| `--mp-result-background` | `var(--mp-sys-color-surface-default)` | `background-color` |
+| `--mp-result-background-color` | `var(--mp-sys-color-surface-default)` | `background-color` |
 | `--mp-result-border-radius` | `3px` | `border-radius` |
 | `--mp-result-content-margin` | `20px 0 0` | `margin` |
 | `--mp-result-danger-border-color` | `color-mix(in srgb, var(--mp-sys-color-status-danger) 30%, transparent)` | `border-color` |
@@ -94,7 +94,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --mp-result-background: var(--mp-sys-color-surface-default);
+  --mp-result-background-color: var(--mp-sys-color-surface-default);
 }
 ```
 

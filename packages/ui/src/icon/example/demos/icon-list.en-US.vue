@@ -145,7 +145,7 @@ async function copyIcon(name) {
     font: inherit;
     line-height: 1.5;
     color: var(--mp-color-text-1);
-    background: var(--mp-paper-background);
+    background: var(--mp-paper-background-color);
     display: flex;
     flex-direction: column;
     align-items: center;

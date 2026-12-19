@@ -535,7 +535,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
-| `--mp-time-range-picker-background` | `var(--mp-sys-color-surface-overlay)` | `background`, `background-image` |
+| `--mp-time-range-picker-background-color` | `var(--mp-sys-color-surface-overlay)` | `background`, `background-image` |
 | `--mp-time-range-picker-border-radius` | `var(--mp-time-picker-border-radius, 4px)` | `border-radius` |
 | `--mp-time-range-picker-column-label-height` | `var(--mp-internal-temporal-panel-column-label-height)` | `height` |
 | `--mp-time-range-picker-next-day-color` | `var(--mp-sys-color-content-secondary)` | `color` |
@@ -550,7 +550,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --mp-time-range-picker-background: var(--mp-sys-color-surface-overlay);
+  --mp-time-range-picker-background-color: var(--mp-sys-color-surface-overlay);
 }
 ```
 

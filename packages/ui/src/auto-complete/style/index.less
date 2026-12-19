@@ -12,7 +12,7 @@
 // Keep compact-menu styles below the shared selection editor surface.
 .mp-select-dropdown:where(.mp-auto-complete__dropdown) {
   padding-block: var(--mp-auto-complete-popup-padding-vertical);
-  background-color: var(--mp-auto-complete-popup-bg);
+  background-color: var(--mp-auto-complete-popup-background-color);
   border: 1px solid var(--mp-auto-complete-popup-border-color);
   border-radius: var(--mp-auto-complete-popup-border-radius);
   box-shadow: var(--mp-auto-complete-popup-box-shadow);
@@ -25,25 +25,25 @@
     font-size: var(--mp-auto-complete-popup-font-size);
     line-height: var(--mp-auto-complete-option-height);
     color: var(--mp-auto-complete-option-text-color-default);
-    background-color: var(--mp-auto-complete-option-bg-default);
+    background-color: var(--mp-auto-complete-option-background-color-default);
     &-selected {
       font-weight: var(--mp-auto-complete-option-font-weight-selected);
       color: var(--mp-auto-complete-option-text-color-selected);
-      background-color: var(--mp-auto-complete-option-bg-selected);
+      background-color: var(--mp-auto-complete-option-background-color-selected);
     }
     &-active:not(.mp-select-option-selected):not(.mp-select-option-disabled),
     &:not(.mp-select-option-selected):not(.mp-select-option-disabled):hover {
       color: var(--mp-auto-complete-option-text-color-hover);
-      background-color: var(--mp-auto-complete-option-bg-hover);
+      background-color: var(--mp-auto-complete-option-background-color-hover);
     }
     &-selected.mp-select-option-active:not(.mp-select-option-disabled),
     &-selected:not(.mp-select-option-disabled):hover {
       color: var(--mp-auto-complete-option-text-color-selected);
-      background-color: var(--mp-auto-complete-option-bg-hover);
+      background-color: var(--mp-auto-complete-option-background-color-hover);
     }
     &-disabled {
       color: var(--mp-auto-complete-option-text-color-disabled);
-      background-color: var(--mp-auto-complete-option-bg-disabled);
+      background-color: var(--mp-auto-complete-option-background-color-disabled);
     }
   }
   .mp-select-group-title {

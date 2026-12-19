@@ -1,4 +1,4 @@
-.temporal-wheel(@radius: var(--mp-internal-temporal-panel-radius), @selection-background: var(--mp-internal-temporal-panel-selection-background)) {
+.temporal-wheel(@radius: var(--mp-internal-temporal-panel-border-radius), @selection-background: var(--mp-internal-temporal-panel-selection-background-color)) {
   .mp-picker__column {
     position: relative;
     z-index: 1;
@@ -43,8 +43,8 @@
   gap: var(--mp-internal-temporal-panel-summary-separator-width);
   margin: var(--mp-internal-temporal-panel-inset);
   padding: var(--mp-sys-space-2);
-  background: var(--mp-internal-temporal-panel-summary-background);
-  border-radius: var(--mp-internal-temporal-panel-radius);
+  background: var(--mp-internal-temporal-panel-summary-background-color);
+  border-radius: var(--mp-internal-temporal-panel-border-radius);
 }
 .temporal-range-summary() {
   box-sizing: border-box;
@@ -62,7 +62,7 @@
   text-align: center;
 }
 .temporal-summary-active() {
-  background: var(--mp-internal-temporal-panel-summary-active-background);
+  background: var(--mp-internal-temporal-panel-summary-active-background-color);
   color: var(--mp-internal-temporal-panel-summary-active-color);
 }
 .temporal-range-summary-value() {
@@ -75,7 +75,7 @@
   width: calc(100% - var(--mp-internal-temporal-panel-inset) - var(--mp-internal-temporal-panel-inset));
   margin-inline: var(--mp-internal-temporal-panel-inset);
 }
-.temporal-paired-wheel(@group-gap: var(--mp-internal-temporal-panel-group-gap), @radius: var(--mp-internal-temporal-panel-radius), @selection-background: var(--mp-internal-temporal-panel-selection-background)) {
+.temporal-paired-wheel(@group-gap: var(--mp-internal-temporal-panel-group-gap), @radius: var(--mp-internal-temporal-panel-border-radius), @selection-background: var(--mp-internal-temporal-panel-selection-background-color)) {
   .temporal-wheel(@radius, @selection-background);
   position: relative;
   &::after {

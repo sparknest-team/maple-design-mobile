@@ -246,12 +246,12 @@ import {
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--mp-cascader-checkbox-bg-hover` | `var(--mp-color-fill-3)` | `background-color` |
+| `--mp-cascader-checkbox-background-color-hover` | `var(--mp-color-fill-3)` | `background-color` |
 | `--mp-cascader-font-item-size` | `var(--mp-sys-font-size-md)` | `font-size` |
-| `--mp-cascader-item-bg-active` | `transparent` | `background`, `background-color` |
-| `--mp-cascader-item-bg-disabled` | `transparent` | `background-color` |
-| `--mp-cascader-item-bg-disabled-active` | `var(--mp-color-fill-2)` | `background-color` |
-| `--mp-cascader-item-bg-hover` | `var(--mp-color-fill-2)` | `background`, `background-color` |
+| `--mp-cascader-item-background-color-active` | `transparent` | `background`, `background-color` |
+| `--mp-cascader-item-background-color-disabled` | `transparent` | `background-color` |
+| `--mp-cascader-item-background-color-disabled-active` | `var(--mp-color-fill-2)` | `background-color` |
+| `--mp-cascader-item-background-color-hover` | `var(--mp-color-fill-2)` | `background`, `background-color` |
 | `--mp-cascader-item-check-color` | `var(--mp-sys-color-action-primary)` | `color` |
 | `--mp-cascader-item-check-size` | `var(--mp-sys-font-size-md)` | `height`, `width` |
 | `--mp-cascader-item-icon-color` | `var(--mp-sys-color-content-secondary)` | `color` |
@@ -269,7 +269,7 @@ import {
 | `--mp-cascader-panel-column-min-width` | `120px` | `min-width` |
 | `--mp-cascader-popup-border-radius` | `var(--mp-sys-radius-md)` | `border-radius` |
 | `--mp-cascader-popup-box-shadow` | `0 4px 10px rgba(0, 0, 0, 0.1)` | `box-shadow` |
-| `--mp-cascader-popup-color-border` | `var(--mp-color-fill-3)` | `border`, `border-inline-end`, `border-top` |
+| `--mp-cascader-popup-border-color` | `var(--mp-color-fill-3)` | `border`, `border-inline-end`, `border-top` |
 | `--mp-cascader-popup-max-height` | `200px` | `height` |
 | `--mp-cascader-popup-padding-vertical` | `var(--mp-sys-space-2)` | `padding`, `padding-block-end` |
 | `--mp-cascader-size-item-height` | `36px` | `height`, `line-height` |

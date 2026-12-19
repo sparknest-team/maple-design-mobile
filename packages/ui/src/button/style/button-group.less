@@ -4,22 +4,22 @@
 @mp-button-group-filled: ~':is(.mp-button--variant-default, .mp-button--variant-tonal)';
 
 .mp-button-group {
-  --mp-internal-button-group-radius: var(--mp-button-border-radius);
+  --mp-internal-button-group-border-radius: var(--mp-button-border-radius);
   &--shape-rounded {
-    --mp-internal-button-group-radius: var(--mp-sys-radius-md);
+    --mp-internal-button-group-border-radius: var(--mp-sys-radius-md);
   }
   &--shape-pill {
-    --mp-internal-button-group-radius: var(--mp-sys-radius-pill);
+    --mp-internal-button-group-border-radius: var(--mp-sys-radius-pill);
   }
   display: inline-flex;
-  border-radius: var(--mp-internal-button-group-radius);
+  border-radius: var(--mp-internal-button-group-border-radius);
   max-width: 100%;
   box-sizing: border-box;
   align-items: stretch;
   overflow: visible;
 
   > .mp-button {
-    border-radius: var(--mp-internal-button-group-radius);
+    border-radius: var(--mp-internal-button-group-border-radius);
     flex-shrink: 0;
     &:active {
       box-shadow: none;
@@ -47,20 +47,20 @@
     }
 
     &:dir(ltr) > .mp-button:first-child {
-      border-top-left-radius: var(--mp-internal-button-group-radius);
-      border-bottom-left-radius: var(--mp-internal-button-group-radius);
+      border-top-left-radius: var(--mp-internal-button-group-border-radius);
+      border-bottom-left-radius: var(--mp-internal-button-group-border-radius);
     }
     &:dir(ltr) > .mp-button:last-child {
-      border-top-right-radius: var(--mp-internal-button-group-radius);
-      border-bottom-right-radius: var(--mp-internal-button-group-radius);
+      border-top-right-radius: var(--mp-internal-button-group-border-radius);
+      border-bottom-right-radius: var(--mp-internal-button-group-border-radius);
     }
     &:dir(rtl) > .mp-button:first-child {
-      border-top-right-radius: var(--mp-internal-button-group-radius);
-      border-bottom-right-radius: var(--mp-internal-button-group-radius);
+      border-top-right-radius: var(--mp-internal-button-group-border-radius);
+      border-bottom-right-radius: var(--mp-internal-button-group-border-radius);
     }
     &:dir(rtl) > .mp-button:last-child {
-      border-top-left-radius: var(--mp-internal-button-group-radius);
-      border-bottom-left-radius: var(--mp-internal-button-group-radius);
+      border-top-left-radius: var(--mp-internal-button-group-border-radius);
+      border-bottom-left-radius: var(--mp-internal-button-group-border-radius);
     }
   }
 
@@ -154,5 +154,5 @@
 }
 
 .mp-button-group > .mp-button:only-child {
-  border-radius: var(--mp-internal-button-group-radius);
+  border-radius: var(--mp-internal-button-group-border-radius);
 }

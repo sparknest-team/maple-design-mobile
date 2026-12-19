@@ -60,7 +60,7 @@ import { Result, type ResultProps, type ResultInstance } from '@maple-design/ui-
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--mp-result-background` | `var(--mp-sys-color-surface-default)` | `background-color` |
+| `--mp-result-background-color` | `var(--mp-sys-color-surface-default)` | `background-color` |
 | `--mp-result-border-radius` | `3px` | `border-radius` |
 | `--mp-result-content-margin` | `20px 0 0` | `margin` |
 | `--mp-result-danger-border-color` | `color-mix(in srgb, var(--mp-sys-color-status-danger) 30%, transparent)` | `border-color` |
@@ -93,7 +93,7 @@ import { Result, type ResultProps, type ResultInstance } from '@maple-design/ui-
 
 ```css
 .component-theme {
-  --mp-result-background: var(--mp-sys-color-surface-default);
+  --mp-result-background-color: var(--mp-sys-color-surface-default);
 }
 ```
 

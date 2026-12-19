@@ -254,30 +254,30 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
-| `--mp-input-tag-color-text-default` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-input-tag-color-text-disabled` | `var(--mp-sys-color-content-disabled)` | `color` |
-| `--mp-input-tag-padding-x` | `4px` | `padding-inline-end`, `padding-inline-start` |
+| `--mp-input-tag-default-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-input-tag-disabled-text-color` | `var(--mp-sys-color-content-disabled)` | `color` |
+| `--mp-input-tag-padding-horizontal` | `4px` | `padding-inline-end`, `padding-inline-start` |
 | `--mp-input-tag-size-lg-font-size` | `14px` | `font-size` |
-| `--mp-input-tag-size-lg-padding-y` | `2px` | `padding-bottom`, `padding-top` |
+| `--mp-input-tag-size-lg-padding-vertical` | `2px` | `padding-bottom`, `padding-top` |
 | `--mp-input-tag-size-lg-tag-height` | `28px` | `line-height`, `max-height`, `min-height` |
 | `--mp-input-tag-size-md-font-size` | `14px` | `font-size` |
-| `--mp-input-tag-size-md-padding-y` | `2px` | `padding-bottom`, `padding-top` |
+| `--mp-input-tag-size-md-padding-vertical` | `2px` | `padding-bottom`, `padding-top` |
 | `--mp-input-tag-size-md-tag-height` | `24px` | `line-height`, `max-height`, `min-height` |
 | `--mp-input-tag-size-sm-font-size` | `14px` | `font-size` |
-| `--mp-input-tag-size-sm-padding-y` | `2px` | `padding-bottom`, `padding-top` |
+| `--mp-input-tag-size-sm-padding-vertical` | `2px` | `padding-bottom`, `padding-top` |
 | `--mp-input-tag-size-sm-tag-height` | `20px` | `line-height`, `max-height`, `min-height` |
 | `--mp-input-tag-size-xl-font-size` | `16px` | `font-size` |
-| `--mp-input-tag-size-xl-padding-y` | `4px` | `padding-bottom`, `padding-top` |
+| `--mp-input-tag-size-xl-padding-vertical` | `4px` | `padding-bottom`, `padding-top` |
 | `--mp-input-tag-size-xl-tag-height` | `32px` | `line-height`, `max-height`, `min-height` |
 | `--mp-input-tag-size-xs-font-size` | `12px` | `font-size` |
-| `--mp-input-tag-size-xs-padding-y` | `0px` | `padding-bottom`, `padding-top` |
+| `--mp-input-tag-size-xs-padding-vertical` | `0px` | `padding-bottom`, `padding-top` |
 | `--mp-input-tag-size-xs-tag-height` | `20px` | `line-height`, `max-height`, `min-height` |
-| `--mp-input-tag-tag-color-bg` | `var(--mp-sys-color-surface-default)` | `background-color` |
-| `--mp-input-tag-tag-color-bg-disabled` | `var(--mp-sys-color-state-hover)` | `background-color` |
-| `--mp-input-tag-tag-color-bg-focus` | `var(--mp-sys-color-state-hover)` | Component styling |
-| `--mp-input-tag-tag-color-border` | `var(--mp-color-fill-3)` | `border-color` |
-| `--mp-input-tag-tag-color-border-disabled` | `var(--mp-color-fill-3)` | `border-color` |
-| `--mp-input-tag-tag-color-border-focus` | `var(--mp-sys-color-state-hover)` | Component styling |
+| `--mp-input-tag-tag-background-color` | `var(--mp-sys-color-surface-default)` | `background-color` |
+| `--mp-input-tag-tag-disabled-background-color` | `var(--mp-sys-color-state-hover)` | `background-color` |
+| `--mp-input-tag-tag-focus-background-color` | `var(--mp-sys-color-state-hover)` | Component styling |
+| `--mp-input-tag-tag-border-color` | `var(--mp-color-fill-3)` | `border-color` |
+| `--mp-input-tag-tag-disabled-border-color` | `var(--mp-color-fill-3)` | `border-color` |
+| `--mp-input-tag-tag-focus-border-color` | `var(--mp-sys-color-state-hover)` | Component styling |
 | `--mp-input-tag-tag-font-size` | `12px` | `font-size` |
 | `--mp-input-tag-tag-margin-right` | `4px` | `margin-inline-end` |
 | `--mp-input-tag-tag-margin-y` | `2px` | `margin-bottom`, `margin-top`, `max-height` |
@@ -288,7 +288,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --mp-input-tag-color-text-default: var(--mp-sys-color-content-primary);
+  --mp-input-tag-default-text-color: var(--mp-sys-color-content-primary);
 }
 ```
 

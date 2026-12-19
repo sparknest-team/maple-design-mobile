@@ -99,7 +99,7 @@ import { PageHeader, type PageHeaderProps, type PageHeaderInstance } from '@mapl
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
 | `--mp-page-header-back-color` | `var(--mp-color-text-2)` | `color` |
-| `--mp-page-header-back-hover-bg` | `var(--mp-sys-color-state-hover)` | `background` |
+| `--mp-page-header-back-hover-background-color` | `var(--mp-sys-color-state-hover)` | `background` |
 | `--mp-page-header-back-hover-size` | `30px` | `height`, `width` |
 | `--mp-page-header-back-size` | `22px` | `font-size` |
 | `--mp-page-header-content-margin-top` | `16px` | `margin-top` |

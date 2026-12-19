@@ -372,7 +372,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | --- | --- | --- |
 | `--mp-checkbox-action-padding` | `6px` | `padding` |
 | `--mp-checkbox-animation-duration` | `var(--mp-sys-motion-duration-standard)` | `transition` |
-| `--mp-checkbox-control-background` | `var(--mp-sys-color-surface-default)` | `background-color` |
+| `--mp-checkbox-control-background-color` | `var(--mp-sys-color-surface-default)` | `background-color` |
 | `--mp-checkbox-control-border-radius` | `var(--mp-sys-radius-sm)` | `border-radius` |
 | `--mp-checkbox-control-border-width` | `var(--mp-sys-border-width)` | `border` |
 | `--mp-checkbox-control-color` | `var(--mp-sys-color-border-default)` | `border-color`, `color` |

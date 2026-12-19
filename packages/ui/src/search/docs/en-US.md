@@ -130,7 +130,7 @@ Popup input immediately updates v-model. cancel ends the history interface; busi
 | `disabled` | Inherits FormItem/Form when omitted; explicit false overrides | _boolean_ | `undefined` |
 | `readonly` | Inherits FormItem/Form when omitted; explicit false overrides | _boolean_ | `undefined` |
 | `label` | Keyword label; supplies a name fallback in field-selector mode | _string_ | `-` |
-| `shape` | Inner field shape; `default` follows theme `--mp-search-field-radius`, or explicitly set `rounded` / `pill` | `'default' \| 'rounded' \| 'pill'` | `'default'` |
+| `shape` | Inner field shape; `default` follows theme `--mp-search-field-border-radius`, or explicitly set `rounded` / `pill` | `'default' \| 'rounded' \| 'pill'` | `'default'` |
 | `background` | Outer background color | _string_ | `-` |
 | `input-background` | Inner field background color | _string_ | `-` |
 | `show-action` | Whether to show the mobile action | _boolean_ | `false` |
@@ -224,7 +224,7 @@ Editing emits `input → update:modelValue`; changed commits emit `change`. Clea
 
 ### Platform differences
 
-Both platforms default to edit-mode=direct and `shape='default'`, with platform default geometry driven by tokens (Cedar `--c-search-field-radius` defaults to `var(--c-sys-radius-md)`, while Maple `--mp-search-field-radius` defaults to `var(--mp-sys-radius-pill)`). Cedar retains an outer InputGroup; Maple uses a mobile search-bar layout and touch spacing. Input supports five sizes, and Search CSS variables control the outer density.
+Both platforms default to edit-mode=direct and `shape='default'`, with platform default geometry driven by tokens (Cedar `--c-search-field-border-radius` defaults to `var(--c-sys-radius-md)`, while Maple `--mp-search-field-border-radius` defaults to `var(--mp-sys-radius-pill)`). Cedar retains an outer InputGroup; Maple uses a mobile search-bar layout and touch spacing. Input supports five sizes, and Search CSS variables control the outer density.
 
 ### Forwarded Input props
 
@@ -240,21 +240,21 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
-| `--mp-search-action-color-text` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-search-action-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-search-action-font-size` | `16px` | `font-size` |
 | `--mp-search-action-spacing-inline-start` | `16px` | `margin-inline-start` |
-| `--mp-search-color-bg` | `var(--mp-sys-color-surface-default)` | `background` |
-| `--mp-search-color-icon` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-search-field-color-bg` | `var(--mp-sys-color-surface-muted)` | `background` |
-| `--mp-search-field-radius` | `var(--mp-sys-radius-pill)` | `border-radius` |
+| `--mp-search-background-color` | `var(--mp-sys-color-surface-default)` | `background` |
+| `--mp-search-icon-color` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-search-field-background-color` | `var(--mp-sys-color-surface-muted)` | `background` |
+| `--mp-search-field-border-radius` | `var(--mp-sys-radius-pill)` | `border-radius` |
 | `--mp-search-field-size-min-height` | `36px` | `line-height`, `min-height` |
 | `--mp-search-field-spacing-padding` | `0 12px` | `padding` |
-| `--mp-search-history-item-color-border` | `var(--mp-sys-color-border-default)` | `border-bottom` |
-| `--mp-search-history-item-color-text` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-search-history-item-border-color` | `var(--mp-sys-color-border-default)` | `border-bottom` |
+| `--mp-search-history-item-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-search-history-item-size-min-height` | `44px` | `min-height` |
 | `--mp-search-history-spacing-padding` | `8px 16px 24px` | `padding` |
 | `--mp-search-icon-spacing` | `8px` | `margin-inline-end` |
-| `--mp-search-label-color-text` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-search-label-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-search-label-font-size` | `16px` | `font-size` |
 | `--mp-search-label-spacing-inline-end` | `10px` | `margin-inline-end` |
 | `--mp-search-opacity-disabled` | `0.6` | `opacity` |
@@ -272,7 +272,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --mp-search-action-color-text: var(--mp-sys-color-content-primary);
+  --mp-search-action-text-color: var(--mp-sys-color-content-primary);
 }
 ```
 

@@ -161,8 +161,8 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
-| `--mp-breadcrumb-bg` | `transparent` | `background-color` |
-| `--mp-breadcrumb-bg-hover` | `var(--mp-color-fill-2)` | `background-color` |
+| `--mp-breadcrumb-background-color` | `transparent` | `background-color` |
+| `--mp-breadcrumb-background-color-hover` | `var(--mp-color-fill-2)` | `background-color` |
 | `--mp-breadcrumb-dropdown-icon` | `var(--mp-breadcrumb-item-inactive-color)` | `color` |
 | `--mp-breadcrumb-font-weight-active` | `400` | `font-weight` |
 | `--mp-breadcrumb-icon-color` | `var(--mp-breadcrumb-item-inactive-color)` | `color` |

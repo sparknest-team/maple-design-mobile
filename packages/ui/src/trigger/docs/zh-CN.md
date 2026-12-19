@@ -174,8 +174,8 @@ Tooltip 与 Popover 自行定义箭头外观；应覆盖其组件变量，而不
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--mp-trigger-arrow-background` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
-| `--mp-trigger-arrow-radius` | `var(--mp-sys-radius-sm)` | `border-radius` |
+| `--mp-trigger-arrow-background-color` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
+| `--mp-trigger-arrow-border-radius` | `var(--mp-sys-radius-sm)` | `border-radius` |
 | `--mp-trigger-arrow-size` | `var(--mp-sys-space-4)` | `height`, `width` |
 | `--mp-trigger-transition-duration` | `var(--mp-sys-motion-duration-fast)` | `transition` |
 | `--mp-trigger-transition-easing` | `var(--mp-sys-motion-easing-standard)` | `transition` |
@@ -186,7 +186,7 @@ Tooltip 与 Popover 自行定义箭头外观；应覆盖其组件变量，而不
 
 ```css
 .component-theme {
-  --mp-trigger-arrow-background: var(--mp-sys-color-surface-overlay);
+  --mp-trigger-arrow-background-color: var(--mp-sys-color-surface-overlay);
 }
 ```
 

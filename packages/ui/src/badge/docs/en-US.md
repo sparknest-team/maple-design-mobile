@@ -156,7 +156,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
-| `--mp-badge-bg-color` | `var(--mp-danger-7)` | `background-color` |
+| `--mp-badge-background-color` | `var(--mp-danger-7)` | `background-color` |
 | `--mp-badge-border-color` | `var(--mp-sys-color-surface-default)` | `background-color`, `box-shadow` |
 | `--mp-badge-description-size-lg-font-size` | `var(--mp-sys-font-size-lg)` | `font-size` |
 | `--mp-badge-description-size-md-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |
@@ -207,24 +207,24 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-badge-size-xs-padding` | `0 var(--mp-sys-space-3)` | `padding` |
 | `--mp-badge-size-xs-scale` | `0.6667` | `transform` |
 | `--mp-badge-size-xs-space` | `0px` | `margin-inline` |
-| `--mp-badge-status-danger-bg-color` | `var(--mp-sys-color-status-danger)` | `background-color` |
+| `--mp-badge-status-danger-background-color` | `var(--mp-sys-color-status-danger)` | `background-color` |
 | `--mp-badge-status-danger-text-color` | `var(--mp-sys-color-content-on-danger)` | `color` |
-| `--mp-badge-status-default-bg-color` | `var(--mp-sys-color-status-default)` | `background-color` |
+| `--mp-badge-status-default-background-color` | `var(--mp-sys-color-status-default)` | `background-color` |
 | `--mp-badge-status-default-text-color` | `var(--mp-sys-color-content-on-default)` | `color` |
-| `--mp-badge-status-info-bg-color` | `var(--mp-sys-color-status-info)` | `background-color` |
+| `--mp-badge-status-info-background-color` | `var(--mp-sys-color-status-info)` | `background-color` |
 | `--mp-badge-status-info-text-color` | `var(--mp-sys-color-content-on-info)` | `color` |
-| `--mp-badge-status-primary-bg-color` | `var(--mp-sys-color-action-primary)` | `background-color` |
+| `--mp-badge-status-primary-background-color` | `var(--mp-sys-color-action-primary)` | `background-color` |
 | `--mp-badge-status-primary-text-color` | `var(--mp-sys-color-content-on-action)` | `color` |
-| `--mp-badge-status-secondary-bg-color` | `var(--mp-sys-color-status-secondary)` | `background-color` |
+| `--mp-badge-status-secondary-background-color` | `var(--mp-sys-color-status-secondary)` | `background-color` |
 | `--mp-badge-status-secondary-text-color` | `var(--mp-sys-color-content-on-secondary)` | `color` |
-| `--mp-badge-status-success-bg-color` | `var(--mp-sys-color-status-success)` | `background-color` |
+| `--mp-badge-status-success-background-color` | `var(--mp-sys-color-status-success)` | `background-color` |
 | `--mp-badge-status-success-text-color` | `var(--mp-sys-color-content-on-success)` | `color` |
-| `--mp-badge-status-tertiary-bg-color` | `var(--mp-sys-color-status-tertiary)` | `background-color` |
+| `--mp-badge-status-tertiary-background-color` | `var(--mp-sys-color-status-tertiary)` | `background-color` |
 | `--mp-badge-status-tertiary-text-color` | `var(--mp-sys-color-content-on-tertiary)` | `color` |
-| `--mp-badge-status-warning-bg-color` | `var(--mp-sys-color-status-warning)` | `background-color` |
+| `--mp-badge-status-warning-background-color` | `var(--mp-sys-color-status-warning)` | `background-color` |
 | `--mp-badge-status-warning-text-color` | `var(--mp-sys-color-content-on-warning)` | `color` |
 | `--mp-badge-text-color` | `var(--mp-sys-color-content-on-action)` | `color` |
-| `--mp-badge-variant-outline-bg-color` | `transparent` | `background-color` |
+| `--mp-badge-variant-outline-background-color` | `transparent` | `background-color` |
 | `--mp-badge-variant-outline-status-danger-text-color` | `var(--mp-sys-color-content-danger)` | `border`, `color` |
 | `--mp-badge-variant-outline-status-default-text-color` | `var(--mp-sys-color-content-primary)` | `border`, `color` |
 | `--mp-badge-variant-outline-status-info-text-color` | `var(--mp-sys-color-content-info)` | `border`, `color` |
@@ -234,22 +234,22 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-badge-variant-outline-status-tertiary-text-color` | `var(--mp-sys-color-content-tertiary)` | `border`, `color` |
 | `--mp-badge-variant-outline-status-warning-text-color` | `var(--mp-sys-color-content-warning)` | `border`, `color` |
 | `--mp-badge-variant-outline-text-color` | `var(--mp-sys-color-content-danger)` | `border`, `color` |
-| `--mp-badge-variant-tonal-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-danger) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
-| `--mp-badge-variant-tonal-status-danger-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-danger) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
+| `--mp-badge-variant-tonal-background-color` | `color-mix(in srgb, var(--mp-sys-color-content-danger) 12%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-danger) 18%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-badge-variant-tonal-status-danger-background-color` | `color-mix(in srgb, var(--mp-sys-color-content-danger) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
 | `--mp-badge-variant-tonal-status-danger-text-color` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-badge-variant-tonal-status-default-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-primary) 8%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 12%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
+| `--mp-badge-variant-tonal-status-default-background-color` | `color-mix(in srgb, var(--mp-sys-color-content-primary) 8%, transparent)`<br>`color-mix(in srgb, var(--mp-sys-color-content-on-dark) 12%, transparent)` (`:root[maple-theme='dark']`) | `background-color` |
 | `--mp-badge-variant-tonal-status-default-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-badge-variant-tonal-status-info-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-info) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
+| `--mp-badge-variant-tonal-status-info-background-color` | `color-mix(in srgb, var(--mp-sys-color-content-info) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
 | `--mp-badge-variant-tonal-status-info-text-color` | `var(--mp-sys-color-content-info)` | `color` |
-| `--mp-badge-variant-tonal-status-primary-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-brand) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
+| `--mp-badge-variant-tonal-status-primary-background-color` | `color-mix(in srgb, var(--mp-sys-color-content-brand) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
 | `--mp-badge-variant-tonal-status-primary-text-color` | `var(--mp-sys-color-content-brand)` | `color` |
-| `--mp-badge-variant-tonal-status-secondary-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-secondary) var(--mp-sys-recipe-tonal-neutral-secondary), transparent)` | `background-color` |
+| `--mp-badge-variant-tonal-status-secondary-background-color` | `color-mix(in srgb, var(--mp-sys-color-content-secondary) var(--mp-sys-recipe-tonal-neutral-secondary), transparent)` | `background-color` |
 | `--mp-badge-variant-tonal-status-secondary-text-color` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-badge-variant-tonal-status-success-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-success) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
+| `--mp-badge-variant-tonal-status-success-background-color` | `color-mix(in srgb, var(--mp-sys-color-content-success) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
 | `--mp-badge-variant-tonal-status-success-text-color` | `var(--mp-sys-color-content-success)` | `color` |
-| `--mp-badge-variant-tonal-status-tertiary-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-tertiary) var(--mp-sys-recipe-tonal-neutral-tertiary), transparent)` | `background-color` |
+| `--mp-badge-variant-tonal-status-tertiary-background-color` | `color-mix(in srgb, var(--mp-sys-color-content-tertiary) var(--mp-sys-recipe-tonal-neutral-tertiary), transparent)` | `background-color` |
 | `--mp-badge-variant-tonal-status-tertiary-text-color` | `var(--mp-sys-color-content-tertiary)` | `color` |
-| `--mp-badge-variant-tonal-status-warning-bg-color` | `color-mix(in srgb, var(--mp-sys-color-content-warning) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
+| `--mp-badge-variant-tonal-status-warning-background-color` | `color-mix(in srgb, var(--mp-sys-color-content-warning) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
 | `--mp-badge-variant-tonal-status-warning-text-color` | `var(--mp-sys-color-content-warning)` | `color` |
 | `--mp-badge-variant-tonal-text-color` | `var(--mp-sys-color-content-danger)` | `color` |
 
@@ -259,7 +259,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --mp-badge-bg-color: var(--mp-danger-7);
+  --mp-badge-background-color: var(--mp-danger-7);
 }
 ```
 

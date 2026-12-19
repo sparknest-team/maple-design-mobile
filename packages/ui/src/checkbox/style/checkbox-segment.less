@@ -1,6 +1,6 @@
 .mp-checkbox-group--segment {
-  --mp-internal-checkbox-segment-current-radius: var(--mp-internal-checkbox-segment-radius);
-  --mp-internal-checkbox-segment-item-radius: ~'min(var(--mp-internal-checkbox-segment-current-radius), max(2px, calc(var(--mp-internal-checkbox-segment-current-radius) - var(--mp-internal-checkbox-segment-gap))))';
+  --mp-internal-checkbox-segment-current-border-radius: var(--mp-internal-checkbox-segment-border-radius);
+  --mp-internal-checkbox-segment-item-border-radius: ~'min(var(--mp-internal-checkbox-segment-current-border-radius), max(2px, calc(var(--mp-internal-checkbox-segment-current-border-radius) - var(--mp-internal-checkbox-segment-gap))))';
   --mp-internal-checkbox-segment-item-height: calc(
     var(--mp-internal-checkbox-segment-height) - var(--mp-internal-checkbox-segment-gap) * 2
   );
@@ -19,13 +19,13 @@
     }
   }
   &.mp-checkbox-group--variant-capsule {
-    --mp-internal-checkbox-segment-current-radius: var(--mp-internal-checkbox-segment-capsule-radius);
-    --mp-internal-checkbox-segment-item-radius: var(--mp-internal-checkbox-segment-capsule-radius);
+    --mp-internal-checkbox-segment-current-border-radius: var(--mp-internal-checkbox-segment-capsule-border-radius);
+    --mp-internal-checkbox-segment-item-border-radius: var(--mp-internal-checkbox-segment-capsule-border-radius);
   }
   gap: var(--mp-internal-checkbox-segment-gap);
   padding: var(--mp-internal-checkbox-segment-gap);
-  background: var(--mp-internal-checkbox-segment-group-bg);
-  border-radius: var(--mp-internal-checkbox-segment-current-radius);
+  background: var(--mp-internal-checkbox-segment-group-background-color);
+  border-radius: var(--mp-internal-checkbox-segment-current-border-radius);
 }
 
 .mp-checkbox-segment-size(@size, @padding, @gap) {
@@ -45,7 +45,7 @@
 .mp-checkbox-segment-size(xl, var(--mp-sys-space-8), 3px);
 
 .mp-checkbox--segment {
-  background: var(--mp-internal-checkbox-segment-group-bg);
+  background: var(--mp-internal-checkbox-segment-group-background-color);
 }
 
 .mp-checkbox-group--segment .mp-checkbox--segment {
@@ -70,11 +70,14 @@
   color: var(--mp-checkbox-label-text-color);
   font-size: var(--mp-internal-checkbox-segment-font-size);
   line-height: 1.2;
-  border-radius: var(--mp-internal-checkbox-segment-item-radius, var(--mp-internal-checkbox-segment-radius));
+  border-radius: var(
+    --mp-internal-checkbox-segment-item-border-radius,
+    var(--mp-internal-checkbox-segment-border-radius)
+  );
   cursor: pointer;
 
   &.mp-checkbox--variant-capsule {
-    border-radius: var(--mp-internal-checkbox-segment-capsule-radius);
+    border-radius: var(--mp-internal-checkbox-segment-capsule-border-radius);
   }
 
   .mp-checkbox__button-label {
@@ -90,7 +93,7 @@
   &.mp-checkbox--indeterminate {
     color: var(--mp-checkbox-label-text-color);
     font-weight: var(--mp-internal-checkbox-segment-active-weight);
-    background: var(--mp-internal-checkbox-segment-bg);
+    background: var(--mp-internal-checkbox-segment-background-color);
   }
   .status(@status) {
     &.mp-checkbox--status-@{status}.mp-checkbox--checked:not(.mp-checkbox--disabled),
@@ -142,16 +145,16 @@
     }
     &:dir(ltr) > .mp-checkbox--variant-outline:first-child,
     &:dir(rtl) > .mp-checkbox--variant-outline:last-child {
-      border-top-left-radius: var(--mp-internal-checkbox-outline-radius);
-      border-bottom-left-radius: var(--mp-internal-checkbox-outline-radius);
+      border-top-left-radius: var(--mp-internal-checkbox-outline-border-radius);
+      border-bottom-left-radius: var(--mp-internal-checkbox-outline-border-radius);
     }
     &:dir(ltr) > .mp-checkbox--variant-outline:last-child,
     &:dir(rtl) > .mp-checkbox--variant-outline:first-child {
-      border-top-right-radius: var(--mp-internal-checkbox-outline-radius);
-      border-bottom-right-radius: var(--mp-internal-checkbox-outline-radius);
+      border-top-right-radius: var(--mp-internal-checkbox-outline-border-radius);
+      border-bottom-right-radius: var(--mp-internal-checkbox-outline-border-radius);
     }
     > .mp-checkbox--variant-outline:only-child {
-      border-radius: var(--mp-internal-checkbox-outline-radius);
+      border-radius: var(--mp-internal-checkbox-outline-border-radius);
     }
     > .mp-checkbox--variant-outline + .mp-checkbox--variant-outline {
       margin-inline-start: calc(-1 * var(--mp-internal-checkbox-outline-border-width));
@@ -166,15 +169,15 @@
       border-radius: 0;
     }
     > .mp-checkbox--variant-outline:first-child {
-      border-start-start-radius: var(--mp-internal-checkbox-outline-radius);
-      border-start-end-radius: var(--mp-internal-checkbox-outline-radius);
+      border-start-start-radius: var(--mp-internal-checkbox-outline-border-radius);
+      border-start-end-radius: var(--mp-internal-checkbox-outline-border-radius);
     }
     > .mp-checkbox--variant-outline:last-child {
-      border-end-start-radius: var(--mp-internal-checkbox-outline-radius);
-      border-end-end-radius: var(--mp-internal-checkbox-outline-radius);
+      border-end-start-radius: var(--mp-internal-checkbox-outline-border-radius);
+      border-end-end-radius: var(--mp-internal-checkbox-outline-border-radius);
     }
     > .mp-checkbox--variant-outline:only-child {
-      border-radius: var(--mp-internal-checkbox-outline-radius);
+      border-radius: var(--mp-internal-checkbox-outline-border-radius);
     }
     > .mp-checkbox--variant-outline + .mp-checkbox--variant-outline {
       margin-block-start: calc(-1 * var(--mp-internal-checkbox-outline-border-width));
@@ -196,11 +199,11 @@
   min-width: calc(var(--mp-internal-checkbox-segment-height) * var(--mp-internal-checkbox-segment-min-width-ratio));
   margin: 0;
   padding: 0;
-  background: var(--mp-internal-checkbox-outline-bg);
+  background: var(--mp-internal-checkbox-outline-background-color);
   color: var(--mp-checkbox-label-text-color);
   font-size: var(--mp-internal-checkbox-segment-font-size);
   line-height: 1.2;
-  border-radius: var(--mp-internal-checkbox-outline-radius);
+  border-radius: var(--mp-internal-checkbox-outline-border-radius);
   cursor: pointer;
 
   .mp-checkbox__button-label {
@@ -240,7 +243,7 @@
     z-index: 2;
     color: var(--mp-checkbox-label-text-color);
     font-weight: var(--mp-internal-checkbox-segment-active-weight);
-    background: var(--mp-internal-checkbox-outline-checked-bg);
+    background: var(--mp-internal-checkbox-outline-checked-background-color);
     > .mp-checkbox__border-state {
       opacity: 1;
       border-color: var(

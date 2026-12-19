@@ -22,14 +22,14 @@ Beyond static `:root` defaults, two runtime patterns appear in components:
 
 ## Selection & Override Guidelines
 
-1. **Customize a single component or local section**: Override the public **Component Token** (such as `--mp-dialog-background` or `--mp-button-border-radius`) for a well-bounded change.
+1. **Customize a single component or local section**: Override the public **Component Token** (such as `--mp-dialog-background-color` or `--mp-button-border-radius`) for a well-bounded change.
 2. **Switch brand presets or light/dark mode**: Wrap the app or subtree with `<mp-theme-provider>` (using `Themes.default` or `Themes.firefly`), or override **System Tokens** at the theme level.
 3. **Preserve paired contrast**: Never override `--mp-internal-*` tokens, and whenever you customize a surface background, verify text, icon, border, and interactive state contrast together.
 
 ```css
 /* Customize a single dialog without affecting other floating surfaces */
 .custom-dialog {
-  --mp-dialog-background: #fff8ef;
+  --mp-dialog-background-color: #fff8ef;
 }
 
 /* Adjust raised floating surfaces across a custom theme scope */
@@ -93,7 +93,7 @@ Control corner radii follow three orthogonal layers—themes own global defaults
 
 | Layer | Entry point | Responsibility & when to use |
 | --- | --- | --- |
-| Theme default radius | `--mp-sys-radius-sm / md / lg / pill` and `--mp-button-border-radius`, `--mp-tag-border-radius`, `--mp-search-field-radius` | Defines brand and platform default corner scales (for example mobile `Search` defaults to `sys-radius-pill`, and `Themes.firefly` defaults buttons to pill corners) without touching application templates. |
+| Theme default radius | `--mp-sys-radius-sm / md / lg / pill` and `--mp-button-border-radius`, `--mp-tag-border-radius`, `--mp-search-field-border-radius` | Defines brand and platform default corner scales (for example mobile `Search` defaults to `sys-radius-pill`, and `Themes.firefly` defaults buttons to pill corners) without touching application templates. |
 | Local geometric override | Component `shape` prop (`'default' \| 'rounded' \| 'pill' \| 'circle'` on `Button`; `'default' \| 'rounded' \| 'pill'` on `ButtonGroup`, `Tag`, and `Search`) | `'default'` inherits the active theme's component radius token; explicit `'rounded'`, `'pill'`, or `'circle'` provides bidirectional local overrides (including opting back into `shape="rounded"` inside `Themes.firefly`). |
 | Surface hierarchy | Component `variant` prop (`default`, `standard`, `outline`, `tonal`, `text`, etc.) | Controls fill, border, and foreground emphasis independently of outer corner roundness. |
 
@@ -107,11 +107,11 @@ Public component tokens follow the segment order `component → part → variant
 
 | Dimension | When used | Example |
 | --- | --- | --- |
-| `part` | Independently customizable sub-elements | `--mp-dialog-title-text-color`, `--mp-card-close-button-background` |
-| `variant` | Mutually exclusive visual styles (`outline`, `filled`, `standard`, `tonal`) | `--mp-field-variant-filled-background` |
+| `part` | Independently customizable sub-elements | `--mp-dialog-title-text-color`, `--mp-card-close-button-background-color` |
+| `variant` | Mutually exclusive visual styles (`outline`, `filled`, `standard`, `tonal`) | `--mp-field-variant-filled-background-color` |
 | `status` | Semantic status branches (`primary`, `info`, `success`, `warning`, `danger`) | `--mp-dialog-status-danger-color` |
 | `size` | Size scale overrides (`xs`, `sm`, `md`, `lg`, `xl`) | `--mp-card-size-sm-title-font-size` |
-| `state` | Interaction or availability state (`hover`, `focus-visible`, `active`, `disabled`, `selected`, `error`) | `--mp-field-variant-filled-background-hover` |
+| `state` | Interaction or availability state (`hover`, `focus-visible`, `active`, `disabled`, `selected`, `error`) | `--mp-field-variant-filled-background-color-hover` |
 | `property` | Target CSS responsibility | `background`, `border-color`, `text-color`, `padding` |
 
 State precedence rules:
