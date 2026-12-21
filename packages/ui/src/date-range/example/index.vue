@@ -50,6 +50,12 @@ import TypeDemo from './demos/type.vue'
 import WithFormItemDemo from './demos/with-form-item.vue'
 import NewDateScenarios from './demos/zoned-range.vue'
 
+import MonthRange from './demos/month-range.vue'
+import EnMonthRange from './demos/en-US/month-range.vue'
+import YearRange from './demos/year-range.vue'
+import EnYearRange from './demos/en-US/year-range.vue'
+import WeekRange from './demos/week-range.vue'
+import EnWeekRange from './demos/en-US/week-range.vue'
 import QuarterRange from './demos/quarter-range.vue'
 import EnQuarterRange from './demos/en-US/quarter-range.vue'
 import GroupedRange from './demos/range-grouping.vue'
@@ -73,10 +79,24 @@ onThemeChange()
     <BasicUsageDemo v-else />
   </section>
 
-  <section data-demo="datetime-grouping">
-    <app-type>{{ english ? 'Date-time range grouping' : '日期时间范围分组' }}</app-type>
-    <EnDateTimeGrouping v-if="english" />
-    <DateTimeGrouping v-else />
+  <section data-demo="date-time">
+    <app-type>{{ english ? 'Date Time' : '日期时间' }}</app-type>
+    <EnDateTimeDemo v-if="english" />
+    <DateTimeDemo v-else />
+  </section>
+
+  <section data-demo="string-values"><ReviewRequestedDemo /></section>
+
+  <section data-demo="month-range">
+    <app-type>{{ english ? 'Month range' : '月份范围' }}</app-type>
+    <EnMonthRange v-if="english" />
+    <MonthRange v-else />
+  </section>
+
+  <section data-demo="year-range">
+    <app-type>{{ english ? 'Year range' : '年份范围' }}</app-type>
+    <EnYearRange v-if="english" />
+    <YearRange v-else />
   </section>
 
   <section data-demo="quarter-range">
@@ -85,10 +105,32 @@ onThemeChange()
     <QuarterRange v-else />
   </section>
 
+  <section data-demo="week-range">
+    <app-type>{{ english ? 'Week range' : '周范围' }}</app-type>
+    <EnWeekRange v-if="english" />
+    <WeekRange v-else />
+  </section>
+
+  <h2 class="mobile-demo-group-heading" data-demo-group="range-grouping-and-rules">
+    <span lang="zh-CN">范围分组与规则</span>
+    <span lang="en-US">Range grouping and rules</span>
+  </h2>
+
+  <section data-demo="datetime-grouping">
+    <app-type>{{ english ? 'Date-time range grouping' : '日期时间范围分组' }}</app-type>
+    <EnDateTimeGrouping v-if="english" />
+    <DateTimeGrouping v-else />
+  </section>
+
   <section data-demo="range-grouping">
     <app-type>{{ english ? 'Range grouping' : '范围分组' }}</app-type>
     <EnGroupedRange v-if="english" />
     <GroupedRange v-else />
+  </section>
+
+  <section data-demo="boundaries">
+    <app-type>{{ english ? 'Bounds and endpoint rules' : '边界和端点禁用' }}</app-type>
+    <EnContractDemo v-if="english" /><ContractDemo v-else />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="appearance-and-date-presentation">
@@ -107,32 +149,14 @@ onThemeChange()
     <SeparatorDemo v-else />
   </section>
 
-  <h2 class="mobile-demo-group-heading" data-demo-group="time-and-range-rules">
-    <span lang="zh-CN">时间与范围规则</span>
-    <span lang="en-US">Time and range rules</span>
-  </h2>
-
-  <section data-demo="boundaries">
-    <app-type>{{ english ? 'Bounds and endpoint rules' : '边界和端点禁用' }}</app-type>
-    <EnContractDemo v-if="english" /><ContractDemo v-else />
-  </section>
-
   <h2 class="mobile-demo-group-heading" data-demo-group="value-model-and-text-input">
     <span lang="zh-CN">值模型与输入</span>
     <span lang="en-US">Value model and text input</span>
   </h2>
 
-  <section data-demo="string-values"><ReviewRequestedDemo /></section>
-
   <section data-demo="text-entry">
     <app-type>{{ english ? 'Text entry and panel selection' : '手输与面板选择' }}</app-type>
     <EnTextEntryDemo v-if="english" /><TextEntryDemo v-else />
-  </section>
-
-  <section data-demo="date-time">
-    <app-type>{{ english ? 'Date Time' : '日期时间' }}</app-type>
-    <EnDateTimeDemo v-if="english" />
-    <DateTimeDemo v-else />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="content-and-presentation">
