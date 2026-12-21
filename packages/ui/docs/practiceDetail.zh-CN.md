@@ -1,19 +1,21 @@
 # 业务详情页
 
-动态项目资料、任务清单、交付进度、跟进、操作记录与归档。
+围绕单张移动单据（如电池跨仓调拨流转单、工单详情）采用**纵向页头 + 纵向步骤条（`orientation="vertical"`）+ Cell 键值列表**组织，完整呈现长单号、各阶段职责描述与核验进度，无需删减任何业务文字。
 
-## 完整业务体验
+## 适用场景
 
-从列表或卡片进入一个具体项目；编辑资料后取消，确认原值未变；保存编辑、完成任务并添加跟进，再到工作台查看操作动态。
+一线人员在现场核对资产信息、查看带详细说明的多阶段流转进度、逐项勾选核验清单并在底部安全区完成签收。
+
+## 推荐组件组合
+
+- **纵向页头与纵向步骤条**：`PageHeader`（副标题走默认正文插槽换行展示）+ `Steps`（**`orientation="vertical"`**，每一步独占整行宽度，完整展示长标题与 `description` 节点说明）
+- **纵向属性分组与多维记录**：`Section` + `Cell` + `Tabs` + `Timeline`
+- **底部安全区主操作**：`SafeArea` + `Button`
 
 ```demo
 ./practices-examples/detail/basic.vue
 ```
 
-## 移动端业务适配
+## 实现与边界
 
-全部使用 Maple 自有组件。手机列表使用可选择的项目卡片，资料使用 Cell 展示，选择与日期使用 Popup。任务、跟进、收藏、归档和草稿在这些页面间共享，刷新保留当前浏览器会话数据。
-
-业务数据在 `practices-examples/shared/usePracticeData.js` 中；示例使用合成数据，不访问真实业务接口。归档可恢复，重置会还原整个工作区。
-
-参考信息组织：[Ant Design 表单页面](https://ant.design/docs/spec/research-form/) · [Arco Design Pro](https://github.com/arco-design/arco-design-pro) · [TDesign Starter](https://tdesign.tencent.com/starter)。全部界面使用本库组件组合。
+全部界面使用 Maple 自有组件实现，核验清单完成度直接控制底部签收流转校验，并同步更新纵向步骤条与流转时间线。

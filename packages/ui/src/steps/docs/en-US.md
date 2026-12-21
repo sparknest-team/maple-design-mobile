@@ -74,7 +74,7 @@ Use ordinary `v-model`. `modelValue` is the current step, starting at 1. `defaul
 | `default-value` | Default current step (uncontrolled) | _number_ | `1` |
 | `type` | Display type | _'default' \| 'arrow' \| 'dot' \| 'navigation'_ | `default` |
 | `orientation` | Horizontal/vertical axis of the step flow, default horizontal; arrow and navigation variants remain horizontal | _'horizontal' \| 'vertical'_ | `horizontal` |
-| `content-placement` | Content side relative to the step node: right or bottom, default right. Dot steps derive it from orientation; navigation steps always use right | _'right' \| 'bottom'_ | `right` |
+| `content-placement` | Content side relative to the step node: right or bottom, default bottom on mobile horizontal steps. Vertical, arrow, and navigation steps always use right | _'right' \| 'bottom'_ | `bottom` |
 | `status` | Current step status | _'wait' \| 'process' \| 'finish' \| 'error'_ | `process` |
 | `size` | Steps size | _'sm' \| 'md'_ | `md` |
 | `show-line` | Whether to show connectors | _boolean_ | `true` |
@@ -249,13 +249,13 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-steps-size-md-description-font-size` | `var(--mp-font-size-sm)` | `font-size` |
 | `--mp-steps-size-md-icon-font-size` | `16px` | `font-size` |
 | `--mp-steps-size-md-item-icon-margin-left` | `calc((var(--mp-steps-label-vertical-content-width) - var(--mp-steps-size-md)) / 2)` | `inset-inline-start`, `margin-inline-start` |
-| `--mp-steps-size-md-title-font-size` | `var(--mp-font-size-lg)` | `font-size` |
+| `--mp-steps-size-md-title-font-size` | `var(--mp-font-size-md)` | `font-size` |
 | `--mp-steps-size-sm` | `24px` | `height`, `inset-inline-start`, `line-height`, `margin-inline-start`, `padding`, `padding-inline-end`, `top`, `width` |
 | `--mp-steps-size-sm-arrow` | `40px` | `border-bottom`, `border-inline-start`, `border-top`, `height`, `inset-inline-end`, `padding-inline-start` |
 | `--mp-steps-size-sm-description-font-size` | `var(--mp-font-size-sm)` | `font-size` |
 | `--mp-steps-size-sm-icon-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |
 | `--mp-steps-size-sm-item-icon-margin-left` | `calc((var(--mp-steps-label-vertical-content-width) - var(--mp-steps-size-sm)) / 2)` | `inset-inline-start`, `margin-inline-start` |
-| `--mp-steps-size-sm-title-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |
+| `--mp-steps-size-sm-title-font-size` | `var(--mp-font-size-sm)` | `font-size` |
 | `--mp-steps-transition-duration-1` | `0.1s` | `transition` |
 | `--mp-steps-transition-timing-function-linear` | `cubic-bezier(0, 0, 1, 1)` | `transition` |
 | `--mp-steps-vertical-item-min-height` | `90px` | `min-height` |

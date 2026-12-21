@@ -1,19 +1,26 @@
-# 项目卡片页
+# 资源卡片页
 
-收藏、组合筛选、项目计划和快速编辑。
+以单列高可读状态卡片呈现移动端的场站终端、家充桩或车载网关，并通过底部 `ActionSheet` 收纳远程控制指令。
 
-## 完整业务体验
+## 适用场景
 
-收藏项目，勾选“仅看收藏”并查询；进入完整详情后修改负责人或执行计划，再返回卡片或列表核对结果。
+现场人员或车主在手机上浏览设备实时负载、在线状态与关注收藏，并对单台设备下发重启、降功率或诊断指令。
+
+## 推荐组件组合
+
+- **过滤工具条**：`Search` + `RadioGroup`（胶囊快筛）
+- **单列设备卡**：`Card` + `Tag` + `Progress`
+- **远程指令面板**：`ActionSheet`（原生底部动作菜单，避免在手机卡片底部挤满 3～4 个小按钮）
+
+## 移动端交互最佳实践
+
+1. **单列卡片优于双列小卡**：含进度条与副标题的业务卡片在手机端一律采用单列纵向流，保证设备编号与状态一目了然。
+2. **多动作聚合至 ActionSheet**：每张卡底部最多露出“收藏 + 远程操作”2 个触控大按钮，具体指令集由底部 `ActionSheet` 承接。
 
 ```demo
 ./practices-examples/card/basic.vue
 ```
 
-## 移动端业务适配
+## 实现与边界
 
-全部使用 Maple 自有组件。手机列表使用可选择的项目卡片，资料使用 Cell 展示，选择与日期使用 Popup。任务、跟进、收藏、归档和草稿在这些页面间共享，刷新保留当前浏览器会话数据。
-
-业务数据在 `practices-examples/shared/usePracticeData.js` 中；示例使用合成数据，不访问真实业务接口。归档可恢复，重置会还原整个工作区。
-
-参考信息组织：[Ant Design 表单页面](https://ant.design/docs/spec/research-form/) · [Arco Design Pro](https://github.com/arco-design/arco-design-pro) · [TDesign Starter](https://tdesign.tencent.com/starter)。全部界面使用本库组件组合。
+全部界面使用 Maple 自有组件实现，支持关注过滤、实时负载进度可视化及 `ActionSheet` 远程控制反馈。

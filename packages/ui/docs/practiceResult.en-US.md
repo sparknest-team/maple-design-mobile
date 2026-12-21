@@ -1,10 +1,10 @@
 # Results and recovery
 
-Give the user a next action after submission, an empty search, a service failure or an access error.
+Provide full-width thumb-zone recovery buttons after mobile submissions, weak-signal timeouts, 403 permission blocks, or empty searches.
 
-## Try the workflow
+## Mobile best practices
 
-Select a service failure and retry. Switch to the empty state and start a request. After creating a project in the form, return to the success state and open the latest project.
+- Stack primary and secondary recovery buttons vertically (`block`) to prevent accidental taps during one-handed use.
 
 ```demo
 ./practices-examples/result/basic.en-US.vue
@@ -12,6 +12,4 @@ Select a service failure and retry. Switch to the empty state and start a reques
 
 ## Use the example in your app
 
-Copy the Vue single-file component into a project with Maple installed. It includes the component imports, styles, English text, sample records and interaction logic. The examples share data through this tab’s session storage. To connect the pages in your app, adapt the navigation paths to your routes.
-
-[All mobile business scenarios](/en-US/practices/) · [Install Maple](/en-US/guide/quickstart/)
+Standalone Vue 3 SFC built with `@maple-design/ui-vue`.
