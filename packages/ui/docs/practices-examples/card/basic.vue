@@ -1,193 +1,91 @@
 <script setup>
 import { computed, ref } from 'vue'
-import { projectError, usePracticeData } from '../shared/usePracticeData.js'
-import { usePracticeNavigation } from '../shared/usePracticeNavigation.js'
+import { Message } from '@maple-design/ui-vue'
 
-const data = usePracticeData()
-const {
-  workspace,
-  rows,
-  projects,
-  favorites,
-  activity,
-  savedDraft,
-  latest,
-  query,
-  applied,
-  current,
-  selected,
-  notice,
-  statusOptions,
-  categories,
-  categoryOptions,
-  priorities,
-  filtered,
-  pageRows,
-  done,
-  budget,
-  overdue,
-  active,
-  detailOpen,
-  createOpen,
-  archiveOpen,
-  editingKey,
-  draft,
-  fresh,
-  search,
-  clear,
-  show,
-  finish,
-  finishSelected,
-  startCreate,
-  startEdit,
-  create,
-  requestArchive,
-  confirmArchive,
-  restore,
-  favorite,
-  reset,
-  exportCsv,
-} = data
-const { route, go, href } = usePracticeNavigation()
-const required = [(value) => !!value?.trim() || '此项不能为空']
-const money = (value) => Number(value).toLocaleString('zh-CN', { maximumFractionDigits: 2 })
+const keyword = ref('')
+const filter = ref('all')
+const sheetOpen = ref(false)
+const currentDevice = ref(null)
+
+const devices = ref([
+  { id: 'CHG-01', name: '虹桥站 1 号液冷超充桩', status: '充电中', load: 84, starred: true },
+  { id: 'CHG-02', name: '嘉定站 4 号快充终端', status: '空闲', load: 12, starred: false },
+  { id: 'CHG-03', name: '深圳湾站 V2G 双向桩', status: '高负载', load: 95, starred: true },
+])
+
+const actions = [
+  { name: '下发智能降功率保护' },
+  { name: '远程拉取网关诊断日志' },
+  { name: '软重启通讯模组' },
+]
+
+const filtered = computed(() =>
+  devices.value.filter((d) => {
+    const hitKw = !keyword.value.trim() || d.name.includes(keyword.value.trim()) || d.id.includes(keyword.value.trim())
+    const hitFilter = filter.value === 'all' || (filter.value === 'star' ? d.starred : d.status === filter.value)
+    return hitKw && hitFilter
+  }),
+)
+
+function openActions(item) {
+  currentDevice.value = item
+  sheetOpen.value = true
+}
+function onSelectAction(action) {
+  if (currentDevice.value) {
+    Message.success(`已对 ${currentDevice.value.id} 执行：${action.name}`)
+  }
+}
 </script>
+
 <template>
-  <mp-space class="practice-page" direction="column" block size="lg"
-    ><mp-page-header title="项目协作空间" subtitle="按业务类型发现项目，收藏与编辑在列表同步" :show-back="false"
-      ><template #extra
-        ><mp-space wrap><mp-button status="primary" @click="startCreate">快速新建</mp-button></mp-space></template
-      ></mp-page-header
-    ><mp-space wrap size="sm"
-      ><mp-button @click="go('dashboard')">工作台</mp-button><mp-button @click="go('list')">项目列表</mp-button
-      ><mp-button @click="go('card')">卡片视图</mp-button
-      ><mp-button status="primary" @click="go('form')">创建申请</mp-button></mp-space
-    ><mp-cell>本地演示工作区 · 各页面共享数据，刷新保留本次会话。归档可恢复，重置会还原整个工作区。</mp-cell
-    ><mp-card title="项目筛选"
-      ><mp-form :model="query" layout="vertical" @submit="search"
-        ><mp-grid :cols="{ xs: 1, md: 3 }" :col-gap="16" :row-gap="8"
-          ><mp-grid-item
-            ><mp-form-item label="关键词"
-              ><mp-input
-                v-model="query.keyword"
-                placeholder="项目、编号、负责人或类型"
-                edit-mode="direct"
-                clearable /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="项目状态"
-              ><mp-select
-                v-model="query.status"
-                :options="statusOptions"
-                edit-mode="popup" /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="业务类型"
-              ><mp-select
-                v-model="query.category"
-                :options="categoryOptions"
-                edit-mode="popup" /></mp-form-item></mp-grid-item></mp-grid
-        ><mp-space wrap
-          ><mp-checkbox v-model="query.archived" edit-mode="direct">查看已归档项目</mp-checkbox
-          ><mp-checkbox v-model="query.favorites" edit-mode="direct">仅看收藏</mp-checkbox
-          ><mp-button html-type="submit" status="primary">查询项目</mp-button
-          ><mp-button @click="clear">清空筛选</mp-button></mp-space
-        ></mp-form
-      ></mp-card
-    ><mp-cell>共 {{ filtered.length }} 个项目 · 已收藏 {{ favorites.length }} 个</mp-cell
-    ><mp-grid :cols="{ xs: 1, md: 2, xl: 3 }" :col-gap="16" :row-gap="16"
-      ><mp-grid-item v-for="row in filtered" :key="row.key"
-        ><mp-card :title="row.name" :subtitle="row.key" :description="row.owner + ' · ' + row.category"
-          ><template #title-action
-            ><mp-tag :status="row.status === '已完成' ? 'success' : 'primary'">{{ row.status }}</mp-tag></template
-          ><mp-space direction="column" block
-            ><mp-cell>{{ row.description }}</mp-cell
-            ><mp-progress :percent="row.progress" /><mp-tag
-              >截止 {{ row.dueDate || '待安排' }} · 预算 {{ money(row.budget) }} 元</mp-tag
-            ></mp-space
-          ><template #footer
-            ><mp-space wrap
-              ><mp-button status="primary" @click="go('detail', { project: row.key })">进入项目</mp-button
-              ><mp-button :aria-pressed="favorites.includes(row.key)" @click="favorite(row)">{{
-                favorites.includes(row.key) ? '取消收藏' : '收藏项目'
-              }}</mp-button
-              ><mp-button v-if="!row.archived" @click="startEdit(row)">编辑资料</mp-button
-              ><mp-button v-else @click="restore(row)">恢复项目</mp-button></mp-space
-            ></template
-          ></mp-card
-        ></mp-grid-item
-      ></mp-grid
-    ><mp-empty v-if="!filtered.length" description="暂无匹配项目，调整条件或新建项目" /><mp-cell
-      role="status"
-      aria-live="polite"
-      >{{ notice }}</mp-cell
-    ><mp-dialog
-      v-model:open="createOpen"
-      :title="editingKey ? '编辑项目资料' : '快速创建项目'"
-      :footer="false"
-      :unmount-on-close="true"
-      ><mp-form :model="draft" layout="vertical" @submit="create"
-        ><mp-grid :cols="{ xs: 1, md: 2 }" :col-gap="16" :row-gap="8"
-          ><mp-grid-item
-            ><mp-form-item label="项目名称" field="name" :rules="required" feedback
-              ><mp-input v-model="draft.name" edit-mode="direct" placeholder="项目名称" /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="负责人" field="owner" :rules="required" feedback
-              ><mp-input v-model="draft.owner" edit-mode="direct" placeholder="负责人" /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="业务类型" field="category"
-              ><mp-select
-                v-model="draft.category"
-                :options="categories"
-                edit-mode="popup" /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="优先级" field="priority"
-              ><mp-select
-                v-model="draft.priority"
-                :options="priorities"
-                edit-mode="popup" /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="开始日期" field="startDate"
-              ><mp-date
-                v-model="draft.startDate"
-                value-format="YYYY-MM-DD"
-                edit-mode="popup" /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="截止日期" field="dueDate"
-              ><mp-date
-                v-model="draft.dueDate"
-                value-format="YYYY-MM-DD"
-                edit-mode="popup" /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="项目预算（元）" field="budget"
-              ><mp-input-number
-                v-model="draft.budget"
-                :min="0"
-                :precision="2"
-                edit-mode="direct" /></mp-form-item></mp-grid-item></mp-grid
-        ><mp-form-item label="项目说明" field="description"
-          ><mp-textarea
-            v-model="draft.description"
-            edit-mode="direct"
-            placeholder="项目目标、交付物和验收要求" /></mp-form-item
-        ><mp-space wrap
-          ><mp-button html-type="submit" status="primary">{{ editingKey ? '保存项目' : '创建项目' }}</mp-button
-          ><mp-button @click="createOpen = false">取消</mp-button></mp-space
-        ><mp-cell role="status" aria-live="polite">{{ notice }}</mp-cell></mp-form
-      ></mp-dialog
-    ></mp-space
-  >
+  <mp-space direction="column" block size="md">
+    <mp-card>
+      <mp-page-header title="终端设备状态卡片" :show-back="false">
+        实时负载进度监控与底部动作面板远程控制指令
+      </mp-page-header>
+    </mp-card>
+
+    <mp-search v-model="keyword" placeholder="搜索终端名称或编号" />
+
+    <mp-radio-group
+      v-model="filter"
+      variant="enclosed"
+      size="sm"
+      :options="[
+        { label: '全部', value: 'all' },
+        { label: '重点关注', value: 'star' },
+        { label: '高负载', value: '高负载' },
+      ]"
+    />
+
+    <mp-empty v-if="!filtered.length" description="暂无匹配的终端卡片" />
+
+    <mp-space v-else direction="column" block size="sm">
+      <mp-card v-for="item in filtered" :key="item.id" :title="item.name" :subtitle="item.id">
+        <template #title-action>
+          <mp-tag :color="item.status === '高负载' ? 'red' : item.status === '充电中' ? 'brand' : 'green'" size="sm">
+            {{ item.status }}
+          </mp-tag>
+        </template>
+        <mp-progress :percent="item.load" :status="item.load > 90 ? 'danger' : 'primary'" />
+        <template #footer>
+          <mp-space>
+            <mp-button size="sm" variant="outline" @click="item.starred = !item.starred">
+              {{ item.starred ? '取消关注' : '关注' }}
+            </mp-button>
+            <mp-button size="sm" status="primary" variant="default" @click="openActions(item)">远程指令</mp-button>
+          </mp-space>
+        </template>
+      </mp-card>
+    </mp-space>
+
+    <mp-action-sheet
+      v-model:open="sheetOpen"
+      :title="`远程控制 · ${currentDevice?.id || ''}`"
+      :actions="actions"
+      safe-area
+      @select="onSelectAction"
+    />
+  </mp-space>
 </template>
-<style scoped>
-.practice-page {
-  width: 100%;
-  min-width: 0;
-}
-.practice-page :deep(.mp-grid-item) {
-  min-width: 0;
-}
-.practice-page :deep(.mp-grid) {
-  width: 100%;
-}
-.practice-page :deep(.mp-space__item) {
-  min-width: 0;
-}
-</style>

@@ -1,10 +1,11 @@
-# Team dashboard
+# Operations dashboard
 
-Review project counts, budgets and pending deliveries for one team or category.
+Review regional station metrics, online breakdowns, and shift to-dos on mobile with a top `NoticeBar` and native `PullRefresh`.
 
-## Try the workflow
+## Mobile best practices
 
-Select a category and deliver a pending project. Check the completion rate and recent activity, then open the project details to review the updated record.
+- Cap KPI grids at 2 columns on phones so formatted numbers never wrap or truncate.
+- Wrap the main scroll view in `PullRefresh` and clean up timers on unmount.
 
 ```demo
 ./practices-examples/dashboard/basic.en-US.vue
@@ -12,6 +13,4 @@ Select a category and deliver a pending project. Check the completion rate and r
 
 ## Use the example in your app
 
-Copy the Vue single-file component into a project with Maple installed. It includes the component imports, styles, English text, sample records and interaction logic. The examples share data through this tab’s session storage. To connect the pages in your app, adapt the navigation paths to your routes.
-
-[All mobile business scenarios](/en-US/practices/) · [Install Maple](/en-US/guide/quickstart/)
+Standalone Vue 3 SFC built with `@maple-design/ui-vue`.

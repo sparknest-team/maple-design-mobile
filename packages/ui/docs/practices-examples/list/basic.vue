@@ -1,241 +1,111 @@
 <script setup>
-import { computed, ref } from 'vue'
-import { projectError, usePracticeData } from '../shared/usePracticeData.js'
-import { usePracticeNavigation } from '../shared/usePracticeNavigation.js'
+import { computed, reactive, ref } from 'vue'
+import { Message } from '@maple-design/ui-vue'
 
-const data = usePracticeData()
-const {
-  workspace,
-  rows,
-  projects,
-  favorites,
-  activity,
-  savedDraft,
-  latest,
-  query,
-  applied,
-  current,
-  selected,
-  notice,
-  statusOptions,
-  categories,
-  categoryOptions,
-  priorities,
-  filtered,
-  pageRows,
-  done,
-  budget,
-  overdue,
-  active,
-  detailOpen,
-  createOpen,
-  archiveOpen,
-  editingKey,
-  draft,
-  fresh,
-  search,
-  clear,
-  show,
-  finish,
-  finishSelected,
-  startCreate,
-  startEdit,
-  create,
-  requestArchive,
-  confirmArchive,
-  restore,
-  favorite,
-  reset,
-  exportCsv,
-} = data
-const { route, go, href } = usePracticeNavigation()
-const required = [(value) => !!value?.trim() || '此项不能为空']
-const money = (value) => Number(value).toLocaleString('zh-CN', { maximumFractionDigits: 2 })
-const columns = [
-  { title: '项目 / 编号', slotName: 'project' },
-  { title: '负责人', dataIndex: 'owner' },
-  { title: '进度与状态', slotName: 'state' },
-  { title: '预算', slotName: 'budget' },
-  { title: '截止日期', dataIndex: 'dueDate' },
-  { title: '操作', slotName: 'actions' },
-]
+const keyword = ref('')
+const activeTab = ref('all')
+const createOpen = ref(false)
+const draft = reactive({ name: '', region: '华东', owner: '孟帅' })
+
+const items = ref([
+  { id: 'ST-201', name: '上海虹桥枢纽换电站', region: '华东', owner: '孟帅', status: '运行中' },
+  { id: 'ST-202', name: '苏州工业园超充站', region: '华东', owner: '吴甲明', status: '维护中' },
+  { id: 'ST-203', name: '深圳湾科技园换电站', region: '华南', owner: '陈琳', status: '运行中' },
+  { id: 'ST-204', name: '广州琶洲会展超充站', region: '华南', owner: '孟帅', status: '建设中' },
+])
+
+const filtered = computed(() =>
+  items.value.filter((item) => {
+    const kw = keyword.value.trim()
+    const hitKw = !kw || item.name.includes(kw) || item.id.includes(kw) || item.owner.includes(kw)
+    const hitTab = activeTab.value === 'all' || item.status === activeTab.value
+    return hitKw && hitTab
+  }),
+)
+
+function createStation() {
+  if (!draft.name.trim()) {return Message.warning('请填写场站名称')}
+  items.value.unshift({
+    id: `ST-${201 + items.value.length}`,
+    name: draft.name.trim(),
+    region: draft.region,
+    owner: draft.owner,
+    status: '建设中',
+  })
+  draft.name = ''
+  createOpen.value = false
+  Message.success('已新建场站')
+}
+function archiveItem(id) {
+  items.value = items.value.filter((i) => i.id !== id)
+  Message.info(`已归档 ${id}`)
+}
 </script>
+
 <template>
-  <mp-space class="practice-page" direction="column" block size="lg"
-    ><mp-page-header title="项目管理" subtitle="统一查询、编辑、交付与归档的项目台账" :show-back="false"
-      ><template #extra
-        ><mp-space wrap
-          ><mp-button @click="exportCsv">导出查询结果</mp-button><mp-button @click="reset">重置工作区</mp-button
-          ><mp-button status="primary" @click="startCreate">快速新建</mp-button></mp-space
-        ></template
-      ></mp-page-header
-    ><mp-space wrap size="sm"
-      ><mp-button @click="go('dashboard')">工作台</mp-button><mp-button @click="go('list')">项目列表</mp-button
-      ><mp-button @click="go('card')">卡片视图</mp-button
-      ><mp-button status="primary" @click="go('form')">创建申请</mp-button></mp-space
-    ><mp-cell>本地演示工作区 · 各页面共享数据，刷新保留本次会话。归档可恢复，重置会还原整个工作区。</mp-cell
-    ><mp-grid :cols="{ xs: 2, md: 4 }" :col-gap="16" :row-gap="16"
-      ><mp-grid-item
-        ><mp-card><mp-statistic title="在管项目" :value="projects.length" /></mp-card></mp-grid-item
-      ><mp-grid-item
-        ><mp-card><mp-statistic title="已交付" :value="done" /></mp-card></mp-grid-item
-      ><mp-grid-item
-        ><mp-card><mp-statistic title="逾期待处理" :value="overdue" /></mp-card></mp-grid-item
-      ><mp-grid-item
-        ><mp-card
-          ><mp-statistic
-            title="预算合计（元）"
-            :value="budget"
-            show-group-separator /></mp-card></mp-grid-item></mp-grid
-    ><mp-card title="项目筛选"
-      ><mp-form :model="query" layout="vertical" @submit="search"
-        ><mp-grid :cols="{ xs: 1, md: 3 }" :col-gap="16" :row-gap="8"
-          ><mp-grid-item
-            ><mp-form-item label="关键词"
-              ><mp-input
-                v-model="query.keyword"
-                placeholder="项目、编号、负责人或类型"
-                edit-mode="direct"
-                clearable /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="项目状态"
-              ><mp-select
-                v-model="query.status"
-                :options="statusOptions"
-                edit-mode="popup" /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="业务类型"
-              ><mp-select
-                v-model="query.category"
-                :options="categoryOptions"
-                edit-mode="popup" /></mp-form-item></mp-grid-item></mp-grid
-        ><mp-space wrap
-          ><mp-checkbox v-model="query.archived" edit-mode="direct">查看已归档项目</mp-checkbox
-          ><mp-checkbox v-model="query.favorites" edit-mode="direct">仅看收藏</mp-checkbox
-          ><mp-button html-type="submit" status="primary">查询项目</mp-button
-          ><mp-button @click="clear">清空筛选</mp-button></mp-space
-        ></mp-form
-      ></mp-card
-    ><mp-card title="项目台账"
-      ><template #title-action
-        ><mp-space wrap
-          ><mp-button :disabled="!selected.length || applied.archived" @click="finishSelected"
-            >交付选中（{{ selected.length }}）</mp-button
-          ><mp-button :disabled="!selected.length || applied.archived" @click="requestArchive([...selected])"
-            >归档选中</mp-button
-          ></mp-space
-        ></template
-      ><mp-space direction="column" block
-        ><mp-card
-          v-for="row in pageRows"
-          :key="row.key"
-          :title="row.name"
-          :subtitle="row.key"
-          :description="row.owner + ' · ' + row.category"
-          ><template #title-action
-            ><mp-checkbox
-              :model-value="selected.includes(row.key)"
-              :aria-label="`选择${row.name}`"
-              @update:model-value="
-                (checked) => (selected = checked ? [...selected, row.key] : selected.filter((key) => key !== row.key))
-              " /></template
-          ><mp-space direction="column" block
-            ><mp-space wrap
-              ><mp-tag>{{ row.status }}</mp-tag
-              ><mp-tag>{{ row.priority }}优先级</mp-tag></mp-space
-            ><mp-progress :percent="row.progress" /><mp-cell title="截止日期">{{ row.dueDate || '未设置' }}</mp-cell
-            ><mp-cell title="预算">{{ money(row.budget) }} 元</mp-cell></mp-space
-          ><template #footer
-            ><mp-space wrap
-              ><mp-button size="sm" @click="go('detail', { project: row.key })">详情</mp-button
-              ><mp-button v-if="!row.archived" size="sm" @click="startEdit(row)">编辑</mp-button
-              ><mp-button v-if="!row.archived" size="sm" :disabled="row.status === '已完成'" @click="finish(row)"
-                >交付</mp-button
-              ><mp-button v-if="row.archived" size="sm" @click="restore(row)">恢复</mp-button
-              ><mp-button v-else size="sm" @click="requestArchive([row.key])">归档</mp-button></mp-space
-            ></template
-          ></mp-card
-        ></mp-space
-      ><mp-empty v-if="!filtered.length" description="没有匹配项目，清空筛选可恢复结果" /><template #footer
-        ><mp-pagination v-model="current" :total="filtered.length" :page-size="4" /></template></mp-card
-    ><mp-cell role="status" aria-live="polite">{{ notice }}</mp-cell
-    ><mp-dialog
-      v-model:open="createOpen"
-      :title="editingKey ? '编辑项目资料' : '快速创建项目'"
-      :footer="false"
-      :unmount-on-close="true"
-      ><mp-form :model="draft" layout="vertical" @submit="create"
-        ><mp-grid :cols="{ xs: 1, md: 2 }" :col-gap="16" :row-gap="8"
-          ><mp-grid-item
-            ><mp-form-item label="项目名称" field="name" :rules="required" feedback
-              ><mp-input v-model="draft.name" edit-mode="direct" placeholder="项目名称" /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="负责人" field="owner" :rules="required" feedback
-              ><mp-input v-model="draft.owner" edit-mode="direct" placeholder="负责人" /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="业务类型" field="category"
-              ><mp-select
-                v-model="draft.category"
-                :options="categories"
-                edit-mode="popup" /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="优先级" field="priority"
-              ><mp-select
-                v-model="draft.priority"
-                :options="priorities"
-                edit-mode="popup" /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="开始日期" field="startDate"
-              ><mp-date
-                v-model="draft.startDate"
-                value-format="YYYY-MM-DD"
-                edit-mode="popup" /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="截止日期" field="dueDate"
-              ><mp-date
-                v-model="draft.dueDate"
-                value-format="YYYY-MM-DD"
-                edit-mode="popup" /></mp-form-item></mp-grid-item
-          ><mp-grid-item
-            ><mp-form-item label="项目预算（元）" field="budget"
-              ><mp-input-number
-                v-model="draft.budget"
-                :min="0"
-                :precision="2"
-                edit-mode="direct" /></mp-form-item></mp-grid-item></mp-grid
-        ><mp-form-item label="项目说明" field="description"
-          ><mp-textarea
-            v-model="draft.description"
-            edit-mode="direct"
-            placeholder="项目目标、交付物和验收要求" /></mp-form-item
-        ><mp-space wrap
-          ><mp-button html-type="submit" status="primary">{{ editingKey ? '保存项目' : '创建项目' }}</mp-button
-          ><mp-button @click="createOpen = false">取消</mp-button></mp-space
-        ><mp-cell role="status" aria-live="polite">{{ notice }}</mp-cell></mp-form
-      ></mp-dialog
-    ><mp-dialog v-model:open="archiveOpen" title="确认归档项目" :footer="false"
-      ><mp-space direction="column" block
-        ><mp-cell>将归档所选项目。项目、任务和操作记录会保留，可在“已归档”筛选中恢复。</mp-cell
-        ><mp-space wrap
-          ><mp-button status="warning" @click="confirmArchive">确认归档</mp-button
-          ><mp-button @click="archiveOpen = false">取消归档</mp-button></mp-space
-        ></mp-space
-      ></mp-dialog
-    ></mp-space
-  >
+  <mp-space direction="column" block size="md">
+    <mp-card>
+      <mp-page-header title="场站移动台账列表" :show-back="false">
+        <template #extra>
+          <mp-button size="sm" status="primary" variant="default" @click="createOpen = true">新建场站</mp-button>
+        </template>
+        支持关键词检索、状态标签切换与左滑卡片快捷归档
+      </mp-page-header>
+    </mp-card>
+
+    <mp-search v-model="keyword" placeholder="搜索站名、编号或负责人" />
+
+    <mp-tabs v-model="activeTab" tab-list-aria-label="场站状态">
+      <mp-tab-pane name="all" title="全部" />
+      <mp-tab-pane name="运行中" title="运行中" />
+      <mp-tab-pane name="维护中" title="维护中" />
+      <mp-tab-pane name="建设中" title="建设中" />
+    </mp-tabs>
+
+    <mp-empty v-if="!filtered.length" description="没有匹配的场站记录" />
+
+    <mp-space v-else direction="column" block size="sm">
+      <mp-swipe-cell v-for="item in filtered" :key="item.id" :name="item.id">
+        <mp-card :title="item.name" :subtitle="`${item.id} · ${item.region} · 负责人 ${item.owner}`">
+          <template #title-action>
+            <mp-tag :color="item.status === '运行中' ? 'green' : item.status === '维护中' ? 'orange' : 'blue'" size="sm">
+              {{ item.status }}
+            </mp-tag>
+          </template>
+        </mp-card>
+        <template #right>
+          <mp-button status="danger" style="height: 100%; border-radius: 0" @click="archiveItem(item.id)">
+            归档
+          </mp-button>
+        </template>
+      </mp-swipe-cell>
+    </mp-space>
+
+    <mp-popup v-model:open="createOpen" placement="bottom">
+      <mp-card title="快速新建场站">
+        <mp-form :model="draft" layout="horizontal" label-col-flex="4.8rem" item-divider>
+          <mp-form-item label="场站名称" required>
+            <mp-input v-model="draft.name" variant="standard" placeholder="请输入场站名称" />
+          </mp-form-item>
+          <mp-form-item label="所属片区">
+            <mp-radio-group
+              v-model="draft.region"
+              variant="enclosed"
+              size="sm"
+              :options="[
+                { label: '华东', value: '华东' },
+                { label: '华南', value: '华南' },
+              ]"
+            />
+          </mp-form-item>
+        </mp-form>
+        <template #footer>
+          <mp-space direction="column" block size="xs">
+            <mp-button status="primary" variant="default" block @click="createStation">保存场站</mp-button>
+            <mp-button variant="outline" block @click="createOpen = false">取消</mp-button>
+          </mp-space>
+        </template>
+      </mp-card>
+    </mp-popup>
+  </mp-space>
 </template>
-<style scoped>
-.practice-page {
-  width: 100%;
-  min-width: 0;
-}
-.practice-page :deep(.mp-grid-item) {
-  min-width: 0;
-}
-.practice-page :deep(.mp-grid) {
-  width: 100%;
-}
-.practice-page :deep(.mp-space__item) {
-  min-width: 0;
-}
-</style>

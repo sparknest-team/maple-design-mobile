@@ -62,6 +62,11 @@ export default defineConfig({
           'practiceDetail',
           'practiceForm',
           'practiceResult',
+          'practiceAlarm',
+          'practiceApproval',
+          'practiceWarehouse',
+          'practiceStrategy',
+          'practiceSchedule',
           'showcaseComponents',
           'showcaseCrossPlatform',
           'showcaseForms',
@@ -1035,8 +1040,8 @@ export default defineConfig({
       },
       {
         text: {
-          'zh-CN': '团队工作台',
-          'en-US': 'Team workspace',
+          'zh-CN': '工作台看板',
+          'en-US': 'Operations dashboard',
         },
         doc: 'practiceDashboard',
         type: 3,
@@ -1051,8 +1056,8 @@ export default defineConfig({
       },
       {
         text: {
-          'zh-CN': '项目卡片页',
-          'en-US': 'Project cards',
+          'zh-CN': '资源卡片页',
+          'en-US': 'Resource cards',
         },
         doc: 'practiceCard',
         type: 3,
@@ -1079,6 +1084,46 @@ export default defineConfig({
           'en-US': 'Results and recovery',
         },
         doc: 'practiceResult',
+        type: 3,
+      },
+      {
+        text: {
+          'zh-CN': '告警与工单运维',
+          'en-US': 'Alarms and tickets',
+        },
+        doc: 'practiceAlarm',
+        type: 3,
+      },
+      {
+        text: {
+          'zh-CN': '审批与流程流转',
+          'en-US': 'Approvals and workflows',
+        },
+        doc: 'practiceApproval',
+        type: 3,
+      },
+      {
+        text: {
+          'zh-CN': '仓配与资产流转',
+          'en-US': 'Warehouse and asset flow',
+        },
+        doc: 'practiceWarehouse',
+        type: 3,
+      },
+      {
+        text: {
+          'zh-CN': '树形分类与策略配置',
+          'en-US': 'Category tree and policy config',
+        },
+        doc: 'practiceStrategy',
+        type: 3,
+      },
+      {
+        text: {
+          'zh-CN': '巡检计划与排期',
+          'en-US': 'Inspection scheduling',
+        },
+        doc: 'practiceSchedule',
         type: 3,
       },
       {
@@ -1363,6 +1408,11 @@ export default defineConfig({
       'practiceDetail',
       'practiceForm',
       'practiceResult',
+      'practiceAlarm',
+      'practiceApproval',
+      'practiceWarehouse',
+      'practiceStrategy',
+      'practiceSchedule',
       'showcase',
       'showcaseStrengths',
       'showcaseComponents',

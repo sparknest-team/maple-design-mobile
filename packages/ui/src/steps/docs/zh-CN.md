@@ -71,7 +71,7 @@ content-placement 统一的是方位词汇和拼写，不要求所有组件开�
 | `default-value`   | 默认当前步骤（非受控）      | _number_                                        | `1`          |
 | `type`              | 步骤条类型                  | _'default' \| 'arrow' \| 'dot' \| 'navigation'_ | `default`    |
 | `orientation`       | 步骤流程的横纵轴向，默认 horizontal；arrow 和 navigation 类型固定横向 | _'horizontal' \| 'vertical'_                    | `horizontal` |
-| `content-placement` | 正文相对步骤节点的方位，可选 right 或 bottom，默认 right；dot 类型按横纵轴推导，navigation 固定 right | _'right' \| 'bottom'_                           | `right`      |
+| `content-placement` | 正文相对步骤节点的方位，可选 right 或 bottom，移动端横向默认 bottom；纵向固定 right，dot 类型按横纵轴推导，arrow 与 navigation 固定 right | _'right' \| 'bottom'_                           | `bottom`     |
 | `status`            | 当前步骤状态                | _'wait' \| 'process' \| 'finish' \| 'error'_    | `process`    |
 | `size`              | 步骤条尺寸                  | _'sm' \| 'md'_                                  | `md`         |
 | `show-line`         | 是否显示连接线              | _boolean_                                       | `true`       |
@@ -246,13 +246,13 @@ Steps 继承最近的 `dir="ltr"` 或 `dir="rtl"`，支持运行时切换。横�
 | `--mp-steps-size-md-description-font-size` | `var(--mp-font-size-sm)` | `font-size` |
 | `--mp-steps-size-md-icon-font-size` | `16px` | `font-size` |
 | `--mp-steps-size-md-item-icon-margin-left` | `calc((var(--mp-steps-label-vertical-content-width) - var(--mp-steps-size-md)) / 2)` | `inset-inline-start`, `margin-inline-start` |
-| `--mp-steps-size-md-title-font-size` | `var(--mp-font-size-lg)` | `font-size` |
+| `--mp-steps-size-md-title-font-size` | `var(--mp-font-size-md)` | `font-size` |
 | `--mp-steps-size-sm` | `24px` | `height`, `inset-inline-start`, `line-height`, `margin-inline-start`, `padding`, `padding-inline-end`, `top`, `width` |
 | `--mp-steps-size-sm-arrow` | `40px` | `border-bottom`, `border-inline-start`, `border-top`, `height`, `inset-inline-end`, `padding-inline-start` |
 | `--mp-steps-size-sm-description-font-size` | `var(--mp-font-size-sm)` | `font-size` |
 | `--mp-steps-size-sm-icon-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |
 | `--mp-steps-size-sm-item-icon-margin-left` | `calc((var(--mp-steps-label-vertical-content-width) - var(--mp-steps-size-sm)) / 2)` | `inset-inline-start`, `margin-inline-start` |
-| `--mp-steps-size-sm-title-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |
+| `--mp-steps-size-sm-title-font-size` | `var(--mp-font-size-sm)` | `font-size` |
 | `--mp-steps-transition-duration-1` | `0.1s` | `transition` |
 | `--mp-steps-transition-timing-function-linear` | `cubic-bezier(0, 0, 1, 1)` | `transition` |
 | `--mp-steps-vertical-item-min-height` | `90px` | `min-height` |

@@ -1,10 +1,10 @@
-# Project details
+# Business detail
 
-Keep project information, delivery tasks and follow-up notes together while someone works on one record.
+Organize mobile record attributes vertically with `Section` + `Cell`, separate checklists and audit logs with `Tabs`, and anchor the primary CTA inside `SafeArea`.
 
-## Try the workflow
+## Mobile best practices
 
-Open a project from the list or cards. Edit its owner and cancel to check the original value. Save a second edit, complete a task and add a follow-up note. Review the activity history.
+- Replace multi-column desktop description tables with vertical key-value `Cell` rows so long identifiers stay readable.
 
 ```demo
 ./practices-examples/detail/basic.en-US.vue
@@ -12,6 +12,4 @@ Open a project from the list or cards. Edit its owner and cancel to check the or
 
 ## Use the example in your app
 
-Copy the Vue single-file component into a project with Maple installed. It includes the component imports, styles, English text, sample records and interaction logic. The examples share data through this tab’s session storage. To connect the pages in your app, adapt the navigation paths to your routes.
-
-[All mobile business scenarios](/en-US/practices/) · [Install Maple](/en-US/guide/quickstart/)
+Standalone Vue 3 SFC built with `@maple-design/ui-vue`.

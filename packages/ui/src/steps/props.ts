@@ -25,10 +25,10 @@ export const stepsProps = {
     validator: (value: Orientation) => value === 'horizontal' || value === 'vertical',
   },
   /** 内容相对节点的位置 */
-  /** 正文相对步骤节点的方位，可选 right 或 bottom，默认 right；dot 类型按横纵轴推导，navigation 固定 right */
+  /** 正文相对步骤节点的方位，可选 right 或 bottom，移动端横向默认 bottom；纵向固定 right，dot 类型按横纵轴推导，arrow 与 navigation 固定 right */
   contentPlacement: {
     type: String as PropType<StepsContentPlacement>,
-    default: 'right' as StepsContentPlacement,
+    default: 'bottom' as StepsContentPlacement,
     validator: (value: unknown): value is StepsContentPlacement =>
       STEPS_CONTENT_PLACEMENTS.includes(value as StepsContentPlacement),
   },
