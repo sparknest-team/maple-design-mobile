@@ -71,7 +71,19 @@ test('discover the official draft workflow and return the entry and every import
   const hits = await call('search_practices', { query: '保存草稿' })
   assert.match(hits.content[0].text, /^form — 分步表单页/)
   const all = await call('search_practices', {})
-  for (const id of ['dashboard', 'list', 'card', 'detail', 'form', 'result']) {
+  for (const id of [
+    'dashboard',
+    'list',
+    'card',
+    'detail',
+    'form',
+    'result',
+    'alarm',
+    'approval',
+    'warehouse',
+    'strategy',
+    'schedule',
+  ]) {
     assert.ok(all.content[0].text.includes(id + ' —'))
   }
   const page = await call('get_practice', { practice: 'form' })
@@ -92,7 +104,19 @@ test('English scenario search and detail return the English page and its standal
   assert.match(hits.content[0].text, /^form — Multi-step project form/)
   const all = await call('search_practices', {})
   const docs = new URL('../../packages/ui/docs/', import.meta.url)
-  for (const id of ['dashboard', 'list', 'card', 'detail', 'form', 'result']) {
+  for (const id of [
+    'dashboard',
+    'list',
+    'card',
+    'detail',
+    'form',
+    'result',
+    'alarm',
+    'approval',
+    'warehouse',
+    'strategy',
+    'schedule',
+  ]) {
     assert.ok(all.content[0].text.includes(id + ' —'))
     const { content } = await call('get_practice', { practice: id })
     const path = 'practices-examples/' + id + '/basic.en-US.vue'

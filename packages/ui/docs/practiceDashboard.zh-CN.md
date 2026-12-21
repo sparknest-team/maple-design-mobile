@@ -1,19 +1,26 @@
-# 团队工作台
+# 工作台看板
 
-按类型汇总项目指标、预算、待办与最近动态。
+面向一线场站主管与移动端值班员，通过置顶通知栏、下拉刷新 2×2 指标宫格与待办快捷办结，实现单手掌握当日运行态势。
 
-## 完整业务体验
+## 适用场景
 
-选择业务范围，处理待办中的项目；再进入列表或详情，核对同一个项目的状态。创建、编辑、归档和跟进都会进入最近动态。
+移动办公或外出巡场时快速查看管辖区域在网率、实时负荷与个人待办事项。
+
+## 推荐组件组合
+
+- **态势播报与手势刷新**：`NoticeBar`（置顶重要公告）+ `PullRefresh`（下拉刷新全页指标）
+- **移动指标宫格**：`Grid`（固定 2 列，大字号易读）+ `Card` + `Statistic`
+- **构成与待办处置**：`Section` + `ProgressGroup` + `Cell`
+
+## 移动端交互最佳实践
+
+1. **严禁超过 2 列的指标挤压**：手机端一行最多排布 2 张 `Statistic` 卡片，避免千分位数值折行截断。
+2. **原生下拉刷新替代刷新按钮**：利用 `PullRefresh` 包裹主内容区，符合移动应用肌肉记忆，注意在组件卸载时清理异步定时器。
 
 ```demo
 ./practices-examples/dashboard/basic.vue
 ```
 
-## 移动端业务适配
+## 实现与边界
 
-全部使用 Maple 自有组件。手机列表使用可选择的项目卡片，资料使用 Cell 展示，选择与日期使用 Popup。任务、跟进、收藏、归档和草稿在这些页面间共享，刷新保留当前浏览器会话数据。
-
-业务数据在 `practices-examples/shared/usePracticeData.js` 中；示例使用合成数据，不访问真实业务接口。归档可恢复，重置会还原整个工作区。
-
-参考信息组织：[Ant Design 表单页面](https://ant.design/docs/spec/research-form/) · [Arco Design Pro](https://github.com/arco-design/arco-design-pro) · [TDesign Starter](https://tdesign.tencent.com/starter)。全部界面使用本库组件组合。
+全部界面使用 Maple 自有组件实现，支持下拉刷新动态数据、区域胶囊快切与待办即时办结。

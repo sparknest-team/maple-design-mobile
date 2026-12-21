@@ -1,10 +1,11 @@
-# Project list
+# Query list
 
-Find projects by keyword, category or status and act on a selection from a phone.
+Combine `Search`, status `Tabs`, left-swipe `SwipeCell` actions, and bottom `Popup` sheets instead of squeezing wide desktop tables onto a phone screen.
 
-## Try the workflow
+## Mobile best practices
 
-Apply two filters and edit a matching project. Archive selected projects, turn on the archived filter and search again to restore them. Export CSV to see which records match the current filters.
+- Present each record as a scannable card and place secondary row actions in `SwipeCell`.
+- Move multi-field creation or advanced filters into a bottom `Popup`.
 
 ```demo
 ./practices-examples/list/basic.en-US.vue
@@ -12,6 +13,4 @@ Apply two filters and edit a matching project. Archive selected projects, turn o
 
 ## Use the example in your app
 
-Copy the Vue single-file component into a project with Maple installed. It includes the component imports, styles, English text, sample records and interaction logic. The examples share data through this tab’s session storage. To connect the pages in your app, adapt the navigation paths to your routes.
-
-[All mobile business scenarios](/en-US/practices/) · [Install Maple](/en-US/guide/quickstart/)
+Standalone Vue 3 SFC built with `@maple-design/ui-vue`.

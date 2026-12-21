@@ -1,10 +1,10 @@
-# Project cards
+# Resource cards
 
-Browse projects as cards when the project name, owner and delivery status matter more than a dense table.
+Browse station or charger load cards in a single-column stream and group remote device commands into a bottom `ActionSheet`.
 
-## Try the workflow
+## Mobile best practices
 
-Favorite a project, select Favorites only and run the search. Open the project details, change its owner or complete a task, then return to the cards to check the change.
+- Limit card footers to at most two thumb-friendly buttons; delegate command lists to `ActionSheet` with `safe-area`.
 
 ```demo
 ./practices-examples/card/basic.en-US.vue
@@ -12,6 +12,4 @@ Favorite a project, select Favorites only and run the search. Open the project d
 
 ## Use the example in your app
 
-Copy the Vue single-file component into a project with Maple installed. It includes the component imports, styles, English text, sample records and interaction logic. The examples share data through this tab’s session storage. To connect the pages in your app, adapt the navigation paths to your routes.
-
-[All mobile business scenarios](/en-US/practices/) · [Install Maple](/en-US/guide/quickstart/)
+Standalone Vue 3 SFC built with `@maple-design/ui-vue`.

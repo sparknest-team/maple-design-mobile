@@ -1,10 +1,11 @@
 # Multi-step project form
 
-Split a request into project information, schedule and budget, and final review. Preserve the draft when the user leaves before submission.
+Split mobile requests into short vertical steps with popup selectors, draft recovery, and in-place retry for unstable field networks.
 
-## Try the workflow
+## Mobile best practices
 
-Continue with an empty name to see validation. Enter a name and owner, set a budget and save the draft. Refresh the tab and restore it. At review, simulate a submission failure and retry, then open the new project.
+- Keep each step to 3-4 fields so the next-step button stays visible without excessive scrolling.
+- Preserve drafts in session storage for quick draft recovery and allow immediate retry on network timeouts.
 
 ```demo
 ./practices-examples/form/basic.en-US.vue
@@ -12,6 +13,4 @@ Continue with an empty name to see validation. Enter a name and owner, set a bud
 
 ## Use the example in your app
 
-Copy the Vue single-file component into a project with Maple installed. It includes the component imports, styles, English text, sample records and interaction logic. The examples share data through this tab’s session storage. To connect the pages in your app, adapt the navigation paths to your routes.
-
-[All mobile business scenarios](/en-US/practices/) · [Install Maple](/en-US/guide/quickstart/)
+Standalone Vue 3 SFC built with `@maple-design/ui-vue`.
