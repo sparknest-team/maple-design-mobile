@@ -7,6 +7,14 @@ import ControlSizesEnglish from '../../field-decorator/example/demos/control-siz
 import OrganizedAppearanceLab from './demos/appearance-lab.vue'
 import OrganizedAppearanceLabEnglish from './demos/appearance-lab.en-US.vue'
 import BasicUsageDemo from './demos/basic-usage.vue'
+import MonthDemo from './demos/month.vue'
+import EnMonthDemo from './demos/en-US/month.vue'
+import YearDemo from './demos/year.vue'
+import EnYearDemo from './demos/en-US/year.vue'
+import QuarterDemo from './demos/quarter.vue'
+import EnQuarterDemo from './demos/en-US/quarter.vue'
+import WeekDemo from './demos/week.vue'
+import EnWeekDemo from './demos/en-US/week.vue'
 import CalendarModeDemo from './demos/calendar-mode.vue'
 import CurrentRangeDemo from './demos/current-range.vue'
 import DateTimeDemo from './demos/date-time.vue'
@@ -80,6 +88,41 @@ onThemeChange()
     <BasicUsageDemo v-else />
   </section>
 
+  <section data-demo="date-time">
+    <app-type>{{ english ? 'Date Time' : '日期时间' }}</app-type>
+    <EnDateTimeDemo v-if="english" />
+    <DateTimeDemo v-else />
+  </section>
+
+  <section data-demo="value-formats">
+    <app-type>{{ english ? 'Model and display formats' : '模型格式与显示格式' }}</app-type>
+    <EnContractDemo v-if="english" /><ContractDemo v-else />
+  </section>
+
+  <section data-demo="month">
+    <app-type>{{ english ? 'Month' : '月份' }}</app-type>
+    <EnMonthDemo v-if="english" />
+    <MonthDemo v-else />
+  </section>
+
+  <section data-demo="year">
+    <app-type>{{ english ? 'Year' : '年份' }}</app-type>
+    <EnYearDemo v-if="english" />
+    <YearDemo v-else />
+  </section>
+
+  <section data-demo="quarter">
+    <app-type>{{ english ? 'Quarter' : '季度' }}</app-type>
+    <EnQuarterDemo v-if="english" />
+    <QuarterDemo v-else />
+  </section>
+
+  <section data-demo="week">
+    <app-type>{{ english ? 'Week' : '周' }}</app-type>
+    <EnWeekDemo v-if="english" />
+    <WeekDemo v-else />
+  </section>
+
   <h2 class="mobile-demo-group-heading" data-demo-group="appearance-and-date-presentation">
     <span lang="zh-CN">外观与日期展示</span>
     <span lang="en-US">Appearance and date presentation</span>
@@ -123,21 +166,10 @@ onThemeChange()
     <MultipleDemo v-else />
   </section>
 
-  <section data-demo="date-time">
-    <app-type>{{ english ? 'Date Time' : '日期时间' }}</app-type>
-    <EnDateTimeDemo v-if="english" />
-    <DateTimeDemo v-else />
-  </section>
-
   <h2 class="mobile-demo-group-heading" data-demo-group="value-model-and-text-input">
     <span lang="zh-CN">值模型与输入</span>
     <span lang="en-US">Value model and text input</span>
   </h2>
-
-  <section data-demo="value-formats">
-    <app-type>{{ english ? 'Model and display formats' : '模型格式与显示格式' }}</app-type>
-    <EnContractDemo v-if="english" /><ContractDemo v-else />
-  </section>
 
   <section data-demo="date-fields">
     <app-type>{{ english ? 'Visible wheel fields and model formats' : '滚轮字段与模型格式' }}</app-type>
