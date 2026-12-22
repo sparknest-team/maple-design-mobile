@@ -1,5 +1,11 @@
 # @maple-design/icons-vue
 
+## 1.12.2
+
+### Patch Changes
+
+- [#141](https://github.com/sparknest-team/maple-design-mobile/pull/141) [`d28b900`](https://github.com/sparknest-team/maple-design-mobile/commit/d28b900e28d22ba19203f8cab1ab596c71ce8049) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Align temporal picker presentations, canonical component token CSS variables, touch-emulator core entry, alignment & token documentation, MCP snapshot tooling, and upgrade `@sparknest/*-vue` to `^1.17.3`.
+
 ## 1.12.1
 
 No changes in this release.
