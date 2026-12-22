@@ -1,6 +1,6 @@
 {
   "name": "@maple-design/touch-emulator-vue",
-  "version": "1.12.1",
+  "version": "1.12.2",
   "description": "Desktop mouse-to-touch event emulator for Maple Design Mobile Vue",
   "keywords": [
     "emulator",

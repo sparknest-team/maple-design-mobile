@@ -1,5 +1,13 @@
 # @maple-design/resolver-vue
 
+## 1.12.2
+
+### Patch Changes
+
+- Updated dependencies [[`d28b900`](https://github.com/sparknest-team/maple-design-mobile/commit/d28b900e28d22ba19203f8cab1ab596c71ce8049)]:
+  - @maple-design/icons-vue@1.12.2
+  - @maple-design/shared-vue@1.12.2
+
 ## 1.12.1
 
 ### Patch Changes

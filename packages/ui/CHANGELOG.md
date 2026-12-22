@@ -1,5 +1,17 @@
 # @maple-design/ui-vue
 
+## 1.12.2
+
+### Patch Changes
+
+- [#139](https://github.com/sparknest-team/maple-design-mobile/pull/139) [`6d733d8`](https://github.com/sparknest-team/maple-design-mobile/commit/6d733d8d29319bc4ac535c6da4d017976f91af31) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Align Steps vertical layout and expand 11-scenario mobile practice demos with `@sparknest/*-vue` 1.17.1.
+
+- [#141](https://github.com/sparknest-team/maple-design-mobile/pull/141) [`d28b900`](https://github.com/sparknest-team/maple-design-mobile/commit/d28b900e28d22ba19203f8cab1ab596c71ce8049) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Align temporal picker presentations, canonical component token CSS variables, touch-emulator core entry, alignment & token documentation, MCP snapshot tooling, and upgrade `@sparknest/*-vue` to `^1.17.3`.
+- Updated dependencies [[`d28b900`](https://github.com/sparknest-team/maple-design-mobile/commit/d28b900e28d22ba19203f8cab1ab596c71ce8049)]:
+  - @maple-design/icons-vue@1.12.2
+  - @maple-design/use-vue@1.12.2
+  - @maple-design/shared-vue@1.12.2
+
 ## 1.12.1
 
 ### Patch Changes
