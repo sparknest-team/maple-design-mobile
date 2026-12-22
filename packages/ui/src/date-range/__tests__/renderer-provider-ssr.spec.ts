@@ -14,7 +14,6 @@ test.each([
       render: () =>
         h(component as any, {
           ...extra,
-          presentation: 'calendar',
           modelValue: ['2026-11-12', '2026-11-16'],
           pickerValue: ['2026-11-01', '2026-11-01'],
         }),

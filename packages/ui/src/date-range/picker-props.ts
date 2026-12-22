@@ -8,8 +8,6 @@ import { props as presentationProps } from './presentation-props'
 
 export type { DateRangeCalendarOptions } from './calendar-options'
 
-export type { DateRangePickerPresentation } from './presentation-props'
-
 export const props = {
   // Explicit public view capabilities; renderer glue must not become API by spreading.
   ...pickProps(presentationProps, [
@@ -20,7 +18,6 @@ export const props = {
     'pickerProps',
     'elevation',
   ]),
-  presentation: { ...presentationProps.presentation, default: 'calendarPicker' as const },
   ...datePanelProps,
   ...dateNowProps,
   ...dateRangeValueProps,
@@ -43,7 +40,7 @@ export type DateRangePickerOptions = Omit<
   | 'defaultValue'
   | 'disabled'
   | 'readonly'
-  | 'presentation'
+  | 'interactiveMode'
   | 'rangeGrouping'
   | 'dateFields'
   | 'timeFields'

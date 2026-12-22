@@ -4,10 +4,13 @@ import { expect, test } from 'vitest'
 import { provideRangeDisabledParts } from '../../_components/picker-field/mobile-range-field-context'
 import { useDemoControls } from '../../../test-utils/demo-controls'
 import CalendarContent from '../../date/presentation/CalendarContent.vue'
+import DatePanelContent from '../../date/presentation/DatePanelContent.vue'
 import DateRangePicker from '../DateRangePicker.vue'
 import Demo from '../example/demos/endpoint-lock.vue'
 
 useDemoControls()
+
+const septDay = (wrapper, day) => wrapper.get(`button[aria-label="2026-09-${String(day).padStart(2, '0')}"]`)
 
 test('double locks allow external synchronization but keep interaction disabled until unlocking', async () => {
   const wrapper = mount(Demo, { global: { components: { MpDateRangePicker: DateRangePicker } } })
@@ -19,17 +22,12 @@ test('double locks allow external synchronization but keep interaction disabled 
     await flushPromises()
     expect(model()).toEqual(['2026-09-18', '2026-09-22'])
     expect(button('确认').element.disabled).toBe(true)
-    expect(button('16').element.disabled).toBe(true)
-    expect(
-      wrapper
-        .findAll('.mp-date-range-picker__summary-date')
-        .map((item) => item.text())
-        .join(' ~ '),
-    ).toBe('2026-09-18 ~ 2026-09-22')
+    expect(septDay(wrapper, 16).element.disabled).toBe(true)
+    expect(wrapper.getComponent(DatePanelContent).props('value').join(' ~ ')).toBe('2026-09-18 ~ 2026-09-22')
     await wrapper.findAll('input')[0].setValue(false)
     expect(model()).toEqual(['2026-09-18', '2026-09-22'])
     expect(wrapper.get('[role=status]').text()).toBe('选择次数：0；确认次数：0')
-    await button('16').trigger('click')
+    await septDay(wrapper, 16).trigger('click')
     await flushPromises()
     expect(model()).toEqual(['2026-09-18', '2026-09-22'])
     await button('确认').trigger('click')
@@ -44,11 +42,8 @@ test('double locks allow external synchronization but keep interaction disabled 
 test('external model replacement discards a pending draft and updates the locked baseline', async () => {
   const wrapper = mount(Demo, { global: { components: { MpDateRangePicker: DateRangePicker } } })
   const model = () => JSON.parse(wrapper.get('output').text())
-  const choose = async (text) => {
-    await wrapper
-      .findAll('button')
-      .find((button) => button.text() === text)
-      .trigger('click')
+  const choose = async (day) => {
+    await septDay(wrapper, day).trigger('click')
     await flushPromises()
   }
   try {
@@ -61,12 +56,7 @@ test('external model replacement discards a pending draft and updates the locked
     await flushPromises()
     expect(model()).toEqual(['2026-09-18', '2026-09-22'])
     expect(wrapper.get('[role=status]').text()).toBe('选择次数：1；确认次数：0')
-    expect(
-      wrapper
-        .findAll('.mp-date-range-picker__summary-date')
-        .map((item) => item.text())
-        .join(' ~ '),
-    ).toBe('2026-09-18 ~ 2026-09-22')
+    expect(wrapper.getComponent(DatePanelContent).props('value').join(' ~ ')).toBe('2026-09-18 ~ 2026-09-22')
     await choose('24')
     expect(model()).toEqual(['2026-09-18', '2026-09-22'])
     await wrapper
@@ -86,10 +76,7 @@ test('locking a changed draft endpoint blocks confirmation until it is unlocked'
   const model = () => JSON.parse(wrapper.get('output').text())
   const confirm = () => wrapper.findAll('button').find((button) => button.text() === '确认')
   try {
-    await wrapper
-      .findAll('button')
-      .find((button) => button.text() === '20')
-      .trigger('click')
+    await septDay(wrapper, 20).trigger('click')
     await flushPromises()
     await wrapper.findAll('input')[1].setValue(true)
     await wrapper.findAll('input')[0].setValue(false)
@@ -115,7 +102,6 @@ test('calendar renderer keeps the inherited locked endpoint in a reversed draft'
       return () =>
         h(CalendarContent, {
           range: true,
-          presentation: 'calendar',
           pickerValue: '2026-09-01',
           modelValue: ['2026-09-10', '2026-09-15'],
         })
@@ -123,10 +109,7 @@ test('calendar renderer keeps the inherited locked endpoint in a reversed draft'
   })
   const wrapper = mount(Host)
   try {
-    await wrapper
-      .findAll('button')
-      .find((button) => button.text() === '5')
-      .trigger('click')
+    await septDay(wrapper, 5).trigger('click')
     await flushPromises()
     expect(wrapper.getComponent(CalendarContent).emitted('update:modelValue')).toEqual([[['2026-09-10', '2026-09-05']]])
     expect(wrapper.getComponent(CalendarContent).emitted('range-candidate')).toEqual([[['2026-09-10', '2026-09-05']]])
@@ -138,11 +121,8 @@ test('calendar renderer keeps the inherited locked endpoint in a reversed draft'
 test('reversed drafts keep the opposite endpoint locked and allow repair before confirmation', async () => {
   const wrapper = mount(Demo, { global: { components: { MpDateRangePicker: DateRangePicker } } })
   const model = () => JSON.parse(wrapper.get('output').text())
-  const choose = async (text) => {
-    await wrapper
-      .findAll('button')
-      .find((button) => button.text() === text)
-      .trigger('click')
+  const choose = async (day) => {
+    await septDay(wrapper, day).trigger('click')
     await flushPromises()
   }
   const confirm = async () => {
@@ -154,14 +134,11 @@ test('reversed drafts keep the opposite endpoint locked and allow repair before 
   }
   try {
     await choose('5')
-    expect(
-      wrapper
-        .findAll('.mp-date-range-picker__summary-date')
-        .map((item) => item.text())
-        .join(' ~ '),
-    ).toBe('2026-09-10 ~ 2026-09-05')
+    expect(wrapper.getComponent(DatePanelContent).props('value').join(' ~ ')).toBe('2026-09-10 ~ 2026-09-05')
     expect(model()).toEqual(['2026-09-10', '2026-09-15'])
-    expect(wrapper.get('[role=alert]').text()).toContain('结束日期不能早于开始日期')
+    expect(document.body.querySelector('[role="alert"], .mp-message')?.textContent).toContain(
+      '结束日期不能早于开始日期',
+    )
     expect(wrapper.get('[role=status]').text()).toBe('选择次数：1；确认次数：0')
     await confirm()
     expect(model()).toEqual(['2026-09-10', '2026-09-15'])
@@ -179,13 +156,14 @@ test('reversed drafts keep the opposite endpoint locked and allow repair before 
     expect(wrapper.get('[role=status]').text()).toBe('选择次数：4；确认次数：2')
   } finally {
     wrapper.unmount()
+    document.body.innerHTML = ''
   }
 })
 
 test('endpoint-lock Demo preserves locked dates, defers model updates and exposes double-lock disabled cells', async () => {
   const wrapper = mount(Demo, { global: { components: { MpDateRangePicker: DateRangePicker } } })
   const model = () => JSON.parse(wrapper.get('output').text())
-  const date = (text) => wrapper.findAll('button').find((button) => button.text() === text)
+  const date = (day) => septDay(wrapper, day)
   const confirm = () => wrapper.findAll('button').find((button) => button.text() === '确认')
   try {
     await date('20').trigger('click')

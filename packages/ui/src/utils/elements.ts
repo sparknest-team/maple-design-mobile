@@ -13,7 +13,7 @@ import {
   kebabCase,
   toNumber,
 } from '@maple-design/shared-vue'
-import { type StyleVarName, type StyleVars } from '../theme-provider/props'
+import { type StyleVars } from '../theme-provider/props'
 
 // Numeric strings retain integer-only conversion; CSS expressions pass through.
 export function toSizeUnit(value: unknown): string | undefined {
@@ -261,13 +261,13 @@ export function scrollTo(
   })
 }
 
-export function formatStyleVars(styleVars: StyleVars | null) {
-  return Object.entries(styleVars ?? {}).reduce((styles, [key, value]) => {
+export function formatStyleVars(styleVars: StyleVars | null): Record<string, string> {
+  return Object.entries(styleVars ?? {}).reduce<Record<string, string>>((styles, [key, value]) => {
     const cssVar = key.startsWith('--') ? key : `--${kebabCase(key)}`
-    styles[cssVar as StyleVarName] = value
+    styles[cssVar] = value
 
     return styles
-  }, {} as StyleVars)
+  }, {})
 }
 
 export function padStartFlex(style: string | undefined) {

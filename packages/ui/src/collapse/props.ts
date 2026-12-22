@@ -39,6 +39,7 @@ export const collapseProps = {
   },
   offset: Boolean,
   destroyOnHide: Boolean,
+  flush: Boolean,
 }
 
 export const collapseItemProps = {
@@ -63,6 +64,10 @@ export const collapseItemProps = {
     default: true,
   },
   destroyOnHide: Boolean,
+  flush: {
+    type: Boolean,
+    default: undefined,
+  },
 }
 
 export type CollapseProps = import('../_utils/public-props').CompatiblePublicProps<typeof collapseProps>

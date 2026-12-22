@@ -3,7 +3,15 @@
     ref="inputRoot"
     v-bind="splitAttrs.root"
     :data-form-editor-id="formEditorId"
-    :class="classes(n(), [mergedDisabled, n('--disabled')])"
+    :class="
+      classes(
+        n(),
+        [mergedDisabled, n('--disabled')],
+        [readPretty, n('--read-pretty')],
+        [!readPretty && editMode !== 'direct', n(`--${editMode}`)],
+        [readPretty || editMode !== 'direct', 'mp-field-presentation-host'],
+      )
+    "
     @mousedown="handleMousedown"
     @click="handleClick"
   >

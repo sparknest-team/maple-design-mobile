@@ -41,6 +41,14 @@
 ../example/demos/list.vue
 ```
 
+### 地址操作与独立固定按钮
+
+在地址操作上按 Enter 或空格打开详情。勾选键盘选项后仅空格可激活，尾部按钮可独立切换固定状态。
+
+```demo
+../example/demos/address-action.vue
+```
+
 ## API
 
 `clickable` 开启主内容的按钮语义、焦点和 Enter/Space；未设置时跟随 `ripple`，显式 false 不生成主操作语义。图标或内容不足以命名操作时可设置 `action-aria-label`。`extra` 与主操作分开，可放独立控件；子控件点击默认冒泡，独立操作可使用 `.stop`。可操作行的主内容不应再嵌套交互控件。`title-class` 和 `description-class` 仅作用于对应默认节点，插槽自行设置样式。数字 `border-offset` 必须有限，负数和 0 有效；无效数字使用默认边距。
@@ -96,8 +104,8 @@ import { Cell, type CellProps, type CellInstance } from '@maple-design/ui-vue'
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
 | `--mp-cell-border-color` | `var(--mp-color-border-2)` | `border-bottom` |
-| `--mp-cell-border-left` | `12px` | `left` |
-| `--mp-cell-border-right` | `12px` | `right` |
+| `--mp-cell-border-left` | `16px` | `left` |
+| `--mp-cell-border-right` | `16px` | `right` |
 | `--mp-cell-color` | `var(--mp-color-text)` | `color` |
 | `--mp-cell-description-color` | `rgba(0, 0, 0, 0.6)` | `color` |
 | `--mp-cell-description-font-size` | `var(--mp-font-size-sm)` | `font-size` |
@@ -106,7 +114,7 @@ import { Cell, type CellProps, type CellInstance } from '@maple-design/ui-vue'
 | `--mp-cell-font-size` | `var(--mp-font-size-md)` | `font-size` |
 | `--mp-cell-icon-right` | `8px` | `margin-inline-end` |
 | `--mp-cell-min-height` | `40px` | `min-height` |
-| `--mp-cell-padding` | `10px 12px` | `padding` |
+| `--mp-cell-padding` | `10px 16px` | `padding` |
 
 </div>
 

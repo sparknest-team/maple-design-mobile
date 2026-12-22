@@ -1,7 +1,33 @@
-import { computed, inject, provide, ref, type InjectionKey, type Ref } from 'vue'
+import { computed, inject, provide, ref, type ComputedRef, type InjectionKey, type Ref } from 'vue'
+
+export interface RangeWheelNowContext {
+  show: ComputedRef<boolean>
+  disabled: ComputedRef<boolean>
+  select: () => void
+}
 
 // Each field owner provides its own state. Standalone panels get a local fallback.
 const rangeFieldKey: InjectionKey<Ref<number>> = Symbol('range-field-index')
+const rangeActivationKey: InjectionKey<Ref<number>> = Symbol('range-endpoint-activation')
+const rangeWheelNowKey: InjectionKey<RangeWheelNowContext> = Symbol('range-wheel-now')
+
+export function provideRangeWheelNow(context: RangeWheelNowContext) {
+  provide(rangeWheelNowKey, context)
+}
+
+export function useRangeWheelNow() {
+  return inject(rangeWheelNowKey, undefined)
+}
+
+export function provideRangeEndpointActivation() {
+  const revision = ref(0)
+  provide(rangeActivationKey, revision)
+  return revision
+}
+
+export function useRangeEndpointActivation() {
+  return inject(rangeActivationKey, undefined)
+}
 
 export function provideRangeField() {
   const activeIndex = ref(0)

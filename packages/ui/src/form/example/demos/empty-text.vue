@@ -13,10 +13,18 @@ const model = reactive({
 <template>
   <mp-space direction="column">
     <p>初始阅读模式：姓名显示“-”，编号和昵称使用各自覆盖；数量 0 仍显示 0。</p>
-    <mp-space wrap>
-      <mp-button @click="reading = !reading">切换阅读/编辑</mp-button>
-      <mp-button @click="emptyText = '暂无'">使用“暂无”</mp-button>
-      <mp-button @click="emptyText = '-'">使用默认“-”</mp-button>
+    <mp-space wrap align="center">
+      <mp-checkbox v-model="reading">阅读模式</mp-checkbox>
+      <mp-radio-group
+        v-model="emptyText"
+        variant="enclosed"
+        size="sm"
+        aria-label="空值占位文案"
+        :options="[
+          { label: '使用默认“-”', value: '-' },
+          { label: '使用“暂无”', value: '暂无' },
+        ]"
+      />
     </mp-space>
     <mp-form :model="model" layout="vertical" :read-pretty="reading" :empty-text="emptyText">
       <mp-form-item field="name" label="姓名：继承 Form"><mp-input v-model="model.name" /></mp-form-item>

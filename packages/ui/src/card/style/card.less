@@ -84,6 +84,17 @@
     --mp-card-description-padding: var(--mp-card-size-xl-section-padding);
     --mp-card-footer-padding: var(--mp-card-size-xl-section-padding);
   }
+  &--flush {
+    --mp-card-content-padding: 0;
+  }
+  &--flush &__container:has(> .mp-card__content:last-child) {
+    padding-bottom: 0;
+  }
+  &--flush &__content:first-child,
+  &--flush &__divider + &__content,
+  &--flush &__content + &__divider {
+    margin-top: 0;
+  }
   border-radius: var(--mp-card-border-radius);
   box-shadow: var(--mp-card-box-shadow);
   overflow: hidden;

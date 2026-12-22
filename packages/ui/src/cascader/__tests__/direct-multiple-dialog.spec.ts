@@ -71,7 +71,11 @@ test('ArrowDown moves focus from the combobox into the dialog', async () => {
 
 // 4 worker 并发时对话框关闭后的焦点还原可能滞后，默认 5 秒会提前终止用例。
 test('Escape from a dialog checkbox closes and restores input focus', async () => {
-  const wrapper = mount(Cascader, { attachTo: document.body, props })
+  const wrapper = mount(Cascader, {
+    attachTo: document.body,
+    global: { stubs: { transition: false } },
+    props,
+  })
   try {
     await flushPromises()
     const input = wrapper.get('input[role="combobox"]')

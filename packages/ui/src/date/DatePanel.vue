@@ -12,10 +12,26 @@
     "
   >
     <div :class="n('main')">
+      <div v-if="!hostHeader && showModeSwitch" :class="n('header')">
+        <DatePanelModeSwitch
+          :show-quick="quick.enabled.value"
+          :quick-open="quick.open.value"
+          :quick-disabled="blocked"
+          :endpoint-mode="isEndpointMode"
+          :active-endpoint="activeIndex === 1 ? 1 : 0"
+          :locked="endpointLocks"
+          @select-quick="quick.openQuick"
+          @select-custom="quick.closeQuick"
+          @select-endpoint="selectEndpoint"
+        />
+      </div>
+      <div v-if="quick.enabled.value && quick.open.value" :class="n('quick-body')">
+        <DateRangeQuickPanel />
+      </div>
       <DatePanelContent
+        v-else
         v-bind="$attrs"
         :options="options"
-        :order-error="orderError"
         :range="isRange"
         :value="tools.displayValue.value"
         :picker-value="tools.pickerValue.value"
@@ -32,14 +48,10 @@
       <slot v-else name="extra" />
       <DatePanelActions
         v-if="!hostActions"
-        :show-now="showNow"
+        :show-now="footerShowNow"
         :show-confirm="options.disableConfirm === false || quick.open.value || quick.pending.value"
         :now-disabled="nowDisabled"
         :can-confirm="selection.canConfirm.value"
-        :show-quick="footerQuick"
-        :quick-open="quick.open.value"
-        :quick-disabled="blocked"
-        @toggle-quick="quick.toggle"
         @select-now="selectNow"
         @confirm="confirm()"
       >
@@ -49,25 +61,50 @@
   </div>
 </template>
 <script setup lang="ts">
-import { computed, h, inject, nextTick, onBeforeUnmount, onMounted, provide, useSlots, watch, type PropType } from 'vue'
-import { editorAuxiliaryActions } from '../_components/field-presentation/editor-actions'
-import { provideRangePanel } from '../_components/picker-field/range-field-context'
+import {
+  computed,
+  h,
+  inject,
+  nextTick,
+  onBeforeUnmount,
+  onDeactivated,
+  onMounted,
+  provide,
+  useSlots,
+  watch,
+  type PropType,
+} from 'vue'
+import {
+  editorAuxiliaryActions,
+  editorHeaderActions,
+  editorSelectionActions,
+} from '../_components/field-presentation/editor-actions'
+import {
+  provideRangeEndpointActivation,
+  provideRangePanel,
+  provideRangeWheelNow,
+} from '../_components/picker-field/range-field-context'
 import { useFieldValue } from '../_components/picker-field/use-field-value'
+import Message, { type MessageReturn } from '../message'
 import { createNamespace } from '../utils/components'
 import { resolveEmptyValue } from '../utils/empty-value'
+import type { PopupContainer } from '../utils/popup-container'
+import { useId } from '../utils/vue-compat'
 import { currentDateValue, provideDateCurrent } from './date-current'
 import { provideDateLocale, scopeDateOptions } from './date-locale'
 import { isDateEndpointSelectionValid, isDateSelectionValid } from './date-rules'
-import { dateEventPayload, outputDateValue, parseDateValue } from './date-value'
+import { dateEventPayload, dateValueFormat, outputDateValue, parseDateValue } from './date-value'
 import DatePanelActions from './DatePanelActions.vue'
+import DatePanelModeSwitch from './DatePanelModeSwitch.vue'
+import DateRangeQuickPanel from './DateRangeQuickPanel.vue'
 import { normalizeDateRange } from './normalize-date-range'
 import type { DatePanelOptions } from './panel-state'
 import { simultaneousDateLayout } from './presentation/calendar-layout'
 import DatePanelContent from './presentation/DatePanelContent.vue'
 import { useDateLocale } from './presentation/use-date-locale'
 import { usePanelActionsLocale } from './presentation/use-panel-actions-locale'
-import { useRangeRenderer } from './range-renderer'
 import { useRangeQuickSelection } from './range-quick-selection'
+import { useRangeRenderer } from './range-renderer'
 import { useDatePanelTools } from './use-date-panel-tools'
 import { useDateSelection } from './use-date-selection'
 import { dateWheelDraft } from './wheel-draft'
@@ -75,7 +112,11 @@ import { dateWheelDraft } from './wheel-draft'
 defineOptions({ name: createNamespace('date-panel').name, inheritAttrs: false })
 const props = defineProps({
   options: {
-    type: Object as PropType<DatePanelOptions & { presentation?: import('./datetime').DateTimePresentation }>,
+    type: Object as PropType<
+      DatePanelOptions & {
+        popupContainer?: PopupContainer
+      }
+    >,
     required: true,
   },
   range: Boolean,
@@ -97,10 +138,15 @@ const { orderErrorText } = usePanelActionsLocale()
 const options = computed(() => scopeDateOptions(props.options, language.value, props.options.dayStartOfWeek ?? 0))
 provideDateLocale(() => options.value)
 const hostActions = inject(editorAuxiliaryActions, undefined)
+const hostHeader = inject(editorHeaderActions, undefined)
+const hostSelection = inject(editorSelectionActions, undefined)
+const rangeRenderer = useRangeRenderer()
+const quickPopupContainer = computed(() => hostSelection?.popupContainer ?? props.options.popupContainer)
 provide(simultaneousDateLayout, !hostActions)
 const slots = useSlots()
 const forwardedSlots = computed(() => Object.keys(slots).filter((name) => name !== 'actions' && name !== 'extra'))
 const rangeIndex = provideRangePanel()
+const endpointActivation = provideRangeEndpointActivation()
 if (props.endpointEditor) {
   // A new field editor session always starts at the first editable endpoint.
   const locked = options.value.disabled
@@ -155,12 +201,16 @@ const selection = useDateSelection({
     emit('confirm', value, payload.dates, payload.texts)
   },
 })
+const isPeriodPicker = computed(
+  () =>
+    !options.value.showTime &&
+    (options.value.type === 'year' || options.value.type === 'month' || options.value.type === 'quarter'),
+)
 function initializeWheelDraft() {
   if (
     options.value.type === 'week' ||
-    options.value.type === 'quarter' ||
-    options.value.presentation !== 'picker' ||
-    (isRange.value && options.value.rangeGrouping !== 'endpoint') ||
+    (!isPeriodPicker.value && options.value.interactiveMode !== 'picker') ||
+    (!isPeriodPicker.value && isRange.value && options.value.rangeGrouping !== 'endpoint') ||
     options.value.multiple ||
     blocked.value
   ) {
@@ -214,12 +264,37 @@ const tools = useDatePanelTools({
     emit('picker-value-change', value, payload.dates, payload.texts)
   },
 })
+
+const orderMessageId = `mp-date-order-${useId()}`
+let orderMessageHandle: MessageReturn | undefined
+function closeOrderMessage() {
+  orderMessageHandle?.close()
+  orderMessageHandle = undefined
+}
+function notifyOrderMessage(text: string) {
+  if (!text) {
+    closeOrderMessage()
+    return
+  }
+  orderMessageHandle = Message.warning({
+    id: orderMessageId,
+    content: text,
+    resetOnUpdate: true,
+    popupContainer: quickPopupContainer.value,
+  })
+}
+
 function select(value: Date | string | number | (Date | string | number | null | undefined)[] | null | undefined) {
   tools.endPreview()
-  if (reversed(value) && selection.editable(value)) {
+  const isReversed = reversed(value)
+  if (isReversed && selection.editable(value)) {
     quick.pending.value = true
   }
-  return selection.select(value, options.value.disableConfirm !== false && !quick.pending.value)
+  const accepted = selection.select(value, options.value.disableConfirm !== false && !quick.pending.value)
+  if (accepted && isReversed) {
+    notifyOrderMessage(orderErrorText(Boolean(options.value.showTime)))
+  }
+  return accepted
 }
 
 function selectInteraction(value: DatePanelOptions['modelValue'], part?: 'date' | 'time') {
@@ -252,25 +327,88 @@ const quick = useRangeQuickSelection(
     emit('select-shortcut', shortcut)
   },
 )
-const rangeRenderer = useRangeRenderer()
-const footerQuick = computed(() => {
-  const opts = options.value
-  const hasSummary =
-    rangeRenderer && props.range && !opts.range && opts.showTime && opts.type !== 'week' && opts.type !== 'quarter'
-  return quick.enabled.value && !hasSummary
+function closeQuick() {
+  quick.closeQuick()
+}
+
+const rendersRangeContent = computed(() => Boolean(props.range && !options.value.range && rangeRenderer))
+const isEndpointMode = computed(() => rendersRangeContent.value && options.value.rangeGrouping === 'endpoint')
+const showModeSwitch = computed(() => isEndpointMode.value || quick.enabled.value)
+const endpointLocks = computed(() => {
+  const raw = options.value.disabled
+  if (Array.isArray(raw)) {
+    return [Boolean(raw[0]), Boolean(raw[1])]
+  }
+  return [false, false]
 })
-const showNow = computed(() => !options.value.multiple && options.value.showNowButton !== false)
+function navigateToEndpoint(index: 0 | 1) {
+  const opts = options.value
+  if (isPeriodPicker.value || (opts.interactiveMode === 'picker' && opts.type !== 'week')) {
+    return
+  }
+  const current = Array.isArray(selection.draft.value) ? selection.draft.value[index] : undefined
+  const point = parseDateValue(current, opts)
+  if (!point) {
+    return
+  }
+  const targetType = opts.type ?? 'date'
+  const unit =
+    !opts.showTime && (targetType === 'year' || targetType === 'month' || targetType === 'quarter') ? 'year' : 'month'
+  const start = point.startOf(unit)
+  tools.navigate([outputDateValue(start.toDate(), opts), outputDateValue(start.add(1, unit).toDate(), opts)])
+}
+function selectEndpoint(index: 0 | 1) {
+  if (endpointLocks.value[index]) {
+    return
+  }
+  closeQuick()
+  rangeIndex.value = index
+  endpointActivation.value += 1
+  navigateToEndpoint(index)
+}
+
+const showNow = computed(
+  () =>
+    !options.value.multiple &&
+    (!isRange.value || Boolean(options.value.showTime)) &&
+    options.value.showNowButton !== false,
+)
 function nowCandidate(): Date | string | number | (Date | string | number | null | undefined)[] | null | undefined {
   const now = currentDateValue({ ...options.value, format: undefined })
   if (!isRange.value) {
     return now
   }
+  if (!options.value.showTime || now === undefined) {
+    return undefined
+  }
+  const nowPoint = parseDateValue(now, options.value)
+  if (!nowPoint) {
+    return undefined
+  }
   const next = Array.isArray(selection.draft.value) ? [...selection.draft.value] : [undefined, undefined]
-  next[activeIndex.value] = now
+  const existingPoint = parseDateValue(next[activeIndex.value], options.value)
+  if (existingPoint) {
+    const text = `${existingPoint.format('YYYY-MM-DD')} ${nowPoint.format('HH:mm:ss')}`
+    let merged = parseDateValue(text, { ...options.value, valueFormat: 'YYYY-MM-DD HH:mm:ss' })
+    if (!merged) {
+      return undefined
+    }
+    const format = dateValueFormat(options.value)
+    const difference = merged.utcOffset() - existingPoint.utcOffset()
+    if (difference !== 0 && (format === 'Date' || format === 'timestamp')) {
+      const preferred = parseDateValue(merged.valueOf() + difference * 60000, options.value)
+      if (preferred?.format('YYYY-MM-DD HH:mm:ss') === text) {
+        merged = preferred
+      }
+    }
+    next[activeIndex.value] = outputDateValue(merged.toDate(), options.value)
+  } else {
+    next[activeIndex.value] = now
+  }
   return next
 }
 const nowDisabled = computed(() => {
-  if (blocked.value) {
+  if (!showNow.value || blocked.value) {
     return true
   }
   if (!isRange.value) {
@@ -328,17 +466,54 @@ function reversed(value: Date | string | number | (Date | string | number | null
 const orderError = computed(() =>
   reversed(selection.draft.value) ? orderErrorText(Boolean(options.value.showTime)) : '',
 )
+watch(
+  orderError,
+  (text) => {
+    if (text) {
+      notifyOrderMessage(text)
+    } else {
+      closeOrderMessage()
+    }
+  },
+  { immediate: true },
+)
+onDeactivated(closeOrderMessage)
+
+const headerControls = () =>
+  showModeSwitch.value
+    ? h(DatePanelModeSwitch, {
+        showQuick: quick.enabled.value,
+        quickOpen: quick.open.value,
+        quickDisabled: blocked.value,
+        endpointMode: isEndpointMode.value,
+        activeEndpoint: activeIndex.value === 1 ? 1 : 0,
+        locked: endpointLocks.value,
+        onSelectQuick: quick.openQuick,
+        onSelectCustom: quick.closeQuick,
+        onSelectEndpoint: selectEndpoint,
+      })
+    : undefined
+if (hostHeader) {
+  hostHeader.value = headerControls
+}
+
+const inlineWheelNow = computed(() => rendersRangeContent.value && Boolean(options.value.showTime) && !slots.actions)
+const footerShowNow = computed(() => showNow.value && !inlineWheelNow.value)
+provideRangeWheelNow({
+  show: computed(() => inlineWheelNow.value && showNow.value),
+  disabled: nowDisabled,
+  select: () => {
+    selectNow()
+  },
+})
+
 // Render the same action component in the host footer instead of a second panel footer.
 const auxiliary = () =>
   h(
     DatePanelActions,
     {
-      showNow: showNow.value,
+      showNow: footerShowNow.value,
       showConfirm: false,
-      showQuick: footerQuick.value,
-      quickOpen: quick.open.value,
-      quickDisabled: blocked.value,
-      onToggleQuick: quick.toggle,
       nowDisabled: nowDisabled.value,
       canConfirm: selection.canConfirm.value,
       onSelectNow: selectNow,
@@ -349,6 +524,10 @@ if (hostActions) {
   hostActions.value = auxiliary
 }
 onBeforeUnmount(() => {
+  closeOrderMessage()
+  if (hostHeader?.value === headerControls) {
+    hostHeader.value = undefined
+  }
   if (hostActions?.value === auxiliary) {
     hostActions.value = undefined
   }

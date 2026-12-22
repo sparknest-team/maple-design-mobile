@@ -105,15 +105,16 @@
     {
       "name": "interactive-mode",
       "description": "Maple 日历视口模式；不是字段编辑模式",
-      "type": "'page' | 'scroll' | 'line'",
-      "defaultValue": "'page'",
+      "type": "'scroll' | 'page' | 'line' | 'picker'",
+      "defaultValue": "'scroll' as const",
       "kind": "enum",
       "options": [
-        "page",
         "scroll",
-        "line"
+        "page",
+        "line",
+        "picker"
       ],
-      "initial": "page"
+      "initial": "scroll"
     },
     {
       "name": "max",
@@ -148,13 +149,6 @@
       "description": "受控日历视口，不是选中值；范围视口含两个日期",
       "type": "Date | string | number | (Date | string | number | null | undefined)[] | null | undefined",
       "defaultValue": "undefined",
-      "kind": "scenario"
-    },
-    {
-      "name": "presentation",
-      "description": "Maple 独立面板展示方式",
-      "type": "calendar | picker | calendarPicker",
-      "defaultValue": "",
       "kind": "scenario"
     },
     {
@@ -360,19 +354,6 @@
       "description": "源码公开属性 / Public source prop",
       "kind": "json",
       "initial": "\"body\""
-    },
-    {
-      "name": "panel-type",
-      "type": "'calendar' | 'picker' | 'calendarPicker'",
-      "defaultValue": "'calendar' as const",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "enum",
-      "options": [
-        "calendar",
-        "picker",
-        "calendarPicker"
-      ],
-      "initial": "calendar"
     },
     {
       "name": "popup-props",
@@ -596,16 +577,6 @@
       "kind": "prop",
       "demos": [
         "field-panel-tools.vue"
-      ]
-    },
-    {
-      "name": "presentation",
-      "kind": "prop",
-      "demos": [
-        "../picker.vue",
-        "picker-calendar.vue",
-        "picker-date-time.vue",
-        "picker-type.vue"
       ]
     },
     {

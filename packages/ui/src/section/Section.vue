@@ -39,6 +39,7 @@ export default defineComponent({
             n(`--size-${props.size}`),
             [!!props.status, n(`--status-${props.status}`)],
             [!!props.status, n(`--${props.status}`)],
+            [props.flush, n('--flush')],
             [!!form, n('--form')],
           )}
           aria-labelledby={titleId}

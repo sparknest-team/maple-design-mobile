@@ -10,43 +10,46 @@ test('date-range-picker plugin', () => {
   expect(app.component(VarDateRangePicker.name)).toBeTruthy()
 })
 
-test('date-range-picker calendar presentation', async () => {
+test('date-range-picker scroll interactiveMode', async () => {
   const wrapper = mount(VarDateRangePicker, {
     props: {
       rangeGrouping: 'endpoint',
       modelValue: ['2024-01-01', '2024-01-15'],
-      presentation: 'calendar',
+      interactiveMode: 'scroll',
     },
   })
 
   await delay(0)
 
-  expect(wrapper.find('.mp-date-picker').exists()).toBeTruthy()
-  expect(wrapper.find('.mp-date-range-picker__summaries').exists()).toBeTruthy()
+  expect(wrapper.find('.mp-date-range-picker--calendar').exists()).toBeTruthy()
+  expect(wrapper.find('.mp-calendar-viewport').exists()).toBeTruthy()
+  expect(wrapper.find('.mp-date-range-picker__summaries').exists()).toBe(false)
+  expect(wrapper.findAll('.mp-date-panel__endpoint-tab')).toHaveLength(2)
 
   wrapper.unmount()
 })
 
-test('date-range-picker picker presentation', async () => {
+test('date-range-picker picker interactiveMode', async () => {
   const onUpdateModelValue = vi.fn()
   const wrapper = mount(VarDateRangePicker, {
     props: {
       rangeGrouping: 'endpoint',
       modelValue: ['2024-01-01', '2024-12-31'],
-      presentation: 'picker',
+      interactiveMode: 'picker',
       'onUpdate:modelValue': onUpdateModelValue,
     },
   })
 
   await delay(0)
 
-  expect(wrapper.find('.mp-date-range-picker__summaries').exists()).toBeTruthy()
+  expect(wrapper.find('.mp-date-range-picker__summaries').exists()).toBe(false)
+  expect(wrapper.findAll('.mp-date-panel__endpoint-tab')).toHaveLength(2)
   expect(wrapper.find('.mp-picker').exists()).toBeTruthy()
   expect(wrapper.findAll('.mp-date-picker').length).toBe(0)
 
-  const endValue = wrapper.findAll('.mp-date-range-picker__summary-date')[1]
-  await endValue.trigger('click')
-  expect(wrapper.get('.mp-date-range-picker__summaries').find('button').exists()).toBe(true)
+  const endTab = wrapper.findAll('.mp-date-panel__endpoint-tab')[1]
+  await endTab.trigger('click')
+  expect(endTab.attributes('aria-pressed')).toBe('true')
   expect(onUpdateModelValue).not.toHaveBeenCalled()
 
   wrapper.unmount()
@@ -57,7 +60,7 @@ test('date-range-picker picker year type', async () => {
     props: {
       rangeGrouping: 'endpoint',
       modelValue: ['2020', '2024'],
-      presentation: 'picker',
+      interactiveMode: 'picker',
       type: 'year',
     },
   })
@@ -80,13 +83,14 @@ test('date-range-picker show-time calendarPicker', async () => {
       timeFields: ['hour', 'minute'],
       format: 'YYYY-MM-DD HH:mm',
       valueFormat: 'YYYY-MM-DD HH:mm',
-      presentation: 'calendarPicker',
     },
   })
 
   await delay(0)
 
-  await wrapper.get('.mp-date-range-picker__view-toggle').trigger('click')
+  expect(wrapper.find('.mp-calendar-viewport').exists()).toBeTruthy()
+  expect(wrapper.find('.mp-date-range-picker__floating-time').exists()).toBeTruthy()
+  await wrapper.get('.mp-date-panel__time-toggle').trigger('click')
   expect(wrapper.find('.mp-picker').exists()).toBeTruthy()
   expect(wrapper.findAll('.mp-date-range-picker__column-label').length).toBe(2)
   expect(wrapper.find('.mp-time-picker').exists()).toBeFalsy()
@@ -103,23 +107,26 @@ test('date-range-picker show-time picker', async () => {
       timeFields: ['hour', 'minute'],
       format: 'YYYY-MM-DD HH:mm',
       valueFormat: 'YYYY-MM-DD HH:mm',
-      presentation: 'picker',
+      interactiveMode: 'picker',
     },
   })
 
   await delay(0)
 
   expect(wrapper.find('.mp-date-range-picker--with-time').exists()).toBeTruthy()
-  expect(wrapper.find('.mp-date-range-picker__summary-date').exists()).toBeTruthy()
-  expect(wrapper.get('.mp-date-range-picker__view-toggle').text()).toBe('10:29')
+  expect(wrapper.findAll('.mp-date-panel__endpoint-tab')).toHaveLength(2)
+  const views = () => wrapper.findAll('.mp-date-wheel__views button')
+  expect(views()[0].text()).toBe('2025-01-15')
+  expect(views()[1].text()).toBe('10:29:00')
   expect(wrapper.find('.mp-picker').exists()).toBeTruthy()
   expect(wrapper.findAll('.mp-date-range-picker__column-label').length).toBe(3)
-  await wrapper.get('.mp-date-range-picker__view-toggle').trigger('click')
+  await views()[1].trigger('click')
   expect(wrapper.findAll('.mp-date-range-picker__column-label').length).toBe(2)
   expect(wrapper.find('.mp-date-range-picker__summary-times').exists()).toBeFalsy()
   expect(wrapper.text()).toContain('2025-01-15')
-  await wrapper.get('.mp-date-range-picker__view-toggle').trigger('click')
-  expect(wrapper.get('.mp-date-range-picker__view-toggle').text()).toBe('10:29')
+  await views()[0].trigger('click')
+  expect(wrapper.findAll('.mp-date-range-picker__column-label').length).toBe(3)
+  expect(views()[1].text()).toBe('10:29:00')
 
   wrapper.unmount()
 })
@@ -129,14 +136,13 @@ test('range calendar forwards numeric week start and updates it reactively', asy
     props: {
       rangeGrouping: 'endpoint',
       modelValue: ['2024-01-01', '2024-01-15'],
-      presentation: 'calendar',
       dayStartOfWeek: 1,
     },
   })
   await delay(0)
-  expect(wrapper.find('.mp-day-picker__head li').text()).toBe('一')
+  expect(wrapper.find('.mp-calendar-viewport__weekday').text()).toBe('一')
   await wrapper.setProps({ dayStartOfWeek: 6 })
   await delay(0)
-  expect(wrapper.find('.mp-day-picker__head li').text()).toBe('六')
+  expect(wrapper.find('.mp-calendar-viewport__weekday').text()).toBe('六')
   wrapper.unmount()
 })

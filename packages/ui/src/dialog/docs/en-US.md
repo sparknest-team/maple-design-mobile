@@ -173,6 +173,7 @@ Dividers follow Card and are disabled by default. Enable them separately with `t
 | ---------------------------------------------------- | ------------------------------- | --------------------------------------------- | ----------------- |
 | top-divider | Divider between the title and content | `boolean` | `false` |
 | bottom-divider | Divider between the content and footer | `boolean` | `false` |
+| flush | Removes body padding in standard mode while preserving header and footer insets | `boolean` | `false` |
 | dir | Reading direction; inherits the source scope when omitted. Physical left/right placements keep their meaning. | `ReadingDirection` (`ltr` / `rtl`) | — |
 | `open` **(v-model)** | Visible state | `boolean` | `-` |
 | `default-open` | Initial uncontrolled state | `boolean` | `false` |

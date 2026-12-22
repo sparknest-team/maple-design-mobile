@@ -1,11 +1,19 @@
 // Page IDs are also used by the menu and demo tools. Only public URLs use these paths.
 const guides = new Set([
   'ai', 'browserAdaptation', 'cli', 'controlledUncontrolled', 'designResources',
-  'designTokenReference', 'designTokens', 'emptyValues', 'extension', 'importOnDemand',
+  'designTokens', 'emptyValues', 'extension', 'importOnDemand',
   'llms', 'mcp', 'platform', 'quickstart', 'serverSideRendering', 'skills',
   'solutions', 'tools', 'zodValidation',
 ])
-const styleGuides = new Set(['color', 'palette', 'utilities', 'typography', 'atomic-css', 'atomic-usage'])
+const styleGuides = new Set([
+  'color',
+  'palette',
+  'utilities',
+  'typography',
+  'atomic-css',
+  'atomic-usage',
+  'alignment',
+])
 const paths = {
   home: 'guide',
   defaultsCustomization: 'guide/configuration',

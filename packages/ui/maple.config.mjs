@@ -44,7 +44,6 @@ export default defineConfig({
           'serverSideRendering',
           'themes',
           'designTokens',
-          'designTokenReference',
           'palette',
           'color',
           'utilities',
@@ -53,6 +52,7 @@ export default defineConfig({
           'atomic-css',
           'atomic-usage',
           'utilitySpec',
+          'alignment',
           'showcase',
           'showcaseStrengths',
           'showcasePractices',
@@ -182,18 +182,10 @@ export default defineConfig({
       },
       {
         text: {
-          'zh-CN': 'Design Token 与 CSS 变量分层',
+          'zh-CN': 'Design Token 与 CSS 变量',
           'en-US': 'Design Tokens and CSS Variables',
         },
         doc: 'designTokens',
-        type: 3,
-      },
-      {
-        text: {
-          'zh-CN': '组件 CSS 变量参考',
-          'en-US': 'Component CSS Variable Reference',
-        },
-        doc: 'designTokenReference',
         type: 3,
       },
       {
@@ -266,6 +258,14 @@ export default defineConfig({
           'en-US': 'Utility Spec',
         },
         doc: 'utilitySpec',
+        type: 3,
+      },
+      {
+        text: {
+          'zh-CN': '容器与表单对齐',
+          'en-US': 'Container & Form Alignment',
+        },
+        doc: 'alignment',
         type: 3,
       },
       {

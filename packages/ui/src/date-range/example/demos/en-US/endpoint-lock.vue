@@ -20,7 +20,6 @@ const selections = ref(0)
     <mp-date-range-picker
       range-grouping="endpoint"
       v-model="value"
-      presentation="calendar"
       :disable-confirm="false"
       :disabled="[lockStart, lockEnd]"
       @select="selections++"

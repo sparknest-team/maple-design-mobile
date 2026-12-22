@@ -20,7 +20,6 @@ export { dateProps, datePickerProps, DatePicker, Date }
 export type DateInstance = InstanceType<typeof _Date>
 export type DatePickerInstance = InstanceType<typeof DatePicker>
 export type { DateProps, DateType } from './props'
-export type { DatePickerPresentation } from './picker-props'
 
 export const _DateComponent: typeof Date = Date
 export const _DatePickerComponent: typeof DatePicker = DatePicker
@@ -42,7 +41,7 @@ export type { DateShortcut } from './panel-tools-props'
 
 export type { DateWheelOptions } from './wheel-options'
 
-export type { CalendarInteractiveMode } from './calendar-viewport-props'
+export type { DateInteractiveMode } from './calendar-viewport-props'
 
 export type { DatePopupOptions } from './popup-options'
 

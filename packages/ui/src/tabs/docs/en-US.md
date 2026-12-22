@@ -146,6 +146,7 @@ Use ordinary `v-model`. `modelValue` is the selected tab name. `defaultValue` in
 | scroll-buttons | `boolean / auto` | `auto` | Show arrows on overflow; auto hides them on touch devices |
 | activation-mode | `automatic / manual` | `automatic` | Whether arrow keys immediately select |
 | swipeable | `boolean` | `false` | Horizontal swipe between content panels; no looping |
+| flush | `boolean` | `false` | Remove default panel content padding; individual panels can override via `flush` |
 
 ### Tabs Events
 
@@ -168,6 +169,7 @@ Use ordinary `v-model`. `modelValue` is the selected tab name. `defaultValue` in
 | item-vertical | boolean | false | Vertical icon/text layout |
 | lazy-load | boolean | undefined | Inherit Tabs; explicit false overrides it |
 | destroy-on-hide | boolean | undefined | Inherit Tabs; explicit false overrides it |
+| flush | boolean | undefined | Inherit Tabs; explicit boolean overrides panel padding removal |
 
 ### TabNav Props
 
@@ -188,6 +190,7 @@ TabNav/TabItem associate through the same `name`. Names are unique within a grou
 | name **(required)** | string / number | — | Unique business identifier matching modelValue |
 | lazy-load | boolean | undefined | Inherit Tabs; explicit false overrides it |
 | destroy-on-hide | boolean | undefined | Inherit Tabs; explicit false overrides it |
+| flush | boolean | undefined | Inherit Tabs; explicit boolean overrides panel padding removal |
 
 Inactive panels always have hidden. The above props determine whether internal state survives. destroy-on-hide overrides lazy-load; active content remains mounted. TabsNavs/TabsItems have no business props.
 

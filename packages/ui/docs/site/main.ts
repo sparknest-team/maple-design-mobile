@@ -1,5 +1,6 @@
 import { createApp, defineAsyncComponent } from 'vue'
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
+import '@maple-design/touch-emulator-vue'
 import { installScrollHash } from '@sparknest/ui-doc-preview-vue'
 import '@sparknest/ui-doc-preview-vue/style.css'
 import '@maple-foundation'
@@ -14,6 +15,8 @@ Locale.add('en-US', Locale.enUS)
 
 const routes: RouteRecordRaw[] = [
   { path: '/', redirect: '/zh-CN/' },
+  { path: '/zh-CN/guide/design-token-reference/', redirect: '/zh-CN/guide/design-tokens/' },
+  { path: '/en-US/guide/design-token-reference/', redirect: '/en-US/guide/design-tokens/' },
 ]
 
 for (const page of pages) {
@@ -64,9 +67,6 @@ function syncMobileRoute(rawPath: unknown) {
 
 if (isMobilePreviewFrame) {
   document.documentElement.classList.add('maple-mobile-preview')
-  if (!('ontouchstart' in window)) {
-    void import('@maple-design/touch-emulator-vue')
-  }
   window.addEventListener('message', (event: MessageEvent) => {
     if (event.source !== window.parent || event.origin !== location.origin) {
       return

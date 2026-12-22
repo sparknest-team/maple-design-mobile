@@ -18,7 +18,6 @@ test('time-range-picker paired wheels without summaries', async () => {
     props: {
       format: 'HH:mm',
       modelValue: ['09:00', '18:00'],
-      presentation: 'picker',
       'onUpdate:modelValue': onUpdateModelValue,
       onChange,
     },
@@ -58,7 +57,6 @@ test('time-range-picker readonly', async () => {
     props: {
       format: 'HH:mm',
       modelValue: ['09:00', '18:00'],
-      presentation: 'picker',
       readonly: true,
       'onUpdate:modelValue': onUpdateModelValue,
     },

@@ -85,6 +85,9 @@
   &__pane {
     padding-block: var(--mp-tabs-content-padding);
   }
+  &__pane--flush {
+    padding-block: 0;
+  }
   &--swipeable {
     touch-action: pan-y;
   }
@@ -215,6 +218,9 @@
   &--vertical &__content {
     flex: 1;
     padding-inline-start: var(--mp-tabs-content-padding);
+  }
+  &--vertical > &__content:has(> .mp-tabs--content-item-active > .mp-tabs__pane--flush) {
+    padding-inline-start: 0;
   }
   &--vertical&--variant-line &--tab-active::after {
     inset-block: 0;

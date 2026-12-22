@@ -17,11 +17,13 @@ test('generated style variables support optional and custom values in strict dec
     writeFileSync(
       consumer,
       `import type { StyleVars } from '${declaration}'
-      const vars: StyleVars = { '--mp-button-height': '40px', '--custom': undefined }
+      const vars: StyleVars = { '--mp-button-height': '40px', '--mp-sys-option-radius': '12px', '--custom': undefined }
       const value: string | undefined = vars['--mp-button-height']
       // @ts-expect-error style values cannot be numbers
       const invalid: StyleVars = { '--mp-button-height': 4 }
-      void [value, invalid]
+      // @ts-expect-error internal tokens are forbidden in public StyleVars
+      const forbiddenInternal: StyleVars = { '--mp-internal-button-border-width': '1px' }
+      void [value, invalid, forbiddenInternal]
     `,
     )
     using api = new API()

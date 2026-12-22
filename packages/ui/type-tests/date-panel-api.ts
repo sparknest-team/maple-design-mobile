@@ -1,5 +1,6 @@
 import type {
   DateEmits,
+  DateInteractiveMode,
   DatePickerEmits,
   DatePickerOptions,
   DatePickerProps,
@@ -112,9 +113,9 @@ const calendarAppearance: DateRangePickerProps = { datePickerProps: { hint: '设
 const nestedViewport: DateRangePickerProps = { datePickerProps: { pickerValue: '2025-01-01' } }
 // @ts-expect-error Month abbreviation belongs to the range root.
 const nestedAbbreviation: DateRangePickerProps = { datePickerProps: { abbreviation: false } }
-// @ts-expect-error Range owns its presentation.
-const nestedPresentation: DateRangePickerProps = { datePickerProps: { presentation: 'picker' } }
-void [calendarAppearance, nestedViewport, nestedAbbreviation, nestedPresentation]
+// @ts-expect-error Range owns its interactiveMode.
+const nestedInteractiveMode: DateRangePickerProps = { datePickerProps: { interactiveMode: 'picker' } }
+void [calendarAppearance, nestedViewport, nestedAbbreviation, nestedInteractiveMode]
 
 const rootAppearance: import('@maple-design/ui-vue').DateRangeCalendarOptions = { hint: '设备' }
 const subpathAppearance: import('@maple-design/ui-vue/date-range').DateRangeCalendarOptions = rootAppearance
@@ -142,33 +143,38 @@ const mobileFieldWheel: DateProps = { pickerProps: { optionCount: 4 } }
 const mobileRangeViews: DateRangeProps = { pickerProps: { optionHeight: 36 }, datePickerProps: { hint: '设备' } }
 void [mobileFieldWheel, mobileRangeViews]
 
-const rootFieldPresentation: DateProps = { panelType: 'calendar' }
-const rootRangePresentation: DateRangeProps = { panelType: 'calendar' }
-const rootPanelPresentation: DatePickerProps = { presentation: 'calendarPicker' }
-const rootRangePanelPresentation: DateRangePickerProps = { presentation: 'picker' }
-// @ts-expect-error Fields use panelType, not the standalone panel's presentation prop.
-const oldFieldPresentation: DateProps = { presentation: 'calendar' }
-// @ts-expect-error Maple does not provide a calendarClock presentation.
-const unsupportedPanelPresentation: DatePickerProps = { presentation: 'calendarClock' }
-// @ts-expect-error Field root owns presentation; nested Options cannot change it.
-const nestedFieldPresentation: DatePickerOptions = { presentation: 'calendar' }
-// @ts-expect-error Range field root owns presentation.
-const nestedRangeFieldPresentation: DateRangePickerOptions = { presentation: 'picker' }
+const interactiveMode: DateInteractiveMode = 'picker'
+const rootFieldInteractiveMode: DateProps = { interactiveMode: 'scroll' }
+const rootRangeInteractiveMode: DateRangeProps = { interactiveMode: 'page' }
+const rootPanelInteractiveMode: DatePickerProps = { interactiveMode: 'line' }
+const rootRangePanelInteractiveMode: DateRangePickerProps = { interactiveMode }
+// @ts-expect-error Removed panelType prop in favor of interactiveMode.
+const oldFieldPanelType: DateProps = { panelType: 'calendar' }
+// @ts-expect-error Removed standalone presentation prop in favor of interactiveMode.
+const oldPanelPresentation: DatePickerProps = { presentation: 'picker' }
+// @ts-expect-error Unsupported interactiveMode value.
+const unsupportedInteractiveMode: DatePickerProps = { interactiveMode: 'calendarClock' }
+// @ts-expect-error Field root owns interactiveMode; nested Options cannot change it.
+const nestedFieldInteractiveMode: DatePickerOptions = { interactiveMode: 'page' }
+// @ts-expect-error Range field root owns interactiveMode.
+const nestedRangeFieldInteractiveMode: DateRangePickerOptions = { interactiveMode: 'picker' }
 // @ts-expect-error Subpath Options have the same boundary.
-const nestedSubpathPresentation: import('@maple-design/ui-vue/date').DatePickerOptions = { presentation: 'calendar' }
-const nestedRangeSubpathPresentation: import('@maple-design/ui-vue/date-range').DateRangePickerOptions = {
-  // @ts-expect-error Range subpath Options cannot own presentation either.
-  presentation: 'calendar',
+const nestedSubpathInteractiveMode: import('@maple-design/ui-vue/date').DatePickerOptions = { interactiveMode: 'page' }
+const nestedRangeSubpathInteractiveMode: import('@maple-design/ui-vue/date-range').DateRangePickerOptions = {
+  // @ts-expect-error Range subpath Options cannot own interactiveMode either.
+  interactiveMode: 'page',
 }
 void [
-  oldFieldPresentation,
-  unsupportedPanelPresentation,
-  rootFieldPresentation,
-  rootRangePresentation,
-  rootPanelPresentation,
-  rootRangePanelPresentation,
-  nestedFieldPresentation,
-  nestedRangeFieldPresentation,
-  nestedSubpathPresentation,
-  nestedRangeSubpathPresentation,
+  interactiveMode,
+  oldFieldPanelType,
+  oldPanelPresentation,
+  unsupportedInteractiveMode,
+  rootFieldInteractiveMode,
+  rootRangeInteractiveMode,
+  rootPanelInteractiveMode,
+  rootRangePanelInteractiveMode,
+  nestedFieldInteractiveMode,
+  nestedRangeFieldInteractiveMode,
+  nestedSubpathInteractiveMode,
+  nestedRangeSubpathInteractiveMode,
 ]

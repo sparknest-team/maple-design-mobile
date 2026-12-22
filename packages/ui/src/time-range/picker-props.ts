@@ -6,8 +6,6 @@ import type { TimeWheelPresentationProps } from '../time/presentation-props'
 import { timeStepProp } from '../time/step-prop'
 import type { TimeValue } from '../time/time-value'
 
-export type TimeRangePickerPresentation = 'picker'
-
 export const props = {
   rangeGrouping: { type: String as PropType<'endpoint' | 'part'>, default: 'part' as const },
   timeFields: timePickerFieldsProp,
@@ -20,10 +18,6 @@ export const props = {
   modelValue: {
     type: Array as PropType<TimeValue[]>,
     default: undefined,
-  },
-  presentation: {
-    type: String as PropType<TimeRangePickerPresentation>,
-    default: 'picker',
   },
   /** 字符串解析、显示及输出格式；默认 HH:mm:ss。 */
   format: String,

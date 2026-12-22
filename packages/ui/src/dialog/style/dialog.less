@@ -1,10 +1,24 @@
 .mp-dialog__popup > .mp-popup__overlay {
   background-color: var(--mp-dialog-overlay-background-color);
+
+  &.mp-fade-enter-active,
+  &.mp-fade-leave-active {
+    transition: opacity var(--mp-dialog-animation-duration) var(--mp-dialog-animation-easing);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mp-dialog {
+  .mp-dialog,
+  .mp-dialog.mp-pop-center-enter-active,
+  .mp-dialog.mp-pop-center-leave-active,
+  .mp-dialog__popup > .mp-popup__overlay.mp-fade-enter-active,
+  .mp-dialog__popup > .mp-popup__overlay.mp-fade-leave-active {
     transition: none !important;
+  }
+
+  .mp-dialog.mp-pop-center-enter-from,
+  .mp-dialog.mp-pop-center-leave-to {
+    transform: none !important;
   }
 }
 
@@ -24,7 +38,23 @@
   border-radius: var(--mp-dialog-border-radius);
   box-shadow: var(--mp-dialog-box-shadow);
   backdrop-filter: var(--mp-dialog-backdrop-filter);
-  transition: background-color var(--mp-dialog-animation-duration) var(--mp-dialog-animation-easing);
+
+  &.mp-pop-center-enter-from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+
+  &.mp-pop-center-leave-to {
+    opacity: 0;
+    transform: none;
+  }
+
+  &.mp-pop-center-enter-active,
+  &.mp-pop-center-leave-active {
+    transition:
+      opacity var(--mp-dialog-animation-duration) var(--mp-dialog-animation-easing),
+      transform var(--mp-dialog-animation-duration) var(--mp-dialog-animation-easing);
+  }
 
   &__popup[mp-dialog-cover] {
     background: transparent;
@@ -126,6 +156,10 @@
     margin-inline-start: var(--mp-dialog-actions-button-gap);
   }
 
+  &--flush:not(&--simple) > &__message {
+    padding: 0;
+  }
+
   &--simple {
     width: var(--mp-dialog-simple-width);
     border-radius: var(--mp-dialog-simple-border-radius);
@@ -151,5 +185,9 @@
     max-height: none;
     margin-top: 0;
     border-radius: 0;
+
+    &.mp-pop-center-enter-from {
+      transform: none;
+    }
   }
 }

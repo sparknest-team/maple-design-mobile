@@ -15,18 +15,23 @@ const week = ref<0 | 1 | 6>(1)
     <p>Limit selectable dates to February 2025; removing limits does not change the existing selection.</p>
     <mp-button @click="limited = !limited">{{ limited ? 'Remove limits' : 'Apply limits' }}</mp-button>
     <p>Switch the first weekday: headers and date columns update together, without changing the selection.</p>
-    <mp-space wrap>
-      <mp-button @click="week = 0">Sunday first</mp-button>
-      <mp-button @click="week = 1">Monday first</mp-button>
-      <mp-button @click="week = 6">Saturday first</mp-button>
-    </mp-space>
+    <mp-radio-group
+      v-model="week"
+      variant="enclosed"
+      size="sm"
+      aria-label="First day of week"
+      :options="[
+        { label: 'Sunday first', value: 0 },
+        { label: 'Monday first', value: 1 },
+        { label: 'Saturday first', value: 6 },
+      ]"
+    />
     <div>
       <p>Range field: input, popup and confirmation ownership.</p>
       <mp-date-range
         v-model="fieldValue"
         :min="limited ? '2025-02-01' : undefined"
         :max="limited ? '2025-02-28' : undefined"
-        panel-type="calendar"
         :day-start-of-week="week"
       />
     </div>
@@ -38,7 +43,6 @@ const week = ref<0 | 1 | 6>(1)
         v-model="panelValue"
         :min="limited ? '2025-02-01' : undefined"
         :max="limited ? '2025-02-28' : undefined"
-        presentation="calendar"
         :day-start-of-week="week"
         :disable-confirm="false"
         :disabled-date="disabledEnd"

@@ -24,17 +24,13 @@ const model = ref({
       />
     </mp-form-item>
     <mp-form :model="model" :edit-mode="editMode">
-      <mp-form-item field="day" label="日期"
-        ><mp-date v-model="model.day" value-format="YYYY-MM-DD" panel-type="calendar"
-      /></mp-form-item>
+      <mp-form-item field="day" label="日期"><mp-date v-model="model.day" value-format="YYYY-MM-DD" /></mp-form-item>
       <mp-form-item field="days" label="日期范围"
-        ><mp-date-range v-model="model.days" value-format="YYYY-MM-DD" panel-type="calendar"
+        ><mp-date-range v-model="model.days" value-format="YYYY-MM-DD"
       /></mp-form-item>
-      <mp-form-item field="datetime" label="日期时间"
-        ><mp-date v-model="model.datetime" show-time panel-type="calendarPicker"
-      /></mp-form-item>
+      <mp-form-item field="datetime" label="日期时间"><mp-date v-model="model.datetime" show-time /></mp-form-item>
       <mp-form-item field="dateTimes" label="日期时间范围"
-        ><mp-date-range v-model="model.dateTimes" show-time panel-type="calendarPicker"
+        ><mp-date-range v-model="model.dateTimes" show-time
       /></mp-form-item>
     </mp-form>
     <ModelOutput aria-label="当前模型">{{ JSON.stringify(model, null, 2) }}</ModelOutput>

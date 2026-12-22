@@ -24,30 +24,31 @@ test.each(['slide', 'fade', 'card'])('%s has the actual track/item timing target
 
 test.each(['picker', 'calendar', 'calendarPicker'])(
   'date-range %s retains real descendant surface consumers',
-  async (presentation) => {
+  async (mode) => {
     const wrapper = mount(DateRangePicker, {
       props: {
         modelValue: ['2025-01-15 10:00', '2025-01-16 11:00'],
-        presentation,
+        interactiveMode: mode === 'picker' ? 'picker' : mode === 'calendar' ? 'page' : 'scroll',
         rangeGrouping: 'endpoint',
-        showTime: presentation === 'calendarPicker',
+        showTime: mode === 'calendarPicker',
       },
     })
     try {
       await nextTick()
       const shell = wrapper.get('.mp-date-range-picker')
-      if (presentation === 'picker') {
+      if (mode === 'picker') {
         expect(shell.find('.mp-picker').exists()).toBe(true)
         expect(shell.find('.mp-picker__mask').exists()).toBe(true)
+      } else if (mode === 'calendar') {
+        expect(shell.find('.mp-calendar-grid__body').exists()).toBe(true)
+        expect(shell.find('.mp-date-picker-header').exists()).toBe(true)
       } else {
-        expect(shell.find('.mp-date-picker__body').exists()).toBe(true)
-        if (presentation === 'calendarPicker') {
-          expect(shell.find('.mp-date-range-picker__quick-time-wheel .mp-picker__mask').exists()).toBe(true)
-          await shell.get('.mp-date-range-picker__view-toggle').trigger('click')
-          await nextTick()
-          expect(shell.find('.mp-date-range-picker__time-wheel .mp-picker__mask').exists()).toBe(true)
-          expect(shell.find('.mp-time-picker').exists()).toBe(false)
-        }
+        expect(shell.find('.mp-calendar-viewport').exists()).toBe(true)
+        expect(shell.find('.mp-date-range-picker__time-wheel .mp-picker__mask').exists()).toBe(true)
+        await shell.get('.mp-date-panel__time-toggle').trigger('click')
+        await nextTick()
+        expect(shell.find('.mp-date-range-picker__floating-time--expanded').exists()).toBe(true)
+        expect(shell.find('.mp-time-picker').exists()).toBe(false)
       }
       expect(wrapper.emitted('update:modelValue')).toBeUndefined()
     } finally {

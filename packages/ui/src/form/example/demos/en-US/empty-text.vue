@@ -15,10 +15,18 @@ const model = reactive({
     <p>
       Initially, reading mode shows “-” for Name, overrides for Code and Nickname, and the valid number 0 for Quantity.
     </p>
-    <mp-space wrap>
-      <mp-button @click="reading = !reading">Toggle reading/editing</mp-button>
-      <mp-button @click="emptyText = 'No data'">Use “No data”</mp-button>
-      <mp-button @click="emptyText = '-'">Use default “-”</mp-button>
+    <mp-space wrap align="center">
+      <mp-checkbox v-model="reading">Reading mode</mp-checkbox>
+      <mp-radio-group
+        v-model="emptyText"
+        variant="enclosed"
+        size="sm"
+        aria-label="Empty value text"
+        :options="[
+          { label: 'Use default “-”', value: '-' },
+          { label: 'Use “No data”', value: 'No data' },
+        ]"
+      />
     </mp-space>
     <mp-form :model="model" layout="vertical" :read-pretty="reading" :empty-text="emptyText">
       <mp-form-item field="name" label="Name: inherits Form"><mp-input v-model="model.name" /></mp-form-item>

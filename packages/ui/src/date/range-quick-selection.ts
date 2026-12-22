@@ -1,9 +1,53 @@
 import { computed, inject, provide, ref, watch, type ComputedRef, type InjectionKey, type Ref } from 'vue'
 import dayjs from 'dayjs'
-import { outputDateValue, parseDateValue } from './date-value'
+import { formatDateValue, outputDateValue, parseDateValue, sameDateSelection } from './date-value'
 import type { DatePanelOptions } from './panel-state'
 import type { DateShortcut } from './panel-tools-props'
 import type { useDateSelection } from './use-date-selection'
+
+function hasSelectionValue(candidate: DatePanelOptions['modelValue']) {
+  if (candidate === undefined || candidate === null || candidate === '') {
+    return false
+  }
+  return Array.isArray(candidate)
+    ? candidate.length > 0 && candidate.every((part) => part !== undefined && part !== null && part !== '')
+    : true
+}
+
+export function formatShortcutSummary(candidate: DatePanelOptions['modelValue'], options: DatePanelOptions): string {
+  if (!hasSelectionValue(candidate)) {
+    return ''
+  }
+  if (Array.isArray(candidate)) {
+    if (options.multiple) {
+      return candidate
+        .map((part) => formatDateValue(part, options))
+        .filter(Boolean)
+        .join(', ')
+    }
+    const start = parseDateValue(candidate[0], options)
+    const end = parseDateValue(candidate[1], options)
+    if (!start || !end) {
+      return ''
+    }
+    if (options.showTime && typeof options.format !== 'function' && (!options.type || options.type === 'date')) {
+      const startDay = start.format('YYYY-MM-DD')
+      const endDay = end.format('YYYY-MM-DD')
+      if (startDay === endDay) {
+        return `${start.format('MM-DD HH:mm')} – ${end.format('HH:mm')}`
+      }
+      const hasClock = start.hour() !== 0 || start.minute() !== 0 || end.hour() !== 0 || end.minute() !== 0
+      if (Math.abs(end.valueOf() - start.valueOf()) <= 48 * 3600 * 1000 && hasClock) {
+        return `${start.format('MM-DD HH:mm')} – ${end.format('MM-DD HH:mm')}`
+      }
+      return `${startDay} – ${endDay}`
+    }
+    const startText = formatDateValue(candidate[0], options)
+    const endText = formatDateValue(candidate[1], options)
+    return startText && endText ? `${startText} – ${endText}` : ''
+  }
+  return formatDateValue(candidate, options)
+}
 
 /** Evaluate relative ranges at selection time, rather than when the panel first opened. */
 export function currentRangeShortcuts(options: DatePanelOptions, now = new Date()): DateShortcut[] {
@@ -30,6 +74,12 @@ export function currentRangeShortcuts(options: DatePanelOptions, now = new Date(
 }
 export const rangeQuickConfirmRequired: InjectionKey<Ref<boolean>> = Symbol('range-quick-confirm-required')
 
+export interface RangeQuickItemDescriptor {
+  disabled: boolean
+  selected: boolean
+  summary: string
+}
+
 export interface RangeQuickSelection {
   pending: Ref<boolean>
   blocked: ComputedRef<boolean>
@@ -38,7 +88,10 @@ export interface RangeQuickSelection {
   items: ComputedRef<DateShortcut[]>
   preview: (item?: DateShortcut) => void
   disabled: (item: DateShortcut) => boolean
+  describe: (item: DateShortcut) => RangeQuickItemDescriptor
   choose: (index: number) => boolean
+  openQuick: () => void
+  closeQuick: () => void
   toggle: () => void
 }
 const quickSelectionKey: InjectionKey<RangeQuickSelection> = Symbol('date-range-quick-selection')
@@ -84,6 +137,16 @@ export function useRangeQuickSelection(
   }
   const valid = (candidate: DatePanelOptions['modelValue']) => validShortcut(candidate) && selection.valid(candidate)
   const disabled = (item: DateShortcut) => Boolean(blocked.value || item.disabled || !valid(value(item)))
+  function describe(item: DateShortcut): RangeQuickItemDescriptor {
+    const candidate = value(item)
+    const draft = selection.draft.value
+    return {
+      disabled: Boolean(blocked.value || item.disabled || !valid(candidate)),
+      selected:
+        hasSelectionValue(candidate) && hasSelectionValue(draft) && sameDateSelection(candidate, draft, options.value),
+      summary: formatShortcutSummary(candidate, options.value),
+    }
+  }
   function choose(index: number) {
     const item = options.value.shortcuts?.length
       ? options.value.shortcuts[index]
@@ -102,9 +165,20 @@ export function useRangeQuickSelection(
       pending.value = previousPending
       return false
     }
-    open.value = false
     onShortcut(item, candidate)
     return true
+  }
+  const openQuick = () => {
+    if (!blocked.value && enabled.value) {
+      endPreview()
+      open.value = true
+    }
+  }
+  const closeQuick = () => {
+    if (open.value) {
+      endPreview()
+      open.value = false
+    }
   }
   const context = {
     pending,
@@ -114,7 +188,10 @@ export function useRangeQuickSelection(
     items,
     preview,
     disabled,
+    describe,
     choose,
+    openQuick,
+    closeQuick,
     toggle: () => {
       if (!blocked.value) {
         endPreview()

@@ -23,20 +23,20 @@ test.each([false, true])('transfers its scroll lock between documents with anoth
   )
   try {
     await nextTick()
-    expect(document.body.style.overflow).toBe('hidden')
-    expect(frameDocument.body.style.overflow).not.toBe('hidden')
+    expect(document.documentElement.style.overflow).toBe('hidden')
+    expect(frameDocument.documentElement.style.overflow).not.toBe('hidden')
     target.value = frameTarget
     await nextTick()
     await new Promise((resolve) => setTimeout(resolve, 0))
     expect(mainTarget.querySelector('.c-card, .mp-card')).toBeNull()
     expect(frameTarget.querySelector('.c-card, .mp-card')).not.toBeNull()
-    expect(document.body.style.overflow).toBe(shared ? 'hidden' : '')
-    expect(frameDocument.body.style.overflow).toBe('hidden')
+    expect(document.documentElement.style.overflow).toBe(shared ? 'hidden' : '')
+    expect(frameDocument.documentElement.style.overflow).toBe('hidden')
     target.value = mainTarget
     await nextTick()
     await new Promise((resolve) => setTimeout(resolve, 0))
-    expect(document.body.style.overflow).toBe('hidden')
-    expect(frameDocument.body.style.overflow).not.toBe('hidden')
+    expect(document.documentElement.style.overflow).toBe('hidden')
+    expect(frameDocument.documentElement.style.overflow).not.toBe('hidden')
   } finally {
     wrapper.unmount()
     releaseOther?.()
@@ -136,7 +136,7 @@ test('handles Escape during the same update that moves the Card to a new documen
             return
           }
           attempted = true
-          lockAtDispatch = frame.contentDocument!.body.style.overflow
+          lockAtDispatch = frame.contentDocument!.documentElement.style.overflow
           targetFrame.querySelector<HTMLInputElement>('[data-moved]')!.dispatchEvent(
             new (frame.contentWindow as Window & typeof globalThis).KeyboardEvent('keydown', {
               key: 'Escape',

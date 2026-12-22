@@ -1,6 +1,9 @@
+import { h } from 'vue'
 import { mount } from '@vue/test-utils'
 import { describe, expect, test } from 'vitest'
 import DateRange from '..'
+import DateInput from '../../date'
+import Form from '../../form'
 
 const initial = ['2026-11-03', '2026-11-05']
 describe('DateRange native reference contract', () => {
@@ -87,6 +90,31 @@ describe('DateRange native reference contract', () => {
       expect(inputs.every((input) => input.attributes('tabindex') === undefined)).toBe(true)
     } finally {
       w.unmount()
+    }
+  })
+  test('popup trigger ignores filled variant, empty single Date popup uses placeholder styling, and omitted size inherits Form size', () => {
+    const popupFilled = mount(DateRange, {
+      props: { editMode: 'popup', variant: 'filled', modelValue: initial },
+    })
+    const emptyDate = mount(DateInput, {
+      props: { editMode: 'popup' },
+    })
+    const formInherited = mount(() =>
+      h(Form, { size: 'lg' }, () => [h(DateInput, { editMode: 'direct' }), h(DateRange, { editMode: 'direct' })]),
+    )
+    try {
+      expect(popupFilled.find('.mp-picker-field--text-reference').exists()).toBe(true)
+      expect(popupFilled.find('.mp-field-decorator--variant-filled').exists()).toBe(false)
+
+      const placeholder = emptyDate.find('.mp-field-presentation__reference-placeholder')
+      expect(placeholder.exists()).toBe(true)
+      expect(placeholder.text()).toBe('选择日期')
+
+      expect(formInherited.findAll('.mp-field-decorator--size-lg')).toHaveLength(2)
+    } finally {
+      popupFilled.unmount()
+      emptyDate.unmount()
+      formInherited.unmount()
     }
   })
 })

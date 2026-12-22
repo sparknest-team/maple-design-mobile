@@ -84,3 +84,19 @@ test('simple dialogs respect explicit divider opt-in', () => {
   expect(owner.find('.mp-dialog__title--divider').exists()).toBe(true)
   expect(owner.find('.mp-dialog__message--bottom-divider').exists()).toBe(true)
 })
+
+test('flush modifier toggles on component and service dialogs', async () => {
+  const owner = fixture()
+  expect(owner.find('.mp-dialog--flush').exists()).toBe(false)
+  await owner.setProps({ flush: true })
+  expect(owner.find('.mp-dialog--flush').exists()).toBe(true)
+
+  const handle = Service.open({ title: 'Flush Service', content: 'Rows', simple: false, flush: true })
+  handles.push(handle)
+  await nextTick()
+  await nextTick()
+  expect(document.querySelector('.mp-dialog--flush')).not.toBeNull()
+  handle.update({ flush: false })
+  await nextTick()
+  expect(document.querySelector('.mp-dialog--flush')).toBeNull()
+})

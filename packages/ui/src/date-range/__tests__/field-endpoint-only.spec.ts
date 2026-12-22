@@ -1,8 +1,9 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { expect, it } from 'vitest'
 import DateRange from '..'
-import CalendarContent from '../../date/presentation/CalendarContent.vue'
+import CalendarGrid from '../../date/presentation/CalendarGrid.vue'
 import CalendarViewport from '../../date/presentation/CalendarViewport.vue'
+import Picker from '../../picker/Picker.vue'
 
 for (const editMode of ['direct', 'popup'] as const) {
   for (const first of [0, 1]) {
@@ -25,12 +26,9 @@ for (const editMode of ['direct', 'popup'] as const) {
           await (triggers[index] ?? triggers[0]).trigger('click')
           await flushPromises()
           if (index === 1) {
-            await owner.findAll('.mp-date-range-picker__summary')[1].trigger('click')
+            await owner.findAll('.mp-date-panel__endpoint-tab')[1].trigger('click')
           }
-          await owner
-            .findAll('.mp-day-picker__body button')
-            .find((button) => button.text() === (index ? '3' : '1'))!
-            .trigger('click')
+          await owner.get(`button[aria-label="2026-10-0${index ? '3' : '1'}"]`).trigger('click')
           await flushPromises()
           const confirm = owner.findAll('button').find((button) => button.text() === '确认')!
           if (index === first) {
@@ -79,32 +77,25 @@ for (const editMode of ['direct', 'popup'] as const) {
           try {
             await owner.findAll('input[role="combobox"], .mp-picker-field__reference-text')[endpoint].trigger('click')
             await flushPromises()
-            expect(owner.find('.mp-date-range-picker__summaries').exists()).toBe(true)
-            expect(owner.findAll('.mp-date-range-picker__summary')[0].attributes('aria-pressed')).toBe('true')
+            expect(owner.find('.mp-date-range-picker__summaries').exists()).toBe(false)
+            const tabs = owner.findAll('.mp-date-panel__endpoint-tab')
+            expect(tabs).toHaveLength(2)
+            expect(tabs[0].attributes('aria-pressed')).toBe('true')
             if (endpoint === 1) {
-              await owner.findAll('.mp-date-range-picker__summary')[1].trigger('click')
+              await tabs[1].trigger('click')
               await flushPromises()
             }
-            const summary = owner.get('.mp-date-range-picker__summary[aria-pressed="true"]')
-            const displayed = [summary.get('.mp-date-range-picker__summary-date').text()]
+            expect(tabs[endpoint].attributes('aria-pressed')).toBe('true')
             if (showTime) {
-              displayed.push(owner.get('.mp-date-range-picker__view-toggle').text())
+              const floatingPicker = owner.get('.mp-date-range-picker__floating-time').getComponent(Picker)
+              expect((floatingPicker.props('modelValue') as string[]).join(':')).toBe(values[endpoint].split(' ')[1])
             }
-            expect(displayed.join(' ')).toBe(values[endpoint])
-            if (interactiveMode === 'page') {
-              const calendar = owner.findComponent(CalendarContent)
-              expect(calendar.props('rangeEndpoint')).toBe(endpoint)
-              expect(calendar.props('highlightRange')).toBe(false)
-              await owner
-                .findAll('.mp-day-picker__body button')
-                .find((button) => button.text() === '2')!
-                .trigger('click')
-            } else {
-              const calendar = owner.findComponent(CalendarViewport)
-              expect(calendar.props('range')).toBe(false)
-              expect(calendar.props('modelValue')).toBe(values[endpoint].slice(0, 10))
-              await owner.get('button[aria-label="2026-10-02"]').trigger('click')
-            }
+            const calendar =
+              interactiveMode === 'page' ? owner.findComponent(CalendarGrid) : owner.findComponent(CalendarViewport)
+            expect(calendar.props('range')).toBe(true)
+            expect(calendar.props('rangeEndpoint')).toBe(endpoint)
+            expect(calendar.props('highlightRange')).toBe(false)
+            await owner.get('button[aria-label="2026-10-02"]').trigger('click')
             await flushPromises()
             expect(owner.emitted('update:modelValue')).toBeUndefined()
             const confirm = owner.findAll('button').find((button) => button.text() === '确认')!
@@ -142,15 +133,13 @@ for (const editMode of ['direct', 'popup'] as const) {
       for (let attempt = 0; attempt < 2; attempt++) {
         await owner.findAll('input[role="combobox"], .mp-picker-field__reference-text')[1].trigger('click')
         await flushPromises()
-        expect(owner.findAll('.mp-date-range-picker__summary-date').map((node) => node.text())).toEqual([
-          '2026-09-12',
-          '2026-11-20',
-        ])
-        expect(owner.get('.mp-date-picker-header__value').text()).toBe('2026 九月')
-        expect(owner.findAll('.mp-date-range-picker__summary')[0].attributes('aria-pressed')).toBe('true')
-        await owner.findAll('.mp-date-range-picker__summary')[1].trigger('click')
+        expect(owner.findAll('.mp-date-panel__endpoint-tab').map((node) => node.text())).toEqual(['开始', '结束'])
+        const viewport = () => owner.getComponent(CalendarViewport)
+        expect((viewport().props('pickerValue') as string[])[0]).toContain('2026-09')
+        expect(owner.findAll('.mp-date-panel__endpoint-tab')[0].attributes('aria-pressed')).toBe('true')
+        await owner.findAll('.mp-date-panel__endpoint-tab')[1].trigger('click')
         await flushPromises()
-        expect(owner.get('.mp-date-picker-header__value').text()).toBe('2026 十一月')
+        expect((viewport().props('pickerValue') as string[])[0]).toContain('2026-11')
         expect(owner.emitted('update:modelValue')).toBeUndefined()
         if (editMode === 'direct') {
           await owner
@@ -190,11 +179,7 @@ for (const interactiveMode of ['page', 'scroll', 'line'] as const) {
       await flushPromises()
       expect(owner.find('.mp-date-range-picker__grouping').exists()).toBe(false)
       for (const day of ['8', '6']) {
-        const button =
-          interactiveMode === 'page'
-            ? owner.findAll('.mp-day-picker__body button').find((button) => button.text() === day)!
-            : owner.get(`button[aria-label="2026-10-0${day}"]`)
-        await button.trigger('click')
+        await owner.get(`button[aria-label="2026-10-0${day}"]`).trigger('click')
         await flushPromises()
         expect(owner.emitted('update:modelValue')).toBeUndefined()
         const confirm = owner.findAll('button').find((button) => button.text() === '确认')!

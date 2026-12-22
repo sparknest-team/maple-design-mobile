@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import type { CalendarInteractiveMode } from '@maple-design/ui-vue'
+import type { DateInteractiveMode } from '@maple-design/ui-vue'
 
 const zone = ref('America/New_York')
-const mode = ref<CalendarInteractiveMode>('page')
+const mode = ref<DateInteractiveMode>('scroll')
 const instant = ref<number>()
 const civil = ref('2026-03-08 01:30:00')
 const presets = [

@@ -7,6 +7,8 @@ import ContentContentComparison from './demos/content-comparison.vue'
 import ContentContentComparisonEnglish from './demos/content-comparison.en-US.vue'
 import ListDemo from './demos/list.vue'
 import ListDemoEnglish from './demos/list.en-US.vue'
+import AddressActionDemo from './demos/address-action.vue'
+import AddressActionDemoEnglish from './demos/address-action.en-US.vue'
 
 onThemeChange()
 </script>
@@ -37,5 +39,10 @@ onThemeChange()
   <section data-demo="list">
     <app-type>{{ english ? 'Use As List Item' : '用作列表项' }}</app-type>
     <component :is="english ? ListDemoEnglish : ListDemo" />
+  </section>
+
+  <section data-demo="address-action">
+    <app-type>{{ english ? 'Address action and a separate pin' : '地址操作与独立固定按钮' }}</app-type>
+    <component :is="english ? AddressActionDemoEnglish : AddressActionDemo" />
   </section>
 </template>

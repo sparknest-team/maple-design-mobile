@@ -116,8 +116,10 @@ const popupProps = computed(() => ({
 }))
 const panelProps = computed(() => ({
   ...dateFieldPanelOptions(props.fieldProps, props.range),
-  // Honor the field's content mode in inline popovers as well as hosted editors.
-  presentation: props.fieldProps.panelType ?? (props.fieldProps.showTime ? 'calendarPicker' : 'calendar'),
+  popupContainer:
+    props.fieldProps.popupContainer !== undefined
+      ? props.fieldProps.popupContainer
+      : props.fieldProps.popupProps?.popupContainer,
   modelValue: props.state.draft.value,
   defaultValue: undefined,
   disableConfirm: props.fieldProps.disableConfirm,

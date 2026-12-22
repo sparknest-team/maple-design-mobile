@@ -103,7 +103,12 @@ const viewportTheme = Themes.toRem(Themes.default.dark, {
 ### Desktop Adaptation
 
 Because component library interaction events are developed using `touch` events, `mouse` events on the desktop side are not supported.
-It is recommended to use `@maple-design/touch-emulator-vue` to set `touch -> mouse` for desktop adaptation.
+It is recommended to use `@maple-design/touch-emulator-vue` to translate primary desktop mouse drags into single-finger `touch` events.
+
+Built-in environment detection and conflict protection:
+- **Skips native mobile & DevTools mobile emulation**: Automatically skips native mobile browsers and browser DevTools mobile touch emulation, and dynamically pauses/resumes when DevTools mobile emulation is toggled without reloading.
+- **Iframe and element exclusion**: Supports `skipIframe` (`true`, a CSS selector such as `'#mobile'`, or a predicate) as well as `data-no-touch-simulate` / `data-touch-emulator="off"` on `<iframe>`, `<html>`, or specific elements.
+- **Deduplication & third-party coexistence**: Shares a global singleton across duplicate imports and yields automatically when another touch emulator (such as `@vant/touch-emulator`) already dispatches synthetic touch events.
 
 ```shell
 # playground-ignore

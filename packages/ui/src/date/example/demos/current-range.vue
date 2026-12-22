@@ -20,7 +20,6 @@ const range = ref(['2025-01-05 09:00', '2025-01-10 18:00'])
       :show-current="showCurrent"
       :show-now-button="showNowButton"
       :disable-confirm="false"
-      presentation="calendar"
     />
     <p>确认后选中：{{ selected }}</p>
     <p>切换顶部摘要修改起止值；结束早于开始时，底部提示并禁用确认。</p>
@@ -31,7 +30,6 @@ const range = ref(['2025-01-05 09:00', '2025-01-10 18:00'])
       format="YYYY-MM-DD HH:mm"
       value-format="YYYY-MM-DD HH:mm"
       :disable-confirm="false"
-      presentation="calendarPicker"
     />
     <p>确认后范围：{{ range }}</p>
   </div>

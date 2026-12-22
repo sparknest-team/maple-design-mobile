@@ -98,6 +98,8 @@ export const tabsProps = {
   },
   /** 内容支持横向触摸滑动切换，默认关闭。 */
   swipeable: Boolean,
+  /** 清除标签面板内容区的内边距，使内部列表、单元格或表格贴边铺满。 */
+  flush: Boolean,
 }
 const navigationProps = () => ({
   /** 业务唯一标识，与 modelValue 对应；不使用 Vue key 作为选中值。 */
@@ -118,6 +120,8 @@ const panelProps = () => ({
   lazyLoad: { type: Boolean, default: undefined },
   /** 覆盖父级隐藏销毁策略。 */
   destroyOnHide: { type: Boolean, default: undefined },
+  /** 覆盖父级面板贴边策略。 */
+  flush: { type: Boolean, default: undefined },
 })
 export const tabNavProps = navigationProps()
 export const tabItemProps = panelProps()

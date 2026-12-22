@@ -2,7 +2,8 @@ import type { PropType } from 'vue'
 import type { CompatiblePublicProps as ExtractPublicPropTypes } from '../_utils/public-props'
 
 export type StyleVarName = `--mp-${string}` | `mp${Capitalize<string>}`
-export type StyleVars = Record<StyleVarName, string>
+type InternalStyleVarName = `--mp-internal-${string}` | `mpInternal${Capitalize<string>}`
+export type StyleVars = Record<StyleVarName, string> & Record<InternalStyleVarName, never>
 
 export type ThemeProviderMode = 'light' | 'dark'
 export type ThemeProviderTheme = ThemeProviderMode | StyleVars

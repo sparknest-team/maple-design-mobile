@@ -111,6 +111,28 @@
       inset-inline-end: 0;
     }
   }
+  &[data-active-endpoint='0'] .mp-picker__picked::before,
+  &[data-active-endpoint='1'] .mp-picker__picked::after {
+    background:
+      radial-gradient(
+        circle at 8px 50%,
+        var(--mp-date-range-picker-value-active-color, var(--mp-sys-color-content-brand)) 2.5px,
+        transparent 3px
+      ),
+      @selection-background;
+  }
+  &:dir(rtl) {
+    &[data-active-endpoint='0'] .mp-picker__picked::before,
+    &[data-active-endpoint='1'] .mp-picker__picked::after {
+      background:
+        radial-gradient(
+          circle at calc(100% - 8px) 50%,
+          var(--mp-date-range-picker-value-active-color, var(--mp-sys-color-content-brand)) 2.5px,
+          transparent 3px
+        ),
+        @selection-background;
+    }
+  }
 }
 .temporal-summary-value() {
   box-sizing: border-box;

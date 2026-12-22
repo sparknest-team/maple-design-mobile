@@ -1,14 +1,13 @@
 import { type PropType } from 'vue'
 import { datePickerFieldsProp, timePickerFieldsProp } from '../_components/picker-field/fields'
 import { calendarViewportProps } from './calendar-viewport-props'
+import type { DateFormatMode } from './date-format'
 import type { DisabledTime } from './time-constraints'
 import type { DateWheelOptions } from './wheel-options'
 
 type DisabledDate = (val: string) => boolean
 
-type DatePickerType = 'year' | 'date' | 'month'
-
-export type DatePickerPresentation = 'calendar' | 'picker' | 'calendarPicker'
+type DatePickerType = DateFormatMode
 
 export type TouchDirection = 'x' | 'y'
 
@@ -68,10 +67,6 @@ export const props = {
   type: {
     type: String as PropType<DatePickerType>,
     default: 'date',
-  },
-  presentation: {
-    type: String as PropType<DatePickerPresentation>,
-    default: 'picker',
   },
   showTime: Boolean,
   hint: String,

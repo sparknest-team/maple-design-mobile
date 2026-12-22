@@ -10,7 +10,7 @@ afterEach(() => wrappers.splice(0).forEach((wrapper) => wrapper.unmount()))
 describe('standalone date calendar layout', () => {
   for (const component of [DatePicker, DateRangePicker]) {
     const range = component === DateRangePicker
-    it(`defaults to a calendar with switchable time (range=${range})`, async () => {
+    it(`defaults to a calendar with collapsible floating time (range=${range})`, async () => {
       const wrapper = mount(component, {
         attachTo: document.body,
         props: {
@@ -21,19 +21,22 @@ describe('standalone date calendar layout', () => {
         },
       })
       wrappers.push(wrapper)
-      const summary = wrapper.find(range ? '.mp-date-range-picker__summaries' : '.mp-date-picker__summary')
+      expect(wrapper.find('.mp-date-range-picker__summaries').exists()).toBe(false)
+      expect(wrapper.find('.mp-date-picker__summary').exists()).toBe(false)
       if (range) {
-        expect(summary.element.parentElement?.firstElementChild).toBe(summary.element)
-      } else {
-        expect(summary.exists()).toBe(false)
+        const header = wrapper.get('.mp-date-panel__header')
+        expect(header.element.parentElement?.firstElementChild).toBe(header.element)
+        expect(header.findAll('.mp-date-panel__endpoint-tab')).toHaveLength(2)
       }
-      expect(wrapper.get('.mp-date-picker__body').isVisible()).toBe(true)
-      expect(wrapper.findComponent(Picker).exists()).toBe(true)
-      await wrapper.get(range ? '.mp-date-range-picker__view-toggle' : '.mp-date-picker__view-toggle').trigger('click')
+      expect(wrapper.get('.mp-calendar-viewport').isVisible()).toBe(true)
       expect(
-        range ? wrapper.find('.mp-date-picker__body').exists() : wrapper.get('.mp-date-picker__body').isVisible(),
-      ).toBe(false)
+        wrapper.get(range ? '.mp-date-range-picker__floating-time' : '.mp-date-picker__floating-time').isVisible(),
+      ).toBe(true)
       const wheel = wrapper.getComponent(Picker)
+      expect(wheel.props('optionCount')).toBe(1)
+      await wrapper.get('.mp-date-panel__time-toggle').trigger('click')
+      expect(wrapper.get('.mp-calendar-viewport').isVisible()).toBe(true)
+      expect(wheel.props('optionCount')).toBe(6)
       expect(wheel.props('columns')).toHaveLength(3)
       wheel.vm.$emit('change', ['10', '30', '00'])
       await wrapper.vm.$nextTick()
@@ -44,10 +47,10 @@ describe('standalone date calendar layout', () => {
     })
     it(`preserves an explicit wheel presentation (range=${range})`, () => {
       const wrapper = mount(component, {
-        props: { ...(range ? { rangeGrouping: 'endpoint' as const } : {}), presentation: 'picker', showTime: true },
+        props: { ...(range ? { rangeGrouping: 'endpoint' as const } : {}), interactiveMode: 'picker', showTime: true },
       })
       wrappers.push(wrapper)
-      expect(wrapper.find('.mp-date-picker__body').exists()).toBe(false)
+      expect(wrapper.find('.mp-calendar-viewport').exists()).toBe(false)
       expect(wrapper.getComponent(Picker).props('columns')).toHaveLength(3)
     })
   }

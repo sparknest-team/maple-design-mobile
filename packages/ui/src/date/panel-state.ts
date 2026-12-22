@@ -5,7 +5,7 @@ import type { DateShortcut } from './panel-tools-props'
 
 export interface DatePanelOptions extends DateRules {
   emptyValue?: EmptyValue<Date | string | number | (Date | string | number | null | undefined)[] | null | undefined>
-  interactiveMode?: import('./calendar-viewport-props').CalendarInteractiveMode
+  interactiveMode?: import('./calendar-viewport-props').DateInteractiveMode
   useVirtualScroll?: boolean
   dayStartOfWeek?: DateWeekStart
   abbreviation?: boolean

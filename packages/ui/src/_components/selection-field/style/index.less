@@ -9,7 +9,7 @@
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: var(--mp-selection-field-gap);
+    gap: var(--mp-internal-selection-field-gap);
     width: 100%;
     min-width: 0;
     position: relative;
@@ -19,7 +19,7 @@
     display: inline-flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: var(--mp-selection-field-gap);
+    gap: var(--mp-internal-selection-field-gap);
     min-width: 0;
     max-width: 100%;
     overflow: hidden;
@@ -29,7 +29,7 @@
     display: block;
     flex: 1;
     width: 0;
-    min-width: var(--mp-selection-field-search-min-width);
+    min-width: var(--mp-internal-selection-field-search-min-width);
     padding: 0;
     border: 0;
     outline: none;
@@ -43,7 +43,7 @@
       color: var(--mp-field-placeholder-text-color, var(--mp-field-blur-color));
     }
     &--with-value {
-      min-width: var(--mp-selection-field-input-min-width);
+      min-width: var(--mp-internal-selection-field-input-min-width);
     }
     &:read-only {
       caret-color: transparent;
@@ -76,9 +76,9 @@
   }
 
   &--nowrap&--multiple &__input--with-value {
-    flex: 0 0 var(--mp-selection-field-search-min-width);
+    flex: 0 0 var(--mp-internal-selection-field-search-min-width);
     &:read-only {
-      flex-basis: var(--mp-selection-field-input-min-width);
+      flex-basis: var(--mp-internal-selection-field-input-min-width);
     }
   }
 
@@ -118,12 +118,12 @@
   &__icon {
     display: inline-flex;
     flex: none;
-    transition: transform var(--mp-selection-field-icon-transition-duration);
+    transition: transform var(--mp-internal-selection-field-icon-transition-duration);
     &--open {
       transform: rotate(180deg);
     }
     &--loading {
-      animation: mp-selection-field-spin var(--mp-selection-field-loading-duration) linear infinite;
+      animation: mp-selection-field-spin var(--mp-internal-selection-field-loading-duration) linear infinite;
     }
   }
 }

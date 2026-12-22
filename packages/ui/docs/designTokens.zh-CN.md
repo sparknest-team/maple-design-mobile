@@ -1,8 +1,8 @@
-# Design Token 与 CSS 变量分层
+# Design Token 与 CSS 变量
 
 Maple 使用四层 CSS 变量（Design Token）体系管理颜色、排版、间距、圆角、动效与层级，并与桌面端组件库 Cedar 保持一致的语义角色（Maple 前缀为 `--mp-`，Cedar 前缀为 `--c-`）。
 
-- 查找每个组件可覆盖的具体变量名、默认值与消费属性，请参阅 [组件 CSS 变量参考](/zh-CN/guide/design-token-reference/)。
+- 查找单个组件可覆盖的具体变量名、默认值／选择器条件与影响的样式属性，请查阅对应组件文档底部的 **`CSS Variables`** 章节（由组件 `style/token.less` 自动同步生成，并附带覆盖示例）。
 - 了解内置品牌主题切换与 `ThemeProvider` 用法，请查阅 [主题定制](/zh-CN/themes/)。
 
 ## 四层模型
@@ -23,8 +23,9 @@ Maple 使用四层 CSS 变量（Design Token）体系管理颜色、排版、间
 ## 覆盖与选用建议
 
 1. **只改单个组件或局部区域**：优先覆盖对应的公开 **Component Token**（如 `--mp-dialog-background-color`、`--mp-button-border-radius`），影响范围最可控。
-2. **切换整套品牌或明暗风格**：使用 `<mp-theme-provider>` 切换内置主题预设（如 `Themes.default`、`Themes.firefly`），或在主题层覆盖 **System Token**。
-3. **避免越层硬编码**：不要在业务中依赖 `--mp-internal-*` 内部变量；修改任何背景表面时，请成对检查文字、图标、边框与交互态的对比度。
+2. **统一改一类共享结构（所有弹层、选项或内部编辑面板）**：覆盖对应的 **System 共享原型变量**（如 `--mp-sys-popup-radius`、`--mp-sys-option-radius`、`--mp-sys-color-accent`）或表单共享变量（`--mp-field-*`），一行即可联动公开组件与内部共享子组件，无需逐个组件重复声明。
+3. **切换整套品牌或明暗风格**：使用 `<mp-theme-provider>` 切换内置主题预设（如 `Themes.default`、`Themes.firefly`），或在主题层组合覆盖 **System Token**。
+4. **严守私有实现边界**：禁止在主题或业务代码中覆盖 `--mp-internal-*` 内部寄存器、父子联动计算量与 JS 测量传参变量（`StyleVars` 类型与主题契约门禁均会拦截）；修改任何背景表面时，请成对检查文字、图标、边框与交互态的对比度。
 
 ```css
 /* 定向定制单个弹窗，不影响其他浮层 */
@@ -32,9 +33,11 @@ Maple 使用四层 CSS 变量（Design Token）体系管理颜色、排版、间
   --mp-dialog-background-color: #fff8ef;
 }
 
-/* 在自定义主题作用域统一调整浮层表面语义色 */
+/* 在自定义主题作用域一行统一所有弹层、下拉与选择器面板的圆角和表面色 */
 .warm-theme {
   --mp-sys-color-surface-raised: #fff8ef;
+  --mp-sys-popup-radius: 16px;
+  --mp-sys-option-radius: 8px;
 }
 ```
 
@@ -66,7 +69,11 @@ Maple 使用四层 CSS 变量（Design Token）体系管理颜色、排版、间
 | `--mp-sys-color-border-subtle` | `var(--mp-color-border-1)` | 弱分隔线与低强调边界。 |
 | `--mp-sys-color-border-default` | `var(--mp-color-border-2)` | 常规控件描边与分割线。 |
 | `--mp-sys-color-border-strong` | `var(--mp-color-border-4)` | 强调或激活状态下的清晰边框。 |
-| `--mp-sys-color-action-primary` | `var(--mp-color-primary)` | 品牌主操作填充、激活选中态与焦点强调。 |
+| `--mp-sys-color-action-primary` | `var(--mp-color-primary)` | 品牌主操作按钮实心填充与主行动表面。 |
+| `--mp-sys-color-accent` | `var(--mp-sys-color-action-primary)` | 跨控件选中态、单选／多选、滑块、焦点环与日期时间面板强调色（如 `Themes.firefly` 主按钮保持黄色，将 `accent` 设为辅助紫色）。 |
+| `--mp-sys-color-content-accent` | `var(--mp-sys-color-accent)` | 普通表面上的交互强调色文字、激活标签与同色描边。 |
+| `--mp-sys-color-content-on-action` | `var(--mp-sys-color-content-on-dark)` | `action-primary` 主操作填充表面上的反差文字与图标。 |
+| `--mp-sys-color-content-on-accent` | `var(--mp-sys-color-content-on-dark)` | `accent` 实心强调表面上的反差文字与图标。 |
 | `--mp-sys-color-status-info` | `var(--mp-color-info)` | 信息态填充与状态强调色。 |
 | `--mp-sys-color-status-success` | `var(--mp-color-success)` | 成功态填充与状态强调色。 |
 | `--mp-sys-color-status-warning` | `var(--mp-color-warning)` | 警告态填充与状态强调色。 |
@@ -85,7 +92,31 @@ Maple 使用四层 CSS 变量（Design Token）体系管理颜色、排版、间
 | 字重 | `--mp-sys-font-weight-regular / medium / semibold`：`400 / 500 / 600` | 常规、中等强调与强强调字重。 |
 | 动效 | `--mp-sys-motion-duration-fast / standard / slow`：`120 / 180 / 240ms`<br>`--mp-sys-motion-easing-standard`：`cubic-bezier(0.4, 0, 0.2, 1)` | 状态切换与表面过渡基准；系统开启 `prefers-reduced-motion: reduce` 时自动抑制非必要过渡与装饰动画。 |
 | 层级 | `--mp-sys-layer-behind / base / raised`：`-1 / 0 / 1`<br>`--mp-sys-layer-popup`：`2000`<br>`--mp-sys-layer-modal`：`2000` | 组件相对层叠顺序与弹出层、模态层堆叠层级。 |
+| 描边与阴影 | `--mp-sys-border-width`：`1px`<br>`--mp-sys-shadow-sm / md / lg`：三档标准阴影<br>`--mp-sys-backdrop-filter-popup`：`none` | 控件与浮层统一描边宽度、浮层阴影阶梯及可选弹层背景滤镜。 |
+| 焦点环 | `--mp-sys-focus-ring-width / offset`：`2px / 2px`<br>`--mp-sys-focus-ring-color`：`color-mix(in srgb, var(--mp-sys-color-accent) 45%, transparent)` | 键盘 `:focus-visible` 焦点环宽度、偏移量与颜色。 |
 | 控件高度 | `--mp-sys-control-height-xs / sm / md / lg / xl`：`44 / 48 / 52 / 56 / 60px`<br>`--mp-sys-control-touch-target`：`44px` | 移动端五档触控友好控件高度及最小点击命中尺寸。 |
+
+### 共享组件原型（Archetype Tokens）
+
+除了基础色板与尺寸阶梯，System 层还提供了一组**跨组件解剖结构原型变量**。无论是公开浮层／选择器，还是组件库内部复用的共享子面板（如多选已选项浮层、字段展开面板、日期时间摘要面板），其视觉外观均默认关联到这组变量。
+
+需要在全局或局部 `ThemeProvider` 中统一调整所有弹层圆角、选项高亮或卡片边框时，直接覆盖以下原型变量即可一次生效，无需给每个组件写一遍：
+
+| 变量名 | 默认映射 | 联动范围与说明 |
+| --- | --- | --- |
+| `--mp-sys-control-radius` | `var(--mp-sys-radius-md)` | 表单输入外壳、选择器触发器与已选项标签控件的基础圆角。 |
+| `--mp-sys-control-border-width` | `var(--mp-sys-border-width)` | 表单控件与触发器的统一描边宽度。 |
+| `--mp-sys-popup-radius` | `var(--mp-sys-radius-md)` | 弹出面板、下拉浮层、已选项展开面板及字段编辑浮层的共享圆角。 |
+| `--mp-sys-popup-border-color` | `var(--mp-sys-color-border-subtle)` | 弹出面板与内部共享编辑浮层的边框颜色。 |
+| `--mp-sys-popup-border-width` | `var(--mp-sys-border-width)` | 弹出面板的描边宽度。 |
+| `--mp-sys-popup-shadow` | `var(--mp-sys-shadow-md)` | 弹出面板与下拉浮层的统一投影。 |
+| `--mp-sys-option-radius` | `var(--mp-sys-radius-sm)` | 下拉选项、多选已选列表项及日期／时间选择格的共享圆角。 |
+| `--mp-sys-option-background-hover` | `var(--mp-sys-color-state-hover)` | 可选项与列表条目的悬停背景色。 |
+| `--mp-sys-option-background-selected` | `var(--mp-sys-color-state-selected)` | 已选项、激活条目与选中摘要的填充背景色。 |
+| `--mp-sys-surface-card-radius` | `var(--mp-sys-radius-md)` | Card、折叠面板等卡片容器的共享圆角。 |
+| `--mp-sys-surface-card-border-color` | `var(--mp-sys-color-border-default)` | 卡片容器的默认描边颜色。 |
+| `--mp-sys-surface-card-border-width` | `var(--mp-sys-border-width)` | 卡片容器的默认描边宽度。 |
+| `--mp-sys-surface-card-shadow` | `none` | 卡片容器的默认阴影。 |
 
 ### 圆角、几何形状（`shape`）与皮肤正交分层
 
@@ -97,7 +128,9 @@ Maple 使用四层 CSS 变量（Design Token）体系管理颜色、排版、间
 | 局部几何语义 | 组件 `shape` 属性（`Button` 支持 `'default' \| 'rounded' \| 'pill' \| 'circle'`；`ButtonGroup`、`Tag`、`Search` 支持 `'default' \| 'rounded' \| 'pill'`） | `'default'` 跟随当前主题圆角变量；显式传入 `'rounded'`、`'pill'` 或 `'circle'` 可双向指定局部几何形态（例如在 `Themes.firefly` 下通过 `shape="rounded"` 局部切回常规圆角矩形）。 |
 | 视觉表面层级 | 组件 `variant` 属性（`default`、`standard`、`outline`、`tonal`、`text` 等） | 仅控制背景填充、描边与文字层次，与外轮廓圆角完全正交，可任意自由组合。 |
 
-## 组件 Token 命名规律
+## 组件 Token 命名与查阅
+
+每个组件的公开可覆盖变量均收录在该组件文档底部的 **`CSS Variables`** 章节（仅收录公开组件变量，不包含 `--mp-internal-*` 及私有 `_components/*` 变量；变量仅在对应的 `size`、`variant`、`status` 与交互状态下生效）。
 
 公开组件 Token 按“组件 → 部位 → 变体／状态／尺寸 → 交互态 → CSS 属性职责”组织：
 

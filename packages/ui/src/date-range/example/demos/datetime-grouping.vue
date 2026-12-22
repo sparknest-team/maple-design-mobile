@@ -7,10 +7,16 @@ const range = ref(['2026-12-02 09:00:00', '2026-12-05 18:00:00'])
 
 <template>
   <mp-space direction="column">
-    <mp-space>
-      <mp-button :aria-pressed="grouping === 'endpoint'" @click="grouping = 'endpoint'">按起止</mp-button>
-      <mp-button :aria-pressed="grouping === 'part'" @click="grouping = 'part'">按日期和时间</mp-button>
-    </mp-space>
+    <mp-radio-group
+      v-model="grouping"
+      variant="enclosed"
+      size="sm"
+      aria-label="起止选择模式"
+      :options="[
+        { label: '按起止', value: 'endpoint' },
+        { label: '按日期和时间', value: 'part' },
+      ]"
+    />
     <mp-date-range v-model="range" show-time :range-grouping="grouping" />
   </mp-space>
 </template>

@@ -7,22 +7,16 @@ const quarters = ref(['2026-01', '2026-07'])
 
 <template>
   <div class="quarter-range-example">
-    <div>
-      <mp-button
-        size="sm"
-        :variant="grouping === 'endpoint' ? 'tonal' : 'text'"
-        :aria-pressed="grouping === 'endpoint'"
-        @click="grouping = 'endpoint'"
-        >By endpoint</mp-button
-      >
-      <mp-button
-        size="sm"
-        :variant="grouping === 'part' ? 'tonal' : 'text'"
-        :aria-pressed="grouping === 'part'"
-        @click="grouping = 'part'"
-        >Shared quarter panel</mp-button
-      >
-    </div>
+    <mp-radio-group
+      v-model="grouping"
+      variant="enclosed"
+      size="sm"
+      aria-label="Quarter selection mode"
+      :options="[
+        { label: 'By endpoint', value: 'endpoint' },
+        { label: 'Paired wheels', value: 'part' },
+      ]"
+    />
     <mp-date-range v-model="quarters" type="quarter" :range-grouping="grouping" />
     <mp-date-range-picker :disable-confirm="false" v-model="quarters" type="quarter" :range-grouping="grouping">
       <template #extra><small>Reports use calendar quarters.</small></template>

@@ -7,7 +7,6 @@ import { datePanelProps } from './panel-props'
 import { props as presentationProps } from './presentation-props'
 
 export type {
-  DatePickerPresentation,
   TouchDirection,
   Month,
   Week,
@@ -33,7 +32,6 @@ export const props = {
     'range',
     'touchable',
   ]),
-  presentation: { ...presentationProps.presentation, default: 'calendarPicker' as const },
   ...datePanelProps,
   ...dateNowProps,
   ...dateSingleValueProps,
@@ -44,7 +42,7 @@ export const props = {
 export type DatePickerProps = import('../_utils/public-props').CompatiblePublicProps<typeof props>
 
 export type DatePickerType = NonNullable<DatePickerProps['type']>
-/** 字段嵌套设置；模型、规则和 presentation 由根拥有。 */
+/** 字段嵌套设置；模型、规则和 interactiveMode 由根拥有。 */
 export type DatePickerOptions = Omit<
   DatePickerProps,
   | keyof typeof dateRuleProps
@@ -54,7 +52,7 @@ export type DatePickerOptions = Omit<
   | 'readonly'
   | 'multiple'
   | 'range'
-  | 'presentation'
+  | 'interactiveMode'
   | 'dateFields'
   | 'timeFields'
 >

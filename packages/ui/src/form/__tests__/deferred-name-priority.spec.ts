@@ -31,7 +31,7 @@ test.each(cases)(
       },
     })
     try {
-      const reference = () => wrapper.get('button.mp-field-presentation__reference')
+      const reference = () => wrapper.get('.mp-field-presentation__reference[role="button"]')
       expect(reference().attributes('aria-label')).toBe('Explicit field name')
       name.value = 'Changed name'
       await nextTick()

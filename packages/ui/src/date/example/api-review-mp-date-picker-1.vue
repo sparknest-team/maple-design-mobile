@@ -72,11 +72,7 @@ const disabledDate = (date) => date.getDate() % 2 === 0
     ></mp-date-picker>
 
     <app-type>{{ t('calendarMode') }}</app-type>
-    <mp-date-picker
-      v-model="dates.calendar"
-      presentation="calendar"
-      v-bind="__apiReview.bindings"
-      v-on="__apiReview.listeners"
+    <mp-date-picker v-model="dates.calendar" v-bind="__apiReview.bindings" v-on="__apiReview.listeners"
       ><template v-if="__apiReview.slotEnabled['year']" #year="__reviewSlot"
         ><DemoReviewSlot
           name="year"
@@ -267,7 +263,6 @@ const disabledDate = (date) => date.getDate() % 2 === 0
       :time-fields="['hour', 'minute']"
       format="YYYY-MM-DD HH:mm"
       value-format="YYYY-MM-DD HH:mm"
-      presentation="calendarPicker"
       v-bind="__apiReview.bindings"
       v-on="__apiReview.listeners"
       ><template v-if="__apiReview.slotEnabled['year']" #year="__reviewSlot"
@@ -320,7 +315,7 @@ const disabledDate = (date) => date.getDate() % 2 === 0
       :time-fields="['hour', 'minute']"
       format="YYYY-MM-DD HH:mm"
       value-format="YYYY-MM-DD HH:mm"
-      presentation="picker"
+      interactive-mode="picker"
       v-bind="__apiReview.bindings"
       v-on="__apiReview.listeners"
       ><template v-if="__apiReview.slotEnabled['year']" #year="__reviewSlot"

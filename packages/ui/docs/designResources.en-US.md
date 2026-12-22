@@ -6,7 +6,7 @@ We provide design resources for designers, you can select the required resources
 
 ### Components Resources
 
-Downloads on this page are historical references, not yet validated against the current default / maple brands and light / dark modes. Use Design Token and CSS Variable Layers and the source contracts as the current specification.
+Downloads on this page are historical references, not yet validated against the current default / maple brands and light / dark modes. Use Design Tokens and CSS Variables and the source contracts as the current specification.
 
 <img src="https://maplejs.org/design/components.png" style="width: 100%; display: mp-block; border-radius: 4px; margin-top: 16px">
 

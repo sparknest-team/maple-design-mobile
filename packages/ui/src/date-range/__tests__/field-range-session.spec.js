@@ -13,13 +13,9 @@ const props = {
   modelValue: initial,
   editMode: 'popup',
   valueFormat: 'YYYY-MM-DD',
-  ...('panelType' in DateRange.props ? { panelType: 'calendar' } : {}),
 }
 const action = (panel, text) => panel.findAll('button').find((button) => text.includes(button.text()))
-const day = (panel, text) =>
-  panel
-    .findAll('button, [role="button"]')
-    .find((button) => button.text() === text && button.attributes('disabled') === undefined)
+const day = (panel, text) => panel.get(`button[aria-label="2026-10-${String(text).padStart(2, '0')}"]`)
 
 test('reversed ranges block confirmation until the active endpoint is corrected', async () => {
   const wrapper = mount(DateRange, {
@@ -33,11 +29,13 @@ test('reversed ranges block confirmation until the active endpoint is corrected'
     await flushPromises()
     expect(action(panel, ['确定', '确认']).attributes('disabled')).toBeDefined()
     expect(wrapper.emitted('update:modelValue')).toBeUndefined()
-    await wrapper.findAll('input[role=combobox], .mp-picker-field__reference-text')[1].trigger('click')
+    await rangeControls(panel)[1].trigger('click')
     await day(panel, '20').trigger('click')
     await flushPromises()
     expect(action(panel, ['确定', '确认']).attributes('disabled')).toBeDefined()
-    expect(panel.get('[role=alert]').text()).toContain('结束日期不能早于开始日期')
+    expect(document.body.querySelector('[role="alert"], .mp-message')?.textContent).toContain(
+      '结束日期不能早于开始日期',
+    )
     expect(wrapper.emitted('select').at(-1)[0]).toEqual(['2026-10-25', '2026-10-20'])
     await day(panel, '28').trigger('click')
     await flushPromises()
@@ -49,6 +47,7 @@ test('reversed ranges block confirmation until the active endpoint is corrected'
     expect(wrapper.emitted('change')).toHaveLength(1)
   } finally {
     wrapper.unmount()
+    document.body.innerHTML = ''
   }
 })
 
@@ -101,7 +100,7 @@ test('Form inheritance requires both endpoints before confirmation', async () =>
     await action(panel, ['确定', '确认']).trigger('click')
     await flushPromises()
     expect(model.days).toEqual([])
-    await rangeControls(wrapper)[1].trigger('click')
+    await rangeControls(panel)[1].trigger('click')
     await day(panel, '28').trigger('click')
     await flushPromises()
     expect(action(panel, ['确定', '确认']).attributes('disabled')).toBeUndefined()

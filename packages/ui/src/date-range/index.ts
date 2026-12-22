@@ -22,7 +22,8 @@ export { dateRangeProps, dateRangePickerProps, DateRangePicker, DateRange }
 export type DateRangeInstance = InstanceType<typeof _DateRange>
 export type DateRangePickerInstance = InstanceType<typeof DateRangePicker>
 export type { DateRangeProps, DateRangeType, DateRangeEditMode } from './props'
-export type { DateRangePickerProps, DateRangePickerPresentation } from './picker-props'
+export type { DateRangePickerProps } from './picker-props'
+export type { DateInteractiveMode } from '../date/calendar-viewport-props'
 
 export const _DateRangeComponent: typeof DateRange = DateRange
 export const _DateRangePickerComponent: typeof DateRangePicker = DateRangePicker

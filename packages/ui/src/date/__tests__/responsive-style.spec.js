@@ -11,7 +11,7 @@ describe('standalone calendar style compilation', () => {
       const filename = resolve(process.cwd(), `src/${component}/style/index.less`)
       const { css } = await less.render(readFileSync(filename, 'utf8'), { filename })
       expect(css).not.toContain('clock-container')
-      expect(css).toContain('mp-date-picker__quick-time')
+      expect(css).toContain('mp-date-picker__floating-time')
     })
   }
 })

@@ -1,49 +1,58 @@
 <template>
-  <span
+  <div
     v-if="openTriggerTarget === 'icon'"
+    ref="iconRoot"
     v-bind="$attrs"
     :aria-busy="loading || undefined"
     :class="[n('reference'), n('reference--icon')]"
   >
-    <PendingFeedback :loading="loading" /><span>{{ text || placeholder || '—' }}</span>
+    <PendingFeedback :loading="loading" /><span :class="!text ? n('reference-placeholder') : undefined">{{
+      text || placeholder || '—'
+    }}</span>
     <button
       :id="id"
       ref="button"
       :class="n('open-trigger')"
       type="button"
-      :disabled="disabled"
+      :disabled="mergedDisabled"
       :aria-label="label || placeholder || t('pickerTitle')"
       :aria-labelledby="typeof $attrs['aria-labelledby'] === 'string' ? $attrs['aria-labelledby'] : undefined"
       :aria-describedby="describeError($attrs['aria-describedby'])"
       :aria-expanded="open"
       aria-haspopup="dialog"
-      @click="$emit('open')"
+      @click="activate"
     >
       <IconRight aria-hidden="true" />
     </button>
-  </span>
-  <button
+  </div>
+  <div
     v-else
     v-bind="$attrs"
     :id="id"
-    ref="button"
-    type="button"
+    ref="reference"
+    role="button"
+    :tabindex="mergedDisabled ? undefined : (($attrs.tabindex as number | string | undefined) ?? 0)"
+    :aria-disabled="mergedDisabled ? 'true' : undefined"
     :aria-busy="loading || undefined"
     :class="n('reference')"
-    :disabled="disabled"
     :aria-label="label"
     :aria-describedby="describeError($attrs['aria-describedby'])"
     :aria-expanded="open"
     aria-haspopup="dialog"
-    @click="$emit('open')"
+    data-field-reference="popup"
+    @click="activate"
+    @keydown="onKeydown"
   >
-    <PendingFeedback :loading="loading" /><span>{{ text || placeholder || '—' }}</span>
+    <PendingFeedback :loading="loading" /><span :class="!text ? n('reference-placeholder') : undefined">{{
+      text || placeholder || '—'
+    }}</span>
     <IconRight aria-hidden="true" />
-  </button>
+  </div>
 </template>
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { IconRight } from '@maple-design/icons-vue'
+import { fieldsetDisablesControl, useFieldsetDisabled } from '../../_utils/use-fieldset-disabled'
 import { useFormErrorDescription } from '../../form/error-description'
 import { createNamespace } from '../../utils/components'
 import PendingFeedback from '../pending-feedback/PendingFeedback.vue'
@@ -51,7 +60,7 @@ import { fieldGlobalText as t } from './default-texts'
 
 defineOptions({ name: createNamespace('field-reference').name, inheritAttrs: false })
 const { describe: describeError } = useFormErrorDescription()
-defineProps<{
+const props = defineProps<{
   openTriggerTarget?: 'field' | 'icon'
   id?: string
   disabled?: boolean
@@ -61,8 +70,28 @@ defineProps<{
   placeholder?: string
   open?: boolean
 }>()
-defineEmits<{ open: [] }>()
+const emit = defineEmits<{ open: [] }>()
 const { n } = createNamespace('field-presentation')
+const reference = ref<HTMLDivElement>()
+const iconRoot = ref<HTMLDivElement>()
 const button = ref<HTMLButtonElement>()
-defineExpose({ focus: () => button.value?.focus({ preventScroll: true }) })
+const controlEl = computed(() => reference.value ?? button.value ?? iconRoot.value)
+const disabledByFieldset = useFieldsetDisabled(controlEl)
+const mergedDisabled = computed(() => Boolean(props.disabled || disabledByFieldset.value))
+function activate() {
+  if (mergedDisabled.value || fieldsetDisablesControl(controlEl.value)) {
+    return
+  }
+  emit('open')
+}
+function onKeydown(event: KeyboardEvent) {
+  if (event.defaultPrevented || mergedDisabled.value || fieldsetDisablesControl(controlEl.value)) {
+    return
+  }
+  if (event.key === 'Enter' || event.key === ' ' || event.key === 'F2') {
+    event.preventDefault()
+    emit('open')
+  }
+}
+defineExpose({ focus: () => (reference.value ?? button.value)?.focus({ preventScroll: true }) })
 </script>

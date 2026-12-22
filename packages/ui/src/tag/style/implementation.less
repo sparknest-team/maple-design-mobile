@@ -173,9 +173,9 @@
   .tagStatusRegister(@status, @palette) {
     &--status-@{status} {
       --mp-internal-tag-solid-text-color: var(~'--mp-tag-status-@{status}-text-color');
-      --mp-internal-tag-solid-background-color: var(~'--mp-tag-status-@{status}-bg-color');
+      --mp-internal-tag-solid-background-color: var(~'--mp-tag-status-@{status}-background-color');
       --mp-internal-tag-tonal-foreground-color: var(~'--mp-tag-variant-tonal-status-@{status}-text-color');
-      --mp-internal-tag-tonal-background-color: var(~'--mp-tag-variant-tonal-status-@{status}-bg-color');
+      --mp-internal-tag-tonal-background-color: var(~'--mp-tag-variant-tonal-status-@{status}-background-color');
       --mp-internal-tag-tonal-border-color: transparent;
       --mp-internal-tag-standard-foreground-color: var(~'--mp-tag-variant-tonal-status-@{status}-text-color');
       .tagStatusStandardPalette(@palette);
@@ -199,12 +199,12 @@
       --mp-internal-tag-solid-text-color: var(--mp-sys-color-content-on-dark);
       --mp-internal-tag-solid-background-color: var(~'--mp-tag-@{value}-text-color');
       --mp-internal-tag-tonal-foreground-color: var(~'--mp-tag-@{value}-text-color');
-      --mp-internal-tag-tonal-background-color: var(~'--mp-tag-@{value}-bg');
+      --mp-internal-tag-tonal-background-color: var(~'--mp-tag-@{value}-background-color');
       --mp-internal-tag-tonal-border-color: var(~'--mp-tag-@{value}-border-color');
-      --mp-internal-tag-tonal-background-color-hover: var(~'--mp-tag-@{value}-bg-hover');
+      --mp-internal-tag-tonal-background-color-hover: var(~'--mp-tag-@{value}-background-color-hover');
       --mp-internal-tag-tonal-border-hover: var(~'--mp-tag-@{value}-border-color-hover');
       --mp-internal-tag-standard-foreground-color: var(~'--mp-tag-@{value}-text-color');
-      --mp-internal-tag-standard-background-color: var(~'--mp-tag-@{value}-bg');
+      --mp-internal-tag-standard-background-color: var(~'--mp-tag-@{value}-background-color');
       --mp-internal-tag-standard-border-color: color-mix(in srgb, var(~'--mp-tag-@{value}-text-color') 35%, transparent);
       --mp-internal-tag-outline-foreground-color: var(~'--mp-tag-@{value}-text-color');
       --mp-internal-tag-outline-border-color: var(~'--mp-tag-@{value}-text-color');

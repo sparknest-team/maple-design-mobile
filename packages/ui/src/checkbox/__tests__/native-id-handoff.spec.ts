@@ -28,7 +28,7 @@ for (const [name, component] of [
       ;(owner.vm as any).focus()
       await flushPromises()
       if (!owner.getComponent(FieldPresentation).props('open')) {
-        await owner.get('button[aria-haspopup=dialog]').trigger('click')
+        await owner.get('[role="button"][aria-haspopup=dialog], button[aria-haspopup=dialog]').trigger('click')
         await flushPromises()
       }
       expect(owner.getComponent(FieldPresentation).props('open')).toBe(true)

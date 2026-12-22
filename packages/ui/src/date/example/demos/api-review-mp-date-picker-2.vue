@@ -60,7 +60,7 @@ const value = ref('2026-10-22 13:30')
           :record="__apiReview.record" /></template
     ></mp-date-picker>
     <mp-date-picker
-      presentation="picker"
+      interactive-mode="picker"
       :picker-props="{ optionHeight: 36, optionCount: 4 }"
       v-bind="__apiReview.bindings"
       v-on="__apiReview.listeners"

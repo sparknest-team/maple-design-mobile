@@ -147,6 +147,7 @@ The main value uses ordinary `v-model`: `modelValue` is an array of expanded pan
 | divider | Show dividers | `boolean` | `true` |
 | offset | Gap between expanded panels | `boolean` | `false` |
 | destroy-on-hide | Destroy content when hidden | `boolean` | `false` |
+| flush | Removes panel content padding (keeping header insets); individual items can override via `flush` | `boolean` | `false` |
 
 Panel content is mounted eagerly by default. When either the parent or an item enables `destroy-on-hide`, closed content is destroyed after the closing transition; reopening during the transition preserves it. Changing this setting while closed takes effect immediately. An explicit parent `show-expand-icon` overrides the item setting.
 
@@ -185,6 +186,7 @@ The parent `expand-icon` slot is forwarded to items that do not provide their ow
 | disabled | Whether disabled | `boolean` | `false` |
 | show-expand-icon | Whether to show an expansion icon | `boolean` | `true` |
 | destroy-on-hide | Destroy content when hidden | `boolean` | `false` |
+| flush | Removes content padding for this panel; inherits `Collapse` `flush` when omitted | `boolean` | `—` |
 
 Choose `heading-level` for the page structure; set `:region="false"` when many panels would create excessive region landmarks. `extra` sits outside the header button and can contain independent actions; avoid interactive controls in title and expand-icon slots. A right-side expand icon sits inside the header button, followed by `extra`.
 
@@ -264,7 +266,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-collapse-title-font-size` | `var(--mp-font-size-lg)` | `font-size` |
 | `--mp-collapse-title-font-weight-active` | `500` | `font-weight` |
 | `--mp-collapse-title-line-height` | `24px` | `line-height` |
-| `--mp-collapse-title-padding-horizontal` | `12px` | `padding` |
+| `--mp-collapse-title-padding-horizontal` | `16px` | `padding` |
 | `--mp-collapse-title-padding-vertical` | `10px` | `padding` |
 | `--mp-collapse-title-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-collapse-title-text-color-disabled` | `var(--mp-sys-color-content-disabled)` | `color` |

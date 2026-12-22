@@ -1,6 +1,7 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { expect, it } from 'vitest'
 import DateRange, { DateRangePicker } from '..'
+import Picker from '../../picker/Picker.vue'
 
 it.each(['endpoint', 'part', undefined])('edits dates with %s grouping', async (grouping) => {
   const panel = mount(DateRangePicker, {
@@ -12,8 +13,8 @@ it.each(['endpoint', 'part', undefined])('edits dates with %s grouping', async (
     },
   })
   try {
-    const day = (n) => panel.findAll('.mp-day-picker__button--usable').find((el) => el.text() === String(n))
-    expect(panel.findAll('.mp-date-range-picker__summary')).toHaveLength(grouping === 'endpoint' ? 2 : 0)
+    const day = (n) => panel.get(`button[aria-label="2026-10-${String(n).padStart(2, '0')}"]`)
+    expect(panel.findAll('.mp-date-panel__endpoint-tab')).toHaveLength(grouping === 'endpoint' ? 2 : 0)
     await day(24).trigger('click')
     if (grouping !== 'endpoint') {
       expect(panel.emitted('select').at(-1)[0].filter(Boolean)).toEqual(['2026-10-24'])
@@ -21,7 +22,7 @@ it.each(['endpoint', 'part', undefined])('edits dates with %s grouping', async (
       expect(panel.emitted('select').at(-1)[0]).toEqual(['2026-10-21', '2026-10-24'])
     } else {
       expect(panel.emitted('select').at(-1)[0]).toEqual(['2026-10-24', '2026-10-25'])
-      await panel.findAll('.mp-date-range-picker__summary')[1].trigger('click')
+      await panel.findAll('.mp-date-panel__endpoint-tab')[1].trigger('click')
       await day(26).trigger('click')
       expect(panel.emitted('select').at(-1)[0]).toEqual(['2026-10-24', '2026-10-26'])
     }
@@ -38,7 +39,7 @@ it('forwards grouping from the direct field into the open panel', async () => {
   try {
     await field.get('[aria-haspopup=dialog]').trigger('click')
     await flushPromises()
-    expect(field.findAll('.mp-date-range-picker__summary')).toHaveLength(2)
+    expect(field.findAll('.mp-date-panel__endpoint-tab')).toHaveLength(2)
     await field.setProps({ rangeGrouping: 'part' })
     expect(field.find('.mp-date-range-picker--by-part').exists()).toBe(true)
   } finally {
@@ -46,7 +47,7 @@ it('forwards grouping from the direct field into the open panel', async () => {
   }
 })
 
-it.each(['endpoint', 'part', undefined])('edits quarters with %s grouping', async (grouping) => {
+it.each(['endpoint', 'part', undefined])('edits quarters with %s grouping via picker wheels', async (grouping) => {
   const panel = mount(DateRangePicker, {
     props: {
       type: 'quarter',
@@ -57,16 +58,22 @@ it.each(['endpoint', 'part', undefined])('edits quarters with %s grouping', asyn
     },
   })
   try {
-    const choices = () => panel.findAll('.mp-date-period-picker__choices button')
-    expect(choices().map((node) => node.text())).toEqual(['Q1', 'Q2', 'Q3', 'Q4'])
-    const endpoints = panel.findAll('.mp-date-period-picker__endpoints button')
+    const picker = panel.getComponent(Picker)
+    const columns = picker.props('columns')
+    expect(columns).toHaveLength(grouping === 'endpoint' ? 2 : 4)
+    expect(columns[1].map((opt) => opt.text)).toEqual(['Q1', 'Q2', 'Q3', 'Q4'])
+    const endpoints = panel.findAll('.mp-date-panel__endpoint-tab')
     expect(endpoints).toHaveLength(grouping === 'endpoint' ? 2 : 0)
-    await choices()[3].trigger('click')
     if (grouping === 'endpoint') {
+      picker.vm.$emit('change', ['2026', '10'])
+      await panel.vm.$nextTick()
       expect(panel.emitted('select').at(-1)[0]).toEqual(['2026-10', '2026-07'])
       expect(endpoints[0].attributes('aria-pressed')).toBe('true')
     } else {
-      await choices()[1].trigger('click')
+      picker.vm.$emit('change', ['2026', '04', '2026', '07'])
+      await panel.vm.$nextTick()
+      picker.vm.$emit('change', ['2026', '04', '2026', '10'])
+      await panel.vm.$nextTick()
       expect(panel.emitted('select').at(-1)[0]).toEqual(['2026-04', '2026-10'])
     }
     expect(panel.emitted('update:modelValue')).toBeUndefined()
@@ -75,7 +82,7 @@ it.each(['endpoint', 'part', undefined])('edits quarters with %s grouping', asyn
   }
 })
 
-it('keeps the first quarter while paging into the next year', async () => {
+it('selects quarters across years on paired picker wheels without committing before confirm', async () => {
   const panel = mount(DateRangePicker, {
     props: {
       type: 'quarter',
@@ -85,10 +92,9 @@ it('keeps the first quarter while paging into the next year', async () => {
     },
   })
   try {
-    const choices = () => panel.findAll('.mp-date-period-picker__choices button')
-    await choices()[3].trigger('click')
-    await panel.get('.mp-date-period-picker__nav button:last-child').trigger('click')
-    await choices()[0].trigger('click')
+    const picker = panel.getComponent(Picker)
+    picker.vm.$emit('change', ['2026', '10', '2027', '01'])
+    await panel.vm.$nextTick()
     expect(panel.emitted('select').at(-1)[0]).toEqual(['2026-10', '2027-01'])
     expect(panel.emitted('update:modelValue')).toBeUndefined()
   } finally {

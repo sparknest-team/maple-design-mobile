@@ -1,8 +1,7 @@
 import { existsSync, readFileSync, realpathSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { version as vueVersion } from 'vue'
-import { defineConfig } from 'vite'
-import vue from '@vitejs/plugin-vue'
 import {
   documentationRedirect,
   getDocumentationPlugins,
@@ -10,13 +9,15 @@ import {
   getMapleConfig,
   getSectionMenu,
 } from '@maple-design/cli-vue/docs'
-import { expandGroupedDemoMarkdown, vueMarkdownDocs } from '@sparknest/ui-doc-preview-vue/vite'
 import previewPackage from '@sparknest/ui-doc-preview-vue/package.json' with { type: 'json' }
-import uiPackage from './package.json' with { type: 'json' }
+import { expandGroupedDemoMarkdown, vueMarkdownDocs } from '@sparknest/ui-doc-preview-vue/vite'
+import vue from '@vitejs/plugin-vue'
+import { defineConfig } from 'vite'
+import iconPackage from '../icons/package.json' with { type: 'json' }
 import sharedPackage from '../shared/package.json' with { type: 'json' }
 import usePackage from '../use/package.json' with { type: 'json' }
-import iconPackage from '../icons/package.json' with { type: 'json' }
 import { docPath } from './docs/site/doc-path.mjs'
+import uiPackage from './package.json' with { type: 'json' }
 import { prepareMapleDocs } from './scripts/prepare-docs.mjs'
 
 if (process.argv.includes('build')) {
@@ -26,6 +27,9 @@ if (process.argv.includes('build')) {
 const maple = await getMapleConfig(true)
 const docsVite = getDocumentationViteOptions(maple)
 const base = process.env.FX_BASE || '/'
+const projRoot = fileURLToPath(new URL('./', import.meta.url))
+const localPreviewRoot = resolve(projRoot, '../../../design-ui/packages/ui-doc-preview')
+const hasLocalPreview = existsSync(resolve(localPreviewRoot, 'dist/index.js'))
 const logo = /^https?:\/\//.test(maple.logo) ? maple.logo : '/' + maple.logo.replace(/^\/+/, '')
 
 const sfcFs = {
@@ -86,6 +90,7 @@ const subcomponentPages = new Map([
   ['/en-US/form-item/', '/en-US/components/form/#formitem-props'],
   ['/en-US/time-range-picker/', '/en-US/components/time-range/#timerangepicker-range-panel'],
 ])
+const pageFileByVirtualId = new Map<string, string>()
 
 export default defineConfig({
   base,
@@ -107,7 +112,9 @@ export default defineConfig({
         [sharedPackage.name]: sharedPackage.version,
         [usePackage.name]: usePackage.version,
         [iconPackage.name]: iconPackage.version,
-        '@sparknest/ui-doc-preview-vue': /^link:|^file:/.test(uiPackage.devDependencies['@sparknest/ui-doc-preview-vue'])
+        '@sparknest/ui-doc-preview-vue': /^link:|^file:/.test(
+          uiPackage.devDependencies['@sparknest/ui-doc-preview-vue'],
+        )
           ? `^${previewPackage.version}`
           : uiPackage.devDependencies['@sparknest/ui-doc-preview-vue'],
         'vue-router': uiPackage.devDependencies['vue-router'],
@@ -118,6 +125,18 @@ export default defineConfig({
   resolve: {
     ...docsVite.resolve,
     dedupe: ['vue', 'vue-router'],
+    alias: [
+      ...(hasLocalPreview
+        ? [
+            { find: /^@sparknest\/ui-doc-preview-vue$/, replacement: resolve(localPreviewRoot, 'dist/index.js') },
+            {
+              find: /^@sparknest\/ui-doc-preview-vue\/style\.css$/,
+              replacement: resolve(localPreviewRoot, 'dist/style.css'),
+            },
+          ]
+        : []),
+      ...(Array.isArray(docsVite.resolve?.alias) ? docsVite.resolve.alias : []),
+    ],
   },
   css: {
     ...docsVite.css,
@@ -125,9 +144,11 @@ export default defineConfig({
   },
   optimizeDeps: {
     include: ['vue-router'],
+    ...(hasLocalPreview ? { exclude: ['@sparknest/ui-doc-preview-vue'] } : {}),
   },
   server: {
     port: maple.port,
+    ...(hasLocalPreview ? { fs: { allow: [resolve(projRoot, '../..'), localPreviewRoot] } } : {}),
   },
   build: {
     outDir: 'site',
@@ -138,7 +159,7 @@ export default defineConfig({
           minSize: 20000,
           groups: [
             { name: 'vendor-vue', test: /node_modules\/(?:vue|@vue|vue-router)\// },
-            { name: 'vendor-docs-shell', test: /@sparknest\/ui-doc-preview-vue/ },
+            { name: 'vendor-docs-shell', test: /(?:@sparknest\/ui-doc-preview-vue|packages\/ui-doc-preview\/)/ },
             { name: 'vendor-highlight', test: /node_modules\/(?:shiki|highlight\.js|prismjs)\// },
             { name: 'vendor-icons', test: /packages\/icons\// },
             {
@@ -158,6 +179,20 @@ export default defineConfig({
   },
   plugins: [
     ...getDocumentationPlugins(),
+    {
+      name: 'maple:virtual-doc-page-assets',
+      enforce: 'pre',
+      resolveId(id, importer) {
+        if (!importer || !id.startsWith('.')) {
+          return
+        }
+        const match = importer.match(/(\/@ds-page\/\d+\.vue)(?:$|\?)/)
+        const ownerFile = match ? pageFileByVirtualId.get(match[1]) : undefined
+        if (ownerFile) {
+          return this.resolve(id, ownerFile, { skipSelf: true })
+        }
+      },
+    },
     {
       name: 'maple:code-demo-theme',
       enforce: 'pre',
@@ -209,13 +244,27 @@ export default defineConfig({
           content: !documentationRedirect(raw) ? expandGroupedDemoMarkdown(raw, filePath) : raw,
         }
       },
-      extraPages: () =>
-        locales.map((lang) => ({
+      extraPages: (discovered) => {
+        const extras = locales.map((lang) => ({
           path: '/' + lang + '/',
           lang,
           content: '',
           frontmatter: { title: 'Home', layout: 'Landing', sidebar: false, toc: false, lang },
-        })),
+        }))
+        pageFileByVirtualId.clear()
+        const allPages = [...discovered]
+        for (const extra of extras) {
+          if (extra && !allPages.some((p) => p.path === extra.path)) {
+            allPages.push(extra)
+          }
+        }
+        allPages.forEach((p, index) => {
+          if (p.filePath) {
+            pageFileByVirtualId.set(`/@ds-page/${index}.vue`, p.filePath)
+          }
+        })
+        return extras
+      },
       normalizeLink: (href) => {
         const target = subcomponentPages.get(href) ?? href
         if (!target.startsWith('/') || target.startsWith('//')) {

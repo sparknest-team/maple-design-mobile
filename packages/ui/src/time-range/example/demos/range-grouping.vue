@@ -7,22 +7,16 @@ const times = ref(['09:00:00', '18:00:00'])
 
 <template>
   <div class="grouping-example">
-    <div>
-      <mp-button
-        size="sm"
-        :variant="grouping === 'endpoint' ? 'tonal' : 'text'"
-        :aria-pressed="grouping === 'endpoint'"
-        @click="grouping = 'endpoint'"
-        >按起止</mp-button
-      >
-      <mp-button
-        size="sm"
-        :variant="grouping === 'part' ? 'tonal' : 'text'"
-        :aria-pressed="grouping === 'part'"
-        @click="grouping = 'part'"
-        >双组时间列</mp-button
-      >
-    </div>
+    <mp-radio-group
+      v-model="grouping"
+      variant="enclosed"
+      size="sm"
+      aria-label="起止选择模式"
+      :options="[
+        { label: '按起止', value: 'endpoint' },
+        { label: '双组时间列', value: 'part' },
+      ]"
+    />
     <mp-time-range v-model="times" :range-grouping="grouping" />
     <mp-time-range-picker v-model="times" :range-grouping="grouping" />
   </div>

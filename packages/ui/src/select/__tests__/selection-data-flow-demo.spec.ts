@@ -58,7 +58,7 @@ describe('Select data flow demo', () => {
   test('panel selection stays draft until the actual confirm button is clicked', async () => {
     const wrapper = create()
     const select = wrapper.findAllComponents(Select)[1]
-    await select.get('button').trigger('click')
+    await select.get('[role="button"], button').trigger('click')
     await settle()
     cityOption(true).click()
     await settle()

@@ -8,6 +8,8 @@ const reserved = new Set([
   'type',
   'mode',
   'presentation',
+  'panelType',
+  'interactiveMode',
   'editMode',
   'rangeGrouping',
   'format',

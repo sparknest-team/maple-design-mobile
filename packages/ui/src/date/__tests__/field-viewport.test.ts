@@ -17,21 +17,26 @@ describe('mobile field real calendar viewport', () => {
         ? mount(DateRange, {
             props: {
               defaultOpen: true,
-              panelType: 'calendar',
+              interactiveMode: 'page',
               modelValue: ['2025-01-15', '2025-01-20'],
               ...nested,
             },
             global,
           })
         : mount(DateInput, {
-            props: { defaultOpen: true, panelType: 'calendar', modelValue: '2025-01-15', datePickerProps: nested },
+            props: {
+              defaultOpen: true,
+              interactiveMode: 'page',
+              modelValue: '2025-01-15',
+              datePickerProps: nested,
+            },
             global,
           })
       wrappers.push(wrapper)
       await nextTick()
       const title = () => wrapper.get('.mp-date-picker-header__value').text()
       const original = title()
-      await wrapper.get('.mp-date-picker-header button').trigger('click')
+      await wrapper.findAll('.mp-date-picker-header__arrow')[1].trigger('click')
       await nextTick()
       const request = wrapper.emitted('update:pickerValue')?.[0][0]
       expect(request).toBeDefined()
