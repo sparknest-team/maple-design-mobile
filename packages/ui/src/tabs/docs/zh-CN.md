@@ -152,6 +152,7 @@ TabPane、TabNav、TabItem 都需要唯一的 `name`；选中值及导航与面�
 | scroll-buttons | `boolean / auto` | `auto` | 溢出时显示箭头，auto 在触摸设备隐藏 |
 | activation-mode | `automatic / manual` | `automatic` | 方向键是否立即选中 |
 | swipeable | `boolean` | `false` | 内容横向触摸切换；不循环 |
+| flush | `boolean` | `false` | 取消面板内容区默认内边距；子面板可通过同名属性单独覆盖 |
 
 ### Tabs Events
 
@@ -174,6 +175,7 @@ TabPane、TabNav、TabItem 都需要唯一的 `name`；选中值及导航与面�
 | item-vertical | boolean | false | 图标文字垂直布局 |
 | lazy-load | boolean | undefined | 继承 Tabs，显式 false 可覆盖 |
 | destroy-on-hide | boolean | undefined | 继承 Tabs，显式 false 可覆盖 |
+| flush | boolean | undefined | 继承 Tabs，显式布尔值可单独覆盖当前面板是否取消内边距 |
 
 ### TabNav Props
 
@@ -194,6 +196,7 @@ TabNav 与 TabItem 使用相同的 `name` 建立对应关系；`name` 在同组�
 | name **(必填)** | string / number | — | 业务唯一标识，与 modelValue 对应 |
 | lazy-load | boolean | undefined | 继承 Tabs，显式 false 可覆盖 |
 | destroy-on-hide | boolean | undefined | 继承 Tabs，显式 false 可覆盖 |
+| flush | boolean | undefined | 继承 Tabs，显式布尔值可单独覆盖当前面板是否取消内边距 |
 
 未激活的 panel 始终带 hidden，内部状态是否保留由上述属性决定。destroy-on-hide 优先于 lazy-load；active 内容始终挂载。TabsNavs 和 TabsItems 没有业务 Props。
 

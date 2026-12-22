@@ -1,35 +1,40 @@
 <template>
-  <div v-if="quick" :class="n()" role="group" aria-label="快捷选择">
-    <Button
-      v-for="(item, index) in quick.items.value"
+  <div v-if="quick" :class="n()" role="group" :aria-label="labelText">
+    <button
+      v-for="({ item, disabled, selected, summary }, index) in entries"
       :key="index"
-      variant="tonal"
-      size="xs"
-      :class="n('item')"
-      :disabled="quick.disabled(item)"
+      type="button"
+      :class="[n('item'), { [n('item--selected')]: selected }]"
+      :aria-pressed="selected"
+      :disabled="disabled"
       @mouseenter="quick.preview(item)"
       @mouseleave="quick.preview()"
       @focus="quick.preview(item)"
       @blur="quick.preview()"
-      @click="quick.choose(index) && emit('choose')"
-      ><template v-if="typeof item.label === 'function'"><component :is="item.label" /></template
-      ><template v-else>{{ item.label }}</template></Button
+      @click="quick.choose(index)"
     >
+      <span :class="n('label')">
+        <component :is="item.label" v-if="typeof item.label === 'function'" />
+        <template v-else>{{ item.label }}</template>
+      </span>
+      <span :class="n('meta')" aria-hidden="true">
+        <span v-if="summary" :class="n('value')">{{ summary }}</span>
+        <span :class="n('check')"><IconCheck v-if="selected" /></span>
+      </span>
+    </button>
   </div>
 </template>
 <script setup lang="ts">
-import ButtonComponent from '../button/base'
-import type { WithNativeListeners } from '../_utils/native-listener-types'
+import { computed } from 'vue'
+import { IconCheck } from '@maple-design/icons-vue'
+import { injectLocaleProvider } from '../locale-provider/provide'
 import { createNamespace } from '../utils/components'
 import { useRangeQuickPanel } from './range-quick-selection'
 
-const Button = ButtonComponent as WithNativeListeners<
-  typeof ButtonComponent,
-  'onBlur' | 'onFocus' | 'onMouseenter' | 'onMouseleave'
->
-
 defineOptions({ name: createNamespace('date-range-quick-panel').name })
 const { n } = createNamespace('date-range-quick-panel')
-const emit = defineEmits<{ choose: [] }>()
+const { t } = injectLocaleProvider()
+const labelText = computed(() => t?.('dateQuick.open') ?? '快捷选择')
 const quick = useRangeQuickPanel()
+const entries = computed(() => (quick ? quick.items.value.map((item) => ({ item, ...quick.describe(item) })) : []))
 </script>

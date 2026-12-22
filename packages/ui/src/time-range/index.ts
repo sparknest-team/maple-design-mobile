@@ -19,7 +19,7 @@ export { timeRangeProps, timeRangePickerProps, TimeRangePicker, TimeRange }
 export type TimeRangeInstance = InstanceType<typeof _TimeRange> & import('../time/public-types').TimeRangeExpose
 export type TimeRangePickerInstance = InstanceType<typeof TimeRangePicker>
 export type { TimeRangeProps, TimeRangeEditMode } from './props'
-export type { TimeRangePickerProps, TimeRangePickerPresentation } from './picker-props'
+export type { TimeRangePickerProps } from './picker-props'
 
 export const _TimeRangeComponent: typeof TimeRange = TimeRange
 export const _TimeRangePickerComponent: typeof TimeRangePicker = TimeRangePicker

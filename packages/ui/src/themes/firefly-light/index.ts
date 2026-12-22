@@ -3,14 +3,10 @@ import type { StyleVars } from '../../theme-provider'
 // Captured Skyline H5 brand roles; provenance and mappings live in design-ui/audits.
 const fireflyLight: StyleVars = {
   '--mp-select-popup-option-border-radius': 'var(--mp-sys-radius-lg)',
-  '--mp-selection-editor-option-border-radius': 'var(--mp-selection-editor-border-radius)',
   '--mp-color-scheme': 'light',
   '--mp-field-placeholder-text-color': 'rgb(83, 92, 121)',
   // Field-state adaptations preserve brand fills while keeping focused/error text readable.
   '--mp-field-variant-filled-background-color-error': 'var(--mp-color-danger-light-1)',
-  '--mp-selection-editor-accent': 'var(--mp-sys-color-content-primary)',
-  '--mp-selection-editor-selected-background-color': 'var(--mp-sys-color-state-selected)',
-  '--mp-selected-options-clear-color': 'var(--mp-sys-color-content-primary)',
   '--mp-sys-font-family': 'Pyro QiHei, PingFang SC, Helvetica, Verdana, Arial, sans-serif',
   '--mp-color-primary': 'rgb(234, 255, 104)',
   '--mp-sys-color-action-primary': 'rgb(234, 255, 104)',

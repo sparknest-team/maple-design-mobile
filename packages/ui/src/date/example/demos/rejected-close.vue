@@ -18,7 +18,7 @@ function requestOpen(next) {
 <template>
   <mp-space direction="column" size="12px">
     <p>关闭请求会被父级拒绝；选择新日期后可再次确认，重复确认不应重复提交。</p>
-    <mp-date v-model="value" :open="open" panel-type="calendar" @update:open="requestOpen" @change="commits++">
+    <mp-date v-model="value" :open="open" @update:open="requestOpen" @change="commits++">
       <template #actions>
         <mp-button @click="open = false">允许关闭</mp-button>
       </template>

@@ -68,19 +68,6 @@
       "initial": "\"body\""
     },
     {
-      "name": "panel-type",
-      "description": "面板模式，可选值 calendar picker",
-      "type": "'calendar' | 'picker' | 'calendarPicker'",
-      "defaultValue": "'calendar' as const",
-      "kind": "enum",
-      "options": [
-        "calendar",
-        "picker",
-        "calendarPicker"
-      ],
-      "initial": "calendar"
-    },
-    {
       "name": "type",
       "description": "选择类型，可选值 year month date",
       "type": "'year' | 'month' | 'date'",

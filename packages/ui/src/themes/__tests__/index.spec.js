@@ -339,9 +339,8 @@ test('Firefly keeps popover geometry across light and dark themes without roundi
 test('brand forms separate action backgrounds from readable content colors', () => {
   for (const brand of [Themes.firefly]) {
     for (const theme of [brand.light, brand.dark]) {
-      expect(theme['--mp-selection-editor-accent']).toBe('var(--mp-sys-color-content-primary)')
-      expect(theme['--mp-selection-editor-selected-background-color']).toBe('var(--mp-sys-color-state-selected)')
-      expect(theme['--mp-selected-options-clear-color']).toBe('var(--mp-sys-color-content-primary)')
+      expect(theme['--mp-sys-color-content-primary']).not.toBe(theme['--mp-sys-color-action-primary'])
+      expect(theme['--mp-sys-color-state-selected']).not.toBe(theme['--mp-sys-color-action-primary'])
       expect(theme['--mp-select-popup-option-background-color-selected']).toBe('var(--mp-sys-color-state-selected)')
       expect(theme['--mp-select-popup-option-text-color-selected']).toBe('var(--mp-sys-color-content-primary)')
       expect(theme['--mp-select-popup-option-check-color']).not.toBe('var(--mp-sys-color-action-primary)')
@@ -365,8 +364,11 @@ test('brand field variants keep distinct surfaces and readable focus/error roles
     }
   }
   const tokens = readFileSync(resolve(__dirname, '../../_components/selected-options/style/token.less'), 'utf8')
-  expect(tokens).toContain('--mp-selection-editor-accent: var(--mp-sys-color-content-primary)')
-  expect(tokens).toContain('--mp-selected-options-clear-color: var(--mp-sys-color-content-primary)')
+  expect(tokens).toContain('--mp-internal-selection-editor-accent: var(--mp-sys-color-content-primary)')
+  expect(tokens).toContain(
+    '--mp-internal-selection-editor-selected-background-color: var(--mp-sys-option-background-selected)',
+  )
+  expect(tokens).toContain('--mp-internal-selection-editor-option-border-radius: var(--mp-sys-option-radius)')
 })
 
 test('Firefly semantic foregrounds follow status colors while neutral body text remains readable', () => {

@@ -13,7 +13,7 @@ const panelValue = ref<Date | string | number | (Date | string | number | null |
   '2025-02-12',
 )
 const week = ref<0 | 1 | 6>(1)
-const presentation = ref<'picker' | 'calendar'>('calendar')
+const mode = ref<'picker' | 'scroll'>('scroll')
 </script>
 
 <template>
@@ -22,23 +22,35 @@ const presentation = ref<'picker' | 'calendar'>('calendar')
       <p>仅允许选择 2025 年 2 月；移除限制不会改变已有选中值。</p>
       <mp-button @click="limited = !limited">{{ limited ? '移除日期限制' : '恢复日期限制' }}</mp-button>
       <p>根 presentation 选择展示模式；date-picker-props 只配置面板细节，不传嵌套 presentation。</p>
-      <mp-space>
-        <mp-button @click="presentation = 'picker'">滚轮</mp-button>
-        <mp-button @click="presentation = 'calendar'">日历</mp-button>
-      </mp-space>
+      <mp-radio-group
+        v-model="mode"
+        variant="enclosed"
+        size="sm"
+        aria-label="交互模式"
+        :options="[
+          { label: '滚轮', value: 'picker' },
+          { label: '日历', value: 'scroll' },
+        ]"
+      />
       <p>切换周起始日时，表头与日期列一起更新，不改变选中值。</p>
-      <mp-space wrap>
-        <mp-button @click="week = 0">周日起始</mp-button>
-        <mp-button @click="week = 1">周一起始</mp-button>
-        <mp-button @click="week = 6">周六起始</mp-button>
-      </mp-space>
+      <mp-radio-group
+        v-model="week"
+        variant="enclosed"
+        size="sm"
+        aria-label="周起始日"
+        :options="[
+          { label: '周日起始', value: 0 },
+          { label: '周一起始', value: 1 },
+          { label: '周六起始', value: 6 },
+        ]"
+      />
       <div>
         <p>字段：管理输入与浮层；面板参数放在 date-picker-props。</p>
         <mp-date
           v-model="fieldValue"
           :min="limited ? '2025-02-01' : undefined"
           :max="limited ? '2025-02-28' : undefined"
-          :panel-type="presentation"
+          :interactive-mode="mode"
           :date-picker-props="{ dayStartOfWeek: week }"
           placeholder="选择日期"
           v-bind="__apiReview.bindings"
@@ -85,7 +97,7 @@ const presentation = ref<'picker' | 'calendar'>('calendar')
           v-model="panelValue"
           :min="limited ? '2025-02-01' : undefined"
           :max="limited ? '2025-02-28' : undefined"
-          :presentation="presentation"
+          :interactive-mode="mode"
           :day-start-of-week="week"
           :disable-confirm="false"
         />

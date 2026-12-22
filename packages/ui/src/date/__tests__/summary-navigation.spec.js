@@ -1,36 +1,51 @@
 import { mount } from '@vue/test-utils'
 import { expect, it } from 'vitest'
 import DateRangePicker from '../../date-range/DateRangePicker.vue'
+import Picker from '../../picker/Picker.vue'
 import DatePicker from '../DatePicker.vue'
 
-for (const [type, value, basePanel] of [
-  ['date', '2026-10-19', '.mp-day-picker'],
-  ['month', '2026-10', '.mp-month-picker'],
-  ['year', '2026', '.mp-year-picker'],
+it('date page mode has no summary and opens header year-month picker without hiding date grid', async () => {
+  const wrapper = mount(DatePicker, {
+    props: { type: 'date', interactiveMode: 'page', modelValue: '2026-10-19', disableConfirm: false },
+  })
+  try {
+    expect(wrapper.find('.mp-date-picker__title').exists()).toBe(false)
+    expect(wrapper.find('.mp-date-picker__summary-label').exists()).toBe(false)
+    expect(wrapper.find('.mp-date-picker__summary').exists()).toBe(false)
+    const header = wrapper.get('.mp-date-picker-header__value')
+    const labelBtn = header.get('.mp-calendar-grid__header-label')
+    expect(labelBtn.element.tagName).toBe('BUTTON')
+    expect(labelBtn.attributes('type')).toBe('button')
+    expect(labelBtn.text()).toBe('2026-10')
+
+    await labelBtn.trigger('click')
+    expect(wrapper.find('.mp-calendar-grid__header-popover').exists()).toBe(true)
+    expect(wrapper.find('.mp-calendar-grid[data-level="date"]').exists()).toBe(true)
+
+    await wrapper.get('.mp-calendar-grid__header-popover').trigger('keydown', { key: 'Escape' })
+    expect(wrapper.find('.mp-calendar-grid__header-popover').exists()).toBe(false)
+    expect(wrapper.emitted('select')).toBeUndefined()
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+  } finally {
+    wrapper.unmount()
+  }
+})
+
+for (const [type, value, cols] of [
+  ['month', '2026-10', 2],
+  ['year', '2026', 1],
+  ['quarter', '2026-04', 2],
 ]) {
-  it(`${type} has no summary and keeps navigation in the calendar header`, async () => {
-    const wrapper = mount(DatePicker, { props: { type, modelValue: value, disableConfirm: false } })
+  it(`${type} has no summary and renders a ${cols}-column picker wheel`, () => {
+    const wrapper = mount(DatePicker, {
+      props: { type, interactiveMode: 'page', modelValue: value, disableConfirm: false },
+    })
     try {
       expect(wrapper.find('.mp-date-picker__title').exists()).toBe(false)
       expect(wrapper.find('.mp-date-picker__summary-label').exists()).toBe(false)
       expect(wrapper.find('.mp-date-picker__summary').exists()).toBe(false)
-      const header = wrapper.get('.mp-date-picker-header__value')
-      if (type === 'year') {
-        expect(header.element.tagName).toBe('DIV')
-        expect(wrapper.find('.mp-date-picker-header__toggle-icon').exists()).toBe(false)
-      } else {
-        expect(header.element.tagName).toBe('BUTTON')
-        expect(header.attributes('type')).toBe('button')
-        expect(header.find('.mp-date-picker-header__toggle-icon').exists()).toBe(true)
-        await header.trigger('click')
-        if (type === 'date') {
-          expect(wrapper.find('.mp-month-picker').exists()).toBe(true)
-          await wrapper.get('.mp-date-picker-header__value').trigger('click')
-        }
-        expect(wrapper.find('.mp-year-picker').exists()).toBe(true)
-      }
-      expect(wrapper.find(basePanel).exists()).toBe(type === 'year')
-      expect(wrapper.find('.mp-year-picker').exists()).toBe(true)
+      expect(wrapper.find('.mp-calendar-grid').exists()).toBe(false)
+      expect(wrapper.getComponent(Picker).props('columns')).toHaveLength(cols)
       expect(wrapper.emitted('select')).toBeUndefined()
       expect(wrapper.emitted('update:modelValue')).toBeUndefined()
     } finally {
@@ -39,21 +54,25 @@ for (const [type, value, basePanel] of [
   })
 }
 
-it('returns from datetime year navigation to the calendar through the footer view toggle', async () => {
+it('jumps datetime calendar via header year-month picker while keeping floating time mounted', async () => {
   const wrapper = mount(DatePicker, {
-    props: { showTime: true, modelValue: '2026-10-19 09:30:00', disableConfirm: false },
+    props: {
+      showTime: true,
+      interactiveMode: 'page',
+      modelValue: '2026-10-19 09:30:00',
+      disableConfirm: false,
+    },
   })
   try {
-    await wrapper.get('.mp-date-picker-header__value').trigger('click')
-    await wrapper.get('.mp-date-picker-header__value').trigger('click')
-    expect(wrapper.find('.mp-year-picker').exists()).toBe(true)
-    await wrapper.get('.mp-date-picker__view-toggle').trigger('click')
-    expect(wrapper.find('.mp-date-picker__datetime-picker').exists()).toBe(true)
+    await wrapper.get('.mp-calendar-grid__header-label').trigger('click')
+    expect(wrapper.find('.mp-calendar-grid__header-popover').exists()).toBe(true)
+    expect(wrapper.find('.mp-date-picker__floating-time').exists()).toBe(true)
     expect(wrapper.find('.mp-date-picker__summary').exists()).toBe(false)
-    expect(wrapper.find('.mp-date-picker__datetime-picker').exists()).toBe(true)
-    await wrapper.get('.mp-date-picker__view-toggle').trigger('click')
-    expect(wrapper.get('.mp-day-picker').isVisible()).toBe(true)
-    expect(wrapper.find('.mp-year-picker').exists()).toBe(false)
+    const headerPicker = wrapper.get('.mp-calendar-grid__header-popover').findComponent(Picker)
+    headerPicker.vm.$emit('change', ['2026', '12'])
+    await wrapper.vm.$nextTick()
+    expect(wrapper.get('.mp-calendar-grid__header-label').text()).toBe('2026-12')
+    expect(wrapper.get('.mp-calendar-grid[data-level="date"]').isVisible()).toBe(true)
     expect(wrapper.emitted('update:modelValue')).toBeUndefined()
   } finally {
     wrapper.unmount()
@@ -61,21 +80,21 @@ it('returns from datetime year navigation to the calendar through the footer vie
 })
 
 for (const showTime of [false, true]) {
-  it(`range summary returns to the selected endpoint without selecting a value (showTime=${showTime})`, async () => {
+  it(`range summary closes header popover and returns to the selected endpoint without selecting a value (showTime=${showTime})`, async () => {
     const wrapper = mount(DateRangePicker, {
       props: {
         rangeGrouping: 'endpoint',
+        interactiveMode: 'page',
         showTime,
         modelValue: showTime ? ['2026-10-19 09:30:00', '2026-10-25 18:00:00'] : ['2026-10-19', '2026-10-25'],
       },
     })
     try {
-      await wrapper.get('.mp-date-picker-header__value').trigger('click')
-      await wrapper.get('.mp-date-picker-header__value').trigger('click')
-      expect(wrapper.find('.mp-year-picker').exists()).toBe(true)
-      await wrapper.get('.mp-date-range-picker__summary-date').trigger('click')
-      expect(wrapper.find('.mp-day-picker').exists()).toBe(true)
-      expect(wrapper.find('.mp-year-picker').exists()).toBe(false)
+      await wrapper.get('.mp-calendar-grid__header-label').trigger('click')
+      expect(wrapper.find('.mp-calendar-grid__header-popover').exists()).toBe(true)
+      await wrapper.findAll('.mp-date-panel__endpoint-tab')[0].trigger('click')
+      expect(wrapper.find('.mp-calendar-grid__header-popover').exists()).toBe(false)
+      expect(wrapper.find('.mp-calendar-grid[data-level="date"]').exists()).toBe(true)
       expect(wrapper.emitted('update:modelValue')).toBeUndefined()
     } finally {
       wrapper.unmount()

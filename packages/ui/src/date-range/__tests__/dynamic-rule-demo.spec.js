@@ -22,7 +22,7 @@ test('a new end-date restriction blocks the pending range without replacing the 
   const confirm = () => wrapper.findAll('button').find((button) => button.text() === '提交日期范围')
   try {
     for (const [index, day] of ['10', '20'].entries()) {
-      await panel.findAll('.mp-date-range-picker__summary')[index].trigger('click')
+      await panel.findAll('.mp-date-panel__endpoint-tab')[index].trigger('click')
       await panel
         .findAll('button')
         .find((cell) => cell.text() === day)
@@ -48,7 +48,7 @@ test('a new end-date restriction blocks the pending range without replacing the 
     expect(confirm().element.disabled).toBe(true)
     expect(model()).toEqual(['2025-02-10', '2025-02-20'])
     for (const [index, day] of ['10', '21'].entries()) {
-      await panel.findAll('.mp-date-range-picker__summary')[index].trigger('click')
+      await panel.findAll('.mp-date-panel__endpoint-tab')[index].trigger('click')
       await panel
         .findAll('button')
         .find((cell) => cell.text() === day)

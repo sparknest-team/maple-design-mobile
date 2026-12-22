@@ -25,7 +25,7 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
   const danger = '#FF927F'
   const field = muted
   const focus = accent
-  const dark: StyleVars = { ...defaultDark, ...light, '--mp-color-scheme': 'dark' }
+  const dark: Record<string, string> = { ...defaultDark, ...light, '--mp-color-scheme': 'dark' }
   const set = (key: string, value: string) => {
     dark[`--mp-${key}`] = value
   }
@@ -340,7 +340,6 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
   set('field-caret-color', accent)
   set('field-placeholder-text-color', secondary)
   set('sys-color-scrim', 'rgba(0, 0, 0, 0.64)')
-  set('temporal-panel-summary-active-color', accent)
   aliases(['date-picker-main-color', 'date-picker-header-color'], text)
   set('date-picker-body-background-color', overlay)
   set('date-picker-title-background-color', overlay)
@@ -428,5 +427,5 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
     }
   }
   set('primary-7', pressed.toLowerCase())
-  return dark
+  return dark as StyleVars
 }

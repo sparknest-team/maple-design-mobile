@@ -24,11 +24,13 @@ export function dateFieldAdapter(range: boolean, renderer?: Component): FieldPre
         }
       : undefined,
     reference: range
-      ? ({ props, attrs, value, clear, emit, slots, disabled, readonly, open, setOpen, referenceRef }) =>
+      ? ({ props, attrs, value, clear, emit, slots, disabled, readonly, open, setOpen, referenceRef, size }) =>
           h(
             PickerField,
             {
               ...Object.fromEntries(Object.keys(fieldDecoratorProps).map((key) => [key, props[key]])),
+              size: size ?? props.size ?? 'md',
+              variant: 'outline',
               ...attrs,
               ref: referenceRef,
               class: ['mp-date-range', attrs.class],
@@ -86,6 +88,7 @@ export function dateFieldAdapter(range: boolean, renderer?: Component): FieldPre
           )
       : undefined,
     defaultPresentation: 'popup',
+    placeholder: range ? undefined : () => t('datePickerHint'),
     text: (value, props) =>
       (Array.isArray(value) ? value : [value])
         .map((part) => formatDateValue(part, props))

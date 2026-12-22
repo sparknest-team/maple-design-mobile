@@ -45,17 +45,6 @@
       "kind": "boolean"
     },
     {
-      "name": "panel-type",
-      "description": "Paired column wheels",
-      "type": "'picker'",
-      "defaultValue": "'picker'",
-      "kind": "enum",
-      "options": [
-        "picker"
-      ],
-      "initial": "picker"
-    },
-    {
       "name": "format",
       "description": "字符串解析、显示及输出格式",
       "type": "string",

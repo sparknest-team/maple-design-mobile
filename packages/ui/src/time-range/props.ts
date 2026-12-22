@@ -18,7 +18,6 @@ import { emptyValueProp } from '../utils/empty-value'
 import { popupContainerProp } from '../utils/popup-container'
 import { props as timeRangePickerPropsSource } from './picker-props'
 
-export type TimeRangePanelType = 'picker'
 export type TimeRangeEditMode = import('../_components/field-presentation/context').FieldEditMode
 
 export const props = {
@@ -47,10 +46,6 @@ export const props = {
   open: {
     type: Boolean,
     default: undefined,
-  },
-  panelType: {
-    type: String as PropType<TimeRangePanelType>,
-    default: 'picker',
   },
   /** 字符串解析、显示及输出格式；默认 HH:mm:ss。 */
   format: String,

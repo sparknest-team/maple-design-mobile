@@ -96,7 +96,7 @@
 
 `time-zone="Asia/Shanghai"` 使用 IANA 时区名。`Date`、毫秒时间戳表示真实时刻，切换时区只改变展示；字符串按目标时区的当地时间解释。`min`、`max`、手输、快捷项、事件和禁用规则使用相同协议；事件中的 `Date` 仍是真实时刻。未设置时保持浏览器本地时区行为。夏令时不存在的时间拒绝选择，重复出现的时间取第一次，非法时区禁止提交。
 
-`interactive-mode` 支持 `page`（默认）、`scroll`、`line`。`scroll` 在 `min` / `max` 间展示多月，默认开启 `use-virtual-scroll`，只渲染视口附近月份；未提供边界时使用初始视口前后各一年。`line` 使用独立星期表头和一行日期，复用日历日期按钮的圆形选中态；标题显示本周起止日期，前后按钮按周切换。浏览和翻周不会提交表单；选择、取消、确认仍沿用 Maple 字段草稿机制。
+`interactive-mode` 同时作用于字段和独立面板，支持 `scroll`（默认）、`page`、`line`、`picker`。`scroll` 在 `min` / `max` 间展示多月，默认开启 `use-virtual-scroll`，只渲染视口附近月份；未提供边界时使用初始视口前后各一年。`line` 使用独立星期表头和一行日期，复用日历日期按钮的圆形选中态；标题显示本周起止日期，前后按钮按周切换。`picker` 切换为列式滚轮选择。浏览和翻周不会提交表单；选择、取消、确认仍沿用 Maple 字段草稿机制。
 
 这两个视图支持日精度日期与日期时间，日期时间继续使用原有快捷时间和详细时间滚轮；范围端点摘要、单端点锁定、反序反馈及确认／取消继续由原封装管理。年／月／周精度沿用原有面板。设置 `use-virtual-scroll="false"` 会渲染全部月份，大范围建议保持虚拟滚动。
 
@@ -116,7 +116,7 @@
 
 ### 字符串模型：年月日、年月与月日范围
 
-`format` 决定显示，`value-format` 决定提交值。下面直接得到 `"2026-09-10"`、`"2026-09"` 或 `["09-10", "10-10"]`，无需将 Date 再转换。日期范围使用数组。`MM-DD` 没有年份，解析时使用当前年，不能表示跨年先后或某个明确年份的 2 月 29 日；有跨年、时区或闰年要求时保留 `YYYY-MM-DD`，在业务提交时单独映射月日。默认仍是 page，未指定 timeZone 使用浏览器本地时区。
+`format` 决定显示，`value-format` 决定提交值。下面直接得到 `"2026-09-10"`、`"2026-09"` 或 `["09-10", "10-10"]`，无需将 Date 再转换。日期范围使用数组。`MM-DD` 没有年份，解析时使用当前年，不能表示跨年先后或某个明确年份的 2 月 29 日；有跨年、时区或闰年要求时保留 `YYYY-MM-DD`，在业务提交时单独映射月日。默认交互模式为 `scroll`，未指定 timeZone 使用浏览器本地时区。
 
 ```demo
 ../example/demos/string-values.vue
@@ -141,9 +141,9 @@
 
 ## 内容与展示
 
-### 日历模式
+### 交互模式
 
-字段用 panel-type 选择日历或滚轮，独立面板用 presentation。
+字段与独立面板统一通过 `interactive-mode`（`scroll | page | line | picker`，默认 `scroll`）切换多月滚动日历、翻页月历、单周行与列式滚轮。
 
 ```demo
 ../example/demos/calendar-mode.vue
@@ -330,9 +330,9 @@ actions 插槽提供 `{ confirm, disabled, selectNow, nowDisabled }`。自定义
 
 日期范围与日期时间范围始终只修改当前端：手动选择和“此刻”均不交换起止值。起止倒置时保留草稿，在底部显示红色提示并禁用确认；修正后提示消失，仍需显式确认。取消弹层会恢复已确认值。日期边界、禁用日期／时间和锁定端点限制仍生效。时间范围组件保留“次日”逻辑。
 
-### 日历模式
+### 交互模式
 
-独立面板和字段弹层默认使用日历；单值面板不显示顶部摘要。带时间时，日历右侧显示每半小时一项的快捷时间 Picker，底部显示当前日期、时间和一个时钟按钮。点击时钟打开详细时间 Picker，图标变为日历，点击可返回日期面板。设置 `presentation="picker"` 可显式使用日期列滚轮。
+独立面板与字段弹层默认使用 `interactive-mode="scroll"`，可切换 `scroll`、`page`、`line` 与 `picker`。单值面板不显示顶部摘要；带时间时底部显示可展开的时间滚轮区，设置 `interactive-mode="picker"` 可使用日期列滚轮。
 
 ```demo
 ../example/demos/picker-calendar.vue
@@ -374,12 +374,10 @@ actions 插槽提供 `{ confirm, disabled, selectNow, nowDisabled }`。自定义
 
 ### 日期时间
 
-通过 `show-time` 开启日期+时间。字段通过 `panel-type`、独立 DatePicker 通过 `presentation` 选择内容形态：
+通过 `show-time` 开启日期+时间。字段与独立 `DatePicker` 统一通过 `interactive-mode` 选择交互形态：
 
-- `calendar`：日历内容，带时间时使用相应的时间选择工具
-
-- `calendarPicker`：底部左右按钮切换日历与时/分（秒）列
-- `picker`：底部左右按钮切换年/月/日列与时/分（秒）列，编辑其中一部分会保留另一部分
+- `scroll` / `page` / `line`：日历视图，带时间时底部附带可展开的时/分（秒）滚轮栏
+- `picker`：顶部左右按钮切换年/月/日列与时/分（秒）列，编辑其中一部分会保留另一部分
 
 ```demo
 ../example/demos/picker-date-time.vue
@@ -410,7 +408,7 @@ actions 插槽提供 `{ confirm, disabled, selectNow, nowDisabled }`。自定义
 | `format` | 显示与手输格式；函数只展示，无反向手输解析 | `string \| ((date: Date) => string)` | 按精度/时间配置 |
 | `hint` | 浮动占位提示；存在 Form 外置标签时不浮动 | `boolean` | `false` |
 | `input-editable` | 允许手输；不影响面板选择入口 | `boolean` | `true` |
-| `interactive-mode` | Maple 日历视口模式；不是字段编辑模式 | `page \| scroll \| line` | `page` |
+| `interactive-mode` | 字段与独立面板的交互模式，独立于 `edit-mode` | `scroll \| page \| line \| picker` | `scroll` |
 | `loading` | 手动加载反馈，不从事件返回值推导 | `boolean` | `false` |
 | `loading-mode` | 加载指示器样式。default 显示指示器，line 在底部显示进度线。 需要禁止编辑时单独设置。 | `default \| line` | default |
 | `max` | 包含上界，非法的已提供边界不会被静默忽略 | `DateValue` | `undefined` |
@@ -419,7 +417,6 @@ actions 插槽提供 `{ confirm, disabled, selectNow, nowDisabled }`。自定义
 | `multiple` | Maple 多选；避免同时开启范围模式 | `boolean` | `false` |
 | `open` | 受控编辑层开关 | `boolean` | `undefined` |
 | `open-trigger-target` | 点击整个字段或仅图标打开；不限制键盘打开 | `field \| icon` | field |
-| `panel-type` | Maple 字段面板形态，独立于 editMode | `calendar \| picker \| calendarPicker` | `calendar` |
 | `picker-props` | Maple 日期/时间滚轮展示配置，不接管根模型与规则 | `DateWheelOptions` | `{}` |
 | `placeholder` | 字段占位文字，未设跟随 Locale | `string` | `undefined` |
 | `popup-container` | 编辑层挂载容器，false 保持原位 | `PopupContainer` | 共享容器缺省 |
@@ -492,14 +489,13 @@ actions 插槽提供 `{ confirm, disabled, selectNow, nowDisabled }`。自定义
 | `empty-value` | 清空输出或同步工厂，不改变 emptyValues 识别 | `DateValue \| null \| (() => DateValue \| null \| undefined)` | `undefined` |
 | `format` | 显示与手输格式；函数只展示，无反向手输解析 | `string \| ((date: Date) => string)` | 按精度/时间配置 |
 | `hint` | Maple 摘要提示，摘要区域显示时生效 | `string` | `Locale` |
-| `interactive-mode` | Maple 日历视口模式；不是字段编辑模式 | `page \| scroll \| line` | `page` |
+| `interactive-mode` | 字段与独立面板的交互模式，独立于 `edit-mode` | `scroll \| page \| line \| picker` | `scroll` |
 | `max` | 包含上界，非法的已提供边界不会被静默忽略 | `DateValue` | `undefined` |
 | `min` | 包含下界，非法的已提供边界不会被静默忽略 | `DateValue` | `undefined` |
 | `model-value` | 外部日期值；undefined 为非受控，null 为显式空值 | `DateValue \| DateValue[] \| null` | `undefined` |
 | `multiple` | Maple 多选；避免同时开启范围模式 | `boolean` | `false` |
 | `picker-props` | Maple 日期/时间滚轮展示配置，不接管根模型与规则 | `DateWheelOptions` | `{}` |
 | `picker-value` | 受控日历视口，不是选中值；范围视口含两个日期 | `Date \| string \| number \| (Date \| string \| number \| null \| undefined)[] \| null \| undefined` | `undefined` |
-| `presentation` | Maple 独立面板展示方式 | `calendar \| picker \| calendarPicker` | `calendarPicker` |
 | `preview-shortcut` | 悬停/聚焦快捷项时预览，不提交 | `boolean` | `true` |
 | `range` | Maple 通用独立面板的范围模式 | `boolean` | `false` |
 | `readonly` | 只读面板，不改变候选或提交 | `boolean` | `false` |

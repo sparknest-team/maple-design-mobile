@@ -23,8 +23,9 @@ it.each([false, 'body'] as const)(
     try {
       await flushPromises()
       const label = wrapper.get('label').element
-      const closed = wrapper.get('button#account').element
-      expect(label.control).toBe(closed)
+      const closed = () => wrapper.get('div#account[role="button"]').element
+      expect(label.htmlFor).toBe('account')
+      expect(closed().id).toBe('account')
       open.value = true
       await flushPromises()
       expect(label.control?.tagName).toBe('INPUT')
@@ -39,7 +40,7 @@ it.each([false, 'body'] as const)(
       second.value = false
       open.value = false
       await flushPromises()
-      expect(label.control).toBe(closed)
+      expect(wrapper.get(`div#${id.value}[role="button"]`).element).toBeTruthy()
       expect(label.htmlFor).toBe(id.value)
     } finally {
       wrapper.unmount()

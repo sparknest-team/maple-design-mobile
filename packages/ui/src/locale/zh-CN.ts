@@ -113,6 +113,7 @@ export const defaultDateTextDateTimeRangeOrderError = '结束时间不能早于�
 export const defaultDateTextDatePickerHint = '选择日期'
 export const defaultDateTextDatePickerColumnYear = '年'
 export const defaultDateTextDatePickerColumnMonth = '月'
+export const defaultDateTextDatePickerColumnQuarter = '季度'
 export const defaultDateTextDatePickerColumnDay = '日'
 export const defaultDateTextTimePickerHint = '选择时间'
 export const defaultDateTextRangeStartPlaceholder = '选择开始'
@@ -305,12 +306,16 @@ export default {
   dateRangeOrderError: defaultDateTextDateRangeOrderError,
   dateTimeRangeOrderError: defaultDateTextDateTimeRangeOrderError,
   timeRangeOrderError: defaultTemporalOrderError,
+  'dateQuick.open': '快捷选择',
+  'dateQuick.tab': '快捷',
+  'dateQuick.custom': '自定义',
   datePickerNowButtonText: defaultTemporalNow,
   dateRangeByEndpoint: '按起止',
   dateRangeByPart: '按日期和时间',
   datePickerHint: defaultDateTextDatePickerHint,
   datePickerColumnYear: defaultDateTextDatePickerColumnYear,
   datePickerColumnMonth: defaultDateTextDatePickerColumnMonth,
+  datePickerColumnQuarter: defaultDateTextDatePickerColumnQuarter,
   datePickerColumnDay: defaultDateTextDatePickerColumnDay,
   datePickerColumnHour: defaultTemporalHour,
   datePickerColumnMinute: defaultTemporalMinute,

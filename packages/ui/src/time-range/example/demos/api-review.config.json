@@ -214,17 +214,6 @@
       "initial": "field"
     },
     {
-      "name": "panel-type",
-      "description": "移动范围字段的面板形态",
-      "type": "'picker'",
-      "defaultValue": "'picker'",
-      "kind": "enum",
-      "options": [
-        "picker"
-      ],
-      "initial": "picker"
-    },
-    {
       "name": "picker-props",
       "description": "滚轮展示配置，不能覆盖拥有者模型和规则",
       "type": "TimeWheelPresentationProps",

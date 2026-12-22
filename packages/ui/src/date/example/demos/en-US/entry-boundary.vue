@@ -9,31 +9,44 @@ const panelValue = ref<Date | string | number | (Date | string | number | null |
   '2025-02-12',
 )
 const week = ref<0 | 1 | 6>(1)
-const presentation = ref<'picker' | 'calendar'>('calendar')
+const mode = ref<'picker' | 'scroll' | 'page'>('scroll')
 </script>
 
 <template>
   <div class="entry-demo">
     <p>Limit selectable dates to February 2025; removing limits does not change the existing selection.</p>
     <mp-button @click="limited = !limited">{{ limited ? 'Remove limits' : 'Apply limits' }}</mp-button>
-    <p>The root presentation selects the view. Nested date-picker-props only configures calendar appearance.</p>
-    <mp-space>
-      <mp-button @click="presentation = 'picker'">Wheel</mp-button>
-      <mp-button @click="presentation = 'calendar'">Calendar</mp-button>
-    </mp-space>
+    <p>The root interactive-mode selects the view. Nested date-picker-props only configures calendar appearance.</p>
+    <mp-radio-group
+      v-model="mode"
+      variant="enclosed"
+      size="sm"
+      aria-label="Interactive mode"
+      :options="[
+        { label: 'Wheel', value: 'picker' },
+        { label: 'Scroll calendar', value: 'scroll' },
+        { label: 'Paged calendar', value: 'page' },
+      ]"
+    />
     <p>Changing the first weekday updates both headers and date columns, without changing the selection.</p>
-    <mp-space wrap>
-      <mp-button @click="week = 0">Sunday first</mp-button>
-      <mp-button @click="week = 1">Monday first</mp-button>
-      <mp-button @click="week = 6">Saturday first</mp-button>
-    </mp-space>
+    <mp-radio-group
+      v-model="week"
+      variant="enclosed"
+      size="sm"
+      aria-label="First day of week"
+      :options="[
+        { label: 'Sunday first', value: 0 },
+        { label: 'Monday first', value: 1 },
+        { label: 'Saturday first', value: 6 },
+      ]"
+    />
     <div>
       <p>Field: input and popup ownership; use date-picker-props for presentation.</p>
       <mp-date
         v-model="fieldValue"
         :min="limited ? '2025-02-01' : undefined"
         :max="limited ? '2025-02-28' : undefined"
-        :panel-type="presentation"
+        :interactive-mode="mode"
         :date-picker-props="{ dayStartOfWeek: week }"
         placeholder="Select date"
       />
@@ -44,7 +57,7 @@ const presentation = ref<'picker' | 'calendar'>('calendar')
         v-model="panelValue"
         :min="limited ? '2025-02-01' : undefined"
         :max="limited ? '2025-02-28' : undefined"
-        :presentation="presentation"
+        :interactive-mode="mode"
         :day-start-of-week="week"
         :disable-confirm="false"
       />

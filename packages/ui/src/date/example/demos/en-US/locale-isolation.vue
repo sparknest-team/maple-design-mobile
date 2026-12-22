@@ -9,8 +9,8 @@ const numericModel = ref('2025-01-15')
   <p>
     Switch the language in the header. Display and typed text follow the UI language; the model protocol stays stable.
   </p>
-  <mp-date v-model="monthModel" value-format="YYYY MMMM DD" format="YYYY MMMM DD" panel-type="calendar" />
+  <mp-date v-model="monthModel" value-format="YYYY MMMM DD" format="YYYY MMMM DD" />
   <p>Month-name model (stable English protocol): {{ monthModel }}</p>
-  <mp-date v-model="numericModel" format="YYYY MMMM DD" panel-type="calendar" />
+  <mp-date v-model="numericModel" format="YYYY MMMM DD" />
   <p>Numeric model: {{ numericModel }}</p>
 </template>

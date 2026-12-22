@@ -9,22 +9,16 @@ const datesWithTime = ref(['2026-12-02 09:00:00', '2026-12-05 18:00:00'])
 
 <template>
   <div class="grouping-example">
-    <div>
-      <mp-button
-        size="sm"
-        :variant="grouping === 'endpoint' ? 'tonal' : 'text'"
-        :aria-pressed="grouping === 'endpoint'"
-        @click="grouping = 'endpoint'"
-        >By endpoint</mp-button
-      >
-      <mp-button
-        size="sm"
-        :variant="grouping === 'part' ? 'tonal' : 'text'"
-        :aria-pressed="grouping === 'part'"
-        @click="grouping = 'part'"
-        >Shared calendar</mp-button
-      >
-    </div>
+    <mp-radio-group
+      v-model="grouping"
+      variant="enclosed"
+      size="sm"
+      aria-label="Range selection mode"
+      :options="[
+        { label: 'By endpoint', value: 'endpoint' },
+        { label: 'Shared calendar', value: 'part' },
+      ]"
+    />
     <mp-checkbox v-model="withTime" edit-mode="direct">Include time</mp-checkbox>
     <template v-if="withTime">
       <mp-date-range v-model="datesWithTime" :range-grouping="grouping" show-time />

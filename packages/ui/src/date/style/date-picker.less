@@ -504,43 +504,55 @@
 }
 
 .mp-date-picker {
-  &__editor-main {
-    flex: 1;
-    min-width: 0;
-  }
-  &__editor--with-time {
+  &__editor {
+    position: relative;
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--mp-sys-space-2);
-    align-items: flex-start;
-    .mp-date-picker-header {
-      padding-inline: var(--mp-sys-space-2);
-    }
-    .mp-date-picker-header__value {
-      white-space: nowrap;
-      padding-inline: var(--mp-sys-space-1);
-    }
-  }
-  &__quick-time {
-    flex: 0 0 var(--mp-internal-temporal-panel-quick-time-width);
+    flex-direction: column;
+    width: 100%;
     min-width: 0;
-    margin-inline-end: var(--mp-internal-temporal-panel-inset);
-    border-radius: var(--mp-internal-temporal-panel-border-radius);
-    overflow: hidden;
+
+    &--time-expanded {
+      min-height: 332px;
+      padding-block-end: 90px;
+      box-sizing: border-box;
+    }
   }
-  &__quick-time--fields {
-    flex: 1 1 var(--mp-date-picker-panel-date-width);
-    min-width: var(--mp-date-picker-panel-date-width);
+  &__editor-main {
+    position: relative;
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
   }
-  &__quick-time-wheel {
-    --mp-picker-background-color: var(--mp-color-fill-1);
+  &__floating-time {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 3;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 2px var(--mp-internal-temporal-panel-inset) var(--mp-sys-space-2);
+    background: var(--mp-date-picker-panel-background-color);
+    border-block-start: 1px solid var(--mp-color-border-2);
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.04);
+
+    &--expanded {
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: 0;
+      z-index: 6;
+      box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .mp-date-picker__column-labels {
+      height: 22px;
+    }
+
+    .mp-picker {
+      .temporal-wheel();
+    }
+  }
+  &__time-wheel {
     .temporal-wheel();
   }
-}
-
-.mp-date-picker__editor--with-time:has(> .mp-date-picker__quick-time--fields) > .mp-date-picker__editor-main {
-  flex: 1 1 var(--mp-date-picker-panel-date-width);
-  min-width: ~'min(100%, var(--mp-date-picker-panel-date-width))';
 }
 
 .mp-date-picker-header__arrow:dir(rtl) svg {

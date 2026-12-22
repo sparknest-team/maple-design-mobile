@@ -172,8 +172,8 @@ import { List, ListItem, type ListProps, type ListInstance, type ListItemInstanc
 | `--mp-list-line-height` | `1.5` | `line-height` |
 | `--mp-list-line-height-header` | `1.5` | `line-height` |
 | `--mp-list-loading-padding` | `16px` | `padding` |
-| `--mp-list-size-lg-padding-horizontal-footer` | `16px` | `padding` |
-| `--mp-list-size-lg-padding-horizontal-header` | `16px` | `padding` |
+| `--mp-list-size-lg-padding-horizontal-footer` | `20px` | `padding` |
+| `--mp-list-size-lg-padding-horizontal-header` | `20px` | `padding` |
 | `--mp-list-size-lg-padding-horizontal-item` | `20px` | `padding` |
 | `--mp-list-size-lg-padding-vertical-footer` | `12px` | `padding` |
 | `--mp-list-size-lg-padding-vertical-header` | `12px` | `padding` |
@@ -184,8 +184,8 @@ import { List, ListItem, type ListProps, type ListInstance, type ListItemInstanc
 | `--mp-list-size-md-padding-vertical-footer` | `12px` | `padding` |
 | `--mp-list-size-md-padding-vertical-header` | `12px` | `padding` |
 | `--mp-list-size-md-padding-vertical-item` | `12px` | `padding` |
-| `--mp-list-size-sm-padding-horizontal-footer` | `16px` | `padding` |
-| `--mp-list-size-sm-padding-horizontal-header` | `16px` | `padding` |
+| `--mp-list-size-sm-padding-horizontal-footer` | `12px` | `padding` |
+| `--mp-list-size-sm-padding-horizontal-header` | `12px` | `padding` |
 | `--mp-list-size-sm-padding-horizontal-item` | `12px` | `padding` |
 | `--mp-list-size-sm-padding-vertical-footer` | `12px` | `padding` |
 | `--mp-list-size-sm-padding-vertical-header` | `12px` | `padding` |

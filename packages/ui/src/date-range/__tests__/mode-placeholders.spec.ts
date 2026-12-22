@@ -24,30 +24,30 @@ for (const editMode of ['standalone', 'direct', 'popup'] as const) {
           showTime,
           disableConfirm: false,
           defaultPickerValue: showTime ? ['2026-10-01 00:00:00', '2026-11-01 00:00:00'] : ['2026-10-01', '2026-11-01'],
-          ...(editMode === 'standalone' ? { presentation: 'calendar' } : { editMode, open: true }),
+          ...(editMode === 'standalone' ? {} : { editMode, open: true }),
         },
         global: { stubs },
       })
       try {
         await flushPromises()
-        const summaries = () => wrapper.findAll('.mp-date-range-picker__summary-date').map((part) => part.text())
-        expect(summaries()).toEqual(['选择开始', '选择结束'])
-        expect(wrapper.findAll('.mp-date-range-picker__summary-time')).toHaveLength(0)
+        const endpointTabs = () => wrapper.findAll('.mp-date-panel__endpoint-tab').map((part) => part.text())
+        expect(endpointTabs()).toEqual(['开始', '结束'])
+        expect(wrapper.find('.mp-date-range-picker__summaries').exists()).toBe(false)
         expect(wrapper.getComponent(DatePanelContent).text()).not.toContain('—')
-        const choose = wrapper.findAll('.mp-day-picker__body button').find((button) => button.text() === '20')!
+        const choose = wrapper.get('button[aria-label="2026-10-20"]')
         await choose.trigger('click')
-        expect(summaries()[0]).toBe('2026-10-20')
-        expect(summaries()[1]).toBe('选择结束')
         const draft = wrapper.getComponent(DatePanelContent).props('value') as string[]
-        for (const mode of ['picker', 'calendar'] as const) {
-          await wrapper.setProps(editMode === 'standalone' ? { presentation: mode } : { panelType: mode })
+        expect((draft[0] ?? '').slice(0, 10)).toBe('2026-10-20')
+        expect(draft[1]).toBeFalsy()
+        for (const mode of ['picker', 'scroll'] as const) {
+          await wrapper.setProps({ interactiveMode: mode })
           await flushPromises()
           expect(wrapper.find('.mp-date-range-picker__date-wheel').exists()).toBe(mode === 'picker')
-          expect(wrapper.find('.mp-day-picker__body').exists()).toBe(mode === 'calendar')
+          expect(wrapper.find('.mp-calendar-viewport').exists()).toBe(mode === 'scroll')
           const current = wrapper.getComponent(DatePanelContent).props('value') as string[]
           expect(current[0]).toBe(draft[0])
           expect(current[1]).toBe(draft[0])
-          expect(summaries()).toEqual(['2026-10-20', '2026-10-20'])
+          expect(endpointTabs()).toEqual(['开始', '结束'])
           expect(wrapper.emitted('update:modelValue')).toBeUndefined()
         }
       } finally {
@@ -57,16 +57,13 @@ for (const editMode of ['standalone', 'direct', 'popup'] as const) {
   }
 }
 
-it('translates empty date-time endpoint prompts when the locale changes', async () => {
+it('translates top endpoint tabs when the locale changes', async () => {
   const wrapper = mount(DateRangePicker, { props: { rangeGrouping: 'endpoint', modelValue: [], showTime: true } })
   try {
     Locale.use('en-US')
     await nextTick()
-    expect(wrapper.findAll('.mp-date-range-picker__summary-date').map((part) => part.text())).toEqual([
-      'Select start',
-      'Select end',
-    ])
-    expect(wrapper.findAll('.mp-date-range-picker__summary-time')).toHaveLength(0)
+    expect(wrapper.findAll('.mp-date-panel__endpoint-tab').map((part) => part.text())).toEqual(['Start', 'End'])
+    expect(wrapper.find('.mp-date-range-picker__summaries').exists()).toBe(false)
     expect(wrapper.emitted('update:modelValue')).toBeUndefined()
   } finally {
     wrapper.unmount()

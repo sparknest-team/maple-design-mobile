@@ -17,15 +17,7 @@ import FormItem from '../FormItem.vue'
 const file = (id: string) => ({ id, uid: id, name: id + '.txt', status: 'success' })
 const cases: any[] = [
   ['Time', TimeField, TimePicker, '09:30', '10:30', '11:30', { format: 'HH:mm' }],
-  [
-    'Date',
-    DateField,
-    DatePanel,
-    '2026-10-19',
-    '2026-10-21',
-    '2026-10-23',
-    { valueFormat: 'YYYY-MM-DD', panelType: 'calendar' },
-  ],
+  ['Date', DateField, DatePanel, '2026-10-19', '2026-10-21', '2026-10-23', { valueFormat: 'YYYY-MM-DD' }],
   [
     'DateRange',
     DateRange,
@@ -33,7 +25,7 @@ const cases: any[] = [
     ['2026-10-19', '2026-10-22'],
     ['2026-10-23', '2026-10-25'],
     ['2026-10-26', '2026-10-28'],
-    { valueFormat: 'YYYY-MM-DD', panelType: 'calendar' },
+    { valueFormat: 'YYYY-MM-DD' },
   ],
   [
     'TimeRange',

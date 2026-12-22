@@ -15,27 +15,13 @@ const disabledYear = (date: Date) => date.getFullYear() === 2100
   <mp-space direction="column" :size="16">
     <mp-form :model="model">
       <mp-form-item field="days" label="跨月日期"
-        ><mp-date-range
-          v-model="model.days"
-          panel-type="calendar"
-          value-format="YYYY-MM-DD"
-          :disabled-date="disabledDay"
+        ><mp-date-range v-model="model.days" value-format="YYYY-MM-DD" :disabled-date="disabledDay"
       /></mp-form-item>
       <mp-form-item field="months" label="跨年月份"
-        ><mp-date-range
-          v-model="model.months"
-          panel-type="calendar"
-          type="month"
-          value-format="YYYY-MM"
-          :disabled-date="disabledMonth"
+        ><mp-date-range v-model="model.months" type="month" value-format="YYYY-MM" :disabled-date="disabledMonth"
       /></mp-form-item>
       <mp-form-item field="years" label="跨页年份"
-        ><mp-date-range
-          v-model="model.years"
-          panel-type="calendar"
-          type="year"
-          value-format="YYYY"
-          :disabled-date="disabledYear"
+        ><mp-date-range v-model="model.years" type="year" value-format="YYYY" :disabled-date="disabledYear"
       /></mp-form-item>
     </mp-form>
     <ModelOutput>{{ JSON.stringify(model, null, 2) }}</ModelOutput>

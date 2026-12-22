@@ -21,7 +21,7 @@ onThemeChange()
   <mp-date-range-picker v-model="ranges.basic" />
 
   <app-type>{{ t('calendarMode') }}</app-type>
-  <mp-date-range-picker v-model="ranges.calendar" presentation="calendar" />
+  <mp-date-range-picker v-model="ranges.calendar" interactive-mode="page" />
 
   <app-type>{{ t('dateTimeCalendarPicker') }}</app-type>
   <mp-date-range-picker
@@ -30,7 +30,6 @@ onThemeChange()
     :time-fields="['hour', 'minute']"
     format="YYYY-MM-DD HH:mm"
     value-format="YYYY-MM-DD HH:mm"
-    presentation="calendarPicker"
   />
 
   <app-type>{{ t('dateTimePicker') }}</app-type>
@@ -40,14 +39,15 @@ onThemeChange()
     :time-fields="['hour', 'minute']"
     format="YYYY-MM-DD HH:mm"
     value-format="YYYY-MM-DD HH:mm"
-    presentation="picker"
+    range-grouping="endpoint"
+    interactive-mode="picker"
   />
 
   <app-type>{{ t('yearRange') }}</app-type>
-  <mp-date-range-picker v-model="ranges.year" presentation="picker" type="year" />
+  <mp-date-range-picker v-model="ranges.year" range-grouping="endpoint" interactive-mode="picker" type="year" />
 
   <app-type>{{ t('monthRange') }}</app-type>
-  <mp-date-range-picker v-model="ranges.month" presentation="picker" type="month" />
+  <mp-date-range-picker v-model="ranges.month" range-grouping="endpoint" interactive-mode="picker" type="month" />
 
   <app-type>{{ t('readonly') }}</app-type>
   <mp-date-range-picker v-model="ranges.readonly" readonly />

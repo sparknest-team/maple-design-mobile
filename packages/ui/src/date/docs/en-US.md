@@ -97,7 +97,7 @@ Date headings, weekdays and action labels follow the local language settings. Wr
 
 `time-zone` accepts an IANA zone such as `America/New_York`. Dates and millisecond timestamps represent instants; strings represent civil time in that zone. Display, text entry, limits, shortcuts and disabled rules share this protocol. Event Dates remain actual instants. Omit the prop for existing host-local behavior. DST gaps are rejected, folds choose the earlier instant, and invalid zones block submission.
 
-`interactive-mode` is `page` by default. `scroll` shows months between the limits with `use-virtual-scroll` enabled by default; without limits, the initial viewport has a one-year window on each side. `line` separates weekday headings from a row of dates, reuses round date selection, and labels the visible week with its date range. Previous/next buttons move by one week. Navigation never commits a field draft. Day-precision date-time uses these views together with the existing quick-time and detailed wheels. Range summaries, endpoint locks, reversed-range feedback and confirmation remain owned by the existing field transaction. Non-day precision retains its existing renderer.
+`interactive-mode` applies to both fields and standalone panels (`scroll` by default, plus `page`, `line`, and `picker`). `scroll` shows months between the limits with `use-virtual-scroll` enabled by default; without limits, the initial viewport has a one-year window on each side. `line` separates weekday headings from a row of dates, reuses round date selection, and labels the visible week with its date range. Previous/next buttons move by one week. `picker` switches to column wheels. Navigation never commits a field draft. Day-precision date-time uses these views together with the existing quick-time and detailed wheels. Range summaries, endpoint locks, reversed-range feedback and confirmation remain owned by the existing field transaction. Non-day precision retains its existing renderer.
 
 Virtual months have equal height and six week rows. Customize `--mp-date-calendar-scroll-height`, `--mp-date-calendar-month-height`, `--mp-date-calendar-row-height` and `--mp-date-calendar-line-height` together. Existing calendar color tokens cover both brands and light/dark modes. Disabling virtualization renders the entire range.
 
@@ -115,7 +115,7 @@ Virtual months have equal height and six week rows. Customize `--mp-date-calenda
 
 ### String models: date, month and month/day ranges
 
-`format` controls display; `value-format` controls the model and emitted value. The examples produce `"2026-09-10"`, `"2026-09"` and `["09-10", "10-10"]` directly. `MM-DD` has no year and parsing uses the current year; it cannot express cross-year ordering or a leap day in a specific year. For those cases retain `YYYY-MM-DD` and map the submitted payload in application code. The default calendar remains page mode and the default timezone remains browser-local.
+`format` controls display; `value-format` controls the model and emitted value. The examples produce `"2026-09-10"`, `"2026-09"` and `["09-10", "10-10"]` directly. `MM-DD` has no year and parsing uses the current year; it cannot express cross-year ordering or a leap day in a specific year. For those cases retain `YYYY-MM-DD` and map the submitted payload in application code. The default interactive mode is `scroll` and the default timezone remains browser-local.
 
 ```demo
 ../example/demos/en-US/string-values.vue
@@ -140,11 +140,11 @@ The mobile calendar button has these local extension variables:
 
 ## Content and presentation
 
-### Calendar Mode
+### Interactive Mode
 
 Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overrides. Calendar dates, months and years follow reading order; navigation icons mirror, while date values keep their meaning. In paged grids, Left/Right moves focus visually, Up/Down moves one row, and Home/End moves to the row boundary, skipping disabled items. Focus navigation does not select; Enter/Space keeps the existing selection behavior. Navigation is bounded by the displayed grid. Field popovers inherit their source direction.
 
-Set panel-type on a field or presentation on a standalone panel to choose the calendar or wheel view.
+Set `interactive-mode` (`scroll | page | line | picker`, default `scroll`) on either a field or a standalone panel to switch among continuous scrolling months, paged months, a single-week row, and column wheels.
 
 ```demo
 ../example/demos/en-US/calendar-mode.vue
@@ -314,9 +314,9 @@ The actions slot provides `{ confirm, disabled, selectNow, nowDisabled }`. Custo
 
 Date and date-time ranges edit only the active endpoint. Neither manual selection nor Now swaps endpoints. Reversed drafts show a red footer message and disable Confirm until corrected; correcting the range still requires explicit confirmation. Cancel discards the draft. Bounds, disabled date/time rules and locked endpoints remain enforced. Time-only ranges retain their next-day behavior.
 
-### Calendar Mode
+### Interactive Mode
 
-Standalone panels use a calendar by default and display date and time controls together. Set `presentation="picker"` explicitly to use column wheels.
+Standalone panels use `interactive-mode="scroll"` by default and support switching across `scroll`, `page`, `line`, and `picker`.
 
 ```demo
 ../example/demos/en-US/picker-calendar.vue
@@ -358,12 +358,10 @@ Changing min or max updates the selectable dates immediately. The bound selectio
 
 ### Date Time
 
-Enable `show-time` for date and time. Fields select content through `panel-type`; standalone DatePicker uses `presentation`:
+Enable `show-time` for date and time. Both fields and standalone `DatePicker` select interaction through `interactive-mode`:
 
-- `calendar`: Calendar content with the corresponding time-selection tools when time is enabled
-
-- `calendarPicker`: the same buttons switch between the calendar and hour/minute(/second) columns
-- `picker`: the buttons switch between Y/M/D and hour/minute(/second) columns, preserving the other part of the value
+- `scroll` / `page` / `line`: Calendar view with the expandable time wheel bar when `show-time` is enabled
+- `picker`: Top switcher toggles between Y/M/D and hour/minute(/second) wheel columns, preserving the other part of the value
 
 The active button is highlighted. Date-only and time-only panels do not show these buttons. Changing views does not commit a value. Top summaries only display the value and cannot be clicked or focused.
 
@@ -396,7 +394,7 @@ The active button is highlighted. Date-only and time-only panels do not show the
 | `format` | Display/text-input format; a function only formats without reverse text parsing | `string \| ((date: Date) => string)` | From precision/time settings |
 | `hint` | Floating placeholder hint, suppressed by an outer Form label | `boolean` | `false` |
 | `input-editable` | Allow text input without removing panel selection | `boolean` | `true` |
-| `interactive-mode` | Maple calendar viewport mode, independent of field editing mode | `page \| scroll \| line` | `page` |
+| `interactive-mode` | Panel interaction mode for fields and standalone panels, independent of `edit-mode` | `scroll \| page \| line \| picker` | `scroll` |
 | `loading` | Manual loading feedback, independent of event return values | `boolean` | `false` |
 | `loading-mode` | Loading indicator style. Use default for the spinner or line for a progress line beneath the field. Loading does not implicitly disable editing or change readonly. Set those states separately. | `default \| line` | default |
 | `max` | Inclusive maximum; a supplied invalid boundary is not silently ignored | `DateValue` | `undefined` |
@@ -405,7 +403,6 @@ The active button is highlighted. Date-only and time-only panels do not show the
 | `multiple` | Maple multiple selection; avoid enabling range mode at the same time | `boolean` | `false` |
 | `open` | Controlled field editor opening | `boolean` | `undefined` |
 | `open-trigger-target` | Open by field or icon click, without restricting keyboard opening | `field \| icon` | field |
-| `panel-type` | Maple field panel presentation, independent of editMode | `calendar \| picker \| calendarPicker` | `calendar` |
 | `picker-props` | Maple date/time wheel presentation options, excluding the root model/rules | `DateWheelOptions` | `{}` |
 | `placeholder` | Field placeholder, following Locale when omitted | `string` | `undefined` |
 | `popup-container` | Editor container; false renders in place | `PopupContainer` | Shared container default |
@@ -478,14 +475,13 @@ The listener receives separate arguments: `value` follows `value-format`, `dates
 | `empty-value` | Clear output or synchronous factory, independent of emptyValues recognition | `DateValue \| null \| (() => DateValue \| null \| undefined)` | `undefined` |
 | `format` | Display/text-input format; a function only formats without reverse text parsing | `string \| ((date: Date) => string)` | From precision/time settings |
 | `hint` | Maple summary hint, effective when the summary region is displayed | `string` | `Locale` |
-| `interactive-mode` | Maple calendar viewport mode, independent of field editing mode | `page \| scroll \| line` | `page` |
+| `interactive-mode` | Panel interaction mode for fields and standalone panels, independent of `edit-mode` | `scroll \| page \| line \| picker` | `scroll` |
 | `max` | Inclusive maximum; a supplied invalid boundary is not silently ignored | `DateValue` | `undefined` |
 | `min` | Inclusive minimum; a supplied invalid boundary is not silently ignored | `DateValue` | `undefined` |
 | `model-value` | External date value; undefined is uncontrolled, null is explicitly empty | `DateValue \| DateValue[] \| null` | `undefined` |
 | `multiple` | Maple multiple selection; avoid enabling range mode at the same time | `boolean` | `false` |
 | `picker-props` | Maple date/time wheel presentation options, excluding the root model/rules | `DateWheelOptions` | `{}` |
 | `picker-value` | Controlled calendar viewport, separate from selection; range viewports contain two dates | `Date \| string \| number \| (Date \| string \| number \| null \| undefined)[] \| null \| undefined` | `undefined` |
-| `presentation` | Maple standalone-panel presentation | `calendar \| picker \| calendarPicker` | `calendarPicker` |
 | `preview-shortcut` | Preview shortcuts on hover/focus without committing | `boolean` | `true` |
 | `range` | Range mode of the Maple general standalone panel | `boolean` | `false` |
 | `readonly` | Readonly panel without candidate changes or commits | `boolean` | `false` |

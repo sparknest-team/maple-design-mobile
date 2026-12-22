@@ -147,17 +147,18 @@ Maple separates control corner geometry into three orthogonal layers so brand pr
 
 `Themes.convert(theme, converter)` replaces `px` numbers in values as text. The callback receives a signed numeric string and returns the replacement. This is not a CSS parser: matching text in strings and URLs is also replaced, so pass only dimension variables suitable for conversion.
 
-## Finding variables
+## Finding variables and override boundaries
 
-| Stack level | Example | Use case |
-| -------- | --------------------------------------------------------------- | ------------------------------- |
+| Stack level | Example | Use case & boundary |
+| --- | --- | --- |
 | Brand palette steps | `--mp-primary-1` … `--mp-primary-10` | Build a complete brand palette with RGB-channel values |
-| Semantic roles | `--mp-sys-color-content-primary`、`--mp-sys-color-surface-page` | General business text/page backgrounds |
-| Component variables | `--mp-button-primary-color`、`--mp-button-border-radius` | Target a particular component |
+| Semantic & shared archetypes | `--mp-sys-color-content-primary`, `--mp-sys-color-accent`, `--mp-sys-popup-radius`, `--mp-sys-option-radius`, `--mp-sys-control-radius` | Unify page/text roles, selection accents, and **restyle all popups, options, and shared internal sub-panels globally in one line** |
+| Public component variables | `--mp-button-primary-color`, `--mp-button-border-radius`, `--mp-field-border-radius` | Target a single component or form field shell without side effects |
+| Internal variables | `--mp-internal-*` and private `_components/*` registers | **Never override**: reserved for internal state registers, parent–child layout math, and JS runtime measurements; rejected by `StyleVars` types and theme contract gates |
 
 Use RGB channels through `var(--mp-primary-6)`. Use complete color/dimension values as documented. `--mp-sys-font-family` is the font entry; applications supply font files.
 
-See [Design Token layers](/en-US/guide/design-tokens/) and component style-variable tables. For form interaction, see [Form](/en-US/components/form/).
+See [Design Tokens and CSS Variables](/en-US/guide/design-tokens/) for the complete shared archetype catalog (`control-*`, `popup-*`, `option-*`, `surface-card-*`) and the `CSS Variables` section at the bottom of each component page for public per-component variables. For form interaction, see [Form](/en-US/components/form/).
 
 ## Installation and defaults
 

@@ -12,7 +12,6 @@ const picker = ref('2025-01-15 10:29')
     :time-fields="['hour', 'minute']"
     format="YYYY-MM-DD HH:mm"
     value-format="YYYY-MM-DD HH:mm"
-    presentation="calendarPicker"
   />
   <mp-date-picker
     v-model="picker"
@@ -20,6 +19,6 @@ const picker = ref('2025-01-15 10:29')
     :time-fields="['hour', 'minute']"
     format="YYYY-MM-DD HH:mm"
     value-format="YYYY-MM-DD HH:mm"
-    presentation="picker"
+    interactive-mode="picker"
   />
 </template>

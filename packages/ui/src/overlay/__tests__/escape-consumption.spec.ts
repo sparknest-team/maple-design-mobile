@@ -48,10 +48,10 @@ test('moving an open overlay inline transfers the scroll lock and Escape ownersh
   })
   try {
     await nextTick()
-    expect(frameBody.style.overflow).toBe('hidden')
+    expect(frame.contentDocument!.documentElement.style.overflow).toBe('hidden')
     await wrapper.setProps({ popupContainer: false })
-    expect(frameBody.style.overflow).toBe('')
-    expect(document.body.style.overflow).toBe('hidden')
+    expect(frame.contentDocument!.documentElement.style.overflow).toBe('')
+    expect(document.documentElement.style.overflow).toBe('hidden')
     frameBody.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
     expect(wrapper.emitted('key-escape')).toBeUndefined()
     document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))

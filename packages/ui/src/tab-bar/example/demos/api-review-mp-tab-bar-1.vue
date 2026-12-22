@@ -20,14 +20,16 @@ function handlePublish() {
 <template>
   <DemoApiReviewPanel v-slot="__apiReview" v-bind="defineReviewConfig(__apiReviewRawConfig)">
     <p>悬浮按钮用于发布、拍摄或新建等主要操作。点击加号打开发布框，不切换当前导航。</p>
-    <mp-space wrap role="group" aria-label="悬浮按钮位置演示">
-      <mp-button :variant="isEven ? 'default' : 'outline'" :aria-pressed="isEven" @click="isEven = true"
-        >4 个导航项：按钮居中</mp-button
-      >
-      <mp-button :variant="isEven ? 'outline' : 'default'" :aria-pressed="!isEven" @click="isEven = false"
-        >5 个导航项：按钮靠右</mp-button
-      >
-    </mp-space>
+    <mp-radio-group
+      v-model="isEven"
+      variant="enclosed"
+      size="sm"
+      aria-label="悬浮按钮位置演示"
+      :options="[
+        { label: '4 个导航项：按钮居中', value: true },
+        { label: '5 个导航项：按钮靠右', value: false },
+      ]"
+    />
     <mp-tab-bar
       v-model="fab"
       style="margin-top: 40px"

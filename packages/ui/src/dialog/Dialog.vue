@@ -236,6 +236,7 @@ const dialogClasses = computed(() =>
     props.dialogClass as any,
     [props.status, n(`--status-${props.status}`)],
     [props.simple, n('--simple')],
+    [props.flush, n('--flush')],
     [props.alignCenter, n('--align-center')],
     [draggable.value, n('--draggable')],
     [props.fullscreen, n('--fullscreen')],

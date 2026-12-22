@@ -1,37 +1,36 @@
 @import '../../../style/theme/local-scope.less';
 :root {
-  --mp-selected-options-clear-color: var(--mp-sys-color-content-primary);
-  --mp-selected-options-background-color: var(--mp-sys-color-surface-overlay);
-  --mp-selected-options-border: var(--mp-color-border-2);
-  --mp-selected-options-padding: 8px 12px;
-  --mp-selected-options-gap: 8px;
-  --mp-selected-options-tag-padding: 2px 6px;
-  --mp-selected-options-border-radius: 4px;
-  --mp-selected-options-remove-size: 24px;
-  --mp-selected-options-tags-max-height: 112px;
-  --mp-selected-options-details-max-height: 50dvh;
-  --mp-selected-options-disabled-opacity: 0.5;
+  --mp-internal-selected-options-background-color: var(--mp-sys-color-surface-overlay);
+  --mp-internal-selected-options-border: var(--mp-sys-color-border-default);
+  --mp-internal-selected-options-padding: 8px 12px;
+  --mp-internal-selected-options-gap: 8px;
+  --mp-internal-selected-options-tag-padding: 2px 6px;
+  --mp-internal-selected-options-border-radius: var(--mp-sys-control-radius);
+  --mp-internal-selected-options-remove-size: 24px;
+  --mp-internal-selected-options-tags-max-height: 112px;
+  --mp-internal-selected-options-details-max-height: 50dvh;
+  --mp-internal-selected-options-disabled-opacity: 0.5;
 }
 
 :root {
-  --mp-selection-editor-width: 640px;
-  --mp-selection-editor-height: ~'min(40dvh, 320px)';
-  --mp-selection-editor-dialog-height: ~'min(30dvh, 260px)';
-  --mp-selection-editor-row-height: 42px;
-  --mp-selection-editor-touch-height: 52px;
-  --mp-selection-editor-padding: 12px;
-  --mp-selection-editor-gap: 8px;
-  --mp-selection-editor-border-radius: 8px;
-  --mp-selection-editor-option-border-radius: 0;
-  --mp-selection-editor-path-height: 44px;
-  --mp-selection-editor-check-size: 20px;
-  --mp-selection-editor-font-size: 14px;
-  --mp-selection-editor-touch-font-size: 16px;
-  --mp-selection-editor-background-color: var(--mp-sys-color-surface-overlay);
-  --mp-selection-editor-muted-background-color: var(--mp-color-fill-1);
-  --mp-selection-editor-selected-background-color: var(--mp-sys-color-state-selected);
-  --mp-selection-editor-border: var(--mp-color-border-2);
-  --mp-selection-editor-color: var(--mp-color-text-1);
-  --mp-selection-editor-muted-color: var(--mp-color-text-3);
-  --mp-selection-editor-accent: var(--mp-sys-color-content-primary);
+  --mp-internal-selection-editor-width: 640px;
+  --mp-internal-selection-editor-height: ~'min(40dvh, 320px)';
+  --mp-internal-selection-editor-dialog-height: ~'min(30dvh, 260px)';
+  --mp-internal-selection-editor-row-height: 42px;
+  --mp-internal-selection-editor-touch-height: 52px;
+  --mp-internal-selection-editor-padding: 12px;
+  --mp-internal-selection-editor-gap: 8px;
+  --mp-internal-selection-editor-border-radius: var(--mp-sys-popup-radius);
+  --mp-internal-selection-editor-option-border-radius: var(--mp-sys-option-radius);
+  --mp-internal-selection-editor-path-height: 44px;
+  --mp-internal-selection-editor-check-size: 20px;
+  --mp-internal-selection-editor-font-size: var(--mp-sys-font-size-md);
+  --mp-internal-selection-editor-touch-font-size: var(--mp-sys-font-size-lg);
+  --mp-internal-selection-editor-background-color: var(--mp-sys-color-surface-overlay);
+  --mp-internal-selection-editor-muted-background-color: var(--mp-sys-color-surface-muted);
+  --mp-internal-selection-editor-selected-background-color: var(--mp-sys-option-background-selected);
+  --mp-internal-selection-editor-border: var(--mp-sys-popup-border-color);
+  --mp-internal-selection-editor-color: var(--mp-sys-color-content-primary);
+  --mp-internal-selection-editor-muted-color: var(--mp-sys-color-content-tertiary);
+  --mp-internal-selection-editor-accent: var(--mp-sys-color-content-primary);
 }

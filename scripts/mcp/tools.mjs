@@ -6,7 +6,9 @@ const locale = z.enum(['zh-CN', 'en-US']).default('zh-CN')
 const component = z
   .string()
   .min(1)
-  .describe('Component, theme or style page id from search_components, e.g. select, button, themes or utilities')
+  .describe(
+    'Component, theme or style/token guide id from search_components, e.g. select, button, themes, design-tokens or utilities',
+  )
 function result(text, version, route) {
   const content = [{ type: 'text', text }]
   if (version) {
@@ -96,7 +98,7 @@ export function registerTools(server, load, versionInput = {}) {
     'search_components',
     {
       description:
-        'Find Maple Vue component, theme (`themes`) and style utility (`utilities`, `color`, `palette`) ids by name, title or literal documentation keyword (including tokens, corner radius, shape and variant conventions). Omit query to list all.',
+        'Find Maple Vue component, theme (`themes`), token architecture (`design-tokens`) and style utility (`utilities`, `color`, `palette`) ids by name, title or literal documentation keyword (including `--mp-sys-*` archetypes, corner radius, shape and variant conventions). Omit query to list all.',
       inputSchema: { ...versionInput, query: z.string().default(''), locale },
     },
     async ({ query, locale, version }) => {

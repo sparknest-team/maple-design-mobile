@@ -25,7 +25,7 @@ const disabledDate = (date) => date.getDate() % 2 === 0
   <mp-date-picker v-model="dates.date1" />
 
   <app-type>{{ t('calendarMode') }}</app-type>
-  <mp-date-picker v-model="dates.calendar" presentation="calendar" />
+  <mp-date-picker v-model="dates.calendar" interactive-mode="page" />
 
   <app-type>{{ t('monthPicker') }}</app-type>
   <mp-date-picker v-model="dates.date" type="month" />
@@ -43,7 +43,6 @@ const disabledDate = (date) => date.getDate() % 2 === 0
     :time-fields="['hour', 'minute']"
     format="YYYY-MM-DD HH:mm"
     value-format="YYYY-MM-DD HH:mm"
-    presentation="calendarPicker"
   />
 
   <app-type>{{ t('dateTimePicker') }}</app-type>
@@ -53,7 +52,7 @@ const disabledDate = (date) => date.getDate() % 2 === 0
     :time-fields="['hour', 'minute']"
     format="YYYY-MM-DD HH:mm"
     value-format="YYYY-MM-DD HH:mm"
-    presentation="picker"
+    interactive-mode="picker"
   />
 
   <app-type>{{ t('dateLimit') }}</app-type>

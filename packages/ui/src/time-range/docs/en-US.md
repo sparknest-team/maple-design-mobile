@@ -181,7 +181,7 @@ Set `edit-mode` on the field, FormItem or Form, in that order of precedence. The
 
 Inline date/time fields retain existing confirmation policies. In popover/popup, pure panels hide confirmation tools and the editor provides one confirm/cancel pair. Standalone DatePicker/DateRangePicker/TimePicker/TimeRangePicker retain panel APIs/confirmation without inheriting Form field presentation.
 
-Mobile date fields use `panel-type` to select calendar/wheel content; `edit-mode` controls only field editing. Standalone panel content follows each panel API and is not controlled by the field `edit-mode`.
+Mobile date fields and standalone date panels use `interactive-mode` to select scroll, paged, week-line, or wheel interaction; `edit-mode` controls only field editing.
 
 ```demo
 ../example/demos/state-lab.vue
@@ -399,7 +399,6 @@ When FormItem's `for` explicitly targets one input, unnamed range endpoints use 
 | `model-value` | External value; numbers and Dates retain their input kind, while normal commits output formatted strings | `TimeRangeModelValue` | `undefined` |
 | `open` | Controlled field editor opening | `boolean` | `undefined` |
 | `open-trigger-target` | Open by field or icon click, without restricting keyboard opening | `field \| icon` | `field` |
-| `panel-type` | Panel presentation of the mobile range field | `picker` | `picker` |
 | `picker-props` | Wheel presentation options, excluding owner model and rules | `TimeWheelPresentationProps` | `{}` |
 | `placeholder` | Placeholder text; ranges also accept start/end arrays | `string \| string[]` | `undefined` |
 | `popup-container` | Editor container; false renders in place | `PopupContainer` | Shared container default |
@@ -450,7 +449,6 @@ Pure-panel `disable-confirm: boolean = false` skips confirmation and commits imm
 | `min` | Minimum inclusive clock time in HH:mm or HH:mm:ss | `string` | `undefined` |
 | `model-value` | Panel external value, seeding draft and accepting later changes | `TimeValue[]` | `undefined` |
 | `picker-props` | Wheel presentation options, excluding owner model and rules | `TimeWheelPresentationProps` | `{}` |
-| `presentation` | Presentation of the mobile standalone range panel | `picker` | `picker` |
 | `readonly` | Readonly panel without draft changes or confirmation | `boolean` | `false` |
 | `show-next-day` | Ranges only: allow an earlier end time as next day without swapping endpoints | `boolean` | `false` |
 | `show-now-button` | Show the now action, changing only draft and requiring confirmation | `boolean` | `true` |

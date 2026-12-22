@@ -221,6 +221,7 @@ const Render = () => {
           n(`--size-${size.value}`),
           [props.orientation === 'vertical', n('--vertical')],
           [props.justify, n('--justify')],
+          [props.flush, n('--flush')],
           [props.indicatorPosition === 'reverse', n('--indicator-reverse')],
         ),
         attrs.class,

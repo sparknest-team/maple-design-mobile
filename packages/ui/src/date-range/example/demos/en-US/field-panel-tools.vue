@@ -40,29 +40,20 @@ function choose(shortcut: DateShortcut) {
 </script>
 
 <template>
-  <div role="group" aria-label="Range selection mode">
-    <mp-button
-      size="sm"
-      :variant="grouping === 'part' ? 'tonal' : 'text'"
-      :aria-pressed="grouping === 'part'"
-      @click="grouping = 'part'"
-    >
-      Select in sequence
-    </mp-button>
-    <mp-button
-      size="sm"
-      :variant="grouping === 'endpoint' ? 'tonal' : 'text'"
-      :aria-pressed="grouping === 'endpoint'"
-      @click="grouping = 'endpoint'"
-    >
-      Edit each endpoint
-    </mp-button>
-  </div>
+  <mp-radio-group
+    v-model="grouping"
+    variant="enclosed"
+    size="sm"
+    aria-label="Range selection mode"
+    :options="[
+      { label: 'Select in sequence', value: 'part' },
+      { label: 'Edit each endpoint', value: 'endpoint' },
+    ]"
+  />
   <mp-date-range
     :range-grouping="grouping"
     show-time
     v-model="selected"
-    panel-type="calendar"
     :input-editable="false"
     format="DD/MM/YYYY HH:mm:ss"
     :picker-value="viewport"

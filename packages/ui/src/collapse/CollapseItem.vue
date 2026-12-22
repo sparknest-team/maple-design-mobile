@@ -101,7 +101,10 @@ const ParentExpandIcon = defineComponent({
     return () => collapseCtx?.slots['expand-icon']?.(expandIconSlotProps.value)
   },
 })
-const itemClass = computed(() => classes(n(), [isExpanded.value, n('--active')], [props.disabled, n('--disabled')]))
+const mergedFlush = computed(() => props.flush ?? collapseCtx?.flush ?? false)
+const itemClass = computed(() =>
+  classes(n(), [isExpanded.value, n('--active')], [props.disabled, n('--disabled')], [mergedFlush.value, n('--flush')]),
+)
 const headerClass = computed(() => classes(n('header'), n(`header--icon-${expandIconPosition.value}`)))
 
 onMounted(() => {

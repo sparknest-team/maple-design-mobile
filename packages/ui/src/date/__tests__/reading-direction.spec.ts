@@ -66,9 +66,9 @@ describe('temporal reading direction', () => {
     document.body.append(host)
     const wrapper = mount(DatePicker, {
       attachTo: host,
-      props: { presentation: 'calendar', modelValue: '2025-01-15', pickerValue: '2025-01-01' },
+      props: { modelValue: '2025-01-15', pickerValue: '2025-01-01' },
     })
-    const cells = wrapper.findAll('button[mp-day-picker-cover]')
+    const cells = wrapper.findAll('[data-month="2025-01"] button[data-temporal-cell]')
     expect(cells.length).toBeGreaterThanOrEqual(28)
     const first = cells[10].element as HTMLElement
     first.focus()
@@ -83,33 +83,41 @@ describe('temporal reading direction', () => {
     expect(wrapper.emitted('select')).toBeUndefined()
     wrapper.unmount()
   })
-  it.each(['month', 'year'] as const)('uses three columns for %s focus navigation', async (type) => {
-    const host = document.createElement('div')
-    host.dir = 'rtl'
-    document.body.append(host)
-    const wrapper = mount(DatePicker, {
-      attachTo: host,
-      props: { presentation: 'calendar', type, modelValue: '2025-01-01', pickerValue: '2025-01-01' },
-    })
-    const cells = wrapper.findAll(`button[mp-${type}-picker-cover]`)
-    ;(cells[1].element as HTMLElement).focus()
-    await cells[1].trigger('keydown', { key: 'ArrowDown' })
-    expect(document.activeElement).toBe(cells[4].element)
-    await cells[4].trigger('keydown', { key: 'ArrowLeft' })
-    expect(document.activeElement).toBe(cells[5].element)
-    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
-    wrapper.unmount()
-  })
+  it.each(['month', 'quarter', 'year'] as const)(
+    'navigates %s picker columns in RTL without committing',
+    async (type) => {
+      const host = document.createElement('div')
+      host.dir = 'rtl'
+      document.body.append(host)
+      const wrapper = mount(DatePicker, {
+        attachTo: host,
+        props: { type, modelValue: '2025-01-01', pickerValue: '2025-01-01', valueFormat: 'YYYY-MM-DD' },
+      })
+      const columns = wrapper.findAll('.mp-picker__column[role=listbox]')
+      expect(columns).toHaveLength(type === 'year' ? 1 : 2)
+      ;(columns[0].element as HTMLElement).focus()
+      expect(document.activeElement).toBe(columns[0].element)
+      await columns[0].trigger('keydown', { key: 'ArrowLeft' })
+      if (type === 'year') {
+        expect(document.activeElement).toBe(columns[0].element)
+      } else {
+        expect(document.activeElement).toBe(columns[1].element)
+        await columns[1].trigger('keydown', { key: 'ArrowRight' })
+        expect(document.activeElement).toBe(columns[0].element)
+      }
+      expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+      wrapper.unmount()
+    },
+  )
   it('commits the chosen date in RTL', async () => {
     const host = document.createElement('div')
     host.dir = 'rtl'
     document.body.append(host)
     const wrapper = mount(DatePicker, {
       attachTo: host,
-      props: { presentation: 'calendar', modelValue: '2025-01-15', pickerValue: '2025-01-01', disableConfirm: true },
+      props: { modelValue: '2025-01-15', pickerValue: '2025-01-01', disableConfirm: true },
     })
-    const cells = wrapper.findAll('button[mp-day-picker-cover]')
-    const day = cells.find((cell) => cell.text() === '16')!
+    const day = wrapper.get('button[data-temporal-cell][aria-label="2025-01-16"]')
     await day.trigger('click')
     expect(wrapper.emitted('update:modelValue')?.[0]?.[0]).toBe('2025-01-16')
     wrapper.unmount()

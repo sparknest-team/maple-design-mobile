@@ -7,7 +7,7 @@ export default {
   '--mp-collapse-content-text-color': '#fff',
   '--mp-collapse-title-font-size': 'var(--mp-font-size-lg)',
   '--mp-collapse-title-padding-vertical': '10px',
-  '--mp-collapse-title-padding-horizontal': '12px',
+  '--mp-collapse-title-padding-horizontal': '16px',
   '--mp-collapse-content-font-size': 'var(--mp-font-size-md)',
   '--mp-collapse-content-padding-vertical': '10px',
   '--mp-collapse-item-margin-top': '16px',

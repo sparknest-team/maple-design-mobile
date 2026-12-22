@@ -317,3 +317,28 @@ test('gives repeated names in separate collapse instances unique linked regions'
   }
   wrapper.unmount()
 })
+
+test('propagates flush from Collapse to CollapseItem and respects explicit item overrides', async () => {
+  const groupFlush = ref(true)
+  const wrapper = mount(() =>
+    h(Collapse, { flush: groupFlush.value, defaultValue: ['1', '2', '3'] }, () => [
+      h(CollapseItem, { name: '1', title: 'Inherited' }, () => 'A'),
+      h(CollapseItem, { name: '2', title: 'OptOut', flush: false }, () => 'B'),
+      h(CollapseItem, { name: '3', title: 'OptIn', flush: true }, () => 'C'),
+    ]),
+  )
+  expect(wrapper.get('.' + n()).classes()).toContain(n('--flush'))
+  let items = wrapper.findAll('.' + item.n())
+  expect(items[0].classes()).toContain(item.n('--flush'))
+  expect(items[1].classes()).not.toContain(item.n('--flush'))
+  expect(items[2].classes()).toContain(item.n('--flush'))
+
+  groupFlush.value = false
+  await nextTick()
+  expect(wrapper.get('.' + n()).classes()).not.toContain(n('--flush'))
+  items = wrapper.findAll('.' + item.n())
+  expect(items[0].classes()).not.toContain(item.n('--flush'))
+  expect(items[1].classes()).not.toContain(item.n('--flush'))
+  expect(items[2].classes()).toContain(item.n('--flush'))
+  wrapper.unmount()
+})

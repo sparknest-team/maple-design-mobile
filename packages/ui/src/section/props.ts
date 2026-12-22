@@ -34,6 +34,8 @@ export const sectionProps = {
   showMarker: { type: Boolean, default: false },
   /** 色条标记标题或整个分区。 */
   markerPlacement: { type: String as PropType<SectionMarkerPlacement>, default: 'title' },
+  /** 正文区域取消水平内边距，保留标题区内边距，便于内部列表铺满容器宽度。 */
+  flush: { type: Boolean, default: false },
 }
 
 export type SectionProps = CompatiblePublicProps<typeof sectionProps>

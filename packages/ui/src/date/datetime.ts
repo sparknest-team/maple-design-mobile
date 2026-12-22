@@ -18,25 +18,50 @@ export function defaultDateTime(useSeconds = false) {
   return dayjs().format(dateTimeFormat(useSeconds))
 }
 
-export function defaultDate(type: 'year' | 'month' | 'date' = 'date') {
-  return dayjs().format(getDefaultValueFormat(type))
+export type WheelDateType = 'year' | 'month' | 'quarter' | 'date'
+
+function parseLooseDayjs(value?: string) {
+  if (!value) {
+    return dayjs(NaN)
+  }
+  if (/^\d{4}$/.test(value)) {
+    return dayjs(`${value}-01-01`)
+  }
+  if (/^\d{4}-\d{2}$/.test(value)) {
+    return dayjs(`${value}-01`)
+  }
+  return dayjs(value)
 }
 
-export function resolveYearRange(min?: string, max?: string) {
+export function defaultDate(type: WheelDateType = 'date') {
+  const now = dayjs()
+  if (type === 'quarter') {
+    return `${now.format('YYYY')}-${pad(Math.floor(now.month() / 3) * 3 + 1)}`
+  }
+  return now.format(getDefaultValueFormat(type))
+}
+
+export function resolveYearRange(min?: string, max?: string, extraYears: number[] = []) {
   const nowYear = dayjs().year()
-  const minYear = min ? dayjs(min).year() : nowYear - 50
-  const maxYear = max ? dayjs(max).year() : nowYear + 50
+  const extras = extraYears.filter((y) => Number.isFinite(y) && y > 0)
+  const parsedMin = min ? parseLooseDayjs(min).year() : NaN
+  const parsedMax = max ? parseLooseDayjs(max).year() : NaN
+  const minYear = Number.isFinite(parsedMin) ? parsedMin : Math.min(nowYear - 50, ...extras)
+  const maxYear = Number.isFinite(parsedMax) ? parsedMax : Math.max(nowYear + 50, ...extras)
   return {
-    minYear: Number.isFinite(minYear) ? minYear : nowYear - 50,
-    maxYear: Number.isFinite(maxYear) ? maxYear : nowYear + 50,
+    minYear,
+    maxYear: Math.max(minYear, maxYear),
   }
 }
 
-export function parseDateParts(value: string, type: 'year' | 'month' | 'date') {
-  const date = dayjs(value)
+export function parseDateParts(value: string, type: WheelDateType) {
+  const date = parseLooseDayjs(value)
   const valid = date.isValid() ? date : dayjs()
   if (type === 'year') {
     return [valid.format('YYYY')]
+  }
+  if (type === 'quarter') {
+    return [valid.format('YYYY'), pad(Math.floor(valid.month() / 3) * 3 + 1)]
   }
   if (type === 'month') {
     return [valid.format('YYYY'), valid.format('MM')]
@@ -44,12 +69,17 @@ export function parseDateParts(value: string, type: 'year' | 'month' | 'date') {
   return [valid.format('YYYY'), valid.format('MM'), valid.format('DD')]
 }
 
-export function joinDateParts(values: (string | number)[], type: 'year' | 'month' | 'date') {
+export function joinDateParts(values: (string | number)[], type: WheelDateType) {
   const year = `${toNumber(values[0])}`
   if (type === 'year') {
     return year
   }
-  const month = pad(toNumber(values[1] ?? 1))
+  if (type === 'quarter') {
+    const rawMonth = Math.max(1, Math.min(12, toNumber(values[1] ?? 1)))
+    const quarterMonth = pad(Math.floor((rawMonth - 1) / 3) * 3 + 1)
+    return `${year}-${quarterMonth}`
+  }
+  const month = pad(Math.max(1, Math.min(12, toNumber(values[1] ?? 1))))
   if (type === 'month') {
     return `${year}-${month}`
   }
@@ -114,13 +144,15 @@ export function toDateOnlyModel(value: string | string[] | undefined): string | 
 }
 
 type BuildColumnsOptions = {
-  type?: 'year' | 'month' | 'date'
+  type?: WheelDateType
   showTime?: boolean
   useSeconds?: boolean
   min?: string
   max?: string
   disabledDate?: (val: string) => boolean
   disabledTime?: DisabledTime
+  monthLabel?: (month: string) => string
+  extraYears?: number[]
   current: string
 }
 
@@ -164,26 +196,6 @@ function buildTimeColumns(useSeconds: boolean, disabledTime?: DisabledTime): Pic
 
 export function buildTimeOnlyColumns(useSeconds: boolean, disabledTime?: DisabledTime) {
   return buildTimeColumns(useSeconds, disabledTime)
-}
-
-export type DateTimePresentation = 'calendar' | 'picker' | 'calendarPicker'
-
-/** Calendar time editing uses detailed wheel columns. */
-export function resolveDateTimePresentation(
-  presentation: DateTimePresentation | string,
-  showTime: boolean,
-): DateTimePresentation {
-  if (!showTime) {
-    return presentation === 'picker' ? 'picker' : 'calendar'
-  }
-  if (presentation === 'picker') {
-    return 'picker'
-  }
-  return 'calendarPicker'
-}
-
-export function isCalendarTimePresentation(presentation: DateTimePresentation) {
-  return presentation === 'calendarPicker'
 }
 
 export function parseTimeParts(time: string, useSeconds: boolean) {
@@ -245,7 +257,9 @@ export function buildDateOrDateTimeColumns(options: BuildColumnsOptions): Picker
   const parts = parseDateParts(current, type)
   const year = toNumber(parts[0])
   const month = toNumber(parts[1] ?? 1)
-  const { minYear, maxYear } = resolveYearRange(min, max)
+  const { minYear, maxYear } = resolveYearRange(min, max, [year, ...(options.extraYears ?? [])])
+  const minDay = min ? parseLooseDayjs(min) : undefined
+  const maxDay = max ? parseLooseDayjs(max) : undefined
 
   const years: PickerColumnOption[] = []
   for (let y = minYear; y <= maxYear; y++) {
@@ -260,19 +274,42 @@ export function buildDateOrDateTimeColumns(options: BuildColumnsOptions): Picker
     return [years]
   }
 
+  if (type === 'quarter') {
+    const quarters: PickerColumnOption[] = [1, 2, 3, 4]
+      .map((q) => {
+        const qMonth = pad((q - 1) * 3 + 1)
+        const dateValue = `${year}-${qMonth}`
+        const qStart = dayjs(`${dateValue}-01`)
+        const qEnd = qStart.add(3, 'month').subtract(1, 'day')
+        if (disabledDate && disabledDate(dateValue)) {
+          return null
+        }
+        if (minDay?.isValid() && qEnd.isBefore(minDay, 'day')) {
+          return null
+        }
+        if (maxDay?.isValid() && qStart.isAfter(maxDay, 'day')) {
+          return null
+        }
+        return { text: `Q${q}`, value: qMonth }
+      })
+      .filter(Boolean) as PickerColumnOption[]
+    return [years, quarters]
+  }
+
   const months: PickerColumnOption[] = Array.from({ length: 12 }, (_, index) => {
     const monthValue = pad(index + 1)
     const dateValue = `${year}-${monthValue}`
     if (disabledDate && type === 'month' && disabledDate(dateValue)) {
       return null
     }
-    if (min && dayjs(dateValue).isBefore(dayjs(min), 'month')) {
+    if (minDay?.isValid() && dayjs(`${dateValue}-01`).isBefore(minDay, 'month')) {
       return null
     }
-    if (max && dayjs(dateValue).isAfter(dayjs(max), 'month')) {
+    if (maxDay?.isValid() && dayjs(`${dateValue}-01`).isAfter(maxDay, 'month')) {
       return null
     }
-    return { text: monthValue, value: monthValue }
+    const text = type === 'month' && options.monthLabel ? options.monthLabel(monthValue) : monthValue
+    return { text, value: monthValue }
   }).filter(Boolean) as PickerColumnOption[]
 
   if (type === 'month') {
@@ -286,14 +323,51 @@ export function buildDateOrDateTimeColumns(options: BuildColumnsOptions): Picker
     if (disabledDate && disabledDate(dateValue)) {
       return null
     }
-    if (min && dayjs(dateValue).isBefore(dayjs(min), 'day')) {
+    if (minDay?.isValid() && dayjs(dateValue).isBefore(minDay, 'day')) {
       return null
     }
-    if (max && dayjs(dateValue).isAfter(dayjs(max), 'day')) {
+    if (maxDay?.isValid() && dayjs(dateValue).isAfter(maxDay, 'day')) {
       return null
     }
     return { text: dayValue, value: dayValue }
   }).filter(Boolean) as PickerColumnOption[]
 
   return [years, months, days]
+}
+
+export function alignDatePartsToColumns(
+  parts: (string | number)[],
+  type: WheelDateType,
+  options: Omit<BuildColumnsOptions, 'current' | 'type'>,
+): string[] {
+  const normalized = parseDateParts(joinDateParts(parts, type), type)
+  const columns = buildDateOrDateTimeColumns({
+    ...options,
+    type,
+    showTime: false,
+    current: joinDateParts(normalized, type),
+  })
+  for (let col = 1; col < normalized.length; col++) {
+    const available = (columns[col] ?? []).map((opt) => String(opt.value ?? opt.text ?? ''))
+    if (available.length > 0 && !available.includes(normalized[col]!)) {
+      const targetNum = toNumber(normalized[col])
+      const nearest = available.find((val) => toNumber(val) >= targetNum) ?? available[available.length - 1]!
+      normalized[col] = nearest
+      if (col === 1 && type === 'date') {
+        const refreshed = buildDateOrDateTimeColumns({
+          ...options,
+          type,
+          showTime: false,
+          current: joinDateParts(normalized, type),
+        })
+        const dayAvailable = (refreshed[2] ?? []).map((opt) => String(opt.value ?? opt.text ?? ''))
+        if (dayAvailable.length > 0 && !dayAvailable.includes(normalized[2]!)) {
+          const dayNum = toNumber(normalized[2])
+          normalized[2] = dayAvailable.find((val) => toNumber(val) >= dayNum) ?? dayAvailable[dayAvailable.length - 1]!
+        }
+        break
+      }
+    }
+  }
+  return normalized
 }

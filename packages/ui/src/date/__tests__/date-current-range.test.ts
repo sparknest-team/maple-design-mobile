@@ -113,12 +113,33 @@ describe('date current action and interaction range policy', () => {
       wrapper.unmount()
     },
   )
-  it('provides a current-endpoint draft for an incomplete range', () => {
-    const wrapper = mountPanel({}, true)
-    expect(wrapper.getComponent(DatePanelActions).props('showNow')).toBe(true)
-    wrapper.getComponent(DatePanelActions).vm.$emit('select-now')
-    expect(wrapper.emitted('select')?.[0][0]).toEqual(['2025-01-15'])
-    expect(wrapper.emitted('change')).toBeUndefined()
-    wrapper.unmount()
+  it('hides Now in date-only range mode even when showNowButton is true, and updates only time in showTime range mode', () => {
+    const dateRange = mountPanel({ showNowButton: true }, true)
+    expect(dateRange.getComponent(DatePanelActions).props('showNow')).toBe(false)
+    expect(dateRange.getComponent(DatePanelActions).props('nowDisabled')).toBe(true)
+    dateRange.getComponent(DatePanelActions).vm.$emit('select-now')
+    expect(dateRange.emitted('select')).toBeUndefined()
+    dateRange.unmount()
+
+    const hiddenTimeRange = mountPanel({ showTime: true, showNowButton: false }, true)
+    expect(hiddenTimeRange.getComponent(DatePanelActions).props('showNow')).toBe(false)
+    hiddenTimeRange.unmount()
+
+    const emptyTimeRange = mountPanel({ showTime: true }, true)
+    expect(emptyTimeRange.getComponent(DatePanelActions).props('showNow')).toBe(true)
+    emptyTimeRange.getComponent(DatePanelActions).vm.$emit('select-now')
+    expect(emptyTimeRange.emitted('select')?.[0][0]).toEqual(['2025-01-15 09:30:12'])
+    expect(emptyTimeRange.emitted('change')).toBeUndefined()
+    emptyTimeRange.unmount()
+
+    const populatedTimeRange = mountPanel(
+      { showTime: true, modelValue: ['2025-01-10 08:00:00', '2025-01-20 18:00:00'] },
+      true,
+    )
+    expect(populatedTimeRange.getComponent(DatePanelActions).props('showNow')).toBe(true)
+    populatedTimeRange.getComponent(DatePanelActions).vm.$emit('select-now')
+    expect(populatedTimeRange.emitted('select')?.[0][0]).toEqual(['2025-01-10 09:30:12', '2025-01-20 18:00:00'])
+    expect(populatedTimeRange.emitted('change')).toBeUndefined()
+    populatedTimeRange.unmount()
   })
 })

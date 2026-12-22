@@ -23,7 +23,6 @@ describe('date month labels', () => {
           type: 'month',
           pickerValue: '2025-01',
           disableConfirm: false,
-          presentation: 'calendar',
           datePickerProps: { abbreviation: true },
         },
       })

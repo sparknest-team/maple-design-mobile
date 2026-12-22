@@ -503,3 +503,28 @@ test('reactive names update without replacing a pane with a stable Vue key', asy
   expect(w.emitted('update:modelValue')).toBeUndefined()
   w.unmount()
 })
+
+test('propagates flush from Tabs to panes and allows explicit pane overrides', async () => {
+  const tabsFlush = ref(true)
+  const w = mount(() =>
+    h(Tabs, { flush: tabsFlush.value }, () => [
+      h(TabPane, { name: 'a', title: 'Inherited' }, () => 'Panel A'),
+      h(TabPane, { name: 'b', title: 'OptOut', flush: false }, () => 'Panel B'),
+      h(TabPane, { name: 'c', title: 'OptIn', flush: true }, () => 'Panel C'),
+    ]),
+  )
+  expect(w.classes().some((c) => c.endsWith('--flush'))).toBe(true)
+  let panes = w.findAll('[role="tabpanel"] > div')
+  expect(panes[0].classes().some((c) => c.endsWith('__pane--flush'))).toBe(true)
+  expect(panes[1].classes().some((c) => c.endsWith('__pane--flush'))).toBe(false)
+  expect(panes[2].classes().some((c) => c.endsWith('__pane--flush'))).toBe(true)
+
+  tabsFlush.value = false
+  await nextTick()
+  expect(w.classes().some((c) => c.endsWith('--flush'))).toBe(false)
+  panes = w.findAll('[role="tabpanel"] > div')
+  expect(panes[0].classes().some((c) => c.endsWith('__pane--flush'))).toBe(false)
+  expect(panes[1].classes().some((c) => c.endsWith('__pane--flush'))).toBe(false)
+  expect(panes[2].classes().some((c) => c.endsWith('__pane--flush'))).toBe(true)
+  w.unmount()
+})

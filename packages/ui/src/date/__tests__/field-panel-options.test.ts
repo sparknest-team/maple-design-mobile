@@ -2,16 +2,18 @@ import { describe, expect, it } from 'vitest'
 import { dateFieldPanelOptions } from '../field-panel-options'
 import type { DateFieldProps } from '../field-state'
 
-describe('date field nested presentation', () => {
-  it('never takes the presentation selector from nested field options', () => {
+describe('date field nested interactiveMode ownership', () => {
+  it('never takes the interactiveMode selector from nested field options', () => {
     for (const range of [false, true]) {
-      const nested = { presentation: 'calendar', dayStartOfWeek: 1 }
+      const nested = { interactiveMode: 'picker', presentation: 'picker', dayStartOfWeek: 1 }
       const options = (range ? { dayStartOfWeek: 1 } : { datePickerProps: nested }) as unknown as DateFieldProps
       const result = dateFieldPanelOptions(options, range)
+      expect(result.interactiveMode).toBeUndefined()
       expect(result.presentation).toBeUndefined()
       expect(result.dayStartOfWeek).toBe(1)
       expect(
-        dateFieldPanelOptions({ ...options, panelType: 'picker' } as unknown as DateFieldProps, range).presentation,
+        dateFieldPanelOptions({ ...options, interactiveMode: 'picker' } as unknown as DateFieldProps, range)
+          .interactiveMode,
       ).toBe('picker')
     }
   })

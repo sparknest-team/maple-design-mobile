@@ -154,6 +154,7 @@ The default close button uses the current locale's close label; override it with
 | description | Description | `string` | `undefined` |
 | top-divider | Top divider with the same horizontal inset as the content | `boolean` | `false` |
 | bottom-divider | Bottom divider with the same horizontal inset as the content | `boolean` | `false` |
+| flush | Removes body padding (keeping header and footer insets) so full-width rows, cells or tables span edge-to-edge | `boolean` | `false` |
 | image-src | Cover image URL; cover slot takes precedence | `string` | `undefined` |
 | image-fit | Cover image fit | `fill / contain / cover / none / scale-down` | `cover` |
 | image-height | Image height; numbers use px | `string / number` | `undefined` |

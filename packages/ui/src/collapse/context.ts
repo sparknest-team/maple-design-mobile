@@ -14,6 +14,7 @@ export interface CollapseContext {
   destroyOnHide: boolean
   divider: boolean
   offset: boolean
+  flush?: boolean
   handleClick: (name: CollapseName, e: Event) => void
   addItem: (item: CollapseItemContext) => void
   removeItem: (name: CollapseName) => void

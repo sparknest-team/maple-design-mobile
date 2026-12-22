@@ -71,16 +71,18 @@ describe('date field panel event chain', () => {
     it(`forwards the chosen shortcut once while keeping the field draft uncommitted (range=${range})`, async () => {
       const { wrapper, value, nested } = setup(range, true)
       expect(wrapper.find('.mp-date-range-quick-panel').exists()).toBe(false)
-      await wrapper.get('.mp-date-panel-actions__quick').trigger('click')
+      await wrapper.get('.mp-date-panel__mode-button--quick').trigger('click')
+      await nextTick()
       const shortcut = nested.shortcuts[0]
       await wrapper.get('.mp-date-range-quick-panel__item').trigger('click')
+      await nextTick()
       expect(wrapper.emitted('select-shortcut')).toHaveLength(1)
       expect(wrapper.emitted('select-shortcut')?.[0][0]).toEqual(shortcut)
       expect(wrapper.emitted('select')?.[0][0]).toEqual(value)
       expect(wrapper.emitted('select')).toHaveLength(1)
       expect(wrapper.emitted('update:modelValue')).toBeUndefined()
       expect(wrapper.emitted('change')).toBeUndefined()
-      expect(wrapper.find('.mp-date-range-quick-panel').exists()).toBe(false)
+      expect(wrapper.find('.mp-date-range-quick-panel').exists()).toBe(true)
       expect(wrapper.emitted('update:pickerValue')?.at(-1)).toEqual([range ? ['2025-02-15', '2025-03-15'] : value])
       await wrapper
         .findAll('button')

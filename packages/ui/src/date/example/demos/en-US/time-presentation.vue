@@ -11,5 +11,5 @@ const value = ref('2026-10-22 13:30')
     format="YYYY-MM-DD HH:mm"
     value-format="YYYY-MM-DD HH:mm"
   />
-  <mp-date-picker presentation="picker" :picker-props="{ optionHeight: 36, optionCount: 4 }" />
+  <mp-date-picker interactive-mode="picker" :picker-props="{ optionHeight: 36, optionCount: 4 }" />
 </template>

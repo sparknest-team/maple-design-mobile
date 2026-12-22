@@ -58,6 +58,7 @@ packages/
 - icon 字体激活类是固定字面量 `${namespace}--set`，不要改。
 - `index.ts` 必须导出：`default`、`CompInstance`、`CompProps`、`compProps`、`_CompComponent`。
 - 公共枚举统一复用 `utils/constants.ts` 的 `ComponentSize` / `SemanticStatus` / `Orientation`，禁止组件自行复制。
+- **容器与表单对齐硬约束**：所有容器、列表、单元格与表单改动必须遵守跨端 `16px`（`md`）基准线、流式容器 `0px` 对称边距及外层容器显式 `flush` 零耦合贴边方案（禁止将卡片内 `Cell` 简单设为 `padding: 0` 截断水波纹，也禁止编写跨组件负外边距选择器耦合父子 DOM），详见 [docs/practices/component-spec.md](docs/practices/component-spec.md) 与同级 `design-ui/standards/layout-alignment.md`。
 
 ## 开发命令
 

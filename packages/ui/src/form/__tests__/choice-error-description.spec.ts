@@ -169,7 +169,7 @@ test('deferred choice reference keeps both caller and error descriptions', async
     await nextTick()
     const errorId = wrapper.get('[role=alert]').element.closest('[id]')!.id
     const button = wrapper
-      .findAll('button')
+      .findAll('button, [role="button"]')
       .find((node) => node.attributes('aria-describedby')?.split(/\s+/).includes(errorId))
     expect(button).toBeTruthy()
     expect(button!.attributes('aria-describedby')?.split(/\s+/)).toContain('external')

@@ -25,12 +25,13 @@ test('non-Firefly theme palettes preserve the current semantic token contract', 
   `)
 })
 
-// Non-default brand presets keep their original option shape in both modes.
-test.each(['firefly'])('%s retains rounded popup options', (brand) => {
+// Non-default brand presets keep their original option shape in both modes via public tokens.
+test.each(['firefly'])('%s retains rounded popup options without overriding internal tokens', (brand) => {
   for (const mode of ['light', 'dark']) {
     expect(Themes[brand][mode]['--mp-select-popup-option-border-radius']).toBe('var(--mp-sys-radius-lg)')
-    expect(Themes[brand][mode]['--mp-selection-editor-option-border-radius']).toBe(
-      'var(--mp-selection-editor-border-radius)',
-    )
+    expect(Themes[brand][mode]['--mp-sys-radius-sm']).toBe('12px')
+    for (const key of Object.keys(Themes[brand][mode])) {
+      expect(key).not.toMatch(/^--mp-(?:internal|selection-editor|selected-options|temporal-panel|field-presentation)-/)
+    }
   }
 })

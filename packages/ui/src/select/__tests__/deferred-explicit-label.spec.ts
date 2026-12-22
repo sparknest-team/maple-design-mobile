@@ -24,23 +24,24 @@ test('explicit label follows the deferred select through open and close', async 
     },
   })
   try {
-    const reference = () => wrapper.get('button.mp-field-presentation__reference')
+    const reference = () => wrapper.get('.mp-field-presentation__reference[role="button"]')
     const label = () => wrapper.get('label').element as HTMLLabelElement
-    expect(label().control).toBe(reference().element)
+    expect(wrapper.find('.mp-select.mp-select--popup').exists()).toBe(true)
+    expect(label().htmlFor).toBe('choice-a')
     expect(reference().attributes('id')).toBe('choice-a')
     id.value = 'choice-b'
     await nextTick()
-    expect(label().control).toBe(reference().element)
+    expect(label().htmlFor).toBe('choice-b')
     expect(reference().attributes('id')).toBe('choice-b')
-    await reference().trigger('click')
-    await flushPromises()
+    await wrapper.get('label').trigger('click')
     await new Promise((resolve) => setTimeout(resolve, 30))
     await flushPromises()
     expect(wrapper.findAll('[id="choice-b"]')).toHaveLength(1)
-    expect(label().control).toBe(reference().element)
+    expect(document.body.querySelector('[role="dialog"]')).toBeTruthy()
     wrapper.getComponent(FieldPresentation).vm.$emit('cancel')
     await flushPromises()
-    expect(label().control).toBe(reference().element)
+    expect(label().htmlFor).toBe('choice-b')
+    expect(reference().attributes('id')).toBe('choice-b')
     expect(wrapper.findAll('[id="choice-b"]')).toHaveLength(1)
   } finally {
     wrapper.unmount()

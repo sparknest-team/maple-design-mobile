@@ -20,11 +20,17 @@ function submitted(data) {
 <template>
   <section>
     <p>the same FormItem Toggle A/B: The same item retains a separate initial value for each field.</p>
-    <mp-space wrap>
-      <mp-button :disabled="field === 'a'" @click="field = 'a'">Bind A</mp-button>
-      <mp-button :disabled="field === 'b'" @click="field = 'b'">Bind B</mp-button>
-      <mp-button :disabled="!field" @click="field = ''">Unbind</mp-button>
-    </mp-space>
+    <mp-radio-group
+      v-model="field"
+      variant="enclosed"
+      size="sm"
+      aria-label="Bound field"
+      :options="[
+        { label: 'Bind A', value: 'a' },
+        { label: 'Bind B', value: 'b' },
+        { label: 'Unbind', value: '' },
+      ]"
+    />
     <mp-form ref="form" :model="model" edit-mode="direct" @submit="submitted">
       <mp-form-item
         :field="field"

@@ -3,6 +3,7 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, expect, it, vi } from 'vitest'
 import DateRange from '../../date-range'
 import DateRangePicker from '../../date-range/DateRangePicker.vue'
+import Picker from '../../picker/Picker.vue'
 import DatePicker from '../DatePicker.vue'
 import DateField from '../index'
 import { rangeControls } from './range-controls'
@@ -30,7 +31,8 @@ for (const mode of ['standalone', 'direct', 'popup'] as const) {
             mode === 'standalone' ? (range ? DateRangePicker : DatePicker) : range ? DateRange : DateField,
             {
               props: {
-                ...(range ? { rangeGrouping: 'endpoint' as const } : {}),
+                ...(range ? { rangeGrouping: 'endpoint' as const, showNowButton: true } : {}),
+                interactiveMode: 'page',
                 modelValue: initial,
                 showTime,
                 disableConfirm: false,
@@ -46,28 +48,43 @@ for (const mode of ['standalone', 'direct', 'popup'] as const) {
             await wrapper.get('[aria-haspopup=dialog]').trigger('click')
           }
           await flushPromises()
+          if (range && !showTime) {
+            expect(wrapper.findAll('button').some((button) => button.text() === '此刻')).toBe(false)
+            return
+          }
           if (range) {
             await rangeControls(wrapper)[endpoint].trigger('click')
           }
           await action(wrapper, '此刻').trigger('click')
           await flushPromises()
-          const title = () => wrapper.get('.mp-date-picker-header__value').text()
-          expect(title()).toBe('2026 十月')
+          const title = () => wrapper.get('.mp-calendar-grid__header-label').text()
+          const expectedMonth = range ? (endpoint === 0 ? '2026-09' : '2026-11') : '2026-10'
+          const nextMonth = range ? (endpoint === 0 ? '2026-10' : '2026-12') : '2026-11'
+          expect(title()).toBe(expectedMonth)
           expect(wrapper.emitted('update:modelValue')).toBeUndefined()
           const selected = wrapper.emitted('select')?.at(-1)?.[0]
-          const now = showTime ? '2026-10-23 12:45:12' : '2026-10-23'
+          const now = range
+            ? `${endpoint === 0 ? '2026-09-19' : '2026-11-25'} 12:45:12`
+            : showTime
+              ? '2026-10-23 12:45:12'
+              : '2026-10-23'
           expect(range ? (selected as string[])[endpoint] : selected).toBe(now)
           if (range) {
             expect((selected as string[])[endpoint ^ 1]).toBe((initial as string[])[endpoint ^ 1])
           }
+          await wrapper.findAll('.mp-date-picker-header__arrow')[2].trigger('click')
+          expect(title()).toBe(nextMonth)
           await wrapper.findAll('.mp-date-picker-header__arrow')[1].trigger('click')
-          expect(title()).toBe('2026 十一月')
-          await wrapper.findAll('.mp-date-picker-header__arrow')[0].trigger('click')
-          expect(title()).toBe('2026 十月')
-          await wrapper.get('.mp-date-picker-header__value').trigger('click')
-          expect(wrapper.find('.mp-month-picker').exists()).toBe(true)
-          await wrapper.findAll('.mp-month-picker li button')[9].trigger('click')
-          expect(title()).toBe('2026 十月')
+          expect(title()).toBe(expectedMonth)
+          await wrapper.get('.mp-calendar-grid__header-label').trigger('click')
+          expect(wrapper.find('.mp-calendar-grid__header-popover').exists()).toBe(true)
+          const headerPicker = wrapper.get('.mp-calendar-grid__header-popover').findComponent(Picker)
+          headerPicker.vm.$emit('change', nextMonth.split('-'))
+          await flushPromises()
+          expect(title()).toBe(nextMonth)
+          headerPicker.vm.$emit('change', expectedMonth.split('-'))
+          await flushPromises()
+          expect(title()).toBe(expectedMonth)
           expect(wrapper.emitted('select')).toHaveLength(1)
           expect(wrapper.emitted('update:modelValue')).toBeUndefined()
         })
@@ -80,18 +97,22 @@ it('does not restore September after clicking Now from an October shortcut previ
   vi.useFakeTimers({ toFake: ['Date'] })
   vi.setSystemTime(new Date(2026, 9, 23, 12, 45, 12))
   const wrapper = mount(DatePicker, {
+    attachTo: document.body,
     props: {
+      interactiveMode: 'page',
       modelValue: '2026-09-19',
       disableConfirm: false,
       shortcuts: [{ label: '本月', value: '2026-10-01' }],
     },
   })
   wrappers.push(wrapper)
-  await wrapper.get('.mp-date-panel-actions__quick').trigger('click')
-  await action(wrapper, '本月').trigger('mouseenter')
+  await wrapper.get('.mp-date-panel__mode-button--quick').trigger('click')
+  await flushPromises()
+  wrapper.get('.mp-date-range-quick-panel__item').element.dispatchEvent(new MouseEvent('mouseenter'))
+  await flushPromises()
   await action(wrapper, '此刻').trigger('click')
   await flushPromises()
-  expect(wrapper.get('.mp-date-picker-header__value').text()).toBe('2026 十月')
+  expect(wrapper.get('.mp-date-picker-header__value').text()).toBe('2026-10')
   expect(wrapper.emitted('select')?.at(-1)?.[0]).toBe('2026-10-23')
   expect(wrapper.emitted('update:modelValue')).toBeUndefined()
 })

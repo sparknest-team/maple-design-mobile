@@ -12,6 +12,7 @@
         n(`--size-${mergedSize}`),
         n(`--variant-${variant}`),
         [hoverable, n('--hoverable')],
+        [flush, n('--flush')],
 
         [variant === 'default', formatElevation(elevation, 1)],
       )

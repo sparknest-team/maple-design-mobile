@@ -24,7 +24,6 @@ export const props = {
   rangeGrouping: panelProps.rangeGrouping,
   exchangeTime: panelProps.exchangeTime,
   showNowButton: panelProps.showNowButton,
-  panelType: { ...panelProps.presentation, default: 'calendar' as const },
 
   open: { type: Boolean, default: undefined },
   defaultOpen: Boolean,
@@ -42,7 +41,7 @@ export const props = {
   clearable: { type: Boolean, default: true },
   placeholder: [String, Array] as PropType<string | string[]>,
   separator: { type: String, default: ' ~ ' },
-  size: fieldDecoratorProps.size,
+  size: { ...fieldDecoratorProps.size, default: undefined },
   status: fieldDecoratorProps.status,
   variant: { ...fieldDecoratorProps.variant, default: undefined },
   hint: fieldDecoratorProps.hint,

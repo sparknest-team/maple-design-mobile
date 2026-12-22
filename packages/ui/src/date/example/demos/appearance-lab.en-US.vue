@@ -2,11 +2,12 @@
 import { computed as demoComputed, reactive as __demoReactive, ref as demoRef, ref } from 'vue'
 
 const value = ref('2026-10-23')
-const __demoAppearance = __demoReactive({ variant: 'filled', size: 'md', status: 'default' })
+const __demoAppearance = __demoReactive({ editMode: 'direct', variant: 'filled', size: 'md', status: 'default' })
 const demoCompareFields = [
   { name: 'variant', values: ['filled', 'outline', 'standard'] },
   { name: 'size', values: ['xs', 'sm', 'md', 'lg', 'xl'] },
   { name: 'status', values: ['default', 'primary', 'secondary', 'tertiary', 'info', 'success', 'warning', 'danger'] },
+  { name: 'editMode', values: ['direct', 'popup'] },
 ]
 const demoCompareAxis = demoRef('variant')
 const demoComparedOptions = demoComputed(
@@ -16,6 +17,18 @@ const demoComparedOptions = demoComputed(
 <template>
   <mp-space direction="column" :size="16">
     <mp-form layout="vertical">
+      <mp-form-item layout="vertical" size="sm" label="editMode">
+        <mp-radio-group
+          v-model="__demoAppearance['editMode']"
+          aria-label="editMode"
+          :options="[
+            { label: 'direct', value: 'direct' },
+            { label: 'popup', value: 'popup' },
+          ]"
+          variant="enclosed"
+          size="sm"
+        />
+      </mp-form-item>
       <mp-form-item layout="vertical" size="sm" label="variant">
         <mp-radio-group
           v-model="__demoAppearance['variant']"

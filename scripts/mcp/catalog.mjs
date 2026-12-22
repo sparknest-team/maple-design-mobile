@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import { glob, readFile, realpath } from 'node:fs/promises'
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path'
 import { readPractices } from './practices.mjs'
@@ -28,13 +29,20 @@ export function demoReferences(markdown) {
 }
 
 export function liveCatalog(source) {
-  async function readSource(path) {
+  const docsRoot = resolve(source, '../docs')
+
+  async function readWithin(base, path, label) {
+    const baseTarget = await realpath(base)
     const target = await realpath(path)
-    const rel = relative(source, target)
+    const rel = relative(baseTarget, target)
     if (rel === '..' || rel.startsWith('..' + sep) || isAbsolute(rel)) {
-      throw new Error('Outside Maple source tree')
+      throw new Error(`Outside Maple ${label} tree`)
     }
     return readFile(target, 'utf8')
+  }
+
+  function readSource(path) {
+    return readWithin(source, path, 'source')
   }
 
   async function pages(language) {
@@ -47,12 +55,24 @@ export function liveCatalog(source) {
       const title = markdown.match(/^#\s+(.+)$/m)?.[1] ?? id
       docs.push({ id, title, file, route, markdown })
     }
+    const tokenGuide = resolve(docsRoot, `designTokens.${language}.md`)
+    if (existsSync(tokenGuide)) {
+      const markdown = await readWithin(docsRoot, tokenGuide, 'docs')
+      const title = markdown.match(/^#\s+(.+)$/m)?.[1] ?? 'design-tokens'
+      docs.push({
+        id: 'design-tokens',
+        title,
+        file: tokenGuide,
+        route: `/${language}/guide/design-tokens/`,
+        markdown,
+      })
+    }
     return docs
   }
 
   return {
     pages,
-    practices: (locale) => readPractices(resolve(source, '../docs'), locale, demoReferences),
+    practices: (locale) => readPractices(docsRoot, locale, demoReferences),
     readDemo: (page, src) => readSource(resolve(dirname(page.file), src)),
   }
 }

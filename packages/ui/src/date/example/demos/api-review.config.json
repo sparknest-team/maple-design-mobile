@@ -152,15 +152,16 @@
     {
       "name": "interactive-mode",
       "description": "Maple 日历视口模式；不是字段编辑模式",
-      "type": "'page' | 'scroll' | 'line'",
-      "defaultValue": "'page'",
+      "type": "'scroll' | 'page' | 'line' | 'picker'",
+      "defaultValue": "'scroll' as const",
       "kind": "enum",
       "options": [
-        "page",
         "scroll",
-        "line"
+        "page",
+        "line",
+        "picker"
       ],
-      "initial": "page"
+      "initial": "scroll"
     },
     {
       "name": "loading",
@@ -227,19 +228,6 @@
         "icon"
       ],
       "initial": "field"
-    },
-    {
-      "name": "panel-type",
-      "description": "Maple 字段面板形态，独立于 editMode",
-      "type": "'calendar' | 'picker' | 'calendarPicker'",
-      "defaultValue": "'calendar' as const",
-      "kind": "enum",
-      "options": [
-        "calendar",
-        "picker",
-        "calendarPicker"
-      ],
-      "initial": "calendar"
     },
     {
       "name": "picker-props",

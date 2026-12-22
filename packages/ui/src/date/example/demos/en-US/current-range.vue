@@ -20,7 +20,6 @@ const range = ref(['2025-01-05 09:00', '2025-01-10 18:00'])
       :show-current="showCurrent"
       :show-now-button="showNowButton"
       :disable-confirm="false"
-      presentation="calendar"
     />
     <p>Confirmed selection: {{ selected }}</p>
     <p>Switch summary tabs to edit either endpoint. Reversed ranges show an error and disable confirmation.</p>
@@ -31,7 +30,6 @@ const range = ref(['2025-01-05 09:00', '2025-01-10 18:00'])
       format="YYYY-MM-DD HH:mm"
       value-format="YYYY-MM-DD HH:mm"
       :disable-confirm="false"
-      presentation="calendarPicker"
     />
     <p>Confirmed range: {{ range }}</p>
   </div>

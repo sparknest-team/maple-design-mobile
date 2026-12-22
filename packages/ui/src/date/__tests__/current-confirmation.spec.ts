@@ -37,7 +37,7 @@ for (const mode of ['standalone', 'direct', 'popup'] as const) {
               mode === 'standalone' ? (range ? DateRangePicker : DatePicker) : range ? DateRange : DateField,
               {
                 props: {
-                  ...(range ? { rangeGrouping: 'endpoint' as const } : {}),
+                  ...(range ? { rangeGrouping: 'endpoint' as const, showNowButton: true } : {}),
                   modelValue: initial,
                   showTime,
                   disableConfirm,
@@ -51,6 +51,10 @@ for (const mode of ['standalone', 'direct', 'popup'] as const) {
               await wrapper.get('[aria-haspopup=dialog]').trigger('click')
             }
             await flushPromises()
+            if (range && !showTime) {
+              expect(wrapper.findAll('button').filter((button) => button.text() === '此刻')).toHaveLength(0)
+              return
+            }
             if (range) {
               await rangeControls(wrapper)[endpoint].trigger('click')
             }
@@ -60,7 +64,7 @@ for (const mode of ['standalone', 'direct', 'popup'] as const) {
             await flushPromises()
             const expected = range ? [...(initial as string[])] : current
             if (Array.isArray(expected)) {
-              expected[endpoint] = current
+              expected[endpoint] = `${endpoint === 0 ? '2026-10-20' : '2026-10-27'} 12:45:12`
             }
             expect(wrapper.emitted('select')?.at(-1)?.[0]).toEqual(expected)
             expect(wrapper.emitted('change')).toBeUndefined()
@@ -97,7 +101,7 @@ for (const range of [false, true]) {
     const beforeCommit = vi.fn().mockResolvedValue(false)
     const wrapper = mount(range ? DateRange : DateField, {
       props: {
-        ...(range ? { rangeGrouping: 'endpoint' as const } : {}),
+        ...(range ? { rangeGrouping: 'endpoint' as const, showNowButton: true } : {}),
         modelValue: initial,
         showTime: true,
         editMode: 'popup',

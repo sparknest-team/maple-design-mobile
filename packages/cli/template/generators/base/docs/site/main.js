@@ -1,5 +1,6 @@
 import { createApp, defineAsyncComponent } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
+import '@maple-design/touch-emulator-vue'
 import '@sparknest/ui-doc-preview-vue/style.css'
 import { loaders, pages } from 'virtual:docs-site'
 import App from './App.vue'

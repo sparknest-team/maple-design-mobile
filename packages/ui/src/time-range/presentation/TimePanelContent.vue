@@ -12,17 +12,28 @@
       :picker-binding-props="pickerBindingProps"
       @activate="activeIndex = $event"
       @change="handlePickerChange"
-    />
+    >
+      <template v-if="showNowButton && !$slots.actions" #now>
+        <mp-button
+          class="mp-temporal-wheel-now__button"
+          variant="text"
+          status="primary"
+          size="sm"
+          :disabled="nowDisabled"
+          :aria-label="`${translate(activeIndex === 0 ? 'timeRangeStart' : 'timeRangeEnd')}${translate('datePickerNowButtonText')}`"
+          @click="selectNow()"
+        >
+          {{ translate('datePickerNowButtonText') }}
+        </mp-button>
+      </template>
+    </PairedTimeWheel>
 
-    <div v-if="showNextDayLabel" :class="n('next-day')" role="status">{{ nextDayText }}</div>
+    <div v-if="showNextDayLabel" :class="n('next-day')" role="status">{{ translate('timeRangeNextDay') }}</div>
     <p v-if="orderInvalid && !feedbackHosted" :class="n('order-error')" role="alert">
       {{ translate('timeRangeOrderError') }}
     </p>
     <slot name="extra" />
-    <div
-      v-if="$slots.actions || (!hostActions && (showNowButton || !disableConfirm || confirmationRequired))"
-      :class="n('actions')"
-    >
+    <div v-if="$slots.actions || (!confirmHosted && (!disableConfirm || confirmationRequired))" :class="n('actions')">
       <slot
         name="actions"
         :confirm="confirm"
@@ -31,17 +42,12 @@
         :select-now="selectNow"
         :now-disabled="nowDisabled"
       >
-        <component :is="nowAction" v-if="!hostActions" />
         <mp-button
           v-if="!disableConfirm || confirmationRequired"
           :class="n('confirm')"
           status="primary"
           :disabled="!canConfirm"
-          @click="
-            () => {
-              confirm()
-            }
-          "
+          @click="confirm()"
         >
           {{ translate('pickerConfirmButtonText') }}
         </mp-button>
@@ -51,16 +57,7 @@
 </template>
 
 <script lang="ts">
-import {
-  computed,
-  defineComponent,
-  h,
-  inject,
-  onBeforeUnmount,
-  toRefs,
-  type ExtractPropTypes,
-  type PropType,
-} from 'vue'
+import { computed, defineComponent, inject, toRefs, type ExtractPropTypes, type PropType } from 'vue'
 import { editorAuxiliaryActions, useEditorFeedback } from '../../_components/field-presentation/editor-actions'
 import { navigateTemporalColumns } from '../../_utils/temporal-keyboard'
 import MpButton from '../../button/base'
@@ -86,41 +83,17 @@ export default defineComponent({
   },
   setup(props) {
     const { t: pt } = injectLocaleProvider()
-    const translate = (key: string) => (pt ? pt : t)(key as any)
+    const translate = (pt || t) as (key: string) => any
     const columnLabels = computed(() => getTimePickerColumnLabels(props.options, translate))
-    const hostActions = inject(editorAuxiliaryActions, undefined)
+    const confirmHosted = Boolean(inject(editorAuxiliaryActions, undefined))
     const feedbackHosted = useEditorFeedback(() =>
       props.state.orderInvalid.value ? translate('timeRangeOrderError') : undefined,
     )
-    const nowAction = () =>
-      props.options.showNowButton
-        ? h(
-            MpButton,
-            {
-              variant: 'text',
-              disabled: props.state.nowDisabled.value,
-              'aria-label': `${translate(props.state.activeIndex.value === 0 ? 'timeRangeStart' : 'timeRangeEnd')}${translate('datePickerNowButtonText')}`,
-              onClick: () => {
-                props.state.selectNow()
-              },
-            },
-            () => translate('datePickerNowButtonText'),
-          )
-        : undefined
-    if (hostActions) {
-      hostActions.value = nowAction
-    }
-    onBeforeUnmount(() => {
-      if (hostActions?.value === nowAction) {
-        hostActions.value = undefined
-      }
-    })
     // Reuse the owner's refs; no duplicate model or draft.
     return {
       onColumnsKeydown: (event: KeyboardEvent) => navigateTemporalColumns(event, '.mp-picker__column[role=listbox]'),
-      hostActions,
+      confirmHosted,
       feedbackHosted,
-      nowAction,
       ...toRefs(props.options),
       ...props.state,
       n,
@@ -128,7 +101,6 @@ export default defineComponent({
       classes,
       formatElevation,
       translate,
-      nextDayText: computed(() => translate('timeRangeNextDay')),
     }
   },
 })

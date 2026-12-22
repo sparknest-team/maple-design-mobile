@@ -23,17 +23,13 @@ const model = ref({
       />
     </mp-form-item>
     <mp-form :model="model" :edit-mode="editMode">
-      <mp-form-item field="day" label="Date"
-        ><mp-date v-model="model.day" value-format="YYYY-MM-DD" panel-type="calendar"
-      /></mp-form-item>
+      <mp-form-item field="day" label="Date"><mp-date v-model="model.day" value-format="YYYY-MM-DD" /></mp-form-item>
       <mp-form-item field="days" label="Date range"
-        ><mp-date-range v-model="model.days" value-format="YYYY-MM-DD" panel-type="calendar"
+        ><mp-date-range v-model="model.days" value-format="YYYY-MM-DD"
       /></mp-form-item>
-      <mp-form-item field="datetime" label="Date and time"
-        ><mp-date v-model="model.datetime" show-time panel-type="calendarPicker"
-      /></mp-form-item>
+      <mp-form-item field="datetime" label="Date and time"><mp-date v-model="model.datetime" show-time /></mp-form-item>
       <mp-form-item field="dateTimes" label="Date and time range"
-        ><mp-date-range v-model="model.dateTimes" show-time panel-type="calendarPicker"
+        ><mp-date-range v-model="model.dateTimes" show-time
       /></mp-form-item>
     </mp-form>
     <pre class="form-model-output" aria-label="Current model">{{ JSON.stringify(model, null, 2) }}</pre>

@@ -25,6 +25,8 @@ export const dialogProps = {
   topDivider: { type: Boolean, default: false },
   /** 内容与底部之间的分割线，默认关闭。 */
   bottomDivider: { type: Boolean, default: false },
+  /** 清除弹窗正文区的内边距，保留标题与底部操作区留白。 */
+  flush: { type: Boolean, default: false },
   /** 阅读方向，省略时继承来源作用域；函数式调用可显式指定。 */
   dir: readingDirectionProp,
   open: { type: Boolean, default: undefined },

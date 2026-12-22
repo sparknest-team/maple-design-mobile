@@ -42,6 +42,14 @@ Inherits the nearest `dir="ltr|rtl"`, including runtime changes and local overri
 ../example/demos/list.en-US.vue
 ```
 
+### Address action and a separate pin
+
+Use Enter or Space on the address action to open details. Check the keyboard option to allow only Space. The trailing pin button changes the pinned state independently.
+
+```demo
+../example/demos/address-action.en-US.vue
+```
+
 ## API
 
 `clickable` gives the main content button semantics, focus and Enter/Space activation. When omitted it follows `ripple`; explicit false omits the main action semantics. Use `action-aria-label` when the content does not name the action. `extra` is separate and can contain independent controls; their clicks bubble by default, so use `.stop` for independent actions. Do not nest interactive controls in the main content of an actionable cell. `title-class` and `description-class` affect only their default nodes; slot content owns its styles. Numeric `border-offset` must be finite; negative values and zero are valid, while invalid numbers use default spacing.
@@ -97,8 +105,8 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
 | `--mp-cell-border-color` | `var(--mp-color-border-2)` | `border-bottom` |
-| `--mp-cell-border-left` | `12px` | `left` |
-| `--mp-cell-border-right` | `12px` | `right` |
+| `--mp-cell-border-left` | `16px` | `left` |
+| `--mp-cell-border-right` | `16px` | `right` |
 | `--mp-cell-color` | `var(--mp-color-text)` | `color` |
 | `--mp-cell-description-color` | `rgba(0, 0, 0, 0.6)` | `color` |
 | `--mp-cell-description-font-size` | `var(--mp-font-size-sm)` | `font-size` |
@@ -107,7 +115,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-cell-font-size` | `var(--mp-font-size-md)` | `font-size` |
 | `--mp-cell-icon-right` | `8px` | `margin-inline-end` |
 | `--mp-cell-min-height` | `40px` | `min-height` |
-| `--mp-cell-padding` | `10px 12px` | `padding` |
+| `--mp-cell-padding` | `10px 16px` | `padding` |
 
 </div>
 
