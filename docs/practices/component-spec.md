@@ -399,3 +399,10 @@ PC 侧 OpenSpec change：`cedar-design-web/openspec/changes/align-steps-spec/`�
 ## 包目录与框架边界
 
 包名、私有包后缀和 Vue/React 独立性遵循 [包目录与框架边界](../../../design-ui/standards/package-layout.md)。
+
+## 容器与表单水平对齐契约（必遵）
+
+任何新增或修改容器（`Card`、`Section`、`Collapse`、`List`、`Cell`）及表单控件（`Form`、`FieldPresentation`、`Input`）的改动，必须满足跨端水平基准线契约（完整规范见 [layout-alignment.md](../../../design-ui/standards/layout-alignment.md)，文档站图文说明见 `packages/ui/docs/alignment.zh-CN.md` 及 `/guide/style/alignment/`）：
+
+1. **三级边距职责**：表面容器层默认 `md` 水平内边距统一为 `16px`（五档刻度 `8/12/16/20/24px`）；纯流式包装层（`Form`、`Section[plain|heading-line]`、`PageHeader`）保持左右对称 `padding-inline: 0`；无边框控件与 `readPretty` / `edit-mode="popup"` 触发区文字起点锁定在 `0px`。
+2. **显式 `flush` 零耦合贴边**：带正文内边距的容器（`Card`、`Section`、`Collapse`/`CollapseItem`、`Tabs`/`TabPane`/`TabItem`、`Dialog`）统一通过 `flush` 属性清零正文内边距（保留标题与页脚内边距），使内部 `.mp-cell` 与无边框 `.mp-list` 保持自身 `16px` 内边距并获得满宽水波纹，且描边容器内末行 `Cell` 底部分割线自动消隐；严禁把嵌套 `Cell` 简单改为 `padding: 0`，也严禁编写跨组件负外边距选择器抵消父容器 `padding`。

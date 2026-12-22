@@ -21,17 +21,15 @@ for (const mode of ['standalone', 'direct', 'popup'] as const) {
           modelValue: [],
           showTime,
           disableConfirm: false,
-          ...(mode === 'standalone' ? { presentation: 'picker' } : { editMode: mode, panelType: 'picker', open: true }),
+          interactiveMode: 'picker',
+          ...(mode === 'standalone' ? {} : { editMode: mode, open: true }),
         },
         global,
       })
       try {
         await flushPromises()
         expect(wrapper.getComponent(DatePanelContent).props('value')).toEqual([point, point])
-        expect(wrapper.findAll('.mp-date-range-picker__summary-date').map((item) => item.text())).toEqual([
-          '2026-10-26',
-          '2026-10-26',
-        ])
+        expect(wrapper.findAll('.mp-date-panel__endpoint-tab').map((item) => item.text())).toEqual(['开始', '结束'])
         expect(wrapper.emitted('select')).toBeUndefined()
         expect(wrapper.emitted('update:modelValue')).toBeUndefined()
         expect(wrapper.emitted('change')).toBeUndefined()
@@ -50,7 +48,7 @@ for (const mode of ['standalone', 'direct', 'popup'] as const) {
 
 it('canceling a wheel default does not write the model and reopening stages a fresh candidate', async () => {
   const wrapper = mount(DateRange, {
-    props: { rangeGrouping: 'endpoint', modelValue: [], panelType: 'picker', editMode: 'popup' },
+    props: { rangeGrouping: 'endpoint', modelValue: [], interactiveMode: 'picker', editMode: 'popup' },
     global,
   })
   try {
@@ -72,7 +70,7 @@ it('canceling a wheel default does not write the model and reopening stages a fr
 
 it('keeps an empty calendar range unconfirmable in the hosted footer', async () => {
   const wrapper = mount(DateRange, {
-    props: { rangeGrouping: 'endpoint', modelValue: [], editMode: 'popup', panelType: 'calendar', open: true },
+    props: { rangeGrouping: 'endpoint', modelValue: [], editMode: 'popup', open: true },
     global,
   })
   try {
@@ -96,7 +94,7 @@ it('keeps the host beforeCommit guard in control of the staged wheel defaults', 
       rangeGrouping: 'endpoint',
       modelValue: [],
       editMode: 'popup',
-      panelType: 'picker',
+      interactiveMode: 'picker',
       open: true,
       beforeCommit,
     },

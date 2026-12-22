@@ -15,6 +15,22 @@ import { bindTriggerEvents, type TriggerElement } from './reference'
 import { isTriggerReferenceClickBlocked } from './reference-click'
 import { createDelayedTask } from './state'
 
+function resolveLabelControl(label: HTMLLabelElement | undefined): HTMLElement | null {
+  if (!label) {
+    return null
+  }
+  if (label.control) {
+    return label.control
+  }
+  const id = label.getAttribute('for')
+  if (!id) {
+    return null
+  }
+  const root = label.getRootNode() as Document | ShadowRoot
+  const target = typeof root.getElementById === 'function' ? root.getElementById(id) : null
+  return target?.hasAttribute('data-field-reference') ? target : null
+}
+
 export type { TriggerEvent } from './contract'
 export interface InteractionOptions {
   trigger: TriggerEvent | TriggerEvent[]
@@ -300,7 +316,7 @@ export function useTriggerInteraction(
             (node) =>
               (node as Element).nodeType === 1 &&
               (node as Element).localName === 'label' &&
-              (node as HTMLLabelElement).control === related,
+              resolveLabelControl(node as HTMLLabelElement) === related,
           )
         ) {
           pointerDismiss.related = pointerDismiss.target
@@ -461,8 +477,9 @@ export function useTriggerInteraction(
     const label = pending?.path.find(
       (node) => (node as Element).nodeType === 1 && (node as Element).localName === 'label' && path.includes(node),
     ) as HTMLLabelElement | undefined
-    if (label?.control && !path.includes(label.control)) {
-      labelActivation.set({ control: label.control, trusted: event.isTrusted })
+    const labelTarget = resolveLabelControl(label)
+    if (labelTarget && !path.includes(labelTarget)) {
+      labelActivation.set({ control: labelTarget, trusted: event.isTrusted })
       labelActivation.expire()
     }
     const eligible = api.isTopLayer(event) || isTopPeerReference(event)

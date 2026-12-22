@@ -147,7 +147,7 @@ Maple 的 pickerProps 可配置 optionHeight/optionCount 等外观，不可替�
 
 日期／时间字段在 inline 下沿用原确认策略；在 popover/popup 中，内部纯面板隐藏确认工具栏，由编辑层提供唯一一组确认／取消。独立 DatePicker、DateRangePicker、TimePicker、TimeRangePicker 保留原有面板 API 和确认行为，不继承 Form 的字段展示。
 
-移动端日期字段通过 `panel-type` 选择日历／滚轮内容；`edit-mode` 仅表示字段编辑方式。独立面板的内容形态以各自 API 为准，不由字段 edit-mode 控制。
+移动端日期字段与独立日期面板统一通过 `interactive-mode` 选择滚动日历、翻页日历、单周行或列式滚轮；`edit-mode` 仅表示字段编辑方式。
 
 ```demo
 ../example/demos/state-lab.vue
@@ -367,7 +367,6 @@ open/defaultOpen、disabled、trigger、closeOnClickReference、preventFocus 和
 | `model-value` | 外部值；数值和 Date 保留原值，正常提交输出格式化字符串 | `TimeRangeModelValue` | `undefined` |
 | `open` | 受控编辑层开关 | `boolean` | `undefined` |
 | `open-trigger-target` | 点击整个字段或仅图标打开；不限制键盘打开 | `field \| icon` | `field` |
-| `panel-type` | 移动范围字段的面板形态 | `picker` | `picker` |
 | `picker-props` | 滚轮展示配置，不能覆盖拥有者模型和规则 | `TimeWheelPresentationProps` | `{}` |
 | `placeholder` | 占位文字；范围可使用起止数组 | `string \| string[]` | `undefined` |
 | `popup-container` | 编辑层挂载容器，false 保持原位 | `PopupContainer` | 共享容器缺省 |
@@ -418,7 +417,6 @@ open/defaultOpen、disabled、trigger、closeOnClickReference、preventFocus 和
 | `min` | 最小可选钟点，HH:mm 或 HH:mm:ss，包含端点 | `string` | `undefined` |
 | `model-value` | 面板外部值，初始化草稿并响应后续变化 | `TimeValue[]` | `undefined` |
 | `picker-props` | 滚轮展示配置，不能覆盖拥有者模型和规则 | `TimeWheelPresentationProps` | `{}` |
-| `presentation` | 移动范围独立面板的展示方式 | `picker` | `picker` |
 | `readonly` | 只读面板，不改草稿或确认 | `boolean` | `false` |
 | `show-next-day` | 仅范围：允许结束早于开始并显示次日，不交换起止 | `boolean` | `false` |
 | `show-now-button` | 显示此刻操作，只改草稿并要求确认 | `boolean` | `true` |

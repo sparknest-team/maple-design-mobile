@@ -1,8 +1,17 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { nextTick } from 'vue'
 import { mount } from '@vue/test-utils'
 import { expect, test } from 'vitest'
 import { _DialogComponent as Dialog } from '..'
 import Popup from '../../popup'
+
+test('Dialog mp-pop-center leave styles fade out in place without shrinking to Popup scale(0.3)', () => {
+  const sheet = readFileSync(resolve(__dirname, '../style/dialog.less'), 'utf8')
+  expect(sheet).not.toMatch(/\.mp-dialog\s*\{[^}]*transition:\s*background-color/s)
+  expect(sheet).toMatch(/&\.mp-pop-center-enter-from\s*\{[^}]*opacity:\s*0;[^}]*transform:\s*scale\(0\.92\);/s)
+  expect(sheet).toMatch(/&\.mp-pop-center-leave-to\s*\{[^}]*opacity:\s*0;[^}]*transform:\s*none;/s)
+})
 
 test('teleported Dialog exposes its own backdrop scope without changing Popup', async () => {
   const target = document.createElement('div')

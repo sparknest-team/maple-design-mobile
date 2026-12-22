@@ -9,11 +9,11 @@ test('floating card locks its own iframe document and leaves the outer document 
   const wrapper = mount(Card, { attachTo: body, props: { floating: false, ripple: false } })
   try {
     await wrapper.setProps({ floating: true })
-    expect(body.style.overflow).toBe('hidden')
-    expect(document.body.style.overflow).not.toBe('hidden')
+    expect(iframe.contentDocument!.documentElement.style.overflow).toBe('hidden')
+    expect(document.documentElement.style.overflow).not.toBe('hidden')
     await wrapper.setProps({ floating: false })
-    expect(body.style.overflow).toBe('')
-    expect(document.body.style.overflow).not.toBe('hidden')
+    expect(iframe.contentDocument!.documentElement.style.overflow).toBe('')
+    expect(document.documentElement.style.overflow).not.toBe('hidden')
   } finally {
     wrapper.unmount()
     iframe.remove()

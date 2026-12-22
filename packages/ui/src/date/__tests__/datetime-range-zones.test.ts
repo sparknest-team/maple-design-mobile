@@ -42,13 +42,12 @@ it.each(['line', 'scroll'] as const)(
         timeZone: 'America/New_York',
         showTime: true,
         interactiveMode,
-        presentation: 'calendar',
         disableConfirm: false,
       },
     })
     await flushPromises()
     expect(owner.findComponent(CalendarViewport).exists()).toBe(true)
-    expect(owner.find('.mp-date-picker__quick-time').exists()).toBe(true)
+    expect(owner.find('.mp-date-picker__floating-time').exists()).toBe(true)
     owner.findComponent(CalendarViewport).vm.$emit('select', '2026-03-09')
     await flushPromises()
     expect(owner.emitted('select')?.at(-1)?.[0]).toBe(Date.parse('2026-03-09T05:30:00Z'))
@@ -76,21 +75,22 @@ it.each(['line', 'scroll'] as const)(
         interactiveMode,
         disabled: [true, false],
         disableConfirm: false,
-        presentation: 'calendar',
       },
     })
     await flushPromises()
-    expect(owner.findComponent(CalendarViewport).props('range')).toBe(false)
-    expect(owner.find('.mp-date-range-picker__quick-time').exists()).toBe(true)
+    expect(owner.findComponent(CalendarViewport).props('highlightRange')).toBe(false)
+    expect(owner.findComponent(CalendarViewport).props('rangeEndpoint')).toBe(1)
+    expect(owner.find('.mp-date-range-picker__floating-time').exists()).toBe(true)
     owner.findComponent(CalendarViewport).vm.$emit('select', '2026-11-03')
     await flushPromises()
     expect(owner.emitted('select')?.at(-1)?.[0]).toEqual([initial[0], Date.parse('2026-11-03T15:00:00Z')])
     expect(owner.emitted('update:modelValue')).toBeUndefined()
     await owner.setProps({ timeZone: 'Asia/Shanghai' })
     expect(owner.emitted('update:modelValue')).toBeUndefined()
-    await owner.findAll('.mp-date-range-picker__summary')[0].trigger('click')
-    expect(owner.findAll('.mp-date-range-picker__summary')[0].attributes('disabled')).toBeDefined()
-    expect(owner.findComponent(CalendarViewport).props('range')).toBe(false)
+    await owner.findAll('.mp-date-panel__endpoint-tab')[0].trigger('click')
+    expect(owner.findAll('.mp-date-panel__endpoint-tab')[0].attributes('disabled')).toBeDefined()
+    expect(owner.findComponent(CalendarViewport).props('highlightRange')).toBe(false)
+    expect(owner.findComponent(CalendarViewport).props('rangeEndpoint')).toBe(1)
     expect((owner.emitted('select')?.at(-1)?.[0] as number[])[0]).toBe(initial[0])
     await owner
       .findAll('button')
@@ -116,7 +116,6 @@ it('preserves a locked second-fold timestamp and hidden milliseconds when anothe
       modelValue: initial,
       disabled: [true, false],
       interactiveMode: 'line',
-      presentation: 'calendar',
       disableConfirm: false,
     },
   })
@@ -145,11 +144,11 @@ it.each(['line', 'scroll'] as const)(
         interactiveMode,
         disabled: [true, false],
         disableConfirm: false,
-        presentation: 'calendar',
       },
     })
     await flushPromises()
-    expect(owner.findComponent(CalendarViewport).props('range')).toBe(false)
+    expect(owner.findComponent(CalendarViewport).props('highlightRange')).toBe(false)
+    expect(owner.findComponent(CalendarViewport).props('rangeEndpoint')).toBe(1)
     owner.findComponent(CalendarViewport).vm.$emit('select', '2026-11-03')
     await flushPromises()
     expect(owner.emitted('select')?.at(-1)?.[0]).toEqual([initial[0], Date.parse('2026-11-03T05:00:00Z')])

@@ -10,15 +10,15 @@ for (const [type, initial, next, expected, count] of [
 ]) {
   it(`edits the selected ${type} endpoint from the summary`, async () => {
     const wrapper = mount(DateRangePicker, {
-      props: { rangeGrouping: 'endpoint', type, modelValue: initial, presentation: 'picker' },
+      props: { rangeGrouping: 'endpoint', type, modelValue: initial, interactiveMode: 'picker' },
     })
     try {
-      await wrapper.findAll('.mp-date-range-picker__summary')[1].trigger('click')
+      await wrapper.findAll('.mp-date-panel__endpoint-tab')[1].trigger('click')
       const picker = wrapper.getComponent(Picker)
       expect(picker.props('columns')).toHaveLength(count)
       const labels = wrapper.findAll('.mp-date-range-picker__column-label').map((label) => label.text())
       expect(labels).toHaveLength(count)
-      expect(wrapper.findAll('.mp-date-range-picker__summary')[1].attributes('aria-pressed')).toBe('true')
+      expect(wrapper.findAll('.mp-date-panel__endpoint-tab')[1].attributes('aria-pressed')).toBe('true')
       picker.vm.$emit('change', next.slice(count))
       await wrapper.vm.$nextTick()
       expect(wrapper.emitted('update:modelValue').at(-1)[0]).toEqual([initial[0], expected[1]])
@@ -32,7 +32,7 @@ it('preserves a locked date and applies each endpoint date rule independently', 
   const wrapper = mount(DateRangePicker, {
     props: {
       rangeGrouping: 'endpoint',
-      presentation: 'picker',
+      interactiveMode: 'picker',
       modelValue: ['2026-10-20', '2026-10-25'],
       disabled: [true, false],
       disabledDate: (date, side) => side === 'end' && date.getDate() === 26,

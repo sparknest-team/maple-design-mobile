@@ -17,13 +17,13 @@ test('moves a detached expanded card into another document and transfers its scr
   })
   try {
     await nextTick()
-    expect(document.body.style.overflow).toBe('hidden')
+    expect(document.documentElement.style.overflow).toBe('hidden')
     host.remove()
     await new Promise((resolve) => setTimeout(resolve, 0))
     frameDoc.body.append(host)
     await new Promise((resolve) => setTimeout(resolve, 350))
-    expect(document.body.style.overflow).not.toBe('hidden')
-    expect(frameDoc.body.style.overflow).toBe('hidden')
+    expect(document.documentElement.style.overflow).not.toBe('hidden')
+    expect(frameDoc.documentElement.style.overflow).toBe('hidden')
   } finally {
     wrapper.unmount()
     host.remove()
@@ -83,15 +83,15 @@ test.each([false, true])('releases its old document lock during detachment, shar
   const wrapper = mount(Card, { attachTo: host, props: { floating: true, ripple: false } })
   try {
     await nextTick()
-    expect(document.body.style.overflow).toBe('hidden')
+    expect(document.documentElement.style.overflow).toBe('hidden')
     host.remove()
     await new Promise((resolve) => setTimeout(resolve, 0))
-    expect(document.body.style.overflow).toBe(shared ? 'hidden' : '')
+    expect(document.documentElement.style.overflow).toBe(shared ? 'hidden' : '')
     release?.()
-    expect(document.body.style.overflow).toBe('')
+    expect(document.documentElement.style.overflow).toBe('')
     document.body.append(host)
     await new Promise((resolve) => setTimeout(resolve, 350))
-    expect(document.body.style.overflow).toBe('hidden')
+    expect(document.documentElement.style.overflow).toBe('hidden')
   } finally {
     wrapper.unmount()
     release?.()
@@ -146,7 +146,7 @@ test('handles Escape immediately after reconnecting in another document', async 
       .querySelector('input')!
       .dispatchEvent(new host.ownerDocument.defaultView!.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
     expect(wrapper.emitted('update:floating')).toEqual([[false]])
-    expect(iframe.contentDocument!.body.style.overflow).toBe('hidden')
+    expect(iframe.contentDocument!.documentElement.style.overflow).toBe('hidden')
   } finally {
     wrapper.unmount()
     host.remove()

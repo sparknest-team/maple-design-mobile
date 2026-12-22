@@ -11,7 +11,7 @@ const wrappers: ReturnType<typeof mount>[] = []
 afterEach(() => wrappers.splice(0).forEach((wrapper) => wrapper.unmount()))
 
 describe('inline date time controls', () => {
-  it('switches a single date between calendar and time and confirms its draft', async () => {
+  it('renders calendar and collapsible floating time simultaneously and confirms its draft', async () => {
     const wrapper = mount(DateInput, {
       attachTo: document.body,
       props: { defaultOpen: true, modelValue: '2026-10-20 09:30:00', showTime: true, disableConfirm: false },
@@ -20,10 +20,15 @@ describe('inline date time controls', () => {
     wrappers.push(wrapper)
     expect(wrapper.get('.mp-date-picker__body').isVisible()).toBe(true)
     expect(wrapper.find('.mp-date-picker__view-tabs').exists()).toBe(false)
-    expect(wrapper.findComponent(Picker).exists()).toBe(true)
-    await wrapper.get('.mp-date-picker__view-toggle').trigger('click')
-    expect(wrapper.get('.mp-date-picker__body').isVisible()).toBe(false)
+    expect(wrapper.get('.mp-date-picker__floating-time').isVisible()).toBe(true)
+    const toggle = wrapper.get('.mp-date-panel__time-toggle')
+    expect(toggle.attributes('aria-expanded')).toBe('false')
     const picker = wrapper.getComponent(Picker)
+    expect(picker.props('optionCount')).toBe(1)
+    await toggle.trigger('click')
+    expect(toggle.attributes('aria-expanded')).toBe('true')
+    expect(wrapper.get('.mp-date-picker__body').isVisible()).toBe(true)
+    expect(picker.props('optionCount')).toBe(6)
     expect(picker.props('columns')).toHaveLength(3)
     picker.vm.$emit('change', ['10', '30', '00'])
     await nextTick()
@@ -32,7 +37,7 @@ describe('inline date time controls', () => {
     expect(wrapper.emitted('update:modelValue')?.[0][0]).toBe('2026-10-20 10:30:00')
   })
 
-  it('switches a range between the calendar and the selected time endpoint without committing', async () => {
+  it('expands and collapses range floating time alongside the calendar without committing', async () => {
     const wrapper = mount(DateRange, {
       attachTo: document.body,
       props: {
@@ -44,19 +49,24 @@ describe('inline date time controls', () => {
       global: { stubs: { Trigger: Surface, MpTrigger: Surface, teleport: true } },
     })
     wrappers.push(wrapper)
-    expect(wrapper.get('.mp-date-picker__body').isVisible()).toBe(true)
-    expect(wrapper.findComponent(Picker).exists()).toBe(true)
-    await wrapper.get('.mp-date-range-picker__view-toggle').trigger('click')
-    expect(wrapper.find('.mp-date-picker__body').exists()).toBe(false)
+    expect(wrapper.get('.mp-calendar-viewport').isVisible()).toBe(true)
+    expect(wrapper.get('.mp-date-range-picker__floating-time').isVisible()).toBe(true)
+    const toggle = wrapper.get('.mp-date-panel__time-toggle')
+    expect(toggle.attributes('aria-expanded')).toBe('false')
+    expect(wrapper.getComponent(Picker).props('optionCount')).toBe(1)
     expect(wrapper.getComponent(Picker).props('modelValue')).toEqual(['09', '30', '00'])
-    await wrapper.get('.mp-date-range-picker__view-toggle').trigger('click')
-    expect(wrapper.get('.mp-date-picker__body').isVisible()).toBe(true)
+    await toggle.trigger('click')
+    expect(toggle.attributes('aria-expanded')).toBe('true')
+    expect(wrapper.getComponent(Picker).props('optionCount')).toBe(6)
+    await toggle.trigger('click')
+    expect(toggle.attributes('aria-expanded')).toBe('false')
+    expect(wrapper.get('.mp-calendar-viewport').isVisible()).toBe(true)
     expect(wrapper.emitted('update:modelValue')).toBeUndefined()
   })
 
   it('keeps the standalone picker presentation independent of the inline layout', () => {
     const wrapper = mount(DatePicker, {
-      props: { presentation: 'picker', showTime: true, modelValue: '2026-10-20 09:30:00' },
+      props: { interactiveMode: 'picker', showTime: true, modelValue: '2026-10-20 09:30:00' },
     })
     wrappers.push(wrapper)
     expect(wrapper.find('.mp-date-picker--side-by-side-time').exists()).toBe(false)

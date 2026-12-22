@@ -1,7 +1,7 @@
 @import './token.less';
 
 .mp-selection-presentation {
-  background: var(--mp-selection-presentation-background-color);
+  background: var(--mp-internal-selection-presentation-background-color);
   &__reference {
     display: inline-flex;
     width: 100%;
@@ -21,14 +21,14 @@
     font-weight: var(--mp-sys-font-weight-medium);
   }
   &__content {
-    max-height: var(--mp-selection-presentation-max-height);
+    max-height: var(--mp-internal-selection-presentation-max-height);
     overflow: auto;
   }
   &__draft {
     display: flex;
     flex-wrap: wrap;
     gap: var(--mp-sys-space-4);
-    padding: var(--mp-selection-presentation-padding);
+    padding: var(--mp-internal-selection-presentation-padding);
   }
   &__draft button {
     font: inherit;

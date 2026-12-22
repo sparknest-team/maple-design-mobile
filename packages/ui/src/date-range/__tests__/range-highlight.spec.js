@@ -8,19 +8,26 @@ async function fixture(initial = ['2026-10-19', '2026-10-22']) {
   const wrapper = mount(DateRange, {
     props: {
       rangeGrouping: 'endpoint',
+      interactiveMode: 'page',
       modelValue: initial,
       defaultPickerValue: ['2026-10-01', '2026-11-01'],
       editMode: 'popup',
       valueFormat: 'YYYY-MM-DD',
-      ...(!pc ? { panelType: 'calendar' } : {}),
     },
   })
   await wrapper.get('input[aria-haspopup=dialog], .mp-picker-field__reference-text').trigger('click')
   await flushPromises()
   const panel = wrapper.getComponent(EditorPanel)
-  const cells = () => panel.findAll(pc ? '.c-picker-cell-in-view' : '.mp-day-picker__button--usable')
+  const cells = () => panel.findAll(pc ? '.c-picker-cell-in-view' : '.mp-calendar-grid__cell--in-view')
   const cell = (day, calendar = 0) => cells().filter((node) => node.text() === String(day))[calendar]
-  const filled = () => panel.findAll('.mp-day-picker__button.mp-button--status-primary').map((node) => node.text())
+  const filled = () =>
+    cells()
+      .filter((node) => node.attributes('aria-pressed') === 'true')
+      .map((node) => node.text())
+  const switchToEnd = async () => {
+    await panel.findAll('.mp-date-panel__endpoint-tab')[1].trigger('click')
+    await flushPromises()
+  }
   const confirm = async () => {
     await panel
       .findAll('button')
@@ -28,7 +35,7 @@ async function fixture(initial = ['2026-10-19', '2026-10-22']) {
       .trigger('click')
     await flushPromises()
   }
-  return { wrapper, panel, cells, cell, filled, confirm }
+  return { wrapper, panel, cells, cell, filled, switchToEnd, confirm }
 }
 for (const [start, end] of [
   [26, 28, ['26', '27', '28']],
@@ -41,13 +48,13 @@ for (const [start, end] of [
       expect(f.filled()).toEqual([])
       await f.cell(start).trigger('click')
       expect(f.filled().every((day) => day === String(start))).toBe(true)
-      await f.wrapper.findAll('input[role=combobox], .mp-picker-field__reference-text')[1].trigger('click')
+      await f.switchToEnd()
       await f.cell(end).trigger('click')
       expect(f.filled()).toEqual([String(end)])
       expect(f.wrapper.emitted('update:modelValue')).toBeUndefined()
       await f.confirm()
       if (start > end) {
-        expect(f.panel.find('[role=alert]').exists()).toBe(true)
+        expect(document.body.querySelector('[role="alert"], .mp-message')).toBeTruthy()
         expect(f.wrapper.emitted('update:modelValue')).toBeUndefined()
         return
       }
@@ -56,6 +63,7 @@ for (const [start, end] of [
       ])
     } finally {
       f.wrapper.unmount()
+      document.body.innerHTML = ''
     }
   })
 }
@@ -84,6 +92,7 @@ test('cross-month selection highlights only visible dates inside both endpoints'
   const f = await fixture([])
   try {
     await f.cell(26).trigger('click')
+    await f.switchToEnd()
     if (!pc) {
       await f.panel
         .findAll('button')
@@ -91,7 +100,6 @@ test('cross-month selection highlights only visible dates inside both endpoints'
         .trigger('click')
       await flushPromises()
     }
-    await f.wrapper.findAll('input[role=combobox], .mp-picker-field__reference-text')[1].trigger('click')
     await f.cell(2, pc ? 1 : 0).trigger('click')
     expect(f.filled()).toEqual(['2'])
     await f.confirm()
@@ -105,20 +113,19 @@ test('mouse and touch hover do not preview another endpoint while editing a fixe
   const f = await fixture([])
   try {
     await f.cell(26).trigger('click')
-    const item = f.cell(28).element.parentElement
-    const node = f.panel.findAll('li').find((li) => li.element === item)
+    const node = f.cell(28)
     await node.trigger('pointerenter', { pointerType: 'touch' })
-    expect(f.panel.find('.mp-day-picker__range--preview').exists()).toBe(false)
+    expect(f.panel.find('[data-range-preview]').exists()).toBe(false)
     await node.trigger('pointerenter', { pointerType: 'mouse' })
-    expect(f.panel.findAll('.mp-day-picker__range--preview')).toHaveLength(0)
+    expect(f.panel.findAll('[data-range-preview]')).toHaveLength(0)
     expect(f.filled()).toEqual(['26'])
-    await f.panel.get('.mp-day-picker__body').trigger('pointerleave')
+    await f.panel.get('.mp-calendar-grid__body').trigger('pointerleave')
     expect(f.filled()).toEqual(['26'])
-    await f.wrapper.findAll('input[role=combobox], .mp-picker-field__reference-text')[1].trigger('click')
+    await f.switchToEnd()
     await f.cell(28).trigger('click')
-    expect(f.cell(26).classes()).not.toContain('mp-button--status-primary')
-    expect(f.cell(27).classes()).not.toContain('mp-button--status-primary')
-    expect(f.cell(28).classes()).toContain('mp-button--status-primary')
+    expect(f.cell(26).attributes('aria-pressed')).toBe('false')
+    expect(f.cell(27).attributes('aria-pressed')).toBe('false')
+    expect(f.cell(28).attributes('aria-pressed')).toBe('true')
   } finally {
     f.wrapper.unmount()
   }

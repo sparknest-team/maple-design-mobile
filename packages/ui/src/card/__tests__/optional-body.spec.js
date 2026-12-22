@@ -28,3 +28,11 @@ it('omits an absent body and distinguishes conditional children from empty text'
   expect(wrapper.find(selector).exists()).toBe(false)
   wrapper.unmount()
 })
+
+it('toggles flush modifier class on Card root', async () => {
+  const wrapper = mount(Subject, { slots: { default: 'Row content' } })
+  expect(wrapper.classes()).not.toContain('mp-card--flush')
+  await wrapper.setProps({ flush: true })
+  expect(wrapper.classes()).toContain('mp-card--flush')
+  wrapper.unmount()
+})

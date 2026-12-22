@@ -50,6 +50,22 @@ export function focusExplicitSlider(event: MouseEvent) {
     ) {
       return
     }
+    if (target.hasAttribute('data-field-reference')) {
+      const reference = target as HTMLElement
+      if (
+        reference.tabIndex < 0 ||
+        reference.getAttribute('aria-disabled') === 'true' ||
+        reference.closest('[inert], [aria-hidden="true"]')
+      ) {
+        return
+      }
+      reference.focus()
+      const mode = reference.getAttribute('data-field-reference')
+      if (mode === 'popup' || mode === 'click') {
+        reference.click()
+      }
+      return
+    }
     const sliders = target.matches('[role="slider"]')
       ? [target]
       : Array.from(target.querySelectorAll('[role="slider"]'))

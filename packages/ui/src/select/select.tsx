@@ -133,84 +133,89 @@ const Select = defineComponent({
         })
         .join(props.separator)
       if (controller.editMode !== 'direct' || controller.readPretty) {
+        const modeSuffix = controller.readPretty ? 'read-pretty' : controller.editMode
         return (
-          <FieldPresentation
-            size={controller.mergedSize}
-            clearable={props.clearable && !controller.loading}
-            onClear={controller.clearSelection}
-            loading={controller.loading}
-            ref={presentationRef}
-            style={props.textAlign ? { '--mp-form-content-align': props.textAlign } : undefined}
-            editMode={controller.editMode}
-            openTriggerTarget={props.openTriggerTarget}
-            readPretty={controller.readPretty}
-            empty={controller.emptyPolicy.isEmpty(controller.committedValue)}
-            emptyText={controller.emptyPolicy.emptyText}
-            popupContainer={props.popupContainer}
-            confirmDisabled={controller.loading}
-            label={typeof attrs['aria-label'] === 'string' ? attrs['aria-label'] : controller.presentationLabel}
-            {...({ id: typeof attrs.id === 'string' ? attrs.id : undefined } as Record<string, unknown>)}
-            retainReferenceIdWhenOpen={!controller.nativeEditor}
-            aria-labelledby={typeof attrs['aria-labelledby'] === 'string' ? attrs['aria-labelledby'] : undefined}
-            aria-describedby={typeof attrs['aria-describedby'] === 'string' ? attrs['aria-describedby'] : undefined}
-            text={text}
-            placeholder={props.placeholder}
-            open={controller.computedOpen}
-            disabled={controller.mergedDisabled}
-            readonly={controller.mergedReadonly}
-            limit={props.limit}
-            needConfirm={controller.deferred && controller.needConfirm}
-            pending={controller.session.pending}
-            error={controller.session.error || controller.presentationError}
-            onOpen={controller.handleOpenChange}
-            onCancel={controller.cancelSession}
-            commit={() => controller.session.commit()}
-            onConfirm={() => controller.session.commit()}
-            v-slots={{
-              read: slots.read ? () => slots.read?.({ value: controller.committedValue, text }) : undefined,
-              default: () =>
-                controller.nativeEditor ? (
-                  controller.computedOpen && (
-                    <NativeEditorOwner install={controller.provideNativeEditorOwner}>
-                      {() =>
-                        h(
-                          Select,
-                          {
-                            ...props,
-                            ...attrs,
-                            editMode: 'direct',
-                            readPretty: false,
-                            beforeCommit: undefined,
-                            open: controller.needConfirm ? undefined : true,
-                            defaultOpen: true,
-                            modelValue: controller.session.value,
-                            disabled: controller.mergedDisabled || controller.session.pending,
-                            readonly: controller.mergedReadonly,
-                            'onUpdate:modelValue': controller.session.update,
-                            onKeydown: (event: KeyboardEvent) => emit('keydown', event),
-                            onSearch: (...args: any[]) => (emit as any)('search', ...args),
-                            onChange: () => {},
-                            onClear: () => {
-                              if (!controller.needConfirm) {
-                                void controller.session.commit(undefined, props.multiple ? undefined : 'clear')
-                              }
+          <div
+            class={[classes(n(), n(`--${modeSuffix}`)), 'mp-field-presentation-host', className]}
+            style={[style as StyleValue, props.textAlign ? { '--mp-form-content-align': props.textAlign } : undefined]}
+          >
+            <FieldPresentation
+              size={controller.mergedSize}
+              clearable={props.clearable && !controller.loading}
+              onClear={controller.clearSelection}
+              loading={controller.loading}
+              ref={presentationRef}
+              editMode={controller.editMode}
+              openTriggerTarget={props.openTriggerTarget}
+              readPretty={controller.readPretty}
+              empty={controller.emptyPolicy.isEmpty(controller.committedValue)}
+              emptyText={controller.emptyPolicy.emptyText}
+              popupContainer={props.popupContainer}
+              confirmDisabled={controller.loading}
+              label={typeof attrs['aria-label'] === 'string' ? attrs['aria-label'] : controller.presentationLabel}
+              {...({ id: typeof attrs.id === 'string' ? attrs.id : undefined } as Record<string, unknown>)}
+              retainReferenceIdWhenOpen={!controller.nativeEditor}
+              aria-labelledby={typeof attrs['aria-labelledby'] === 'string' ? attrs['aria-labelledby'] : undefined}
+              aria-describedby={typeof attrs['aria-describedby'] === 'string' ? attrs['aria-describedby'] : undefined}
+              text={text}
+              placeholder={props.placeholder}
+              open={controller.computedOpen}
+              disabled={controller.mergedDisabled}
+              readonly={controller.mergedReadonly}
+              limit={props.limit}
+              needConfirm={controller.deferred && controller.needConfirm}
+              pending={controller.session.pending}
+              error={controller.session.error || controller.presentationError}
+              onOpen={controller.handleOpenChange}
+              onCancel={controller.cancelSession}
+              commit={() => controller.session.commit()}
+              onConfirm={() => controller.session.commit()}
+              v-slots={{
+                read: slots.read ? () => slots.read?.({ value: controller.committedValue, text }) : undefined,
+                default: () =>
+                  controller.nativeEditor ? (
+                    controller.computedOpen && (
+                      <NativeEditorOwner install={controller.provideNativeEditorOwner}>
+                        {() =>
+                          h(
+                            Select,
+                            {
+                              ...props,
+                              ...attrs,
+                              editMode: 'direct',
+                              readPretty: false,
+                              beforeCommit: undefined,
+                              open: controller.needConfirm ? undefined : true,
+                              defaultOpen: true,
+                              modelValue: controller.session.value,
+                              disabled: controller.mergedDisabled || controller.session.pending,
+                              readonly: controller.mergedReadonly,
+                              'onUpdate:modelValue': controller.session.update,
+                              onKeydown: (event: KeyboardEvent) => emit('keydown', event),
+                              onSearch: (...args: any[]) => (emit as any)('search', ...args),
+                              onChange: () => {},
+                              onClear: () => {
+                                if (!controller.needConfirm) {
+                                  void controller.session.commit(undefined, props.multiple ? undefined : 'clear')
+                                }
+                              },
+                              onRemove: () => {
+                                if (!controller.needConfirm) {
+                                  void controller.session.commit()
+                                }
+                              },
                             },
-                            onRemove: () => {
-                              if (!controller.needConfirm) {
-                                void controller.session.commit()
-                              }
-                            },
-                          },
-                          slots,
-                        )
-                      }
-                    </NativeEditorOwner>
-                  )
-                ) : (
-                  <SelectionEditor kind="select">{renderEditor()}</SelectionEditor>
-                ),
-            }}
-          />
+                            slots,
+                          )
+                        }
+                      </NativeEditorOwner>
+                    )
+                  ) : (
+                    <SelectionEditor kind="select">{renderEditor()}</SelectionEditor>
+                  ),
+              }}
+            />
+          </div>
         )
       }
       return (

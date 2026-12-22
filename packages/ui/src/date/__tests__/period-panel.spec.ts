@@ -1,6 +1,7 @@
 import { mount } from '@vue/test-utils'
 import { expect, it } from 'vitest'
 import { DateRangePicker } from '../../date-range'
+import Picker from '../../picker/Picker.vue'
 import { DatePicker } from '../index'
 
 it('selects a week across the year boundary using the configured week start', async () => {
@@ -9,21 +10,23 @@ it('selects a week across the year boundary using the configured week start', as
     slots: { extra: '<small>Week information</small>' },
   })
   expect(panel.findAll('small')).toHaveLength(1)
-  await panel.get('.mp-date-period-picker__choices button').trigger('click')
+  const jan = panel.get('[data-month="2025-01"]')
+  await jan.get('.mp-calendar-viewport__week-row button').trigger('click')
   expect(panel.emitted('update:modelValue')?.[0]).toEqual(['2024-12-30'])
+  panel.unmount()
 })
 
-it('selects both quarters with separate draft and commit events', async () => {
+it('selects quarters with paired picker wheels in part mode', async () => {
   const panel = mount(DateRangePicker, {
     props: { type: 'quarter', defaultPickerValue: ['2025-01', '2026-01'] },
   })
-  const choices = panel.findAll('.mp-date-period-picker__choices button')
-  expect(choices).toHaveLength(4)
-  await choices[0].trigger('click')
-  expect(panel.emitted('update:modelValue')).toBeUndefined()
-  expect(panel.find('.mp-date-period-picker__endpoints').exists()).toBe(false)
-  await choices[2].trigger('click')
+  const picker = panel.getComponent(Picker)
+  expect(picker.props('columns')).toHaveLength(4)
+  expect(panel.find('.mp-date-range-picker__summaries').exists()).toBe(false)
+  picker.vm.$emit('change', ['2025', '01', '2025', '07'])
+  await panel.vm.$nextTick()
   expect(panel.emitted('update:modelValue')?.[0]).toEqual([['2025-01', '2025-07']])
+  panel.unmount()
 })
 
 it.each([
@@ -35,4 +38,5 @@ it.each([
   })
   panel.getComponent({ name: 'MpDatePanelContent' }).vm.$emit('select', ['2025-01-20 09:00:00', '2025-01-10 18:00:00'])
   expect(panel.emitted('update:modelValue')?.[0]).toEqual([expected])
+  panel.unmount()
 })

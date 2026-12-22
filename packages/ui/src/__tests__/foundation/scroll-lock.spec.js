@@ -332,8 +332,73 @@ describe('shared scroll lock contract', () => {
       expect(element.style.paddingRight).toBe('3px')
     },
   )
-  test('two real overlays keep body locked when the first mounted owner closes first', async () => {
-    const originalOverflow = document.body.style.overflow
+  test('locking body on a viewport-scrolling page keeps body overflow untouched for sticky descendants', () => {
+    const root = document.documentElement
+    const body = document.body
+    const rootStyle = root.style.cssText
+    const bodyStyle = body.style.cssText
+    root.style.cssText = ''
+    body.style.cssText = ''
+    const release = acquireScrollLock(body, { className: 'mp--lock', reserveScrollBar: true })
+    try {
+      expect(root.style.overflow).toBe('hidden')
+      expect(root.classList.contains('mp--lock')).toBe(true)
+      expect(body.style.overflow).toBe('')
+      expect(body.classList.contains('mp--lock')).toBe(false)
+    } finally {
+      release()
+      expect(root.classList.contains('mp--lock')).toBe(false)
+      root.style.cssText = rootStyle
+      body.style.cssText = bodyStyle
+    }
+  })
+
+  test('locking body with viewport-propagated overflow-x keeps body from becoming a scroll container', () => {
+    const root = document.documentElement
+    const body = document.body
+    const rootStyle = root.style.cssText
+    const bodyStyle = body.style.cssText
+    root.style.cssText = ''
+    body.style.cssText = ''
+    body.style.setProperty('overflow-x', 'hidden')
+    const release = acquireScrollLock(body)
+    try {
+      expect(root.style.overflow).toBe('hidden')
+      expect(body.style.overflow).toBe('visible')
+      expect(body.style.getPropertyPriority('overflow')).toBe('important')
+    } finally {
+      release()
+    }
+    expect(body.style.overflow).toBe('')
+    expect(body.style.overflowX).toBe('hidden')
+    root.style.cssText = rootStyle
+    body.style.cssText = bodyStyle
+  })
+
+  test('locking body when root already hides overflow locks body as its own scroll container', () => {
+    const root = document.documentElement
+    const body = document.body
+    const rootStyle = root.style.cssText
+    const bodyStyle = body.style.cssText
+    root.style.cssText = 'overflow: hidden;'
+    body.style.cssText = 'overflow-y: auto;'
+    const release = acquireScrollLock(body, { className: 'mp--lock' })
+    try {
+      expect(root.style.overflow).toBe('hidden')
+      expect(body.style.overflow).toBe('hidden')
+      expect(body.classList.contains('mp--lock')).toBe(true)
+    } finally {
+      release()
+    }
+    expect(body.classList.contains('mp--lock')).toBe(false)
+    expect(body.style.overflowY).toBe('auto')
+    expect(root.style.overflow).toBe('hidden')
+    root.style.cssText = rootStyle
+    body.style.cssText = bodyStyle
+  })
+
+  test('two real overlays keep viewport locked when the first mounted owner closes first', async () => {
+    const originalOverflow = document.documentElement.style.overflow
     const first = mount(Overlay, {
       props: { open: true, lockScroll: true, popupContainer: false },
       global: { stubs: { transition: false } },
@@ -345,10 +410,11 @@ describe('shared scroll lock contract', () => {
     try {
       await tick()
       await first.setProps({ open: false })
-      expect(document.body.style.overflow).toBe('hidden')
+      expect(document.documentElement.style.overflow).toBe('hidden')
+      expect(document.body.style.overflow).toBe('')
       await second.setProps({ open: false })
       await new Promise((resolve) => setTimeout(resolve, 100))
-      expect(document.body.style.overflow).toBe(originalOverflow)
+      expect(document.documentElement.style.overflow).toBe(originalOverflow)
     } finally {
       first.unmount()
       second.unmount()

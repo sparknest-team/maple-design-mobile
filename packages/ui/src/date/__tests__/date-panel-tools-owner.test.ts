@@ -12,13 +12,17 @@ describe('date panel tools owner wiring', () => {
   it('keeps shortcut preview out of model and commits only after confirmation', async () => {
     const shortcut = { label: 'next', value: '2025-02-01' }
     const wrapper = mount(DatePanel, {
+      attachTo: document.body,
       props: { options: { modelValue: '2025-01-01', disableConfirm: false, shortcuts: [shortcut] } },
     })
-    await wrapper.get('.mp-date-panel-actions__quick').trigger('click')
-    const item = wrapper.get('.mp-date-range-quick-panel__item')
-    await item.trigger('focus')
+    await wrapper.get('.mp-date-panel__mode-button--quick').trigger('click')
+    await nextTick()
+    const item = wrapper.get('.mp-date-range-quick-panel__item').element as HTMLButtonElement
+    item.dispatchEvent(new FocusEvent('focus'))
+    await nextTick()
     expect(wrapper.emitted('select')).toBeUndefined()
-    await item.trigger('click')
+    item.click()
+    await nextTick()
     expect(wrapper.emitted('select-shortcut')?.[0]).toEqual([shortcut])
     expect(wrapper.emitted('change')).toBeUndefined()
     await wrapper.get('.mp-date-panel-actions .mp-button--status-primary:last-child').trigger('click')
@@ -42,6 +46,7 @@ describe('date panel tools owner wiring', () => {
   })
   it('rejects shortcuts changing a locked range endpoint', async () => {
     const wrapper = mount(DatePanel, {
+      attachTo: document.body,
       props: {
         range: true,
         options: {
@@ -51,8 +56,9 @@ describe('date panel tools owner wiring', () => {
         },
       },
     })
-    await wrapper.get('.mp-date-panel-actions__quick').trigger('click')
-    expect(wrapper.get('.mp-date-range-quick-panel__item').attributes('disabled')).toBeDefined()
+    await wrapper.get('.mp-date-panel__mode-button--quick').trigger('click')
+    await nextTick()
+    expect((wrapper.get('.mp-date-range-quick-panel__item').element as HTMLButtonElement).disabled).toBe(true)
     await nextTick()
     expect(wrapper.emitted('select-shortcut')).toBeUndefined()
     expect(wrapper.emitted('change')).toBeUndefined()

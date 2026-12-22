@@ -88,9 +88,7 @@ function reset() {
       </mp-space>
     </mp-form>
     <p role="status">Result：{{ result }}；Submissions：{{ submissions }}</p>
-    <mp-button html-type="button" :aria-pressed="paused" @click="paused = !paused"
-      >Pause cross-field validation</mp-button
-    >
+    <mp-checkbox v-model="paused">Pause cross-field validation</mp-checkbox>
     <mp-button html-type="button" :disabled="!pending.length" @click="complete">Resolve cross-field result</mp-button>
     <p class="cross-field-pending">Pending：{{ pending.length }}</p>
     <pre class="form-model-output">Model：{{ model }}</pre>

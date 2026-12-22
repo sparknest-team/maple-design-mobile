@@ -28,3 +28,11 @@ it('omits an absent body and distinguishes conditional children from empty text'
   expect(wrapper.find(selector).exists()).toBe(false)
   wrapper.unmount()
 })
+
+it('toggles flush modifier class on Section root', async () => {
+  const wrapper = mount(Subject, { props: { variant: 'outline' }, slots: { default: 'Row content' } })
+  expect(wrapper.classes()).not.toContain('mp-section--flush')
+  await wrapper.setProps({ flush: true })
+  expect(wrapper.classes()).toContain('mp-section--flush')
+  wrapper.unmount()
+})

@@ -12,6 +12,10 @@ export const editorSelectionActions: InjectionKey<{
   confirm: (event?: Event) => void
 }> = Symbol('editor-selection-actions')
 
+/** The editor host owns one toolbar; a field can contribute centered header controls. */
+export const editorHeaderActions: InjectionKey<ShallowRef<(() => VNodeChild) | undefined>> =
+  Symbol('editor-header-actions')
+
 /** The editor host owns one footer; a field can contribute its auxiliary actions. */
 export const editorAuxiliaryActions: InjectionKey<ShallowRef<(() => VNodeChild) | undefined>> =
   Symbol('editor-auxiliary-actions')

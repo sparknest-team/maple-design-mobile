@@ -40,7 +40,6 @@ test('time-range uses paired wheels', async () => {
   const wrapper = mount(VarTimeRange, {
     props: {
       modelValue: ['09:00', '18:00'],
-      panelType: 'picker',
       format: 'HH:mm',
     },
     attachTo: document.body,

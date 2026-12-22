@@ -33,9 +33,8 @@ for (const mode of ['standalone', 'direct', 'popup'] as const) {
             dateFields: ['month', 'day'],
             showTime,
             disableConfirm: false,
-            ...(mode === 'standalone'
-              ? { presentation: 'picker' }
-              : { editMode: mode, panelType: 'picker', open: true }),
+            interactiveMode: 'picker',
+            ...(mode === 'standalone' ? {} : { editMode: mode, open: true }),
           },
           global,
         })
@@ -73,7 +72,7 @@ it('can submit only month/day while keeping the year out of the wheels', async (
       format: 'MM-DD',
       valueFormat: 'MM-DD',
       dateFields: ['month', 'day'],
-      presentation: 'picker',
+      interactiveMode: 'picker',
       disableConfirm: false,
     },
   })
@@ -102,7 +101,7 @@ for (const range of [false, true]) {
         props: {
           ...(range ? { rangeGrouping: 'endpoint' as const } : {}),
           modelValue: range ? [point, point] : point,
-          presentation: 'picker',
+          interactiveMode: 'picker',
           showTime: true,
           format: seconds ? 'MM-DD HH:mm' : 'MM-DD HH:mm:ss',
           dateFields: ['month', 'day'],
@@ -114,7 +113,7 @@ for (const range of [false, true]) {
       try {
         await flushPromises()
         expect(owner.findComponent(Picker).props('columns')).toHaveLength(2)
-        await owner.get('.mp-temporal-current__toggle').trigger('click')
+        await owner.findAll('.mp-date-wheel__views button')[1].trigger('click')
         expect(owner.findComponent(Picker).props('columns')).toHaveLength(seconds ? 3 : 2)
         expect(owner.emitted('update:modelValue')).toBeUndefined()
       } finally {
@@ -130,7 +129,7 @@ for (const range of [false, true]) {
       props: {
         ...(range ? { rangeGrouping: 'endpoint' as const } : {}),
         modelValue: range ? ['2026-10-20', '2026-10-25'] : '2026-10-20',
-        presentation: 'picker',
+        interactiveMode: 'picker',
         format: 'MM-DD',
       },
     })
@@ -149,7 +148,7 @@ for (const range of [false, true]) {
   })
 }
 
-for (const mode of ['picker', 'calendar'] as const) {
+for (const mode of ['picker', 'scroll'] as const) {
   for (const range of [false, true]) {
     it(`${mode} range=${range} configures embedded time fields without changing the date grid or hidden seconds`, async () => {
       const point = '2026-10-20 09:45:17'
@@ -158,7 +157,7 @@ for (const mode of ['picker', 'calendar'] as const) {
         props: {
           ...(range ? { rangeGrouping: 'endpoint' as const } : {}),
           modelValue: range ? [point, end] : point,
-          presentation: mode,
+          interactiveMode: mode,
           showTime: true,
           format: 'MM-DD HH:mm',
           valueFormat: 'YYYY-MM-DD HH:mm:ss',
@@ -169,13 +168,11 @@ for (const mode of ['picker', 'calendar'] as const) {
       })
       try {
         await flushPromises()
-        expect(owner.find('.mp-day-picker__body').exists()).toBe(mode === 'calendar')
-        if (range) {
-          await owner.get('.mp-date-range-picker__view-toggle').trigger('click')
+        expect(owner.find('.mp-calendar-viewport').exists()).toBe(mode === 'scroll')
+        if (mode === 'picker') {
+          await owner.findAll('.mp-date-wheel__views button')[1].trigger('click')
         }
-        const timeWheel = range
-          ? owner.getComponent(Picker)
-          : owner.findAllComponents({ name: Picker.name! }).find((wheel) => wheel.props('title') === '选择时间')!
+        const timeWheel = owner.getComponent(Picker)
         expect(timeWheel.props('columns')).toHaveLength(2)
         expect(timeWheel.props('modelValue')).toEqual(['45', '09'])
         timeWheel.vm.$emit('change', ['50', '10'])

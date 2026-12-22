@@ -7,10 +7,16 @@ const range = ref(['2026-12-02 09:00:00', '2026-12-05 18:00:00'])
 
 <template>
   <mp-space direction="column">
-    <mp-space>
-      <mp-button :aria-pressed="grouping === 'endpoint'" @click="grouping = 'endpoint'">By endpoint</mp-button>
-      <mp-button :aria-pressed="grouping === 'part'" @click="grouping = 'part'">By date and time</mp-button>
-    </mp-space>
+    <mp-radio-group
+      v-model="grouping"
+      variant="enclosed"
+      size="sm"
+      aria-label="Range selection mode"
+      :options="[
+        { label: 'By endpoint', value: 'endpoint' },
+        { label: 'By date and time', value: 'part' },
+      ]"
+    />
     <mp-date-range v-model="range" show-time :range-grouping="grouping" />
   </mp-space>
 </template>

@@ -7,22 +7,16 @@ const quarters = ref(['2026-01', '2026-07'])
 
 <template>
   <div class="quarter-range-example">
-    <div>
-      <mp-button
-        size="sm"
-        :variant="grouping === 'endpoint' ? 'tonal' : 'text'"
-        :aria-pressed="grouping === 'endpoint'"
-        @click="grouping = 'endpoint'"
-        >按起止</mp-button
-      >
-      <mp-button
-        size="sm"
-        :variant="grouping === 'part' ? 'tonal' : 'text'"
-        :aria-pressed="grouping === 'part'"
-        @click="grouping = 'part'"
-        >共用季度面板</mp-button
-      >
-    </div>
+    <mp-radio-group
+      v-model="grouping"
+      variant="enclosed"
+      size="sm"
+      aria-label="季度选择模式"
+      :options="[
+        { label: '按起止', value: 'endpoint' },
+        { label: '并排滚轮', value: 'part' },
+      ]"
+    />
     <mp-date-range v-model="quarters" type="quarter" :range-grouping="grouping" />
     <mp-date-range-picker :disable-confirm="false" v-model="quarters" type="quarter" :range-grouping="grouping">
       <template #extra><small>报表按自然季度汇总。</small></template>

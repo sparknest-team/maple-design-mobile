@@ -44,7 +44,7 @@ describe('real Teleport scope and target ownership', () => {
       const caller = foreignDocument.createElement('div')
       foreignDocument.body.append(caller)
       const update = vi.fn()
-      const initialOverflow = document.body.style.overflow
+      const initialOverflow = document.documentElement.style.overflow
       const wrapper = mount(Component, {
         attachTo: caller,
         props: { open: true, popupContainer: false, 'onUpdate:open': update },
@@ -54,8 +54,8 @@ describe('real Teleport scope and target ownership', () => {
         await tick()
         const input = caller.querySelector('[data-portal-scope-probe]')
         expect(input).toBeTruthy()
-        expect(document.body.style.overflow).toBe(initialOverflow)
-        expect(foreignDocument.body.style.overflow).toBe('hidden')
+        expect(document.documentElement.style.overflow).toBe(initialOverflow)
+        expect(foreignDocument.documentElement.style.overflow).toBe('hidden')
         document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
         expect(update).not.toHaveBeenCalled()
         foreignDocument.dispatchEvent(
@@ -66,7 +66,7 @@ describe('real Teleport scope and target ownership', () => {
         await tick()
         expect(input.ownerDocument).toBe(document)
         expect(document.body.contains(input)).toBe(true)
-        expect(foreignDocument.body.style.overflow).toBe('')
+        expect(foreignDocument.documentElement.style.overflow).toBe('')
         const oldTab = new frame.contentWindow.KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true })
         foreignDocument.dispatchEvent(oldTab)
         expect(oldTab.defaultPrevented).toBe(false)
@@ -75,8 +75,8 @@ describe('real Teleport scope and target ownership', () => {
         expect(tab.defaultPrevented).toBe(true)
       } finally {
         wrapper.unmount()
-        expect(document.body.style.overflow).toBe(initialOverflow)
-        expect(foreignDocument.body.style.overflow).toBe('')
+        expect(document.documentElement.style.overflow).toBe(initialOverflow)
+        expect(foreignDocument.documentElement.style.overflow).toBe('')
         frame.remove()
       }
     })
@@ -249,7 +249,7 @@ describe('real Teleport scope and target ownership', () => {
           expect(panel.closest('[role="dialog"]').contains(document.activeElement)).toBe(true)
         }
         if (kind !== 'trigger') {
-          expect(document.body.style.overflow).toBe('hidden')
+          expect(document.documentElement.style.overflow).toBe('hidden')
         }
         await wrapper.setProps({ popupContainer: undefined })
         await tick()
@@ -317,7 +317,7 @@ describe('real Teleport scope and target ownership', () => {
     const host = foreignDocument.createElement('div')
     foreignDocument.body.append(host)
     const update = vi.fn()
-    const initialOverflow = document.body.style.overflow
+    const initialOverflow = document.documentElement.style.overflow
     const wrapper = mount(Popup, {
       attachTo: caller,
       props: { open: true, popupContainer: host, 'onUpdate:open': update },
@@ -327,7 +327,7 @@ describe('real Teleport scope and target ownership', () => {
       await tick()
       expect(host.querySelector('[data-portal-scope-probe]')).toBeTruthy()
       expect(document.querySelector('[data-portal-scope-probe]')).toBeNull()
-      expect(document.body.style.overflow).toBe(initialOverflow)
+      expect(document.documentElement.style.overflow).toBe(initialOverflow)
       document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
       expect(update).not.toHaveBeenCalled()
       foreignDocument.dispatchEvent(new frame.contentWindow.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
@@ -337,7 +337,7 @@ describe('real Teleport scope and target ownership', () => {
       wrapper.unmount()
       expect(host.querySelector('[data-portal-scope-probe]')).toBeNull()
       expect(host.style.overflow).toBe('')
-      expect(document.body.style.overflow).toBe(initialOverflow)
+      expect(document.documentElement.style.overflow).toBe(initialOverflow)
       caller.remove()
       frame.remove()
     }

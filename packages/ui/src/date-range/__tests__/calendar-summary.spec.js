@@ -1,30 +1,48 @@
 import { mount } from '@vue/test-utils'
 import { expect, it } from 'vitest'
-import DayPickerPanel from '../../date/picker-panels/DayPickerPanel.vue'
+import DatePanelContent from '../../date/presentation/DatePanelContent.vue'
+import Picker from '../../picker/Picker.vue'
 import DateRangePicker from '../DateRangePicker.vue'
 
-for (const [type, values, viewport] of [
-  ['date', ['2026-09-10', '2026-11-18'], ['2026-11-01', '2026-12-01']],
-  ['month', ['2026-09', '2027-02'], ['2027-01', '2028-01']],
-  ['year', ['2026', '2028'], ['2028', '2029']],
+it('shows clickable top endpoint tabs navigating without committing a date range', async () => {
+  const wrapper = mount(DateRangePicker, {
+    props: { rangeGrouping: 'endpoint', type: 'date', modelValue: ['2026-09-10', '2026-11-18'] },
+  })
+  const header = wrapper.get('.mp-date-panel__header').element
+  expect(header.parentElement.firstElementChild).toBe(header)
+  expect(wrapper.get('.mp-date-range-picker').classes()).toContain('mp-date-range-picker--calendar')
+  expect(wrapper.find('.mp-date-range-picker__summaries').exists()).toBe(false)
+  const tabs = wrapper.findAll('.mp-date-panel__endpoint-tab')
+  expect(tabs.map((button) => button.text())).toEqual(['开始', '结束'])
+  await tabs[1].trigger('click')
+  expect(wrapper.emitted('update:pickerValue').at(-1)[0]).toEqual(['2026-11-01', '2026-12-01'])
+  expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+  wrapper.unmount()
+})
+
+for (const [type, values, startWheel, endWheel] of [
+  ['month', ['2026-09', '2027-02'], ['2026', '09'], ['2027', '02']],
+  ['quarter', ['2026-04', '2027-10'], ['2026', '04'], ['2027', '10']],
+  ['year', ['2026', '2028'], ['2026'], ['2028']],
 ]) {
-  it(`shows clickable top summaries navigating without committing a ${type} range`, async () => {
+  it(`shows clickable top endpoint tabs switching the active wheel without committing a ${type} range`, async () => {
     const wrapper = mount(DateRangePicker, { props: { rangeGrouping: 'endpoint', type, modelValue: values } })
-    const summaries = wrapper.get('.mp-date-range-picker__summaries').element
-    expect(summaries.parentElement.firstElementChild).toBe(summaries)
-    expect(wrapper.get('.mp-date-range-picker').classes()).toContain('mp-date-range-picker--calendar')
-    expect(wrapper.findAll('.mp-date-range-picker__summary').map((button) => button.text())).toEqual(values)
-    const dates = wrapper.findAll('.mp-date-range-picker__summary-date')
-    expect(dates.map((date) => date.text())).toEqual(values)
-    expect(wrapper.find('.mp-date-range-picker__summary-time').exists()).toBe(false)
-    await dates[1].trigger('click')
-    expect(wrapper.emitted('update:pickerValue').at(-1)[0]).toEqual(viewport)
+    const header = wrapper.get('.mp-date-panel__header').element
+    expect(header.parentElement.firstElementChild).toBe(header)
+    expect(wrapper.get('.mp-date-range-picker').classes()).not.toContain('mp-date-range-picker--calendar')
+    expect(wrapper.find('.mp-date-range-picker__summaries').exists()).toBe(false)
+    expect(wrapper.getComponent(Picker).props('modelValue')).toEqual(startWheel)
+    const tabs = wrapper.findAll('.mp-date-panel__endpoint-tab')
+    expect(tabs.map((button) => button.text())).toEqual(['开始', '结束'])
+    await tabs[1].trigger('click')
+    expect(wrapper.getComponent(Picker).props('modelValue')).toEqual(endWheel)
+    expect(wrapper.emitted('update:pickerValue')).toBeUndefined()
     expect(wrapper.emitted('update:modelValue')).toBeUndefined()
     wrapper.unmount()
   })
 }
 
-it('shows the pending first date and updates both summaries before confirmation', async () => {
+it('stages the pending first date and updates both endpoints before confirmation', async () => {
   const wrapper = mount(DateRangePicker, {
     props: {
       rangeGrouping: 'endpoint',
@@ -33,18 +51,16 @@ it('shows the pending first date and updates both summaries before confirmation'
       disableConfirm: false,
     },
   })
-  const dates = () => wrapper.findAll('.mp-date-range-picker__summary-date').map((date) => date.text())
-  wrapper.getComponent(DayPickerPanel).vm.$emit('choose-day', 10)
-  await wrapper.vm.$nextTick()
-  expect(dates()).toEqual(['2026-09-10', '2026-09-24'])
+  const draft = () => wrapper.getComponent(DatePanelContent).props('value')
+  await wrapper.get('button[aria-label="2026-09-10"]').trigger('click')
+  expect(draft()).toEqual(['2026-09-10', '2026-09-24'])
   expect(wrapper.emitted('update:modelValue')).toBeUndefined()
-  await wrapper.findAll('.mp-date-range-picker__summary')[1].trigger('click')
-  wrapper.getComponent(DayPickerPanel).vm.$emit('choose-day', 12)
-  await wrapper.vm.$nextTick()
-  expect(dates()).toEqual(['2026-09-10', '2026-09-12'])
+  await wrapper.findAll('.mp-date-panel__endpoint-tab')[1].trigger('click')
+  await wrapper.get('button[aria-label="2026-09-12"]').trigger('click')
+  expect(draft()).toEqual(['2026-09-10', '2026-09-12'])
   await wrapper.get('.mp-date-panel-actions .mp-button:last-child').trigger('click')
   expect(wrapper.emitted('update:modelValue').at(-1)[0]).toEqual(['2026-09-10', '2026-09-12'])
   await wrapper.setProps({ modelValue: [] })
-  expect(dates()).toEqual(['选择开始', '选择结束'])
+  expect(draft()).toEqual([])
   wrapper.unmount()
 })

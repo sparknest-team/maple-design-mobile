@@ -26,6 +26,7 @@ const cases = [
 ]
 for (const [type, value, range] of [
   ['month', '2026-10', ['2026-10', '2026-12']],
+  ['quarter', '2026-04', ['2026-04', '2026-10']],
   ['year', '2026', ['2026', '2028']],
 ]) {
   cases.push(
@@ -44,7 +45,7 @@ for (const [format, value, range] of [
   )
 }
 for (const [Field, Panel, props, selector, count] of cases.slice(0, 4)) {
-  cases.push([Field, Panel, { ...props, panelType: 'picker' }, selector, count])
+  cases.push([Field, Panel, { ...props, interactiveMode: 'picker' }, selector, count])
   if (props.showTime) {
     cases.push([
       Field,
@@ -70,31 +71,25 @@ const stubs = {
 
 for (const [Field, Panel, props, selector] of cases) {
   for (const editMode of ['direct', 'popup', 'standalone']) {
-    it(`${Field.name} ${props.type ?? props.format ?? (props.showTime ? 'datetime' : 'default')} ${props.panelType ?? 'default'} seconds=${props.timeFields?.includes('second') ?? true} ${editMode} keeps only date-range summaries and matching column labels`, async () => {
-      const { panelType, ...panelOptions } = props
+    it(`${Field.name} ${props.type ?? props.format ?? (props.showTime ? 'datetime' : 'default')} ${props.interactiveMode ?? 'default'} seconds=${props.timeFields?.includes('second') ?? true} ${editMode} keeps only date-range summaries and matching column labels`, async () => {
       const grouping = Field === DateRange ? { rangeGrouping: 'endpoint' } : {}
       const wrapper = mount(editMode === 'standalone' ? Panel : Field, {
-        props:
-          editMode === 'standalone'
-            ? { ...panelOptions, ...grouping, ...(panelType ? { editMode: panelType } : {}) }
-            : { ...props, ...grouping, editMode, open: true },
+        props: editMode === 'standalone' ? { ...props, ...grouping } : { ...props, ...grouping, editMode, open: true },
         global: { stubs },
       })
       try {
+        await wrapper.vm.$nextTick()
         const summary = wrapper.find(selector)
-        if (Field !== DateRange) {
-          expect(summary.exists()).toBe(false)
-        } else {
-          expect(summary.element.parentElement.firstElementChild).toBe(summary.element)
-          expect(summary.findAll('button.mp-date-range-picker__summary')).toHaveLength(2)
+        expect(summary.exists()).toBe(false)
+        if (Field === DateRange) {
+          const endpointTabs = wrapper.findAll('button.mp-date-panel__endpoint-tab')
+          expect(endpointTabs).toHaveLength(2)
+          expect(endpointTabs.map((tab) => tab.text())).toEqual(['开始', '结束'])
           const initialPickers = wrapper.findAllComponents(Picker).length
-          await summary.trigger('click')
+          await endpointTabs[0].trigger('click')
           expect(wrapper.findAllComponents(Picker)).toHaveLength(initialPickers)
           expect(wrapper.emitted('update:modelValue')).toBeUndefined()
-          const labels = summary.findAll('[class$="__summary-date"]')
-          expect(labels).toHaveLength(2)
-          expect(labels.map((label) => label.text())).toEqual(props.modelValue.map((value) => value.split(' ')[0]))
-          expect(labels.every((label) => label.isVisible())).toBe(true)
+          expect(endpointTabs.every((tab) => tab.isVisible())).toBe(true)
         }
         expect(wrapper.find('[class$="__group-labels"], [class$="__time-labels"]').exists()).toBe(false)
         if (Field === Time && !props.format) {
@@ -112,18 +107,22 @@ for (const [Field, Panel, props, selector] of cases) {
           }
         }
         expect(wrapper.findAll('.mp-temporal-view-switch__button')).toHaveLength(0)
-        if (props.showTime) {
-          await wrapper
-            .get(Field === DateRange ? '.mp-date-range-picker__view-toggle' : '.mp-date-picker__view-toggle')
-            .trigger('click')
+        const assertPickerLabels = () => {
+          for (const picker of wrapper.findAllComponents(Picker)) {
+            const header = picker.element.previousElementSibling
+            expect(header?.className).toContain('__column-labels')
+            const labels = [...header.querySelectorAll('[class$="__column-label"]')].map((label) => label.textContent)
+            expect(labels).toHaveLength(picker.props('columns').length)
+            expect(labels.every((label) => ['年', '月', '季度', '日', '时', '分', '秒', 'AM/PM'].includes(label))).toBe(
+              true,
+            )
+            expect(header.textContent).not.toMatch(/开始|结束/)
+          }
         }
-        for (const picker of wrapper.findAllComponents(Picker)) {
-          const header = picker.element.previousElementSibling
-          expect(header?.className).toContain('__column-labels')
-          const labels = [...header.querySelectorAll('[class$="__column-label"]')].map((label) => label.textContent)
-          expect(labels).toHaveLength(picker.props('columns').length)
-          expect(labels.every((label) => ['年', '月', '日', '时', '分', '秒', 'AM/PM'].includes(label))).toBe(true)
-          expect(header.textContent).not.toMatch(/开始|结束/)
+        assertPickerLabels()
+        if (props.showTime && wrapper.find('.mp-date-wheel__views').exists()) {
+          await wrapper.findAll('.mp-date-wheel__views button')[1].trigger('click')
+          assertPickerLabels()
         }
       } finally {
         wrapper.unmount()

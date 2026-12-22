@@ -102,7 +102,12 @@ const viewportTheme = Themes.toRem(Themes.default.dark, {
 ### 桌面端适配
 
 由于组件库交互事件使用 `touch` 事件进行开发，不支持桌面端的 `mouse` 事件，
-推荐使用 `@maple-design/touch-emulator-vue` 将 `touch -> mouse` 从而实现桌面端适配。
+推荐使用 `@maple-design/touch-emulator-vue` 将桌面端主鼠标拖拽转换为单指 `touch` 事件从而实现桌面端适配。
+
+该包内置了环境感知与冲突防护：
+- **自动跳过真机与浏览器移动端模拟**：在手机真机或开启浏览器 DevTools 移动端触摸模拟时自动跳过，运行中动态开/关 DevTools 移动端模拟也会自动暂停与恢复，无需刷新页面。
+- **支持按需排除 `iframe` 与局部元素**：可通过 `skipIframe`（`true`、选择器如 `'#mobile'` 或自定义函数）跳过预览 `iframe`，也可在 `<iframe>`、`<html>` 或局部节点上声明 `data-no-touch-simulate` / `data-touch-emulator="off"`。
+- **防重复注册与第三方共存**：多次引入或微前端多包共存仅会挂载单例；与 `@vant/touch-emulator` 等第三方模拟器同时存在时会自动礼让，不会派发双份 `touch` 事件。
 
 ```shell
 # playground-ignore

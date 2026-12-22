@@ -29,15 +29,12 @@
       font-variant-numeric: tabular-nums;
       color: var(--mp-color-text-2);
     }
-    [aria-current='true'] dt::before {
-      content: '';
-      position: absolute;
-      inset-inline-start: -8px;
-      top: calc(50% - 2px);
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--mp-date-range-picker-value-active-color, var(--mp-sys-color-content-brand));
+    [aria-current='true'] {
+      dt,
+      dd {
+        color: var(--mp-color-text-1);
+        font-weight: var(--mp-sys-font-weight-medium);
+      }
     }
   }
 
@@ -65,4 +62,56 @@
     .temporal-column-label();
     color: inherit;
   }
+
+  &__wheel-area.mp-temporal-wheel-with-now {
+    box-sizing: border-box;
+    width: 100%;
+    padding-inline: var(--mp-internal-temporal-panel-inset);
+  }
+}
+
+.mp-temporal-wheel-with-now {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--mp-sys-space-2);
+  align-items: center;
+
+  > .mp-date-wheel__views {
+    grid-column: 1 / -1;
+  }
+
+  > [class$='__column-labels'],
+  > .mp-date-wheel__labels {
+    grid-column: 1;
+    margin-inline: 0;
+    width: 100%;
+  }
+
+  > .mp-picker,
+  > .mp-date-wheel__columns,
+  > .mp-date-range-picker__paired-wheels {
+    grid-column: 1;
+    margin-inline: 0;
+    padding-inline: 0;
+    width: 100%;
+    min-width: 0;
+  }
+
+  > .mp-temporal-wheel-now {
+    grid-column: 2;
+    align-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+}
+
+.mp-temporal-wheel-now--paired {
+  padding-block-start: 22px;
+}
+
+.mp-temporal-wheel-now__button {
+  flex-shrink: 0;
+  padding-inline: var(--mp-sys-space-2);
 }

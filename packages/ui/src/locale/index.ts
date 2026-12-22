@@ -102,12 +102,16 @@ export type Message = {
   dateRangeOrderError: string
   dateTimeRangeOrderError: string
   timeRangeOrderError: string
+  'dateQuick.open'?: string
+  'dateQuick.tab'?: string
+  'dateQuick.custom'?: string
   datePickerNowButtonText: string
   dateRangeByEndpoint?: string
   dateRangeByPart?: string
   datePickerHint: string
   datePickerColumnYear: string
   datePickerColumnMonth: string
+  datePickerColumnQuarter?: string
   datePickerColumnDay: string
   datePickerColumnHour: string
   datePickerColumnMinute: string

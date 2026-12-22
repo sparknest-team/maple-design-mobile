@@ -23,7 +23,7 @@ test('deferred select keeps external name and description with form errors', asy
     },
   })
   try {
-    const button = () => wrapper.get('button.mp-field-presentation__reference')
+    const button = () => wrapper.get('.mp-field-presentation__reference[role="button"]')
     expect(button().attributes('aria-labelledby')).toBe('name-a')
     expect(button().attributes('aria-describedby')).toBe('help-a')
     ;(wrapper.vm as any).setFields({ value: { message: 'Invalid' } })

@@ -151,17 +151,18 @@ Maple 将控件圆角拆分为三层正交职责，兼顾品牌皮肤的一键�
 
 `Themes.convert(theme, converter)` 对值中的 `px` 数字进行文本替换，回调收到带符号的数字字符串，返回替换文本。它不是 CSS 解析器，字符串和 URL 中匹配的文本也会替换；请仅传入适合转换的尺寸变量。
 
-## 变量怎么找
+## 变量怎么找与覆盖边界
 
-| 层级     | 示例                                                            | 适合用途                        |
-| -------- | --------------------------------------------------------------- | ------------------------------- |
-| 品牌色阶 | `--mp-primary-1` … `--mp-primary-10`                            | 构建整套品牌色板，值为 RGB 通道 |
-| 语义角色 | `--mp-sys-color-content-primary`、`--mp-sys-color-surface-page` | 业务文字、页面背景等通用角色    |
-| 组件变量 | `--mp-button-primary-color`、`--mp-button-border-radius`        | 定向调整某个组件                |
+| 层级 | 示例 | 适合用途与覆盖约束 |
+| --- | --- | --- |
+| 品牌色阶 | `--mp-primary-1` … `--mp-primary-10` | 构建整套品牌色板，值为 RGB 通道 |
+| 语义与共享原型 | `--mp-sys-color-content-primary`、`--mp-sys-color-accent`、`--mp-sys-popup-radius`、`--mp-sys-option-radius`、`--mp-sys-control-radius` | 跨组件统一文字／背景、交互强调色，以及**一行联动所有弹层、选项与内部共享编辑面板**的圆角、边框和阴影 |
+| 公开组件变量 | `--mp-button-primary-color`、`--mp-button-border-radius`、`--mp-field-border-radius` | 定向调整单个组件或表单外壳，不影响其他组件 |
+| 内部实现变量 | `--mp-internal-*` 及私有 `_components/*` 寄存器 | **严禁覆盖**：承载内部状态寄存器、父子联动计算与 JS 运行时测量传参，`StyleVars` 类型与主题契约门禁均会拦截 |
 
 RGB 通道通过 `var(--mp-primary-6)` 使用；颜色成品值和尺寸按组件变量表填写。字体入口为 `--mp-sys-font-family`，字体文件由应用自行提供。
 
-更多变量见 [Design Token 分层](/zh-CN/guide/design-tokens/) 和各组件文档底部的样式变量表；表单交互见 [Form](/zh-CN/components/form/)。
+完整共享原型清单（`control-*`、`popup-*`、`option-*`、`surface-card-*`）见 [Design Token 与 CSS 变量](/zh-CN/guide/design-tokens/)，各组件公开变量见对应组件文档底部的 `CSS Variables` 章节；表单交互见 [Form](/zh-CN/components/form/)。
 
 ## 安装与默认值
 

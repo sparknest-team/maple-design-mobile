@@ -45,6 +45,8 @@ export const cardProps = {
   description: String,
   topDivider: Boolean,
   bottomDivider: Boolean,
+  /** 正文区域取消水平内边距，便于深层自定义行铺满容器宽度。 */
+  flush: Boolean,
   imageSrc: String,
   imageFit: { type: String as PropType<CardFit>, default: 'cover' },
   imageHeight: [String, Number],

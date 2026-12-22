@@ -29,6 +29,56 @@ it('bounds rendered months over a century and maps distant scrolling to navigati
   expect(owner.emitted('navigate')?.at(-1)).toEqual(['2075-01-01'])
   owner.unmount()
 })
+it('prepends past months once without runaway backward scrolling on fast upward scroll or scrollbar drag', async () => {
+  const owner = mount(CalendarViewport, {
+    props: {
+      mode: 'scroll',
+      useVirtualScroll: true,
+      pickerValue: '2026-11-01',
+      onNavigate: (value: string | string[]) => {
+        void owner.setProps({ pickerValue: value })
+      },
+    },
+  })
+  await flushPromises()
+  expect(owner.attributes('data-total-months')).toBe('25')
+  const element = owner.get('.mp-calendar-viewport__scroll')
+
+  // Fast upward scroll into top threshold (index 1 = 2025-12) with fractional offset.
+  element.element.scrollTop = 1 * 320 + 24
+  await element.trigger('scroll')
+  await flushPromises()
+  await nextTick()
+
+  expect(owner.attributes('data-total-months')).toBe('49')
+  expect(owner.props('pickerValue')).toBe('2025-12-01')
+  expect(element.element.scrollTop).toBe(25 * 320 + 24)
+
+  // Follow-up native scroll event after scrollTop compensation must not trigger another prepend.
+  const navCount = owner.emitted('navigate')?.length ?? 0
+  await element.trigger('scroll')
+  await flushPromises()
+  await nextTick()
+  expect(owner.attributes('data-total-months')).toBe('49')
+  expect(owner.emitted('navigate')?.length ?? 0).toBe(navCount)
+  expect(element.element.scrollTop).toBe(25 * 320 + 24)
+
+  // Holding and dragging the scrollbar thumb at top must not runaway-prepend mid-drag.
+  await element.trigger('mousedown', { button: 0 })
+  for (let i = 0; i < 5; i++) {
+    element.element.scrollTop = 0
+    await element.trigger('scroll')
+    await flushPromises()
+  }
+  expect(owner.attributes('data-total-months')).toBe('49')
+
+  window.dispatchEvent(new MouseEvent('mouseup', { bubbles: true }))
+  await flushPromises()
+  await nextTick()
+  expect(owner.attributes('data-total-months')).toBe('73')
+  expect(element.element.scrollTop).toBe(24 * 320)
+  owner.unmount()
+})
 it('line mode obeys week start, limits, selected state and readonly while navigation does not commit', async () => {
   const owner = mount(CalendarViewport, {
     props: {

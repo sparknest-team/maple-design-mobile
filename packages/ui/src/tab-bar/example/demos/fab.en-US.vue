@@ -18,14 +18,16 @@ function handlePublish() {
     Use the floating action button to publish, take a photo or create an item. Click the plus sign to open the composer
     and keep the current tab.
   </p>
-  <mp-space wrap role="group" aria-label="Floating button position">
-    <mp-button :variant="isEven ? 'default' : 'outline'" :aria-pressed="isEven" @click="isEven = true"
-      >4 navigation items: centered button</mp-button
-    >
-    <mp-button :variant="isEven ? 'outline' : 'default'" :aria-pressed="!isEven" @click="isEven = false"
-      >5 navigation items: right-aligned button</mp-button
-    >
-  </mp-space>
+  <mp-radio-group
+    v-model="isEven"
+    variant="enclosed"
+    size="sm"
+    aria-label="Floating button position"
+    :options="[
+      { label: '4 navigation items: centered button', value: true },
+      { label: '5 navigation items: right-aligned button', value: false },
+    ]"
+  />
   <mp-tab-bar
     v-model="fab"
     style="margin-top: 40px"

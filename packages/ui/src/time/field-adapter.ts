@@ -1,6 +1,7 @@
 import { h, watch, type Component } from 'vue'
 import type { FieldPresentationAdapter } from '../_components/field-presentation/with-field-presentation'
 import { provideRangeField } from '../_components/picker-field/range-field-context'
+import { dateText } from '../locale/date-text'
 import type TimeRangePicker from '../time-range/TimeRangePicker.vue'
 import { getTimeCommitValue } from './time-commit'
 import { formatTimeValue, parseTimeValue } from './time-value'
@@ -23,6 +24,7 @@ export function timeFieldAdapter(
       }
     },
     defaultPresentation: 'popup',
+    placeholder: range ? undefined : () => dateText('timePickerHint'),
     text: (value, props) =>
       (Array.isArray(value) ? value : [value])
         .map((part) => formatTimeValue(part, props))

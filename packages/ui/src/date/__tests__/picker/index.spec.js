@@ -3,7 +3,7 @@ import { mount } from '@vue/test-utils'
 import dayjs from 'dayjs/esm'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 import Date from '../..'
-import { delay, mockConsole, mockScrollIntoView, triggerDrag } from '../../../utils/test'
+import { delay, mockConsole, mockScrollIntoView } from '../../../utils/test'
 import VarDatePicker from '../../DatePicker.vue'
 
 mockScrollIntoView()
@@ -50,6 +50,8 @@ describe('test datePicker style and type', () => {
     <mp-date-picker
       v-model="date"
       type="month"
+      min="2020-01"
+      max="2022-12"
       elevation
       title-color="purple"
       color="#7bb872"
@@ -80,6 +82,8 @@ test('datePicker style and type', async () => {
     <mp-date-picker
       :type="type"
       v-model="date"
+      min="2020-01-01"
+      max="2022-12-31"
       elevation
       title-color="purple"
       color="#7bb872"
@@ -130,12 +134,11 @@ test('datePicker dayStartOfWeek', async () => {
     props: {
       dayStartOfWeek: 3,
       modelValue: '2021-03-01',
-      presentation: 'calendar',
     },
   })
 
   await delay(0)
-  expect(wrapper.find('.mp-day-picker__head').find('li').text()).toBe('三')
+  expect(wrapper.find('.mp-calendar-viewport__weekday').text()).toBe('三')
 
   wrapper.unmount()
 })
@@ -144,7 +147,6 @@ test('datePicker omits the single summary even with hint text', async () => {
   const wrapper = mount(VarDatePicker, {
     props: {
       hint: '选择日期',
-      presentation: 'calendar',
     },
   })
 
@@ -166,28 +168,26 @@ test('datePicker max and min', async () => {
       max: '2021-04-08',
       min: '2021-04-08',
       modelValue: '2021-04-08',
-      presentation: 'calendar',
+      interactiveMode: 'page',
     },
   })
 
   await delay(0)
-  expect(wrapper.find('.mp-date-picker-header__value').text()).toBe('2021 四月')
+  expect(wrapper.find('.mp-date-picker-header__value').text()).toBe('2021-04')
 
-  await wrapper.find('.mp-date-picker-header').find('button').trigger('click')
+  await wrapper.findAll('.mp-date-picker-header__arrow')[1].trigger('click')
   await delay(200)
-  expect(wrapper.find('.mp-date-picker-header__value').text()).toBe('2021 四月')
+  expect(wrapper.find('.mp-date-picker-header__value').text()).toBe('2021-04')
 
-  await wrapper.find('.mp-date-picker-header__value').trigger('click')
+  await wrapper.get('.mp-calendar-grid__header-label').trigger('click')
   await delay(200)
-  await wrapper.find('.mp-date-picker-header__value').trigger('click')
-  await delay(200)
-  expect(wrapper.find('.mp-year-picker').findAll('li').length).toBe(100)
+  expect(wrapper.find('.mp-calendar-grid__header-popover').exists()).toBe(true)
 
   wrapper.unmount()
 })
 
 test('datePicker v-model', async () => {
-  const template = `<mp-date-picker :type="type" v-model="date" presentation="calendar" />`
+  const template = `<mp-date-picker :type="type" v-model="date" interactive-mode="page" />`
 
   const wrapper = mount({
     components: {
@@ -203,23 +203,14 @@ test('datePicker v-model', async () => {
   })
 
   await delay(0)
-  await wrapper.find('.mp-date-picker-header').find('button').trigger('click')
-  await delay(200)
-  await wrapper.find('.mp-month-picker__content').find('ul').find('button').trigger('click')
+  wrapper.findComponent({ name: 'MpPicker' }).vm.$emit('change', ['2020', '01'])
+  await delay(50)
   expect(wrapper.vm.date).toBe('2020-01')
 
-  await wrapper.find('.mp-date-picker-header__value').trigger('click')
-  await delay(200)
-  await wrapper.get('.mp-date-picker-header__arrow').trigger('click')
-  await wrapper.find('.mp-year-picker').find('li').find('button').trigger('click')
-  await delay(200)
-  await wrapper.find('.mp-month-picker__content').find('ul').find('button').trigger('click')
-  expect(wrapper.vm.date).not.toBe('2021-01')
-
   await wrapper.setData({ type: 'date', date: '2021-05-19' })
-  await wrapper.find('.mp-date-picker-header').find('button').trigger('click')
+  await wrapper.findAll('.mp-date-picker-header__arrow')[1].trigger('click')
   await delay(200)
-  await wrapper.find('.mp-day-picker__button--usable').trigger('click')
+  await wrapper.find('.mp-calendar-grid__cell--in-view').trigger('click')
   expect(wrapper.vm.date).toBe('2021-04-01')
 
   wrapper.unmount()
@@ -242,7 +233,7 @@ test('datePicker multiple', async () => {
   })
 
   await delay(0)
-  const elements = wrapper.findAll('.mp-day-picker__button--usable').slice(0, 3)
+  const elements = wrapper.findAll('[data-month="2021-05"] button[data-temporal-cell]').slice(0, 3)
   await elements[0].trigger('click')
   await elements[1].trigger('click')
   await elements[2].trigger('click')
@@ -255,17 +246,17 @@ test('datePicker multiple', async () => {
   await wrapper.setData({ type: 'month', date: ['2021-05'] })
   await delay(0)
 
-  const btn = wrapper.find('ul').find('button')
-  await btn.trigger('click')
+  wrapper.findComponent({ name: 'MpPicker' }).vm.$emit('change', ['2021', '01'])
+  await delay(0)
   expect(wrapper.vm.date).toEqual(['2021-05', '2021-01'])
 
   await wrapper.setData({ type: 'year', date: ['2021'] })
   await delay(0)
 
-  const btn1 = wrapper.find('li').find('button')
-  await btn1.trigger('click')
-  expect(wrapper.vm.date).toEqual(['2021', `${currentYear.slice(0, 2)}00`])
-  await delay(200)
+  wrapper.findComponent({ name: 'MpPicker' }).vm.$emit('change', ['2020'])
+  await delay(0)
+  expect(wrapper.vm.date).toEqual(['2021', '2020'])
+  await delay(50)
 
   wrapper.unmount()
 })
@@ -274,7 +265,7 @@ test('datePicker range', async () => {
   const fn = vi.fn()
   const { mockRestore } = mockConsole('error', fn)
 
-  const template = `<mp-date-picker range presentation="calendar" :type="type" v-model="date" />`
+  const template = `<mp-date-picker range :type="type" v-model="date" />`
 
   const wrapper = mount({
     components: {
@@ -290,7 +281,7 @@ test('datePicker range', async () => {
   })
 
   await delay(0)
-  const elements = wrapper.findAll('.mp-day-picker__button--usable').slice(0, 3)
+  const elements = wrapper.findAll('[data-month="2021-05"] button[data-temporal-cell]').slice(0, 3)
   await elements[0].trigger('click')
   await elements[2].trigger('click')
 
@@ -300,27 +291,31 @@ test('datePicker range', async () => {
   await wrapper.setData({ type: 'month', date: ['2021-05', '2021-06'] })
   await delay(0)
 
-  const lis = wrapper.find('.mp-month-picker__content').find('ul').findAll('li').slice(0, 3)
-  await lis[0].find('button').trigger('click')
-  await lis[2].find('button').trigger('click')
+  wrapper.findComponent({ name: 'MpPicker' }).vm.$emit('change', ['2021', '01', '2021', '06'])
+  await delay(0)
+  wrapper.findComponent({ name: 'MpPicker' }).vm.$emit('change', ['2021', '01', '2021', '03'])
+  await delay(0)
   expect(wrapper.vm.date).toEqual(['2021-01', '2021-03'])
   expect(wrapper.vm.date).toHaveLength(2)
 
   await wrapper.setData({ type: 'year', date: [currentYear, `${+currentYear + 2}`] })
   await delay(0)
 
-  const lis1 = wrapper.find('.mp-year-picker').findAll('li').slice(0, 2)
-  await lis1[0].find('button').trigger('click')
-  await lis1[1].find('button').trigger('click')
-  expect(wrapper.vm.date).toEqual([`${currentYear.slice(0, 2)}00`, `${currentYear.slice(0, 2)}01`])
-  await delay(200)
+  const startY = `${currentYear.slice(0, 3)}0`
+  const endY = `${currentYear.slice(0, 3)}1`
+  wrapper.findComponent({ name: 'MpPicker' }).vm.$emit('change', [startY, `${+currentYear + 2}`])
+  await delay(0)
+  wrapper.findComponent({ name: 'MpPicker' }).vm.$emit('change', [startY, endY])
+  await delay(0)
+  expect(wrapper.vm.date).toEqual([startY, endY])
+  await delay(50)
 
   mockRestore()
   wrapper.unmount()
 })
 
 test('datePicker readonly', async () => {
-  const template = `<mp-date-picker v-model="date" readonly :type="type" presentation="calendar" />`
+  const template = `<mp-date-picker v-model="date" readonly :type="type" />`
 
   const wrapper = mount({
     components: {
@@ -336,12 +331,13 @@ test('datePicker readonly', async () => {
   })
 
   await delay(0)
-  await wrapper.find('.mp-month-picker__content').find('ul').find('button').trigger('click')
-  await delay(200)
+  expect(wrapper.findComponent({ name: 'MpPicker' }).props('disabled')).toBe(true)
+  await wrapper.find('.mp-picker__option').trigger('click')
+  await delay(50)
   expect(wrapper.vm.date).toBe('2021-05')
 
   await wrapper.setData({ type: 'date', date: '2021-05-19' })
-  await wrapper.find('.mp-day-picker__button--usable').trigger('click')
+  await wrapper.find('[data-month="2021-05"] button[data-temporal-cell]').trigger('click')
   await delay(200)
   expect(wrapper.vm.date).toBe('2021-05-19')
 
@@ -359,18 +355,22 @@ test('datePicker touchable', async () => {
         type: 'date',
       }
     },
-    template: `<mp-date-picker v-model="date" :type="type" presentation="calendar" />`,
+    template: `<mp-date-picker v-model="date" :type="type" interactive-mode="page" />`,
   })
 
-  const pickBodyEl = wrapper.find('.mp-date-picker__body')
+  const gridEl = wrapper.find('.mp-calendar-grid')
   const headerEl = wrapper.find('.mp-date-picker-header__value')
+  const swipe = async (dx, dy) => {
+    await gridEl.trigger('touchstart', { touches: [{ clientX: 0, clientY: 0 }] })
+    await gridEl.trigger('touchend', { touches: [], changedTouches: [{ clientX: dx, clientY: dy }] })
+  }
 
-  await triggerDrag(pickBodyEl, 0, 100)
-  expect(headerEl.text()).toBe('2021 四月')
+  await swipe(0, 100)
+  expect(headerEl.text()).toBe('2021-04')
 
-  await triggerDrag(pickBodyEl, 100, 0)
+  await swipe(100, 0)
   await delay(300)
-  expect(headerEl.text()).toBe('2021 三月')
+  expect(headerEl.text()).toBe('2021-03')
 
   wrapper.unmount()
 })
@@ -407,7 +407,6 @@ test('datePicker does not restore a single summary when titleColor changes', asy
   const wrapper = mount(VarDatePicker, {
     props: {
       titleColor: 'red',
-      presentation: 'calendar',
     },
   })
 
@@ -459,14 +458,16 @@ test('datePicker show-time calendarPicker', async () => {
       timeFields: ['hour', 'minute'],
       format: 'YYYY-MM-DD HH:mm',
       valueFormat: 'YYYY-MM-DD HH:mm',
-      presentation: 'calendarPicker',
     },
   })
 
   await delay(0)
 
   expect(wrapper.find('.mp-date-picker__body').isVisible()).toBe(true)
-  await wrapper.get('.mp-date-picker__view-toggle').trigger('click')
+  expect(wrapper.find('.mp-date-picker__floating-time').exists()).toBeTruthy()
+  expect(wrapper.get('.mp-date-panel__time-toggle').attributes('aria-expanded')).toBe('false')
+  await wrapper.get('.mp-date-panel__time-toggle').trigger('click')
+  expect(wrapper.get('.mp-date-panel__time-toggle').attributes('aria-expanded')).toBe('true')
   expect(wrapper.find('.mp-picker').exists()).toBeTruthy()
   expect(wrapper.findAll('.mp-date-picker__column-label').length).toBe(2)
   expect(wrapper.find('.mp-time-picker').exists()).toBeFalsy()
@@ -482,18 +483,20 @@ test('datePicker show-time picker', async () => {
       timeFields: ['hour', 'minute'],
       format: 'YYYY-MM-DD HH:mm',
       valueFormat: 'YYYY-MM-DD HH:mm',
-      presentation: 'picker',
+      interactiveMode: 'picker',
     },
   })
 
   await delay(0)
 
   expect(wrapper.find('.mp-date-picker__summary').exists()).toBe(false)
-  expect(wrapper.get('.mp-date-picker__current-date').text()).toContain('2025-01-15')
-  expect(wrapper.get('.mp-date-picker__current-time-value').text()).toBe('10:29')
+  const viewButtons = wrapper.findAll('.mp-date-wheel__views button')
+  expect(viewButtons).toHaveLength(2)
+  expect(viewButtons[0].text()).toContain('2025-01-15')
+  expect(viewButtons[1].text()).toContain('10:29')
   expect(wrapper.find('.mp-picker').exists()).toBeTruthy()
-  expect(wrapper.findAll('.mp-date-picker__column-label').length).toBe(5)
-  await wrapper.get('.mp-date-picker__view-toggle').trigger('click')
+  expect(wrapper.findAll('.mp-date-picker__column-label').length).toBe(3)
+  await viewButtons[1].trigger('click')
   expect(wrapper.findAll('.mp-date-picker__column-label').length).toBe(2)
   expect(wrapper.find('.mp-date-picker__view-tabs').exists()).toBeFalsy()
 

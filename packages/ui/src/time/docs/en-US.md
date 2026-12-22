@@ -140,7 +140,7 @@ Set `edit-mode` on the field, FormItem or Form, in that order of precedence. The
 
 Inline date/time fields retain existing confirmation policies. In popover/popup, pure panels hide confirmation tools and the editor provides one confirm/cancel pair. Standalone DatePicker/DateRangePicker/TimePicker/TimeRangePicker retain panel APIs/confirmation without inheriting Form field presentation.
 
-Mobile date fields use `panel-type` to select calendar/wheel content; `edit-mode` controls only field editing. Standalone panel content follows each panel API and is not controlled by the field `edit-mode`.
+Mobile date fields and standalone date panels use `interactive-mode` to select scroll, paged, week-line, or wheel interaction; `edit-mode` controls only field editing.
 
 ```demo
 ../example/demos/state-lab.vue

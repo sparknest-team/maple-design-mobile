@@ -1,8 +1,8 @@
-# Design Tokens and CSS Variable Layers
+# Design Tokens and CSS Variables
 
 Maple organizes colors, typography, spacing, border radius, motion, and z-index layering through a four-layer CSS custom property (Design Token) architecture, sharing logical token semantics with the desktop library Cedar (`--mp-` in Maple, `--c-` in Cedar).
 
-- For exact per-component variable names, default expressions, and consumed CSS properties, see the [Component CSS Variable Reference](/en-US/guide/design-token-reference/).
+- For exact per-component variable names, default expressions / selector conditions, and affected CSS properties, see the **`CSS Variables`** section at the bottom of each component page (generated from `style/token.less` alongside scoped override examples).
 - For built-in brand presets and `ThemeProvider` usage, see [Theme Customization](/en-US/themes/).
 
 ## Four-Layer Model
@@ -23,8 +23,9 @@ Beyond static `:root` defaults, two runtime patterns appear in components:
 ## Selection & Override Guidelines
 
 1. **Customize a single component or local section**: Override the public **Component Token** (such as `--mp-dialog-background-color` or `--mp-button-border-radius`) for a well-bounded change.
-2. **Switch brand presets or light/dark mode**: Wrap the app or subtree with `<mp-theme-provider>` (using `Themes.default` or `Themes.firefly`), or override **System Tokens** at the theme level.
-3. **Preserve paired contrast**: Never override `--mp-internal-*` tokens, and whenever you customize a surface background, verify text, icon, border, and interactive state contrast together.
+2. **Customize a shared structural family (all popups, options, or internal selection panels)**: Override the corresponding **System Archetype Token** (such as `--mp-sys-popup-radius`, `--mp-sys-option-radius`, or `--mp-sys-color-accent`) or shared `--mp-field-*` token so public components and shared internal sub-panels update together in a single line.
+3. **Switch brand presets or light/dark mode**: Wrap the app or subtree with `<mp-theme-provider>` (using `Themes.default` or `Themes.firefly`), or override **System Tokens** at the theme level.
+4. **Respect internal implementation boundaries & paired contrast**: Never override `--mp-internal-*` state registers, parent–child layout math, or JS measurement channels (rejected by both `StyleVars` TypeScript types and theme contract checks). Whenever you customize a surface background, verify text, icon, border, and interactive state contrast together.
 
 ```css
 /* Customize a single dialog without affecting other floating surfaces */
@@ -32,9 +33,11 @@ Beyond static `:root` defaults, two runtime patterns appear in components:
   --mp-dialog-background-color: #fff8ef;
 }
 
-/* Adjust raised floating surfaces across a custom theme scope */
+/* Update floating surfaces, popup corners, and option corners globally in one place */
 .warm-theme {
   --mp-sys-color-surface-raised: #fff8ef;
+  --mp-sys-popup-radius: 16px;
+  --mp-sys-option-radius: 8px;
 }
 ```
 
@@ -66,7 +69,11 @@ Beyond static `:root` defaults, two runtime patterns appear in components:
 | `--mp-sys-color-border-subtle` | `var(--mp-color-border-1)` | Subtle dividers and low-emphasis boundaries. |
 | `--mp-sys-color-border-default` | `var(--mp-color-border-2)` | Standard control borders and dividers. |
 | `--mp-sys-color-border-strong` | `var(--mp-color-border-4)` | Emphasized or interactive control borders. |
-| `--mp-sys-color-action-primary` | `var(--mp-color-primary)` | Primary action fills, active selection states, and focus emphasis. |
+| `--mp-sys-color-action-primary` | `var(--mp-color-primary)` | Primary action button fills and primary CTA surfaces. |
+| `--mp-sys-color-accent` | `var(--mp-sys-color-action-primary)` | Shared interactive selection, checkbox/radio, slider, focus-ring, and temporal active accent (allows brands like `Themes.firefly` to decouple yellow primary buttons from violet selection accents). |
+| `--mp-sys-color-content-accent` | `var(--mp-sys-color-accent)` | Accent-colored foreground text, active tabs/labels, and matching borders on neutral surfaces. |
+| `--mp-sys-color-content-on-action` | `var(--mp-sys-color-content-on-dark)` | Contrasting foreground on `action-primary` solid surfaces. |
+| `--mp-sys-color-content-on-accent` | `var(--mp-sys-color-content-on-dark)` | Contrasting foreground on `accent` solid surfaces. |
 | `--mp-sys-color-status-info` | `var(--mp-color-info)` | Info solid fills and status emphasis. |
 | `--mp-sys-color-status-success` | `var(--mp-color-success)` | Success solid fills and status emphasis. |
 | `--mp-sys-color-status-warning` | `var(--mp-color-warning)` | Warning solid fills and status emphasis. |
@@ -85,7 +92,31 @@ Beyond static `:root` defaults, two runtime patterns appear in components:
 | Font weight | `--mp-sys-font-weight-regular / medium / semibold`: `400 / 500 / 600` | Regular, medium, and semibold weights. |
 | Motion | `--mp-sys-motion-duration-fast / standard / slow`: `120 / 180 / 240ms`<br>`--mp-sys-motion-easing-standard`: `cubic-bezier(0.4, 0, 0.2, 1)` | Baseline interaction timing; non-essential transitions and decorative loops are suppressed under `prefers-reduced-motion: reduce`. |
 | Layering | `--mp-sys-layer-behind / base / raised`: `-1 / 0 / 1`<br>`--mp-sys-layer-popup`: `2000`<br>`--mp-sys-layer-modal`: `2000` | Relative stacking order and popup/modal z-index layers. |
+| Border & shadow | `--mp-sys-border-width`: `1px`<br>`--mp-sys-shadow-sm / md / lg`: three elevation shadow steps<br>`--mp-sys-backdrop-filter-popup`: `none` | Shared border width, card/popup elevation shadows, and optional popup backdrop filter. |
+| Focus ring | `--mp-sys-focus-ring-width / offset`: `2px / 2px`<br>`--mp-sys-focus-ring-color`: `color-mix(in srgb, var(--mp-sys-color-accent) 45%, transparent)` | Keyboard `:focus-visible` ring thickness, offset, and color. |
 | Control height | `--mp-sys-control-height-xs / sm / md / lg / xl`: `44 / 48 / 52 / 56 / 60px`<br>`--mp-sys-control-touch-target`: `44px` | Touch-friendly mobile control heights and minimum tap target size. |
+
+### Shared Component Archetypes
+
+In addition to raw scales and color roles, the System layer defines **shared anatomical archetype tokens** consumed across both public components and internal shared sub-panels (such as multi-select selected-option sheets, field presentation popups, and temporal picker panels).
+
+Override a single archetype token on `<mp-theme-provider>` to restyle an entire structural family globally without repeating overrides on every component:
+
+| Variable | Default mapping | Linked surfaces & purpose |
+| --- | --- | --- |
+| `--mp-sys-control-radius` | `var(--mp-sys-radius-md)` | Base corner radius for form controls, field triggers, and selection tags. |
+| `--mp-sys-control-border-width` | `var(--mp-sys-border-width)` | Default border thickness for form controls and triggers. |
+| `--mp-sys-popup-radius` | `var(--mp-sys-radius-md)` | Shared corner radius for floating popups, dropdowns, selected-options sheets, and field presentation panels. |
+| `--mp-sys-popup-border-color` | `var(--mp-sys-color-border-subtle)` | Shared border color for floating popups and internal presentation panels. |
+| `--mp-sys-popup-border-width` | `var(--mp-sys-border-width)` | Shared border width for popup panels. |
+| `--mp-sys-popup-shadow` | `var(--mp-sys-shadow-md)` | Shared box-shadow for floating popups and dropdown panels. |
+| `--mp-sys-option-radius` | `var(--mp-sys-radius-sm)` | Shared corner radius for menu/select options, selected-option rows, and temporal cells. |
+| `--mp-sys-option-background-hover` | `var(--mp-sys-color-state-hover)` | Shared hover background for selectable rows and option items. |
+| `--mp-sys-option-background-selected` | `var(--mp-sys-color-state-selected)` | Shared selected fill for active options, selected rows, and summary chips. |
+| `--mp-sys-surface-card-radius` | `var(--mp-sys-radius-md)` | Shared corner radius for Card and card-like containers. |
+| `--mp-sys-surface-card-border-color` | `var(--mp-sys-color-border-default)` | Default border color for card containers. |
+| `--mp-sys-surface-card-border-width` | `var(--mp-sys-border-width)` | Default border width for card containers. |
+| `--mp-sys-surface-card-shadow` | `none` | Default shadow for card containers. |
 
 ### Corner Radius, `shape` Props & Theme Layering
 
@@ -97,7 +128,9 @@ Control corner radii follow three orthogonal layers—themes own global defaults
 | Local geometric override | Component `shape` prop (`'default' \| 'rounded' \| 'pill' \| 'circle'` on `Button`; `'default' \| 'rounded' \| 'pill'` on `ButtonGroup`, `Tag`, and `Search`) | `'default'` inherits the active theme's component radius token; explicit `'rounded'`, `'pill'`, or `'circle'` provides bidirectional local overrides (including opting back into `shape="rounded"` inside `Themes.firefly`). |
 | Surface hierarchy | Component `variant` prop (`default`, `standard`, `outline`, `tonal`, `text`, etc.) | Controls fill, border, and foreground emphasis independently of outer corner roundness. |
 
-## Component Token Naming Conventions
+## Component Token Naming & Lookup
+
+Public customizable variables for each component are documented in the **`CSS Variables`** section at the bottom of that component's page (excluding `--mp-internal-*` and private `_components/*` tokens; each variable applies only in its matching `size`, `variant`, `status`, and interaction state).
 
 Public component tokens follow the segment order `component → part → variant/status/size → state → CSS property`:
 

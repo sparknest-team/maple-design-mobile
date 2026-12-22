@@ -290,6 +290,7 @@ Promise 与 done 共用一次完成状态：`false` / `done(false)` 阻止，`tr
 | ---------------------------------------------------- | ------------------------------- | --------------------------------------------- | ----------------- |
 | top-divider | 标题与内容之间的分割线 | `boolean` | `false` |
 | bottom-divider | 内容与底部之间的分割线 | `boolean` | `false` |
+| flush | 常规模式下取消内容区内边距（保留标题与底部操作区内边距） | `boolean` | `false` |
 | dir | 阅读方向；省略时继承来源作用域。物理 left/right 方位保持原意。 | `ReadingDirection` (`ltr` / `rtl`) | — |
 | `open` **(v-model)**                                 | 是否显示                        | `boolean`                                     | `-`               |
 | `default-open`                                       | 非受控默认显示                  | `boolean`                                     | `false`           |

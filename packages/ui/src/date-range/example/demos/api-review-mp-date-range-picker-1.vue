@@ -20,18 +20,23 @@ const week = ref<0 | 1 | 6>(1)
       <p>仅允许选择 2025 年 2 月；移除限制不会改变已有选中值。</p>
       <mp-button @click="limited = !limited">{{ limited ? '移除日期限制' : '恢复日期限制' }}</mp-button>
       <p>切换周起始日：表头与日期列一起更新，不改变选中值。</p>
-      <mp-space wrap>
-        <mp-button @click="week = 0">周日起始</mp-button>
-        <mp-button @click="week = 1">周一起始</mp-button>
-        <mp-button @click="week = 6">周六起始</mp-button>
-      </mp-space>
+      <mp-radio-group
+        v-model="week"
+        variant="enclosed"
+        size="sm"
+        aria-label="周起始日"
+        :options="[
+          { label: '周日起始', value: 0 },
+          { label: '周一起始', value: 1 },
+          { label: '周六起始', value: 6 },
+        ]"
+      />
       <div>
         <p>范围字段：管理输入、浮层和确认流程。</p>
         <mp-date-range
           v-model="fieldValue"
           :min="limited ? '2025-02-01' : undefined"
           :max="limited ? '2025-02-28' : undefined"
-          panel-type="calendar"
           :day-start-of-week="week"
         />
       </div>
@@ -42,7 +47,6 @@ const week = ref<0 | 1 | 6>(1)
           v-model="panelValue"
           :min="limited ? '2025-02-01' : undefined"
           :max="limited ? '2025-02-28' : undefined"
-          presentation="calendar"
           :day-start-of-week="week"
           :disable-confirm="false"
           :disabled-date="disabledEnd"

@@ -144,7 +144,7 @@ Time/TimeRange 的 format 沿用时间字符串解析、显示、输出协议；
 
 日期／时间字段在 inline 下沿用原确认策略；在 popover/popup 中，内部纯面板隐藏确认工具栏，由编辑层提供唯一一组确认／取消。独立 DatePicker、DateRangePicker、TimePicker、TimeRangePicker 保留原有面板 API 和确认行为，不继承 Form 的字段展示。
 
-移动端日期字段通过 `panel-type` 选择日历／滚轮内容；`edit-mode` 仅表示字段编辑方式。独立面板的内容形态以各自 API 为准，不由字段 edit-mode 控制。
+移动端日期字段与独立日期面板统一通过 `interactive-mode` 选择滚动日历、翻页日历、单周行或列式滚轮；`edit-mode` 仅表示字段编辑方式。
 
 ```demo
 ../example/demos/state-lab.vue

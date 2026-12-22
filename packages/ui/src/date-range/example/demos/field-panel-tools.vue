@@ -40,29 +40,20 @@ function choose(shortcut: DateShortcut) {
 </script>
 
 <template>
-  <div role="group" aria-label="起止选择模式">
-    <mp-button
-      size="sm"
-      :variant="grouping === 'part' ? 'tonal' : 'text'"
-      :aria-pressed="grouping === 'part'"
-      @click="grouping = 'part'"
-    >
-      依次选择起止
-    </mp-button>
-    <mp-button
-      size="sm"
-      :variant="grouping === 'endpoint' ? 'tonal' : 'text'"
-      :aria-pressed="grouping === 'endpoint'"
-      @click="grouping = 'endpoint'"
-    >
-      分别编辑起止
-    </mp-button>
-  </div>
+  <mp-radio-group
+    v-model="grouping"
+    variant="enclosed"
+    size="sm"
+    aria-label="起止选择模式"
+    :options="[
+      { label: '依次选择起止', value: 'part' },
+      { label: '分别编辑起止', value: 'endpoint' },
+    ]"
+  />
   <mp-date-range
     :range-grouping="grouping"
     show-time
     v-model="selected"
-    panel-type="calendar"
     :input-editable="false"
     format="DD/MM/YYYY HH:mm:ss"
     :picker-value="viewport"

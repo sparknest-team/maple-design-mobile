@@ -1,9 +1,10 @@
 {
   "name": "@maple-design/touch-emulator-vue",
   "version": "1.12.1",
-  "description": "touch-emulator",
+  "description": "Desktop mouse-to-touch event emulator for Maple Design Mobile Vue",
   "keywords": [
     "emulator",
+    "touch",
     "maple"
   ],
   "homepage": "https://github.com/sparknest-team/maple-design-mobile#readme",
@@ -17,12 +18,32 @@
   },
   "license": "MIT",
   "author": "BeADre <beadre_wang@163.com>",
+  "sideEffects": [
+    "./index.js",
+    "./iife.js"
+  ],
   "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./core": {
+      "types": "./core.d.ts",
+      "default": "./core.js"
+    },
+    "./iife.js": "./iife.js",
+    "./package.json": "./package.json"
+  },
   "main": "index.js",
   "module": "index.js",
+  "types": "index.d.ts",
   "files": [
+    "core.js",
+    "core.d.ts",
     "iife.js",
-    "index.js"
+    "index.js",
+    "index.d.ts"
   ],
   "scripts": {
     "build": "tsup index.js --format iife --out-dir=. --globalName=MapleTouchEmulator && node build.js"

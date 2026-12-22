@@ -86,7 +86,7 @@ function reset() {
       </mp-space>
     </mp-form>
     <p role="status">结果：{{ result }}；提交次数：{{ submissions }}</p>
-    <mp-button html-type="button" :aria-pressed="paused" @click="paused = !paused">暂停跨字段校验</mp-button>
+    <mp-checkbox v-model="paused">暂停跨字段校验</mp-checkbox>
     <mp-button html-type="button" :disabled="!pending.length" @click="complete">返回跨字段结果</mp-button>
     <p class="cross-field-pending">等待：{{ pending.length }}</p>
     <ModelOutput>模型：{{ model }}</ModelOutput>

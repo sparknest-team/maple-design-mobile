@@ -9,7 +9,13 @@
     :class="[classes(n('content-item'), [active, n('--content-item-active')]), ctx.props.itemWrapperClass]"
     :style="ctx.props.itemWrapperStyle"
   >
-    <div v-if="mounted" :class="[n('pane'), ctx.props.itemClass]" :style="ctx.props.itemStyle"><slot /></div>
+    <div
+      v-if="mounted"
+      :class="[classes(n('pane'), [mergedFlush, n('pane--flush')]), ctx.props.itemClass]"
+      :style="ctx.props.itemStyle"
+    >
+      <slot />
+    </div>
   </div>
 </template>
 <script setup lang="ts">
@@ -25,6 +31,7 @@ const props = defineProps(tabItemProps)
 const ctx = inject(tabsInjectionKey)!
 const { n, classes } = createNamespace('tabs')
 const active = computed(() => ctx.active.value === props.name)
+const mergedFlush = computed(() => props.flush ?? ctx.props.flush ?? false)
 const visited = ref(active.value)
 const panel = ref<HTMLElement>()
 let focusGeneration = 0

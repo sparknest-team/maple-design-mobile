@@ -146,6 +146,7 @@ Card 展开时保留原有 DOM 位置和表单归属。支持 Popover API 的浏
 | description | 描述 | `string` | `undefined` |
 | top-divider | 上分割线，左右与内容区对齐 | `boolean` | `false` |
 | bottom-divider | 下分割线，左右与内容区对齐 | `boolean` | `false` |
+| flush | 取消正文区内边距（保留标题与页脚内边距），便于内部列表、单元格或表格贴边铺满 | `boolean` | `false` |
 | image-src | 封面图片地址；cover 插槽优先 | `string` | `undefined` |
 | image-fit | 封面图片填充方式 | `fill / contain / cover / none / scale-down` | `cover` |
 | image-height | 封面图片高度，数字单位为 px | `string / number` | `undefined` |

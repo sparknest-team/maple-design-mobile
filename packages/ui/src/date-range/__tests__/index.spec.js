@@ -28,7 +28,8 @@ test('date-range confirm writes modelValue', async () => {
 
   expect(document.querySelector('.mp-date-field-popover')).toBeTruthy()
   expect(document.querySelector('.mp-picker')).toBeFalsy()
-  expect(document.querySelector('.mp-date-picker')).toBeTruthy()
+  expect(document.querySelector('.mp-date-range-picker')).toBeTruthy()
+  expect(document.querySelector('.mp-calendar-viewport')).toBeTruthy()
 
   wrapper.getComponent(DatePanel).vm.$emit('select', ['2025-01-15', '2025-01-16'])
   await delay(0)
@@ -52,7 +53,6 @@ test('date-range calendar presentation', async () => {
   const wrapper = mount(VarDateRange, {
     props: {
       modelValue: ['2024-01-01', '2024-12-31'],
-      panelType: 'calendar',
     },
     attachTo: document.body,
   })
@@ -60,7 +60,8 @@ test('date-range calendar presentation', async () => {
   await wrapper.find('.mp-field-decorator').trigger('click')
   await delay(300)
 
-  expect(document.querySelector('.mp-date-picker')).toBeTruthy()
+  expect(document.querySelector('.mp-date-range-picker')).toBeTruthy()
+  expect(document.querySelector('.mp-calendar-viewport')).toBeTruthy()
   expect(document.querySelector('.mp-picker')).toBeFalsy()
 
   wrapper.unmount()

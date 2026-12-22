@@ -1,6 +1,6 @@
 import { shallowRef } from 'vue'
 import config from '@config'
-import { Themes } from '@maple-design/ui-vue'
+import { Themes, type StyleVars as ThemeStyleVars } from '@maple-design/ui-vue'
 import { currentTheme, observeTheme } from './theme-state.js'
 
 export type Theme = 'lightTheme' | 'darkTheme' | 'fireflyLightTheme' | 'fireflyDarkTheme'
@@ -13,7 +13,7 @@ function isTheme(value: string | null): value is Theme {
 
 export type ThemeScope = 'site' | 'demo'
 
-export type StyleVars = Record<string, string>
+export type StyleVars = ThemeStyleVars
 
 function getSiteThemeKey() {
   return config?.themeKey as string
@@ -61,10 +61,13 @@ export function persistTheme(theme: Theme, scope: ThemeScope = 'site') {
 }
 
 export function withSiteConfigNamespace(styleVars: Record<string, any>) {
-  return Object.entries(styleVars).reduce((styleVars, [key, value]) => {
-    styleVars[`--site-config-${key}`] = value as string
-    return styleVars
-  }, {} as StyleVars)
+  return Object.entries(styleVars).reduce(
+    (styleVars, [key, value]) => {
+      styleVars[`--site-config-${key}`] = value as string
+      return styleVars
+    },
+    {} as Record<string, string>,
+  )
 }
 
 export type ThemeBrand = 'default' | 'firefly'
@@ -83,14 +86,14 @@ export function getThemeBrand(theme: Theme | undefined): ThemeBrand {
   return 'default'
 }
 
-export const currentThemePreset = shallowRef<StyleVars>(Themes.default.light)
+export const currentThemePreset = shallowRef<StyleVars>(Themes.default.light as unknown as StyleVars)
 export const currentStyleVars = shallowRef<Record<string, string>>({})
 export { currentTheme }
 
-const themeMap = {
-  lightTheme: Themes.default.light,
-  darkTheme: Themes.default.dark,
-  fireflyLightTheme: Themes.firefly.light,
+const themeMap: Record<Theme, StyleVars> = {
+  lightTheme: Themes.default.light as unknown as StyleVars,
+  darkTheme: Themes.default.dark as unknown as StyleVars,
+  fireflyLightTheme: Themes.firefly.light as unknown as StyleVars,
   fireflyDarkTheme: Themes.firefly.dark,
 }
 

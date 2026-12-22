@@ -40,8 +40,8 @@ for (const editMode of ['popup'] as FieldEditMode[]) {
         await wrapper.get('[aria-haspopup=dialog]').trigger('click')
         await flushPromises()
         const editor = wrapper.get(`.${p}-selection-editor--auto-complete`)
-        expect(wrapper.get('[aria-haspopup=dialog]').classes()).toContain('compact-field')
-        expect(wrapper.get('[aria-haspopup=dialog]').attributes('style')).toContain('max-width: 140px')
+        expect(wrapper.classes()).toContain('compact-field')
+        expect(wrapper.attributes('style')).toContain('max-width: 140px')
         expect(editor.find('.compact-field').exists()).toBe(false)
         expect(editor.get(`.${p}-auto-complete`).attributes('style') ?? '').not.toContain('140px')
         expect(editor.get(`.${p}-auto-complete`).attributes('style')).toContain(

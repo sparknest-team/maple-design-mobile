@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import type { CalendarInteractiveMode } from '@maple-design/ui-vue'
+import type { DateInteractiveMode } from '@maple-design/ui-vue'
 
 const zone = ref('America/New_York')
-const mode = ref<CalendarInteractiveMode>('page')
+const mode = ref<DateInteractiveMode>('scroll')
 const lock = ref('none')
 const locked = computed(() => [
   lock.value === 'start' || lock.value === 'both',

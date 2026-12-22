@@ -15,7 +15,7 @@ const hiddenYearRange = ref(['2024-02-28', '2024-03-01'])
     <p>Month string: {{ JSON.stringify(month) }}</p>
     <mp-date
       v-model="hiddenYearDate"
-      panel-type="picker"
+      interactive-mode="picker"
       :date-fields="['month', 'day']"
       format="MM-DD"
       value-format="YYYY-MM-DD"
@@ -23,7 +23,7 @@ const hiddenYearRange = ref(['2024-02-28', '2024-03-01'])
     <p>Full date, year retained: {{ JSON.stringify(hiddenYearDate) }}</p>
     <mp-date-range
       v-model="hiddenYearRange"
-      panel-type="picker"
+      interactive-mode="picker"
       :date-fields="['month', 'day']"
       format="MM-DD"
       value-format="YYYY-MM-DD"
@@ -31,7 +31,7 @@ const hiddenYearRange = ref(['2024-02-28', '2024-03-01'])
     <p>Full range, years retained: {{ JSON.stringify(hiddenYearRange) }}</p>
     <mp-date-range
       v-model="range"
-      panel-type="picker"
+      interactive-mode="picker"
       :date-fields="['month', 'day']"
       format="MM-DD"
       value-format="MM-DD"

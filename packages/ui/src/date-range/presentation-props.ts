@@ -1,13 +1,13 @@
 import { type PropType } from 'vue'
 import { datePickerFieldsProp, timePickerFieldsProp } from '../_components/picker-field/fields'
 import { calendarViewportProps } from '../date/calendar-viewport-props'
+import type { DateFormatMode } from '../date/date-format'
 import { props as datePickerPropsSource } from '../date/presentation-props'
 import type { DisabledTime } from '../date/time-constraints'
 import type { DateWheelOptions } from '../date/wheel-options'
 import type { DateRangeCalendarOptions } from './calendar-options'
 
-export type DateRangePickerType = 'year' | 'month' | 'date'
-export type DateRangePickerPresentation = 'calendar' | 'picker' | 'calendarPicker'
+export type DateRangePickerType = DateFormatMode
 
 export const props = {
   rangeGrouping: { type: String as PropType<'endpoint' | 'part'>, default: 'part' as const },
@@ -19,10 +19,6 @@ export const props = {
   modelValue: {
     type: Array as PropType<string[]>,
     default: () => [],
-  },
-  presentation: {
-    type: String as PropType<DateRangePickerPresentation>,
-    default: 'picker',
   },
   type: {
     type: String as PropType<DateRangePickerType>,

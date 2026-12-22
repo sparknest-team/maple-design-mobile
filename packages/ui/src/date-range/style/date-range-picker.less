@@ -39,58 +39,114 @@
 
 .mp-date-range-picker {
   &__date-content {
+    position: relative;
     display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
+    flex-direction: column;
+    width: 100%;
     min-width: 0;
-    gap: var(--mp-sys-space-2);
+
+    &--time-expanded {
+      min-height: 332px;
+      padding-block-end: 90px;
+      box-sizing: border-box;
+    }
   }
   &__date-main {
-    flex: 1;
+    position: relative;
+    flex: 1 1 auto;
+    width: 100%;
     min-width: 0;
-    > .mp-picker {
+    > .mp-picker,
+    > .mp-date-range-picker__pure-wheel-area:not(.mp-temporal-wheel-with-now) > .mp-picker {
       .temporal-wheel();
       .temporal-inset();
     }
-    > .mp-date-range-picker__column-labels {
+    > .mp-date-range-picker__pure-wheel-area.mp-temporal-wheel-with-now {
+      box-sizing: border-box;
+      width: 100%;
+      padding-inline: var(--mp-internal-temporal-panel-inset);
+      > .mp-picker {
+        .temporal-wheel();
+      }
+    }
+    > .mp-date-range-picker__column-labels,
+    > .mp-date-range-picker__pure-wheel-area:not(.mp-temporal-wheel-with-now) > .mp-date-range-picker__column-labels {
       margin-inline: var(--mp-internal-temporal-panel-inset);
     }
   }
-  &__date-content--with-time .mp-date-picker-header {
-    padding-inline: var(--mp-sys-space-2);
+  &__paired-row.mp-temporal-wheel-with-now {
+    box-sizing: border-box;
+    width: 100%;
+    padding-inline: var(--mp-internal-temporal-panel-inset);
   }
-  &__date-content--with-time .mp-date-picker-header__value {
-    white-space: nowrap;
-    padding-inline: var(--mp-sys-space-1);
+  &__floating-time .mp-date-picker__datetime-picker {
+    padding-inline: 0;
   }
-  &__quick-time {
-    flex: 0 0 var(--mp-date-range-picker-quick-time-width);
-    min-width: 0;
-    margin-inline-end: var(--mp-internal-temporal-panel-inset);
-    border-radius: var(--mp-internal-temporal-panel-border-radius);
-    overflow: hidden;
+  &__floating-time {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 3;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 2px var(--mp-internal-temporal-panel-inset) var(--mp-sys-space-2);
+    background: var(--mp-date-range-picker-background-color);
+    border-block-start: 1px solid var(--mp-color-border-2);
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.04);
+
+    &--expanded {
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: 0;
+      z-index: 6;
+      box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .mp-date-range-picker__column-labels,
+    .mp-date-picker__column-labels,
+    .mp-time-range-picker__column-labels {
+      height: 22px;
+    }
   }
-  &__quick-time-wheel {
-    --mp-picker-background-color: var(--mp-color-fill-1);
-    .temporal-wheel();
+  &--by-part &__floating-time {
+    padding-inline: 0;
+  }
+  &__paired-wheels {
+    position: relative;
+    display: flex;
+    gap: var(--mp-internal-temporal-panel-group-gap);
+    padding-inline: var(--mp-internal-temporal-panel-inset);
+
+    &::after {
+      content: '—';
+      position: absolute;
+      inset-inline-start: 50%;
+      inset-block-start: calc(22px + (100% - 22px) / 2);
+      transform: translate(-50%, -50%);
+      color: var(--mp-color-text-3);
+      pointer-events: none;
+    }
+  }
+  &--by-part &__time-group[data-active-endpoint] .mp-picker__picked {
+    background:
+      radial-gradient(
+        circle at 8px 50%,
+        var(--mp-date-range-picker-value-active-color, var(--mp-sys-color-content-brand)) 2.5px,
+        transparent 3px
+      ),
+      var(--mp-internal-temporal-panel-selection-background-color);
+  }
+  &--by-part &__time-group[data-active-endpoint]:dir(rtl) .mp-picker__picked {
+    background:
+      radial-gradient(
+        circle at calc(100% - 8px) 50%,
+        var(--mp-date-range-picker-value-active-color, var(--mp-sys-color-content-brand)) 2.5px,
+        transparent 3px
+      ),
+      var(--mp-internal-temporal-panel-selection-background-color);
   }
   &__time-wheel {
     .temporal-wheel();
   }
-}
-
-// Keep the calendar's preferred width when adding the quick time column.
-.mp-date-panel__layout--standalone.mp-date-panel__layout--range.mp-date-panel__layout--time {
-  --mp-date-picker-panel-preferred-width: calc(
-    var(--mp-date-picker-panel-date-width) + var(--mp-date-range-picker-quick-time-width) +
-      var(--mp-internal-temporal-panel-inset) + var(--mp-sys-space-2)
-  );
-}
-.mp-date-field-popover .mp-date-field-panel:has(.mp-date-range-picker--with-time) {
-  width: calc(
-    var(--mp-date-picker-panel-date-width) + var(--mp-date-range-picker-quick-time-width) +
-      var(--mp-internal-temporal-panel-inset) + var(--mp-sys-space-2)
-  );
 }
 
 .mp-date-range-picker {

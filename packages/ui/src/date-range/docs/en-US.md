@@ -12,8 +12,7 @@ Summary blocks have no visible start/end captions. The active endpoint is highli
 
 Form date-range **field** that opens DateRangePicker. Range panel demos are included below on this page; there is no separate date-range-picker documentation route. Same interaction as `Date`: Cancel discards draft; Confirm writes `v-model`.
 
-- Uses the calendar by default; in `endpoint` mode, `panel-type="picker"` selects date columns.
-- `panel-type="calendar"`: calendar panel
+- Uses `interactive-mode="scroll"` by default (`page` and `line` calendar views are also available); in `endpoint` mode, `interactive-mode="picker"` selects date columns.
 - `show-time`: a half-hour quick time Picker beside the calendar and a footer button for detailed time columns.
 
 ```demo
@@ -30,7 +29,7 @@ Use `:time-fields="['hour', 'minute']"` to show hours and minutes. Set `format` 
 
 ### Formatted Value
 
-`format` controls display; `value-format` controls the model and emitted value. The examples produce `"2026-09-10"`, `"2026-09"` and `["09-10", "10-10"]` directly. `MM-DD` has no year and parsing uses the current year; it cannot express cross-year ordering or a leap day in a specific year. For those cases retain `YYYY-MM-DD` and map the submitted payload in application code. The default calendar remains page mode and the default timezone remains browser-local.
+`format` controls display; `value-format` controls the model and emitted value. The examples produce `"2026-09-10"`, `"2026-09"` and `["09-10", "10-10"]` directly. `MM-DD` has no year and parsing uses the current year; it cannot express cross-year ordering or a leap day in a specific year. For those cases retain `YYYY-MM-DD` and map the submitted payload in application code. The default interactive mode is `scroll` and the default timezone remains browser-local.
 
 Choose the saved format with value-format. Year, month and day precision default to YYYY, YYYY-MM and YYYY-MM-DD.
 
@@ -52,7 +51,7 @@ Choose the saved format with value-format. Year, month and day precision default
 
 ### Quarter Range
 
-Edit one endpoint with `endpoint`, or select both quarters in sequence with the default `part` grouping. The arrows move one year at a time.
+Select both start and end quarters side by side on paired wheels with the default `part` grouping, or switch to a single wheel per endpoint with `range-grouping="endpoint"`.
 
 ```demo
 ../example/demos/en-US/quarter-range.vue
@@ -122,8 +121,8 @@ Date range selection **panel**. Embed alone when you only need the panel.
 
 In `endpoint` mode, the top summary displays start and end values in separate background blocks without captions or a chevron. Clicking a summary selects and highlights the endpoint. Existing endpoints navigate to their date; empty endpoints preserve the current calendar viewport.
 
-- Default `calendarPicker` (`calendar` also applies): a single-selection calendar highlights only the active endpoint, without range bands. A half-hour quick time Picker appears on the right when `show-time` is enabled.
-- `presentation="picker"`: date columns for the selected endpoint, using 1/2/3 columns for year/month/date.
+- Calendar modes (`scroll` by default, `page`, `line`): in `endpoint` mode, a single-selection calendar highlights only the active endpoint, without range bands. Time wheels appear below the calendar when `show-time` is enabled.
+- `interactive-mode="picker"`: date columns for the selected endpoint, using 1/2/3 columns for year/month/date.
 - With time enabled, the clock button at the bottom right opens the detailed time Picker and changes to a calendar icon for returning to the date view.
 - Detailed time uses 2 columns without seconds or 3 with seconds, with matching unit labels. Endpoint switching preserves the view and the other endpoint. Viewing or switching does not round or commit a time.
 - Date-only ranges hide the quick time Picker and view button.
@@ -149,11 +148,9 @@ Typed input follows format and is saved using value-format. A formatting functio
 ../example/demos/en-US/zoned-range.vue
 ```
 
-### Calendar Mode
+### Interactive Mode
 
-Fields also support Picker wheels. Use `panel-type="calendar | picker"` to switch content; the example also supports date-time ranges. Field `edit-mode` selects the container. Empty calendar summaries display “Select start / Select end”; both valid endpoints are required to confirm.
-
-Set panel-type on a field or presentation on a standalone panel to choose the calendar or wheel view.
+Both fields and standalone panels support `interactive-mode="scroll | page | line | picker"` to switch among the three calendar views and Picker wheels; the example also supports date-time ranges. Field `edit-mode` selects the container. Empty calendar summaries display “Select start / Select end”; both valid endpoints are required to confirm.
 
 ```demo
 ../example/demos/en-US/calendar-mode.vue
@@ -161,7 +158,7 @@ Set panel-type on a field or presentation on a standalone panel to choose the ca
 
 Picker wheels stage missing endpoints when opened and show the candidate dates in the summaries, so confirmation does not require scrolling first. An empty range starts at the same valid date/time; a missing endpoint prefers the existing endpoint. Bounds, disabled rules and endpoint locks remain enforced. Without a valid candidate, confirmation stays disabled. Initialization emits no select/change/model events: Confirm saves the draft and Cancel discards it. Returning to the calendar keeps the draft.
 
-Field `edit-mode` selects the `direct` / `popup` container; `panel-type` selects `calendar` / `picker` content. Standalone `DateRangePicker` uses `presentation` for its content mode.
+Field `edit-mode` selects the `direct` / `popup` container; both `DateRange` and standalone `DateRangePicker` use `interactive-mode` for panel interaction.
 
 ### Type
 
@@ -233,7 +230,7 @@ Date and date-time ranges edit only the active endpoint. Neither manual selectio
 
 `disabled-date` restricts the start and end. A range may span disabled interior units; it is not scanned unit by unit or automatically truncated. The same rule applies to dates, months, and years. Disabled interior cells stay gray. Paging preserves the selected first endpoint and clears hover previews; reverse clicks are ordered chronologically.
 
-Standalone DatePicker / DateRangePicker panels and inline fields share a 265px calendar width. Date and time controls appear side by side when space permits and wrap in narrow containers. Explicit `presentation="picker"` preserves wheels. Standalone confirmation and the actions slot remain owned by the panel.
+Standalone DatePicker / DateRangePicker panels and inline fields share a 265px calendar width. Date and time controls appear side by side when space permits and wrap in narrow containers. Explicit `interactive-mode="picker"` selects wheels. Standalone confirmation and the actions slot remain owned by the panel.
 
 `read-pretty` is an independent boolean alongside `readonly` and `disabled`. It inherits from field to FormItem to Form; explicit `false` overrides the parent. The default is `false`. Reading mode renders no editor.
 
@@ -325,9 +322,9 @@ Resize the preview container and compare the number and layout of calendar panel
 ../example/demos/en-US/picker-readonly.vue
 ```
 
-### Calendar Mode
+### Interactive Mode
 
-Standalone panels use `presentation="calendar | picker"` to switch between calendar and wheels. The example also supports date-time ranges. Switching content modes preserves the selection; date and date-time selections are stored separately.
+Standalone panels use `interactive-mode="scroll | page | line | picker"` to switch among calendar views and wheels. The example also supports date-time ranges. Switching modes preserves the selection; date and date-time selections are stored separately.
 
 ```demo
 ../example/demos/en-US/picker-calendar.vue
@@ -370,13 +367,12 @@ Range values remain `[start, end]`; changing reading direction does not swap end
 | `elevation` | Panel elevation; false disables its shadow | `boolean \| number` | `false` |
 | `empty-value` | Value written on clear, or a function returning it. Defaults to `[]` when omitted | `(DateValue \| undefined)[] \| null \| (() => (DateValue \| undefined)[] \| null \| undefined)` | `undefined` |
 | `format` | Display/text-input format; a function only formats without reverse text parsing | `string \| ((date: Date) => string)` | From precision/time settings |
-| `interactive-mode` | Maple calendar viewport mode, independent of field editing mode | `page \| scroll \| line` | `page` |
+| `interactive-mode` | Panel interaction mode for fields and standalone panels, independent of `edit-mode` | `scroll \| page \| line \| picker` | `scroll` |
 | `max` | Inclusive maximum; a supplied invalid boundary is not silently ignored | `DateValue` | `undefined` |
 | `min` | Inclusive minimum; a supplied invalid boundary is not silently ignored | `DateValue` | `undefined` |
 | `model-value` | External date value; undefined is uncontrolled, null is explicitly empty | `(DateValue \| undefined)[] \| null` | `undefined` |
 | `picker-props` | Maple date/time wheel presentation options, excluding the root model/rules | `DateWheelOptions` | `{}` |
 | `picker-value` | Controlled calendar viewport, separate from selection; range viewports contain two dates | `Date \| string \| number \| (Date \| string \| number \| null \| undefined)[] \| null \| undefined` | `undefined` |
-| `presentation` | Maple standalone-panel presentation | `calendar \| picker \| calendarPicker` | `calendarPicker` |
 | `preview-shortcut` | Preview shortcuts on hover/focus without committing | `boolean` | `true` |
 | `readonly` | Readonly panel without candidate changes or commits | `boolean` | `false` |
 | `shortcuts` | Shortcuts with values or on-demand synchronous value factories, optional format/disabled | `DateShortcut[]` | `[]` |
@@ -446,7 +442,7 @@ When FormItem's `for` explicitly targets one input, unnamed range endpoints use 
 | `format` | Display/text-input format; a function only formats without reverse text parsing | `string \| ((date: Date) => string)` | From precision/time settings |
 | `hint` | Floating placeholder hint, suppressed by an outer Form label | `boolean` | `false` |
 | `input-editable` | Allow text input without removing panel selection | `boolean` | `true` |
-| `interactive-mode` | Maple calendar viewport mode, independent of field editing mode | `page \| scroll \| line` | `page` |
+| `interactive-mode` | Panel interaction mode for fields and standalone panels, independent of `edit-mode` | `scroll \| page \| line \| picker` | `scroll` |
 | `loading` | Manual loading feedback, independent of event return values | `boolean` | `false` |
 | `loading-mode` | Loading indicator style. Use default for the spinner or line for a progress line beneath the field. Loading does not implicitly disable editing or change readonly. Set those states separately. | `default \| line` | default |
 | `max` | Inclusive maximum; a supplied invalid boundary is not silently ignored | `DateValue` | `undefined` |
@@ -454,7 +450,6 @@ When FormItem's `for` explicitly targets one input, unnamed range endpoints use 
 | `model-value` | External date value; undefined is uncontrolled, null is explicitly empty | `(DateValue \| undefined)[] \| null` | `undefined` |
 | `open` | Controlled field editor opening | `boolean` | `undefined` |
 | `open-trigger-target` | Open by field or icon click, without restricting keyboard opening | `field \| icon` | field |
-| `panel-type` | Maple field panel presentation, independent of editMode | `calendar \| picker \| calendarPicker` | `calendar` |
 | `picker-props` | Maple date/time wheel presentation options, excluding the root model/rules | `DateWheelOptions` | `{}` |
 | `placeholder` | An empty popup reference shows one string prompt. Arrays configure each endpoint. Defaults follow Locale | `string \| string[]` | `undefined` |
 | `popup-container` | Editor container; false renders in place | `PopupContainer` | Shared container default |

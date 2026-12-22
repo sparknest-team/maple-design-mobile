@@ -40,7 +40,6 @@ export interface FieldEditorContext {
   readonly: boolean
 }
 export interface FieldPresentationAdapter {
-  referenceClass?: string
   /** Component-specific clear value when an editor has no explicit emptyValue. */
   clearFallback?: (props: Record<string, any>) => unknown
   /** Selection editors commit on a completed choice when confirmation is disabled. */
@@ -70,10 +69,12 @@ export interface FieldPresentationAdapter {
       setOpen: (open: boolean) => void
       referenceRef: any
       clear: () => Promise<void>
+      size: any
     },
   ) => VNodeChild
   defaultPresentation?: FieldPresentationMode
   intent?: 'input' | 'select'
+  placeholder?: (props: Record<string, any>, state?: any) => string | undefined
   text?: (value: any, props: Record<string, any>, state?: any) => string
   editor?: (context: FieldEditorContext) => VNodeChild
   valid?: (value: any, props: Record<string, any>) => boolean
@@ -180,6 +181,13 @@ export function formatFieldValue(value: any): string {
 /** Internal adapter: public components keep their existing props, slots, methods and inline renderer. */
 export function withFieldPresentation<T extends Component>(Base: T, adapter: FieldPresentationAdapter = {}): T {
   const base = Base as any
+  const rawBaseName = String(base.name || '')
+  const baseSlug = /^Mp[A-Z]/.test(rawBaseName)
+    ? rawBaseName
+        .slice(2)
+        .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
+        .toLowerCase()
+    : ''
   const control = { ...base, name: base.name + 'Control' }
   const events: string[] = Array.isArray(base.emits) ? base.emits : Object.keys(base.emits ?? {})
   // Declared notifications belong to the public wrapper. Vue owns their Once
@@ -243,10 +251,11 @@ export function withFieldPresentation<T extends Component>(Base: T, adapter: Fie
       const host = ref<InstanceType<typeof FieldPresentation>>()
       const localValue = shallowRef(props.defaultValue ?? props.modelValue)
       const value = computed(() => {
+        const controlledValue = props.modelValue
         const raw = instance.vnode.props ?? {}
         return Object.prototype.hasOwnProperty.call(raw, 'modelValue') ||
           Object.prototype.hasOwnProperty.call(raw, 'model-value')
-          ? props.modelValue
+          ? controlledValue
           : localValue.value
       })
       const localOpen = ref(props.defaultOpen ?? false)
@@ -710,113 +719,124 @@ export function withFieldPresentation<T extends Component>(Base: T, adapter: Fie
         }
         const textProps = source && sourceKey ? { ...props, [sourceKey]: source.options.value } : props
         const text = adapter.text ? adapter.text(value.value, textProps, adapterState) : formatFieldValue(value.value)
+        const { class: hostClass, style: hostStyle, ...controlAttrs } = attrs
+        const modeSuffix = state.readPretty.value ? 'read-pretty' : state.editMode.value
+        const hostBase = baseSlug ? `mp-${baseSlug}` : undefined
         return h(
-          FieldPresentation,
+          'div',
           {
-            ...attrs,
-            class: [attrs.class, adapter.referenceClass],
-            ...(props.textAlign
-              ? {
-                  style: [attrs.style, { '--mp-form-content-align': props.textAlign }],
-                }
-              : {}),
-            ref: host,
-            intent: adapter.intent,
-            editMode: state.editMode.value,
-            size: form.mergedSize.value,
-            openTriggerTarget: props.openTriggerTarget,
-            readPretty: state.readPretty.value,
-            empty: emptyPolicy.isEmpty(value.value),
-            emptyText: emptyPolicy.emptyText.value,
-            label:
-              props.ariaLabel ??
-              (typeof attrs['aria-label'] === 'string' ? attrs['aria-label'] : undefined) ??
-              state.label.value,
-            text,
-            placeholder: typeof props.placeholder === 'string' ? props.placeholder : undefined,
-            popupContainer: props.popupContainer,
-            open: open.value,
-            disabled: form.mergedDisabled.value,
-            readonly: form.mergedReadonly.value,
-            needConfirm: showConfirm.value,
-            clearable: props.clearable && !selectionPaused.value,
-            onClear: clearDraft,
-            loading: Boolean(props.loading || (adapter.pauseSelectionWhileLoading && source?.loading.value)),
-            pending: session.pending.value,
-            confirmDisabled: editorControlPending.value || selectionPaused.value || !validDraft(session.draft.value),
-            error: session.error.value || state.item?.message?.value,
-            onOpen: setOpen,
-            onEditorReady,
-            onCancel: cancel,
-            commit: confirm,
-            onConfirm: confirm,
-            referenceFocus: adapter.reference ? () => inner.value?.focus?.() : undefined,
+            class: [hostBase, hostBase && `${hostBase}--${modeSuffix}`, 'mp-field-presentation-host', hostClass],
+            style: props.textAlign ? [hostStyle, { '--mp-form-content-align': props.textAlign }] : hostStyle,
           },
-          {
-            reference: adapter.reference
-              ? () =>
-                  adapter.reference!({
-                    props,
-                    attrs,
-                    value: value.value,
-                    update: publish,
-                    emit: (name, ...args) => {
-                      emit(name, ...args)
-                      if (name === 'focus') {
-                        form.eventHandlers.value?.onFocus?.()
-                      } else if (name === 'blur') {
-                        form.eventHandlers.value?.onBlur?.()
-                      }
-                    },
-                    slots,
-                    disabled: form.mergedDisabled.value || session.pending.value,
-                    readonly: form.mergedReadonly.value,
-                    open: open.value,
-                    setOpen,
-                    referenceRef: inner,
-                    clear: clearReference,
-                  })
-              : undefined,
-            read: slots.read ? () => slots.read?.({ value: value.value, text }) : undefined,
-            default: () =>
-              !open.value
-                ? null
-                : (!state.nativeEditor &&
-                    adapter.editor?.({
-                      props,
-                      attrs,
-                      value: session.value.value,
-                      update: updateDraft,
-                      emit: (name, ...args) => {
-                        emit(name, ...args)
-                        if (name === 'select' && adapter.selectionConfirmation === 'select' && !needConfirm.value) {
-                          void session.commit()
-                        }
-                      },
-                      slots,
-                      disabled: form.mergedDisabled.value || session.pending.value,
-                      readonly: form.mergedReadonly.value,
-                    })) ||
-                  h(
-                    control,
-                    {
-                      ...props,
-                      ...attrs,
-                      ...editorHandlers,
-                      ref: inner,
-                      modelValue: session.value.value,
-                      editMode: 'direct',
-                      readPretty: false,
-                      beforeCommit: undefined,
-                      ...(state.nativeEditor && 'disableConfirm' in base.props ? { disableConfirm: true } : {}),
-                      open: undefined,
-                      defaultOpen: false,
-                      disabled: form.mergedDisabled.value || session.pending.value,
-                      readonly: form.mergedReadonly.value,
-                    },
-                    slots,
-                  ),
-          },
+          [
+            h(
+              FieldPresentation,
+              {
+                ...controlAttrs,
+                ref: host,
+                intent: adapter.intent,
+                editMode: state.editMode.value,
+                size: form.mergedSize.value,
+                openTriggerTarget: props.openTriggerTarget,
+                readPretty: state.readPretty.value,
+                empty: emptyPolicy.isEmpty(value.value),
+                emptyText: emptyPolicy.emptyText.value,
+                label:
+                  props.ariaLabel ??
+                  (typeof attrs['aria-label'] === 'string' ? attrs['aria-label'] : undefined) ??
+                  state.label.value,
+                text,
+                placeholder:
+                  typeof props.placeholder === 'string'
+                    ? props.placeholder
+                    : adapter.placeholder?.(textProps, adapterState),
+                popupContainer: props.popupContainer,
+                open: open.value,
+                disabled: form.mergedDisabled.value,
+                readonly: form.mergedReadonly.value,
+                needConfirm: showConfirm.value,
+                clearable: props.clearable && !selectionPaused.value,
+                onClear: clearDraft,
+                loading: Boolean(props.loading || (adapter.pauseSelectionWhileLoading && source?.loading.value)),
+                pending: session.pending.value,
+                confirmDisabled:
+                  editorControlPending.value || selectionPaused.value || !validDraft(session.draft.value),
+                error: session.error.value || state.item?.message?.value,
+                onOpen: setOpen,
+                onEditorReady,
+                onCancel: cancel,
+                commit: confirm,
+                onConfirm: confirm,
+                referenceFocus: adapter.reference ? () => inner.value?.focus?.() : undefined,
+              },
+              {
+                reference: adapter.reference
+                  ? () =>
+                      adapter.reference!({
+                        props,
+                        attrs,
+                        value: value.value,
+                        update: publish,
+                        emit: (name, ...args) => {
+                          emit(name, ...args)
+                          if (name === 'focus') {
+                            form.eventHandlers.value?.onFocus?.()
+                          } else if (name === 'blur') {
+                            form.eventHandlers.value?.onBlur?.()
+                          }
+                        },
+                        slots,
+                        disabled: form.mergedDisabled.value || session.pending.value,
+                        readonly: form.mergedReadonly.value,
+                        open: open.value,
+                        setOpen,
+                        referenceRef: inner,
+                        clear: clearReference,
+                        size: form.mergedSize.value,
+                      })
+                  : undefined,
+                read: slots.read ? () => slots.read?.({ value: value.value, text }) : undefined,
+                default: () =>
+                  !open.value
+                    ? null
+                    : (!state.nativeEditor &&
+                        adapter.editor?.({
+                          props,
+                          attrs,
+                          value: session.value.value,
+                          update: updateDraft,
+                          emit: (name, ...args) => {
+                            emit(name, ...args)
+                            if (name === 'select' && adapter.selectionConfirmation === 'select' && !needConfirm.value) {
+                              void session.commit()
+                            }
+                          },
+                          slots,
+                          disabled: form.mergedDisabled.value || session.pending.value,
+                          readonly: form.mergedReadonly.value,
+                        })) ||
+                      h(
+                        control,
+                        {
+                          ...props,
+                          ...attrs,
+                          ...editorHandlers,
+                          ref: inner,
+                          modelValue: session.value.value,
+                          editMode: 'direct',
+                          readPretty: false,
+                          beforeCommit: undefined,
+                          ...(state.nativeEditor && 'disableConfirm' in base.props ? { disableConfirm: true } : {}),
+                          open: undefined,
+                          defaultOpen: false,
+                          disabled: form.mergedDisabled.value || session.pending.value,
+                          readonly: form.mergedReadonly.value,
+                        },
+                        slots,
+                      ),
+              },
+            ),
+          ],
         )
       }
       bindings.renderField = render

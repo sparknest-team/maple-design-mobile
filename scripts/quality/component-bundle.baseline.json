@@ -1,8 +1,8 @@
 [
   {
     "name": "action-sheet",
-    "bytes": 50401,
-    "gzip": 18575
+    "bytes": 48839,
+    "gzip": 18274
   },
   {
     "name": "affix",
@@ -11,78 +11,78 @@
   },
   {
     "name": "alert",
-    "bytes": 13040,
-    "gzip": 3572
+    "bytes": 12914,
+    "gzip": 3527
   },
   {
     "name": "auto-complete",
-    "bytes": 195372,
-    "gzip": 65158
+    "bytes": 196090,
+    "gzip": 65499
   },
   {
     "name": "avatar",
-    "bytes": 56532,
-    "gzip": 20314
+    "bytes": 54959,
+    "gzip": 20129
   },
   {
     "name": "back-top",
-    "bytes": 10410,
-    "gzip": 4672
+    "bytes": 9768,
+    "gzip": 4364
   },
   {
     "name": "badge",
-    "bytes": 5049,
-    "gzip": 2066
+    "bytes": 4985,
+    "gzip": 2002
   },
   {
     "name": "breadcrumb",
-    "bytes": 85838,
-    "gzip": 29446
+    "bytes": 83570,
+    "gzip": 29247
   },
   {
     "name": "button",
-    "bytes": 23757,
-    "gzip": 8538
+    "bytes": 22023,
+    "gzip": 8093
   },
   {
     "name": "card",
-    "bytes": 55350,
-    "gzip": 19186
+    "bytes": 53926,
+    "gzip": 18926
   },
   {
     "name": "carousel",
-    "bytes": 26293,
-    "gzip": 9081
+    "bytes": 21990,
+    "gzip": 8761
   },
   {
     "name": "cascader",
-    "bytes": 261989,
-    "gzip": 84909
+    "bytes": 264027,
+    "gzip": 85786
   },
   {
     "name": "cell",
-    "bytes": 14838,
-    "gzip": 5666
+    "bytes": 14261,
+    "gzip": 5619
   },
   {
     "name": "checkbox",
-    "bytes": 96299,
-    "gzip": 32946
+    "bytes": 98663,
+    "gzip": 33689
   },
   {
     "name": "code",
-    "bytes": 2621,
-    "gzip": 1358
+    "bytes": 2614,
+    "gzip": 1352
   },
   {
     "name": "col",
-    "bytes": 3736,
-    "gzip": 1719
+    "bytes": 3729,
+    "gzip": 1714
   },
   {
     "name": "collapse",
-    "bytes": 12286,
-    "gzip": 5003
+    "bytes": 12397,
+    "gzip": 5016
   },
   {
     "name": "context",
@@ -91,143 +91,143 @@
   },
   {
     "name": "count-to",
-    "bytes": 5146,
-    "gzip": 2291
+    "bytes": 5025,
+    "gzip": 2266
   },
   {
     "name": "countdown",
-    "bytes": 3621,
-    "gzip": 1800
+    "bytes": 3614,
+    "gzip": 1795
   },
   {
     "name": "date",
-    "bytes": 308761,
-    "gzip": 97643
+    "bytes": 319411,
+    "gzip": 99747
   },
   {
     "name": "date-range",
-    "bytes": 324956,
-    "gzip": 102030
+    "bytes": 334870,
+    "gzip": 103302
   },
   {
     "name": "dialog",
-    "bytes": 61469,
-    "gzip": 20137
+    "bytes": 60791,
+    "gzip": 20095
   },
   {
     "name": "divider",
-    "bytes": 4553,
-    "gzip": 1990
+    "bytes": 4546,
+    "gzip": 1986
   },
   {
     "name": "drag",
     "bytes": 13187,
-    "gzip": 5543
+    "gzip": 5520
   },
   {
     "name": "ellipsis",
-    "bytes": 47918,
-    "gzip": 17336
+    "bytes": 46276,
+    "gzip": 17196
   },
   {
     "name": "empty",
-    "bytes": 6177,
-    "gzip": 2756
+    "bytes": 5696,
+    "gzip": 2555
   },
   {
     "name": "fab",
-    "bytes": 44608,
-    "gzip": 16068
+    "bytes": 42614,
+    "gzip": 15445
   },
   {
     "name": "field-decorator",
-    "bytes": 17006,
-    "gzip": 6706
+    "bytes": 16379,
+    "gzip": 6455
   },
   {
     "name": "floating-panel",
-    "bytes": 14391,
-    "gzip": 5937
+    "bytes": 14851,
+    "gzip": 6082
   },
   {
     "name": "form",
-    "bytes": 91947,
-    "gzip": 33022
+    "bytes": 90461,
+    "gzip": 33013
   },
   {
     "name": "form-details",
-    "bytes": 3166,
-    "gzip": 1468
+    "bytes": 3159,
+    "gzip": 1464
   },
   {
     "name": "grid",
-    "bytes": 6252,
-    "gzip": 2778
+    "bytes": 6238,
+    "gzip": 2767
   },
   {
     "name": "highlighter-provider",
-    "bytes": 1893,
-    "gzip": 991
+    "bytes": 1854,
+    "gzip": 980
   },
   {
     "name": "hover",
-    "bytes": 3325,
-    "gzip": 1517
+    "bytes": 3309,
+    "gzip": 1498
   },
   {
     "name": "icon",
-    "bytes": 3783,
-    "gzip": 1914
+    "bytes": 3772,
+    "gzip": 1904
   },
   {
     "name": "image",
-    "bytes": 62320,
-    "gzip": 21481
+    "bytes": 62149,
+    "gzip": 21613
   },
   {
     "name": "index-bar",
     "bytes": 17500,
-    "gzip": 6968
+    "gzip": 6967
   },
   {
     "name": "infinite-scroll",
-    "bytes": 12086,
-    "gzip": 4699
+    "bytes": 11751,
+    "gzip": 4591
   },
   {
     "name": "input",
-    "bytes": 99715,
-    "gzip": 31982
+    "bytes": 101902,
+    "gzip": 32628
   },
   {
     "name": "input-number",
-    "bytes": 149941,
-    "gzip": 50784
+    "bytes": 152304,
+    "gzip": 51584
   },
   {
     "name": "input-tag",
-    "bytes": 182396,
-    "gzip": 59919
+    "bytes": 183844,
+    "gzip": 60518
   },
   {
     "name": "lazy",
-    "bytes": 4315,
-    "gzip": 1986
+    "bytes": 4274,
+    "gzip": 1969
   },
   {
     "name": "link",
-    "bytes": 6114,
-    "gzip": 2251
+    "bytes": 6107,
+    "gzip": 2244
   },
   {
     "name": "list",
-    "bytes": 39891,
-    "gzip": 14582
+    "bytes": 39677,
+    "gzip": 14542
   },
   {
     "name": "loading",
-    "bytes": 8235,
-    "gzip": 3374
+    "bytes": 7902,
+    "gzip": 3259
   },
   {
     "name": "loading-bar",
@@ -236,213 +236,213 @@
   },
   {
     "name": "locale",
-    "bytes": 36094,
-    "gzip": 7485
+    "bytes": 36952,
+    "gzip": 7647
   },
   {
     "name": "locale-provider",
-    "bytes": 10251,
-    "gzip": 4032
+    "bytes": 10157,
+    "gzip": 3910
   },
   {
     "name": "mention",
-    "bytes": 203352,
-    "gzip": 67298
+    "bytes": 204434,
+    "gzip": 67653
   },
   {
     "name": "menu",
-    "bytes": 74290,
-    "gzip": 25933
+    "bytes": 72075,
+    "gzip": 25702
   },
   {
     "name": "message",
-    "bytes": 24209,
-    "gzip": 7500
+    "bytes": 24193,
+    "gzip": 7492
   },
   {
     "name": "nav-menu",
-    "bytes": 30809,
-    "gzip": 11817
+    "bytes": 31522,
+    "gzip": 12031
   },
   {
     "name": "notice-bar",
-    "bytes": 11117,
-    "gzip": 4763
+    "bytes": 11074,
+    "gzip": 4759
   },
   {
     "name": "number-keyboard",
-    "bytes": 50774,
-    "gzip": 18575
+    "bytes": 50410,
+    "gzip": 18723
   },
   {
     "name": "overlay",
-    "bytes": 14147,
-    "gzip": 5919
+    "bytes": 14856,
+    "gzip": 6130
   },
   {
     "name": "page-header",
-    "bytes": 5902,
-    "gzip": 2502
+    "bytes": 5669,
+    "gzip": 2419
   },
   {
     "name": "pagination",
-    "bytes": 241109,
-    "gzip": 76362
+    "bytes": 242788,
+    "gzip": 76989
   },
   {
     "name": "paper",
-    "bytes": 10217,
-    "gzip": 3986
+    "bytes": 9659,
+    "gzip": 3954
   },
   {
     "name": "people-select",
-    "bytes": 239534,
-    "gzip": 77280
+    "bytes": 241816,
+    "gzip": 78243
   },
   {
     "name": "picker",
-    "bytes": 68468,
-    "gzip": 24556
+    "bytes": 67409,
+    "gzip": 24441
   },
   {
     "name": "popover",
-    "bytes": 45945,
-    "gzip": 16661
+    "bytes": 44398,
+    "gzip": 16503
   },
   {
     "name": "popup",
-    "bytes": 30147,
-    "gzip": 11687
+    "bytes": 30821,
+    "gzip": 11900
   },
   {
     "name": "progress",
-    "bytes": 10129,
-    "gzip": 4102
+    "bytes": 10113,
+    "gzip": 4094
   },
   {
     "name": "progress-group",
-    "bytes": 10345,
-    "gzip": 3829
+    "bytes": 10329,
+    "gzip": 3821
   },
   {
     "name": "pull-refresh",
-    "bytes": 18372,
-    "gzip": 6622
+    "bytes": 18186,
+    "gzip": 6586
   },
   {
     "name": "radio",
-    "bytes": 94751,
-    "gzip": 32752
+    "bytes": 97124,
+    "gzip": 33465
   },
   {
     "name": "rate",
-    "bytes": 98507,
-    "gzip": 32219
+    "bytes": 100870,
+    "gzip": 33008
   },
   {
     "name": "result",
-    "bytes": 79251,
-    "gzip": 30165
+    "bytes": 79244,
+    "gzip": 30159
   },
   {
     "name": "ripple",
-    "bytes": 7960,
-    "gzip": 3013
+    "bytes": 7406,
+    "gzip": 2989
   },
   {
     "name": "row",
-    "bytes": 3844,
-    "gzip": 1840
+    "bytes": 3837,
+    "gzip": 1837
   },
   {
     "name": "safe-area",
-    "bytes": 2578,
-    "gzip": 1357
+    "bytes": 2569,
+    "gzip": 1352
   },
   {
     "name": "search",
-    "bytes": 261814,
-    "gzip": 83736
+    "bytes": 263198,
+    "gzip": 84369
   },
   {
     "name": "section",
-    "bytes": 4655,
-    "gzip": 2019
+    "bytes": 4054,
+    "gzip": 1861
   },
   {
     "name": "select",
-    "bytes": 218768,
-    "gzip": 70873
+    "bytes": 220511,
+    "gzip": 71541
   },
   {
     "name": "signature",
-    "bytes": 7813,
-    "gzip": 3427
+    "bytes": 7715,
+    "gzip": 3369
   },
   {
     "name": "skeleton",
-    "bytes": 5180,
-    "gzip": 1967
+    "bytes": 5173,
+    "gzip": 1959
   },
   {
     "name": "slider",
-    "bytes": 163983,
-    "gzip": 55299
+    "bytes": 166259,
+    "gzip": 56042
   },
   {
     "name": "space",
-    "bytes": 4166,
-    "gzip": 1947
+    "bytes": 4159,
+    "gzip": 1945
   },
   {
     "name": "split-button",
-    "bytes": 93125,
-    "gzip": 31779
+    "bytes": 89547,
+    "gzip": 31151
   },
   {
     "name": "statistic",
-    "bytes": 14430,
+    "bytes": 14407,
     "gzip": 5995
   },
   {
     "name": "steps",
-    "bytes": 13519,
-    "gzip": 5120
+    "bytes": 11932,
+    "gzip": 4377
   },
   {
     "name": "swipe-cell",
-    "bytes": 15337,
-    "gzip": 5952
+    "bytes": 14838,
+    "gzip": 5794
   },
   {
     "name": "switch",
-    "bytes": 84939,
-    "gzip": 29046
+    "bytes": 87304,
+    "gzip": 29845
   },
   {
     "name": "tab-bar",
-    "bytes": 38789,
-    "gzip": 13702
+    "bytes": 36946,
+    "gzip": 13187
   },
   {
     "name": "table",
-    "bytes": 357425,
-    "gzip": 113294
+    "bytes": 353284,
+    "gzip": 111274
   },
   {
     "name": "tabs",
-    "bytes": 22036,
-    "gzip": 8314
+    "bytes": 21697,
+    "gzip": 8365
   },
   {
     "name": "tag",
-    "bytes": 9987,
-    "gzip": 3793
+    "bytes": 9957,
+    "gzip": 3734
   },
   {
     "name": "textarea",
-    "bytes": 107044,
-    "gzip": 35373
+    "bytes": 109375,
+    "gzip": 36176
   },
   {
     "name": "theme-provider",
@@ -451,42 +451,42 @@
   },
   {
     "name": "time",
-    "bytes": 200354,
-    "gzip": 68031
+    "bytes": 204568,
+    "gzip": 69023
   },
   {
     "name": "time-range",
-    "bytes": 205493,
-    "gzip": 69209
+    "bytes": 211137,
+    "gzip": 70912
   },
   {
     "name": "timeline",
-    "bytes": 10653,
-    "gzip": 4081
+    "bytes": 10314,
+    "gzip": 3981
   },
   {
     "name": "tooltip",
-    "bytes": 45921,
-    "gzip": 16648
+    "bytes": 44280,
+    "gzip": 16505
   },
   {
     "name": "trigger",
-    "bytes": 41595,
-    "gzip": 15137
+    "bytes": 39977,
+    "gzip": 15052
   },
   {
     "name": "upload",
-    "bytes": 152143,
-    "gzip": 50296
+    "bytes": 154547,
+    "gzip": 51078
   },
   {
     "name": "verification-code",
-    "bytes": 118726,
-    "gzip": 38796
+    "bytes": 115694,
+    "gzip": 38133
   },
   {
     "name": "watermark",
-    "bytes": 7459,
-    "gzip": 3344
+    "bytes": 7446,
+    "gzip": 3337
   }
 ]

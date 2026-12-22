@@ -1,5 +1,5 @@
 <template>
-  <TabItem :name="name" :lazy-load="lazyLoad" :destroy-on-hide="destroyOnHide"><slot /></TabItem>
+  <TabItem :name="name" :lazy-load="lazyLoad" :destroy-on-hide="destroyOnHide" :flush="flush"><slot /></TabItem>
 </template>
 
 <script setup lang="ts">

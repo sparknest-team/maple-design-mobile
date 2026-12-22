@@ -1,5 +1,5 @@
 <template>
-  <div v-if="showNow || showQuick || showConfirm || $slots.default" :class="n()">
+  <div v-if="showNow || showConfirm || $slots.default" :class="n()">
     <slot
       v-bind="{
         confirm: () => emit('confirm'),
@@ -8,7 +8,6 @@
         nowDisabled,
       }"
     >
-      <DateQuickButton v-if="showQuick" :open="quickOpen" :disabled="quickDisabled" @click="emit('toggle-quick')" />
       <Button v-if="showNow" variant="text" :disabled="nowDisabled" @click="emit('select-now')">{{ nowText }}</Button>
       <Button v-if="showConfirm" status="primary" :disabled="!canConfirm" @click="emit('confirm')">{{
         confirmText
@@ -17,7 +16,6 @@
   </div>
 </template>
 <script setup lang="ts">
-import DateQuickButton from './DateQuickButton.vue'
 import Button from '../button/base'
 import { createNamespace } from '../utils/components'
 import { usePanelActionsLocale } from './presentation/use-panel-actions-locale'
@@ -29,10 +27,7 @@ defineProps<{
   showConfirm: boolean
   nowDisabled: boolean
   canConfirm: boolean
-  showQuick?: boolean
-  quickOpen?: boolean
-  quickDisabled?: boolean
 }>()
-const emit = defineEmits<{ 'select-now': []; confirm: []; 'toggle-quick': [] }>()
+const emit = defineEmits<{ 'select-now': []; confirm: [] }>()
 const { nowText, confirmText } = usePanelActionsLocale()
 </script>

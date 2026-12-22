@@ -23,11 +23,17 @@ function submitted(data) {
       同一个 FormItem 切换 A/B：编辑后重置，各自回到第一次绑定时的初值。The same item retains a separate initial value
       for each field.
     </p>
-    <mp-space wrap>
-      <mp-button :disabled="field === 'a'" @click="field = 'a'">绑定 A / Bind A</mp-button>
-      <mp-button :disabled="field === 'b'" @click="field = 'b'">绑定 B / Bind B</mp-button>
-      <mp-button :disabled="!field" @click="field = ''">取消绑定 / Unbind</mp-button>
-    </mp-space>
+    <mp-radio-group
+      v-model="field"
+      variant="enclosed"
+      size="sm"
+      aria-label="绑定字段 / Bound field"
+      :options="[
+        { label: '绑定 A / Bind A', value: 'a' },
+        { label: '绑定 B / Bind B', value: 'b' },
+        { label: '取消绑定 / Unbind', value: '' },
+      ]"
+    />
     <mp-form ref="form" :model="model" edit-mode="direct" @submit="submitted">
       <mp-form-item
         :field="field"

@@ -10,6 +10,7 @@
       <span role="heading" aria-level="2">{{
         title || (intent === 'input' ? texts.input.value : texts.select.value)
       }}</span>
+      <div v-if="headerActions" :class="n('toolbar-center')"><component :is="headerActions" /></div>
       <button
         type="button"
         :class="n('close')"
@@ -69,7 +70,12 @@ import { injectLocaleProvider } from '../../locale-provider/provide'
 import { createNamespace } from '../../utils/components'
 import { fieldEditorBoundary, fieldEditorPanel } from './context'
 import { fieldGlobalText as t } from './default-texts'
-import { editorAuxiliaryActions, editorAuxiliaryFeedback, editorSelectionActions } from './editor-actions'
+import {
+  editorAuxiliaryActions,
+  editorAuxiliaryFeedback,
+  editorHeaderActions,
+  editorSelectionActions,
+} from './editor-actions'
 import { isolateEditorForm } from './form-bridge'
 import { useFieldTexts } from './texts'
 
@@ -125,6 +131,8 @@ function handleKeydown(event: KeyboardEvent) {
 }
 defineOptions({ name: createNamespace('field-editor-panel').name })
 const { n } = createNamespace('field-presentation')
+const headerActions = shallowRef<() => import('vue').VNodeChild>()
+provide(editorHeaderActions, headerActions)
 const auxiliaryActions = shallowRef<() => import('vue').VNodeChild>()
 provide(editorAuxiliaryActions, auxiliaryActions)
 const auxiliaryFeedback = shallowRef<string>()

@@ -1,44 +1,8 @@
 <template>
-  <DateRangeQuickPanel v-if="quick?.open.value && !rendersRangeContent" />
-  <PeriodPicker
-    v-else-if="period"
-    :options="options"
-    :period="period"
-    :value="value"
-    :picker-value="pickerValue"
-    :range="range"
-    @select="(value, part) => emit('select', value, part)"
-    @navigate="emit('navigate', $event)"
-  />
-  <CalendarViewport
-    v-else-if="
-      !('presentation' in options && options.presentation === 'picker') &&
-      options.interactiveMode &&
-      options.interactiveMode !== 'page' &&
-      !options.showTime &&
-      (options.type ?? 'date') === 'date' &&
-      !range &&
-      !options.range
-    "
-    v-bind="bindings"
-    :mode="options.interactiveMode"
-    :locale="dateLocaleName(options)"
-    :use-virtual-scroll="options.useVirtualScroll"
-    :model-value="calendarValue"
-    :picker-value="bindings.pickerValue"
-    :range="range || options.range"
-    :multiple="options.multiple"
-    :day-start-of-week="options.dayStartOfWeek"
-    :show-current="options.showCurrent"
-    :today="parseDateValue(new Date(), options)?.format('YYYY-MM-DD')"
-    @select="select"
-    @navigate="navigate"
-  />
   <component
     :is="rangeRenderer"
-    v-else-if="rendersRangeContent"
+    v-if="rendersRangeContent"
     v-bind="{ ...$attrs, ...bindings }"
-    :order-error="inlineOrderError"
     :model-value="rangeValue"
     @update:model-value="select"
     @update:picker-value="navigate"
@@ -54,13 +18,9 @@
   >
     <template v-for="(_, name) in $slots" #[name]="scope"><slot :name="name" v-bind="scope || {}" /></template>
   </CalendarContent>
-  <p v-if="orderError && !inlineOrderError && !feedbackHosted" class="mp-date-panel__order-error" role="alert">
-    {{ orderError }}
-  </p>
 </template>
 <script setup lang="ts">
 import { computed, shallowRef, useSlots, watch } from 'vue'
-import { useEditorFeedback } from '../../_components/field-presentation/editor-actions'
 import type { DatePickerField, TimePickerField } from '../../_components/picker-field/fields'
 import {
   provideRangeDisabledParts,
@@ -68,7 +28,8 @@ import {
 } from '../../_components/picker-field/mobile-range-field-context'
 import { props as rangeProps } from '../../date-range/presentation-props'
 import { createNamespace } from '../../utils/components'
-import { calendarValueFormat, fromCalendarValue, toCalendarValue } from '../calendar-value'
+import { fromCalendarValue, toCalendarValue } from '../calendar-value'
+import type { DateFormatMode } from '../date-format'
 import { dateLocaleName } from '../date-locale'
 import { isCalendarDateDisabled } from '../date-rules'
 import { dateTimeDisabledPredicates } from '../date-time-rules'
@@ -77,25 +38,12 @@ import type { DatePanelContentProps } from '../panel-state'
 import { datePresentationOptions } from '../presentation-options'
 import { props as calendarProps } from '../presentation-props'
 import { useRangeRenderer } from '../range-renderer'
-import DateRangeQuickPanel from '../DateRangeQuickPanel.vue'
-import { useRangeQuickPanel } from '../range-quick-selection'
-import PeriodPicker from './PeriodPicker.vue'
 import CalendarContent from './CalendarContent.vue'
-import CalendarViewport from './CalendarViewport.vue'
 
 defineOptions({ name: createNamespace('date-panel-content').name, inheritAttrs: false })
-const props = defineProps<DatePanelContentProps & { orderError?: string }>()
-const quick = useRangeQuickPanel()
+const props = defineProps<DatePanelContentProps>()
 const rangeRenderer = useRangeRenderer()
-const period = computed(() =>
-  props.options.type === 'week' || props.options.type === 'quarter' ? props.options.type : undefined,
-)
-const rendersRangeContent = computed(() => !period.value && props.range && !props.options.range && rangeRenderer)
-const feedbackHosted = useEditorFeedback(() => props.orderError)
-const inlineOrderError = computed(() =>
-  !feedbackHosted && rendersRangeContent.value && props.options.showTime ? props.orderError : undefined,
-)
-const { n } = createNamespace('date-picker')
+const rendersRangeContent = computed(() => Boolean(props.range && !props.options.range && rangeRenderer))
 const slots = useSlots()
 const forwardedSlots = computed(() => Object.keys(slots).filter((name) => name !== 'actions'))
 const emit = defineEmits(['select', 'confirm', 'navigate'])
@@ -139,14 +87,16 @@ const timeRules = computed(() =>
 )
 const bindings = computed(() => {
   const { modelValue: _model, defaultValue: _default, ...options } = props.options
-  const value = toCalendarValue(props.value, valueOptions.value)
   const side = props.range && activeIndex.value === 1 ? 'end' : 'start'
+  const targetType: DateFormatMode = options.type ?? 'date'
+  const expectedPrecision =
+    targetType === 'year' ? 'year' : targetType === 'month' || targetType === 'quarter' ? 'month' : 'date'
   const disabledDate = (text: string, endpoint: 'start' | 'end') => {
     if (options.readonly || (Array.isArray(options.disabled) ? options.disabled.every(Boolean) : options.disabled)) {
       return true
     }
     const precision = text.length === 4 ? 'year' : text.length === 7 ? 'month' : 'date'
-    if (precision !== (options.type ?? 'date')) {
+    if (precision !== expectedPrecision) {
       return false
     }
     const format =
@@ -177,8 +127,8 @@ const bindings = computed(() => {
     dateFields: (options as typeof options & { dateFields?: readonly DatePickerField[] }).dateFields,
     timeFields: (options as typeof options & { timeFields?: readonly TimePickerField[] }).timeFields,
     calendarLocale: dateLocaleName(options),
-    currentDate: parseDateValue(new Date(), options)?.format('YYYY-MM-D'),
-    type: (options.type === 'year' || options.type === 'month' ? options.type : 'date') as 'year' | 'month' | 'date',
+    currentDate: parseDateValue(new Date(), options)?.format('YYYY-MM-DD'),
+    type: targetType,
     readonly:
       options.readonly ||
       (Array.isArray(options.disabled)

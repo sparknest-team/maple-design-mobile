@@ -2,6 +2,8 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import DateRange from '../../../date-range'
 import DateRangePicker from '../../../date-range/DateRangePicker.vue'
+import DatePanelContent from '../../../date/presentation/DatePanelContent.vue'
+import Message from '../../../message'
 import TimeRange from '../../../time-range'
 import TimeRangePicker from '../../../time-range/TimeRangePicker.vue'
 
@@ -31,8 +33,21 @@ beforeEach(() => {
 })
 afterEach(() => {
   wrappers.splice(0).forEach((wrapper) => wrapper.unmount())
+  Message.clear()
   vi.useRealTimers()
 })
+
+function findOrderAlert(wrapper: ReturnType<typeof mount>, timeOnly: boolean): HTMLElement | null {
+  if (timeOnly) {
+    const found = wrapper.find('[role="alert"]')
+    return found.exists() ? (found.element as HTMLElement) : null
+  }
+  const alerts = [
+    ...document.body.querySelectorAll<HTMLElement>('.mp-message [role="alert"], .mp-message-list [role="alert"]'),
+    ...wrapper.element.querySelectorAll<HTMLElement>('.mp-message [role="alert"], .mp-message-list [role="alert"]'),
+  ].filter((el) => !el.closest('[class*="-leave-active"]'))
+  return alerts.at(-1) ?? null
+}
 
 function initialValue(config: RangeCase, scenario: Scenario) {
   if (config.timeOnly) {
@@ -49,12 +64,18 @@ function initialValue(config: RangeCase, scenario: Scenario) {
         }[scenario]
       : values
   }
-  const dates = {
+  if (config.showTime) {
+    return {
+      reversed: ['2026-10-23 22:00:00', '2026-10-23 06:00:00'],
+      'start-now': ['2026-10-23 09:30:00', '2026-10-23 09:30:00'],
+      'end-now': ['2026-10-23 18:30:00', '2026-10-23 18:30:00'],
+    }[scenario]
+  }
+  return {
     reversed: ['2026-10-25', '2026-10-21'],
     'start-now': ['2026-10-22', '2026-10-22'],
     'end-now': ['2026-10-24', '2026-10-24'],
   }[scenario]
-  return dates.map((date) => date + (config.showTime ? ' 09:30:00' : ''))
 }
 
 async function setup(config: RangeCase, entry: Entry, scenario: Scenario, showNextDay = false) {
@@ -73,11 +94,12 @@ async function setup(config: RangeCase, entry: Entry, scenario: Scenario, showNe
       disableConfirm: false,
       ...(config.timeOnly
         ? { format: config.format, showNextDay }
-        : { showTime: config.showTime, rangeGrouping: 'endpoint' }),
+        : { showTime: config.showTime, rangeGrouping: 'endpoint', showNowButton: true }),
       ...(entry === 'popup' ? { editMode: 'popup', popupContainer: false } : {}),
     },
   })
   wrappers.push(wrapper)
+  await flushPromises()
   const open = async () => {
     await wrapper.get('[aria-haspopup="dialog"]').trigger('click')
     await flushPromises()
@@ -92,11 +114,17 @@ async function setup(config: RangeCase, entry: Entry, scenario: Scenario, showNe
       const wheels = wrapper.findAll('[role="listbox"]')
       await wheels[endpoint === 0 ? 0 : wheels.length / 2].get('[aria-selected="true"]').trigger('pointerdown')
     } else {
-      await wrapper.findAll('.mp-date-range-picker__summary')[endpoint].trigger('click')
+      await wrapper.findAll('.mp-date-panel__endpoint-tab')[endpoint].trigger('click')
     }
   }
   const selectNow = async (endpoint: number) => {
     await activate(endpoint)
+    if (!config.timeOnly && !config.showTime) {
+      expect(wrapper.findAll('button').filter((button) => button.text() === '此刻')).toHaveLength(0)
+      await wrapper.get(`button[aria-label="${config.current}"]`).trigger('click')
+      await flushPromises()
+      return
+    }
     expect(action('此刻').attributes('disabled')).toBeUndefined()
     await action('此刻').trigger('click')
     await flushPromises()
@@ -132,10 +160,10 @@ describe('mobile range validation through real standalone and popup surfaces', (
           const test = await setup(config, entry, scenario)
           const { wrapper, initial, action, selectNow, expectPending, confirm } = test
           if (scenario === 'reversed') {
-            expect(wrapper.get('[role="alert"]').text()).toContain('不能早于')
+            expect(findOrderAlert(wrapper, config.timeOnly)?.textContent).toContain('不能早于')
             expect(action('确认').attributes('disabled')).toBeDefined()
           } else {
-            expect(wrapper.find('[role="alert"]').exists()).toBe(false)
+            expect(findOrderAlert(wrapper, config.timeOnly)).toBeNull()
             expect(action('确认').attributes('disabled')).toBeUndefined()
           }
           const endpoint = scenario === 'end-now' ? 1 : 0
@@ -144,13 +172,18 @@ describe('mobile range validation through real standalone and popup surfaces', (
           expected[endpoint] = config.current
           expect(wrapper.emitted('select')?.at(-1)?.[0]).toEqual(expected)
           expectPending()
-          const alert = wrapper.get('[role="alert"]')
-          expect(alert.text()).toContain(
+          const alert = findOrderAlert(wrapper, config.timeOnly)
+          expect(alert).not.toBeNull()
+          expect(alert!.textContent).toContain(
             config.name === 'date' ? '结束日期不能早于开始日期' : '结束时间不能早于开始时间',
           )
           if (entry === 'popup') {
-            expect(alert.classes()).toContain('mp-field-presentation__error')
-            expect(alert.element.closest('.mp-field-presentation__body')).toBeNull()
+            if (config.timeOnly) {
+              expect(alert!.classList.contains('mp-field-presentation__error')).toBe(true)
+              expect(alert!.closest('.mp-field-presentation__body')).toBeNull()
+            } else {
+              expect(wrapper.find('.mp-field-presentation__error').exists()).toBe(false)
+            }
             expect(wrapper.get('.mp-field-presentation__footer').element.contains(action('确认').element)).toBe(true)
           }
           expect(action('确认').attributes('disabled')).toBeDefined()
@@ -158,7 +191,7 @@ describe('mobile range validation through real standalone and popup surfaces', (
           expectPending()
           await selectNow(0)
           await selectNow(1)
-          expect(wrapper.find('[role="alert"]').exists()).toBe(false)
+          expect(findOrderAlert(wrapper, config.timeOnly)).toBeNull()
           expect(wrapper.find('.mp-time-range-picker__next-day').exists()).toBe(false)
           await confirm([config.current, config.current])
         })
@@ -186,17 +219,17 @@ describe('mobile range validation through real standalone and popup surfaces', (
           const selectedValues = () =>
             config.timeOnly
               ? wrapper.findAll('[aria-selected="true"]').map((option) => option.text())
-              : wrapper.findAll('.mp-date-range-picker__summary').map((summary) => summary.text())
+              : (wrapper.getComponent(DatePanelContent).props('value') as string[])
           const committedDisplay = selectedValues()
           await selectNow(0)
-          expect(wrapper.find('[role="alert"]').exists()).toBe(true)
+          expect(findOrderAlert(wrapper, config.timeOnly)).not.toBeNull()
           expectPending()
           await wrapper.get('.mp-field-presentation__close').trigger('click')
           await flushPromises()
           expect(wrapper.emitted('update:modelValue')).toBeUndefined()
           expect(wrapper.emitted('change')).toBeUndefined()
           await open()
-          expect(wrapper.find('[role="alert"]').exists()).toBe(false)
+          expect(findOrderAlert(wrapper, config.timeOnly)).toBeNull()
           expect(selectedValues()).toEqual(committedDisplay)
           expect(action('确认').attributes('disabled')).toBeUndefined()
           await action('确认').trigger('click')

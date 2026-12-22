@@ -2,12 +2,14 @@ import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { afterEach, expect, test } from 'vitest'
 import Input from '..'
 import Button from '../../button'
+import Checkbox from '../../checkbox'
 import Form from '../../form'
 import ReadingDemo from '../../form/example/demos/empty-text.vue'
 import ValidationDemo from '../../form/example/demos/empty-values-validation.vue'
 import FormItem from '../../form/FormItem.vue'
 import InputNumber from '../../input-number'
 import NumberDemo from '../../input-number/example/demos/empty-value.vue'
+import { RadioGroup } from '../../radio'
 import Select from '../../select'
 import SelectDemo from '../../select/example/demos/empty-value.vue'
 import Space from '../../space'
@@ -24,6 +26,8 @@ function own(component: any) {
         MpForm: Form,
         MpFormItem: FormItem,
         MpButton: Button,
+        MpCheckbox: Checkbox,
+        MpRadioGroup: RadioGroup,
         MpSpace: Space,
       },
     },
@@ -95,17 +99,21 @@ test('form example validates the API sentinel without coercing the model', async
 
 test('reading example shows inheritance and keeps the model during mode changes', async () => {
   const owner = own(ReadingDemo)
+  const form = owner.getComponent(Form)
   const original = owner.get('output').text()
-  expect(owner.findAll('input')).toHaveLength(0)
+  expect(form.findAll('input')).toHaveLength(0)
   expect(owner.text()).toContain('匿名')
   expect(owner.text()).toContain('未分配')
-  await owner.findAllComponents(Button)[1].trigger('click')
+  owner.getComponent(RadioGroup).vm.$emit('update:modelValue', '暂无')
+  await flushPromises()
   expect(owner.text()).toContain('暂无')
   expect(owner.get('output').text()).toBe(original)
-  await owner.findAllComponents(Button)[0].trigger('click')
-  expect(owner.findAll('input')).toHaveLength(4)
+  await owner.getComponent(Checkbox).get('input').setValue(false)
+  await flushPromises()
+  expect(form.findAll('input')).toHaveLength(4)
   expect(owner.get('output').text()).toBe(original)
-  await owner.findAllComponents(Button)[0].trigger('click')
-  expect(owner.findAll('input')).toHaveLength(0)
+  await owner.getComponent(Checkbox).get('input').setValue(true)
+  await flushPromises()
+  expect(form.findAll('input')).toHaveLength(0)
   expect(owner.get('output').text()).toBe(original)
 })
