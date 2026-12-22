@@ -32,11 +32,12 @@ it('lets Select text-align override inherited alignment in inline and readPretty
     state.readPretty = true
     await nextTick()
     const read = () => wrapper.get('[class*="field-presentation__read"]').element as HTMLElement
-    expect(read().style.getPropertyValue('--mp-form-content-align')).toBe('center')
+    const host = () => wrapper.get('[class*="field-presentation-host"]').element as HTMLElement
+    expect(host().style.getPropertyValue('--mp-form-content-align')).toBe('center')
     expect(read().textContent).toBe('Design')
     state.textAlign = undefined
     await nextTick()
-    expect(read().style.getPropertyValue('--mp-form-content-align')).toBe('')
+    expect(host().style.getPropertyValue('--mp-form-content-align')).toBe('')
   } finally {
     wrapper.unmount()
   }

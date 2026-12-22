@@ -20,7 +20,7 @@ describe('Maple range field activation', () => {
     })
     try {
       // 两种范围字段都改用 dialog 触发器（字段本身已不再渲染 combobox 输入框）。
-      await wrapper.get('button[aria-haspopup="dialog"]').trigger('click')
+      await wrapper.get('[role="button"][aria-haspopup="dialog"], button[aria-haspopup="dialog"]').trigger('click')
       await flushPromises()
       expect(wrapper.get('[role="dialog"]').isVisible()).toBe(true)
       if (name === 'date-range') {

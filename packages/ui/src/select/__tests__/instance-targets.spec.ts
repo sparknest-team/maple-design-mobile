@@ -38,7 +38,9 @@ test('closed Select focus targets its reference without opening a panel', async 
   const presentation = owner.getComponent(FieldPresentation)
   expect(presentation.props('open')).toBe(false)
   const reference = presentation.getComponent(FieldReference).element
-  expect(document.activeElement).toBe(reference.matches('button') ? reference : reference.querySelector('button'))
+  expect(document.activeElement).toBe(
+    reference.matches('[role="button"], button') ? reference : reference.querySelector('[role="button"], button'),
+  )
 })
 test('open Select blur uses the active editor instead of an absent outer field', async () => {
   const owner = render(Select, { editMode: deferred, open: true })
@@ -116,7 +118,9 @@ for (const [name, component] of [
         instance.focus()
       } else {
         const reference = owner.getComponent(FieldReference)
-        await (reference.element.matches('button') ? reference : reference.get('button')).trigger('click')
+        await (
+          reference.element.matches('[role="button"], button') ? reference : reference.get('[role="button"], button')
+        ).trigger('click')
       }
       await flushPromises()
     }
