@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { checkCommitMessage, checkStagedChanges } from './sensitive-guard.mjs'
 
 /**
  * 依赖是否已安装。路径基于当前工作目录（git 总在仓库根执行钩子），
@@ -48,13 +49,16 @@ export function run(mode, messageFile) {
         throw new Error(`Invalid staged JSON: ${file}`, { cause: error })
       }
     }
+    checkStagedChanges()
     console.log(
       formatting
-        ? 'Staged files formatted; whitespace, conflict markers, and JSON: OK. Full quality runs in PR CI.'
-        : 'Dependencies not installed; skipped staged formatting. Whitespace, conflict markers, and JSON: OK.',
+        ? 'Staged files formatted; whitespace, conflict markers, JSON, and sensitive guard: OK. Full quality runs in PR CI.'
+        : 'Dependencies not installed; skipped staged formatting. Whitespace, conflict markers, JSON, and sensitive guard: OK.',
     )
   } else if (mode === 'commit-msg') {
-    checkMessage(readFileSync(messageFile, 'utf8'))
+    const message = readFileSync(messageFile, 'utf8')
+    checkMessage(message)
+    checkCommitMessage(message)
   } else {
     throw new Error(`Unknown hook mode: ${mode}`)
   }
