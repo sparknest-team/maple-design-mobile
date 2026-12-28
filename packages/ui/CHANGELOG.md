@@ -1,5 +1,18 @@
 # @maple-design/ui-vue
 
+## 1.14.0
+
+### Minor Changes
+
+- [#144](https://github.com/sparknest-team/maple-design-mobile/pull/144) [`ebbfaf1`](https://github.com/sparknest-team/maple-design-mobile/commit/ebbfaf122685173f5fdd4f6bf2a1461737b7f5a0) Thanks [@sparknest-team](https://github.com/sparknest-team)! - feat(ui,cli): standardize package and CLI library generator on `"type": "module"` ESM-first dual format (`es/**/*.js` + `lib/**/*.cjs` + paired `.d.ts`/`.d.cts`) and expand bundler on-demand & platform compatibility docs (Vite, Rsbuild, Rspack, Webpack 5 / Vue CLI 5, Rollup, and clean Webpack 4 / Vue CLI 4 integration)
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @maple-design/icons-vue@1.14.0
+  - @maple-design/shared-vue@1.14.0
+  - @maple-design/use-vue@1.14.0
+
 ## 1.13.0
 
 ### Minor Changes
