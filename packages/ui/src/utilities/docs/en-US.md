@@ -5,7 +5,7 @@ No unprefixed aliases and no backward-compat shims.
 
 |  | Maple | Cedar |
 | --- | --- | --- |
-| Class | `mp-content-primary`, `mp-mt-16` | `c-text-1`, `c-mt-16` |
+| Class | `mp-content-primary`, `mp-mt-16` | `c-content-primary`, `c-mt-16` |
 | Ship | standalone Utilities + Uno/TW preset | fixed Utilities + Uno/TW preset |
 | Token | `--mp-*` | `--c-*` |
 
@@ -27,7 +27,6 @@ Theme CSS variables must be loaded.
 | [Elevation](/en-US/guide/style/) | `mp-elevation--0` … `--24` |
 | [Typography](/en-US/guide/style/typography/) | Full pack on Cedar; Maple uses tokens / atomic CSS |
 | [Atomic CSS](/en-US/guide/style/atomic-css/) | Uno / TW install and config |
-| [Utility Spec](/en-US/practices/utility-spec/) | Shared conventions |
 
 Palette scales: [Palette](/en-US/guide/style/palette/). Phone preview shows a quick overview.
 

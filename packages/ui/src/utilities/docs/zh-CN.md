@@ -5,7 +5,7 @@ Maple / Cedar 语义与结构一致，**类名必须带库前缀**（`mp-` / `c-
 
 | | Maple | Cedar |
 |---|---|---|
-| 类名 | `mp-content-primary`、`mp-mt-16` | `c-text-1`、`c-mt-16` |
+| 类名 | `mp-content-primary`、`mp-mt-16` | `c-content-primary`、`c-mt-16` |
 | 形态 | 独立 Utilities + Uno/TW preset | 固定 Utilities + Uno/TW preset |
 | Token | `--mp-*` | `--c-*` |
 
@@ -27,7 +27,6 @@ import '@maple-design/ui-vue/utilities/style'
 | [海拔 Elevation](/zh-CN/guide/style/) | `mp-elevation--0` … `--24` |
 | [字体排版 Typography](/zh-CN/guide/style/typography/) | Cedar 有完整包；Maple 用 token / 原子化 |
 | [原子化 CSS](/zh-CN/guide/style/atomic-css/) | Uno / TW 安装与配置 |
-| [Utility 规范](/zh-CN/practices/utility-spec/) | 两端共用约定 |
 
 色阶变量见 [色板 Palette](/zh-CN/guide/style/palette/)，不进默认工具包。左侧预览为总览快照。
 

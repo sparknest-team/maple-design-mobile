@@ -12,3 +12,17 @@
 @import '../../style/theme/css-variables.less';
 @import '../../utilities/style/utilities.less';
 </style>
+<style lang="less" scoped>
+.mp-px-16 {
+  padding-inline: 16px;
+}
+.mp-py-16 {
+  padding-block: 16px;
+}
+.mp-mb-8 {
+  margin-bottom: 8px;
+}
+.mp-mt-24 {
+  margin-top: 24px;
+}
+</style>

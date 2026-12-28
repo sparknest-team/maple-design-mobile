@@ -339,7 +339,7 @@ Explicit inline styles and props that write the same CSS property take precedenc
 
 <!-- component-css-variables:end -->
 
-### Option state colors
+### Colors
 
 Use `--mp-menu-option-background-color-selected` for selected rows and `--mp-menu-option-background-color-selected-hover` for their hover background. Disabled colors take precedence over selected, hover and focus styles.
 

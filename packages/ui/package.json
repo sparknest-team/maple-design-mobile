@@ -78,11 +78,11 @@
   ],
   "scripts": {
     "build": "pnpm build:lib && pnpm build:doc",
-    "build:doc": "node --max-old-space-size=6144 ./node_modules/vite/bin/vite.js build --config vite.docs.config.mts",
+    "build:doc": "node --max-old-space-size=6144 ./node_modules/vite/bin/vite.js build --configLoader native --config vite.docs.config.mts",
     "build:lib": "maple-cli compile ui-build.config.mjs",
     "compile:style-vars": "maple-cli compile:style-vars",
     "create": "maple-cli create -i",
-    "dev": "vite --config vite.docs.config.mts",
+    "dev": "vite --configLoader native --config vite.docs.config.mts",
     "docs:llms": "node scripts/prepare-docs.mjs",
     "preview": "maple-cli preview",
     "test": "maple-cli test",

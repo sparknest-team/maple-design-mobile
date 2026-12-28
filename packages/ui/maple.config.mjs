@@ -51,7 +51,6 @@ export default defineConfig({
           'typography',
           'atomic-css',
           'atomic-usage',
-          'utilitySpec',
           'alignment',
           'showcase',
           'showcaseStrengths',

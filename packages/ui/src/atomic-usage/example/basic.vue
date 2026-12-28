@@ -33,4 +33,77 @@
   border-radius: 4px;
   font-size: 12px;
 }
+
+/* 文档站未接入 UnoCSS preset 时的等价预览规则 */
+.mp-px-16 {
+  padding-inline: 16px;
+}
+.mp-py-16 {
+  padding-block: 16px;
+}
+.mp-px-12 {
+  padding-inline: 12px;
+}
+.mp-py-8 {
+  padding-block: 8px;
+}
+.mp-p-12 {
+  padding: 12px;
+}
+.mp-mb-8 {
+  margin-bottom: 8px;
+}
+.mp-mt-24 {
+  margin-top: 24px;
+}
+.mp-flex {
+  display: flex;
+}
+.mp-items-center {
+  align-items: center;
+}
+.mp-items-end {
+  align-items: flex-end;
+}
+.mp-justify-between {
+  justify-content: space-between;
+}
+.mp-gap-8 {
+  gap: 8px;
+}
+.mp-rounded-md {
+  border-radius: 6px;
+}
+.mp-text-white {
+  color: #ffffff;
+}
+.mp-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mp-h-24 {
+  height: 24px;
+}
+.mp-w-24 {
+  width: 24px;
+}
+.mp-h-40 {
+  height: 40px;
+}
+.mp-w-40 {
+  width: 40px;
+}
+.mp-h-56 {
+  height: 56px;
+}
+.mp-w-56 {
+  width: 56px;
+}
+.mp-line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
 </style>

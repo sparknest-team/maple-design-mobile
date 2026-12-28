@@ -25,7 +25,6 @@ const paths = {
   showcasePractices: 'practices',
   showcaseAsync: 'showcase/async-selection',
   showcaseData: 'showcase/data-workbench',
-  utilitySpec: 'practices/utility-spec',
 }
 function slug(name) {
   return name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()

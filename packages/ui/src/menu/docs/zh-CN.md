@@ -338,7 +338,7 @@ import type {
 
 <!-- component-css-variables:end -->
 
-### 选项状态颜色
+### 颜色
 
 通过 `--mp-menu-option-background-color-selected` 设置选中背景，`--mp-menu-option-background-color-selected-hover` 设置选中后的悬停背景。禁用样式优先于选中、悬停和聚焦样式。
 
