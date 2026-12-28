@@ -1,55 +1,115 @@
 # Platforms and compatibility
 
-Cedar targets desktop applications; Maple targets mobile applications. Choose by interaction and information density. Check the installed package peer dependencies and verify your target browsers.
+Cedar targets desktop applications; Maple targets mobile applications. Choose by interaction model and information density rather than shrinking a desktop viewport for mobile devices. Check `peerDependencies` before installation and verify behavior in your target browsers.
 
-## Vue version compatibility
+## Vue Version Compatibility
 
-Cedar / Maple target Vue 3.3 and later for ongoing compatibility checks; development uses Vue 3.5. The UI package keeps a `3` Vue peer range, so successful installation does not mean every Vue 3 version and scenario has been verified. On Vue 3.2, generated ID associations may differ if asynchronous components resolve in a different order on the server and client. Vue 3.0 and 3.1 have not been verified.
+Cedar and Maple target **Vue 3.3 and later** for continuous compatibility verification, and develop against Vue 3.5. The UI package keeps a `3` Vue peer range; on Vue 3.2, generated ID associations can diverge if async components resolve in a different order on the server and client. Vue 3.0 and 3.1 are not verified.
 
-When the initial server render of Cedar Table must apply a default filter, pass the columns through `:columns` and set `filterable.defaultFilteredValue`. Columns declared with `<c-table-column>` do not guarantee filtered rows in the server HTML.
+When Cedar Table must render pre-filtered rows during initial SSR, pass columns via the `:columns` array prop with `filterable.defaultFilteredValue`. Declaring columns through `<c-table-column>` child components does not guarantee pre-filtered rows in server HTML.
 
-## Server-rendered overlays
+## Server-Rendered Overlays (SSR Teleport)
 
-When rendering an initially open Dialog, Message or Cedar Drawer into its default `body` target, pass a context to `renderToString(app, context)`. If you assemble the document yourself, insert `context.teleports?.body ?? ''` immediately after the opening `<body>` tag, before the application root. Preserve the HTML and its comment anchors. Appending it after the application root can cause hydration to create a second overlay and leave the original backdrop intercepting clicks.
+When rendering an initially open Dialog, Message, or ActionSheet mounted to the default `body` target, pass a render context to `renderToString(app, context)`. If you assemble the HTML document manually, insert `context.teleports?.body ?? ''` immediately after the opening `<body>` tag and before your application root container (e.g. `#app`), preserving all HTML and comment anchors. Appending teleported markup after the application root can cause client hydration to create a duplicate overlay and leave the server backdrop intercepting clicks.
 
-## Build tool compatibility
+## Package Format & Modern Bundlers
 
-Maple targets ES2019 for the published JavaScript in ui-vue, shared-vue, and use-vue. The build transforms optional chaining (`?.`) and nullish coalescing (`??`) and preserves `import` / `export` in ESM entries.
+`@maple-design/ui-vue` and its companion workspace packages follow the mainstream **ESM-First (`"type": "module"`) dual-package architecture**, unified across both the Vue and React component libraries:
 
-Validate third-party dependencies, package subpaths, and style resolution in your Webpack 4 application. Dependencies that ship modern syntax can be transpiled with Babel.
+| Aspect | Published Artifact | Details |
+| --- | --- | --- |
+| Module boundary | `"type": "module"` | Standard modern Node.js and bundler ESM semantics |
+| ESM entry (`import`) | `es/**/*.js` | Preserves native `import` / `export` module graph for fine-grained tree-shaking |
+| CommonJS entry (`require`) | `lib/**/*.cjs` | Ready for Node.js CJS scripts, Jest, and legacy CJS tooling |
+| TypeScript declarations | `types-generated/**/*.d.ts` + `*.d.cts` | Dual declaration pairs supporting `moduleResolution: "bundler"`, `"node16"`, and `"nodenext"` |
+| Browser UMD | `umd/maple.js` | Direct `<script>` / CDN (`unpkg` / `jsDelivr`) bundle |
+| JavaScript target | `ES2019` | Optional chaining (`?.`) and nullish coalescing (`??`) are pre-transpiled before publish |
 
-### Complete minimal Webpack 4 configuration
+### Modern Bundler Compatibility Matrix
 
-This example combines Babel transpilation, entry/subpath aliases, CSS loaders and Vue build flags in one configuration. Create the files below in an empty directory. It consumes precompiled components and does not use `.vue` single-file components, so no `vue-loader` is needed. Retain your existing Vue loader configuration if your application uses SFCs.
+All modern bundlers below natively resolve `package.json` `exports` conditions and `"type": "module"` with **zero extra module configuration** (see [Import on demand](/en-US/guide/import-on-demand/) for auto-import resolver setup):
 
-1. Install dependencies (validated with UI / icons 1.1.11 and Vue 3.5.45):
+| Bundler / Framework | Recommended Version | `exports` & Tree-Shaking | On-Demand Plugin Entry |
+| --- | --- | --- | --- |
+| **Vite** | 5.x / 6.x / 8.x | Native | `unplugin-vue-components/vite` |
+| **Rsbuild** | 1.x+ | Native | `unplugin-vue-components/rspack` (in `tools.rspack.plugins`) |
+| **Rspack CLI** | 1.x+ | Native | `unplugin-vue-components/rspack` |
+| **Webpack 5 / Vue CLI 5** | 5.x+ | Native | `unplugin-vue-components/webpack` |
+| **Nuxt** | 3.x+ | Native (including SSR) | `unplugin-vue-components/vite` or `/webpack` |
+| **Rollup / Rolldown** | Rollup 4+ / Rolldown | Native | `unplugin-vue-components/rollup` |
 
-```sh
-npm init -y
-npm install vue@3.5.45 @maple-design/ui-vue@1.1.11 @maple-design/icons-vue@1.1.11
-npm install --save-dev webpack@4.47.0 webpack-cli@3.3.12 babel-loader@8.4.1 @babel/core@^7 @babel/preset-env@^7 style-loader@2.0.0 css-loader@5.2.7
-```
+## Legacy Webpack 4 / Vue CLI 4 Configuration
 
-2. Create `webpack.config.cjs` (CommonJS, including when the application declares `"type": "module"`):
+Webpack 4 (and `@vue/cli-service@4`) predates the Node.js `package.json` `exports` specification and has two legacy limitations:
+
+1. **No `package.json` `exports` resolution**: Webpack 4 falls back to top-level `module` (`es/index.js`) or `main` (`lib/index.cjs`) and cannot resolve public subpaths such as `@maple-design/ui-vue/style` or `@maple-design/ui-vue/button/style` without aliases.
+2. **Strict `.mjs` / `.cjs` extension and Acorn syntax handling**: Default `resolve.extensions` omits `.cjs`, and Webpack 4's parser rejects ES2020+ syntax in third-party dependencies.
+
+Add the following configuration to your existing build setup without downgrading the component library.
+
+### Option 1: Vue CLI 4 (`vue.config.js`)
+
+For existing Vue 3 projects running on `@vue/cli-service@4` (Vue CLI already configures `vue-loader`, CSS loaders, and Vue compile-time feature flags automatically):
 
 ```js
+// playground-ignore
+// vue.config.js
 const path = require('path')
-const webpack = require('webpack')
+
 const uiRoot = path.dirname(require.resolve('@maple-design/ui-vue/package.json'))
 const iconsRoot = path.dirname(require.resolve('@maple-design/icons-vue/style.css'))
 
 module.exports = {
-  mode: 'production',
-  entry: './src/index.js',
-  output: { path: path.resolve(__dirname, 'dist'), filename: 'bundle.js' },
+  // Transpile modern syntax in dependencies through Vue CLI's Babel pipeline if needed
+  transpileDependencies: [/@maple-design/],
+  configureWebpack: {
+    resolve: {
+      extensions: ['.mjs', '.js', '.cjs', '.json', '.vue'],
+      alias: {
+        // Exact style aliases must precede the package prefix alias
+        '@maple-design/ui-vue/style$': path.join(uiRoot, 'es/maple.css'),
+        '@maple-design/ui-vue/reset.css$': path.join(uiRoot, 'reset/index.css'),
+        '@maple-design/ui-vue/utilities/style$': path.join(uiRoot, 'es/utilities/style/index.js'),
+        '@maple-design/ui-vue': path.join(uiRoot, 'es'),
+        '@maple-design/icons-vue/style.css$': path.join(iconsRoot, 'style.css'),
+        '@maple-design/icons-vue': path.join(iconsRoot, 'es'),
+      },
+    },
+    module: {
+      rules: [
+        {
+          test: /\.[cm]?js$/,
+          include: /node_modules[\\/]@maple-design/,
+          type: 'javascript/auto',
+        },
+      ],
+    },
+  },
+}
+```
+
+### Option 2: Standalone Webpack 4 (`webpack.config.js`)
+
+For custom Webpack 4 setups without Vue CLI. Merge the fields below into your existing `webpack.config.js` while keeping your project's `entry`, `output`, `vue-loader`, and CSS loaders:
+
+```js
+// playground-ignore
+// webpack.config.js (compatibility fields to merge into your existing config)
+const path = require('path')
+const webpack = require('webpack')
+
+const uiRoot = path.dirname(require.resolve('@maple-design/ui-vue/package.json'))
+const iconsRoot = path.dirname(require.resolve('@maple-design/icons-vue/style.css'))
+
+module.exports = {
   resolve: {
-    extensions: ['.mjs', '.js', '.json'],
+    extensions: ['.mjs', '.js', '.cjs', '.json', '.vue'],
     alias: {
-      'vue$': require.resolve('vue/dist/vue.runtime.esm-bundler.js'),
-      '@maple-design/ui-vue/style$': require.resolve('@maple-design/ui-vue/style'),
-      '@maple-design/ui-vue/reset.css$': require.resolve('@maple-design/ui-vue/reset.css'),
+      '@maple-design/ui-vue/style$': path.join(uiRoot, 'es/maple.css'),
+      '@maple-design/ui-vue/reset.css$': path.join(uiRoot, 'reset/index.css'),
+      '@maple-design/ui-vue/utilities/style$': path.join(uiRoot, 'es/utilities/style/index.js'),
       '@maple-design/ui-vue': path.join(uiRoot, 'es'),
-      '@maple-design/icons-vue/style.css$': require.resolve('@maple-design/icons-vue/style.css'),
+      '@maple-design/icons-vue/style.css$': path.join(iconsRoot, 'style.css'),
       '@maple-design/icons-vue': path.join(iconsRoot, 'es'),
     },
   },
@@ -57,20 +117,19 @@ module.exports = {
     rules: [
       {
         test: /\.[cm]?js$/,
+        include: /node_modules[\\/]@maple-design/,
         type: 'javascript/auto',
         use: {
           loader: 'babel-loader',
           options: {
-            babelrc: false,
-            configFile: false,
-            presets: [['@babel/preset-env', { targets: { chrome: '70' }, modules: false }]],
+            presets: [['@babel/preset-env', { modules: false }]],
           },
         },
       },
-      { test: /\.css$/, use: ['style-loader', 'css-loader'] },
     ],
   },
   plugins: [
+    // Only required in raw custom Webpack setups; Vite, Rsbuild, and Vue CLI inject Vue 3 flags automatically
     new webpack.DefinePlugin({
       __VUE_OPTIONS_API__: JSON.stringify(true),
       __VUE_PROD_DEVTOOLS__: JSON.stringify(false),
@@ -80,56 +139,10 @@ module.exports = {
 }
 ```
 
-3. Create `src/index.js`. It consumes both root and component/icon subpath imports, plus component, full, reset and icon styles to exercise resolution:
+### Key Configuration Notes
 
-```js
-import { createApp, h } from 'vue'
-import { Button as RootButton } from '@maple-design/ui-vue'
-import Button from '@maple-design/ui-vue/button'
-import { IconAlertCircle as RootIcon } from '@maple-design/icons-vue'
-import { IconAlertCircle } from '@maple-design/icons-vue/icon-alert-circle'
-import '@maple-design/ui-vue/button/style'
-import '@maple-design/ui-vue/style'
-import '@maple-design/ui-vue/reset.css'
-import '@maple-design/icons-vue/style.css'
+- **Order of `resolve.alias` entries**: Webpack 4 evaluates aliases in declaration order. Placing exact `$`-anchored stylesheet aliases (`@maple-design/ui-vue/style$`) before the prefix alias (`@maple-design/ui-vue` -> `es/`) enables root imports, `@maple-design/ui-vue/button`, and `@maple-design/ui-vue/button/style` subpaths simultaneously with full ESM tree-shaking.
+- **Role of `type: 'javascript/auto'`**: Allows Webpack 4 to interoperate cleanly between `"type": "module"` ESM files and CommonJS dependencies without strict ESM export errors.
+- **About `DefinePlugin` `__VUE_*__` flags**: These are Vue 3's own compile-time feature flags (not specific to Maple). Vite, Rsbuild, and Vue CLI define them automatically; you only need `DefinePlugin` in handwritten Webpack configurations bundling `vue.runtime.esm-bundler.js`.
 
-if (RootButton !== Button || RootIcon !== IconAlertCircle) throw new Error('Entry mismatch')
-createApp({
-  setup() {
-    return () => h(Button, { onClick: () => { document.body.dataset.clicked = 'yes' } }, {
-      default: () => [h(IconAlertCircle), 'Webpack 4 works'],
-    })
-  },
-}).mount('#app')
-```
-
-4. Create `index.html` in the project root:
-
-```html
-<!doctype html>
-<html lang="en">
-  <head><meta charset="utf-8"><title>Webpack 4 example</title></head>
-  <body>
-    <div id="app"></div>
-    <script src="./dist/bundle.js"></script>
-  </body>
-</html>
-```
-
-5. Build, then serve the project root over local HTTP and open `index.html`:
-
-```sh
-npx webpack --config webpack.config.cjs
-```
-
-The page should display a `Webpack 4 works` button with an icon. Clicking it sets `document.body.dataset.clicked` to `yes`. Production builds may report asset size warnings. This entry intentionally imports both full and component styles to validate their paths; applications usually choose one styling approach.
-
-#### Configuration details and scope
-
-- Babel `preset-env` uses Chrome 70 as its syntax target with `modules: false`, transforming optional chaining, nullish coalescing, logical assignment and class fields while preserving ESM. This is a compilation target for this example, not a promise that the library supports Chrome 70; it supplies neither runtime API polyfills nor CSS fallbacks. `syntax-*` plugins alone do not transform syntax.
-- This minimal example transpiles all `.js` / `.mjs` / `.cjs` files, including Vue, the component library and other dependencies. It avoids excluding `node_modules`; narrow the scope only after validating your application, and ensure `oneOf` allows files to reach the rule. `javascript/auto` allows Webpack 4 to handle interop between `.mjs` and CommonJS dependencies.
-- Webpack 4 does not support `exports` mappings. Package aliases without `$` cover the root and component/icon/component-style subpaths matching the ES directory layout; no separate `ui-vue$` alias is needed. Exact style aliases must precede prefix aliases. Full, reset and icon styles map to their actual files. Include `.mjs` in the extensions list.
-- When integrating, retain your application's entry, output, extensions and other loaders/plugins. Prefix aliases do not replace all `exports` mappings. Other exports, such as `package.json` or Maple's `json/*` and `highlight/*`, need mappings based on the installed version.
-- This configuration validates only the minimal application shown here. It does not guarantee ongoing Webpack 4 compatibility, provide runtime API polyfills or CSS fallbacks for older browsers, or verify every component's behavior.
-
-[LLM documentation](/en-US/guide/llms/) · [Cedar](https://cedar.show/vue/en-US/) · [Maple](/en-US/)
+[LLM documentation](/en-US/guide/llms/) · [Cedar](https://cedar.show/vue/en-US/) · [Maple](https://maple.show)

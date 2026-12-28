@@ -2,9 +2,11 @@
   "name": "maple-library-template-vue",
   "version": "0.0.0",
   "description": "A components library example",
-  "main": "lib/index.js",
-  "module": "es/index.mjs",
-  "typings": "types-generated/index.d.ts",
+  "type": "module",
+  "main": "./lib/index.cjs",
+  "module": "./es/index.js",
+  "types": "./types-generated/index.d.ts",
+  "typings": "./types-generated/index.d.ts",
   "web-types": "highlight/web-types.en-US.json",
   "keywords": [
     "Vue",
@@ -58,7 +60,7 @@
     "@vue/content-mapper": "4.0.0-alpha.0",
     "@vitejs/plugin-vue": "6.0.11",
     "@vitejs/plugin-vue-jsx": "5.1.6",
-    "@sparknest/ui-doc-preview-vue": "^1.18.0",
+    "@sparknest/ui-doc-preview-vue": "^1.19.1",
     "sass-embedded": "^1.108.2",
     "less": "^4.9.1",
     "vite": "8.3.8",
@@ -83,20 +85,36 @@
   "style": "es/library.css",
   "exports": {
     ".": {
-      "types": "./types-generated/index.d.ts",
-      "import": "./es/index.mjs",
-      "require": "./lib/index.js"
+      "import": {
+        "types": "./types-generated/index.d.ts",
+        "default": "./es/index.js"
+      },
+      "require": {
+        "types": "./types-generated/index.d.cts",
+        "default": "./lib/index.cjs"
+      }
     },
     "./style": "./es/library.css",
     "./package.json": "./package.json",
     "./*": {
-      "types": "./types-generated/*/index.d.ts",
-      "import": "./es/*/index.mjs",
-      "require": "./lib/*/index.js"
+      "import": {
+        "types": "./types-generated/*/index.d.ts",
+        "default": "./es/*/index.js"
+      },
+      "require": {
+        "types": "./types-generated/*/index.d.cts",
+        "default": "./lib/*/index.cjs"
+      }
     },
     "./*/style": {
-      "import": "./es/*/style/index.mjs",
-      "require": "./lib/*/style/index.js"
+      "import": {
+        "types": "./es/*/style/index.d.ts",
+        "default": "./es/*/style/index.js"
+      },
+      "require": {
+        "types": "./lib/*/style/index.d.cts",
+        "default": "./lib/*/style/index.cjs"
+      }
     }
   }
 }

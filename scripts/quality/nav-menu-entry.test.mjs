@@ -36,8 +36,8 @@ test('published ESM and CJS NavMenu entries retain their public contracts', asyn
       `
     import assert from 'node:assert/strict';
     import { createRequire } from 'node:module';
-    const esm = await import('./es/nav-menu/index.mjs');
-    const cjs = createRequire(import.meta.url)('./lib/nav-menu/index.js');
+    const esm = await import('./es/nav-menu/index.js');
+    const cjs = createRequire(import.meta.url)('./lib/nav-menu/index.cjs');
     for (const api of [esm, cjs]) {
       assert.equal(api.NavMenu.Item, api.NavMenuItem);
       assert.equal(api.NavMenu, api._NavMenuComponent);

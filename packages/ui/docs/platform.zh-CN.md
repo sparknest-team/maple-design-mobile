@@ -1,55 +1,115 @@
 # 平台选择与兼容性
 
-Cedar 面向桌面应用，Maple 面向移动应用。根据操作方式和信息密度选择平台，不以视口缩小替代移动适配。接入前核对所安装包的 peerDependencies，并在目标浏览器验证。
+Cedar 面向桌面应用，Maple 面向移动应用。请根据交互方式和信息密度选择平台，不以视口缩放替代移动端适配。接入前请核对所安装包的 `peerDependencies`，并在目标浏览器中完成验证。
 
 ## Vue 版本兼容性
 
-Cedar / Maple 以 Vue 3.3 及以上版本作为持续兼容验证目标，开发环境使用 Vue 3.5。UI 包的 `peerDependencies` 保持为 `3`，安装成功不代表所有 Vue 3 版本和场景均已验证。在 Vue 3.2 下，异步组件在服务端和客户端的完成顺序不同时，生成的 ID 可能关联到不同元素。Vue 3.0、3.1 未验证。
+Cedar 与 Maple 以 **Vue 3.3 及以上版本**作为持续兼容验证目标，开发环境使用 Vue 3.5。UI 包的 `peerDependencies` 保持为 `3`；在 Vue 3.2 下，若异步组件在服务端与客户端的解析完成顺序不同，生成的 ID 可能关联到不同节点；Vue 3.0 与 3.1 不在验证范围内。
 
-Cedar Table 在 SSR 首屏需要应用默认筛选时，请通过 `:columns` 数组传入列，并设置 `filterable.defaultFilteredValue`。使用 `<c-table-column>` 子组件声明列时，不保证服务端输出已筛选的行。
+Cedar Table 在 SSR 首屏需要输出默认筛选结果时，请通过 `:columns` 数组声明列并配置 `filterable.defaultFilteredValue`；使用 `<c-table-column>` 模板子组件声明列时不保证服务端首屏直接输出筛选后的行。
 
-## 弹层的服务端渲染
+## 弹层的服务端渲染（SSR Teleport）
 
-Dialog、Message 或 Cedar Drawer 在首屏打开并使用默认挂载目标 `body` 时，请将渲染上下文传给 `renderToString(app, context)`。如果由应用自行拼接 HTML，请在 `<body>` 开始标签之后、应用根节点之前插入 `context.teleports?.body ?? ''`，保留其中的 HTML 和注释锚点。把这段内容追加到应用根节点之后，接管时可能生成第二份弹层，原遮罩会继续拦截点击。
+Dialog、Message、ActionSheet 等弹层组件在首屏打开并使用默认挂载目标 `body` 时，请将渲染上下文传给 `renderToString(app, context)`。若由应用自行拼接 HTML 文档，请在 `<body>` 起始标签之后、应用根节点（如 `#app`）之前插入 `context.teleports?.body ?? ''`，并完整保留其中的 HTML 与注释锚点；若追加在应用根节点之后，客户端水合（Hydration）时可能重复创建第二份弹层并导致原遮罩残留。
 
-## 构建工具兼容范围
+## 模块规范与现代构建工具
 
-Maple 的 ui-vue、shared-vue 和 use-vue 以 ES2019 为 JavaScript 发布目标；可选链（`?.`）与空值合并（`??`）在发布前转译。ESM 入口保留 `import` / `export`。
+`@maple-design/ui-vue` 与配套子包统一遵循主流的 **ESM-First（`"type": "module"`）双格式发布规范**，与 React 体系保持一致：
 
-Webpack 4 项目仍需在业务构建中验证第三方依赖、子路径及样式解析；使用现代语法的依赖可以通过 Babel 转译。
+| 维度 | 产物约定 | 说明 |
+| --- | --- | --- |
+| 包模块边界 | `"type": "module"` | 遵循现代 Node.js 与打包器标准语义 |
+| ESM 入口（`import`） | `es/**/*.js` | 保留原生 `import` / `export` 模块图，支持精确按需 Tree Shaking |
+| CommonJS 入口（`require`） | `lib/**/*.cjs` | 供 Node.js CJS 脚本、Jest 或旧版工具链直接 `require()` |
+| 类型声明 | `types-generated/**/*.d.ts` + `*.d.cts` | 双声明配对，兼容 `moduleResolution: "bundler"` / `"node16"` / `"nodenext"` |
+| 浏览器 UMD | `umd/maple.js` | 供 `<script>` 标签或 CDN（unpkg / jsDelivr）直引 |
+| JavaScript 语法目标 | `ES2019` | 发布前已转译可选链（`?.`）与空值合并（`??`） |
 
-### Webpack 4 完整最小配置
+### 主流构建工具支持矩阵
 
-以下示例将 Babel 转译、入口/子路径 alias、CSS loader 和 Vue 构建选项合并为一份配置。请在独立空目录中按文件名创建文件。示例使用已经编译的组件，不包含 `.vue` 单文件组件，因此不需要 `vue-loader`；业务项目使用 SFC 时应保留原有 Vue loader 配置。
+以下现代构建工具均原生支持 `package.json` 的 `exports` 条件导出与 `"type": "module"`，**零额外模块兼容配置**即可直接工作（按需自动引入插件配置见[按需引入](/zh-CN/guide/import-on-demand/)）：
 
-1. 安装依赖（验证版本为 UI / icons 1.1.11、Vue 3.5.45）：
+| 构建工具 / 框架 | 推荐版本 | `exports` 与 Tree Shaking | 按需插件适配入口 |
+| --- | --- | --- | --- |
+| **Vite** | 5.x / 6.x / 8.x | 原生支持 | `unplugin-vue-components/vite` |
+| **Rsbuild** | 1.x+ | 原生支持 | `unplugin-vue-components/rspack`（配于 `tools.rspack.plugins`） |
+| **Rspack CLI** | 1.x+ | 原生支持 | `unplugin-vue-components/rspack` |
+| **Webpack 5 / Vue CLI 5** | 5.x+ | 原生支持 | `unplugin-vue-components/webpack` |
+| **Nuxt** | 3.x+ | 原生支持（含 SSR） | `unplugin-vue-components/vite` 或 `/webpack` |
+| **Rollup / Rolldown** | Rollup 4+ / Rolldown | 原生支持 | `unplugin-vue-components/rollup` |
 
-```sh
-npm init -y
-npm install vue@3.5.45 @maple-design/ui-vue@1.1.11 @maple-design/icons-vue@1.1.11
-npm install --save-dev webpack@4.47.0 webpack-cli@3.3.12 babel-loader@8.4.1 @babel/core@^7 @babel/preset-env@^7 style-loader@2.0.0 css-loader@5.2.7
-```
+## Webpack 4 / Vue CLI 4 存量工程兼容配置
 
-2. 创建 `webpack.config.cjs`（CommonJS，即使业务项目声明 `"type": "module"` 也可使用）：
+Webpack 4（及基于 Webpack 4 的 `@vue/cli-service@4`）发布于 Node.js `package.json` `exports` 规范普及之前，存在两项历史限制：
+
+1. **不识别 `package.json` 的 `exports` 字段**：只会回退读取顶层 `module`（`es/index.js`）或 `main`（`lib/index.cjs`），无法自动解析 `@maple-design/ui-vue/style`、`@maple-design/ui-vue/button/style` 等公开子路径。
+2. **对 `.mjs` / `.cjs` 扩展名及新语法限制严格**：默认 `resolve.extensions` 不含 `.cjs`，且内置 Acorn 解析器不支持依赖包中的 ES2020+ 语法。
+
+存量工程无需降级组件库，只需在现有构建配置中补充以下扩展名、模块类型与子路径别名即可。
+
+### 方式一：Vue CLI 4（`vue.config.js`）
+
+适用于使用 `@vue/cli-service@4` 的存量 Vue 3 项目（Vue CLI 已内置 `vue-loader`、CSS Loader 及 Vue 编译期特性宏，无需重复配置 `DefinePlugin`）：
 
 ```js
+// playground-ignore
+// vue.config.js
 const path = require('path')
-const webpack = require('webpack')
+
 const uiRoot = path.dirname(require.resolve('@maple-design/ui-vue/package.json'))
 const iconsRoot = path.dirname(require.resolve('@maple-design/icons-vue/style.css'))
 
 module.exports = {
-  mode: 'production',
-  entry: './src/index.js',
-  output: { path: path.resolve(__dirname, 'dist'), filename: 'bundle.js' },
+  // 若第三方依赖含可选链等现代语法，交由 Vue CLI 的 Babel 管道一并转译
+  transpileDependencies: [/@maple-design/],
+  configureWebpack: {
+    resolve: {
+      extensions: ['.mjs', '.js', '.cjs', '.json', '.vue'],
+      alias: {
+        // 精确样式导出须排在包名前缀 alias 之前
+        '@maple-design/ui-vue/style$': path.join(uiRoot, 'es/maple.css'),
+        '@maple-design/ui-vue/reset.css$': path.join(uiRoot, 'reset/index.css'),
+        '@maple-design/ui-vue/utilities/style$': path.join(uiRoot, 'es/utilities/style/index.js'),
+        '@maple-design/ui-vue': path.join(uiRoot, 'es'),
+        '@maple-design/icons-vue/style.css$': path.join(iconsRoot, 'style.css'),
+        '@maple-design/icons-vue': path.join(iconsRoot, 'es'),
+      },
+    },
+    module: {
+      rules: [
+        {
+          test: /\.[cm]?js$/,
+          include: /node_modules[\\/]@maple-design/,
+          type: 'javascript/auto',
+        },
+      ],
+    },
+  },
+}
+```
+
+### 方式二：原生 Webpack 4（`webpack.config.js`）
+
+适用于未接入 Vue CLI、直接维护 `webpack.config.js` 的自定义 Webpack 4 工程。将以下片段合并到业务现有配置中（保留项目原有的 `entry`、`output`、`vue-loader` 与 CSS Loader）：
+
+```js
+// playground-ignore
+// webpack.config.js（仅展示需合并的兼容字段）
+const path = require('path')
+const webpack = require('webpack')
+
+const uiRoot = path.dirname(require.resolve('@maple-design/ui-vue/package.json'))
+const iconsRoot = path.dirname(require.resolve('@maple-design/icons-vue/style.css'))
+
+module.exports = {
   resolve: {
-    extensions: ['.mjs', '.js', '.json'],
+    extensions: ['.mjs', '.js', '.cjs', '.json', '.vue'],
     alias: {
-      'vue$': require.resolve('vue/dist/vue.runtime.esm-bundler.js'),
-      '@maple-design/ui-vue/style$': require.resolve('@maple-design/ui-vue/style'),
-      '@maple-design/ui-vue/reset.css$': require.resolve('@maple-design/ui-vue/reset.css'),
+      '@maple-design/ui-vue/style$': path.join(uiRoot, 'es/maple.css'),
+      '@maple-design/ui-vue/reset.css$': path.join(uiRoot, 'reset/index.css'),
+      '@maple-design/ui-vue/utilities/style$': path.join(uiRoot, 'es/utilities/style/index.js'),
       '@maple-design/ui-vue': path.join(uiRoot, 'es'),
-      '@maple-design/icons-vue/style.css$': require.resolve('@maple-design/icons-vue/style.css'),
+      '@maple-design/icons-vue/style.css$': path.join(iconsRoot, 'style.css'),
       '@maple-design/icons-vue': path.join(iconsRoot, 'es'),
     },
   },
@@ -57,20 +117,19 @@ module.exports = {
     rules: [
       {
         test: /\.[cm]?js$/,
+        include: /node_modules[\\/]@maple-design/,
         type: 'javascript/auto',
         use: {
           loader: 'babel-loader',
           options: {
-            babelrc: false,
-            configFile: false,
-            presets: [['@babel/preset-env', { targets: { chrome: '70' }, modules: false }]],
+            presets: [['@babel/preset-env', { modules: false }]],
           },
         },
       },
-      { test: /\.css$/, use: ['style-loader', 'css-loader'] },
     ],
   },
   plugins: [
+    // 仅原生自定义 Webpack 需要显式注入 Vue 3 编译期特性宏；Vue CLI / Vite / Rsbuild 已内置，无需添加
     new webpack.DefinePlugin({
       __VUE_OPTIONS_API__: JSON.stringify(true),
       __VUE_PROD_DEVTOOLS__: JSON.stringify(false),
@@ -80,56 +139,10 @@ module.exports = {
 }
 ```
 
-3. 创建 `src/index.js`。同时使用根入口和组件/图标子路径，确保这些路径均可解析；样式分别验证按需、全量、reset 和图标入口：
+### 配置要点说明
 
-```js
-import { createApp, h } from 'vue'
-import { Button as RootButton } from '@maple-design/ui-vue'
-import Button from '@maple-design/ui-vue/button'
-import { IconAlertCircle as RootIcon } from '@maple-design/icons-vue'
-import { IconAlertCircle } from '@maple-design/icons-vue/icon-alert-circle'
-import '@maple-design/ui-vue/button/style'
-import '@maple-design/ui-vue/style'
-import '@maple-design/ui-vue/reset.css'
-import '@maple-design/icons-vue/style.css'
-
-if (RootButton !== Button || RootIcon !== IconAlertCircle) throw new Error('Entry mismatch')
-createApp({
-  setup() {
-    return () => h(Button, { onClick: () => { document.body.dataset.clicked = 'yes' } }, {
-      default: () => [h(IconAlertCircle), 'Webpack 4 works'],
-    })
-  },
-}).mount('#app')
-```
-
-4. 创建项目根目录的 `index.html`：
-
-```html
-<!doctype html>
-<html lang="en">
-  <head><meta charset="utf-8"><title>Webpack 4 example</title></head>
-  <body>
-    <div id="app"></div>
-    <script src="./dist/bundle.js"></script>
-  </body>
-</html>
-```
-
-5. 构建，然后通过本地 HTTP 服务打开根目录的 `index.html`：
-
-```sh
-npx webpack --config webpack.config.cjs
-```
-
-页面应显示带图标的 `Webpack 4 works` 按钮；点击后 `document.body.dataset.clicked` 为 `yes`。生产构建可能给出体积提示；此入口刻意同时引入全量和按需样式以验证解析，业务项目通常只选择一种样式方案。
-
-#### 配置要点与适用范围
-
-- Babel `preset-env` 以 Chrome 70 作为语法转换目标并设置 `modules: false`，转换 `?.`、`??`、逻辑赋值和类字段等 Webpack 4 无法解析的语法，同时保留 ESM。该 target 是本示例的编译配置，不代表组件库支持 Chrome 70，也不提供运行时 API 或 CSS 降级。仅启用 `syntax-*` 插件不会完成转换。
-- 本最小示例对所有 `.js` / `.mjs` / `.cjs`（包含 Vue、组件库和其他依赖）执行 Babel，避免默认排除 `node_modules` 导致漏转译。业务项目可在验证后缩小范围；`oneOf` 也必须让这些文件进入规则。`javascript/auto` 允许 Webpack 4 处理 `.mjs` 与 CommonJS 依赖之间的互操作。
-- Webpack 4 不识别 `exports` 映射。无 `$` 的包名 alias 覆盖根入口及对应 ES 目录的组件/图标/组件样式子路径，无需单独的 `ui-vue$`。精确样式 alias 必须先于前缀 alias；全量样式、reset 和图标 CSS 分别指向实际文件。`.mjs` 必须在扩展名列表中。
-- 合并到已有工程时保留其入口、输出、扩展名和其他 loader/plugin。前缀 alias 不能替代所有 `exports`；若使用 `package.json` 或 Maple 的 `json/*`、`highlight/*` 等导出，需要按安装版本另配映射。
-- 这份配置只验证了上述最小应用；不构成 Webpack 4 的持续兼容承诺，也不提供旧浏览器运行时 API polyfill、CSS 降级或所有组件行为的保证。
+- **为什么精确样式 `alias` 必须写在前面**：Webpack 4 按声明顺序匹配 `resolve.alias`。先匹配带 `$` 结尾的精确路径（如 `@maple-design/ui-vue/style$`），再将 `@maple-design/ui-vue` 映射到 `es/` 目录，即可同时打通根入口、`@maple-design/ui-vue/button` 与 `@maple-design/ui-vue/button/style` 按需子路径，并保持完整的 ESM Tree Shaking。
+- **`type: 'javascript/auto'` 的作用**：解除 Webpack 4 对 `.mjs` / `"type": "module"` 包与 CommonJS 依赖混用时的严格导出校验报错。
+- **关于 `DefinePlugin` 中的 `__VUE_*__` 宏**：这是 Vue 3 官方要求的打包期 Tree Shaking 特性开关（与组件库本身无关）。Vite、Rsbuild 和 Vue CLI 均已自动注入；仅在手写原生 Webpack 配置且使用 `vue.runtime.esm-bundler.js` 时才需配置，用于消除控制台 Feature Flag 警告并裁剪未使用的 Vue 运行时代码。
 
 [LLM documentation](/zh-CN/guide/llms/) · [Cedar](https://cedar.show/vue/zh-CN/) · [Maple](https://maple.show)

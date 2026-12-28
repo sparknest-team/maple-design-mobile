@@ -101,13 +101,13 @@
   },
   {
     "name": "date",
-    "bytes": 319411,
-    "gzip": 99747
+    "bytes": 319460,
+    "gzip": 99755
   },
   {
     "name": "date-range",
-    "bytes": 334870,
-    "gzip": 103302
+    "bytes": 334920,
+    "gzip": 103310
   },
   {
     "name": "dialog",
@@ -451,13 +451,13 @@
   },
   {
     "name": "time",
-    "bytes": 204568,
-    "gzip": 69023
+    "bytes": 204585,
+    "gzip": 69030
   },
   {
     "name": "time-range",
-    "bytes": 211137,
-    "gzip": 70912
+    "bytes": 211155,
+    "gzip": 70920
   },
   {
     "name": "timeline",

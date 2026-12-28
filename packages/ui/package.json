@@ -24,16 +24,22 @@
     "src/**/style/*",
     "es/**/style/*",
     "lib/**/style/*",
-    "es/style.mjs",
-    "lib/style.js",
+    "es/style.js",
+    "lib/style.cjs",
     "*.css",
     "*.less"
   ],
+  "type": "module",
   "exports": {
     ".": {
-      "types": "./types-generated/index.d.ts",
-      "import": "./es/index.mjs",
-      "require": "./lib/index.js"
+      "import": {
+        "types": "./types-generated/index.d.ts",
+        "default": "./es/index.js"
+      },
+      "require": {
+        "types": "./types-generated/index.d.cts",
+        "default": "./lib/index.cjs"
+      }
     },
     "./style": {
       "types": "./reset/index.d.ts",
@@ -45,25 +51,37 @@
     },
     "./package.json": "./package.json",
     "./*": {
-      "types": "./types-generated/*/index.d.ts",
-      "import": "./es/*/index.mjs",
-      "require": "./lib/*/index.js"
+      "import": {
+        "types": "./types-generated/*/index.d.ts",
+        "default": "./es/*/index.js"
+      },
+      "require": {
+        "types": "./types-generated/*/index.d.cts",
+        "default": "./lib/*/index.cjs"
+      }
     },
     "./*/style": {
-      "import": "./es/*/style/index.mjs",
-      "require": "./lib/*/style/index.js"
+      "import": {
+        "types": "./es/*/style/index.d.ts",
+        "default": "./es/*/style/index.js"
+      },
+      "require": {
+        "types": "./lib/*/style/index.d.cts",
+        "default": "./lib/*/style/index.cjs"
+      }
     },
     "./json/*": "./json/*",
     "./highlight/*": "./highlight/*"
   },
-  "main": "lib/index.js",
+  "main": "./lib/index.cjs",
   "jsdelivr": "umd/maple.js",
   "unpkg": "umd/maple.js",
-  "module": "es/index.mjs",
+  "module": "./es/index.js",
   "browser": {
     "vue/server-renderer": "./ssr-browser.mjs"
   },
-  "typings": "types-generated/index.d.ts",
+  "types": "./types-generated/index.d.ts",
+  "typings": "./types-generated/index.d.ts",
   "style": "es/maple.css",
   "files": [
     "ssr-browser.mjs",
@@ -104,7 +122,7 @@
     "@maple-design/cli-vue": "workspace:*",
     "@maple-design/touch-emulator-vue": "workspace:*",
     "@mdit-vue/shared": "^4.0.0",
-    "@sparknest/ui-doc-preview-vue": "^1.18.0",
+    "@sparknest/ui-doc-preview-vue": "^1.19.1",
     "@types/node": "catalog:",
     "@vitejs/plugin-vue": "catalog:",
     "@vitest/coverage-istanbul": "catalog:",

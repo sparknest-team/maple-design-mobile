@@ -4,8 +4,8 @@ import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const packageRoot = resolve(process.argv[2] ?? 'packages/ui')
-const esm = await import(pathToFileURL(resolve(packageRoot, 'es/index.mjs')).href)
-const cjs = createRequire(import.meta.url)(resolve(packageRoot, 'lib/index.js'))
+const esm = await import(pathToFileURL(resolve(packageRoot, 'es/index.js')).href)
+const cjs = createRequire(import.meta.url)(resolve(packageRoot, 'lib/index.cjs'))
 for (const entry of [esm, cjs]) {
   assert.ok(entry.Date)
   assert.ok(entry.Fab)
