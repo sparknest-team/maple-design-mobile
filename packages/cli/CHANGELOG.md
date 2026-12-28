@@ -1,5 +1,14 @@
 # @maple-design/cli-vue
 
+## 1.13.0
+
+### Patch Changes
+
+- [#142](https://github.com/sparknest-team/maple-design-mobile/pull/142) [`51a247a`](https://github.com/sparknest-team/maple-design-mobile/commit/51a247aa93051d788567d75f4a8cfe67017b23e9) Thanks [@sparknest-team](https://github.com/sparknest-team)! - Upgrade `@sparknest/*-vue` to `^1.18.0`, remove legacy `--mp-color-*` pseudo-semantic CSS variable aliases in favor of canonical `--mp-sys-color-*` tokens, standardize component & internal CSS variables to zero-abbreviation and property-before-state suffix ordering, emit W3C DTCG `$description` comments in `system.less`, and reorganize documentation sidebar navigation into "Themes and Foundations" and "Utilities and Atomic CSS".
+- Updated dependencies []:
+  - @maple-design/resolver-vue@1.13.0
+  - @maple-design/shared-vue@1.13.0
+
 ## 1.12.2
 
 ### Patch Changes
