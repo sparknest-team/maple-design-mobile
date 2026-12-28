@@ -1,11 +1,5 @@
-// Maple semantic utilities — classes prefixed mp-; vars --mp-*
-// info → --mp-info-* (theme provides --mp-info-*)
-
+// Semantic color utilities aligned 1:1 with --mp-sys-color-* tokens
 @util-prefix: mp;
-
-// ---------------------------------------------------------------------------
-// Color
-// ---------------------------------------------------------------------------
 
 @status-tokens: primary, success, warning, danger, info;
 
@@ -44,36 +38,78 @@
 
 .generate-status(length(@status-tokens));
 
-.generate-levels(@prefix, @prop, @index) when (@index > 0) {
-  .@{util-prefix}-@{prefix}-@{index} {
-    @{prop}: var(~'--mp-color-@{prefix}-@{index}') !important;
-  }
-
-  .generate-levels(@prefix, @prop, @index - 1);
+// Content (text & icon foreground)
+.@{util-prefix}-content-primary {
+  color: var(~'--mp-sys-color-content-primary') !important;
+}
+.@{util-prefix}-content-secondary {
+  color: var(~'--mp-sys-color-content-secondary') !important;
+}
+.@{util-prefix}-content-tertiary {
+  color: var(~'--mp-sys-color-content-tertiary') !important;
+}
+.@{util-prefix}-content-decorative {
+  color: var(~'--mp-sys-color-content-decorative') !important;
+}
+.@{util-prefix}-content-disabled {
+  color: var(~'--mp-sys-color-content-disabled') !important;
 }
 
-.generate-levels(text, color, 4);
-.generate-levels(fill, background-color, 4);
-
-// 边框色与变量对齐为 mp-color-border-*，避免和原子化边框宽度 mp-border-* 撞名
-.generate-color-border(@index) when (@index > 0) {
-  .@{util-prefix}-color-border-@{index} {
-    border-color: var(~'--mp-color-border-@{index}') !important;
-  }
-
-  .generate-color-border(@index - 1);
+// Surface (canvas & container backgrounds)
+.@{util-prefix}-surface-page {
+  background-color: var(~'--mp-sys-color-surface-page') !important;
+}
+.@{util-prefix}-surface-default {
+  background-color: var(~'--mp-sys-color-surface-default') !important;
+}
+.@{util-prefix}-surface-raised {
+  background-color: var(~'--mp-sys-color-surface-raised') !important;
+}
+.@{util-prefix}-surface-elevated {
+  background-color: var(~'--mp-sys-color-surface-elevated') !important;
+}
+.@{util-prefix}-surface-overlay {
+  background-color: var(~'--mp-sys-color-surface-overlay') !important;
+}
+.@{util-prefix}-surface-muted {
+  background-color: var(~'--mp-sys-color-surface-muted') !important;
+}
+.@{util-prefix}-surface-disabled {
+  background-color: var(~'--mp-sys-color-surface-disabled') !important;
 }
 
-.generate-color-border(4);
-
-.@{util-prefix}-bg-0 {
-  background-color: var(~'--mp-color-bg-white') !important;
+// Neutral fills
+.@{util-prefix}-fill-subtle {
+  background-color: var(~'--mp-sys-color-fill-subtle') !important;
+}
+.@{util-prefix}-fill-default {
+  background-color: var(~'--mp-sys-color-fill-default') !important;
+}
+.@{util-prefix}-fill-strong {
+  background-color: var(~'--mp-sys-color-fill-strong') !important;
 }
 
-.@{util-prefix}-bg-1 {
-  background-color: var(~'--mp-color-bg-1') !important;
+// Semantic border colors
+.@{util-prefix}-border-subtle {
+  border-color: var(~'--mp-sys-color-border-subtle') !important;
+}
+.@{util-prefix}-border-default {
+  border-color: var(~'--mp-sys-color-border-default') !important;
+}
+.@{util-prefix}-border-emphasis {
+  border-color: var(~'--mp-sys-color-border-emphasis') !important;
+}
+.@{util-prefix}-border-strong {
+  border-color: var(~'--mp-sys-color-border-strong') !important;
 }
 
-.@{util-prefix}-bg-2 {
-  background-color: var(~'--mp-color-bg-2') !important;
+// Contrast foreground & transparent utility
+.@{util-prefix}-content-on-dark {
+  color: var(~'--mp-sys-color-content-on-dark') !important;
+}
+.@{util-prefix}-content-on-bright {
+  color: var(~'--mp-sys-color-content-on-bright') !important;
+}
+.@{util-prefix}-bg-transparent {
+  background-color: transparent !important;
 }

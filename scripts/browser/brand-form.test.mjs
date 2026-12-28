@@ -13,7 +13,7 @@ let server
 let browser
 const errors = []
 const fixture = `<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>
-*{box-sizing:border-box}body{margin:0;background:var(--mp-color-body);color:var(--mp-color-text);font-family:var(--mp-sys-font-family)}
+*{box-sizing:border-box}body{margin:0;background:var(--mp-sys-color-surface-page);color:var(--mp-sys-color-content-primary);font-family:var(--mp-sys-font-family)}
 main{max-width:480px;margin:0 auto;padding:24px 20px}h1{margin:0;font-size:24px}h2{font-size:22px;margin:24px 0 8px}p{line-height:1.6;color:var(--mp-sys-color-content-secondary)}.mp-form-item{margin-top:16px}pre{white-space:pre-wrap;overflow-wrap:anywhere}header{padding-bottom:16px;border-bottom:1px solid var(--mp-sys-color-border-subtle)}
 </style></head><body><main><header><h1 id="brand-name"></h1><p>Maple · 移动端完整表单</p></header><div id="app"></div></main><script type="module">
 import { createApp, h, ref, nextTick } from 'vue'
@@ -123,7 +123,7 @@ for (const brand of ['firefly']) {
           switchColor: getComputedStyle(document.querySelector('.mp-switch__track')).backgroundColor,
         }
       })
-      assert.equal(samples.action, m['--mp-color-primary'].value)
+      assert.equal(samples.action, m['--mp-sys-color-action-primary'].value)
       // Browsers serialize fully opaque rgba as rgb.
       assert.equal(
         samples.foreground.replace('rgba(', 'rgb(').replace(', 1)', ')'),
@@ -135,7 +135,7 @@ for (const brand of ['firefly']) {
       assert.equal(samples.checkboxRadius, m['--mp-checkbox-control-border-radius'].value)
       assert.equal(
         samples.switchColor,
-        m['--mp-color-primary'].value,
+        m['--mp-sys-color-action-primary'].value,
         'checked switch follows the current brand action',
       )
       assert.equal(samples.safeBottom, '34px')

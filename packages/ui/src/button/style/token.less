@@ -1,10 +1,10 @@
 @import '../../style/theme/local-scope.less';
 // Auto-generated from W3C DTCG 2025.10 Single Source of Truth.
 :root {
-  --mp-button-border-radius: var(--mp-sys-control-radius);
+  --mp-button-border-radius: var(--mp-sys-control-border-radius);
   --mp-button-content-gap: var(--mp-sys-space-3);
   --mp-button-danger-color: var(--mp-sys-color-status-danger);
-  --mp-button-danger-disabled-color: color-mix(
+  --mp-button-danger-color-disabled: color-mix(
     in srgb,
     var(--mp-button-danger-color) 42%,
     var(--mp-sys-color-surface-default)
@@ -26,15 +26,15 @@
     var(--mp-button-default-foreground-color) var(--mp-sys-recipe-tonal-neutral-default),
     transparent
   );
-  --mp-button-disabled-color: var(--mp-color-fill-2);
+  --mp-button-color-disabled: var(--mp-sys-color-fill-subtle);
   --mp-button-disabled-solid-text-color: var(--mp-sys-color-content-on-dark);
-  --mp-button-disabled-text-color: var(--mp-sys-color-content-disabled);
-  --mp-button-focus-color: var(--mp-sys-color-accent);
+  --mp-button-text-color-disabled: var(--mp-sys-color-content-disabled);
+  --mp-button-color-focus: var(--mp-sys-color-accent);
   --mp-button-focus-ring-color: var(--mp-sys-focus-ring-color);
   --mp-button-focus-ring-offset: var(--mp-sys-focus-ring-offset);
   --mp-button-focus-ring-width: var(--mp-sys-focus-ring-width);
   --mp-button-info-color: var(--mp-sys-color-status-info);
-  --mp-button-info-disabled-color: color-mix(
+  --mp-button-info-color-disabled: color-mix(
     in srgb,
     var(--mp-button-info-color) 42%,
     var(--mp-sys-color-surface-default)
@@ -55,7 +55,7 @@
   --mp-button-plain-state-opacity-active: var(--mp-sys-state-plain-opacity-active);
   --mp-button-plain-state-opacity-hover: var(--mp-sys-state-plain-opacity-hover);
   --mp-button-primary-color: var(--mp-sys-color-action-primary);
-  --mp-button-primary-disabled-color: color-mix(
+  --mp-button-primary-color-disabled: color-mix(
     in srgb,
     var(--mp-button-primary-color) 42%,
     var(--mp-sys-color-surface-default)
@@ -85,7 +85,7 @@
   --mp-button-state-opacity-active: var(--mp-sys-state-opacity-active);
   --mp-button-state-opacity-hover: var(--mp-sys-state-opacity-hover);
   --mp-button-success-color: var(--mp-sys-color-status-success);
-  --mp-button-success-disabled-color: color-mix(
+  --mp-button-success-color-disabled: color-mix(
     in srgb,
     var(--mp-button-success-color) 42%,
     var(--mp-sys-color-surface-default)
@@ -108,7 +108,7 @@
     transparent
   );
   --mp-button-warning-color: var(--mp-sys-color-status-warning);
-  --mp-button-warning-disabled-color: color-mix(
+  --mp-button-warning-color-disabled: color-mix(
     in srgb,
     var(--mp-button-warning-color) 42%,
     var(--mp-sys-color-surface-default)

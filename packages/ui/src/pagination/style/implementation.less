@@ -69,20 +69,20 @@
       height: var(--mp-pagination-icon-size);
     }
     &:hover:not(:disabled) {
-      background: var(--mp-pagination-hover-background-color);
+      background: var(--mp-pagination-background-color-hover);
     }
     &--active,
     &--active:hover:not(:disabled) {
-      background: var(--mp-pagination-active-background-color);
-      color: var(--mp-pagination-active-color);
+      background: var(--mp-pagination-background-color-active);
+      color: var(--mp-pagination-color-active);
     }
     &:disabled {
-      color: var(--mp-pagination-disabled-color);
+      color: var(--mp-pagination-color-disabled);
       cursor: not-allowed;
       box-shadow: none;
     }
     &--active:disabled {
-      background: var(--mp-pagination-disabled-background-color);
+      background: var(--mp-pagination-background-color-disabled);
     }
   }
   &__input {

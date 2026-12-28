@@ -11,7 +11,7 @@
     />
     <mp-statistic title="New users" :value="1280" show-group-separator>
       <template #extra>
-        <span style="color: var(--mp-color-success)">Compared with last week +8.4%</span>
+        <span style="color: var(--mp-sys-color-status-success)">Compared with last week +8.4%</span>
       </template>
     </mp-statistic>
   </mp-space>
@@ -20,7 +20,7 @@
 <style scoped>
 .statistic-example__hint {
   margin: 0 0 12px;
-  color: var(--mp-color-text-3);
+  color: var(--mp-sys-color-content-tertiary);
   font-size: var(--mp-font-size-sm);
   line-height: 1.5;
 }

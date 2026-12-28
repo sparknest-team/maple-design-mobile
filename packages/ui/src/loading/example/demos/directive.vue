@@ -22,8 +22,8 @@ const configuredDirectiveLoading = ref(false)
       v-mp-loading="{
         loading: configuredDirectiveLoading,
         tip: '加载中...',
-        color: 'var(--mp-color-primary)',
-        background: 'color-mix(in srgb, var(--mp-color-bg-white) 72%, transparent)',
+        color: 'var(--mp-sys-color-action-primary)',
+        background: 'color-mix(in srgb, var(--mp-sys-color-surface-default) 72%, transparent)',
       }"
       title="介绍"
       description="v-mp-loading 会在当前容器内渲染 Loading 遮罩，不会改变内容结构。"

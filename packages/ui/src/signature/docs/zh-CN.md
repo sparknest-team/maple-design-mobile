@@ -96,7 +96,7 @@ import { Signature, type SignatureProps, type SignatureInstance } from '@maple-d
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--mp-signature-background-color` | `var(--mp-color-fill-3)` | `background` |
+| `--mp-signature-background-color` | `var(--mp-sys-color-fill-default)` | `background` |
 | `--mp-signature-border-color` | `transparent` | `border` |
 | `--mp-signature-border-radius` | `4px` | `border-radius` |
 | `--mp-signature-error-color` | `var(--mp-sys-color-status-danger)` | 组件样式 |
@@ -116,7 +116,7 @@ import { Signature, type SignatureProps, type SignatureInstance } from '@maple-d
 
 ```css
 .component-theme {
-  --mp-signature-background-color: var(--mp-color-fill-3);
+  --mp-signature-background-color: var(--mp-sys-color-fill-default);
 }
 ```
 

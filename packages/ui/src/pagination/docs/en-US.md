@@ -182,22 +182,22 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
-| `--mp-pagination-active-background-color` | `var(--mp-sys-color-state-selected)` | `background` |
-| `--mp-pagination-active-color` | `var(--mp-sys-color-content-accent)` | `color` |
-| `--mp-pagination-disabled-background-color` | `var(--mp-color-fill-1)` | `background` |
-| `--mp-pagination-disabled-color` | `var(--mp-color-text-disabled)` | `color` |
-| `--mp-pagination-focus-color` | `var(--mp-sys-color-accent)` | Component styling |
+| `--mp-pagination-background-color-active` | `var(--mp-sys-color-state-selected)` | `background` |
+| `--mp-pagination-color-active` | `var(--mp-sys-color-content-accent)` | `color` |
+| `--mp-pagination-background-color-disabled` | `var(--mp-sys-color-surface-muted)` | `background` |
+| `--mp-pagination-color-disabled` | `var(--mp-sys-color-content-disabled)` | `color` |
+| `--mp-pagination-color-focus` | `var(--mp-sys-color-accent)` | Component styling |
 | `--mp-pagination-focus-offset` | `1px` | Component styling |
 | `--mp-pagination-focus-space` | `3px` | `padding` |
 | `--mp-pagination-focus-width` | `2px` | Component styling |
 | `--mp-pagination-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |
 | `--mp-pagination-gap` | `var(--mp-sys-space-5)` | `gap` |
-| `--mp-pagination-hover-background-color` | `var(--mp-color-fill-1)` | `background` |
+| `--mp-pagination-background-color-hover` | `var(--mp-sys-color-surface-muted)` | `background` |
 | `--mp-pagination-icon-size` | `16px` | `height`, `width` |
 | `--mp-pagination-input-width` | `32px` | `width` |
 | `--mp-pagination-item-background-color` | `transparent` | `background` |
 | `--mp-pagination-item-border-color` | `transparent` | `border` |
-| `--mp-pagination-item-border-radius` | `var(--mp-sys-control-radius)` | `border-radius` |
+| `--mp-pagination-item-border-radius` | `var(--mp-sys-control-border-radius)` | `border-radius` |
 | `--mp-pagination-item-border-width` | `var(--mp-sys-control-border-width)` | `border` |
 | `--mp-pagination-item-gap` | `var(--mp-sys-space-2)` | `gap`, `padding-inline-start` |
 | `--mp-pagination-item-padding` | `var(--mp-sys-space-4)` | `padding` |
@@ -207,7 +207,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-pagination-size-sm` | `28px` | `height`, `min-height`, `min-width` |
 | `--mp-pagination-size-xl` | `52px` | `height`, `min-height`, `min-width` |
 | `--mp-pagination-size-xs` | `24px` | `height`, `min-height`, `min-width` |
-| `--mp-pagination-text-color` | `var(--mp-color-text-1)` | `color` |
+| `--mp-pagination-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-pagination-touch-size` | `44px` | `min-height` |
 
 </div>
@@ -216,7 +216,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --mp-pagination-active-background-color: var(--mp-sys-color-state-selected);
+  --mp-pagination-background-color-active: var(--mp-sys-color-state-selected);
 }
 ```
 

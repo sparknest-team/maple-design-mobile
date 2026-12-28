@@ -359,8 +359,8 @@ import {
 | `--mp-radio-label-gap` | `0` | `margin-inline-start` |
 | `--mp-radio-label-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-radio-label-text-color-disabled` | `var(--mp-sys-color-content-disabled)` | `color` |
-| `--mp-radio-outline-border-radius` | `var(--mp-sys-control-radius)` | `border-bottom-left-radius`, `border-bottom-right-radius`, `border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius`, `border-top-left-radius`, `border-top-right-radius` |
-| `--mp-radio-segment-border-radius` | `var(--mp-sys-control-radius)` | `border-radius` |
+| `--mp-radio-outline-border-radius` | `var(--mp-sys-control-border-radius)` | `border-bottom-left-radius`, `border-bottom-right-radius`, `border-end-end-radius`, `border-end-start-radius`, `border-radius`, `border-start-end-radius`, `border-start-start-radius`, `border-top-left-radius`, `border-top-right-radius` |
+| `--mp-radio-segment-border-radius` | `var(--mp-sys-control-border-radius)` | `border-radius` |
 | `--mp-radio-status-danger-background-color` | `var(--mp-radio-status-danger-color)` | `background` |
 | `--mp-radio-status-danger-color` | `var(--mp-sys-color-status-danger)` | `background`, `border-color`, `color` |
 | `--mp-radio-status-danger-text-color` | `var(--mp-sys-color-content-on-danger)` | `color` |

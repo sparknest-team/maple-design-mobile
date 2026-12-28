@@ -99,7 +99,7 @@ const options: EllipsisProps = { 'onUpdate:expand': (expanded: boolean) => Strin
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--mp-ellipsis-focus-color` | `var(--mp-sys-color-action-primary)` | 组件样式 |
+| `--mp-ellipsis-color-focus` | `var(--mp-sys-color-action-primary)` | 组件样式 |
 | `--mp-ellipsis-focus-offset` | `2px` | 组件样式 |
 | `--mp-ellipsis-focus-width` | `2px` | 组件样式 |
 
@@ -109,7 +109,7 @@ const options: EllipsisProps = { 'onUpdate:expand': (expanded: boolean) => Strin
 
 ```css
 .component-theme {
-  --mp-ellipsis-focus-color: var(--mp-sys-color-action-primary);
+  --mp-ellipsis-color-focus: var(--mp-sys-color-action-primary);
 }
 ```
 

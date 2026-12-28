@@ -5,7 +5,7 @@
     :data-type="type"
     :data-total-months="total"
     :data-rendered-months="months.length"
-    :style="color ? { '--mp-date-calendar-selected-background-color': color } : undefined"
+    :style="color ? { '--mp-date-calendar-background-color-selected': color } : undefined"
   >
     <template v-if="mode === 'line'">
       <nav class="mp-calendar-viewport__navigation" aria-label="Calendar navigation">

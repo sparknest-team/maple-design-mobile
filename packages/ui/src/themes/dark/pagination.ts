@@ -1,7 +1,7 @@
 export default {
-  '--mp-pagination-text-color': 'var(--mp-color-text-1)',
+  '--mp-pagination-text-color': 'var(--mp-sys-color-content-primary)',
   '--mp-pagination-item-background-color': 'transparent',
-  '--mp-pagination-hover-background-color': 'var(--mp-color-fill-1)',
-  '--mp-pagination-active-background-color': 'var(--mp-color-primary-light-1)',
-  '--mp-pagination-active-color': 'var(--mp-color-primary)',
+  '--mp-pagination-background-color-hover': 'var(--mp-sys-color-surface-muted)',
+  '--mp-pagination-background-color-active': 'var(--mp-color-primary-light-1)',
+  '--mp-pagination-color-active': 'var(--mp-sys-color-action-primary)',
 }

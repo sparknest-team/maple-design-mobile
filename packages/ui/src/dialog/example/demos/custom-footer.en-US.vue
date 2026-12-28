@@ -8,7 +8,7 @@ const slotsOpen = ref(false)
   <mp-button status="warning" block @click="slotsOpen = true">Custom slot</mp-button>
   <mp-dialog v-model:open="slotsOpen">
     <template #title>
-      <m-icon-info-circle-fill color="var(--mp-color-primary)" />
+      <m-icon-info-circle-fill color="var(--mp-sys-color-action-primary)" />
     </template>
     <mp-cell>Calligraphy practice Flowing brushwork</mp-cell>
     <mp-cell>Calligraphy practice Flowing brushwork</mp-cell>

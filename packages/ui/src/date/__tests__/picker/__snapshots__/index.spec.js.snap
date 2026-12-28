@@ -587,7 +587,7 @@ exports[`datePicker style and type 2`] = `
         <div class="mp-date-picker__editor-main">
           <!--v-if-->
           <div class="mp-date-picker__body mp-date-picker__body--viewport">
-            <section class="mp-calendar-viewport" data-mode="scroll" data-type="date" data-total-months="36" data-rendered-months="4" style="--mp-date-calendar-selected-background-color: #7bb872;">
+            <section class="mp-calendar-viewport" data-mode="scroll" data-type="date" data-total-months="36" data-rendered-months="4" style="--mp-date-calendar-background-color-selected: #7bb872;">
               <div class="mp-calendar-viewport__weekdays mp-calendar-viewport__weekdays--sticky" aria-hidden="true">
                 <!--v-if--><span class="mp-calendar-viewport__weekday">日</span><span class="mp-calendar-viewport__weekday">一</span><span class="mp-calendar-viewport__weekday">二</span><span class="mp-calendar-viewport__weekday">三</span><span class="mp-calendar-viewport__weekday">四</span><span class="mp-calendar-viewport__weekday">五</span><span class="mp-calendar-viewport__weekday">六</span>
               </div>
@@ -638,7 +638,7 @@ exports[`test datePicker style and type > datePicker style and date 1`] = `
         <div class="mp-date-picker__editor-main">
           <!--v-if-->
           <div class="mp-date-picker__body mp-date-picker__body--viewport">
-            <section class="mp-calendar-viewport" data-mode="scroll" data-type="date" data-total-months="25" data-rendered-months="4" style="--mp-date-calendar-selected-background-color: #7bb872;">
+            <section class="mp-calendar-viewport" data-mode="scroll" data-type="date" data-total-months="25" data-rendered-months="4" style="--mp-date-calendar-background-color-selected: #7bb872;">
               <div class="mp-calendar-viewport__weekdays mp-calendar-viewport__weekdays--sticky" aria-hidden="true">
                 <!--v-if--><span class="mp-calendar-viewport__weekday">日</span><span class="mp-calendar-viewport__weekday">一</span><span class="mp-calendar-viewport__weekday">二</span><span class="mp-calendar-viewport__weekday">三</span><span class="mp-calendar-viewport__weekday">四</span><span class="mp-calendar-viewport__weekday">五</span><span class="mp-calendar-viewport__weekday">六</span>
               </div>

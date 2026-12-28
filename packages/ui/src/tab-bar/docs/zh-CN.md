@@ -208,23 +208,23 @@ import {
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--mp-tab-bar-background-color` | `var(--mp-color-bg-2)` | `background-color` |
-| `--mp-tab-bar-border-color` | `var(--mp-color-border-2)` | `border-top` |
+| `--mp-tab-bar-background-color` | `var(--mp-sys-color-surface-default)` | `background-color` |
+| `--mp-tab-bar-border-color` | `var(--mp-sys-color-border-default)` | `border-top` |
 | `--mp-tab-bar-fab-border-radius` | `50%` | `border-radius` |
 | `--mp-tab-bar-fab-offset` | `4px` | `inset-inline-end`, `margin-inline-end` |
 | `--mp-tab-bar-height` | `50px` | `height`, `inset-inline-end`, `margin-inline-end`, `margin-inline-start`, `width` |
-| `--mp-tab-bar-item-active-background-color` | `transparent` | `background-color` |
-| `--mp-tab-bar-item-active-color` | `var(--mp-sys-color-action-primary)` | `color` |
-| `--mp-tab-bar-item-focus-color` | `currentColor` | 组件样式 |
+| `--mp-tab-bar-item-background-color-active` | `transparent` | `background-color` |
+| `--mp-tab-bar-item-color-active` | `var(--mp-sys-color-action-primary)` | `color` |
+| `--mp-tab-bar-item-color-focus` | `currentColor` | 组件样式 |
 | `--mp-tab-bar-item-focus-offset` | `-2px` | 组件样式 |
 | `--mp-tab-bar-item-focus-width` | `2px` | 组件样式 |
 | `--mp-tab-bar-item-font-size` | `var(--mp-font-size-sm)` | `font-size` |
 | `--mp-tab-bar-item-icon-margin-bottom` | `5px` | `margin-top` |
 | `--mp-tab-bar-item-icon-size` | `22px` | `font-size` |
-| `--mp-tab-bar-item-inactive-color` | `var(--mp-color-text-2)` | `color` |
+| `--mp-tab-bar-item-inactive-color` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-tab-bar-item-line-height` | `1` | `line-height` |
-| `--mp-tab-bar-item-variant-active-background-color` | `color-mix(in srgb, var(--mp-sys-color-action-primary) 14%, var(--mp-tab-bar-background-color))` | `background-color` |
-| `--mp-tab-bar-item-variant-active-color` | `var(--mp-sys-color-action-primary)` | `color` |
+| `--mp-tab-bar-item-variant-background-color-active` | `color-mix(in srgb, var(--mp-sys-color-action-primary) 14%, var(--mp-tab-bar-background-color))` | `background-color` |
+| `--mp-tab-bar-item-variant-color-active` | `var(--mp-sys-color-action-primary)` | `color` |
 | `--mp-tab-bar-item-variant-icon-container-border-radius` | `100px` | `border-radius` |
 | `--mp-tab-bar-item-variant-icon-container-height` | `30px` | `height` |
 | `--mp-tab-bar-item-variant-icon-container-max-width` | `58px` | `max-width` |
@@ -237,7 +237,7 @@ import {
 
 ```css
 .component-theme {
-  --mp-tab-bar-background-color: var(--mp-color-bg-2);
+  --mp-tab-bar-background-color: var(--mp-sys-color-surface-default);
 }
 ```
 

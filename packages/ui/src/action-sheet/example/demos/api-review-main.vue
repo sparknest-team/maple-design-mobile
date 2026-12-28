@@ -39,17 +39,17 @@ const rawCustomStyleActions = [
   {
     name: 'Item 01',
     icon: 'user-circle-fill',
-    color: 'var(--mp-color-success)',
+    color: 'var(--mp-sys-color-status-success)',
   },
   {
     name: 'Item 02',
     icon: 'notebook',
-    color: 'var(--mp-color-warning)',
+    color: 'var(--mp-sys-color-status-warning)',
   },
   {
     name: 'Item 03',
     icon: 'wifi',
-    color: 'var(--mp-color-info)',
+    color: 'var(--mp-sys-color-status-info)',
   },
 ]
 const actions = reactive(rawActions)

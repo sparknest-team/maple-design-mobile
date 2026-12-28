@@ -11,7 +11,7 @@ const loading = ref(false)
 <template>
   <DemoApiReviewPanel v-slot="__apiReview" v-bind="defineReviewConfig(__apiReviewRawConfig)">
     <mp-space align="center" justify="space-between">
-      <mp-loading color="var(--mp-color-info)" v-bind="__apiReview.bindings" v-on="__apiReview.listeners"
+      <mp-loading color="var(--mp-sys-color-status-info)" v-bind="__apiReview.bindings" v-on="__apiReview.listeners"
         ><template v-if="__apiReview.slotEnabled['tip']" #tip="__reviewSlot"
           ><DemoReviewSlot
             name="tip"
@@ -26,7 +26,11 @@ const loading = ref(false)
             :controls="__apiReview.controls"
             :record="__apiReview.record" /></template
       ></mp-loading>
-      <mp-loading type="cube" color="var(--mp-color-success)" v-bind="__apiReview.bindings" v-on="__apiReview.listeners"
+      <mp-loading
+        type="cube"
+        color="var(--mp-sys-color-status-success)"
+        v-bind="__apiReview.bindings"
+        v-on="__apiReview.listeners"
         ><template v-if="__apiReview.slotEnabled['tip']" #tip="__reviewSlot"
           ><DemoReviewSlot
             name="tip"
@@ -41,7 +45,11 @@ const loading = ref(false)
             :controls="__apiReview.controls"
             :record="__apiReview.record" /></template
       ></mp-loading>
-      <mp-loading type="wave" color="var(--mp-color-warning)" v-bind="__apiReview.bindings" v-on="__apiReview.listeners"
+      <mp-loading
+        type="wave"
+        color="var(--mp-sys-color-status-warning)"
+        v-bind="__apiReview.bindings"
+        v-on="__apiReview.listeners"
         ><template v-if="__apiReview.slotEnabled['tip']" #tip="__reviewSlot"
           ><DemoReviewSlot
             name="tip"
@@ -56,7 +64,11 @@ const loading = ref(false)
             :controls="__apiReview.controls"
             :record="__apiReview.record" /></template
       ></mp-loading>
-      <mp-loading type="rect" color="var(--mp-color-danger)" v-bind="__apiReview.bindings" v-on="__apiReview.listeners"
+      <mp-loading
+        type="rect"
+        color="var(--mp-sys-color-status-danger)"
+        v-bind="__apiReview.bindings"
+        v-on="__apiReview.listeners"
         ><template v-if="__apiReview.slotEnabled['tip']" #tip="__reviewSlot"
           ><DemoReviewSlot
             name="tip"
@@ -73,7 +85,7 @@ const loading = ref(false)
       ></mp-loading>
       <mp-loading
         type="disappear"
-        color="var(--mp-color-text-disabled)"
+        color="var(--mp-sys-color-content-disabled)"
         v-bind="__apiReview.bindings"
         v-on="__apiReview.listeners"
         ><template v-if="__apiReview.slotEnabled['tip']" #tip="__reviewSlot"

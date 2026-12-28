@@ -5,7 +5,7 @@ const customColor = ref(0)
 </script>
 
 <template>
-  <mp-tab-bar v-model="customColor" active-color="var(--mp-color-warning)">
+  <mp-tab-bar v-model="customColor" active-color="var(--mp-sys-color-status-warning)">
     <mp-tab-bar-item label="Home">
       <template #icon
         ><mp-icon :size="22"><m-icon-home-fill /></mp-icon

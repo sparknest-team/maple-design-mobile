@@ -35,7 +35,7 @@ function onClick(type: string) {
 
 <style scoped>
 .label {
-  color: var(--mp-color-text-3);
+  color: var(--mp-sys-color-content-tertiary);
   font-size: var(--mp-font-size-sm);
 }
 </style>

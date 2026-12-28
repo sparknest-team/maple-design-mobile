@@ -1,9 +1,9 @@
 export default {
   '--mp-collapse-title-text-color': '#fff',
-  '--mp-collapse-title-background-color': 'var(--mp-color-bg-4)',
-  '--mp-collapse-title-background-color-active': 'var(--mp-color-bg-4)',
-  '--mp-collapse-title-background-color-disabled': 'var(--mp-color-bg-4)',
-  '--mp-collapse-content-background-color': 'var(--mp-color-bg-4)',
+  '--mp-collapse-title-background-color': 'var(--mp-sys-color-surface-elevated)',
+  '--mp-collapse-title-background-color-active': 'var(--mp-sys-color-surface-elevated)',
+  '--mp-collapse-title-background-color-disabled': 'var(--mp-sys-color-surface-elevated)',
+  '--mp-collapse-content-background-color': 'var(--mp-sys-color-surface-elevated)',
   '--mp-collapse-content-text-color': '#fff',
   '--mp-collapse-title-font-size': 'var(--mp-font-size-lg)',
   '--mp-collapse-title-padding-vertical': '10px',
@@ -12,5 +12,5 @@ export default {
   '--mp-collapse-content-padding-vertical': '10px',
   '--mp-collapse-item-margin-top': '16px',
   '--mp-collapse-title-text-color-disabled': '#bdbdbd',
-  '--mp-collapse-item-border-color': 'var(--mp-color-border-2)',
+  '--mp-collapse-item-border-color': 'var(--mp-sys-color-border-default)',
 }

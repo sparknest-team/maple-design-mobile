@@ -17,6 +17,8 @@ const routes: RouteRecordRaw[] = [
   { path: '/', redirect: '/zh-CN/' },
   { path: '/zh-CN/guide/design-token-reference/', redirect: '/zh-CN/guide/design-tokens/' },
   { path: '/en-US/guide/design-token-reference/', redirect: '/en-US/guide/design-tokens/' },
+  { path: '/zh-CN/practices/utility-spec/', redirect: '/zh-CN/guide/style/utilities/' },
+  { path: '/en-US/practices/utility-spec/', redirect: '/en-US/guide/style/utilities/' },
 ]
 
 for (const page of pages) {

@@ -139,13 +139,13 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
-| `--mp-link-background-color-active` | `var(--mp-color-fill-3)` | `background-color` |
-| `--mp-link-background-color-hover` | `var(--mp-color-fill-2)` | `background-color` |
+| `--mp-link-background-color-active` | `var(--mp-sys-color-fill-default)` | `background-color` |
+| `--mp-link-background-color-hover` | `var(--mp-sys-color-fill-subtle)` | `background-color` |
 | `--mp-link-border-radius` | `var(--mp-sys-radius-md)` | `border-radius` |
 | `--mp-link-danger-color` | `var(--mp-sys-color-content-danger)` | `color` |
 | `--mp-link-default-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-link-disabled-color` | `var(--mp-sys-color-content-disabled)` | `color` |
-| `--mp-link-focus-color` | `currentColor` | Component styling |
+| `--mp-link-color-disabled` | `var(--mp-sys-color-content-disabled)` | `color` |
+| `--mp-link-color-focus` | `currentColor` | Component styling |
 | `--mp-link-focus-offset` | `2px` | Component styling |
 | `--mp-link-focus-opacity` | `0.8` | Component styling |
 | `--mp-link-focus-width` | `2px` | Component styling |
@@ -158,7 +158,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-link-padding-vertical` | `1px` | `padding` |
 | `--mp-link-primary-color` | `var(--mp-sys-color-content-brand)` | `color` |
 | `--mp-link-secondary-color` | `var(--mp-sys-color-content-secondary)` | `color` |
-| `--mp-link-size-icon` | `var(--mp-link-icon-size)` | `font-size` |
+| `--mp-link-icon-size` | `var(--mp-link-icon-size)` | `font-size` |
 | `--mp-link-size-lg-font-size` | `var(--mp-sys-font-size-lg)` | `font-size` |
 | `--mp-link-size-md-font-size` | `var(--mp-link-font-size)` | `font-size` |
 | `--mp-link-size-sm-font-size` | `var(--mp-sys-font-size-sm)` | `font-size` |
@@ -170,28 +170,28 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-link-text-color` | `var(--mp-link-primary-color)` | `color` |
 | `--mp-link-text-color-active` | `var(--mp-link-text-color)` | `color` |
 | `--mp-link-text-color-default` | `var(--mp-link-default-color)` | `color` |
-| `--mp-link-text-color-disabled` | `var(--mp-link-disabled-color)` | `color` |
+| `--mp-link-text-color-disabled` | `var(--mp-link-color-disabled)` | `color` |
 | `--mp-link-text-color-error` | `var(--mp-link-danger-color)` | `color` |
 | `--mp-link-text-color-error-active` | `var(--mp-link-text-color-error)` | `color` |
-| `--mp-link-text-color-error-disabled` | `var(--mp-link-disabled-color)` | `color` |
+| `--mp-link-text-color-error-disabled` | `var(--mp-link-color-disabled)` | `color` |
 | `--mp-link-text-color-error-hover` | `var(--mp-link-text-color-error)` | `color` |
-| `--mp-link-text-color-error-loading` | `var(--mp-link-disabled-color)` | `color` |
+| `--mp-link-text-color-error-loading` | `var(--mp-link-color-disabled)` | `color` |
 | `--mp-link-text-color-hover` | `var(--mp-link-text-color)` | `color` |
 | `--mp-link-text-color-info` | `var(--mp-link-info-color)` | `color` |
-| `--mp-link-text-color-loading` | `var(--mp-link-disabled-color)` | `color` |
+| `--mp-link-text-color-loading` | `var(--mp-link-color-disabled)` | `color` |
 | `--mp-link-text-color-primary` | `var(--mp-link-primary-color)` | `color` |
 | `--mp-link-text-color-secondary` | `var(--mp-link-secondary-color)` | `color` |
 | `--mp-link-text-color-success` | `var(--mp-link-success-color)` | `color` |
 | `--mp-link-text-color-success-active` | `var(--mp-link-text-color-success)` | `color` |
-| `--mp-link-text-color-success-disabled` | `var(--mp-link-disabled-color)` | `color` |
+| `--mp-link-text-color-success-disabled` | `var(--mp-link-color-disabled)` | `color` |
 | `--mp-link-text-color-success-hover` | `var(--mp-link-text-color-success)` | `color` |
-| `--mp-link-text-color-success-loading` | `var(--mp-link-disabled-color)` | `color` |
+| `--mp-link-text-color-success-loading` | `var(--mp-link-color-disabled)` | `color` |
 | `--mp-link-text-color-tertiary` | `var(--mp-link-tertiary-color)` | `color` |
 | `--mp-link-text-color-warning` | `var(--mp-link-warning-color)` | `color` |
 | `--mp-link-text-color-warning-active` | `var(--mp-link-text-color-warning)` | `color` |
-| `--mp-link-text-color-warning-disabled` | `var(--mp-link-disabled-color)` | `color` |
+| `--mp-link-text-color-warning-disabled` | `var(--mp-link-color-disabled)` | `color` |
 | `--mp-link-text-color-warning-hover` | `var(--mp-link-text-color-warning)` | `color` |
-| `--mp-link-text-color-warning-loading` | `var(--mp-link-disabled-color)` | `color` |
+| `--mp-link-text-color-warning-loading` | `var(--mp-link-color-disabled)` | `color` |
 | `--mp-link-transition-duration` | `0.15s` | `transition` |
 | `--mp-link-warning-color` | `var(--mp-sys-color-content-warning)` | `color` |
 

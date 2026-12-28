@@ -104,10 +104,10 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
-| `--mp-cell-border-color` | `var(--mp-color-border-2)` | `border-bottom` |
+| `--mp-cell-border-color` | `var(--mp-sys-color-border-default)` | `border-bottom` |
 | `--mp-cell-border-left` | `16px` | `left` |
 | `--mp-cell-border-right` | `16px` | `right` |
-| `--mp-cell-color` | `var(--mp-color-text)` | `color` |
+| `--mp-cell-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-cell-description-color` | `rgba(0, 0, 0, 0.6)` | `color` |
 | `--mp-cell-description-font-size` | `var(--mp-font-size-sm)` | `font-size` |
 | `--mp-cell-description-margin-top` | `4px` | `margin-top` |
@@ -123,7 +123,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --mp-cell-border-color: var(--mp-color-border-2);
+  --mp-cell-border-color: var(--mp-sys-color-border-default);
 }
 ```
 

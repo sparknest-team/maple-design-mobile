@@ -10,7 +10,7 @@ test('non-Firefly theme palettes preserve the current semantic token contract', 
       // guard every value against the current semantic role baseline.
       const entries = Object.entries(Themes[brand][mode])
         .map(([key, value]) => [
-          key === '--mp-switch-checked-text-color' ? '--mp-internal-switch-checked-text-color' : key,
+          key === '--mp-switch-text-color-checked' ? '--mp-internal-switch-checked-text-color' : key,
           value,
         ])
         .sort(([a], [b]) => a.localeCompare(b))
@@ -19,8 +19,8 @@ test('non-Firefly theme palettes preserve the current semantic token contract', 
   }
   expect(hashes).toMatchInlineSnapshot(`
     {
-      "default.dark": "86142123f1a93c13cd3a5cbab22d570434805f76f8f5f726317e49f4c3f3afda",
-      "default.light": "234256a58194185dda938f65083e0b4a6f06c578ad366a3422f96550506193e6",
+      "default.dark": "b88a1014610818d82a47efddd364341b29e6f73bd6cbe022b2bbee429387b41e",
+      "default.light": "990b2f9343624edc1adf1d6de1020294b5dd66554ce290156918fa531c6efb4e",
     }
   `)
 })

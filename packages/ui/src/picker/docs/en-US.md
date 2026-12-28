@@ -223,21 +223,21 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
-| `--mp-picker-background-color` | `var(--mp-color-body)` | `background`, `background-image` |
+| `--mp-picker-background-color` | `var(--mp-sys-color-surface-page)` | `background`, `background-image` |
 | `--mp-picker-mask-background-image` | `linear-gradient(180deg, color-mix(in srgb, var(--mp-picker-background-color) 90%, transparent), color-mix(in srgb, var(--mp-picker-background-color) 40%, transparent)), linear-gradient(0deg, color-mix(in srgb, var(--mp-picker-background-color) 90%, transparent), color-mix(in srgb, var(--mp-picker-background-color) 40%, transparent))` | `background-image` |
-| `--mp-picker-option-active-text-color` | `var(--mp-picker-option-text-color)` | `color` |
+| `--mp-picker-option-text-color-active` | `var(--mp-picker-option-text-color)` | `color` |
 | `--mp-picker-option-check-color` | `var(--mp-sys-color-action-primary)` | `color` |
 | `--mp-picker-option-check-right` | `12px` | `inset-inline-end` |
 | `--mp-picker-option-check-size` | `18px` | `font-size` |
 | `--mp-picker-option-disabled-opacity` | `0.5` | `opacity` |
-| `--mp-picker-option-disabled-text-color` | `var(--mp-color-text-disabled)` | `color` |
+| `--mp-picker-option-text-color-disabled` | `var(--mp-sys-color-content-disabled)` | `color` |
 | `--mp-picker-option-font-size` | `var(--mp-font-size-lg)` | `font-size` |
 | `--mp-picker-option-padding-horizontal` | `28px` | `padding` |
-| `--mp-picker-option-text-color` | `var(--mp-color-text-1)` | `color` |
-| `--mp-picker-picked-border` | `1px solid var(--mp-color-border-2)` | `border-bottom`, `border-top` |
+| `--mp-picker-option-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-picker-picked-border` | `1px solid var(--mp-sys-color-border-default)` | `border-bottom`, `border-top` |
 | `--mp-picker-scroll-easing` | `cubic-bezier(0.23, 1, 0.68, 1)` | `transition-timing-function` |
 | `--mp-picker-title-font-size` | `var(--mp-font-size-lg)` | `font-size` |
-| `--mp-picker-title-text-color` | `var(--mp-color-text-1)` | `color` |
+| `--mp-picker-title-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-picker-toolbar-height` | `44px` | `height` |
 | `--mp-picker-toolbar-padding` | `0 4px` | `padding` |
 | `--mp-picker-transition-duration` | `250ms` | `transition` |
@@ -248,7 +248,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --mp-picker-background-color: var(--mp-color-body);
+  --mp-picker-background-color: var(--mp-sys-color-surface-page);
 }
 ```
 

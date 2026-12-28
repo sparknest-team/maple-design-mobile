@@ -90,7 +90,7 @@
     width: 100%;
     padding: 2px var(--mp-internal-temporal-panel-inset) var(--mp-sys-space-2);
     background: var(--mp-date-range-picker-background-color);
-    border-block-start: 1px solid var(--mp-color-border-2);
+    border-block-start: 1px solid var(--mp-sys-color-border-default);
     box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.04);
 
     &--expanded {
@@ -122,7 +122,7 @@
       inset-inline-start: 50%;
       inset-block-start: calc(22px + (100% - 22px) / 2);
       transform: translate(-50%, -50%);
-      color: var(--mp-color-text-3);
+      color: var(--mp-sys-color-content-tertiary);
       pointer-events: none;
     }
   }
@@ -130,7 +130,7 @@
     background:
       radial-gradient(
         circle at 8px 50%,
-        var(--mp-date-range-picker-value-active-color, var(--mp-sys-color-content-brand)) 2.5px,
+        var(--mp-date-range-picker-value-color-active, var(--mp-sys-color-content-brand)) 2.5px,
         transparent 3px
       ),
       var(--mp-internal-temporal-panel-selection-background-color);
@@ -139,7 +139,7 @@
     background:
       radial-gradient(
         circle at calc(100% - 8px) 50%,
-        var(--mp-date-range-picker-value-active-color, var(--mp-sys-color-content-brand)) 2.5px,
+        var(--mp-date-range-picker-value-color-active, var(--mp-sys-color-content-brand)) 2.5px,
         transparent 3px
       ),
       var(--mp-internal-temporal-panel-selection-background-color);
@@ -207,8 +207,8 @@
     border-radius: 50%;
   }
   .mp-calendar-viewport__grid button[aria-pressed='true'] .mp-calendar-viewport__day-value {
-    background: var(--mp-date-calendar-selected-background-color);
-    color: var(--mp-date-calendar-selected-color);
+    background: var(--mp-date-calendar-background-color-selected);
+    color: var(--mp-date-calendar-color-selected);
   }
 }
 
@@ -244,7 +244,7 @@
     min-height: var(--mp-date-range-picker-summary-touch-height);
 
     &[aria-pressed='true'] {
-      background: var(--mp-date-range-picker-summary-active-background-color);
+      background: var(--mp-date-range-picker-summary-background-color-active);
     }
 
     small {

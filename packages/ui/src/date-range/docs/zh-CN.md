@@ -540,14 +540,14 @@ import {
 | --- | --- | --- |
 | `--mp-date-range-picker-background-color` | `var(--mp-sys-color-surface-overlay)` | `background`, `background-color`, `background-image` |
 | `--mp-date-range-picker-border-radius` | `var(--mp-date-picker-border-radius, 4px)` | `border-radius` |
-| `--mp-date-range-picker-column-label-color` | `var(--mp-color-text-3)` | `color` |
+| `--mp-date-range-picker-column-label-color` | `var(--mp-sys-color-content-tertiary)` | `color` |
 | `--mp-date-range-picker-column-label-font-size` | `var(--mp-internal-temporal-panel-column-label-font-size)` | `font-size` |
 | `--mp-date-range-picker-column-label-height` | `var(--mp-internal-temporal-panel-column-label-height)` | `height` |
 | `--mp-date-range-picker-quick-time-width` | `calc(var(--mp-internal-temporal-panel-quick-time-width) - 20px)` | `flex`, `width` |
-| `--mp-date-range-picker-summary-active-background-color` | `var(--mp-sys-color-state-selected)` | `background` |
+| `--mp-date-range-picker-summary-background-color-active` | `var(--mp-sys-color-state-selected)` | `background` |
 | `--mp-date-range-picker-summary-background-color` | `var(--mp-internal-temporal-panel-summary-background-color)` | `background` |
 | `--mp-date-range-picker-summary-touch-height` | `var(--mp-internal-temporal-panel-touch-height)` | `min-height` |
-| `--mp-date-range-picker-value-active-color` | `var(--mp-sys-color-content-brand)` | `background`, `color` |
+| `--mp-date-range-picker-value-color-active` | `var(--mp-sys-color-content-brand)` | `background`, `color` |
 | `--mp-date-range-picker-value-date-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |
 | `--mp-date-range-picker-values-font-weight` | `500` | `font-weight` |
 | `--mp-date-range-title-font-size` | `var(--mp-picker-title-font-size, 16px)` | `font-size` |

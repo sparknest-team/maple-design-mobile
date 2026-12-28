@@ -9,7 +9,7 @@ Maple organizes colors, typography, spacing, border radius, motion, and z-index 
 
 | Layer | Naming pattern | Responsibility | Application guidance |
 | --- | --- | --- | --- |
-| Foundation / Reference | `--mp-color-*`, `--mp-primary-*`, etc. | Raw palettes, neutral ramps, and base scales ("what the raw value is") | Reserved for theme foundations; avoid referencing directly in business CSS |
+| Foundation / Reference | `--mp-gray-*`, `--mp-primary-*`, etc. | Raw palettes, neutral ramps, and base scales ("what the raw value is") | Reserved for theme foundations; avoid referencing directly in business CSS |
 | System | `--mp-sys-{category}-{role}` | Cross-component semantic roles ("where and why it is used") | Override when customizing global or scoped themes |
 | Component | `--mp-{component}-...` | Public customization entry points for a single component | **Preferred entry point for component-level styling** |
 | Internal | `--mp-internal-{component}-...` | Private node coordination, runtime measurements, and implementation details | Private implementation details; external reliance is unsupported |
@@ -23,7 +23,7 @@ Beyond static `:root` defaults, two runtime patterns appear in components:
 ## Selection & Override Guidelines
 
 1. **Customize a single component or local section**: Override the public **Component Token** (such as `--mp-dialog-background-color` or `--mp-button-border-radius`) for a well-bounded change.
-2. **Customize a shared structural family (all popups, options, or internal selection panels)**: Override the corresponding **System Archetype Token** (such as `--mp-sys-popup-radius`, `--mp-sys-option-radius`, or `--mp-sys-color-accent`) or shared `--mp-field-*` token so public components and shared internal sub-panels update together in a single line.
+2. **Customize a shared structural family (all popups, options, or internal selection panels)**: Override the corresponding **System Archetype Token** (such as `--mp-sys-popup-border-radius`, `--mp-sys-option-border-radius`, or `--mp-sys-color-accent`) or shared `--mp-field-*` token so public components and shared internal sub-panels update together in a single line.
 3. **Switch brand presets or light/dark mode**: Wrap the app or subtree with `<mp-theme-provider>` (using `Themes.default` or `Themes.firefly`), or override **System Tokens** at the theme level.
 4. **Respect internal implementation boundaries & paired contrast**: Never override `--mp-internal-*` state registers, parent–child layout math, or JS measurement channels (rejected by both `StyleVars` TypeScript types and theme contract checks). Whenever you customize a surface background, verify text, icon, border, and interactive state contrast together.
 
@@ -36,8 +36,8 @@ Beyond static `:root` defaults, two runtime patterns appear in components:
 /* Update floating surfaces, popup corners, and option corners globally in one place */
 .warm-theme {
   --mp-sys-color-surface-raised: #fff8ef;
-  --mp-sys-popup-radius: 16px;
-  --mp-sys-option-radius: 8px;
+  --mp-sys-popup-border-radius: 16px;
+  --mp-sys-option-border-radius: 8px;
 }
 ```
 
@@ -47,18 +47,23 @@ Beyond static `:root` defaults, two runtime patterns appear in components:
 
 | Variable | Default mapping | Intended use |
 | --- | --- | --- |
-| `--mp-sys-color-surface-page` | `var(--mp-color-bg-1)` | Application page background; not used for modal panels. |
-| `--mp-sys-color-surface-default` | `var(--mp-color-bg-2)` | Cards, standard containers, and ordinary content surfaces. |
-| `--mp-sys-color-surface-raised` | `var(--mp-color-bg-3)` | Elevated panels above page content, such as Dialog and Popup. |
-| `--mp-sys-color-surface-overlay` | `var(--mp-color-bg-5)` | Floating menus, Popover, and FloatingPanel surfaces (not backdrops). |
-| `--mp-sys-color-surface-muted` | `var(--mp-color-fill-1)` | Subtle filled containers and default `filled` form controls. |
+| `--mp-sys-color-surface-page` | `#ffffff / dark: #17171a` | Application page background; not used for modal panels. |
+| `--mp-sys-color-surface-default` | `#ffffff / dark: #232324` | Cards, standard containers, and ordinary content surfaces. |
+| `--mp-sys-color-surface-raised` | `#ffffff / dark: #2a2a2b` | Elevated panels above page content, such as Dialog and Popup. |
+| `--mp-sys-color-surface-elevated` | `#ffffff / dark: #313132` | Higher-elevation surface tier above raised containers for nested panels and dark-mode depth. |
+| `--mp-sys-color-surface-overlay` | `#ffffff / dark: #373739` | Floating menus, Popover, and FloatingPanel surfaces (not backdrops). |
+| `--mp-sys-color-surface-muted` | `var(--mp-gray-1) / dark: rgba(255, 255, 255, 0.04)` | Subtle filled containers and default `filled` form controls. |
+| `--mp-sys-color-surface-disabled` | `var(--mp-gray-3) / dark: rgba(255, 255, 255, 0.08)` | Background surface for disabled controls and non-interactive regions. |
+| `--mp-sys-color-fill-subtle` | `var(--mp-gray-2) / dark: rgba(255, 255, 255, 0.08)` | Subtle neutral fill for light hover states, secondary chips, and soft blocks. |
+| `--mp-sys-color-fill-default` | `var(--mp-gray-3) / dark: rgba(255, 255, 255, 0.12)` | Standard neutral fill for tracks, skeleton blocks, and default interactive fills. |
+| `--mp-sys-color-fill-strong` | `var(--mp-gray-4) / dark: rgba(255, 255, 255, 0.16)` | Strong neutral fill for high-emphasis neutral badges and avatar placeholders. |
 | `--mp-sys-color-surface-tooltip` | `#373739` | Dark compact tooltip surface across both light and dark modes; pair with `content-on-dark`. |
 | `--mp-sys-color-scrim` | `rgba(0, 0, 0, 0.6)` | Translucent backdrop behind modals and drawers. |
-| `--mp-sys-color-content-primary` | `var(--mp-color-text-1)` | Headings, primary body text, and primary icons on ordinary surfaces. |
-| `--mp-sys-color-content-secondary` | `var(--mp-color-text-2)` | Supporting descriptions, secondary actions, and Divider labels. |
-| `--mp-sys-color-content-tertiary` | `var(--mp-color-text-3)` | Placeholders and low-emphasis helper copy. |
-| `--mp-sys-color-content-decorative` | `var(--mp-color-text-4)` | Non-text decorative graphics such as Empty illustrations; never for readable copy. |
-| `--mp-sys-color-content-disabled` | `var(--mp-color-text-disabled)` | Disabled text and icons. |
+| `--mp-sys-color-content-primary` | `var(--mp-gray-10) / dark: rgba(255, 255, 255, 0.9)` | Headings, primary body text, and primary icons on ordinary surfaces. |
+| `--mp-sys-color-content-secondary` | `var(--mp-gray-8) / dark: rgba(255, 255, 255, 0.7)` | Supporting descriptions, secondary actions, and Divider labels. |
+| `--mp-sys-color-content-tertiary` | `var(--mp-gray-6) / dark: rgba(255, 255, 255, 0.5)` | Placeholders and low-emphasis helper copy. |
+| `--mp-sys-color-content-decorative` | `var(--mp-gray-4) / dark: rgba(255, 255, 255, 0.3)` | Non-text decorative graphics such as Empty illustrations; never for readable copy. |
+| `--mp-sys-color-content-disabled` | `var(--mp-gray-5) / dark: rgba(255, 255, 255, 0.3)` | Disabled text and icons. |
 | `--mp-sys-color-content-on-dark` | `var(--mp-color-white)` | High-contrast light foreground on **known dark surfaces**. |
 | `--mp-sys-color-content-on-bright` | `var(--mp-color-black)` | Dark foreground on **known bright surfaces**, remaining dark in dark mode. |
 | `--mp-sys-color-content-brand` | `var(--mp-sys-color-action-primary)` | Brand-colored text, icons, and matching outlines on neutral surfaces. |
@@ -66,19 +71,20 @@ Beyond static `:root` defaults, two runtime patterns appear in components:
 | `--mp-sys-color-content-success` | `var(--mp-sys-color-status-success)` | Success text, icons, and matching outlines on neutral surfaces. |
 | `--mp-sys-color-content-warning` | `var(--mp-sys-color-status-warning)` | Warning text, icons, and matching outlines on neutral surfaces. |
 | `--mp-sys-color-content-danger` | `var(--mp-sys-color-status-danger)` | Danger text, icons, and matching outlines on neutral surfaces. |
-| `--mp-sys-color-border-subtle` | `var(--mp-color-border-1)` | Subtle dividers and low-emphasis boundaries. |
-| `--mp-sys-color-border-default` | `var(--mp-color-border-2)` | Standard control borders and dividers. |
-| `--mp-sys-color-border-strong` | `var(--mp-color-border-4)` | Emphasized or interactive control borders. |
-| `--mp-sys-color-action-primary` | `var(--mp-color-primary)` | Primary action button fills and primary CTA surfaces. |
+| `--mp-sys-color-border-subtle` | `var(--mp-gray-2) / dark: rgba(255, 255, 255, 0.08)` | Subtle dividers and low-emphasis boundaries. |
+| `--mp-sys-color-border-default` | `var(--mp-gray-3) / dark: rgba(255, 255, 255, 0.12)` | Standard control borders and dividers. |
+| `--mp-sys-color-border-emphasis` | `var(--mp-gray-4) / dark: rgba(255, 255, 255, 0.2)` | Emphasized border color for hovered controls and medium-contrast boundaries. |
+| `--mp-sys-color-border-strong` | `var(--mp-gray-6) / dark: rgba(255, 255, 255, 0.3)` | Emphasized or interactive control borders. |
+| `--mp-sys-color-action-primary` | `var(--mp-primary-6)` | Primary action button fills and primary CTA surfaces. |
 | `--mp-sys-color-accent` | `var(--mp-sys-color-action-primary)` | Shared interactive selection, checkbox/radio, slider, focus-ring, and temporal active accent (allows brands like `Themes.firefly` to decouple yellow primary buttons from violet selection accents). |
 | `--mp-sys-color-content-accent` | `var(--mp-sys-color-accent)` | Accent-colored foreground text, active tabs/labels, and matching borders on neutral surfaces. |
 | `--mp-sys-color-content-on-action` | `var(--mp-sys-color-content-on-dark)` | Contrasting foreground on `action-primary` solid surfaces. |
 | `--mp-sys-color-content-on-accent` | `var(--mp-sys-color-content-on-dark)` | Contrasting foreground on `accent` solid surfaces. |
-| `--mp-sys-color-status-info` | `var(--mp-color-info)` | Info solid fills and status emphasis. |
-| `--mp-sys-color-status-success` | `var(--mp-color-success)` | Success solid fills and status emphasis. |
-| `--mp-sys-color-status-warning` | `var(--mp-color-warning)` | Warning solid fills and status emphasis. |
-| `--mp-sys-color-status-danger` | `var(--mp-color-danger)` | Danger solid fills and status emphasis. |
-| `--mp-sys-color-state-hover` | `var(--mp-color-fill-2)` | Neutral hover surface on hover-capable pointers and shared subtle fill step. |
+| `--mp-sys-color-status-info` | `var(--mp-info-6)` | Info solid fills and status emphasis. |
+| `--mp-sys-color-status-success` | `var(--mp-success-6)` | Success solid fills and status emphasis. |
+| `--mp-sys-color-status-warning` | `var(--mp-warning-6)` | Warning solid fills and status emphasis. |
+| `--mp-sys-color-status-danger` | `var(--mp-danger-6)` | Danger solid fills and status emphasis. |
+| `--mp-sys-color-state-hover` | `var(--mp-sys-color-fill-subtle)` | Neutral hover surface on hover-capable pointers and shared subtle fill step. |
 | `--mp-sys-color-state-selected` | `var(--mp-color-primary-light-1)` | Brand-tinted selected item surface. |
 
 ### Spacing, Radius, Typography, Motion, Layering & Control Density
@@ -104,16 +110,16 @@ Override a single archetype token on `<mp-theme-provider>` to restyle an entire 
 
 | Variable | Default mapping | Linked surfaces & purpose |
 | --- | --- | --- |
-| `--mp-sys-control-radius` | `var(--mp-sys-radius-md)` | Base corner radius for form controls, field triggers, and selection tags. |
+| `--mp-sys-control-border-radius` | `var(--mp-sys-radius-md)` | Base corner radius for form controls, field triggers, and selection tags. |
 | `--mp-sys-control-border-width` | `var(--mp-sys-border-width)` | Default border thickness for form controls and triggers. |
-| `--mp-sys-popup-radius` | `var(--mp-sys-radius-md)` | Shared corner radius for floating popups, dropdowns, selected-options sheets, and field presentation panels. |
+| `--mp-sys-popup-border-radius` | `var(--mp-sys-radius-md)` | Shared corner radius for floating popups, dropdowns, selected-options sheets, and field presentation panels. |
 | `--mp-sys-popup-border-color` | `var(--mp-sys-color-border-subtle)` | Shared border color for floating popups and internal presentation panels. |
 | `--mp-sys-popup-border-width` | `var(--mp-sys-border-width)` | Shared border width for popup panels. |
 | `--mp-sys-popup-shadow` | `var(--mp-sys-shadow-md)` | Shared box-shadow for floating popups and dropdown panels. |
-| `--mp-sys-option-radius` | `var(--mp-sys-radius-sm)` | Shared corner radius for menu/select options, selected-option rows, and temporal cells. |
-| `--mp-sys-option-background-hover` | `var(--mp-sys-color-state-hover)` | Shared hover background for selectable rows and option items. |
-| `--mp-sys-option-background-selected` | `var(--mp-sys-color-state-selected)` | Shared selected fill for active options, selected rows, and summary chips. |
-| `--mp-sys-surface-card-radius` | `var(--mp-sys-radius-md)` | Shared corner radius for Card and card-like containers. |
+| `--mp-sys-option-border-radius` | `var(--mp-sys-radius-sm)` | Shared corner radius for menu/select options, selected-option rows, and temporal cells. |
+| `--mp-sys-option-background-color-hover` | `var(--mp-sys-color-state-hover)` | Shared hover background for selectable rows and option items. |
+| `--mp-sys-option-background-color-selected` | `var(--mp-sys-color-state-selected)` | Shared selected fill for active options, selected rows, and summary chips. |
+| `--mp-sys-surface-card-border-radius` | `var(--mp-sys-radius-md)` | Shared corner radius for Card and card-like containers. |
 | `--mp-sys-surface-card-border-color` | `var(--mp-sys-color-border-default)` | Default border color for card containers. |
 | `--mp-sys-surface-card-border-width` | `var(--mp-sys-border-width)` | Default border width for card containers. |
 | `--mp-sys-surface-card-shadow` | `none` | Default shadow for card containers. |

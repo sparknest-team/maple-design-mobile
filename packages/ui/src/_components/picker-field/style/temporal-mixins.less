@@ -34,7 +34,7 @@
   font-size: var(--mp-internal-temporal-panel-column-label-font-size);
   line-height: 1.25;
   overflow-wrap: anywhere;
-  color: var(--mp-color-text-3);
+  color: var(--mp-sys-color-content-tertiary);
 }
 .temporal-paired-summaries() {
   display: grid;
@@ -57,7 +57,7 @@
   min-height: calc(var(--mp-internal-temporal-panel-summary-height) - var(--mp-sys-space-2) * 2);
   padding: var(--mp-sys-space-2);
   background: transparent;
-  color: var(--mp-color-text-2);
+  color: var(--mp-sys-color-content-secondary);
   border-radius: var(--mp-sys-radius-lg);
   text-align: center;
 }
@@ -84,7 +84,7 @@
     inset-block-start: 50%;
     inset-inline-start: 50%;
     transform: translate(-50%, -50%);
-    color: var(--mp-color-text-3);
+    color: var(--mp-sys-color-content-tertiary);
     pointer-events: none;
   }
   &[data-temporal-split='1'] .mp-picker__column:nth-child(1),
@@ -116,7 +116,7 @@
     background:
       radial-gradient(
         circle at 8px 50%,
-        var(--mp-date-range-picker-value-active-color, var(--mp-sys-color-content-brand)) 2.5px,
+        var(--mp-date-range-picker-value-color-active, var(--mp-sys-color-content-brand)) 2.5px,
         transparent 3px
       ),
       @selection-background;
@@ -127,7 +127,7 @@
       background:
         radial-gradient(
           circle at calc(100% - 8px) 50%,
-          var(--mp-date-range-picker-value-active-color, var(--mp-sys-color-content-brand)) 2.5px,
+          var(--mp-date-range-picker-value-color-active, var(--mp-sys-color-content-brand)) 2.5px,
           transparent 3px
         ),
         @selection-background;
@@ -147,7 +147,7 @@
   padding: 0;
   background: transparent;
   border-radius: var(--mp-sys-radius-lg);
-  color: var(--mp-color-text-2);
+  color: var(--mp-sys-color-content-secondary);
   font-family: inherit;
   font-variant-numeric: tabular-nums;
   font-size: var(--mp-sys-font-size-lg);

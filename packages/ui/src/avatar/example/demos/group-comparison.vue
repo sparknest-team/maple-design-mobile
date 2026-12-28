@@ -100,13 +100,13 @@ html[lang='en-US'] .demo-comparison-case > h4 > [lang='zh-CN'] {
 }
 .demo-comparison-case--1 {
   .label {
-    color: var(--mp-color-text-3);
+    color: var(--mp-sys-color-content-tertiary);
     font-size: var(--mp-font-size-sm);
   }
 }
 .demo-comparison-case--2 {
   .label {
-    color: var(--mp-color-text-3);
+    color: var(--mp-sys-color-content-tertiary);
     font-size: var(--mp-font-size-sm);
   }
 }

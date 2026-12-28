@@ -290,29 +290,29 @@ import type {
 | --- | --- | --- |
 | `--mp-menu-backdrop-filter` | `var(--mp-sys-backdrop-filter-popup)` | `backdrop-filter` |
 | `--mp-menu-background-color` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
-| `--mp-menu-border-color` | `var(--mp-color-fill-3)` | `background-color`, `border`, `border-top` |
-| `--mp-menu-border-radius` | `var(--mp-sys-popup-radius)` | `border-radius` |
+| `--mp-menu-border-color` | `var(--mp-sys-color-fill-default)` | `background-color`, `border`, `border-top` |
+| `--mp-menu-border-radius` | `var(--mp-sys-popup-border-radius)` | `border-radius` |
 | `--mp-menu-border-width` | `var(--mp-sys-popup-border-width)` | `border` |
 | `--mp-menu-box-shadow` | `var(--mp-sys-popup-shadow)` | `box-shadow` |
 | `--mp-menu-group-title-font-size` | `var(--mp-font-size-sm)` | `font-size` |
 | `--mp-menu-group-title-height` | `20px` | `line-height` |
 | `--mp-menu-group-title-padding` | `4px 12px` | `padding` |
-| `--mp-menu-group-title-text-color` | `var(--mp-color-text-3)` | `color` |
+| `--mp-menu-group-title-text-color` | `var(--mp-sys-color-content-tertiary)` | `color` |
 | `--mp-menu-max-height` | `278px` | `max-height` |
 | `--mp-menu-option-arrow-icon-size` | `18px` | `font-size` |
 | `--mp-menu-option-arrow-padding` | `0 6px 0 8px` | `padding` |
 | `--mp-menu-option-background-color-disabled` | `transparent` | `background` |
 | `--mp-menu-option-background-color-hover` | `var(--mp-sys-color-state-hover)` | `background-color` |
-| `--mp-menu-option-background-color-selected-hover` | `var(--mp-menu-option-selected-background-color)` | `background-color` |
-| `--mp-menu-option-disabled-color` | `var(--mp-color-text-disabled)` | `color` |
+| `--mp-menu-option-background-color-selected-hover` | `var(--mp-menu-option-background-color-selected)` | `background-color` |
+| `--mp-menu-option-color-disabled` | `var(--mp-sys-color-content-disabled)` | `color` |
 | `--mp-menu-option-icon-margin-right` | `8px` | `margin-inline-end` |
 | `--mp-menu-option-lg-font-size` | `var(--mp-font-size-lg)` | `font-size` |
 | `--mp-menu-option-lg-height` | `46px` | `height` |
 | `--mp-menu-option-md-font-size` | `var(--mp-font-size-md)` | `font-size` |
 | `--mp-menu-option-md-height` | `38px` | `height` |
 | `--mp-menu-option-padding` | `0 12px` | `padding` |
-| `--mp-menu-option-selected-background-color` | `var(--mp-sys-color-state-hover)` | `background-color` |
-| `--mp-menu-option-selected-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-menu-option-background-color-selected` | `var(--mp-sys-color-state-hover)` | `background-color` |
+| `--mp-menu-option-text-color-selected` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-menu-option-sm-font-size` | `var(--mp-font-size-sm)` | `font-size` |
 | `--mp-menu-option-sm-height` | `30px` | `height` |
 | `--mp-menu-option-suffix-margin-left` | `16px` | `margin-inline-start` |
@@ -338,9 +338,9 @@ import type {
 
 <!-- component-css-variables:end -->
 
-### 选项状态颜色
+### 颜色
 
-通过 `--mp-menu-option-selected-background-color` 设置选中背景，`--mp-menu-option-background-color-selected-hover` 设置选中后的悬停背景。禁用样式优先于选中、悬停和聚焦样式。
+通过 `--mp-menu-option-background-color-selected` 设置选中背景，`--mp-menu-option-background-color-selected-hover` 设置选中后的悬停背景。禁用样式优先于选中、悬停和聚焦样式。
 
 ### 分组样式
 

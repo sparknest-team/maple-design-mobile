@@ -34,7 +34,7 @@ const scores = reactive({
       icon="heart-fill"
       half-icon="heart-half-full"
       empty-icon="heart"
-      color="var(--mp-color-danger)"
+      color="var(--mp-sys-color-status-danger)"
       allow-half
       style="margin-top: 4px"
       v-bind="__apiReview.bindings"

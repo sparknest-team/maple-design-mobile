@@ -48,7 +48,7 @@ html[lang='en-US'] .demo-comparison-case > h4 > [lang='zh-CN'] {
 }
 .demo-comparison-case--1 {
   .countdown-example-block {
-    background: var(--mp-color-primary);
+    background: var(--mp-sys-color-action-primary);
     color: var(--mp-color-white);
     width: 30px;
     height: 30px;
@@ -67,7 +67,7 @@ html[lang='en-US'] .demo-comparison-case > h4 > [lang='zh-CN'] {
 }
 .demo-comparison-case--2 {
   .countdown-example-block {
-    background: var(--mp-color-primary);
+    background: var(--mp-sys-color-action-primary);
     color: var(--mp-color-white);
     width: 30px;
     height: 30px;
@@ -86,7 +86,7 @@ html[lang='en-US'] .demo-comparison-case > h4 > [lang='zh-CN'] {
 }
 .demo-comparison-case--3 {
   .countdown-example-block {
-    background: var(--mp-color-primary);
+    background: var(--mp-sys-color-action-primary);
     color: var(--mp-color-white);
     width: 30px;
     height: 30px;

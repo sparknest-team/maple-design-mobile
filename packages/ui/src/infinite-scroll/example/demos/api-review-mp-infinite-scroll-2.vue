@@ -78,6 +78,6 @@ onDeactivated(() => {
 .infinite-scroll-demo {
   height: 280px;
   overflow-y: auto;
-  background: var(--mp-color-bg-1);
+  background: var(--mp-sys-color-surface-page);
 }
 </style>

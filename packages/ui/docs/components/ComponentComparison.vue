@@ -250,9 +250,9 @@ function reset() {
   gap: 12px 28px;
   margin: 24px 0;
   padding: 20px;
-  background: var(--mp-color-fill-1);
+  background: var(--mp-sys-color-surface-muted);
   border-radius: 10px;
-  color: var(--mp-color-text-2);
+  color: var(--mp-sys-color-content-secondary);
 }
 .comparison-summary strong {
   font-size: 24px;
@@ -269,7 +269,7 @@ function reset() {
   flex-direction: column;
   gap: 8px;
   flex: 1 1 160px;
-  color: var(--mp-color-text-2);
+  color: var(--mp-sys-color-content-secondary);
   font-size: 13px;
   min-width: 0;
 }
@@ -282,16 +282,16 @@ function reset() {
   width: 100%;
   min-height: 44px;
   padding: 8px 10px;
-  border: 1px solid var(--mp-color-border-2);
+  border: 1px solid var(--mp-sys-color-border-default);
   border-radius: 6px;
-  color: var(--mp-color-text-1);
-  background: var(--mp-color-bg-1);
+  color: var(--mp-sys-color-content-primary);
+  background: var(--mp-sys-color-surface-page);
   font: inherit;
 }
 .comparison-priorities {
   margin-top: 20px;
   padding: 16px;
-  background: var(--mp-color-fill-1);
+  background: var(--mp-sys-color-surface-muted);
   border-radius: 8px;
 }
 .comparison-priorities summary,
@@ -301,7 +301,7 @@ function reset() {
 }
 .comparison-increment {
   margin-top: 18px;
-  border-top: 1px solid var(--mp-color-border-2);
+  border-top: 1px solid var(--mp-sys-color-border-default);
   padding-top: 14px;
 }
 .comparison-increment p {
@@ -310,12 +310,12 @@ function reset() {
 }
 .comparison-feature-points {
   margin-top: 18px;
-  border-top: 1px solid var(--mp-color-border-2);
+  border-top: 1px solid var(--mp-sys-color-border-default);
   padding-top: 14px;
 }
 .comparison-point {
   padding: 14px 0;
-  border-bottom: 1px solid var(--mp-color-border-2);
+  border-bottom: 1px solid var(--mp-sys-color-border-default);
 }
 .comparison-point > div {
   margin: 8px 0;
@@ -323,20 +323,20 @@ function reset() {
 .comparison-point-status {
   display: inline-block;
   font-size: 12px;
-  color: var(--mp-color-text-2);
+  color: var(--mp-sys-color-content-secondary);
   margin-left: 8px;
 }
 .comparison-point-status[data-status='candidate'] {
-  color: var(--mp-color-warning);
+  color: var(--mp-sys-color-status-warning);
 }
 .comparison-count,
 .comparison-note {
-  color: var(--mp-color-text-3);
+  color: var(--mp-sys-color-content-tertiary);
   font-size: 13px;
   line-height: 1.8;
 }
 .comparison-card {
-  border: 1px solid var(--mp-color-border-2);
+  border: 1px solid var(--mp-sys-color-border-default);
   border-radius: 12px;
   padding: 22px;
   margin: 16px 0;
@@ -350,7 +350,7 @@ function reset() {
   align-items: center;
 }
 .comparison-group {
-  color: var(--mp-color-text-3);
+  color: var(--mp-sys-color-content-tertiary);
   font-size: 12px;
 }
 .comparison-card h2 {
@@ -359,18 +359,18 @@ function reset() {
   font-size: 20px;
 }
 .comparison-card h2 a {
-  color: var(--mp-color-text-1);
+  color: var(--mp-sys-color-content-primary);
 }
 .comparison-card h2 a:hover {
   color: var(--mp-sys-color-content-primary);
 }
 .comparison-demo-count {
-  color: var(--mp-color-text-3);
+  color: var(--mp-sys-color-content-tertiary);
   font-size: 12px;
 }
 .comparison-feature {
   line-height: 1.9;
-  color: var(--mp-color-text-2);
+  color: var(--mp-sys-color-content-secondary);
 }
 .comparison-demo-links {
   display: flex;
@@ -380,22 +380,22 @@ function reset() {
 }
 .comparison-references {
   margin-top: 20px;
-  border-top: 1px solid var(--mp-color-border-2);
+  border-top: 1px solid var(--mp-sys-color-border-default);
   padding-top: 14px;
 }
 .comparison-references summary {
   cursor: pointer;
-  color: var(--mp-color-text-2);
+  color: var(--mp-sys-color-content-secondary);
   line-height: 1.8;
 }
 .comparison-references summary span {
   font-size: 12px;
   margin-left: 10px;
-  color: var(--mp-color-text-3);
+  color: var(--mp-sys-color-content-tertiary);
 }
 .comparison-reference {
   padding: 14px 0;
-  border-bottom: 1px solid var(--mp-color-border-2);
+  border-bottom: 1px solid var(--mp-sys-color-border-default);
 }
 .comparison-reference:last-child {
   border-bottom: 0;
@@ -408,7 +408,7 @@ function reset() {
   align-items: baseline;
 }
 .comparison-reference-heading span {
-  color: var(--mp-color-text-3);
+  color: var(--mp-sys-color-content-tertiary);
   font-size: 12px;
 }
 .comparison-reference ul {
@@ -423,10 +423,10 @@ function reset() {
 .comparison-empty button {
   cursor: pointer;
   padding: 10px 20px;
-  border: 1px solid var(--mp-color-border-2);
+  border: 1px solid var(--mp-sys-color-border-default);
   border-radius: 6px;
   color: var(--mp-sys-color-content-primary);
-  background: var(--mp-color-bg-1);
+  background: var(--mp-sys-color-surface-page);
   font: inherit;
 }
 .comparison-more {
@@ -434,7 +434,7 @@ function reset() {
   margin: 24px auto;
 }
 .component-comparison :is(input, select, button, summary, a):focus-visible {
-  outline: 2px solid var(--mp-color-primary);
+  outline: 2px solid var(--mp-sys-color-action-primary);
   outline-offset: 3px;
 }
 @media (max-width: 600px) {

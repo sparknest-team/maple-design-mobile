@@ -148,14 +148,14 @@ test('surface themes and utilities corner-radius/shape layering in Chinese and E
     assert.match(button.content[0].text, /\bshape\b/)
     const tokenHits = await client.callTool({
       name: 'search_components',
-      arguments: { query: '--mp-sys-popup-radius', locale },
+      arguments: { query: '--mp-sys-popup-border-radius', locale },
     })
     assert.match(tokenHits.content[0].text, /^design-tokens —/m)
     const tokenGuide = await client.callTool({
       name: 'get_component',
       arguments: { component: 'design-tokens', locale },
     })
-    assert.ok(tokenGuide.content[0].text.includes('--mp-sys-popup-radius'))
+    assert.ok(tokenGuide.content[0].text.includes('--mp-sys-popup-border-radius'))
     assert.ok(tokenGuide.content[0].text.includes('--mp-internal-'))
   }
   const snapshot = await buildSnapshot(fileURLToPath(new URL('../../packages/ui/src', import.meta.url)), '1.0.0')

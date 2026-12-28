@@ -17,6 +17,6 @@
   height: 220px;
   padding: 16px;
   overflow: hidden;
-  background: var(--mp-color-fill-2);
+  background: var(--mp-sys-color-fill-subtle);
 }
 </style>

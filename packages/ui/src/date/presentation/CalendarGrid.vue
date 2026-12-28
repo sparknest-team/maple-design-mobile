@@ -258,7 +258,7 @@ const todayPoint = computed(() => {
 
 const rootStyle = computed<CSSProperties>(() => ({
   touchAction: props.touchable === false ? undefined : 'pan-y pinch-zoom',
-  ...(props.color ? { '--mp-date-calendar-selected-background-color': props.color } : {}),
+  ...(props.color ? { '--mp-date-calendar-background-color-selected': props.color } : {}),
 }))
 
 function monthOptionLabel(monthValue: string): string {

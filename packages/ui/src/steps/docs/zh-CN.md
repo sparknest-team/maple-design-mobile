@@ -158,7 +158,7 @@ Steps 继承最近的 `dir="ltr"` 或 `dir="rtl"`，支持运行时切换。横�
 | `--mp-steps-arrow-item-title-font-weight-active` | `500` | `font-weight` |
 | `--mp-steps-arrow-size-md-title-padding-left` | `16px` | `padding-inline-start` |
 | `--mp-steps-arrow-size-sm-title-padding-left` | `20px` | `padding-inline-start` |
-| `--mp-steps-changeable-hover-text-color` | `var(--mp-sys-color-content-brand)` | `color` |
+| `--mp-steps-changeable-text-color-hover` | `var(--mp-sys-color-content-brand)` | `color` |
 | `--mp-steps-circle-horizontal-item-description-margin-top` | `2px` | `margin-top` |
 | `--mp-steps-circle-item-background-color-error` | `var(--mp-sys-color-content-danger)` | `background-color` |
 | `--mp-steps-circle-item-background-color-finish` | `var(--mp-sys-color-state-selected)` | `background-color` |

@@ -421,7 +421,7 @@ import { Dialog, type DialogProps, type DialogInstance } from '@maple-design/ui-
 | `--mp-dialog-backdrop-filter` | `var(--mp-sys-backdrop-filter-popup)` | `backdrop-filter` |
 | `--mp-dialog-background-color` | `var(--mp-sys-color-surface-raised)` | `background` |
 | `--mp-dialog-border-color` | `var(--mp-sys-popup-border-color)` | `border` |
-| `--mp-dialog-border-radius` | `var(--mp-sys-popup-radius)` | `border-radius` |
+| `--mp-dialog-border-radius` | `var(--mp-sys-popup-border-radius)` | `border-radius` |
 | `--mp-dialog-border-width` | `var(--mp-sys-popup-border-width)` | `border` |
 | `--mp-dialog-box-shadow` | `var(--mp-sys-shadow-lg)` | `box-shadow` |
 | `--mp-dialog-close-button-color` | `var(--mp-sys-color-content-secondary)` | `color` |
@@ -440,7 +440,7 @@ import { Dialog, type DialogProps, type DialogInstance } from '@maple-design/ui-
 | `--mp-dialog-max-height` | `90vh`<br>`80dvh` | `max-height` |
 | `--mp-dialog-overlay-background-color` | `var(--mp-sys-color-scrim)` | `background-color` |
 | `--mp-dialog-simple-actions-gap` | `0` | `margin-top` |
-| `--mp-dialog-simple-border-radius` | `var(--mp-sys-popup-radius)` | `border-radius` |
+| `--mp-dialog-simple-border-radius` | `var(--mp-sys-popup-border-radius)` | `border-radius` |
 | `--mp-dialog-simple-content-gap` | `0` | `margin-top` |
 | `--mp-dialog-simple-padding` | `20px` | `padding` |
 | `--mp-dialog-simple-width` | `280px` | `width` |

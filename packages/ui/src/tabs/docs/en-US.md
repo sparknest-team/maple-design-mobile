@@ -268,7 +268,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-tabs-focus-width` | `2px` | Component styling |
 | `--mp-tabs-group-padding` | `var(--mp-sys-space-2)` | `padding` |
 | `--mp-tabs-header-padding` | `var(--mp-sys-space-4)` | `padding-inline` |
-| `--mp-tabs-hover-background-color` | `var(--mp-sys-color-state-hover)` | `background` |
+| `--mp-tabs-background-color-hover` | `var(--mp-sys-color-state-hover)` | `background` |
 | `--mp-tabs-icon-gap` | `var(--mp-sys-space-3)` | `gap` |
 | `--mp-tabs-indicator-border-radius` | `1px` | `border-radius` |
 | `--mp-tabs-indicator-size` | `2px` | `height`, `width` |

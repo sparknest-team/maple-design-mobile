@@ -50,7 +50,7 @@ UnoCSS 和 Tailwind **二选一配置**，但组件里的类名完全相同。�
 | Preset 颜色    | `mp-bg-primary` `mp-text-success` | 需配置 preset                         |
 | Preset 字号    | `mp-text-xs` … `mp-text-lg`       | 挂 `--mp-font-size-*`                 |
 | Preset 断点    | `sm:` `md:` `lg:` `xl:`           | 数值与设计对齐                        |
-| 固定 Utilities | `mp-text-1` `mp-fill-1`           | 仅保留设计语义类；布局与圆角由 preset 提供 |
+| 固定 Utilities | `mp-content-primary` `mp-surface-muted`           | 仅保留设计语义类；布局与圆角由 preset 提供 |
 
 ---
 
@@ -132,13 +132,13 @@ v4 的写法是 `mp:p-4`、`mp:bg-primary` 和 `mp:sm:p-4`。前缀由预设设�
 
 | Theme key  | CSS 变量              | 常用类                              |
 | ---------- | --------------------- | ----------------------------------- |
-| `body`     | `--mp-color-body`     | `mp-bg-body`                        |
-| `primary`  | `--mp-color-primary`  | `mp-bg-primary` `mp-text-primary`   |
-| `info`     | `--mp-color-info`     | `mp-bg-info` `mp-text-info`         |
-| `success`  | `--mp-color-success`  | `mp-bg-success` `mp-text-success`   |
-| `warning`  | `--mp-color-warning`  | `mp-bg-warning` `mp-text-warning`   |
-| `danger`   | `--mp-color-danger`   | `mp-bg-danger` `mp-text-danger`     |
-| `disabled` | `--mp-color-disabled` | `mp-bg-disabled` `mp-text-disabled` |
+| `body`     | `--mp-sys-color-surface-page`     | `mp-bg-body`                        |
+| `primary`  | `--mp-sys-color-action-primary`  | `mp-bg-primary` `mp-text-primary`   |
+| `info`     | `--mp-sys-color-status-info`     | `mp-bg-info` `mp-text-info`         |
+| `success`  | `--mp-sys-color-status-success`  | `mp-bg-success` `mp-text-success`   |
+| `warning`  | `--mp-sys-color-status-warning`  | `mp-bg-warning` `mp-text-warning`   |
+| `danger`   | `--mp-sys-color-status-danger`   | `mp-bg-danger` `mp-text-danger`     |
+| `disabled` | `--mp-sys-color-surface-disabled` | `mp-bg-disabled` `mp-text-disabled` |
 
 #### 字号
 
@@ -149,7 +149,7 @@ v4 的写法是 `mp:p-4`、`mp:bg-primary` 和 `mp:sm:p-4`。前缀由预设设�
 | md   | `--mp-font-size-md` | `mp-text-md`        |
 | lg   | `--mp-font-size-lg` | `mp-text-lg`        |
 
-不要与固定 Utilities 的文字颜色类 `mp-text-1…4` 混淆。
+不要与固定 Utilities 的文字颜色类 `mp-content-primary…4` 混淆。
 
 #### 间距
 
@@ -174,7 +174,7 @@ v4 的写法是 `mp:p-4`、`mp:bg-primary` 和 `mp:sm:p-4`。前缀由预设设�
 ```html
 <!-- playground-ignore -->
 <template>
-  <div class="mp-bg-body mp-text-1 mp-text-md">
+  <div class="mp-bg-body mp-content-primary mp-text-md">
     <span class="mp-text-primary">primary</span>
     <div class="mp-bg-primary mp-text-lg sm:mp-bg-info md:mp-bg-warning">maple</div>
   </div>

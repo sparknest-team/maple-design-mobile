@@ -16,7 +16,7 @@
   justify-content: center;
   width: 100%;
   height: 100%;
-  color: var(--mp-color-text-3);
+  color: var(--mp-sys-color-content-tertiary);
   font-size: 12px;
 }
 </style>

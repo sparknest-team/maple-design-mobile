@@ -47,7 +47,7 @@ const record = (value) => {
   height: 180px;
   overflow: auto;
   position: relative;
-  border: 1px solid var(--mp-color-border-2);
+  border: 1px solid var(--mp-sys-color-border-default);
 }
 .index-lifecycle-group {
   height: 240px;

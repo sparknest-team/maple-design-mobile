@@ -197,7 +197,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
 | `--mp-switch-border-radius` | `var(--mp-sys-radius-pill)` | `border-radius` |
-| `--mp-switch-checked-text-color` | `var(--mp-switch-text-color)` | `color` |
+| `--mp-switch-text-color-checked` | `var(--mp-switch-text-color)` | `color` |
 | `--mp-switch-disabled-opacity` | `0.5` | `opacity` |
 | `--mp-switch-duration` | `var(--mp-sys-motion-duration-standard)` | `transition` |
 | `--mp-switch-focus-width` | `2px` | Component styling |
@@ -255,7 +255,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-switch-tonal-text-color` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-switch-tonal-track-background-color` | `var(--mp-sys-color-surface-muted)` | `background` |
 | `--mp-switch-tonal-unchecked-handle-background-color` | `var(--mp-sys-color-content-secondary)` | `background` |
-| `--mp-switch-track-active-background-color` | `var(--mp-sys-color-accent)` | `background`, `border-color` |
+| `--mp-switch-track-background-color-active` | `var(--mp-sys-color-accent)` | `background`, `border-color` |
 | `--mp-switch-track-background-color` | `var(--mp-sys-color-content-secondary)` | `background` |
 | `--mp-switch-track-error-background-color` | `var(--mp-sys-color-content-danger)` | `background`, `border-color` |
 | `--mp-switch-width` | `40px` | `min-width` |

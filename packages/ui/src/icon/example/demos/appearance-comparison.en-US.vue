@@ -14,8 +14,8 @@
     <section class="demo-comparison-case demo-comparison-case--2" data-comparison-scene="icon-color">
       <h4>Icon Color</h4>
       <mp-space wrap :size="24">
-        <mp-icon size="28" color="var(--mp-color-primary)"><m-icon-check-circle /></mp-icon>
-        <mp-icon size="28" color="var(--mp-color-success)"><m-icon-check-circle /></mp-icon>
+        <mp-icon size="28" color="var(--mp-sys-color-action-primary)"><m-icon-check-circle /></mp-icon>
+        <mp-icon size="28" color="var(--mp-sys-color-status-success)"><m-icon-check-circle /></mp-icon>
       </mp-space>
     </section>
   </div>

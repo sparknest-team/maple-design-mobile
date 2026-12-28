@@ -24,8 +24,8 @@ const { value, value2, value3, value4, value5, value6, value9, optionValue, fiel
   <DemoApiReviewPanel v-slot="__apiReview" v-bind="defineReviewConfig(__apiReviewRawConfig)">
     <mp-radio
       v-model="value3"
-      unchecked-color="var(--mp-color-warning)"
-      checked-color="var(--mp-color-danger)"
+      unchecked-color="var(--mp-sys-color-status-warning)"
+      checked-color="var(--mp-sys-color-status-danger)"
       v-bind="__apiReview.bindings"
       v-on="__apiReview.listeners"
     >

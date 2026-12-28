@@ -79,7 +79,7 @@ UnoCSS 与 Tailwind **类名相同**，项目里二选一配置即可。
 | 空白 | `mp-whitespace-nowrap` `mp-whitespace-pre-wrap` |
 | 换行 | `mp-break-words` `mp-break-all` |
 
-不要和固定工具类的语义文字色 `mp-text-1` … `mp-text-4` 混淆。
+不要和固定工具类的语义文字色 `mp-content-primary` … `mp-content-decorative` 混淆。
 
 ### 颜色 Color
 
@@ -91,7 +91,7 @@ UnoCSS 与 Tailwind **类名相同**，项目里二选一配置即可。
 | 文字 | `mp-text-primary` `mp-text-success` `mp-text-white` |
 | 边框色 | `mp-border-primary` `mp-border-danger` |
 
-语义层级色（`mp-text-1`、`mp-fill-2`、`mp-color-border-2`、`mp-bg-1`）见 [颜色 Color](/zh-CN/guide/style/color/)，不走原子化生成。色阶变量见 [色板 Palette](/zh-CN/guide/style/palette/)。
+语义层级色（`mp-content-primary`、`mp-fill-subtle`、`mp-border-default`、`mp-surface-page`）见 [颜色 Color](/zh-CN/guide/style/color/)，不走原子化生成。色阶变量见 [色板 Palette](/zh-CN/guide/style/palette/)。
 
 ```html
 <!-- playground-ignore -->

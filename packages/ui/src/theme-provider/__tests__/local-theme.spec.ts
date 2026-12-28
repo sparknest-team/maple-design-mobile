@@ -120,7 +120,7 @@ it.each([
 it('replaces an inherited preset at an explicit mode boundary while preserving user overrides', async () => {
   const owner = mount(ThemeProvider, {
     props: {
-      theme: { '--mp-color-scheme': 'dark', '--mp-color-bg-2': '#123456' },
+      theme: { '--mp-color-scheme': 'dark', '--mp-sys-color-surface-default': '#123456' },
       styleVars: { '--mp-custom': 'teal' },
     },
     slots: {
@@ -139,6 +139,6 @@ it('replaces an inherited preset at an explicit mode boundary while preserving u
   await nextTick()
   const popup = document.querySelector('[data-preset-content]')!.closest('[data-mp-theme]') as HTMLElement
   expect(popup.getAttribute('data-mp-theme')).toBe('light')
-  expect(popup.style.getPropertyValue('--mp-color-bg-2')).toBe('')
+  expect(popup.style.getPropertyValue('--mp-sys-color-surface-default')).toBe('')
   expect(popup.style.getPropertyValue('--mp-custom')).toBe('teal')
 })

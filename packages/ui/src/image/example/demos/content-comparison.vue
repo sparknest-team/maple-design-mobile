@@ -58,7 +58,7 @@ html[lang='en-US'] .demo-comparison-case > h4 > [lang='zh-CN'] {
 
   .extra--outer {
     color: currentColor;
-    background: var(--mp-color-fill-2);
+    background: var(--mp-sys-color-fill-subtle);
   }
 }
 </style>

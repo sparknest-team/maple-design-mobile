@@ -50,7 +50,7 @@ function handleChange(value) {
   height: 520px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  border: 1px solid var(--mp-color-border-2);
+  border: 1px solid var(--mp-sys-color-border-default);
   border-radius: 8px;
 
   .mp-index-bar__anchor-list-container {

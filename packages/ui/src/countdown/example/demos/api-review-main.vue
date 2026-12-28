@@ -12,7 +12,7 @@ import __apiReviewRawConfig from './api-review.config.json'
 
 <style scoped>
 .countdown-example-block {
-  background: var(--mp-color-primary);
+  background: var(--mp-sys-color-action-primary);
   color: var(--mp-color-white);
   width: 30px;
   height: 30px;

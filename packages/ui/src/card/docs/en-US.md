@@ -220,7 +220,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-card-animation-easing` | `var(--mp-sys-motion-easing-standard)` | `transition-timing-function` |
 | `--mp-card-background-color` | `var(--mp-sys-color-surface-default)` | `background` |
 | `--mp-card-border-color` | `var(--mp-sys-surface-card-border-color)` | `border` |
-| `--mp-card-border-radius` | `var(--mp-sys-surface-card-radius)` | `border-radius` |
+| `--mp-card-border-radius` | `var(--mp-sys-surface-card-border-radius)` | `border-radius` |
 | `--mp-card-border-width` | `var(--mp-sys-surface-card-border-width)` | `border` |
 | `--mp-card-box-shadow` | `var(--mp-sys-surface-card-shadow)` | `box-shadow` |
 | `--mp-card-close-button-background-color` | `#212121` | `background-color` |

@@ -108,8 +108,8 @@ Configure component themes together with business page backgrounds. Apply these 
 
 ```css
 .app-page {
-  color: var(--mp-color-text);
-  background-color: var(--mp-color-body);
+  color: var(--mp-sys-color-content-primary);
+  background-color: var(--mp-sys-color-surface-page);
   color-scheme: var(--mp-color-scheme);
 }
 ```
@@ -152,7 +152,7 @@ Maple separates control corner geometry into three orthogonal layers so brand pr
 | Stack level | Example | Use case & boundary |
 | --- | --- | --- |
 | Brand palette steps | `--mp-primary-1` … `--mp-primary-10` | Build a complete brand palette with RGB-channel values |
-| Semantic & shared archetypes | `--mp-sys-color-content-primary`, `--mp-sys-color-accent`, `--mp-sys-popup-radius`, `--mp-sys-option-radius`, `--mp-sys-control-radius` | Unify page/text roles, selection accents, and **restyle all popups, options, and shared internal sub-panels globally in one line** |
+| Semantic & shared archetypes | `--mp-sys-color-content-primary`, `--mp-sys-color-accent`, `--mp-sys-popup-border-radius`, `--mp-sys-option-border-radius`, `--mp-sys-control-border-radius` | Unify page/text roles, selection accents, and **restyle all popups, options, and shared internal sub-panels globally in one line** |
 | Public component variables | `--mp-button-primary-color`, `--mp-button-border-radius`, `--mp-field-border-radius` | Target a single component or form field shell without side effects |
 | Internal variables | `--mp-internal-*` and private `_components/*` registers | **Never override**: reserved for internal state registers, parent–child layout math, and JS runtime measurements; rejected by `StyleVars` types and theme contract gates |
 

@@ -149,9 +149,9 @@ function reload() {
   height: 100%;
   background: linear-gradient(
     -60deg,
-    var(--mp-color-fill-2) 25%,
-    var(--mp-color-fill-3) 40%,
-    var(--mp-color-fill-2) 55%
+    var(--mp-sys-color-fill-subtle) 25%,
+    var(--mp-sys-color-fill-default) 40%,
+    var(--mp-sys-color-fill-subtle) 55%
   );
   background-size: 400% 100%;
   animation: loop-circle 1.5s cubimp-bezier(0.34, 0.69, 0.1, 1) infinite;

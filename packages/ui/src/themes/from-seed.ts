@@ -444,12 +444,12 @@ export function fromSeed(seed: ThemeSeed = {}, options: FromSeedOptions = {}): S
     set(`color-neutral-${idx + 1}`, stepHex)
   })
 
-  set('color-body', pageSurface)
-  set('color-bg-1', pageSurface)
-  set('color-bg-2', defaultSurface)
-  set('color-bg-3', raisedSurface)
-  set('color-bg-4', overlaySurface)
-  set('color-bg-5', overlaySurface)
+  set('sys-color-surface-page', pageSurface)
+  set('sys-color-surface-page', pageSurface)
+  set('sys-color-surface-default', defaultSurface)
+  set('sys-color-surface-raised', raisedSurface)
+  set('sys-color-surface-elevated', overlaySurface)
+  set('sys-color-surface-overlay', overlaySurface)
   set('sys-color-surface-page', pageSurface)
   set('sys-color-surface-default', defaultSurface)
   set('sys-color-surface-raised', raisedSurface)
@@ -462,12 +462,12 @@ export function fromSeed(seed: ThemeSeed = {}, options: FromSeedOptions = {}): S
   set('sys-color-surface-muted', `var(--${prefix}-color-fill-1)`)
 
   const textAlphas = isDark ? [0.92, 0.72, 0.52, 0.32] : [1, 0.7, 0.46, 0.28]
-  set('color-text-1', isDark ? formatRgba({ r: 1, g: 1, b: 1 }, textAlphas[0]) : primaryInk)
-  set('color-text-2', formatRgba(isDark ? { r: 1, g: 1, b: 1 } : inkRgb, textAlphas[1]))
-  set('color-text-3', formatRgba(isDark ? { r: 1, g: 1, b: 1 } : inkRgb, textAlphas[2]))
-  set('color-text-4', formatRgba(isDark ? { r: 1, g: 1, b: 1 } : inkRgb, textAlphas[3]))
-  set('color-text-disabled', formatRgba(isDark ? { r: 1, g: 1, b: 1 } : inkRgb, isDark ? 0.3 : 0.28))
-  set('color-text', `var(--${prefix}-color-text-1)`)
+  set('sys-color-content-primary', isDark ? formatRgba({ r: 1, g: 1, b: 1 }, textAlphas[0]) : primaryInk)
+  set('sys-color-content-secondary', formatRgba(isDark ? { r: 1, g: 1, b: 1 } : inkRgb, textAlphas[1]))
+  set('sys-color-content-tertiary', formatRgba(isDark ? { r: 1, g: 1, b: 1 } : inkRgb, textAlphas[2]))
+  set('sys-color-content-decorative', formatRgba(isDark ? { r: 1, g: 1, b: 1 } : inkRgb, textAlphas[3]))
+  set('sys-color-content-disabled', formatRgba(isDark ? { r: 1, g: 1, b: 1 } : inkRgb, isDark ? 0.3 : 0.28))
+  set('sys-color-content-primary', `var(--${prefix}-color-text-1)`)
 
   set('sys-color-content-primary', `var(--${prefix}-color-text-1)`)
   set('sys-color-content-secondary', `var(--${prefix}-color-text-2)`)
@@ -495,11 +495,11 @@ export function fromSeed(seed: ThemeSeed = {}, options: FromSeedOptions = {}): S
   const activeWarning = vars[`--${prefix}-warning-6`]
   const activeDanger = vars[`--${prefix}-danger-6`]
 
-  set('color-primary', activePrimary)
-  set('color-info', activeInfo)
-  set('color-success', activeSuccess)
-  set('color-warning', activeWarning)
-  set('color-danger', activeDanger)
+  set('sys-color-action-primary', activePrimary)
+  set('sys-color-status-info', activeInfo)
+  set('sys-color-status-success', activeSuccess)
+  set('sys-color-status-warning', activeWarning)
+  set('sys-color-status-danger', activeDanger)
 
   set('sys-color-action-primary', activePrimary)
   set('sys-color-accent', activeAccent)
@@ -550,7 +550,7 @@ export function fromSeed(seed: ThemeSeed = {}, options: FromSeedOptions = {}): S
 
   const recipe = seed.recipe ?? {}
   set('sys-recipe-tonal-mix', recipe.tonalMix ?? (isDark ? '18%' : '12%'))
-  set('sys-recipe-standard-bg-mix', recipe.standardBgMix ?? (isDark ? '14%' : '8%'))
+  set('sys-recipe-standard-background-mix', recipe.standardBgMix ?? (isDark ? '14%' : '8%'))
   set('sys-recipe-standard-border-mix', recipe.standardBorderMix ?? (isDark ? '38%' : '30%'))
   if (recipe.hoverOpacity !== undefined) {
     set('sys-state-opacity-hover', String(recipe.hoverOpacity))

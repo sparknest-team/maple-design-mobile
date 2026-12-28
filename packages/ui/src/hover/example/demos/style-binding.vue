@@ -2,7 +2,7 @@
 
 <template>
   <mp-paper
-    v-hover="{ color: 'var(--mp-color-white)', background: ' var(--mp-color-primary)' }"
+    v-hover="{ color: 'var(--mp-color-white)', background: ' var(--mp-sys-color-action-primary)' }"
     class="paper"
     :elevation="2"
     :width="100"
@@ -39,7 +39,7 @@
   height: 100%;
   transition: all 0.3s;
   color: var(--mp-color-white);
-  background-color: var(--mp-color-primary);
+  background-color: var(--mp-sys-color-action-primary);
   font-size: 50px;
 }
 </style>

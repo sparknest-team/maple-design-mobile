@@ -51,7 +51,7 @@ import __apiReviewRawConfig from './api-review-mp-statistic-2.config.json'
         v-on="__apiReview.listeners"
       >
         <template v-if="__apiReview.slotEnabled['extra'] !== false" #extra>
-          <span style="color: var(--mp-color-success)">较上周 +8.4%</span>
+          <span style="color: var(--mp-sys-color-status-success)">较上周 +8.4%</span>
         </template>
         <template v-if="__apiReview.slotEnabled['title']" #title="__reviewSlot"
           ><DemoReviewSlot
@@ -81,7 +81,7 @@ import __apiReviewRawConfig from './api-review-mp-statistic-2.config.json'
 <style scoped>
 .statistic-example__hint {
   margin: 0 0 12px;
-  color: var(--mp-color-text-3);
+  color: var(--mp-sys-color-content-tertiary);
   font-size: var(--mp-font-size-sm);
   line-height: 1.5;
 }

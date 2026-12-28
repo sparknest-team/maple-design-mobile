@@ -24,8 +24,8 @@ const theme = ref<'light' | 'dark'>('dark')
 .theme-region {
   margin-top: 16px;
   padding: 16px;
-  color: var(--mp-color-text-1);
-  background: var(--mp-color-bg-2);
-  border: 1px solid var(--mp-color-border-2);
+  color: var(--mp-sys-color-content-primary);
+  background: var(--mp-sys-color-surface-default);
+  border: 1px solid var(--mp-sys-color-border-default);
 }
 </style>

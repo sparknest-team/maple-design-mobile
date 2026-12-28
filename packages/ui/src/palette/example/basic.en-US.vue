@@ -35,7 +35,7 @@ const steps = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
   box-sizing: border-box;
   width: 100%;
   padding: 16px 16px 24px;
-  color: var(--mp-color-text-1);
+  color: var(--mp-sys-color-content-primary);
 }
 
 .section-title {
@@ -49,7 +49,7 @@ const steps = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
   margin-bottom: 20px;
   overflow: hidden;
   border-radius: 8px;
-  background: var(--mp-color-bg-2);
+  background: var(--mp-sys-color-surface-default);
 }
 
 .hue-label {
@@ -57,7 +57,7 @@ const steps = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
-  color: var(--mp-color-text-2);
+  color: var(--mp-sys-color-content-secondary);
 }
 
 .swatch-grid {

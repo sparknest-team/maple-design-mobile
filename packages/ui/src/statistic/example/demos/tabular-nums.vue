@@ -34,7 +34,7 @@ onUnmounted(() => {
 <style scoped>
 .statistic-example__hint {
   margin: 0 0 12px;
-  color: var(--mp-color-text-3);
+  color: var(--mp-sys-color-content-tertiary);
   font-size: var(--mp-font-size-sm);
   line-height: 1.5;
 }

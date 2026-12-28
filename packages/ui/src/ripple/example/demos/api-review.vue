@@ -21,7 +21,7 @@ import __apiReviewRawConfig from './api-review.config.json'
   user-select: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  background-color: var(--mp-color-fill-3);
+  background-color: var(--mp-sys-color-fill-default);
   transition: background-color 0.25s;
 }
 </style>

@@ -51,7 +51,6 @@ export default defineConfig({
           'typography',
           'atomic-css',
           'atomic-usage',
-          'utilitySpec',
           'alignment',
           'showcase',
           'showcaseStrengths',
@@ -175,15 +174,23 @@ export default defineConfig({
       },
       {
         text: {
-          'zh-CN': '样式',
-          'en-US': 'Styles',
+          'zh-CN': '容器与表单对齐',
+          'en-US': 'Container & Form Alignment',
+        },
+        doc: 'alignment',
+        type: 3,
+      },
+      {
+        text: {
+          'zh-CN': '主题与设计基础',
+          'en-US': 'Themes and Foundations',
         },
         type: 1,
       },
       {
         text: {
-          'zh-CN': 'Design Token 与 CSS 变量',
-          'en-US': 'Design Tokens and CSS Variables',
+          'zh-CN': '设计变量',
+          'en-US': 'Design Tokens',
         },
         doc: 'designTokens',
         type: 3,
@@ -198,7 +205,7 @@ export default defineConfig({
       },
       {
         text: {
-          'zh-CN': '色板 Palette',
+          'zh-CN': '色板',
           'en-US': 'Palette',
         },
         doc: 'palette',
@@ -206,31 +213,7 @@ export default defineConfig({
       },
       {
         text: {
-          'zh-CN': '颜色 Color',
-          'en-US': 'Color',
-        },
-        doc: 'color',
-        type: 2,
-      },
-      {
-        text: {
-          'zh-CN': '总览 Utilities',
-          'en-US': 'Utilities Overview',
-        },
-        doc: 'utilities',
-        type: 2,
-      },
-      {
-        text: {
-          'zh-CN': '海拔 Elevation',
-          'en-US': 'Elevation',
-        },
-        doc: 'style',
-        type: 2,
-      },
-      {
-        text: {
-          'zh-CN': '字体排版 Typography',
+          'zh-CN': '字体排版',
           'en-US': 'Typography',
         },
         doc: 'typography',
@@ -238,8 +221,39 @@ export default defineConfig({
       },
       {
         text: {
-          'zh-CN': '原子化 CSS',
-          'en-US': 'Atomic CSS',
+          'zh-CN': '阴影与层级',
+          'en-US': 'Elevation',
+        },
+        doc: 'style',
+        type: 2,
+      },
+      {
+        text: {
+          'zh-CN': '原子化与工具类',
+          'en-US': 'Utilities and Atomic CSS',
+        },
+        type: 1,
+      },
+      {
+        text: {
+          'zh-CN': '工具类总览',
+          'en-US': 'Utilities Overview',
+        },
+        doc: 'utilities',
+        type: 2,
+      },
+      {
+        text: {
+          'zh-CN': '颜色工具类',
+          'en-US': 'Color Utilities',
+        },
+        doc: 'color',
+        type: 2,
+      },
+      {
+        text: {
+          'zh-CN': '原子化配置',
+          'en-US': 'Atomic CSS Setup',
         },
         doc: 'atomic-css',
         type: 2,
@@ -247,26 +261,10 @@ export default defineConfig({
       {
         text: {
           'zh-CN': '常用写法',
-          'en-US': 'Common Utilities',
+          'en-US': 'Common Patterns',
         },
         doc: 'atomic-usage',
         type: 2,
-      },
-      {
-        text: {
-          'zh-CN': 'Utility 规范',
-          'en-US': 'Utility Spec',
-        },
-        doc: 'utilitySpec',
-        type: 3,
-      },
-      {
-        text: {
-          'zh-CN': '容器与表单对齐',
-          'en-US': 'Container & Form Alignment',
-        },
-        doc: 'alignment',
-        type: 3,
       },
       {
         text: {

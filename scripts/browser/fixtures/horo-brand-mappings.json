@@ -6,7 +6,7 @@
           "source": "--h-font-family-regular-var",
           "value": "ALPSSans-Regular, PingFang SC, Helvetica, Verdana, Arial, sans-serif"
         },
-        "--mp-color-primary": {
+        "--mp-sys-color-action-primary": {
           "source": "--h-button__primary-default-bg-color",
           "value": "rgb(9, 12, 26)"
         },
@@ -18,11 +18,11 @@
           "source": "--text_brandauxi_default",
           "value": "rgb(255, 61, 0)"
         },
-        "--mp-color-body": {
+        "--mp-sys-color-surface-page": {
           "source": "--bg_default",
           "value": "rgb(255, 255, 255)"
         },
-        "--mp-color-text": {
+        "--mp-sys-color-content-primary": {
           "source": "--text_primary",
           "value": "rgb(9, 12, 26)"
         },
@@ -46,23 +46,23 @@
           "source": "--bg_secondary",
           "value": "rgb(247, 247, 247)"
         },
-        "--mp-color-text-1": {
+        "--mp-sys-color-content-primary": {
           "source": "--text_primary",
           "value": "rgb(9, 12, 26)"
         },
-        "--mp-color-text-2": {
+        "--mp-sys-color-content-secondary": {
           "source": "--text_secondary",
           "value": "rgb(107, 109, 120)"
         },
-        "--mp-color-text-3": {
+        "--mp-sys-color-content-tertiary": {
           "source": "--text_tertiary",
           "value": "rgb(155, 157, 166)"
         },
-        "--mp-color-text-4": {
+        "--mp-sys-color-content-decorative": {
           "source": "--text_disabled",
           "value": "rgb(204, 205, 210)"
         },
-        "--mp-color-text-disabled": {
+        "--mp-sys-color-content-disabled": {
           "source": "--text_disabled",
           "value": "rgb(204, 205, 210)"
         },
@@ -150,7 +150,7 @@
           "source": "--h-input_error-border-color",
           "value": "rgb(244, 85, 82)"
         },
-        "--mp-field-focus-color": {
+        "--mp-field-color-focus": {
           "source": "--h-input_focus-border-color",
           "value": "rgb(9, 12, 26)"
         },
@@ -186,7 +186,7 @@
           "source": "--h-button__primary-default-text-color",
           "value": "rgb(255, 255, 255)"
         },
-        "--mp-button-primary-disabled-color": {
+        "--mp-button-primary-color-disabled": {
           "source": "--h-button__primary-disable-bg-color",
           "value": "rgb(220, 222, 228)"
         },
@@ -226,7 +226,7 @@
           "source": "--h-radio__main-color-disabled",
           "value": "rgb(220, 222, 228)"
         },
-        "--mp-switch-track-active-background-color": {
+        "--mp-switch-track-background-color-active": {
           "source": "--h-switch__background-color",
           "value": "rgb(255, 61, 0)"
         },
@@ -282,7 +282,7 @@
           "source": "--spacing_8",
           "value": "28px"
         },
-        "--mp-color-info": {
+        "--mp-sys-color-status-info": {
           "source": "--bg_info_default",
           "value": "rgb(56, 134, 239)"
         },
@@ -306,11 +306,11 @@
           "source": "--bg_info_weak_default",
           "value": "rgb(240, 248, 255)"
         },
-        "--mp-button-info-disabled-color": {
+        "--mp-button-info-color-disabled": {
           "source": "--bg_info_disabled",
           "value": "rgb(240, 248, 255)"
         },
-        "--mp-color-success": {
+        "--mp-sys-color-status-success": {
           "source": "--bg_success_default",
           "value": "rgb(56, 134, 239)"
         },
@@ -334,11 +334,11 @@
           "source": "--bg_success_weak_default",
           "value": "rgb(240, 248, 255)"
         },
-        "--mp-button-success-disabled-color": {
+        "--mp-button-success-color-disabled": {
           "source": "--bg_success_disabled",
           "value": "rgb(240, 248, 255)"
         },
-        "--mp-color-warning": {
+        "--mp-sys-color-status-warning": {
           "source": "--bg_warning_default",
           "value": "rgb(238, 141, 45)"
         },
@@ -362,11 +362,11 @@
           "source": "--bg_warning_weak_default",
           "value": "rgb(255, 250, 237)"
         },
-        "--mp-button-warning-disabled-color": {
+        "--mp-button-warning-color-disabled": {
           "source": "--bg_warning_disabled",
           "value": "rgb(255, 250, 237)"
         },
-        "--mp-color-danger": {
+        "--mp-sys-color-status-danger": {
           "source": "--bg_error_default",
           "value": "rgb(244, 85, 82)"
         },
@@ -390,59 +390,59 @@
           "source": "--bg_error_weak_default",
           "value": "rgb(255, 243, 239)"
         },
-        "--mp-button-danger-disabled-color": {
+        "--mp-button-danger-color-disabled": {
           "source": "--bg_error_disabled",
           "value": "rgb(255, 243, 239)"
         },
-        "--mp-color-bg-1": {
+        "--mp-sys-color-surface-page": {
           "source": "--bg_default",
           "value": "rgb(255, 255, 255)"
         },
-        "--mp-color-bg-2": {
+        "--mp-sys-color-surface-default": {
           "source": "--bg_default",
           "value": "rgb(255, 255, 255)"
         },
-        "--mp-color-bg-3": {
+        "--mp-sys-color-surface-raised": {
           "source": "--bg_default",
           "value": "rgb(255, 255, 255)"
         },
-        "--mp-color-bg-4": {
+        "--mp-sys-color-surface-elevated": {
           "source": "--bg_default",
           "value": "rgb(255, 255, 255)"
         },
-        "--mp-color-bg-5": {
+        "--mp-sys-color-surface-overlay": {
           "source": "--bg_default",
           "value": "rgb(255, 255, 255)"
         },
-        "--mp-color-fill-1": {
+        "--mp-sys-color-surface-muted": {
           "source": "--bg_secondary",
           "value": "rgb(247, 247, 247)"
         },
-        "--mp-color-fill-2": {
+        "--mp-sys-color-fill-subtle": {
           "source": "--bg_tertiary",
           "value": "rgb(235, 236, 238)"
         },
-        "--mp-color-fill-3": {
+        "--mp-sys-color-fill-default": {
           "source": "--bg_disabled",
           "value": "rgb(220, 222, 228)"
         },
-        "--mp-color-fill-4": {
+        "--mp-sys-color-fill-strong": {
           "source": "--bg_tertiary",
           "value": "rgb(235, 236, 238)"
         },
-        "--mp-color-border-1": {
+        "--mp-sys-color-border-subtle": {
           "source": "--divider_default",
           "value": "rgb(235, 236, 238)"
         },
-        "--mp-color-border-2": {
+        "--mp-sys-color-border-default": {
           "source": "--border_disabled",
           "value": "rgb(220, 222, 228)"
         },
-        "--mp-color-border-3": {
+        "--mp-sys-color-border-emphasis": {
           "source": "--border_secondary",
           "value": "rgb(107, 109, 120)"
         },
-        "--mp-color-border-4": {
+        "--mp-sys-color-border-strong": {
           "source": "--border_default",
           "value": "rgb(9, 12, 26)"
         },
@@ -798,11 +798,11 @@
           "source": "--body_1",
           "value": "16px"
         },
-        "--mp-date-calendar-selected-background-color": {
+        "--mp-date-calendar-background-color-selected": {
           "source": "--h-calendar__focused-font-color-date-core",
           "value": "rgb(255, 61, 0)"
         },
-        "--mp-date-calendar-selected-color": {
+        "--mp-date-calendar-color-selected": {
           "source": "--h-calendar__selected-color",
           "value": "rgb(255, 255, 255)"
         },
@@ -814,7 +814,7 @@
           "source": "--h-atomic-picker__column-item-color",
           "value": "rgb(155, 157, 166)"
         },
-        "--mp-picker-option-active-text-color": {
+        "--mp-picker-option-text-color-active": {
           "source": "--h-atomic-picker__column-item-active-color",
           "value": "rgb(9, 12, 26)"
         },
@@ -830,7 +830,7 @@
           "source": "--h-uploader_icon-box-bgcolor",
           "value": "rgb(247, 247, 247)"
         },
-        "--mp-upload-active-color": {
+        "--mp-upload-color-active": {
           "source": "--h-uploader_loading-color",
           "value": "rgb(255, 61, 0)"
         },
@@ -858,7 +858,7 @@
           "source": "--h-font-family-regular-var",
           "value": "Pyro QiHei, PingFang SC, Helvetica, Verdana, Arial, sans-serif"
         },
-        "--mp-color-primary": {
+        "--mp-sys-color-action-primary": {
           "source": "--h-button__primary-default-bg-color",
           "value": "rgb(234, 255, 104)"
         },
@@ -870,11 +870,11 @@
           "source": "--text_brandauxi_default",
           "value": "rgb(154, 137, 235)"
         },
-        "--mp-color-body": {
+        "--mp-sys-color-surface-page": {
           "source": "--bg_default",
           "value": "rgb(255, 255, 255)"
         },
-        "--mp-color-text": {
+        "--mp-sys-color-content-primary": {
           "source": "--text_primary",
           "value": "rgba(23, 34, 75, 1)"
         },
@@ -898,23 +898,23 @@
           "source": "--bg_secondary",
           "value": "rgba(23, 34, 75, 0.04)"
         },
-        "--mp-color-text-1": {
+        "--mp-sys-color-content-primary": {
           "source": "--text_primary",
           "value": "rgba(23, 34, 75, 1)"
         },
-        "--mp-color-text-2": {
+        "--mp-sys-color-content-secondary": {
           "source": "--text_secondary",
           "value": "rgba(23, 34, 75, 0.6)"
         },
-        "--mp-color-text-3": {
+        "--mp-sys-color-content-tertiary": {
           "source": "--text_tertiary",
           "value": "rgba(23, 34, 75, 0.36)"
         },
-        "--mp-color-text-4": {
+        "--mp-sys-color-content-decorative": {
           "source": "--text_disabled",
           "value": "rgba(23, 34, 75, 0.16)"
         },
-        "--mp-color-text-disabled": {
+        "--mp-sys-color-content-disabled": {
           "source": "--text_disabled",
           "value": "rgba(23, 34, 75, 0.16)"
         },
@@ -1002,7 +1002,7 @@
           "source": "--h-input_error-border-color",
           "value": "rgb(255, 115, 91)"
         },
-        "--mp-field-focus-color": {
+        "--mp-field-color-focus": {
           "source": "--h-input_focus-border-color",
           "value": "rgb(154, 137, 235)"
         },
@@ -1038,7 +1038,7 @@
           "source": "--h-button__primary-default-text-color",
           "value": "rgba(23, 34, 75, 1)"
         },
-        "--mp-button-primary-disabled-color": {
+        "--mp-button-primary-color-disabled": {
           "source": "--h-button__primary-disable-bg-color",
           "value": "rgba(23, 34, 75, 0.08)"
         },
@@ -1078,7 +1078,7 @@
           "source": "--h-radio__main-color-disabled",
           "value": "rgba(23, 34, 75, 0.08)"
         },
-        "--mp-switch-track-active-background-color": {
+        "--mp-switch-track-background-color-active": {
           "source": "--h-switch__background-color",
           "value": "rgb(182, 168, 251)"
         },
@@ -1134,7 +1134,7 @@
           "source": "--spacing_8",
           "value": "28px"
         },
-        "--mp-color-info": {
+        "--mp-sys-color-status-info": {
           "source": "--bg_info_default",
           "value": "rgba(207, 199, 255, 0.6)"
         },
@@ -1158,11 +1158,11 @@
           "source": "--bg_info_weak_default",
           "value": "rgba(207, 199, 255, 0.24)"
         },
-        "--mp-button-info-disabled-color": {
+        "--mp-button-info-color-disabled": {
           "source": "--bg_info_disabled",
           "value": "rgba(207, 199, 255, 0.24)"
         },
-        "--mp-color-success": {
+        "--mp-sys-color-status-success": {
           "source": "--bg_success_default",
           "value": "rgb(90, 233, 133)"
         },
@@ -1186,11 +1186,11 @@
           "source": "--bg_success_weak_default",
           "value": "rgba(90, 233, 133, 0.16)"
         },
-        "--mp-button-success-disabled-color": {
+        "--mp-button-success-color-disabled": {
           "source": "--bg_success_disabled",
           "value": "rgba(90, 233, 133, 0.24)"
         },
-        "--mp-color-warning": {
+        "--mp-sys-color-status-warning": {
           "source": "--bg_warning_default",
           "value": "rgb(255, 183, 42)"
         },
@@ -1214,11 +1214,11 @@
           "source": "--bg_warning_weak_default",
           "value": "rgba(255, 183, 42, 0.16)"
         },
-        "--mp-button-warning-disabled-color": {
+        "--mp-button-warning-color-disabled": {
           "source": "--bg_warning_disabled",
           "value": "rgba(255, 183, 42, 0.24)"
         },
-        "--mp-color-danger": {
+        "--mp-sys-color-status-danger": {
           "source": "--bg_error_default",
           "value": "rgb(255, 115, 91)"
         },
@@ -1242,59 +1242,59 @@
           "source": "--bg_error_weak_default",
           "value": "rgba(255, 115, 91, 0.16)"
         },
-        "--mp-button-danger-disabled-color": {
+        "--mp-button-danger-color-disabled": {
           "source": "--bg_error_disabled",
           "value": "rgba(255, 115, 91, 0.24)"
         },
-        "--mp-color-bg-1": {
+        "--mp-sys-color-surface-page": {
           "source": "--bg_default",
           "value": "rgb(255, 255, 255)"
         },
-        "--mp-color-bg-2": {
+        "--mp-sys-color-surface-default": {
           "source": "--bg_default",
           "value": "rgb(255, 255, 255)"
         },
-        "--mp-color-bg-3": {
+        "--mp-sys-color-surface-raised": {
           "source": "--bg_default",
           "value": "rgb(255, 255, 255)"
         },
-        "--mp-color-bg-4": {
+        "--mp-sys-color-surface-elevated": {
           "source": "--bg_default",
           "value": "rgb(255, 255, 255)"
         },
-        "--mp-color-bg-5": {
+        "--mp-sys-color-surface-overlay": {
           "source": "--bg_default",
           "value": "rgb(255, 255, 255)"
         },
-        "--mp-color-fill-1": {
+        "--mp-sys-color-surface-muted": {
           "source": "--bg_secondary",
           "value": "rgba(23, 34, 75, 0.04)"
         },
-        "--mp-color-fill-2": {
+        "--mp-sys-color-fill-subtle": {
           "source": "--bg_tertiary",
           "value": "rgba(23, 34, 75, 0.08)"
         },
-        "--mp-color-fill-3": {
+        "--mp-sys-color-fill-default": {
           "source": "--bg_disabled",
           "value": "rgba(23, 34, 75, 0.08)"
         },
-        "--mp-color-fill-4": {
+        "--mp-sys-color-fill-strong": {
           "source": "--bg_tertiary",
           "value": "rgba(23, 34, 75, 0.08)"
         },
-        "--mp-color-border-1": {
+        "--mp-sys-color-border-subtle": {
           "source": "--divider_default",
           "value": "rgba(23, 34, 75, 0.08)"
         },
-        "--mp-color-border-2": {
+        "--mp-sys-color-border-default": {
           "source": "--border_disabled",
           "value": "rgba(23, 34, 75, 0.16)"
         },
-        "--mp-color-border-3": {
+        "--mp-sys-color-border-emphasis": {
           "source": "--border_secondary",
           "value": "rgba(23, 34, 75, 0.6)"
         },
-        "--mp-color-border-4": {
+        "--mp-sys-color-border-strong": {
           "source": "--border_default",
           "value": "rgba(23, 34, 75, 1)"
         },
@@ -1650,11 +1650,11 @@
           "source": "--body_1",
           "value": "16px"
         },
-        "--mp-date-calendar-selected-background-color": {
+        "--mp-date-calendar-background-color-selected": {
           "source": "--h-calendar__focused-font-color-date-core",
           "value": "rgb(207, 199, 255)"
         },
-        "--mp-date-calendar-selected-color": {
+        "--mp-date-calendar-color-selected": {
           "source": "--h-calendar__selected-color",
           "value": "rgba(23, 34, 75, 1)"
         },
@@ -1666,7 +1666,7 @@
           "source": "--h-atomic-picker__column-item-color",
           "value": "rgba(23, 34, 75, 0.36)"
         },
-        "--mp-picker-option-active-text-color": {
+        "--mp-picker-option-text-color-active": {
           "source": "--h-atomic-picker__column-item-active-color",
           "value": "rgba(23, 34, 75, 1)"
         },
@@ -1682,7 +1682,7 @@
           "source": "--h-uploader_icon-box-bgcolor",
           "value": "rgba(23, 34, 75, 0.04)"
         },
-        "--mp-upload-active-color": {
+        "--mp-upload-color-active": {
           "source": "--h-uploader_loading-color",
           "value": "rgb(154, 137, 235)"
         },

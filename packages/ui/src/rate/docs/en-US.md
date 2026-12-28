@@ -209,12 +209,12 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
 | `--mp-rate-action-padding` | `4px` | `padding` |
-| `--mp-rate-active-color` | `var(--mp-sys-color-action-primary)` | `color` |
+| `--mp-rate-color-active` | `var(--mp-sys-color-action-primary)` | `color` |
 | `--mp-rate-active-scale` | `1.2` | `transform` |
-| `--mp-rate-disabled-color` | `var(--mp-sys-color-content-disabled)` | `color` |
-| `--mp-rate-empty-color` | `var(--mp-color-text)` | `color` |
+| `--mp-rate-color-disabled` | `var(--mp-sys-color-content-disabled)` | `color` |
+| `--mp-rate-empty-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-rate-error-color` | `var(--mp-sys-color-content-danger)` | `color` |
-| `--mp-rate-focus-color` | `var(--mp-sys-color-action-primary)` | Component styling |
+| `--mp-rate-color-focus` | `var(--mp-sys-color-action-primary)` | Component styling |
 | `--mp-rate-focus-offset` | `2px` | Component styling |
 | `--mp-rate-focus-width` | `2px` | Component styling |
 | `--mp-rate-gap` | `0px` | `margin-inline-end` |

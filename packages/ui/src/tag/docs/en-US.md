@@ -198,7 +198,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-tag-cyan-icon-color` | `var(--mp-cyan-6)` | `color` |
 | `--mp-tag-cyan-text-color` | `var(--mp-cyan-6)` | `background-color`, `border`, `border-color`, `color` |
 | `--mp-tag-default-background-color` | `color-mix(in srgb, var(--mp-sys-color-content-primary) var(--mp-sys-recipe-tonal-neutral-default), transparent)` | `background-color` |
-| `--mp-tag-default-background-color-hover` | `var(--mp-color-fill-3)` | `background-color` |
+| `--mp-tag-default-background-color-hover` | `var(--mp-sys-color-fill-default)` | `background-color` |
 | `--mp-tag-default-border-color` | `transparent` | `border-color` |
 | `--mp-tag-default-border-color-hover` | `transparent` | `border-color` |
 | `--mp-tag-default-icon-color` | `var(--mp-sys-color-content-secondary)` | `color` |

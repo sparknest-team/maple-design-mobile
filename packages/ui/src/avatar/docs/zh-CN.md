@@ -214,7 +214,7 @@ import {
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--mp-avatar-background-color` | `var(--mp-color-fill-4)` | `background-color` |
+| `--mp-avatar-background-color` | `var(--mp-sys-color-fill-strong)` | `background-color` |
 | `--mp-avatar-border-color` | `var(--mp-sys-color-surface-default)` | `border` |
 | `--mp-avatar-border-width` | `2px` | `border` |
 | `--mp-avatar-circle-border-radius` | `50%` | `border-radius` |
@@ -236,8 +236,8 @@ import {
 | `--mp-avatar-square-border-radius` | `4px` | `border-radius` |
 | `--mp-avatar-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-avatar-text-padding-inline` | `4px` | `padding-inline` |
-| `--mp-avatar-trigger-button-background-color` | `var(--mp-color-fill-2)` | `background-color` |
-| `--mp-avatar-trigger-button-background-color-hover` | `var(--mp-color-fill-3)` | `background-color` |
+| `--mp-avatar-trigger-button-background-color` | `var(--mp-sys-color-fill-subtle)` | `background-color` |
+| `--mp-avatar-trigger-button-background-color-hover` | `var(--mp-sys-color-fill-default)` | `background-color` |
 | `--mp-avatar-trigger-button-border-radius` | `50%` | `border-radius` |
 | `--mp-avatar-trigger-icon-button` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-avatar-trigger-overlay-background-color` | `color-mix(in srgb, var(--mp-color-black) 60%, transparent)` | `background-color` |

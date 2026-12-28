@@ -257,7 +257,7 @@ import { Search, type SearchProps, type SearchShape, type SearchInstance } from 
 | `--mp-search-select-icon-spacing` | `2px` | `margin-inline-start` |
 | `--mp-search-select-size-max-width` | `120px` | `max-width` |
 | `--mp-search-select-size-min-width` | `96px` | `min-width` |
-| `--mp-search-size-icon` | `20px` | `font-size` |
+| `--mp-search-icon-size` | `20px` | `font-size` |
 | `--mp-search-size-min-height` | `48px` | `min-height` |
 | `--mp-search-spacing-padding` | `8px 16px` | `padding` |
 
