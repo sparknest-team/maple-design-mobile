@@ -1,3 +1,3 @@
-const { defineConfig } = require("@configurajs/prettier");
+import { defineConfig } from '@configurajs/prettier'
 
-module.export = defineConfig();
+export default defineConfig()

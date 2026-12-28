@@ -143,15 +143,18 @@ for (const style of ['sfc', 'tsx']) {
       const files = new Set(listing.stdout.trim().split('\n'))
       for (const file of [
         'types-generated/index.d.ts',
+        'types-generated/index.d.cts',
         'types-generated/global.d.ts',
+        'types-generated/global.d.cts',
         'types-generated/button/index.d.ts',
-        'es/index.mjs',
-        'lib/index.js',
+        'types-generated/button/index.d.cts',
+        'es/index.js',
+        'lib/index.cjs',
         'es/library.css',
-        'es/button/index.mjs',
-        'lib/button/index.js',
-        'es/button/style/index.mjs',
-        'lib/button/style/index.js',
+        'es/button/index.js',
+        'lib/button/index.cjs',
+        'es/button/style/index.js',
+        'lib/button/style/index.cjs',
       ]) {
         assert.ok(files.has(`package/${file}`), `Missing packed public entry: ${file}`)
       }

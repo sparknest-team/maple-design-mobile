@@ -1,8 +1,8 @@
 import { execFile } from 'node:child_process'
 import { createRequire } from 'node:module'
-import { dirname, relative, resolve } from 'node:path'
+import { basename, dirname, relative, resolve } from 'node:path'
 import { promisify } from 'node:util'
-import { downlevelVueDeclarations, normalizeVueTypeFiles } from '@sparknest/ui-build-vue'
+import { downlevelVueDeclarations, normalizeVueTypeFiles, writeDualDeclarations } from '@sparknest/ui-build-vue'
 import fse from 'fs-extra'
 import { API } from 'typescript/sync'
 import { getMapleConfig } from '../config/maple.config.js'
@@ -16,9 +16,15 @@ const declarationsDir = resolve(CWD, 'types-generated')
 
 export function generateReference(moduleDir: string) {
   const target = relative(moduleDir, declarationsDir).replaceAll('\\', '/')
+  if (basename(moduleDir) === 'lib') {
+    fse.writeFileSync(
+      resolve(moduleDir, 'index.d.cts'),
+      `export * from '${target}/index.cjs'\nexport { default } from '${target}/index.cjs'\n`,
+    )
+  }
   fse.writeFileSync(
     resolve(moduleDir, 'index.d.ts'),
-    `export * from '${target}'\nexport { default } from '${target}'\n`,
+    `export * from '${target}/index.js'\nexport { default } from '${target}/index.js'\n`,
   )
 }
 
@@ -64,5 +70,11 @@ export async function compileTypes() {
   await fse.appendFile(entry, "\nimport './global'\n")
   // ui-build 1.6 起声明降级要求 TypeScript 7 原生 API（createSnapshot / createSourceFile），
   // AST 谓词另从 typescript/ast 取。
-  downlevelVueDeclarations(CWD, 'types-generated', new API())
+  const api = new API()
+  try {
+    downlevelVueDeclarations(CWD, 'types-generated', api)
+    await writeDualDeclarations(declarationsDir, api)
+  } finally {
+    api.close()
+  }
 }

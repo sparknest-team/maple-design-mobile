@@ -8,4 +8,8 @@ declare module '@sparknest/ui-build-vue' {
     output: string,
     api: InstanceType<typeof import('typescript/sync').API>,
   ): void
+  export function writeDualDeclarations(
+    directory: string,
+    api?: InstanceType<typeof import('typescript/sync').API>,
+  ): Promise<void>
 }
