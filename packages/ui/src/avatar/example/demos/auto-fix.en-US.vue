@@ -26,7 +26,7 @@ const text = ref('Cedar')
 
 <style scoped>
 .label {
-  color: var(--mp-color-text-3);
+  color: var(--mp-sys-color-content-tertiary);
   font-size: var(--mp-font-size-sm);
 }
 </style>

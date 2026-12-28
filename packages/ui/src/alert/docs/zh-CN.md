@@ -206,7 +206,7 @@ import type { AlertInstance, AlertProps, AlertStatus, AlertVariant } from 'ui'
 | `--mp-alert-padding-horizontal-with-title` | `var(--mp-sys-space-6)` | `padding` |
 | `--mp-alert-padding-vertical` | `var(--mp-sys-space-4)` | `padding` |
 | `--mp-alert-padding-vertical-with-title` | `var(--mp-sys-space-6)` | `padding` |
-| `--mp-alert-standard-danger-background-color` | `color-mix(in srgb, var(--mp-sys-color-status-danger) var(--mp-sys-recipe-standard-bg-mix), var(--mp-sys-color-surface-default))` | `background-color` |
+| `--mp-alert-standard-danger-background-color` | `color-mix(in srgb, var(--mp-sys-color-status-danger) var(--mp-sys-recipe-standard-background-mix), var(--mp-sys-color-surface-default))` | `background-color` |
 | `--mp-alert-standard-danger-border` | `color-mix(in srgb, var(--mp-sys-color-status-danger) var(--mp-sys-recipe-standard-border-mix), var(--mp-sys-color-surface-default))` | `border-color` |
 | `--mp-alert-standard-danger-content` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-standard-danger-icon` | `var(--mp-sys-color-status-danger)` | `color` |
@@ -216,17 +216,17 @@ import type { AlertInstance, AlertProps, AlertStatus, AlertVariant } from 'ui'
 | `--mp-alert-standard-default-content` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-standard-default-icon` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-standard-default-title` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-alert-standard-info-background-color` | `color-mix(in srgb, var(--mp-sys-color-status-info) var(--mp-sys-recipe-standard-bg-mix), var(--mp-sys-color-surface-default))` | `background-color` |
+| `--mp-alert-standard-info-background-color` | `color-mix(in srgb, var(--mp-sys-color-status-info) var(--mp-sys-recipe-standard-background-mix), var(--mp-sys-color-surface-default))` | `background-color` |
 | `--mp-alert-standard-info-border` | `color-mix(in srgb, var(--mp-sys-color-status-info) var(--mp-sys-recipe-standard-border-mix), var(--mp-sys-color-surface-default))` | `border-color` |
 | `--mp-alert-standard-info-content` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-standard-info-icon` | `var(--mp-sys-color-status-info)` | `color` |
 | `--mp-alert-standard-info-title` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-alert-standard-success-background-color` | `color-mix(in srgb, var(--mp-sys-color-status-success) var(--mp-sys-recipe-standard-bg-mix), var(--mp-sys-color-surface-default))` | `background-color` |
+| `--mp-alert-standard-success-background-color` | `color-mix(in srgb, var(--mp-sys-color-status-success) var(--mp-sys-recipe-standard-background-mix), var(--mp-sys-color-surface-default))` | `background-color` |
 | `--mp-alert-standard-success-border` | `color-mix(in srgb, var(--mp-sys-color-status-success) var(--mp-sys-recipe-standard-border-mix), var(--mp-sys-color-surface-default))` | `border-color` |
 | `--mp-alert-standard-success-content` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-standard-success-icon` | `var(--mp-sys-color-status-success)` | `color` |
 | `--mp-alert-standard-success-title` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-alert-standard-warning-background-color` | `color-mix(in srgb, var(--mp-sys-color-status-warning) var(--mp-sys-recipe-standard-bg-mix), var(--mp-sys-color-surface-default))` | `background-color` |
+| `--mp-alert-standard-warning-background-color` | `color-mix(in srgb, var(--mp-sys-color-status-warning) var(--mp-sys-recipe-standard-background-mix), var(--mp-sys-color-surface-default))` | `background-color` |
 | `--mp-alert-standard-warning-border` | `color-mix(in srgb, var(--mp-sys-color-status-warning) var(--mp-sys-recipe-standard-border-mix), var(--mp-sys-color-surface-default))` | `border-color` |
 | `--mp-alert-standard-warning-content` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-alert-standard-warning-icon` | `var(--mp-sys-color-status-warning)` | `color` |

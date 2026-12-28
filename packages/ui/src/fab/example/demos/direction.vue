@@ -31,7 +31,7 @@ const position = computed(() => positions[direction.value])
   min-height: 230px;
   margin-top: 16px;
   overflow: hidden;
-  border: 1px dashed var(--mp-color-border-2);
+  border: 1px dashed var(--mp-sys-color-border-default);
   border-radius: 8px;
   --mp-fab-top: 16px;
 }

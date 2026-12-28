@@ -34,7 +34,11 @@ const {
 </script>
 
 <template>
-  <mp-checkbox v-model="value3" unchecked-color="var(--mp-color-warning)" checked-color="var(--mp-color-danger)">
+  <mp-checkbox
+    v-model="value3"
+    unchecked-color="var(--mp-sys-color-status-warning)"
+    checked-color="var(--mp-sys-color-status-danger)"
+  >
     <template #unchecked-icon>
       <m-icon-heart-half-full size="24px" />
     </template>

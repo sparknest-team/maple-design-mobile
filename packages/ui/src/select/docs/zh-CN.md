@@ -491,7 +491,7 @@ SelectEditMode 在根入口和 select 子入口一致导出，值沿用各端 ed
 | `--mp-select-popup-backdrop-filter` | `var(--mp-sys-backdrop-filter-popup)` | `backdrop-filter` |
 | `--mp-select-popup-background-color` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
 | `--mp-select-popup-border-color` | `var(--mp-sys-popup-border-color)` | `border`, `border-bottom`, `border-top` |
-| `--mp-select-popup-border-radius` | `var(--mp-sys-popup-radius)` | `border-radius` |
+| `--mp-select-popup-border-radius` | `var(--mp-sys-popup-border-radius)` | `border-radius` |
 | `--mp-select-popup-border-width` | `var(--mp-sys-popup-border-width)` | `border` |
 | `--mp-select-popup-box-shadow` | `var(--mp-sys-popup-shadow)` | `box-shadow` |
 | `--mp-select-popup-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |
@@ -504,10 +504,10 @@ SelectEditMode 在根入口和 select 子入口一致导出，值沿用各端 ed
 | `--mp-select-popup-max-height` | `200px` | `max-height` |
 | `--mp-select-popup-option-background-color` | `transparent` | `background-color` |
 | `--mp-select-popup-option-background-color-disabled` | `transparent` | `background-color` |
-| `--mp-select-popup-option-background-color-hover` | `var(--mp-sys-option-background-hover)` | `background-color` |
-| `--mp-select-popup-option-background-color-selected` | `var(--mp-sys-option-background-selected)` | `background`, `background-color` |
-| `--mp-select-popup-option-background-color-selected-hover` | `var(--mp-sys-option-background-selected)` | `background`, `background-color` |
-| `--mp-select-popup-option-border-radius` | `var(--mp-sys-option-radius)` | `border-radius` |
+| `--mp-select-popup-option-background-color-hover` | `var(--mp-sys-option-background-color-hover)` | `background-color` |
+| `--mp-select-popup-option-background-color-selected` | `var(--mp-sys-option-background-color-selected)` | `background`, `background-color` |
+| `--mp-select-popup-option-background-color-selected-hover` | `var(--mp-sys-option-background-color-selected)` | `background`, `background-color` |
+| `--mp-select-popup-option-border-radius` | `var(--mp-sys-option-border-radius)` | `border-radius` |
 | `--mp-select-popup-option-check-color` | `var(--mp-sys-color-content-accent)` | `color` |
 | `--mp-select-popup-option-check-gap` | `var(--mp-sys-space-4)` | `margin-inline-start` |
 | `--mp-select-popup-option-check-size` | `var(--mp-sys-font-size-md)` | `height`, `width` |

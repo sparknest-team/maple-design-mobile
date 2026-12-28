@@ -32,7 +32,7 @@ import __apiReviewRawConfig from './api-review-mp-fab-1.config.json'
   position: relative;
   min-height: 210px;
   overflow: hidden;
-  border: 1px dashed var(--mp-color-border-2);
+  border: 1px dashed var(--mp-sys-color-border-default);
   border-radius: 8px;
 }
 .custom-trigger {

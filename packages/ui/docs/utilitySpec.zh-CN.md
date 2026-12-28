@@ -6,7 +6,7 @@ Cedar / Maple 共用同一套语义与结构；类名与变量均带库前缀，
 
 | | Cedar | Maple |
 |---|---|---|
-| 类名前缀 | `c-`（如 `c-text-1`、`c-mt-16`） | `mp-`（如 `mp-text-1`、`mp-mt-16`） |
+| 类名前缀 | `c-`（如 `c-text-1`、`c-mt-16`） | `mp-`（如 `mp-content-primary`、`mp-mt-16`） |
 | CSS 变量 | `--c-*` | `--mp-*` |
 | 形态 | `style/tools.less` | 独立 `utilities` + Uno/TW preset |
 

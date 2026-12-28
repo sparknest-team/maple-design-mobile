@@ -98,8 +98,8 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
-| `--mp-page-header-back-color` | `var(--mp-color-text-2)` | `color` |
-| `--mp-page-header-back-hover-background-color` | `var(--mp-sys-color-state-hover)` | `background` |
+| `--mp-page-header-back-color` | `var(--mp-sys-color-content-secondary)` | `color` |
+| `--mp-page-header-back-background-color-hover` | `var(--mp-sys-color-state-hover)` | `background` |
 | `--mp-page-header-back-hover-size` | `30px` | `height`, `width` |
 | `--mp-page-header-back-size` | `22px` | `font-size` |
 | `--mp-page-header-content-margin-top` | `16px` | `margin-top` |
@@ -107,8 +107,8 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-page-header-footer-margin-top` | `16px` | `margin-top` |
 | `--mp-page-header-item-gap` | `12px` | `margin-inline-start` |
 | `--mp-page-header-row-gap` | `12px` | `margin-bottom` |
-| `--mp-page-header-subtitle-color` | `var(--mp-color-text-3)` | `color` |
-| `--mp-page-header-title-color` | `var(--mp-color-text-1)` | `color` |
+| `--mp-page-header-subtitle-color` | `var(--mp-sys-color-content-tertiary)` | `color` |
+| `--mp-page-header-title-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-page-header-title-font-size` | `var(--mp-font-size-lg)` | `font-size` |
 | `--mp-page-header-title-font-weight` | `600` | `font-weight` |
 
@@ -118,7 +118,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --mp-page-header-back-color: var(--mp-color-text-2);
+  --mp-page-header-back-color: var(--mp-sys-color-content-secondary);
 }
 ```
 

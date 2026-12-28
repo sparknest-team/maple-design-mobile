@@ -5,7 +5,7 @@ Maple / Cedar 语义与结构一致，**类名必须带库前缀**（`mp-` / `c-
 
 | | Maple | Cedar |
 |---|---|---|
-| 类名 | `mp-text-1`、`mp-mt-16` | `c-text-1`、`c-mt-16` |
+| 类名 | `mp-content-primary`、`mp-mt-16` | `c-text-1`、`c-mt-16` |
 | 形态 | 独立 Utilities + Uno/TW preset | 固定 Utilities + Uno/TW preset |
 | Token | `--mp-*` | `--c-*` |
 

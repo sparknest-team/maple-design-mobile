@@ -133,7 +133,7 @@ async function copyIcon(name) {
     }
     small {
       margin-left: 6px;
-      color: var(--mp-color-text-3);
+      color: var(--mp-sys-color-content-tertiary);
       font-weight: normal;
     }
   }
@@ -144,14 +144,14 @@ async function copyIcon(name) {
     justify-content: center;
     font: inherit;
     line-height: 1.5;
-    color: var(--mp-color-text-1);
+    color: var(--mp-sys-color-content-primary);
     background: var(--mp-paper-background-color);
     display: flex;
     flex-direction: column;
     align-items: center;
     min-width: 0;
     padding: 20px 14px;
-    border: 1px solid var(--mp-color-border-2);
+    border: 1px solid var(--mp-sys-color-border-default);
     border-radius: 8px;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;

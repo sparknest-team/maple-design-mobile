@@ -160,7 +160,7 @@ import { InfiniteScroll, type InfiniteScrollProps, type InfiniteScrollInstance }
 | --- | --- | --- |
 | `--mp-infinite-scroll-error-color` | `var(--mp-sys-color-content-danger)` | `color` |
 | `--mp-infinite-scroll-loading-gap` | `8px` | `gap` |
-| `--mp-infinite-scroll-status-color` | `var(--mp-color-text-3)` | `color` |
+| `--mp-infinite-scroll-status-color` | `var(--mp-sys-color-content-tertiary)` | `color` |
 | `--mp-infinite-scroll-status-font-size` | `var(--mp-font-size-md)` | `font-size` |
 | `--mp-infinite-scroll-status-min-height` | `50px` | `min-height` |
 | `--mp-infinite-scroll-status-padding` | `12px 0` | `padding` |

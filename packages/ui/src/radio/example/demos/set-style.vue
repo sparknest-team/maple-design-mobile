@@ -16,7 +16,11 @@ const { value, value2, value3, value4, value5, value6, value9, optionValue, fiel
 </script>
 
 <template>
-  <mp-radio v-model="value3" unchecked-color="var(--mp-color-warning)" checked-color="var(--mp-color-danger)">
+  <mp-radio
+    v-model="value3"
+    unchecked-color="var(--mp-sys-color-status-warning)"
+    checked-color="var(--mp-sys-color-status-danger)"
+  >
     <template #unchecked-icon>
       <m-icon-heart-half-full size="24px" />
     </template>

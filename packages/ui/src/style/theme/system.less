@@ -2,124 +2,265 @@
 // Auto-generated from W3C DTCG 2025.10 Single Source of Truth (@sparknest/design-tokens).
 // Do not edit manually.
 :root {
+  /* Global root font family override; defaults to initial so host page typography is inherited unless customized. */
   --mp-sys-font-family: initial;
+  /* High-contrast dark surface for tooltips in both light and dark modes (paired with content-on-dark). */
   --mp-sys-color-surface-tooltip: #373739;
+  /* Semi-transparent backdrop overlay behind modals, dialogs, and drawers. */
   --mp-sys-color-scrim: rgba(0, 0, 0, 0.6);
-  --mp-sys-color-surface-page: var(--mp-color-bg-1);
-  --mp-sys-color-surface-default: var(--mp-color-bg-2);
-  --mp-sys-color-surface-raised: var(--mp-color-bg-3);
-  --mp-sys-color-surface-overlay: var(--mp-color-bg-5);
-  --mp-sys-color-surface-muted: var(--mp-color-fill-1);
-  --mp-sys-color-content-primary: var(--mp-color-text-1);
-  --mp-sys-color-content-secondary: var(--mp-color-text-2);
-  --mp-sys-color-content-tertiary: var(--mp-color-text-3);
-  --mp-sys-color-content-decorative: var(--mp-color-text-4);
-  --mp-sys-color-content-disabled: var(--mp-color-text-disabled);
+  /* Base application page canvas background (not for floating panels). */
+  --mp-sys-color-surface-page: #ffffff;
+  /* Default container surface for cards, tables, navigation bars, and standard content areas. */
+  --mp-sys-color-surface-default: #ffffff;
+  /* Elevated surface above default containers, such as dialogs, drawers, and secondary panels. */
+  --mp-sys-color-surface-raised: #ffffff;
+  /* Higher-elevation surface tier above raised containers for nested panels and dark-mode depth. */
+  --mp-sys-color-surface-elevated: #ffffff;
+  /* Floating overlay surface for dropdown menus, popovers, and select popups (not modal scrim). */
+  --mp-sys-color-surface-overlay: #ffffff;
+  /* Subtle muted surface for filled inputs, table headers, and low-emphasis sections. */
+  --mp-sys-color-surface-muted: var(--mp-gray-1);
+  /* Background surface for disabled controls and non-interactive regions. */
+  --mp-sys-color-surface-disabled: var(--mp-gray-3);
+  /* Subtle neutral fill for light hover states, secondary chips, and soft dividers. */
+  --mp-sys-color-fill-subtle: var(--mp-gray-2);
+  /* Standard neutral fill for tracks, skeleton blocks, and default interactive fills. */
+  --mp-sys-color-fill-default: var(--mp-gray-3);
+  /* Strong neutral fill for high-emphasis neutral badges, avatar placeholders, and active tracks. */
+  --mp-sys-color-fill-strong: var(--mp-gray-4);
+  /* Primary text and icon foreground for headings, body copy, and key controls. */
+  --mp-sys-color-content-primary: var(--mp-gray-10);
+  /* Secondary text and icon foreground for labels, subtitles, and supporting descriptions. */
+  --mp-sys-color-content-secondary: var(--mp-gray-8);
+  /* Tertiary foreground for placeholders, timestamps, and low-emphasis captions. */
+  --mp-sys-color-content-tertiary: var(--mp-gray-6);
+  /* Non-reading decorative foreground for empty-state illustrations and ornamental strokes. */
+  --mp-sys-color-content-decorative: var(--mp-gray-4);
+  /* Disabled text and icon foreground for inactive controls. */
+  --mp-sys-color-content-disabled: var(--mp-gray-5);
+  /* High-contrast light text and icon foreground on confirmed dark surfaces. */
   --mp-sys-color-content-on-dark: var(--mp-color-white);
+  /* High-contrast dark text and icon foreground on confirmed bright surfaces (stays dark in dark mode). */
   --mp-sys-color-content-on-bright: var(--mp-color-black);
-  --mp-sys-color-border-subtle: var(--mp-color-border-1);
-  --mp-sys-color-border-default: var(--mp-color-border-2);
-  --mp-sys-color-border-strong: var(--mp-color-border-4);
-  --mp-sys-color-action-primary: var(--mp-color-primary);
+  /* Subtle divider and hairline border for low-emphasis separation and popups. */
+  --mp-sys-color-border-subtle: var(--mp-gray-2);
+  /* Default border color for form controls, cards, and standard dividers. */
+  --mp-sys-color-border-default: var(--mp-gray-3);
+  /* Emphasized border color for hovered controls and medium-contrast boundaries. */
+  --mp-sys-color-border-emphasis: var(--mp-gray-4);
+  /* Strong border color for active, focused, or high-contrast outlines. */
+  --mp-sys-color-border-strong: var(--mp-gray-6);
+  /* Primary brand action color for solid CTA buttons and primary interactive fills. */
+  --mp-sys-color-action-primary: var(--mp-primary-6);
+  /* Cross-component accent color for checked/selected states, sliders, focus rings, and active dates. */
   --mp-sys-color-accent: var(--mp-sys-color-action-primary);
+  /* Neutral default status solid fill color. */
   --mp-sys-color-status-default: var(--mp-color-black);
+  /* Neutral secondary status solid fill color. */
   --mp-sys-color-status-secondary: var(--mp-gray-7);
+  /* Neutral tertiary status solid fill color. */
   --mp-sys-color-status-tertiary: var(--mp-gray-6);
-  --mp-sys-color-status-info: var(--mp-color-info);
-  --mp-sys-color-status-success: var(--mp-color-success);
-  --mp-sys-color-status-warning: var(--mp-color-warning);
-  --mp-sys-color-status-danger: var(--mp-color-danger);
+  /* Informational status solid fill and highlight color. */
+  --mp-sys-color-status-info: var(--mp-info-6);
+  /* Success status solid fill and highlight color. */
+  --mp-sys-color-status-success: var(--mp-success-6);
+  /* Warning status solid fill and highlight color. */
+  --mp-sys-color-status-warning: var(--mp-warning-6);
+  /* Danger/error status solid fill and highlight color. */
+  --mp-sys-color-status-danger: var(--mp-danger-6);
+  /* Brand-tinted text, icons, and matching strokes on regular surfaces. */
   --mp-sys-color-content-brand: var(--mp-sys-color-action-primary);
+  /* Accent-tinted text, active items, and interactive highlights on regular surfaces. */
   --mp-sys-color-content-accent: var(--mp-sys-color-accent);
+  /* Informational status text, icons, and matching strokes on regular surfaces. */
   --mp-sys-color-content-info: var(--mp-sys-color-status-info);
+  /* Success status text, icons, and matching strokes on regular surfaces. */
   --mp-sys-color-content-success: var(--mp-sys-color-status-success);
+  /* Warning status text, icons, and matching strokes on regular surfaces. */
   --mp-sys-color-content-warning: var(--mp-sys-color-status-warning);
+  /* Danger/error status text, icons, and matching strokes on regular surfaces. */
   --mp-sys-color-content-danger: var(--mp-sys-color-status-danger);
+  /* Auto-contrast text and icon foreground on solid action-primary fills. */
   --mp-sys-color-content-on-action: var(--mp-sys-color-content-on-dark);
+  /* Auto-contrast text and icon foreground on solid accent fills. */
   --mp-sys-color-content-on-accent: var(--mp-sys-color-content-on-dark);
+  /* Auto-contrast text and icon foreground on solid status-default fills. */
   --mp-sys-color-content-on-default: var(--mp-sys-color-content-on-dark);
+  /* Auto-contrast text and icon foreground on solid status-secondary fills. */
   --mp-sys-color-content-on-secondary: var(--mp-sys-color-content-on-dark);
+  /* Auto-contrast text and icon foreground on solid status-tertiary fills. */
   --mp-sys-color-content-on-tertiary: var(--mp-sys-color-content-on-dark);
+  /* Auto-contrast text and icon foreground on solid status-info fills. */
   --mp-sys-color-content-on-info: var(--mp-sys-color-content-on-dark);
+  /* Auto-contrast text and icon foreground on solid status-success fills. */
   --mp-sys-color-content-on-success: var(--mp-sys-color-content-on-dark);
+  /* Auto-contrast text and icon foreground on solid status-warning fills. */
   --mp-sys-color-content-on-warning: var(--mp-sys-color-content-on-dark);
+  /* Auto-contrast text and icon foreground on solid status-danger fills. */
   --mp-sys-color-content-on-danger: var(--mp-sys-color-content-on-dark);
-  --mp-sys-color-state-hover: var(--mp-color-fill-2);
+  /* Neutral hover background feedback for list items, menu options, and subtle controls. */
+  --mp-sys-color-state-hover: var(--mp-sys-color-fill-subtle);
+  /* Selected item highlight background tinted with the accent color. */
   --mp-sys-color-state-selected: color-mix(
     in srgb,
     var(--mp-sys-color-accent) 12%,
     var(--mp-sys-color-surface-default)
   );
+  /* Color-mix percentage for tonal variant status fills. */
   --mp-sys-recipe-tonal-mix: 12%;
+  /* Color-mix percentage for tonal default neutral fills. */
   --mp-sys-recipe-tonal-neutral-default: 8%;
+  /* Color-mix percentage for tonal secondary neutral fills. */
   --mp-sys-recipe-tonal-neutral-secondary: 7%;
+  /* Color-mix percentage for tonal tertiary neutral fills. */
   --mp-sys-recipe-tonal-neutral-tertiary: 5%;
-  --mp-sys-recipe-standard-bg-mix: 8%;
+  /* Color-mix percentage for standard variant soft background fills. */
+  --mp-sys-recipe-standard-background-mix: 8%;
+  /* Color-mix percentage for standard variant tinted borders. */
   --mp-sys-recipe-standard-border-mix: 30%;
+  /* Opacity delta applied to hover state overlays. */
   --mp-sys-state-opacity-hover: 0.08;
+  /* Opacity delta applied to active/pressed state overlays. */
   --mp-sys-state-opacity-active: 0.12;
+  /* Opacity multiplier for plain/text variant hover feedback. */
   --mp-sys-state-plain-opacity-hover: 0.5;
+  /* Opacity multiplier for plain/text variant active feedback. */
   --mp-sys-state-plain-opacity-active: 1;
+  /* Spacing scale step 1 (2px) for micro gaps and hairline offsets. */
   --mp-sys-space-1: 2px;
+  /* Spacing scale step 2 (4px) for tight inline icon and badge gaps. */
   --mp-sys-space-2: 4px;
+  /* Spacing scale step 3 (6px) for compact control padding and small gaps. */
   --mp-sys-space-3: 6px;
+  /* Spacing scale step 4 (8px) for standard element spacing. */
   --mp-sys-space-4: 8px;
+  /* Spacing scale step 5 (12px) for medium control padding and group spacing. */
   --mp-sys-space-5: 12px;
+  /* Spacing scale step 6 (16px) for card padding and section gutters. */
   --mp-sys-space-6: 16px;
+  /* Spacing scale step 7 (20px) for generous container padding. */
   --mp-sys-space-7: 20px;
+  /* Spacing scale step 8 (24px) for modal padding and major layout sections. */
   --mp-sys-space-8: 24px;
+  /* Small border radius (2px) for compact tags, checkboxes, and list options. */
   --mp-sys-radius-sm: 2px;
+  /* Medium border radius (4px) for standard inputs, buttons, cards, and popups. */
   --mp-sys-radius-md: 4px;
+  /* Large border radius (8px) for dialogs, sheets, and prominent containers. */
   --mp-sys-radius-lg: 8px;
+  /* Full pill border radius (999px) for rounded buttons, badges, and switches. */
   --mp-sys-radius-pill: 999px;
+  /* Base border width (1px) shared across controls and containers. */
   --mp-sys-border-width: 1px;
+  /* Small elevation shadow for subtle raised elements. */
   --mp-sys-shadow-sm:
     0 2px 1px -1px rgba(0, 0, 0, 0.14), 0 1px 1px 0 rgba(0, 0, 0, 0.1), 0 1px 3px 0 rgba(0, 0, 0, 0.08);
+  /* Medium elevation shadow for dropdowns, popovers, and floating panels. */
   --mp-sys-shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.1), 0 2px 6px -2px rgba(0, 0, 0, 0.06);
+  /* Large elevation shadow for dialogs, drawers, and high-elevation overlays. */
   --mp-sys-shadow-lg: 0 12px 28px -4px rgba(0, 0, 0, 0.14), 0 4px 12px -4px rgba(0, 0, 0, 0.08);
+  /* Optional backdrop-filter (e.g., blur) applied to floating popup panels. */
   --mp-sys-backdrop-filter-popup: none;
+  /* Keyboard :focus-visible outline ring width. */
   --mp-sys-focus-ring-width: 2px;
+  /* Offset gap between a focused control and its :focus-visible ring. */
   --mp-sys-focus-ring-offset: 2px;
+  /* Keyboard :focus-visible ring color derived from the system accent. */
   --mp-sys-focus-ring-color: color-mix(in srgb, var(--mp-sys-color-accent) 45%, transparent);
+  /* Extra-small font size (12px) for captions, badges, and helper text. */
   --mp-sys-font-size-xs: 12px;
+  /* Small font size (13px) for compact controls and secondary labels. */
   --mp-sys-font-size-sm: 13px;
+  /* Medium base font size (14px) for body copy and default controls. */
   --mp-sys-font-size-md: 14px;
+  /* Large font size (16px) for subheadings and prominent controls. */
   --mp-sys-font-size-lg: 16px;
+  /* Extra-large font size (18px) for titles and dialog headers. */
   --mp-sys-font-size-xl: 18px;
+  /* Regular font weight (400) for standard body text. */
   --mp-sys-font-weight-regular: 400;
+  /* Medium font weight (500) for emphasized labels and active items. */
   --mp-sys-font-weight-medium: 500;
+  /* Semibold font weight (600) for headings, titles, and strong emphasis. */
   --mp-sys-font-weight-semibold: 600;
+  /* Fast transition duration (120ms) for micro-interactions like hover and press. */
   --mp-sys-motion-duration-fast: 120ms;
+  /* Standard transition duration (180ms) for state changes and surface transitions. */
   --mp-sys-motion-duration-standard: 180ms;
+  /* Slow transition duration (240ms) for larger panel enter/leave animations. */
   --mp-sys-motion-duration-slow: 240ms;
+  /* Standard cubic-bezier easing curve for smooth UI transitions. */
   --mp-sys-motion-easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  /* Z-index layer (-1) for elements placed behind normal content. */
   --mp-sys-layer-behind: -1;
+  /* Base z-index layer (0) for normal document flow. */
   --mp-sys-layer-base: 0;
+  /* Raised z-index layer (1) for locally elevated elements like sticky headers or active borders. */
   --mp-sys-layer-raised: 1;
+  /* Z-index layer for floating popups, dropdowns, and popovers. */
   --mp-sys-layer-popup: 2000;
+  /* Z-index layer for modal dialogs, drawers, and blocking overlays. */
   --mp-sys-layer-modal: 2000;
+  /* Extra-small control height (Cedar 28px / Maple 44px). */
   --mp-sys-control-height-xs: 44px;
+  /* Small control height (Cedar 32px / Maple 48px). */
   --mp-sys-control-height-sm: 48px;
+  /* Medium default control height (Cedar 36px / Maple 52px). */
   --mp-sys-control-height-md: 52px;
+  /* Large control height (Cedar 40px / Maple 56px). */
   --mp-sys-control-height-lg: 56px;
+  /* Extra-large control height (Cedar 44px / Maple 60px). */
   --mp-sys-control-height-xl: 60px;
+  /* Minimum accessible touch target size (44px). */
   --mp-sys-control-touch-target: 44px;
-  --mp-sys-control-radius: var(--mp-sys-radius-md);
+  /* Shared border radius for form controls, inputs, triggers, and selected tags. */
+  --mp-sys-control-border-radius: var(--mp-sys-radius-md);
+  /* Shared border width for form controls and triggers. */
   --mp-sys-control-border-width: var(--mp-sys-border-width);
-  --mp-sys-popup-radius: var(--mp-sys-radius-md);
+  /* Shared border radius for dropdown popups, popovers, and floating panels. */
+  --mp-sys-popup-border-radius: var(--mp-sys-radius-md);
+  /* Shared border color for floating popups and shared edit panels. */
   --mp-sys-popup-border-color: var(--mp-sys-color-border-subtle);
+  /* Shared border width for floating popups. */
   --mp-sys-popup-border-width: var(--mp-sys-border-width);
+  /* Shared elevation shadow for dropdowns, popovers, and floating panels. */
   --mp-sys-popup-shadow: var(--mp-sys-shadow-md);
-  --mp-sys-option-radius: var(--mp-sys-radius-sm);
-  --mp-sys-option-background-hover: var(--mp-sys-color-state-hover);
-  --mp-sys-option-background-selected: var(--mp-sys-color-state-selected);
-  --mp-sys-surface-card-radius: var(--mp-sys-radius-md);
+  /* Shared border radius for menu items, select options, and calendar cells. */
+  --mp-sys-option-border-radius: var(--mp-sys-radius-sm);
+  /* Shared hover background color for list options and menu items. */
+  --mp-sys-option-background-color-hover: var(--mp-sys-color-state-hover);
+  /* Shared selected background color for active list options and menu items. */
+  --mp-sys-option-background-color-selected: var(--mp-sys-color-state-selected);
+  /* Shared border radius for card containers. */
+  --mp-sys-surface-card-border-radius: var(--mp-sys-radius-md);
+  /* Shared border color for card containers. */
   --mp-sys-surface-card-border-color: var(--mp-sys-color-border-default);
+  /* Shared border width for card containers. */
   --mp-sys-surface-card-border-width: var(--mp-sys-border-width);
+  /* Shared elevation shadow for card containers. */
   --mp-sys-surface-card-shadow: none;
 }
 
 :root[maple-theme='dark'] {
+  --mp-sys-color-surface-page: #17171a;
+  --mp-sys-color-surface-default: #232324;
+  --mp-sys-color-surface-raised: #2a2a2b;
+  --mp-sys-color-surface-elevated: #313132;
+  --mp-sys-color-surface-overlay: #373739;
+  --mp-sys-color-surface-muted: rgba(255, 255, 255, 0.04);
+  --mp-sys-color-surface-disabled: rgba(255, 255, 255, 0.08);
+  --mp-sys-color-fill-subtle: rgba(255, 255, 255, 0.08);
+  --mp-sys-color-fill-default: rgba(255, 255, 255, 0.12);
+  --mp-sys-color-fill-strong: rgba(255, 255, 255, 0.16);
+  --mp-sys-color-content-primary: rgba(255, 255, 255, 0.9);
+  --mp-sys-color-content-secondary: rgba(255, 255, 255, 0.7);
+  --mp-sys-color-content-tertiary: rgba(255, 255, 255, 0.5);
+  --mp-sys-color-content-decorative: rgba(255, 255, 255, 0.3);
+  --mp-sys-color-content-disabled: rgba(255, 255, 255, 0.3);
+  --mp-sys-color-border-subtle: rgba(255, 255, 255, 0.08);
+  --mp-sys-color-border-default: rgba(255, 255, 255, 0.12);
+  --mp-sys-color-border-emphasis: rgba(255, 255, 255, 0.2);
+  --mp-sys-color-border-strong: rgba(255, 255, 255, 0.3);
   --mp-sys-color-status-default: var(--mp-gray-9);
   --mp-sys-color-status-secondary: var(--mp-gray-4);
   --mp-sys-color-status-tertiary: var(--mp-gray-2);
@@ -134,6 +275,6 @@
   --mp-sys-recipe-tonal-neutral-default: 12%;
   --mp-sys-recipe-tonal-neutral-secondary: 8%;
   --mp-sys-recipe-tonal-neutral-tertiary: 4%;
-  --mp-sys-recipe-standard-bg-mix: 14%;
+  --mp-sys-recipe-standard-background-mix: 14%;
   --mp-sys-recipe-standard-border-mix: 38%;
 }

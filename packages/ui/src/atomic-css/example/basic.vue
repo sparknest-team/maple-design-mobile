@@ -29,12 +29,15 @@ const active = computed(() => {
 })
 
 const bgItems = [
-  { cls: 'mp-bg-body', style: { background: 'var(--mp-color-body)', color: 'var(--mp-color-text-1)' } },
-  { cls: 'mp-bg-primary', style: { background: 'var(--mp-color-primary)', color: '#fff' } },
-  { cls: 'mp-bg-info', style: { background: 'var(--mp-color-info)', color: '#fff' } },
-  { cls: 'mp-bg-success', style: { background: 'var(--mp-color-success)', color: '#fff' } },
-  { cls: 'mp-bg-warning', style: { background: 'var(--mp-color-warning)', color: '#fff' } },
-  { cls: 'mp-bg-danger', style: { background: 'var(--mp-color-danger)', color: '#fff' } },
+  {
+    cls: 'mp-bg-body',
+    style: { background: 'var(--mp-sys-color-surface-page)', color: 'var(--mp-sys-color-content-primary)' },
+  },
+  { cls: 'mp-bg-primary', style: { background: 'var(--mp-sys-color-action-primary)', color: '#fff' } },
+  { cls: 'mp-bg-info', style: { background: 'var(--mp-sys-color-status-info)', color: '#fff' } },
+  { cls: 'mp-bg-success', style: { background: 'var(--mp-sys-color-status-success)', color: '#fff' } },
+  { cls: 'mp-bg-warning', style: { background: 'var(--mp-sys-color-status-warning)', color: '#fff' } },
+  { cls: 'mp-bg-danger', style: { background: 'var(--mp-sys-color-status-danger)', color: '#fff' } },
 ]
 
 const fonts = [
@@ -57,19 +60,19 @@ const fonts = [
       <mp-button :ripple="false" class="starter-button">mp-bg-primary · hover:mp-opacity-80</mp-button>
     </div>
 
-    <div class="mp-text-3 mp-mb-4">Preset 颜色（等价预览）</div>
+    <div class="mp-content-tertiary mp-mb-4">Preset 颜色（等价预览）</div>
     <div class="swatches">
       <div v-for="item in bgItems" :key="item.cls" class="swatch" :style="item.style">
         {{ item.cls }}
       </div>
     </div>
 
-    <div class="mp-text-3 mp-mt-24 mp-mb-4">Preset 字号</div>
+    <div class="mp-content-tertiary mp-mt-24 mp-mb-4">Preset 字号</div>
     <div v-for="f in fonts" :key="f.className" class="font-line" :style="{ fontSize: f.size }">
       <code>{{ f.className }}</code>
     </div>
 
-    <div class="mp-text-3 mp-mt-24 mp-mb-4">数值间距 · 1 = 1px</div>
+    <div class="mp-content-tertiary mp-mt-24 mp-mb-4">数值间距 · 1 = 1px</div>
     <div class="spacing-list">
       <div class="spacing-row">
         <code>mp-p-4 · 4px</code>
@@ -89,10 +92,10 @@ const fonts = [
       </div>
     </div>
 
-    <div class="mp-text-3 mp-mt-24 mp-mb-4">断点 · 当前 {{ active }}</div>
+    <div class="mp-content-tertiary mp-mt-24 mp-mb-4">断点 · 当前 {{ active }}</div>
     <div class="banner">mp-bg-primary · sm:info · md:warning · lg:danger · xl:success</div>
 
-    <div class="mp-text-3 mp-mt-24 mp-mb-4">组合</div>
+    <div class="mp-content-tertiary mp-mt-24 mp-mb-4">组合</div>
     <div class="combo">
       <span class="text-primary">mp-text-primary</span>
       <div class="combo-box">mp-text-md + mp-bg-primary</div>
@@ -114,9 +117,9 @@ const fonts = [
   gap: 12px;
   margin-bottom: 24px;
   padding: 16px;
-  border: 1px solid var(--mp-color-border-2);
+  border: 1px solid var(--mp-sys-color-border-default);
   border-radius: 8px;
-  background: var(--mp-color-body);
+  background: var(--mp-sys-color-surface-page);
 }
 
 .starter-title {
@@ -126,7 +129,7 @@ const fonts = [
 }
 
 .starter-description {
-  color: var(--mp-color-text-3);
+  color: var(--mp-sys-color-content-tertiary);
 }
 
 .starter-row {
@@ -136,16 +139,16 @@ const fonts = [
   gap: 8px;
   padding: 12px;
   border-radius: 6px;
-  background: var(--mp-color-fill-2);
+  background: var(--mp-sys-color-fill-subtle);
 
   code {
-    color: var(--mp-color-text-2);
+    color: var(--mp-sys-color-content-secondary);
     font-size: 11px;
   }
 }
 
 .starter-status {
-  color: var(--mp-color-success);
+  color: var(--mp-sys-color-status-success);
 }
 
 .starter-button {
@@ -153,7 +156,7 @@ const fonts = [
   border: 0;
   border-radius: 6px;
   color: #fff;
-  background: var(--mp-color-primary);
+  background: var(--mp-sys-color-action-primary);
   transition: opacity 0.2s;
 
   &:active {
@@ -173,16 +176,16 @@ const fonts = [
   border-radius: 4px;
   text-align: center;
   font-size: 11px;
-  border: 1px solid var(--mp-color-border-2);
+  border: 1px solid var(--mp-sys-color-border-default);
 }
 
 .font-line {
-  color: var(--mp-color-text-1);
+  color: var(--mp-sys-color-content-primary);
   margin-bottom: 4px;
 
   code {
     font-size: 11px;
-    color: var(--mp-color-text-3);
+    color: var(--mp-sys-color-content-tertiary);
   }
 }
 
@@ -199,14 +202,14 @@ const fonts = [
 }
 
 .spacing-stage {
-  background: var(--mp-color-fill-2);
+  background: var(--mp-sys-color-fill-subtle);
   border-radius: 4px;
 }
 
 .spacing-box {
   width: fit-content;
   color: #fff;
-  background: var(--mp-color-primary);
+  background: var(--mp-sys-color-action-primary);
 }
 
 /* 文档站未接入 preset 时的等价预览，业务项目由 Uno / Tailwind 生成。 */
@@ -239,27 +242,27 @@ const fonts = [
   padding: 12px;
   border-radius: 4px;
   color: #fff;
-  background: var(--mp-color-primary);
+  background: var(--mp-sys-color-action-primary);
 
   @media (min-width: 768px) {
-    background: var(--mp-color-info);
+    background: var(--mp-sys-color-status-info);
   }
   @media (min-width: 992px) {
-    background: var(--mp-color-warning);
+    background: var(--mp-sys-color-status-warning);
   }
   @media (min-width: 1200px) {
-    background: var(--mp-color-danger);
+    background: var(--mp-sys-color-status-danger);
   }
   @media (min-width: 1920px) {
-    background: var(--mp-color-success);
+    background: var(--mp-sys-color-status-success);
   }
 }
 
 .combo {
   padding: 12px;
   border-radius: 8px;
-  background: var(--mp-color-body);
-  border: 1px solid var(--mp-color-border-2);
+  background: var(--mp-sys-color-surface-page);
+  border: 1px solid var(--mp-sys-color-border-default);
 }
 
 .text-primary {
@@ -271,7 +274,7 @@ const fonts = [
   padding: 10px;
   border-radius: 4px;
   color: #fff;
-  background: var(--mp-color-primary);
+  background: var(--mp-sys-color-action-primary);
   font-size: var(--mp-font-size-md);
 }
 </style>

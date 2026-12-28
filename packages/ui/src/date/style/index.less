@@ -22,7 +22,7 @@
 .mp-date-panel__order-error {
   margin: 0;
   padding: var(--mp-sys-space-2) var(--mp-sys-space-4);
-  color: var(--mp-color-danger);
+  color: var(--mp-sys-color-status-danger);
   font-size: var(--mp-font-size-sm);
   line-height: 1.5;
 }
@@ -200,7 +200,7 @@
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: var(--mp-color-text-3);
+  color: var(--mp-sys-color-content-tertiary);
   opacity: 0.55;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -228,7 +228,7 @@
 
   &:hover,
   &:active {
-    color: var(--mp-color-text-2);
+    color: var(--mp-sys-color-content-secondary);
     opacity: 0.9;
   }
 
@@ -244,7 +244,7 @@
   align-items: center;
   justify-content: center;
   padding: var(--mp-sys-space-3) var(--mp-sys-space-4);
-  border-block-end: 1px solid var(--mp-color-border-1);
+  border-block-end: 1px solid var(--mp-sys-color-border-subtle);
   background: var(--mp-date-picker-panel-background-color);
   flex-shrink: 0;
 }
@@ -257,7 +257,7 @@
   padding: 2px;
   gap: 2px;
   border-radius: 999px;
-  background: var(--mp-tabs-muted-background-color, var(--mp-sys-color-surface-muted, var(--mp-color-fill-2)));
+  background: var(--mp-tabs-muted-background-color, var(--mp-sys-color-surface-muted, var(--mp-sys-color-fill-subtle)));
 }
 
 .mp-date-panel__mode-button {
@@ -271,7 +271,7 @@
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: var(--mp-tabs-title-text-color, var(--mp-sys-color-content-secondary, var(--mp-color-text-2)));
+  color: var(--mp-tabs-title-text-color, var(--mp-sys-color-content-secondary, var(--mp-sys-color-content-secondary)));
   font-family: inherit;
   font-size: var(--mp-sys-font-size-sm, 13px);
   font-weight: var(--mp-sys-font-weight-regular, 400);
@@ -285,12 +285,12 @@
     box-shadow var(--mp-sys-motion-duration-fast) var(--mp-sys-motion-easing-standard);
 
   &:hover:not(:disabled):not([aria-pressed='true']) {
-    color: var(--mp-sys-color-content-primary, var(--mp-color-text-1));
+    color: var(--mp-sys-color-content-primary, var(--mp-sys-color-content-primary));
   }
 
   &[aria-pressed='true'] {
     background: var(--mp-tabs-background-color, var(--mp-sys-color-surface-default, #fff));
-    color: var(--mp-sys-color-content-primary, var(--mp-color-text-1));
+    color: var(--mp-sys-color-content-primary, var(--mp-sys-color-content-primary));
     font-weight: var(--mp-tabs-active-font-weight, var(--mp-sys-font-weight-semibold, 600));
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
   }
@@ -301,7 +301,10 @@
   }
 
   &:disabled {
-    color: var(--mp-tabs-title-text-color-disabled, var(--mp-sys-color-content-disabled, var(--mp-color-text-3)));
+    color: var(
+      --mp-tabs-title-text-color-disabled,
+      var(--mp-sys-color-content-disabled, var(--mp-sys-color-content-tertiary))
+    );
     cursor: not-allowed;
   }
 }
@@ -363,7 +366,7 @@
 
     &:hover:not(:disabled):not(.mp-date-range-quick-panel__item--selected),
     &:active:not(:disabled):not(.mp-date-range-quick-panel__item--selected) {
-      color: var(--mp-menu-option-selected-text-color, var(--mp-sys-color-content-primary));
+      color: var(--mp-menu-option-text-color-selected, var(--mp-sys-color-content-primary));
       background-color: var(--mp-menu-option-background-color-hover, var(--mp-sys-color-state-hover));
     }
 
@@ -373,21 +376,21 @@
     }
 
     &--selected {
-      color: var(--mp-menu-option-selected-text-color, var(--mp-sys-color-content-primary));
+      color: var(--mp-menu-option-text-color-selected, var(--mp-sys-color-content-primary));
       font-weight: var(--mp-sys-font-weight-medium);
-      background-color: var(--mp-menu-option-selected-background-color, var(--mp-sys-color-state-hover));
+      background-color: var(--mp-menu-option-background-color-selected, var(--mp-sys-color-state-hover));
 
       &:hover:not(:disabled),
       &:active:not(:disabled) {
         background-color: var(
           --mp-menu-option-background-color-selected-hover,
-          var(--mp-menu-option-selected-background-color, var(--mp-sys-color-state-hover))
+          var(--mp-menu-option-background-color-selected, var(--mp-sys-color-state-hover))
         );
       }
     }
 
     &:disabled {
-      color: var(--mp-menu-option-disabled-color, var(--mp-sys-color-content-disabled));
+      color: var(--mp-menu-option-color-disabled, var(--mp-sys-color-content-disabled));
       background: var(--mp-menu-option-background-color-disabled, transparent);
       cursor: not-allowed;
     }
@@ -427,7 +430,7 @@
     justify-content: center;
     width: var(--mp-sys-font-size-lg);
     height: var(--mp-sys-font-size-lg);
-    color: var(--mp-menu-option-selected-text-color, var(--mp-sys-color-content-primary));
+    color: var(--mp-menu-option-text-color-selected, var(--mp-sys-color-content-primary));
 
     svg {
       width: 100%;
@@ -443,7 +446,7 @@
 }
 
 .mp-calendar-viewport {
-  color: var(--mp-color-text);
+  color: var(--mp-sys-color-content-primary);
   background: var(--mp-date-picker-panel-background-color);
   width: 100%;
 
@@ -451,7 +454,7 @@
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
     padding-inline: var(--mp-sys-space-2);
-    border-block-end: 1px solid var(--mp-color-border-1);
+    border-block-end: 1px solid var(--mp-sys-color-border-subtle);
     background: var(--mp-date-picker-panel-background-color);
     font-size: var(--mp-day-picker-content-item-font-size);
     font-weight: var(--mp-day-picker-head-item-font-weight);
@@ -461,7 +464,7 @@
   }
   &__weekday--num {
     font-size: var(--mp-font-size-xs);
-    color: var(--mp-color-text-3);
+    color: var(--mp-sys-color-content-tertiary);
   }
 
   &__scroll {
@@ -482,7 +485,7 @@
     padding-inline: var(--mp-sys-space-2);
     font-size: var(--mp-font-size-sm);
     font-weight: 600;
-    color: var(--mp-color-text-1);
+    color: var(--mp-sys-color-content-primary);
   }
   &__grid {
     display: grid;
@@ -554,8 +557,8 @@
     border-end-end-radius: 999px;
   }
   &__grid button[aria-pressed='true'] .mp-calendar-viewport__day-value {
-    background: var(--mp-date-calendar-selected-background-color);
-    color: var(--mp-date-calendar-selected-color);
+    background: var(--mp-date-calendar-background-color-selected);
+    color: var(--mp-date-calendar-color-selected);
   }
 
   &__weeks {
@@ -588,18 +591,18 @@
     }
     &[data-week-selected] button:first-of-type .mp-calendar-viewport__day-value,
     &[data-week-selected] button:last-of-type .mp-calendar-viewport__day-value {
-      background: var(--mp-date-calendar-selected-background-color);
-      color: var(--mp-date-calendar-selected-color);
+      background: var(--mp-date-calendar-background-color-selected);
+      color: var(--mp-date-calendar-color-selected);
     }
     button[data-outside-month] {
-      color: var(--mp-color-text-3);
+      color: var(--mp-sys-color-content-tertiary);
     }
   }
   &__week-num {
     display: grid;
     place-items: center;
     font-size: var(--mp-font-size-xs);
-    color: var(--mp-color-text-3);
+    color: var(--mp-sys-color-content-tertiary);
     font-variant-numeric: tabular-nums;
   }
 
@@ -659,7 +662,7 @@
   width: 100%;
   box-sizing: border-box;
   background: var(--mp-date-picker-panel-background-color);
-  color: var(--mp-color-text);
+  color: var(--mp-sys-color-content-primary);
 
   position: relative;
 
@@ -689,11 +692,11 @@
     font-weight: 600;
 
     &:hover:not(:disabled) {
-      background: var(--mp-color-fill-1);
+      background: var(--mp-sys-color-surface-muted);
     }
 
     &--open {
-      background: var(--mp-color-fill-2);
+      background: var(--mp-sys-color-fill-subtle);
       color: var(--mp-sys-color-content-brand);
     }
   }
@@ -781,8 +784,8 @@
       }
       &[data-week-selected] button:first-of-type .mp-calendar-grid__cell-value,
       &[data-week-selected] button:last-of-type .mp-calendar-grid__cell-value {
-        background: var(--mp-date-calendar-selected-background-color);
-        color: var(--mp-date-calendar-selected-color);
+        background: var(--mp-date-calendar-background-color-selected);
+        color: var(--mp-date-calendar-color-selected);
       }
     }
     &--year .mp-calendar-grid__row,
@@ -801,7 +804,7 @@
     display: grid;
     place-items: center;
     font-size: var(--mp-font-size-xs);
-    color: var(--mp-color-text-3);
+    color: var(--mp-sys-color-content-tertiary);
   }
   &__cell {
     position: relative;
@@ -809,7 +812,7 @@
     place-items: center;
 
     &--out-view {
-      color: var(--mp-color-text-3);
+      color: var(--mp-sys-color-content-tertiary);
     }
     &:is([data-in-range], [data-range-start], [data-range-end])::before {
       content: '';
@@ -851,8 +854,8 @@
     border-radius: 50%;
   }
   &__body:not(&__body--week) &__cell[aria-pressed='true'] &__cell-value {
-    background: var(--mp-date-calendar-selected-background-color);
-    color: var(--mp-date-calendar-selected-color);
+    background: var(--mp-date-calendar-background-color-selected);
+    color: var(--mp-date-calendar-color-selected);
   }
 }
 
@@ -914,7 +917,7 @@
     border-radius: var(--mp-sys-radius-md);
   }
   :is(&__choices, &__nav) button:disabled {
-    color: var(--mp-color-text-3);
+    color: var(--mp-sys-color-content-tertiary);
   }
 }
 
@@ -948,8 +951,8 @@
         min-width: 75%;
         padding-block: var(--mp-sys-space-1);
         border-radius: var(--mp-sys-radius-lg);
-        background: var(--mp-date-calendar-selected-background-color);
-        color: var(--mp-date-calendar-selected-color);
+        background: var(--mp-date-calendar-background-color-selected);
+        color: var(--mp-date-calendar-color-selected);
       }
     }
     button[data-range-start]:enabled,
@@ -969,8 +972,8 @@
 
 .mp-date-panel__quarter-extra {
   padding: var(--mp-sys-space-2) var(--mp-sys-space-3);
-  border-top: 1px solid var(--mp-color-border-1);
-  color: var(--mp-color-text-2);
+  border-top: 1px solid var(--mp-sys-color-border-subtle);
+  color: var(--mp-sys-color-content-secondary);
 }
 
 .mp-date-period-picker__choices .mp-button__content {

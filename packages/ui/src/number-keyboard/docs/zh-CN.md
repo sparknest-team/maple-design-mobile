@@ -89,19 +89,19 @@ import { NumberKeyboard, type NumberKeyboardProps, type NumberKeyboardInstance }
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--mp-number-keyboard-background-color` | `var(--mp-color-bg-1)` | `background` |
+| `--mp-number-keyboard-background-color` | `var(--mp-sys-color-surface-page)` | `background` |
 | `--mp-number-keyboard-close-color` | `var(--mp-sys-color-content-brand)` | `color` |
 | `--mp-number-keyboard-close-font-size` | `var(--mp-font-size-lg, 16px)` | `font-size` |
 | `--mp-number-keyboard-delete-icon-size` | `22px` | `font-size` |
-| `--mp-number-keyboard-header-color` | `var(--mp-color-text-3)` | `color` |
+| `--mp-number-keyboard-header-color` | `var(--mp-sys-color-content-tertiary)` | `color` |
 | `--mp-number-keyboard-header-font-size` | `var(--mp-font-size-md, 14px)` | `font-size` |
 | `--mp-number-keyboard-header-height` | `34px` | `height` |
-| `--mp-number-keyboard-key-active-color` | `var(--mp-color-text-1)` | `color` |
-| `--mp-number-keyboard-key-background-color` | `var(--mp-color-fill-3)` | `background` |
+| `--mp-number-keyboard-key-color-active` | `var(--mp-sys-color-content-primary)` | `color` |
+| `--mp-number-keyboard-key-background-color` | `var(--mp-sys-color-fill-default)` | `background` |
 | `--mp-number-keyboard-key-border-color` | `transparent` | `border` |
 | `--mp-number-keyboard-key-border-radius` | `var(--mp-sys-radius-sm)` | `border-radius` |
 | `--mp-number-keyboard-key-border-width` | `var(--mp-sys-border-width)` | `border` |
-| `--mp-number-keyboard-key-color` | `var(--mp-color-text-1)` | `color` |
+| `--mp-number-keyboard-key-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-number-keyboard-key-font-size` | `22px` | `font-size` |
 | `--mp-number-keyboard-key-gap` | `6px` | `gap` |
 | `--mp-number-keyboard-key-height` | `48px` | `height`, `min-height` |
@@ -114,7 +114,7 @@ import { NumberKeyboard, type NumberKeyboardProps, type NumberKeyboardInstance }
 
 ```css
 .component-theme {
-  --mp-number-keyboard-background-color: var(--mp-color-bg-1);
+  --mp-number-keyboard-background-color: var(--mp-sys-color-surface-page);
 }
 ```
 

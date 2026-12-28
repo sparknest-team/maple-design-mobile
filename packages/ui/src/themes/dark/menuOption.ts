@@ -10,5 +10,5 @@ export default {
   '--mp-menu-option-xs-font-size': 'var(--mp-font-size-xs)',
   '--mp-menu-option-lg-font-size': 'var(--mp-font-size-lg)',
   '--mp-menu-option-xl-font-size': 'var(--mp-font-size-lg)',
-  '--mp-menu-option-disabled-color': 'var(--mp-color-text-disabled)',
+  '--mp-menu-option-color-disabled': 'var(--mp-sys-color-content-disabled)',
 }

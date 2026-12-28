@@ -70,13 +70,13 @@ function runAction(action) {
   min-height: 250px;
   padding: 16px;
   overflow: hidden;
-  border: 1px dashed var(--mp-color-border-2);
+  border: 1px dashed var(--mp-sys-color-border-default);
   border-radius: 8px;
 }
 .fab-demo-stage p {
   max-width: calc(100% - 72px);
   margin: 0;
-  color: var(--mp-color-text-3);
+  color: var(--mp-sys-color-content-tertiary);
   font-size: 13px;
   line-height: 1.5;
 }

@@ -158,7 +158,7 @@ Popup 原因为 overlay、escape、route、swipe、close、api、model。拒绝�
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
 | `--mp-action-sheet-action-item-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-action-sheet-action-item-disabled-color` | `var(--mp-color-text-disabled)` | `color` |
+| `--mp-action-sheet-action-item-color-disabled` | `var(--mp-sys-color-content-disabled)` | `color` |
 | `--mp-action-sheet-action-item-height` | `48px` | `height`, `max-height` |
 | `--mp-action-sheet-action-item-padding` | `0 18px` | `padding` |
 | `--mp-action-sheet-backdrop-filter` | `var(--mp-sys-backdrop-filter-popup)` | `backdrop-filter` |

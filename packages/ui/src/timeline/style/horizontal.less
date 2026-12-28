@@ -10,7 +10,7 @@
 .mp-timeline-item-dot-line-is-horizontal {
   top: 50%;
   inset-inline-end: var(~'--mp-timeline-horizontal-margin-line-right');
-  inset-inline-start: calc(var(~'--mp-timeline-dot-size-width') + var(~'--mp-timeline-horizontal-margin-line-left'));
+  inset-inline-start: calc(var(~'--mp-timeline-dot-width') + var(~'--mp-timeline-horizontal-margin-line-left'));
   width: unset;
   height: var(~'--mp-timeline-size-line-width');
   border-top-width: var(~'--mp-timeline-size-line-width');
@@ -43,7 +43,7 @@
 }
 
 .mp-timeline-item-horizontal-top {
-  padding-top: var(~'--mp-timeline-dot-size-width');
+  padding-top: var(~'--mp-timeline-dot-width');
 
   > .mp-timeline-item-dot-wrapper {
     top: 0;
@@ -57,7 +57,7 @@
 }
 
 .mp-timeline-item-horizontal-bottom {
-  padding-bottom: var(~'--mp-timeline-dot-size-width');
+  padding-bottom: var(~'--mp-timeline-dot-width');
 
   > .mp-timeline-item-dot-wrapper {
     top: unset;
@@ -76,12 +76,12 @@
   overflow: visible;
 
   .mp-timeline-item-horizontal-bottom {
-    margin-top: var(~'--mp-timeline-dot-size-width');
+    margin-top: var(~'--mp-timeline-dot-width');
     transform: translateY(-50%);
   }
 
   .mp-timeline-item-horizontal-top {
-    margin-top: calc(-1 * var(~'--mp-timeline-dot-size-width'));
+    margin-top: calc(-1 * var(~'--mp-timeline-dot-width'));
     transform: translateY(50%);
   }
 }

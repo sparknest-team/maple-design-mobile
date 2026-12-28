@@ -13,7 +13,7 @@ const slotsOpen = ref(false)
     <mp-button status="warning" block @click="slotsOpen = true">自定义插槽</mp-button>
     <mp-dialog v-model:open="slotsOpen" v-bind="__apiReview.bindings" v-on="__apiReview.listeners">
       <template v-if="__apiReview.slotEnabled['title'] !== false" #title>
-        <m-icon-info-circle-fill color="var(--mp-color-primary)" />
+        <m-icon-info-circle-fill color="var(--mp-sys-color-action-primary)" />
       </template>
       <mp-cell>兰亭临帖 行书如行云流水</mp-cell>
       <mp-cell>兰亭临帖 行书如行云流水</mp-cell>

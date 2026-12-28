@@ -11,7 +11,7 @@
 
   &:hover:not(&--disabled):not(&--selected-color),
   &--active:not(&--disabled):not(&--selected-color) {
-    color: var(--mp-menu-option-selected-text-color);
+    color: var(--mp-menu-option-text-color-selected);
     background-color: var(--mp-menu-option-background-color-hover);
   }
 
@@ -75,9 +75,9 @@
   }
 
   &--selected-color {
-    color: var(--mp-menu-option-selected-text-color);
+    color: var(--mp-menu-option-text-color-selected);
     font-weight: var(--mp-sys-font-weight-medium);
-    background-color: var(--mp-menu-option-selected-background-color);
+    background-color: var(--mp-menu-option-background-color-selected);
   }
 
   &--selected-color:not(&--disabled):hover,
@@ -86,7 +86,7 @@
   }
 
   &--disabled {
-    color: var(--mp-menu-option-disabled-color);
+    color: var(--mp-menu-option-color-disabled);
     background: var(--mp-menu-option-background-color-disabled);
     cursor: not-allowed;
   }

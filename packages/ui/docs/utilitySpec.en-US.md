@@ -6,7 +6,7 @@ Cedar and Maple share the same utility semantics and structure. Class names and 
 
 | | Cedar | Maple |
 |---|---|---|
-| Class prefix | `c-` (e.g. `c-text-1`, `c-mt-16`) | `mp-` (e.g. `mp-text-1`, `mp-mt-16`) |
+| Class prefix | `c-` (e.g. `c-text-1`, `c-mt-16`) | `mp-` (e.g. `mp-content-primary`, `mp-mt-16`) |
 | CSS variables | `--c-*` | `--mp-*` |
 | Ship | `style/tools.less` | standalone `utilities` + Uno/TW preset |
 

@@ -40,14 +40,14 @@ const drag = ref(false)
 }
 .fab-demo-hint {
   margin: 8px 0;
-  color: var(--mp-color-text-3);
+  color: var(--mp-sys-color-content-tertiary);
   font-size: 13px;
 }
 .fab-demo-stage {
   position: relative;
   min-height: 120px;
   overflow: hidden;
-  border: 1px dashed var(--mp-color-border-2);
+  border: 1px dashed var(--mp-sys-color-border-default);
   border-radius: 8px;
 }
 </style>

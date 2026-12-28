@@ -6,7 +6,7 @@
     gap: 2px;
 
     &[aria-pressed='true'] {
-      color: var(--mp-date-range-picker-value-active-color, var(--mp-sys-color-content-brand));
+      color: var(--mp-date-range-picker-value-color-active, var(--mp-sys-color-content-brand));
     }
   }
 
@@ -22,17 +22,17 @@
     dt {
       position: relative;
       display: inline-block;
-      color: var(--mp-color-text-2);
+      color: var(--mp-sys-color-content-secondary);
     }
     dd {
       margin: 0;
       font-variant-numeric: tabular-nums;
-      color: var(--mp-color-text-2);
+      color: var(--mp-sys-color-content-secondary);
     }
     [aria-current='true'] {
       dt,
       dd {
-        color: var(--mp-color-text-1);
+        color: var(--mp-sys-color-content-primary);
         font-weight: var(--mp-sys-font-weight-medium);
       }
     }

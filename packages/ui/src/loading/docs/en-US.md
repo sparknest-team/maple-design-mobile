@@ -110,12 +110,12 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
 | `--mp-loading-color` | `var(--mp-sys-color-action-primary)` | `background-color`, `color` |
-| `--mp-loading-desc-color` | `var(--mp-sys-color-content-brand)` | `color` |
-| `--mp-loading-desc-margin` | `8px 0 0` | `margin` |
+| `--mp-loading-description-text-color` | `var(--mp-sys-color-content-brand)` | `color` |
+| `--mp-loading-description-margin` | `8px 0 0` | `margin` |
 | `--mp-loading-directive-z-index` | `2000` | `z-index` |
 | `--mp-loading-indicator-size` | `20px` | `font-size` |
 | `--mp-loading-opacity` | `0.38` | `opacity` |
-| `--mp-loading-overlay-background-color` | `color-mix(in srgb, var(--mp-color-bg-white) 62%, transparent)` | `background` |
+| `--mp-loading-overlay-background-color` | `color-mix(in srgb, var(--mp-sys-color-surface-default) 62%, transparent)` | `background` |
 
 </div>
 

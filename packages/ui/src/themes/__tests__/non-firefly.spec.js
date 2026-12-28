@@ -10,7 +10,7 @@ test('non-Firefly theme palettes preserve the current semantic token contract', 
       // guard every value against the current semantic role baseline.
       const entries = Object.entries(Themes[brand][mode])
         .map(([key, value]) => [
-          key === '--mp-switch-checked-text-color' ? '--mp-internal-switch-checked-text-color' : key,
+          key === '--mp-switch-text-color-checked' ? '--mp-internal-switch-checked-text-color' : key,
           value,
         ])
         .sort(([a], [b]) => a.localeCompare(b))

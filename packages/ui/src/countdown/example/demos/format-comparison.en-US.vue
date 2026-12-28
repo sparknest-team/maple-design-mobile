@@ -45,7 +45,7 @@
 
 .demo-comparison-case--1 {
   .countdown-example-block {
-    background: var(--mp-color-primary);
+    background: var(--mp-sys-color-action-primary);
     color: var(--mp-color-white);
     width: 30px;
     height: 30px;
@@ -64,7 +64,7 @@
 }
 .demo-comparison-case--2 {
   .countdown-example-block {
-    background: var(--mp-color-primary);
+    background: var(--mp-sys-color-action-primary);
     color: var(--mp-color-white);
     width: 30px;
     height: 30px;
@@ -83,7 +83,7 @@
 }
 .demo-comparison-case--3 {
   .countdown-example-block {
-    background: var(--mp-color-primary);
+    background: var(--mp-sys-color-action-primary);
     color: var(--mp-color-white);
     width: 30px;
     height: 30px;

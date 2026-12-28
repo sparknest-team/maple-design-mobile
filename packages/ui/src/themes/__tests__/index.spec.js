@@ -323,8 +323,8 @@ test('current themes and tab colors use the shared contract', () => {
 
 test('dark breadcrumb themes keep the documented semantic text and brand roles', () => {
   for (const theme of [Themes.default.dark]) {
-    expect(theme['--mp-breadcrumb-item-active-color']).toBe('var(--mp-sys-color-action-primary)')
-    expect(theme['--mp-breadcrumb-item-inactive-color']).toBe('var(--mp-color-text-2)')
+    expect(theme['--mp-breadcrumb-item-color-active']).toBe('var(--mp-sys-color-action-primary)')
+    expect(theme['--mp-breadcrumb-item-inactive-color']).toBe('var(--mp-sys-color-content-secondary)')
   }
 })
 
@@ -366,9 +366,9 @@ test('brand field variants keep distinct surfaces and readable focus/error roles
   const tokens = readFileSync(resolve(__dirname, '../../_components/selected-options/style/token.less'), 'utf8')
   expect(tokens).toContain('--mp-internal-selection-editor-accent: var(--mp-sys-color-content-primary)')
   expect(tokens).toContain(
-    '--mp-internal-selection-editor-selected-background-color: var(--mp-sys-option-background-selected)',
+    '--mp-internal-selection-editor-selected-background-color: var(--mp-sys-option-background-color-selected)',
   )
-  expect(tokens).toContain('--mp-internal-selection-editor-option-border-radius: var(--mp-sys-option-radius)')
+  expect(tokens).toContain('--mp-internal-selection-editor-option-border-radius: var(--mp-sys-option-border-radius)')
 })
 
 test('Firefly semantic foregrounds follow status colors while neutral body text remains readable', () => {
@@ -394,7 +394,7 @@ test('Firefly semantic foregrounds follow status colors while neutral body text 
     expect(theme[`--mp-sys-color-content-${role}`]).toBe(`var(--mp-sys-color-${target})`)
   }
   expect(theme['--mp-sys-color-content-info']).toBe('rgb(182, 168, 251)')
-  for (const background of ['rgb(255, 255, 255)', theme['--mp-color-fill-1']]) {
+  for (const background of ['rgb(255, 255, 255)', theme['--mp-sys-color-surface-muted']]) {
     expect(contrast(theme['--mp-sys-color-content-primary'], background)).toBeGreaterThanOrEqual(4.5)
   }
   expect(theme['--mp-sys-color-action-primary']).toBe('rgb(234, 255, 104)')
@@ -430,17 +430,17 @@ test('Firefly selection, hover and focus use tertiary violet roles while reservi
     ]) {
       expect(theme[`--mp-${suffix}`], `firefly/${mode}/${suffix}`).not.toBe('var(--mp-sys-color-action-primary)')
     }
-    expect(theme['--mp-menu-option-selected-background-color']).toBe('var(--mp-sys-color-state-selected)')
+    expect(theme['--mp-menu-option-background-color-selected']).toBe('var(--mp-sys-color-state-selected)')
     expect(theme['--mp-skeleton-card-background-color']).not.toBe(theme['--mp-sys-color-state-hover'])
   }
   expect(light['--mp-checkbox-control-color-checked']).toBe('rgb(207, 199, 255)')
   expect(light['--mp-radio-control-color-checked']).toBe('rgb(129, 108, 224)')
-  expect(light['--mp-switch-track-active-background-color']).toBe('rgb(182, 168, 251)')
+  expect(light['--mp-switch-track-background-color-active']).toBe('rgb(182, 168, 251)')
   expect(dark['--mp-checkbox-control-color-checked']).toBe('#CFC7FF')
   expect(dark['--mp-radio-control-color-checked']).toBe('#CFC7FF')
-  expect(dark['--mp-switch-track-active-background-color']).toBe('#B6A8FB')
-  expect(light['--mp-date-calendar-selected-color']).toBe('rgba(23, 34, 75, 1)')
-  expect(dark['--mp-date-calendar-selected-color']).toBe('#111625')
+  expect(dark['--mp-switch-track-background-color-active']).toBe('#B6A8FB')
+  expect(light['--mp-date-calendar-color-selected']).toBe('rgba(23, 34, 75, 1)')
+  expect(dark['--mp-date-calendar-color-selected']).toBe('#111625')
 })
 
 // Compare resolved roles, including inherited dark overrides and Cedar token conversion.

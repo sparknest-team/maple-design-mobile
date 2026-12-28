@@ -264,8 +264,8 @@ export default defineComponent({
             ? ('date' as const)
             : undefined,
         'aria-pressed': range || multiple ? shouldChoose(val) : isSame.value && toNumber(chooseDay) === day,
-        color: !computeText() ? (color ?? 'var(--mp-date-calendar-selected-background-color)') : '',
-        textColor: !computeText() ? 'var(--mp-date-calendar-selected-color)' : '',
+        color: !computeText() ? (color ?? 'var(--mp-date-calendar-background-color-selected)') : '',
+        textColor: !computeText() ? 'var(--mp-date-calendar-color-selected)' : '',
         [`${nDate()}-color-cover`]: isCover,
         class: classes(n('button'), n('button--usable'), [disabled, n('button--disabled')]),
         disabled,

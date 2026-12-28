@@ -70,7 +70,7 @@ function handleClick(event) {
     cursor: inherit;
 
     &:focus-visible {
-      outline: 2px solid var(--mp-color-primary);
+      outline: 2px solid var(--mp-sys-color-action-primary);
       outline-offset: 3px;
     }
   }
@@ -81,12 +81,12 @@ function handleClick(event) {
   }
 
   &--disabled {
-    color: var(--mp-color-text-disabled);
+    color: var(--mp-sys-color-content-disabled);
     cursor: not-allowed;
   }
 
   &--status-danger {
-    color: var(--mp-color-danger);
+    color: var(--mp-sys-color-status-danger);
   }
 }
 </style>

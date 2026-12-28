@@ -460,7 +460,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | --- | --- | --- |
 | `--mp-time-panel-actions-padding` | `8px` | `padding` |
 | `--mp-time-panel-background-color` | `var(--mp-sys-color-surface-overlay)` | `background` |
-| `--mp-time-panel-border` | `var(--mp-color-border-2)` | `border`, `border-top` |
+| `--mp-time-panel-border` | `var(--mp-sys-color-border-default)` | `border`, `border-top` |
 | `--mp-time-panel-border-radius` | `8px` | `border-radius` |
 | `--mp-time-picker-actions-padding` | `0 8px 12px 8px` | `padding` |
 | `--mp-time-picker-body-background-color` | `#fff` | `background` |

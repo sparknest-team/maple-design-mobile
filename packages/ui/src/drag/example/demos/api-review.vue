@@ -38,7 +38,7 @@ import __apiReviewRawConfig from './api-review.config.json'
   position: relative;
   height: 180px;
   overflow: hidden;
-  border: 1px dashed var(--mp-color-border-2);
+  border: 1px dashed var(--mp-sys-color-border-default);
   border-radius: 8px;
 }
 </style>

@@ -28,7 +28,7 @@
     background: var(--mp-slider-track-color);
   }
   &__fill {
-    background: var(--mp-slider-active-color);
+    background: var(--mp-slider-color-active);
   }
   &__thumb {
     position: absolute;
@@ -77,7 +77,7 @@
     pointer-events: none;
   }
   &__tick--active {
-    background: var(--mp-slider-active-color);
+    background: var(--mp-slider-color-active);
   }
   &__mark {
     position: absolute;
@@ -103,10 +103,10 @@
   }
   &--disabled &__fill,
   &--disabled &__tick--active {
-    background: var(--mp-slider-disabled-color);
+    background: var(--mp-slider-color-disabled);
   }
   &--disabled &__handle {
-    border-color: var(--mp-slider-disabled-color);
+    border-color: var(--mp-slider-color-disabled);
   }
   &--vertical {
     flex-direction: column;

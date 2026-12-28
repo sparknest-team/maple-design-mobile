@@ -57,7 +57,7 @@ import __apiReviewRawConfig from './api-review.config.json'
   align-items: center;
   justify-content: center;
   height: 160px;
-  background-color: var(--mp-color-fill-2);
+  background-color: var(--mp-sys-color-fill-subtle);
 }
 
 .menu-example-footer {

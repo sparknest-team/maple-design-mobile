@@ -5,7 +5,7 @@ No unprefixed aliases and no backward-compat shims.
 
 |  | Maple | Cedar |
 | --- | --- | --- |
-| Class | `mp-text-1`, `mp-mt-16` | `c-text-1`, `c-mt-16` |
+| Class | `mp-content-primary`, `mp-mt-16` | `c-text-1`, `c-mt-16` |
 | Ship | standalone Utilities + Uno/TW preset | fixed Utilities + Uno/TW preset |
 | Token | `--mp-*` | `--c-*` |
 

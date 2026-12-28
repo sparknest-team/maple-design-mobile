@@ -20,7 +20,7 @@ const scores = reactive({
     v-model="scores.score3"
     :icon="IconHeartFill"
     :empty-icon="IconHeart"
-    color="var(--mp-color-danger)"
-    empty-color="var(--mp-color-danger)"
+    color="var(--mp-sys-color-status-danger)"
+    empty-color="var(--mp-sys-color-status-danger)"
   />
 </template>

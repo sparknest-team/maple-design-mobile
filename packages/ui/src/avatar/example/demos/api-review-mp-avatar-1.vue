@@ -80,7 +80,7 @@ import __apiReviewRawConfig from './api-review-mp-avatar-1.config.json'
 
 <style scoped>
 .label {
-  color: var(--mp-color-text-3);
+  color: var(--mp-sys-color-content-tertiary);
   font-size: var(--mp-font-size-sm);
 }
 </style>

@@ -21,7 +21,7 @@
   align-items: center;
   justify-content: center;
   height: 160px;
-  background-color: var(--mp-color-fill-2);
+  background-color: var(--mp-sys-color-fill-subtle);
 }
 
 .menu-example-footer {

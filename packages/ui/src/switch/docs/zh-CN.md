@@ -193,7 +193,7 @@ import { Switch, type SwitchProps, type SwitchInstance } from '@maple-design/ui-
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
 | `--mp-switch-border-radius` | `var(--mp-sys-radius-pill)` | `border-radius` |
-| `--mp-switch-checked-text-color` | `var(--mp-switch-text-color)` | `color` |
+| `--mp-switch-text-color-checked` | `var(--mp-switch-text-color)` | `color` |
 | `--mp-switch-disabled-opacity` | `0.5` | `opacity` |
 | `--mp-switch-duration` | `var(--mp-sys-motion-duration-standard)` | `transition` |
 | `--mp-switch-focus-width` | `2px` | 组件样式 |
@@ -251,7 +251,7 @@ import { Switch, type SwitchProps, type SwitchInstance } from '@maple-design/ui-
 | `--mp-switch-tonal-text-color` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-switch-tonal-track-background-color` | `var(--mp-sys-color-surface-muted)` | `background` |
 | `--mp-switch-tonal-unchecked-handle-background-color` | `var(--mp-sys-color-content-secondary)` | `background` |
-| `--mp-switch-track-active-background-color` | `var(--mp-sys-color-accent)` | `background`, `border-color` |
+| `--mp-switch-track-background-color-active` | `var(--mp-sys-color-accent)` | `background`, `border-color` |
 | `--mp-switch-track-background-color` | `var(--mp-sys-color-content-secondary)` | `background` |
 | `--mp-switch-track-error-background-color` | `var(--mp-sys-color-content-danger)` | `background`, `border-color` |
 | `--mp-switch-width` | `40px` | `min-width` |

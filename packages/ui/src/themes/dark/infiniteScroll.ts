@@ -1,4 +1,4 @@
 export default {
-  '--mp-infinite-scroll-status-color': 'var(--mp-color-text-3)',
-  '--mp-infinite-scroll-error-color': 'var(--mp-color-danger)',
+  '--mp-infinite-scroll-status-color': 'var(--mp-sys-color-content-tertiary)',
+  '--mp-infinite-scroll-error-color': 'var(--mp-sys-color-status-danger)',
 }

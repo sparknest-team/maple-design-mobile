@@ -156,7 +156,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
 | `--mp-action-sheet-action-item-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-action-sheet-action-item-disabled-color` | `var(--mp-color-text-disabled)` | `color` |
+| `--mp-action-sheet-action-item-color-disabled` | `var(--mp-sys-color-content-disabled)` | `color` |
 | `--mp-action-sheet-action-item-height` | `48px` | `height`, `max-height` |
 | `--mp-action-sheet-action-item-padding` | `0 18px` | `padding` |
 | `--mp-action-sheet-backdrop-filter` | `var(--mp-sys-backdrop-filter-popup)` | `backdrop-filter` |

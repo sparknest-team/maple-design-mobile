@@ -70,11 +70,11 @@ function getColors(options: PresetMapleOptions = {}) {
   }
 
   const defaults: Omit<PresetMapleColors, 'body' | 'disabled'> = {
-    primary: 'var(--mp-color-primary)',
-    info: 'var(--mp-color-info)',
-    warning: 'var(--mp-color-warning)',
-    danger: 'var(--mp-color-danger)',
-    success: 'var(--mp-color-success)',
+    primary: 'var(--mp-sys-color-action-primary)',
+    info: 'var(--mp-sys-color-status-info)',
+    warning: 'var(--mp-sys-color-status-warning)',
+    danger: 'var(--mp-sys-color-status-danger)',
+    success: 'var(--mp-sys-color-status-success)',
     accent: 'var(--mp-sys-color-accent)',
     surface: 'var(--mp-sys-color-surface-default)',
     'surface-raised': 'var(--mp-sys-color-surface-raised)',
@@ -97,7 +97,9 @@ function getDisabled(options: PresetMapleOptions = {}) {
   if (!colors) {
     return
   }
-  return colors === true ? 'var(--mp-color-disabled)' : (colors.disabled ?? 'var(--mp-color-disabled)')
+  return colors === true
+    ? 'var(--mp-sys-color-surface-disabled)'
+    : (colors.disabled ?? 'var(--mp-sys-color-surface-disabled)')
 }
 
 function getBody(options: PresetMapleOptions = {}) {
@@ -105,7 +107,7 @@ function getBody(options: PresetMapleOptions = {}) {
   if (!colors) {
     return
   }
-  return colors === true ? 'var(--mp-color-body)' : (colors.body ?? 'var(--mp-color-body)')
+  return colors === true ? 'var(--mp-sys-color-surface-page)' : (colors.body ?? 'var(--mp-sys-color-surface-page)')
 }
 
 export function presetMaple(options: PresetMapleOptions = {}): Preset[] {
@@ -136,9 +138,9 @@ export function presetMaple(options: PresetMapleOptions = {}): Preset[] {
           md: 'var(--mp-sys-radius-md)',
           lg: 'var(--mp-sys-radius-lg)',
           pill: 'var(--mp-sys-radius-pill)',
-          control: 'var(--mp-sys-control-radius)',
-          popup: 'var(--mp-sys-popup-radius)',
-          card: 'var(--mp-sys-surface-card-radius)',
+          control: 'var(--mp-sys-control-border-radius)',
+          popup: 'var(--mp-sys-popup-border-radius)',
+          card: 'var(--mp-sys-surface-card-border-radius)',
         },
       },
       rules,

@@ -112,8 +112,8 @@ Firefly 亮色基于品牌样式，暗色为 Maple 适配版。品牌字体文�
 
 ```css
 .app-page {
-  color: var(--mp-color-text);
-  background-color: var(--mp-color-body);
+  color: var(--mp-sys-color-content-primary);
+  background-color: var(--mp-sys-color-surface-page);
   color-scheme: var(--mp-color-scheme);
 }
 ```
@@ -156,7 +156,7 @@ Maple 将控件圆角拆分为三层正交职责，兼顾品牌皮肤的一键�
 | 层级 | 示例 | 适合用途与覆盖约束 |
 | --- | --- | --- |
 | 品牌色阶 | `--mp-primary-1` … `--mp-primary-10` | 构建整套品牌色板，值为 RGB 通道 |
-| 语义与共享原型 | `--mp-sys-color-content-primary`、`--mp-sys-color-accent`、`--mp-sys-popup-radius`、`--mp-sys-option-radius`、`--mp-sys-control-radius` | 跨组件统一文字／背景、交互强调色，以及**一行联动所有弹层、选项与内部共享编辑面板**的圆角、边框和阴影 |
+| 语义与共享原型 | `--mp-sys-color-content-primary`、`--mp-sys-color-accent`、`--mp-sys-popup-border-radius`、`--mp-sys-option-border-radius`、`--mp-sys-control-border-radius` | 跨组件统一文字／背景、交互强调色，以及**一行联动所有弹层、选项与内部共享编辑面板**的圆角、边框和阴影 |
 | 公开组件变量 | `--mp-button-primary-color`、`--mp-button-border-radius`、`--mp-field-border-radius` | 定向调整单个组件或表单外壳，不影响其他组件 |
 | 内部实现变量 | `--mp-internal-*` 及私有 `_components/*` 寄存器 | **严禁覆盖**：承载内部状态寄存器、父子联动计算与 JS 运行时测量传参，`StyleVars` 类型与主题契约门禁均会拦截 |
 

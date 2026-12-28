@@ -79,7 +79,7 @@ Directions: `t` top / `r` right / `b` bottom / `l` left / `x` horizontal / `y` v
 | Whitespace | `mp-whitespace-nowrap` `mp-whitespace-pre-wrap` |
 | Wrap | `mp-break-words` `mp-break-all` |
 
-Do not confuse these with semantic text colors `mp-text-1` … `mp-text-4`.
+Do not confuse these with semantic text colors `mp-content-primary` … `mp-content-decorative`.
 
 ### Color
 
@@ -91,7 +91,7 @@ Theme color classes set only the matching property. Pair border color with a wid
 | Text | `mp-text-primary` `mp-text-success` `mp-text-white` |
 | Border color | `mp-border-primary` `mp-border-danger` |
 
-Semantic levels (`mp-text-1`, `mp-fill-2`, `mp-color-border-2`, `mp-bg-1`) live on [Color](/en-US/guide/style/color/). Palette scales: [Palette](/en-US/guide/style/palette/).
+Semantic levels (`mp-content-primary`, `mp-fill-subtle`, `mp-border-default`, `mp-surface-page`) live on [Color](/en-US/guide/style/color/). Palette scales: [Palette](/en-US/guide/style/palette/).
 
 ```html
 <!-- playground-ignore -->

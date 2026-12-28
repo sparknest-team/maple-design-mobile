@@ -189,7 +189,7 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
   set('button-tertiary-tonal-color', 'color-mix(in srgb, var(--mp-button-tertiary-foreground-color) 18%, transparent)')
   aliases(['radio-control-color-checked', 'checkbox-control-color-checked', 'slider-active-color'], '#CFC7FF')
   set('checkbox-mark-color', onAction)
-  set('switch-track-active-background-color', '#B6A8FB')
+  set('switch-track-background-color-active', '#B6A8FB')
   aliases(
     [
       'checkbox-status-default-color',
@@ -347,15 +347,15 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
   set('date-picker-title-hint-color', tertiary)
   set('day-picker-head-item-color', secondary)
   set('time-picker-body-background-color', overlay)
-  set('date-calendar-selected-background-color', '#CFC7FF')
-  set('date-calendar-selected-color', '#111625')
+  set('date-calendar-background-color-selected', '#CFC7FF')
+  set('date-calendar-color-selected', '#111625')
   set('date-calendar-today-color', accent)
   set('picker-option-text-color', tertiary)
-  set('picker-option-active-text-color', text)
+  set('picker-option-text-color-active', text)
   set('upload-duration-background-color', 'rgba(0, 0, 0, 0.72)')
   set('upload-duration-color', '#FFFFFF')
   set('upload-background-color', muted)
-  set('upload-active-color', accent)
+  set('upload-color-active', accent)
   set('upload-error-color', danger)
   aliases(
     [

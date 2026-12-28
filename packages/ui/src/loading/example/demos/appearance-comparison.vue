@@ -40,11 +40,11 @@ const scene3 = demoProxyRefs(
     <section class="demo-comparison-case demo-comparison-case--2" data-comparison-scene="color">
       <h4><span lang="zh-CN">颜色</span><span lang="en-US">Color</span></h4>
       <mp-space align="center" justify="space-between">
-        <mp-loading color="var(--mp-color-info)" />
-        <mp-loading type="cube" color="var(--mp-color-success)" />
-        <mp-loading type="wave" color="var(--mp-color-warning)" />
-        <mp-loading type="rect" color="var(--mp-color-danger)" />
-        <mp-loading type="disappear" color="var(--mp-color-text-disabled)" />
+        <mp-loading color="var(--mp-sys-color-status-info)" />
+        <mp-loading type="cube" color="var(--mp-sys-color-status-success)" />
+        <mp-loading type="wave" color="var(--mp-sys-color-status-warning)" />
+        <mp-loading type="rect" color="var(--mp-sys-color-status-danger)" />
+        <mp-loading type="disappear" color="var(--mp-sys-color-content-disabled)" />
       </mp-space>
     </section>
 

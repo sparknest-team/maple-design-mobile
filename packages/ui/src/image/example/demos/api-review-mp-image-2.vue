@@ -101,6 +101,6 @@ import __apiReviewRawConfig from './api-review-mp-image-2.config.json'
 
 .extra--outer {
   color: currentColor;
-  background: var(--mp-color-fill-2);
+  background: var(--mp-sys-color-fill-subtle);
 }
 </style>

@@ -43,7 +43,7 @@ const vertical = ref(true)
   padding: 12px;
   min-width: 0;
   border-radius: 4px;
-  background: var(--mp-color-primary);
+  background: var(--mp-sys-color-action-primary);
   color: var(--mp-color-white);
   text-align: center;
   overflow-wrap: anywhere;

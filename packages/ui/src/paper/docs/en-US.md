@@ -111,7 +111,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | --- | --- | --- |
 | `--mp-paper-background-color` | `var(--mp-sys-color-surface-default)` | `background` |
 | `--mp-paper-border-color` | `var(--mp-sys-surface-card-border-color)` | `border` |
-| `--mp-paper-border-radius` | `var(--mp-sys-surface-card-radius)` | `border-radius` |
+| `--mp-paper-border-radius` | `var(--mp-sys-surface-card-border-radius)` | `border-radius` |
 | `--mp-paper-border-width` | `var(--mp-sys-surface-card-border-width)` | `border` |
 | `--mp-paper-box-shadow` | `var(--mp-sys-surface-card-shadow)` | `box-shadow` |
 | `--mp-paper-transition-duration` | `var(--mp-sys-motion-duration-slow)` | `transition` |

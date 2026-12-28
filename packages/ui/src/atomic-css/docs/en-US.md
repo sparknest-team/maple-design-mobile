@@ -88,7 +88,7 @@ The phone preview includes a numeric spacing demo for 4px, 8px, 16px, and indepe
 ```html
 <!-- playground-ignore -->
 <template>
-  <div class="mp-bg-body mp-text-1 mp-text-md">
+  <div class="mp-bg-body mp-content-primary mp-text-md">
     <span class="mp-text-primary">primary</span>
     <div class="mp-bg-primary sm:mp-bg-info md:mp-bg-warning">maple</div>
   </div>

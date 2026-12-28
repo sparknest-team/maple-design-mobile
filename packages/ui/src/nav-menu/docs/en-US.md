@@ -140,12 +140,12 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
-| `--mp-nav-menu-active-color` | `var(--mp-sys-color-action-primary)` | `color` |
+| `--mp-nav-menu-color-active` | `var(--mp-sys-color-action-primary)` | `color` |
 | `--mp-nav-menu-arrow-size` | `6px` | `height`, `width` |
 | `--mp-nav-menu-background-color` | `var(--mp-sys-color-surface-overlay)` | `background` |
 | `--mp-nav-menu-border-color` | `var(--mp-sys-color-border-default)` | `border-top` |
 | `--mp-nav-menu-color` | `var(--mp-sys-color-content-primary)` | `color` |
-| `--mp-nav-menu-disabled-color` | `var(--mp-color-text-disabled)` | `color` |
+| `--mp-nav-menu-color-disabled` | `var(--mp-sys-color-content-disabled)` | `color` |
 | `--mp-nav-menu-font-size` | `var(--mp-font-size-md)` | `font-size` |
 | `--mp-nav-menu-gap` | `8px` | `gap` |
 | `--mp-nav-menu-height` | `48px` | `inset`, `min-height` |
@@ -163,7 +163,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --mp-nav-menu-active-color: var(--mp-sys-color-action-primary);
+  --mp-nav-menu-color-active: var(--mp-sys-color-action-primary);
 }
 ```
 

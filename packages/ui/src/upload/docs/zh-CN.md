@@ -321,7 +321,7 @@ import { Upload, type UploadProps, type UploadInstance } from '@maple-design/ui-
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
 | `--mp-upload-action-size` | `var(--mp-sys-control-touch-target)` | `height`, `width` |
-| `--mp-upload-active-color` | `var(--mp-sys-color-action-primary)` | `accent-color`, `border-color` |
+| `--mp-upload-color-active` | `var(--mp-sys-color-action-primary)` | `accent-color`, `border-color` |
 | `--mp-upload-background-color` | `var(--mp-sys-color-surface-default)` | `background` |
 | `--mp-upload-border-color` | `var(--mp-sys-color-border-default)` | `border` |
 | `--mp-upload-border-radius` | `var(--mp-sys-radius-md)` | `border-radius` |
@@ -335,7 +335,7 @@ import { Upload, type UploadProps, type UploadInstance } from '@maple-design/ui-
 | `--mp-upload-error-color` | `var(--mp-sys-color-content-danger)` | `border-color`, `color` |
 | `--mp-upload-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |
 | `--mp-upload-gap` | `var(--mp-sys-space-4)` | `gap` |
-| `--mp-upload-hover-background-color` | `var(--mp-sys-color-state-hover)` | `background` |
+| `--mp-upload-background-color-hover` | `var(--mp-sys-color-state-hover)` | `background` |
 | `--mp-upload-item-min-height` | `var(--mp-sys-control-height-md)` | `min-height` |
 | `--mp-upload-item-padding` | `var(--mp-sys-space-4)` | `padding` |
 | `--mp-upload-progress-height` | `var(--mp-sys-space-2)` | `height` |

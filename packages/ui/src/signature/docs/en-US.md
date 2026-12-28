@@ -96,7 +96,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
-| `--mp-signature-background-color` | `var(--mp-color-fill-3)` | `background` |
+| `--mp-signature-background-color` | `var(--mp-sys-color-fill-default)` | `background` |
 | `--mp-signature-border-color` | `transparent` | `border` |
 | `--mp-signature-border-radius` | `4px` | `border-radius` |
 | `--mp-signature-error-color` | `var(--mp-sys-color-status-danger)` | Component styling |
@@ -116,7 +116,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --mp-signature-background-color: var(--mp-color-fill-3);
+  --mp-signature-background-color: var(--mp-sys-color-fill-default);
 }
 ```
 

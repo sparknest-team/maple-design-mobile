@@ -104,7 +104,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-section-card-background-color` | `var(--mp-sys-color-surface-default)` | `background-color` |
 | `--mp-section-card-box-shadow` | `var(--mp-sys-surface-card-shadow)` | `box-shadow` |
 | `--mp-section-card-padding` | `16px` | `padding` |
-| `--mp-section-card-border-radius` | `var(--mp-sys-surface-card-radius)` | `border-radius` |
+| `--mp-section-card-border-radius` | `var(--mp-sys-surface-card-border-radius)` | `border-radius` |
 | `--mp-section-content-size` | `14px` | `font-size` |
 | `--mp-section-description-color` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-section-description-gap` | `4px` | `margin-block-start` |

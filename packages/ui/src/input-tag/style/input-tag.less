@@ -101,9 +101,9 @@
 
   &.mp-field-decorator--disabled {
     .@{cls}__tag.mp-tag--status-default.mp-tag--variant-default:not(.mp-tag--custom-color) {
-      color: var(~'--mp-input-tag-disabled-text-color');
-      background-color: var(~'--mp-input-tag-tag-disabled-background-color');
-      border-color: var(~'--mp-input-tag-tag-disabled-border-color');
+      color: var(~'--mp-input-tag-text-color-disabled');
+      background-color: var(~'--mp-input-tag-tag-background-color-disabled');
+      border-color: var(~'--mp-input-tag-tag-border-color-disabled');
     }
   }
 
@@ -116,7 +116,7 @@
     &.mp-field-decorator--size-@{size} {
       @font-size: var(~'--mp-input-tag-size-@{size}-font-size');
       @tag-height: var(~'--mp-input-tag-size-@{size}-tag-height');
-      @margin-vertical: var(~'--mp-input-tag-tag-margin-y');
+      @margin-vertical: var(~'--mp-input-tag-tag-margin-vertical');
 
       font-size: @font-size;
 

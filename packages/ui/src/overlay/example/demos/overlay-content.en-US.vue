@@ -15,7 +15,7 @@ const open = ref(false)
 .overlay-content {
   padding: 24px;
   width: 312px;
-  background: var(--mp-color-fill-3);
+  background: var(--mp-sys-color-fill-default);
   border-radius: 28px;
 }
 </style>

@@ -141,7 +141,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-popover-backdrop-filter` | `var(--mp-sys-backdrop-filter-popup)` | `backdrop-filter` |
 | `--mp-popover-background-color` | `var(--mp-sys-color-surface-overlay)` | `background-color` |
 | `--mp-popover-border-color` | `var(--mp-sys-popup-border-color)` | `border` |
-| `--mp-popover-border-radius` | `var(--mp-sys-popup-radius)` | `border-radius` |
+| `--mp-popover-border-radius` | `var(--mp-sys-popup-border-radius)` | `border-radius` |
 | `--mp-popover-border-width` | `var(--mp-sys-popup-border-width)` | `border` |
 | `--mp-popover-box-shadow` | `var(--mp-sys-popup-shadow)` | `box-shadow` |
 | `--mp-popover-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |

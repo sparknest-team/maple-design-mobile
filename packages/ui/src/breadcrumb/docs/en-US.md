@@ -162,15 +162,15 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
 | `--mp-breadcrumb-background-color` | `transparent` | `background-color` |
-| `--mp-breadcrumb-background-color-hover` | `var(--mp-color-fill-2)` | `background-color` |
+| `--mp-breadcrumb-background-color-hover` | `var(--mp-sys-color-fill-subtle)` | `background-color` |
 | `--mp-breadcrumb-dropdown-icon` | `var(--mp-breadcrumb-item-inactive-color)` | `color` |
 | `--mp-breadcrumb-font-weight-active` | `400` | `font-weight` |
 | `--mp-breadcrumb-icon-color` | `var(--mp-breadcrumb-item-inactive-color)` | `color` |
-| `--mp-breadcrumb-item-active-color` | `var(--mp-sys-color-action-primary)` | `color` |
-| `--mp-breadcrumb-item-inactive-color` | `var(--mp-color-text-2)` | `color` |
+| `--mp-breadcrumb-item-color-active` | `var(--mp-sys-color-action-primary)` | `color` |
+| `--mp-breadcrumb-item-inactive-color` | `var(--mp-sys-color-content-secondary)` | `color` |
 | `--mp-breadcrumb-item-separator-font-size` | `14px` | `font-size` |
 | `--mp-breadcrumb-item-separator-margin` | `0 var(--mp-breadcrumb-margin-separator-horizontal)` | `margin` |
-| `--mp-breadcrumb-link-text-color` | `var(--mp-breadcrumb-item-active-color)` | `color` |
+| `--mp-breadcrumb-link-text-color` | `var(--mp-breadcrumb-item-color-active)` | `color` |
 | `--mp-breadcrumb-link-text-color-hover` | `var(--mp-sys-color-content-brand)` | `color` |
 | `--mp-breadcrumb-margin-dropdown-icon-left` | `4px` | `margin-inline-start` |
 | `--mp-breadcrumb-margin-separator-horizontal` | `4px` | `margin` |
@@ -179,11 +179,11 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-breadcrumb-separator-font-size` | `var(--mp-breadcrumb-item-separator-font-size)` | `font-size` |
 | `--mp-breadcrumb-separator-margin` | `var(--mp-breadcrumb-item-separator-margin)` | `margin` |
 | `--mp-breadcrumb-size-dropdown-icon` | `12px` | `font-size` |
-| `--mp-breadcrumb-size-font-size` | `14px` | `font-size` |
+| `--mp-breadcrumb-font-size` | `14px` | `font-size` |
 | `--mp-breadcrumb-size-text-height` | `24px` | `line-height` |
 | `--mp-breadcrumb-text-border-radius-hover` | `var(--mp-sys-radius-sm)` | `border-radius` |
 | `--mp-breadcrumb-text-color` | `var(--mp-breadcrumb-item-inactive-color)` | `color` |
-| `--mp-breadcrumb-text-color-active` | `var(--mp-color-text-1)` | `color` |
+| `--mp-breadcrumb-text-color-active` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-breadcrumb-touch-target-size` | `44px` | `min-height`, `min-width` |
 
 </div>

@@ -253,12 +253,12 @@ Button 保留 58 个外观变量。`{status}-color` 控制实心背景，`{statu
 
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
-| `--mp-button-border-radius` | `var(--mp-sys-control-radius)` | `border-bottom-left-radius`, `border-bottom-right-radius`, `border-radius`, `border-top-left-radius`, `border-top-right-radius` |
+| `--mp-button-border-radius` | `var(--mp-sys-control-border-radius)` | `border-bottom-left-radius`, `border-bottom-right-radius`, `border-radius`, `border-top-left-radius`, `border-top-right-radius` |
 | `--mp-button-border-width` | `var(--mp-sys-control-border-width)` | `border-left`, `border-right`, `border-top`, `border-width`, `margin-left`, `margin-right`, `margin-top` |
 | `--mp-button-box-shadow` | `none` | `box-shadow` |
 | `--mp-button-content-gap` | `var(--mp-sys-space-3)` | `gap` |
 | `--mp-button-danger-color` | `var(--mp-sys-color-status-danger)` | `background-color`, `border-color`, `color` |
-| `--mp-button-danger-disabled-color` | `color-mix(in srgb, var(--mp-button-danger-color) 42%, var(--mp-sys-color-surface-default))` | `background-color`, `border-color`, `color` |
+| `--mp-button-danger-color-disabled` | `color-mix(in srgb, var(--mp-button-danger-color) 42%, var(--mp-sys-color-surface-default))` | `background-color`, `border-color`, `color` |
 | `--mp-button-danger-foreground-color` | `var(--mp-button-danger-color)` | `background-color`, `color` |
 | `--mp-button-danger-standard-text-color` | `var(--mp-button-danger-foreground-color)` | `color` |
 | `--mp-button-danger-tonal-color` | `color-mix(in srgb, var(--mp-button-danger-foreground-color) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
@@ -268,15 +268,15 @@ Button 保留 58 个外观变量。`{status}-color` 控制实心背景，`{statu
 | `--mp-button-default-state-layer-color` | `var(--mp-sys-color-content-on-default)` | `background-color` |
 | `--mp-button-default-text-color` | `var(--mp-sys-color-content-on-default)` | `color` |
 | `--mp-button-default-tonal-color` | `color-mix(in srgb, var(--mp-button-default-foreground-color) var(--mp-sys-recipe-tonal-neutral-default), transparent)` | `background-color` |
-| `--mp-button-disabled-color` | `var(--mp-color-fill-2)` | `background-color` |
+| `--mp-button-color-disabled` | `var(--mp-sys-color-fill-subtle)` | `background-color` |
 | `--mp-button-disabled-solid-text-color` | `var(--mp-sys-color-content-on-dark)`<br>`rgba(255, 255, 255, 0.3)` (`:root[maple-theme='dark']`) | `color` |
-| `--mp-button-disabled-text-color` | `var(--mp-sys-color-content-disabled)` | `color` |
-| `--mp-button-focus-color` | `var(--mp-sys-color-accent)` | `outline` |
+| `--mp-button-text-color-disabled` | `var(--mp-sys-color-content-disabled)` | `color` |
+| `--mp-button-color-focus` | `var(--mp-sys-color-accent)` | `outline` |
 | `--mp-button-focus-ring-color` | `var(--mp-sys-focus-ring-color)` | 组件样式 |
 | `--mp-button-focus-ring-offset` | `var(--mp-sys-focus-ring-offset)` | `outline-offset` |
 | `--mp-button-focus-ring-width` | `var(--mp-sys-focus-ring-width)` | `outline` |
 | `--mp-button-info-color` | `var(--mp-sys-color-status-info)` | `background-color`, `border-color`, `color` |
-| `--mp-button-info-disabled-color` | `color-mix(in srgb, var(--mp-button-info-color) 42%, var(--mp-sys-color-surface-default))` | `background-color`, `border-color`, `color` |
+| `--mp-button-info-color-disabled` | `color-mix(in srgb, var(--mp-button-info-color) 42%, var(--mp-sys-color-surface-default))` | `background-color`, `border-color`, `color` |
 | `--mp-button-info-foreground-color` | `var(--mp-button-info-color)` | `background-color`, `color` |
 | `--mp-button-info-standard-text-color` | `var(--mp-button-info-foreground-color)` | `color` |
 | `--mp-button-info-tonal-color` | `color-mix(in srgb, var(--mp-button-info-foreground-color) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
@@ -290,7 +290,7 @@ Button 保留 58 个外观变量。`{status}-color` 控制实心背景，`{statu
 | `--mp-button-plain-state-opacity-active` | `var(--mp-sys-state-plain-opacity-active)` | `opacity` |
 | `--mp-button-plain-state-opacity-hover` | `var(--mp-sys-state-plain-opacity-hover)` | `opacity` |
 | `--mp-button-primary-color` | `var(--mp-sys-color-action-primary)` | `background-color`, `border-color`, `color` |
-| `--mp-button-primary-disabled-color` | `color-mix(in srgb, var(--mp-button-primary-color) 42%, var(--mp-sys-color-surface-default))` | `background-color`, `border-color`, `color` |
+| `--mp-button-primary-color-disabled` | `color-mix(in srgb, var(--mp-button-primary-color) 42%, var(--mp-sys-color-surface-default))` | `background-color`, `border-color`, `color` |
 | `--mp-button-primary-foreground-color` | `var(--mp-button-primary-color)` | `background-color`, `color` |
 | `--mp-button-primary-standard-text-color` | `var(--mp-button-primary-foreground-color)` | `color` |
 | `--mp-button-primary-state-layer-color` | `var(--mp-button-solid-state-layer-color)` | `background-color` |
@@ -308,7 +308,7 @@ Button 保留 58 个外观变量。`{status}-color` 控制实心背景，`{statu
 | `--mp-button-state-opacity-active` | `var(--mp-sys-state-opacity-active)` | `opacity` |
 | `--mp-button-state-opacity-hover` | `var(--mp-sys-state-opacity-hover)` | `opacity` |
 | `--mp-button-success-color` | `var(--mp-sys-color-status-success)` | `background-color`, `border-color`, `color` |
-| `--mp-button-success-disabled-color` | `color-mix(in srgb, var(--mp-button-success-color) 42%, var(--mp-sys-color-surface-default))` | `background-color`, `border-color`, `color` |
+| `--mp-button-success-color-disabled` | `color-mix(in srgb, var(--mp-button-success-color) 42%, var(--mp-sys-color-surface-default))` | `background-color`, `border-color`, `color` |
 | `--mp-button-success-foreground-color` | `var(--mp-button-success-color)` | `background-color`, `color` |
 | `--mp-button-success-standard-text-color` | `var(--mp-button-success-foreground-color)` | `color` |
 | `--mp-button-success-tonal-color` | `color-mix(in srgb, var(--mp-button-success-foreground-color) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
@@ -319,7 +319,7 @@ Button 保留 58 个外观变量。`{status}-color` 控制实心背景，`{statu
 | `--mp-button-tertiary-text-color` | `var(--mp-sys-color-content-on-tertiary)` | `color` |
 | `--mp-button-tertiary-tonal-color` | `color-mix(in srgb, var(--mp-button-tertiary-foreground-color) var(--mp-sys-recipe-tonal-neutral-tertiary), transparent)` | `background-color` |
 | `--mp-button-warning-color` | `var(--mp-sys-color-status-warning)` | `background-color`, `border-color`, `color` |
-| `--mp-button-warning-disabled-color` | `color-mix(in srgb, var(--mp-button-warning-color) 42%, var(--mp-sys-color-surface-default))` | `background-color`, `border-color`, `color` |
+| `--mp-button-warning-color-disabled` | `color-mix(in srgb, var(--mp-button-warning-color) 42%, var(--mp-sys-color-surface-default))` | `background-color`, `border-color`, `color` |
 | `--mp-button-warning-foreground-color` | `var(--mp-button-warning-color)` | `background-color`, `color` |
 | `--mp-button-warning-standard-text-color` | `var(--mp-button-warning-foreground-color)` | `color` |
 | `--mp-button-warning-tonal-color` | `color-mix(in srgb, var(--mp-button-warning-foreground-color) var(--mp-sys-recipe-tonal-mix), transparent)` | `background-color` |
@@ -334,7 +334,7 @@ Button 保留 58 个外观变量。`{status}-color` 控制实心背景，`{statu
 
 ```css
 .component-theme {
-  --mp-button-border-radius: var(--mp-sys-control-radius);
+  --mp-button-border-radius: var(--mp-sys-control-border-radius);
 }
 ```
 

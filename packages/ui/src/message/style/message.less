@@ -150,7 +150,7 @@
 .message-standard-palette(@palette) when (@palette = primary) {
   --mp-internal-message-standard-background-color: color-mix(
     in srgb,
-    var(--mp-sys-color-action-primary) var(--mp-sys-recipe-standard-bg-mix),
+    var(--mp-sys-color-action-primary) var(--mp-sys-recipe-standard-background-mix),
     var(--mp-sys-color-surface-default)
   );
   --mp-internal-message-standard-border-color: color-mix(
@@ -163,7 +163,7 @@
   when (@palette = info), (@palette = success), (@palette = warning), (@palette = danger) {
   --mp-internal-message-standard-background-color: color-mix(
     in srgb,
-    var(~'--mp-sys-color-status-@{palette}') var(--mp-sys-recipe-standard-bg-mix),
+    var(~'--mp-sys-color-status-@{palette}') var(--mp-sys-recipe-standard-background-mix),
     var(--mp-sys-color-surface-default)
   );
   --mp-internal-message-standard-border-color: color-mix(

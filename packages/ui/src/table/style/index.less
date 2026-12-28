@@ -25,9 +25,9 @@
   transition: background-color var(~'--mp-table-transition-duration') var(~'--mp-table-transition-timing-function');
 
   &:hover {
-    color: var(~'--mp-table-expand-icon-hover-color');
-    background-color: var(~'--mp-table-expand-icon-hover-background-color');
-    border-color: var(~'--mp-table-expand-icon-hover-border-color');
+    color: var(~'--mp-table-expand-icon-color-hover');
+    background-color: var(~'--mp-table-expand-icon-background-color-hover');
+    border-color: var(~'--mp-table-expand-icon-border-color-hover');
   }
 }
 
@@ -130,7 +130,7 @@
     cursor: pointer;
 
     &:hover {
-      color: var(~'--mp-table-extra-column-icon-hover-color');
+      color: var(~'--mp-table-extra-column-icon-color-hover');
     }
   }
 
@@ -144,7 +144,7 @@
     cursor: pointer;
 
     &:hover {
-      color: var(~'--mp-table-header-cell-action-hover-color');
+      color: var(~'--mp-table-header-cell-action-color-hover');
     }
   }
 
@@ -500,7 +500,7 @@
     cursor: pointer;
 
     &:hover {
-      background-color: var(~'--mp-table-header-sorted-cell-hover-background-color');
+      background-color: var(~'--mp-table-header-sorted-cell-background-color-hover');
     }
   }
 
@@ -560,7 +560,7 @@
 
     &&-active {
       svg {
-        color: var(~'--mp-table-header-sorter-icon-active-color');
+        color: var(~'--mp-table-header-sorter-icon-color-active');
       }
     }
   }
@@ -582,7 +582,7 @@
 
     &:hover,
     &-open {
-      background-color: var(~'--mp-table-header-filters-icon-hover-background-color');
+      background-color: var(~'--mp-table-header-filters-icon-background-color-hover');
     }
 
     svg {
@@ -593,7 +593,7 @@
 
     &-active {
       svg {
-        color: var(~'--mp-table-header-filters-icon-active-color');
+        color: var(~'--mp-table-header-filters-icon-color-active');
       }
     }
 
@@ -613,7 +613,7 @@
 
       &:hover::before,
       &.mp-table-filters-open::before {
-        background: var(~'--mp-table-filters-icon-hover-background-color');
+        background: var(~'--mp-table-filters-icon-background-color-hover');
       }
     }
   }
@@ -911,7 +911,7 @@
     &:not(.mp-table-dragging) .mp-table-tr:not(.mp-table-tr-empty):not(.mp-table-tr-summary):hover,
     .mp-table-tr-drag {
       .mp-table-td:not(.mp-table-col-fixed-left):not(.mp-table-col-fixed-right) {
-        background-color: var(~'--mp-table-body-row-hover-background-color');
+        background-color: var(~'--mp-table-body-row-background-color-hover');
       }
 
       .mp-table-td.mp-table-col-fixed-left,
@@ -923,7 +923,7 @@
           z-index: var(--mp-sys-layer-behind);
           width: 100%;
           height: 100%;
-          background-color: var(~'--mp-table-body-row-hover-background-color');
+          background-color: var(~'--mp-table-body-row-background-color-hover');
           content: '';
         }
       }
@@ -931,7 +931,7 @@
 
     .mp-table-tr-expand:not(.mp-table-tr-empty):hover {
       .mp-table-td:not(.mp-table-col-fixed-left):not(.mp-table-col-fixed-right) {
-        background-color: var(~'--mp-table-expand-content-hover-background-color');
+        background-color: var(~'--mp-table-expand-content-background-color-hover');
       }
     }
 
@@ -976,7 +976,7 @@
 
   // Active row
   &-tr-checked .mp-table-td {
-    background-color: var(~'--mp-table-body-row-active-background-color');
+    background-color: var(~'--mp-table-body-row-background-color-active');
   }
 
   // Size

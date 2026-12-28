@@ -143,10 +143,10 @@
     var(--mp-button-outline-border-color),
     color-mix(in srgb, var(--mp-sys-color-content-primary) 5%, var(--mp-sys-color-surface-default)),
     var(--mp-sys-color-border-default),
-    var(--mp-button-disabled-text-color),
-    var(--mp-button-disabled-color),
-    var(--mp-button-disabled-text-color),
-    var(--mp-button-disabled-color),
+    var(--mp-button-text-color-disabled),
+    var(--mp-button-color-disabled),
+    var(--mp-button-text-color-disabled),
+    var(--mp-button-color-disabled),
     var(--mp-sys-color-border-default)
   );
   .status-register(
@@ -154,12 +154,12 @@
     solid-text-color,
     solid-state-layer-color,
     var(--mp-button-outline-border-color),
-    color-mix(in srgb, var(--mp-sys-color-status-secondary) var(--mp-sys-recipe-standard-bg-mix), var(--mp-sys-color-surface-default)),
+    color-mix(in srgb, var(--mp-sys-color-status-secondary) var(--mp-sys-recipe-standard-background-mix), var(--mp-sys-color-surface-default)),
     var(--mp-sys-color-border-default),
-    var(--mp-button-disabled-text-color),
-    var(--mp-button-disabled-color),
-    var(--mp-button-disabled-text-color),
-    var(--mp-button-disabled-color),
+    var(--mp-button-text-color-disabled),
+    var(--mp-button-color-disabled),
+    var(--mp-button-text-color-disabled),
+    var(--mp-button-color-disabled),
     var(--mp-sys-color-border-default)
   );
   .status-register(
@@ -167,12 +167,12 @@
     tertiary-text-color,
     tertiary-state-layer-color,
     var(--mp-button-outline-border-color),
-    color-mix(in srgb, var(--mp-sys-color-status-secondary) var(--mp-sys-recipe-standard-bg-mix), var(--mp-sys-color-surface-default)),
+    color-mix(in srgb, var(--mp-sys-color-status-secondary) var(--mp-sys-recipe-standard-background-mix), var(--mp-sys-color-surface-default)),
     var(--mp-sys-color-border-default),
-    var(--mp-button-disabled-text-color),
-    var(--mp-button-disabled-color),
-    var(--mp-button-disabled-text-color),
-    var(--mp-button-disabled-color),
+    var(--mp-button-text-color-disabled),
+    var(--mp-button-color-disabled),
+    var(--mp-button-text-color-disabled),
+    var(--mp-button-color-disabled),
     var(--mp-sys-color-border-default)
   );
   .status-register(
@@ -180,13 +180,13 @@
     solid-text-color,
     primary-state-layer-color,
     currentColor,
-    color-mix(in srgb, var(--mp-sys-color-action-primary) var(--mp-sys-recipe-standard-bg-mix), var(--mp-sys-color-surface-default)),
+    color-mix(in srgb, var(--mp-sys-color-action-primary) var(--mp-sys-recipe-standard-background-mix), var(--mp-sys-color-surface-default)),
     color-mix(in srgb, var(--mp-sys-color-action-primary) var(--mp-sys-recipe-standard-border-mix), var(--mp-sys-color-surface-default)),
-    var(--mp-button-primary-disabled-color),
-    var(--mp-button-primary-disabled-color),
+    var(--mp-button-primary-color-disabled),
+    var(--mp-button-primary-color-disabled),
     var(--mp-button-disabled-solid-text-color),
     var(--mp-button-primary-tonal-color),
-    var(--mp-button-primary-disabled-color)
+    var(--mp-button-primary-color-disabled)
   );
   .semantic-status-register(@status) {
     .status-register(
@@ -194,7 +194,7 @@
       solid-text-color,
       solid-state-layer-color,
       currentColor,
-      color-mix(in srgb, var(~'--mp-sys-color-status-@{status}') var(--mp-sys-recipe-standard-bg-mix), var(--mp-sys-color-surface-default)),
+      color-mix(in srgb, var(~'--mp-sys-color-status-@{status}') var(--mp-sys-recipe-standard-background-mix), var(--mp-sys-color-surface-default)),
       color-mix(in srgb, var(~'--mp-sys-color-status-@{status}') var(--mp-sys-recipe-standard-border-mix), var(--mp-sys-color-surface-default)),
       var(~'--mp-button-@{status}-disabled-color'),
       var(~'--mp-button-@{status}-disabled-color'),
@@ -271,7 +271,7 @@
     opacity: var(--mp-internal-button-state-opacity-active);
   }
   &:not(&--disabled):not(&--loading):focus-visible {
-    outline: var(--mp-button-focus-ring-width) solid var(--mp-button-focus-color);
+    outline: var(--mp-button-focus-ring-width) solid var(--mp-button-color-focus);
     outline-offset: var(--mp-button-focus-ring-offset);
   }
   &&--disabled {

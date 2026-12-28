@@ -239,8 +239,8 @@ export default defineComponent({
       return {
         variant,
         status,
-        color: !computeText() ? (color ?? 'var(--mp-date-calendar-selected-background-color)') : '',
-        textColor: !computeText() ? 'var(--mp-date-calendar-selected-color)' : isCover ? '' : textColorOrCover(),
+        color: !computeText() ? (color ?? 'var(--mp-date-calendar-background-color-selected)') : '',
+        textColor: !computeText() ? 'var(--mp-date-calendar-color-selected)' : isCover ? '' : textColorOrCover(),
         [`${nDate()}-color-cover`]: isCover,
         class: classes(n('button'), [disabled, n('button--disabled')]),
         disabled,

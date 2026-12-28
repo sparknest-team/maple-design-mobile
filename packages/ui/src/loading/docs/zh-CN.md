@@ -109,12 +109,12 @@ import { Loading, type LoadingProps, type LoadingInstance } from '@maple-design/
 | 变量 | 默认值／条件 | 影响的样式 |
 | --- | --- | --- |
 | `--mp-loading-color` | `var(--mp-sys-color-action-primary)` | `background-color`, `color` |
-| `--mp-loading-desc-color` | `var(--mp-sys-color-content-brand)` | `color` |
-| `--mp-loading-desc-margin` | `8px 0 0` | `margin` |
+| `--mp-loading-description-text-color` | `var(--mp-sys-color-content-brand)` | `color` |
+| `--mp-loading-description-margin` | `8px 0 0` | `margin` |
 | `--mp-loading-directive-z-index` | `2000` | `z-index` |
 | `--mp-loading-indicator-size` | `20px` | `font-size` |
 | `--mp-loading-opacity` | `0.38` | `opacity` |
-| `--mp-loading-overlay-background-color` | `color-mix(in srgb, var(--mp-color-bg-white) 62%, transparent)` | `background` |
+| `--mp-loading-overlay-background-color` | `color-mix(in srgb, var(--mp-sys-color-surface-default) 62%, transparent)` | `background` |
 
 </div>
 

@@ -132,14 +132,14 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
 | `--mp-timeline-alternate-horizontal-min-height` | `200px` | `min-height` |
-| `--mp-timeline-content-text-color` | `var(--mp-color-text-1)` | `color` |
+| `--mp-timeline-content-text-color` | `var(--mp-sys-color-content-primary)` | `color` |
 | `--mp-timeline-dot-background-color` | `var(--mp-primary-6)` | `background-color`, `border`, `color` |
-| `--mp-timeline-dot-background-color-hollow` | `var(--mp-color-bg-2)` | `background-color` |
+| `--mp-timeline-dot-background-color-hollow` | `var(--mp-sys-color-surface-default)` | `background-color` |
 | `--mp-timeline-dot-border-radius` | `50%` | `border-radius` |
 | `--mp-timeline-dot-border-width-hollow` | `2px` | `border` |
-| `--mp-timeline-dot-size-width` | `6px` | `bottom`, `height`, `inset-inline-start`, `left`, `margin-left`, `margin-top`, `padding-bottom`, `padding-left`, `padding-right`, `padding-top`, `top`, `width` |
-| `--mp-timeline-font-content-size` | `var(--mp-font-size-md)` | `bottom`, `font-size`, `height`, `line-height`, `top` |
-| `--mp-timeline-font-label-size` | `var(--mp-font-size-sm)` | `font-size` |
+| `--mp-timeline-dot-width` | `6px` | `bottom`, `height`, `inset-inline-start`, `left`, `margin-left`, `margin-top`, `padding-bottom`, `padding-left`, `padding-right`, `padding-top`, `top`, `width` |
+| `--mp-timeline-content-font-size` | `var(--mp-font-size-md)` | `bottom`, `font-size`, `height`, `line-height`, `top` |
+| `--mp-timeline-label-font-size` | `var(--mp-font-size-sm)` | `font-size` |
 | `--mp-timeline-horizontal-dot-content-height` | `6px` | `height`, `line-height` |
 | `--mp-timeline-horizontal-margin-content-spacing` | `16px` | `margin-bottom`, `margin-top`, `padding-bottom`, `padding-top` |
 | `--mp-timeline-horizontal-margin-line-left` | `6px` | `inset-inline-start` |
@@ -148,7 +148,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-timeline-label-relative-horizontal-margin` | `52px` | `margin-bottom`, `margin-top` |
 | `--mp-timeline-label-relative-margin` | `100px` | `margin-left`, `margin-right` |
 | `--mp-timeline-label-relative-max-width` | `100px` | `max-width` |
-| `--mp-timeline-label-text-color` | `var(--mp-color-text-3)` | `color` |
+| `--mp-timeline-label-text-color` | `var(--mp-sys-color-content-tertiary)` | `color` |
 | `--mp-timeline-line-background-color` | `var(--mp-sys-color-border-default)` | `border-color` |
 | `--mp-timeline-size-line-width` | `1px` | `border-left-width`, `border-top-width`, `height`, `width` |
 | `--mp-timeline-vertical-margin-content-bottom` | `4px` | `margin-bottom` |
@@ -162,7 +162,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --mp-timeline-content-text-color: var(--mp-color-text-1);
+  --mp-timeline-content-text-color: var(--mp-sys-color-content-primary);
 }
 ```
 

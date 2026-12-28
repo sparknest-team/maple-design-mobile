@@ -128,7 +128,7 @@ export const isVMax = (value: unknown): value is string => isString(value) && va
 // e.g. calc(1px + 1px)
 export const isCalc = (value: unknown): value is string => isString(value) && value.startsWith('calc(')
 
-// e.g. var(--mp-color-primary)
+// e.g. var(--mp-sys-color-action-primary)
 export const isVar = (value: unknown): value is string => isString(value) && value.startsWith('var(')
 
 // e.g. return 1

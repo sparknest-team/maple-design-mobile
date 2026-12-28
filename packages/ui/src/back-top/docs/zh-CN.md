@@ -114,11 +114,11 @@ const options: BackTopProps = { onClick: (event: MouseEvent) => event.preventDef
 | `--mp-back-top-bottom` | `40px` | `bottom` |
 | `--mp-back-top-button-border-radius` | `50%` | `border-radius` |
 | `--mp-back-top-button-size` | `var(--mp-sys-control-touch-target)` | `height`, `width` |
-| `--mp-back-top-focus-color` | `var(--mp-sys-color-action-primary)` | 组件样式 |
+| `--mp-back-top-color-focus` | `var(--mp-sys-color-action-primary)` | 组件样式 |
 | `--mp-back-top-focus-offset` | `2px` | 组件样式 |
 | `--mp-back-top-focus-width` | `2px` | 组件样式 |
 | `--mp-back-top-font-size` | `var(--mp-sys-font-size-md)` | `font-size` |
-| `--mp-back-top-hover-background-color` | `var(--mp-sys-color-state-hover)` | `background` |
+| `--mp-back-top-background-color-hover` | `var(--mp-sys-color-state-hover)` | `background` |
 | `--mp-back-top-icon-size` | `20px` | `height`, `width` |
 | `--mp-back-top-right` | `40px` | `right` |
 | `--mp-back-top-text-color` | `var(--mp-sys-color-content-brand)` | `color` |

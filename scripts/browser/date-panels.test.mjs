@@ -10,7 +10,7 @@ const output = fileURLToPath(new URL('../../artifacts/date-panels/', import.meta
 let server
 let browser
 const fixture = `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>
-body{margin:0;background:var(--mp-color-body);color:var(--mp-color-text);font-family:sans-serif} main{padding:32px 20px;width:350px;max-width:calc(100vw - 40px)}
+body{margin:0;background:var(--mp-sys-color-surface-page);color:var(--mp-sys-color-content-primary);font-family:sans-serif} main{padding:32px 20px;width:350px;max-width:calc(100vw - 40px)}
 </style></head><body><main><div id="app"></div></main><script type="module">
 import {createApp,h,ref,nextTick} from 'vue'
 import DateDemo from '/src/date/example/demos/time-zone-views.vue'

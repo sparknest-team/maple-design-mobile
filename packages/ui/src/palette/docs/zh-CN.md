@@ -53,7 +53,7 @@ const steps = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 <style scoped>
 .palette-demo { width: 100%; padding: 16px; }
 .hue-block { margin-bottom: 20px; overflow: hidden; border-radius: 8px; }
-.hue-label { padding: 10px 12px; color: var(--mp-color-text-2); }
+.hue-label { padding: 10px 12px; color: var(--mp-sys-color-content-secondary); }
 .swatch-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .swatch { display: flex; align-items: center; justify-content: center; height: 48px; color: #fff; }
 </style>

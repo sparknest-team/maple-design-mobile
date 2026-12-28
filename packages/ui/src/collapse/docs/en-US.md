@@ -236,7 +236,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
 | `--mp-collapse-border-color` | `var(--mp-sys-surface-card-border-color)` | `border` |
-| `--mp-collapse-border-radius` | `var(--mp-sys-surface-card-radius)` | `border-bottom-left-radius`, `border-bottom-right-radius`, `border-radius`, `border-top-left-radius`, `border-top-right-radius` |
+| `--mp-collapse-border-radius` | `var(--mp-sys-surface-card-border-radius)` | `border-bottom-left-radius`, `border-bottom-right-radius`, `border-radius`, `border-top-left-radius`, `border-top-right-radius` |
 | `--mp-collapse-border-width` | `var(--mp-sys-surface-card-border-width)` | `border`, `margin-top` |
 | `--mp-collapse-box-shadow` | `var(--mp-sys-surface-card-shadow)` | `box-shadow` |
 | `--mp-collapse-content-background-color` | `var(--mp-sys-color-surface-muted)` | `background-color` |
@@ -251,7 +251,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | `--mp-collapse-expand-icon-size` | `16px` | `font-size` |
 | `--mp-collapse-expand-icon-spacing-text` | `8px` | `gap` |
 | `--mp-collapse-expand-icon-transform` | `rotate(0deg)` | `transform` |
-| `--mp-collapse-focus-color` | `currentColor` | Component styling |
+| `--mp-collapse-color-focus` | `currentColor` | Component styling |
 | `--mp-collapse-focus-offset` | `-2px` | Component styling |
 | `--mp-collapse-focus-width` | `2px` | Component styling |
 | `--mp-collapse-item-border-color` | `var(--mp-sys-color-border-default)` | `border-bottom` |

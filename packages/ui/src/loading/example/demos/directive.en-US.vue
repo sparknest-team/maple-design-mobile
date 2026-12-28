@@ -22,8 +22,8 @@ const configuredDirectiveLoading = ref(false)
       v-mp-loading="{
         loading: configuredDirectiveLoading,
         tip: 'Loading...',
-        color: 'var(--mp-color-primary)',
-        background: 'color-mix(in srgb, var(--mp-color-bg-white) 72%, transparent)',
+        color: 'var(--mp-sys-color-action-primary)',
+        background: 'color-mix(in srgb, var(--mp-sys-color-surface-default) 72%, transparent)',
       }"
       title="Introduction"
       description="v-mp-loading renders in the current container Loading mask without changing the content structure."

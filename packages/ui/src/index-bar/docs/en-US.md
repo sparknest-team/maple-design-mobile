@@ -108,7 +108,7 @@ Use these variables to customize the component. Defaults may vary by the selecto
 | Variable | Default / condition | Affected styles |
 | --- | --- | --- |
 | `--mp-index-bar-list-bottom` | `auto` | `bottom` |
-| `--mp-index-bar-list-item-active-color` | `var(--mp-sys-color-content-danger)` | `color` |
+| `--mp-index-bar-list-item-color-active` | `var(--mp-sys-color-content-danger)` | `color` |
 | `--mp-index-bar-list-item-color` | `var(--mp-sys-color-content-brand)` | `color` |
 | `--mp-index-bar-list-item-font-size` | `var(--mp-font-size-xs)` | `font-size` |
 | `--mp-index-bar-list-item-height` | `14px` | `height` |
@@ -124,7 +124,7 @@ Apply overrides to the rendered component root or the actual popup ancestor. For
 
 ```css
 .component-theme {
-  --mp-index-bar-list-item-active-color: var(--mp-sys-color-content-danger);
+  --mp-index-bar-list-item-color-active: var(--mp-sys-color-content-danger);
 }
 ```
 
