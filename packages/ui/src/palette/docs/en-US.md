@@ -1,11 +1,13 @@
 # Palette
 
-Maple theme scales are exposed as CSS variables with the `--mp-*` prefix.  
-This page only documents raw scales. Text, fill, border, and background semantics live on [Color](/en-US/guide/style/color/), so the two pages do not duplicate each other.
+Maple theme color scales are exposed as standard CSS color variables with the `--mp-*` prefix (isomorphic with `--c-*` on Cedar).
+This page documents raw 1–10 scales only; semantic text, fill, border, and surface usages live on [Color Utilities](/en-US/guide/style/color/) and [Design Tokens](/en-US/guide/design-tokens/).
+
+Dark mode automatically inverts palette steps under `:root[maple-theme=dark]` or `<mp-theme-provider>`.
 
 ### Color scales (1–10)
 
-The mobile preview uses the same six scales shown below. Each variable stores `R, G, B` channels and must be wrapped with `rgb()`.
+Each variable resolves to a complete CSS color value (not raw RGB channels) and can be used directly on `background`, `color`, `border-color`, or mixed via `color-mix()`:
 
 ```vue
 <script setup>
