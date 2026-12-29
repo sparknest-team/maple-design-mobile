@@ -77,6 +77,13 @@ import '@maple-design/ui-vue/utilities/style'
 .mp-text-white {
   color: #ffffff;
 }
+.mp-bg-primary {
+  background-color: var(--mp-sys-color-action-primary) !important;
+}
+.mp-bg-info {
+  background-color: var(--mp-sys-color-status-info) !important;
+  color: #ffffff;
+}
 .mp-truncate {
   overflow: hidden;
   text-overflow: ellipsis;

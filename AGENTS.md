@@ -87,16 +87,17 @@ packages/
 | 同源检查格式归一化回归                                                                       | `pnpm check:source-normalization`                                                                                                                                       |
 | 更新快照                                                                                     | 上述命令加 `-u`                                                                                                                                                         |
 
-## 与 PC 版（Cedar Design Web）的关系
+## 与其他三端组件库的全量一致性铁律（最高优先级）
 
-构建环境、发布产物消费行为与 CI 工具链遵守 `design-ui/standards/build-and-ci.md`；不能用自定义 NODE_ENV 编译发布包，也不能把入口版本当成子进程版本的证明。
+本仓库（移动端 Vue）与同级 `cedar-design-web`（桌面端 Vue）、`cedar-design-web-react`（桌面端 React）、`maple-design-mobile-react`（移动端 React）属于**同一套设计系统的四端同构实现**，**组件库内的所有内容（组件、子包、API 与类型命名、Design Token、内置工具类与 UnoCSS/Tailwind Preset、示例场景、全部指南与组件中英双语文档大纲）都必须四库对齐**。
 
-公共 API（如 `Space` 的 `size` 枚举、`Button` 的 `variant` 等）应**两端同步**，以 PC 实现为准。
-PC 端见 `/Users/shuaimeng/github/cedar-design-web/AGENTS.md`。
-
-正式发布前处于 API 收敛期：组件改造确定最终 API 后，应同步迁移两端源码、调用方、Demo、文档、类型和测试并直接删除旧 API；不要保留 deprecated alias、双写或运行时兼容分支。正式发布后再恢复 SemVer 弃用周期，具体以 `design-ui/standards/release-and-compatibility.md` 为准。
-
-具体对应关系（前缀、工具函数等）见 [docs/practices/component-spec.md §13](docs/practices/component-spec.md)。
+1. **任何新增或变更必须先评估四库一致性**：
+   - 新增或修改任何组件、Props/事件/类型、Token、工具类、Preset、构建接入说明、指南页（`guide/*` / `style/*`）、实践页或组件文档前，**必须先核对四个仓库的现状并向开发者汇报一致性评估结论**（哪些应四库全量同步、哪些属于移动/桌面或 Vue/React 的合理平台边界；存在疑问时主动请开发者确认，**严禁默认只改单库或只改单一语言后结束**）。
+2. **公共文档一次改齐 4 库 × 中英双语（8 份）**：
+   - 公共指南页在四库的物理目录不同（例如样式与原子化专题：本库 `packages/ui/src/<topic>/docs/{zh-CN,en-US}.md` ↔ Cedar Vue `packages/ui/src/style/<topic>/README{,.en-US}.md` ↔ Cedar/Maple React `packages/ui/docs/style-topics/<topic>.{zh-CN,en-US}.md`），修改时必须对照同级工作区根 `../AGENTS.md` 路径映射表逐一同步，保持章节层级（`## / ###`）、表格结构与配置步骤 1:1 对齐。
+3. **构建环境与收敛规则**：
+   - 构建环境、发布产物消费行为与 CI 工具链遵守 `design-ui/standards/build-and-ci.md`（各仓库构建与 CI 运行时物理隔离，禁止在构建或测试脚本中跨目录读取兄弟仓库文件）。
+   - 公共 API 以桌面端（`../cedar-design-web/AGENTS.md`）为准四端同步；正式发布前处于 API 收敛期，确定最终 API 后同步迁移四端源码、调用方、Demo、文档、类型和测试并直接删除旧 API，不保留 deprecated alias 或双写分支（详见 `design-ui/standards/release-and-compatibility.md` 与 [docs/practices/component-spec.md §13](docs/practices/component-spec.md)）。
 
 ## 历史教训（不要重蹈）
 

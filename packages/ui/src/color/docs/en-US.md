@@ -1,26 +1,28 @@
-# Color
+# Color Utilities
 
-Semantic color utilities with prefix `mp-` (Cedar uses `c-*`), variables `--mp-*`.  
-Full scales: [Palette](/en-US/guide/style/palette/).
+Built-in semantic color utilities carry the `mp-` prefix (`c-` on Cedar) and map 1:1 to `--mp-sys-color-*` tokens without requiring UnoCSS or Tailwind. For full palette scales, see [Palette](/en-US/guide/style/palette/).
 
-```js
+### How to Import
+
+Already included when importing `@maple-design/ui-vue/style`; for on-demand setups, import once in `main.ts` (includes `--mp-*` theme variables automatically):
+
+```ts
 // playground-ignore
+// main.ts
 import '@maple-design/ui-vue/utilities/style'
 ```
 
-### Class rules
+### Class Rules
 
-| Class | Variable |
-| -------------------------------------------------------------------- | -------------------------- |
-| `mp-primary` / `mp-success` / `mp-warning` / `mp-danger` / `mp-info` | `var(--mp-{hue}-6)` |
-| `mp-*-hover` / `mp-*-pressed` / `mp-*-disabled` | scale 5 / 7 / 3 |
-| `mp-bg-primary` etc. | `var(--mp-{hue}-1)` |
-| `mp-content-primary` … `mp-content-decorative` | `var(--mp-color-text-*)` |
-| `mp-surface-muted` … `mp-fill-strong` | `var(--mp-color-fill-*)` |
-| `mp-border-subtle` … `mp-border-strong` | `var(--mp-color-border-*)` |
-| `mp-surface-default` / `mp-surface-page` / `mp-surface-raised` | background levels |
-
-`mp-info` maps to `--mp-info-*`. See phone preview for demos.
+| Class | CSS Variable | Description |
+| --- | --- | --- |
+| `mp-content-primary` … `mp-content-decorative`, `mp-content-disabled` | `var(--mp-sys-color-content-primary)` … `var(--mp-sys-color-content-disabled)` | Text and icon foreground hierarchy |
+| `mp-content-on-dark` / `mp-content-on-bright` | `var(--mp-sys-color-content-on-dark)` / `var(--mp-sys-color-content-on-bright)` | Contrast foreground on dark / bright fills |
+| `mp-surface-page` / `mp-surface-default` / `mp-surface-raised` / `mp-surface-elevated` / `mp-surface-overlay` / `mp-surface-muted` / `mp-surface-disabled` | `var(--mp-sys-color-surface-*)` | Page canvas and container surface backgrounds |
+| `mp-fill-subtle` / `mp-fill-default` / `mp-fill-strong` | `var(--mp-sys-color-fill-*)` | Neutral fill levels |
+| `mp-border-subtle` / `mp-border-default` / `mp-border-emphasis` / `mp-border-strong` | `var(--mp-sys-color-border-*)` | Semantic border colors (pair with border width and style) |
+| `mp-primary` / `mp-success` / `mp-warning` / `mp-danger` / `mp-info` | `var(--mp-{hue}-6)` | Status foreground colors (with `-hover` / `-pressed` / `-disabled`) |
+| `mp-bg-transparent` | `transparent` | Transparent background |
 
 ## Basic examples
 

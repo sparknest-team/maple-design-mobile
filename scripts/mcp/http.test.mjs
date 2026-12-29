@@ -104,6 +104,10 @@ test('one HTTP endpoint serves exact versions, both languages, and newly publish
   )
   assert.equal((await call('get_component', { version: '0.9.0', component: 'select' })).content[0].text, 'old API')
   assert.match((await call('search_practices', { version: '0.9.0' })).content[0].text, /predates/)
+  const theme = JSON.parse(
+    (await call('generate_theme_from_seed', { primary: '#eaff68', radius: 'pill' })).content[0].text,
+  )
+  assert.equal(theme['--mp-sys-color-action-primary'], '#eaff68')
   const missing = await call('get_component', { component: 'select', version: '9.9.9' })
   assert.equal(missing.isError, true)
   assert.match(missing.content[0].text, /Unavailable Maple version: 9\.9\.9\. Use list_versions\./)
@@ -116,6 +120,6 @@ test('one HTTP endpoint serves exact versions, both languages, and newly publish
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' }),
     })
     assert.equal(response.status, 200)
-    assert.equal((await response.json()).result.tools.length, 6)
+    assert.equal((await response.json()).result.tools.length, 7)
   }
 })

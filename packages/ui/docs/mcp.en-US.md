@@ -1,6 +1,6 @@
 # MCP setup
 
-**Maple Vue MCP is live.** Connect to `https://maple.show/vue/mcp` using **Streamable HTTP**. You can also browse the [English documentation index](/llms.en-US.txt) and [mobile business scenarios](/en-US/practices/).
+Add a remote MCP server to your coding assistant with the URL `https://maple.show/vue/mcp` and the **Streamable HTTP** transport. One endpoint serves component APIs, Vue examples and 11 mobile business scenarios in Chinese and English for available releases. You can also browse [LLM documentation](/en-US/guide/llms/), the [English documentation index](/llms.en-US.txt) and [mobile business scenarios](/en-US/practices/).
 
 ## Configure your client
 
@@ -42,13 +42,14 @@ Ask your assistant to read the exact installed version of `@maple-design/ui-vue`
 | `search_components` | Find component ids by name or documentation keyword |
 | `get_component` | Read the component Markdown, API tables and demo references |
 | `get_demo` | Read the complete Vue source using the page's exact `src` |
+| `generate_theme_from_seed` | Generate a contrast-safe W3C DTCG / OKLCH `StyleVars` theme object from brand and visual seeds |
 
-Pass the same `version` and `locale` to all lookup tools. The default locale is `zh-CN`; pass `en-US` for English. Results identify the snapshot version. Website links open the current documentation site.
+Pass the same `version` and `locale` to all versioned lookup tools. The default locale is `zh-CN`; pass `en-US` for English. Results identify the snapshot version. Website links open the current documentation site.
 
-Practice tools use authored pages in the requested release and language. Pass `locale: "en-US"` for the six English business scenarios in releases that include them. See [AI quick start](/en-US/guide/ai/) for project instructions.
+Practice tools return authored scenarios in the requested release and language. Pass `locale: "en-US"` for the 11 English mobile business scenario guides and complete Vue sources in releases that include them. See [AI quick start](/en-US/guide/ai/) for project instructions.
 
 ## Verify the connection and version
 
-- **No tools or an HTML response**: Check that the client uses remote HTTP and connects to `https://maple.show/vue/mcp`. A connected client lists the six tools above.
+- **No tools or an HTML response**: Check that the client uses remote HTTP (Streamable HTTP) and connects to `https://maple.show/vue/mcp`. A connected client lists the tools above.
 - **Unavailable version**: Call `list_versions`. A missing snapshot returns an error.
 - **A recently edited demo still shows old code**: Query the new release after publication and sync.

@@ -1,3 +1,4 @@
+import { fromSeed } from '@sparknest/design-tokens-vue/from-seed'
 import { z } from 'zod'
 import { demoReferences } from './catalog.mjs'
 import { findPractices } from './practices.mjs'
@@ -152,6 +153,35 @@ export function registerTools(server, load, versionInput = {}) {
         throw new Error('Demo is not referenced by this component page: ' + src)
       }
       return result(await catalog.readDemo(page, src), version, page.route)
+    },
+  )
+
+  server.registerTool(
+    'generate_theme_from_seed',
+    {
+      description:
+        'Generate a contrast-safe W3C DTCG / OKLCH StyleVars theme object from high-level brand & visual seeds (primary, accent, surface, content, mode, radius, borderWidth, shadow, backdropBlur, density).',
+      inputSchema: {
+        primary: z.string().optional().describe('Primary action CSS color (#hex, rgb(), or oklch())'),
+        accent: z.string().optional().describe('Selection/focus accent CSS color'),
+        surface: z.string().optional().describe('Page background CSS color'),
+        content: z.string().optional().describe('Primary ink CSS color'),
+        mode: z.enum(['light', 'dark']).optional(),
+        radius: z.enum(['none', 'sharp', 'sm', 'md', 'lg', 'xl', 'pill']).optional(),
+        borderWidth: z.string().optional(),
+        shadow: z.enum(['none', 'flat', 'crisp', 'soft', 'brutal']).optional(),
+        backdropBlur: z.enum(['none', 'sm', 'md', 'lg']).optional(),
+        density: z.enum(['compact', 'default', 'comfortable']).optional(),
+        fontFamily: z.string().optional(),
+        prefix: z.enum(['c', 'mp']).optional().describe('Token prefix: c for Cedar desktop, mp for Maple mobile'),
+      },
+    },
+    (input) => {
+      const inferredPrefix = input.prefix ?? 'mp'
+      const seed = { ...input }
+      delete seed.prefix
+      const styleVars = fromSeed(seed, { prefix: inferredPrefix })
+      return { content: [{ type: 'text', text: JSON.stringify(styleVars, null, 2) }] }
     },
   )
 }
