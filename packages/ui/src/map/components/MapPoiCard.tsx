@@ -3,10 +3,13 @@ import { IconEdit } from '@maple-design/icons-vue'
 import Dialog from '../../dialog/Dialog.vue'
 import Loading from '../../loading/Loading.vue'
 import Textarea from '../../textarea/Textarea.vue'
+import { createNamespace } from '../../utils/components'
 import { popupContainerProp } from '../../utils/popup-container'
 
+const { name } = createNamespace('map-poi-card')
+
 export default defineComponent({
-  name: 'MpMapPoiCard',
+  name,
   props: {
     n: { type: Function as PropType<(suffix?: string) => string>, required: true },
     classes: { type: Function as PropType<(...args: any[]) => any>, required: true },
