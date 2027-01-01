@@ -310,10 +310,7 @@ type CompatUploader = {
 export type UploaderReturnContract = Assert<Same<ReturnType<typeof uploaderCompatProbe>, CompatUploader>>
 type ExplicitSlotProbe<T> = (props: T) => VNodeSlotCompat[]
 export type ImageSlotCompatContract = Assert<
-  Same<
-    VueSlotCompat<{ imageNumber: number; length: number }>,
-    ExplicitSlotProbe<{ imageNumber: number; length: number }>
-  >
+  Same<VueSlotCompat<{ index: number; length: number }>, ExplicitSlotProbe<{ index: number; length: number }>>
 >
 type HoverPluginShape = HoverDirectiveCompat & { install: (app: HoverAppCompat, ...options: any[]) => any } & {
   Overlay: typeof hoverOverlayCompat

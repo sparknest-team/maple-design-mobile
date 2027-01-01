@@ -16,6 +16,7 @@ const initialFile = {
 const files = ref([{ ...initialFile }])
 function choose() {
   chooseCount.value++
+  return false
 }
 function restore() {
   files.value = [{ ...initialFile }]
@@ -36,7 +37,7 @@ function restore() {
       data-testid="state-upload"
       :readonly="readonly"
       :disabled="disabled"
-      :request-choose="choose"
+      :before-choose="choose"
       @preview="previewCount++"
     />
     <p role="status">Files: {{ files.length }}; choose: {{ chooseCount }}; preview: {{ previewCount }}</p>

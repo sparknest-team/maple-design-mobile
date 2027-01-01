@@ -1,6 +1,6 @@
 import { createApp } from 'vue'
 import { mount } from '@vue/test-utils'
-import dayjs from 'dayjs/esm'
+import dayjs from 'dayjs'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 import Date from '../..'
 import { delay, mockConsole, mockScrollIntoView } from '../../../utils/test'
@@ -78,39 +78,46 @@ describe('test datePicker style and type', () => {
 })
 
 test('datePicker style and type', async () => {
-  const template = `
-    <mp-date-picker
-      :type="type"
-      v-model="date"
-      min="2020-01-01"
-      max="2022-12-31"
-      elevation
-      title-color="purple"
-      color="#7bb872"
-      :show-current="false"
-    />
-  `
-  const wrapper = mount({
-    components: {
-      [VarDatePicker.name]: VarDatePicker,
-    },
-    data() {
-      return {
-        type: 'month',
-        date: '2021-05',
-      }
-    },
-    template,
-  })
+  // 固定系统时间，避免年份滚轮快照随当前年份漂移。
+  vi.useFakeTimers({ toFake: ['Date'] })
+  vi.setSystemTime(new globalThis.Date(2026, 0, 2, 9))
+  try {
+    const template = `
+      <mp-date-picker
+        :type="type"
+        v-model="date"
+        min="2020-01-01"
+        max="2022-12-31"
+        elevation
+        title-color="purple"
+        color="#7bb872"
+        :show-current="false"
+      />
+    `
+    const wrapper = mount({
+      components: {
+        [VarDatePicker.name]: VarDatePicker,
+      },
+      data() {
+        return {
+          type: 'month',
+          date: '2021-05',
+        }
+      },
+      template,
+    })
 
-  await delay(0)
-  expect(wrapper.html()).toMatchSnapshot()
+    await delay(0)
+    expect(wrapper.html()).toMatchSnapshot()
 
-  await wrapper.setData({ type: 'date', date: '2021-05-19' })
-  await delay(200)
-  expect(wrapper.html()).toMatchSnapshot()
+    await wrapper.setData({ type: 'date', date: '2021-05-19' })
+    await delay(200)
+    expect(wrapper.html()).toMatchSnapshot()
 
-  wrapper.unmount()
+    wrapper.unmount()
+  } finally {
+    vi.useRealTimers()
+  }
 })
 
 test('datePicker disabledDate', () => {

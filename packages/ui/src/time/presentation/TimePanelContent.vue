@@ -40,7 +40,7 @@
             }
           "
         >
-          {{ (pt ? pt : t)('pickerConfirmButtonText') }}
+          {{ translate('pickerConfirmButtonText') }}
         </mp-button>
       </slot>
     </div>
@@ -61,8 +61,8 @@ import {
 import { editorAuxiliaryActions } from '../../_components/field-presentation/editor-actions'
 import { navigateTemporalColumns } from '../../_utils/temporal-keyboard'
 import MpButton from '../../button/base'
-import { injectLocaleProvider } from '../../locale-provider/provide'
-import { temporalText as t } from '../../locale/temporal-text'
+import { useI18n } from '../../locale/runtime'
+import { temporalDefaults } from '../../locale/temporal-text'
 import MpPicker from '../../picker/base'
 import { createNamespace, formatElevation } from '../../utils/components'
 import { getTimePickerColumnLabels } from '../picker-columns'
@@ -82,7 +82,7 @@ export default defineComponent({
     state: { type: Object as PropType<ContentState>, required: true },
   },
   setup(props) {
-    const { t: pt } = injectLocaleProvider()
+    const { message: translate } = useI18n(temporalDefaults)
     const hostActions = inject(editorAuxiliaryActions, undefined)
     const nowAction = () =>
       props.options.showNowButton
@@ -95,7 +95,7 @@ export default defineComponent({
                 props.state.selectNow()
               },
             },
-            () => (pt ?? t)('datePickerNowButtonText'),
+            () => translate('datePickerNowButtonText'),
           )
         : undefined
     if (hostActions) {
@@ -114,12 +114,11 @@ export default defineComponent({
       nowAction,
       ...toRefs(props.options),
       ...props.state,
-      columnLabels: computed(() => getTimePickerColumnLabels(props.options, (key) => (pt ?? t)(key as any))),
+      columnLabels: computed(() => getTimePickerColumnLabels(props.options, (key) => translate(key) ?? '')),
       n,
       classes,
       formatElevation,
-      t,
-      pt,
+      translate,
     }
   },
 })

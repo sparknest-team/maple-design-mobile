@@ -7,7 +7,7 @@ const Countdown = withInstall(CountdownSource)
 export { countdownProps }
 
 export type CountdownInstance = InstanceType<typeof Countdown>
-export type { CountdownProps, TimeData, CountdownSlots, CountdownEvents, CountdownExpose } from './props'
+export type { CountdownProps, CountdownTimeData, CountdownSlots, CountdownEmits, CountdownExpose } from './props'
 export const _CountdownComponent: typeof Countdown = Countdown
 
 export default Countdown

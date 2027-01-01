@@ -1,13 +1,12 @@
 import { computed } from 'vue'
-import { injectLocaleProvider } from '../../locale-provider/provide'
-import { dateText as t } from '../../locale/date-text'
+import { dateDefaults } from '../../locale/date-text'
+import { useI18n } from '../../locale/runtime'
 
 export function usePanelActionsLocale() {
-  const { t: provided } = injectLocaleProvider()
+  const { message, t } = useI18n(dateDefaults)
   return {
-    orderErrorText: (showTime: boolean) =>
-      (provided ?? t)(showTime ? 'dateTimeRangeOrderError' : 'dateRangeOrderError'),
-    nowText: computed(() => (provided ?? t)('datePickerNowButtonText')),
-    confirmText: computed(() => (provided ?? t)('pickerConfirmButtonText')),
+    orderErrorText: (showTime: boolean) => t(showTime ? 'dateTimeRangeOrderError' : 'dateRangeOrderError', ''),
+    nowText: computed(() => message<string>('datePickerNowButtonText')),
+    confirmText: computed(() => message<string>('pickerConfirmButtonText')),
   }
 }

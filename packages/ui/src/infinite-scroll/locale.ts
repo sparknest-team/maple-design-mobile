@@ -1,6 +1,5 @@
-import { injectLocaleProvider } from '../locale-provider/provide'
-import { defaultLocaleReady, t } from '../locale/state'
-import { defaultInfiniteErrorText, defaultInfiniteFinishedText, defaultLoadingText } from '../locale/zh-CN'
+import { defaultInfiniteErrorText, defaultInfiniteFinishedText, defaultLoadingText } from '../locale/defaults/common'
+import { useI18n } from '../locale/runtime'
 
 export type InfiniteScrollLocaleKey = 'loading' | 'error' | 'finished'
 
@@ -10,16 +9,13 @@ const localeKeys: Record<InfiniteScrollLocaleKey, string> = {
   finished: 'infiniteScrollFinishedText',
 }
 
-const defaults: Record<InfiniteScrollLocaleKey, string> = {
-  loading: defaultLoadingText,
-  error: defaultInfiniteErrorText,
-  finished: defaultInfiniteFinishedText,
+const infiniteDefaults: Record<string, string> = {
+  infiniteScrollLoadingText: defaultLoadingText,
+  infiniteScrollErrorText: defaultInfiniteErrorText,
+  infiniteScrollFinishedText: defaultInfiniteFinishedText,
 }
 
 export function useInfiniteScrollLocale() {
-  const { t: providerTranslate } = injectLocaleProvider()
-  return (key: InfiniteScrollLocaleKey) => {
-    const value = providerTranslate ? providerTranslate(localeKeys[key]) : t(localeKeys[key])
-    return value ?? (!providerTranslate && !defaultLocaleReady.value ? defaults[key] : '')
-  }
+  const { t } = useI18n(infiniteDefaults)
+  return (key: InfiniteScrollLocaleKey) => t(localeKeys[key], '')
 }

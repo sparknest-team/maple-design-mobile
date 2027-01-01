@@ -17,7 +17,7 @@
       <div :class="n('editor-main')">
         <div v-if="showTitleHeader" :class="n('title')" :style="{ background: titleColor || color }">
           <div :class="n('title-select')">
-            <div :class="n('title-hint')">{{ hint ?? (pt ? pt : t)('datePickerHint') }}</div>
+            <div :class="n('title-hint')">{{ hint ?? translate('datePickerHint') }}</div>
             <div v-if="type !== 'year'" :class="classes(n('title-year'), n('title-year--active'))">
               <slot name="year" :year="summaryYear">
                 {{ summaryYear }}
@@ -47,7 +47,7 @@
           <div v-if="showTime" class="mp-date-wheel__views mp-range-endpoint-switch">
             <button
               type="button"
-              :aria-label="(pt ?? t)('datePickerHint')"
+              :aria-label="translate('datePickerHint')"
               :disabled="readonly"
               :aria-pressed="!pickerTimeView"
               @click="pickerTimeView = false"
@@ -56,7 +56,7 @@
             </button>
             <button
               type="button"
-              :aria-label="(pt ?? t)('timePickerHint')"
+              :aria-label="translate('timePickerHint')"
               :disabled="readonly"
               :aria-pressed="pickerTimeView"
               @click="pickerTimeView = true"
@@ -172,7 +172,7 @@
             type="button"
             class="mp-date-panel__time-toggle"
             :aria-expanded="timeExpanded"
-            :aria-label="(pt ?? t)('timePickerHint')"
+            :aria-label="translate('timePickerHint')"
             @click="timeExpanded = !timeExpanded"
           >
             <svg viewBox="0 0 26 8" fill="none" aria-hidden="true">
@@ -193,7 +193,7 @@
           :class="n('time-wheel')"
           v-bind="pickerBindingProps"
           :toolbar="false"
-          :title="(pt ?? t)('timePickerHint')"
+          :title="translate('timePickerHint')"
           :option-count="floatingOptionCount"
           :disabled="readonly || timeOnlyColumns.every((column) => !column.length)"
           :columns="timeOnlyColumns"
@@ -216,8 +216,8 @@ import { mergePickerFields, pickerFieldIndexes, timeFields } from '../../_compon
 import { useRangeDisabledParts, useRangeFieldIndex } from '../../_components/picker-field/mobile-range-field-context'
 import PairedTimeWheel from '../../_components/temporal-panel/PairedTimeWheel.vue'
 import { navigateTemporalColumns } from '../../_utils/temporal-keyboard'
-import { injectLocaleProvider } from '../../locale-provider/provide'
-import { dateText as t } from '../../locale/date-text'
+import { dateDefaults } from '../../locale/date-text'
+import { useI18n } from '../../locale/runtime'
 import MpPicker from '../../picker/base'
 import { onReselectOption, type PickerColumnOption } from '../../picker/props'
 import { createNamespace, formatElevation } from '../../utils/components'
@@ -268,7 +268,7 @@ export default defineComponent({
   setup(props, { emit, slots }) {
     const activeIndex = useRangeFieldIndex()
     const disabledParts = useRangeDisabledParts()
-    const { t: pt } = injectLocaleProvider()
+    const { language, message: translate } = useI18n(dateDefaults)
     const gridEl = ref<InstanceType<typeof CalendarGrid>>()
     const currentDate = computed(() => props.currentDate || dayjs().format('YYYY-MM-DD'))
     const showCurrent = useDateCurrent(() => props.showCurrent)
@@ -371,7 +371,6 @@ export default defineComponent({
     })
 
     const summaryTitle = computed<string>(() => {
-      const translate = pt || t
       if (props.range) {
         return selectedValues.value.length ? `${selectedValues.value[0]} ~ ${selectedValues.value[1] ?? '—'}` : ''
       }
@@ -399,7 +398,7 @@ export default defineComponent({
       const weekKey = WEEK_HEADER.find((value) => value === `${ptDate.day()}`) as Week
       const weekName = translate('datePickerWeekDict')?.[weekKey]?.name ?? ''
       const monthName = summaryMonth.value ? (translate('datePickerMonthDict')?.[summaryMonth.value]?.name ?? '') : ''
-      if (translate('lang') === 'zh-CN') {
+      if (language.value === 'zh-CN') {
         return `${ptDate.format('MM-DD')} ${weekName.slice(0, 3)}`
       }
       return `${weekName.slice(0, 3)}, ${monthName.slice(0, 3)} ${ptDate.date()}`
@@ -465,7 +464,6 @@ export default defineComponent({
     }
 
     function monthOptionLabel(monthValue: string): string {
-      const translate = (key: string) => (pt ? pt : t)(key as any)
       const dict = translate('datePickerMonthDict') as Record<Month, { abbr: string; name: string }> | undefined
       const item = dict?.[monthValue as Month]
       if (!item) {
@@ -483,7 +481,6 @@ export default defineComponent({
     )
     const dateFieldIndexes = computed(() => dateWheelFieldIndexes(props.dateFields, dateType.value))
     const dateColumnLabels = computed(() => {
-      const translate = (key: string) => (pt ? pt : t)(key as any)
       if (dateType.value === 'quarter') {
         return [translate('datePickerColumnYear'), translate('datePickerColumnQuarter') ?? 'Q']
       }
@@ -497,7 +494,6 @@ export default defineComponent({
 
     const timeFieldIndexes = computed(() => pickerFieldIndexes(props.timeFields, timeFields, [0, 1, 2]))
     const timeOnlyColumnLabels = computed(() => {
-      const translate = (key: string) => (pt ? pt : t)(key as any)
       const labels = [
         translate('datePickerColumnHour'),
         translate('datePickerColumnMinute'),
@@ -669,15 +665,14 @@ export default defineComponent({
     }
 
     // Standalone `<MpDatePicker range type="year|month|quarter" />` paired wheel support
-    const periodRangeLabels = computed(() => {
-      const translate = (key: string) => (pt ? pt : t)(key as any)
-      return props.type === 'quarter'
+    const periodRangeLabels = computed(() =>
+      props.type === 'quarter'
         ? [
             translate('quarterRangeStart') || translate('dateRangeStart'),
             translate('quarterRangeEnd') || translate('dateRangeEnd'),
           ]
-        : [translate('dateRangeStart'), translate('dateRangeEnd')]
-    })
+        : [translate('dateRangeStart'), translate('dateRangeEnd')],
+    )
     const periodRangeEndpoints = computed(() => {
       const raw = Array.isArray(props.modelValue) ? props.modelValue : []
       const pv = Array.isArray(props.pickerValue) ? props.pickerValue : [props.pickerValue, props.pickerValue]
@@ -884,8 +879,7 @@ export default defineComponent({
       handleCalendarSelect,
       handleCalendarNavigate,
       showDateSummary,
-      pt,
-      t,
+      translate,
       n,
       classes,
       formatElevation,

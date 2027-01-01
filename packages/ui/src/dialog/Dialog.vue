@@ -91,7 +91,7 @@
                 mp-dialog-cover
                 @click="handleCancel"
               >
-                {{ cancelButtonText ?? dialogText('dialogCancelButtonText', defaultDialogCancel) }}
+                {{ cancelButtonText ?? dialogText('dialogCancelButtonText') }}
               </mp-button>
               <mp-button
                 v-if="confirmButton"
@@ -106,7 +106,7 @@
                 mp-dialog-cover
                 @click="handleConfirm"
               >
-                {{ confirmButtonText ?? dialogText('dialogConfirmButtonText', defaultDialogConfirm) }}
+                {{ confirmButtonText ?? dialogText('dialogConfirmButtonText') }}
               </mp-button>
             </slot>
           </div>
@@ -129,9 +129,8 @@ import PendingFeedback from '../_components/pending-feedback/PendingFeedback.vue
 import { useDirection } from '../_utils/direction'
 import MpButton from '../button/base'
 import MpIcon from '../icon'
-import { injectLocaleProvider } from '../locale-provider/provide'
-import { defaultLocaleReady, t } from '../locale/state'
-import { defaultDialogCancel, defaultDialogConfirm } from '../locale/zh-CN'
+import { defaultDialogCancel, defaultDialogConfirm } from '../locale/defaults/common'
+import { useI18n } from '../locale/runtime'
 import { useThemeScope } from '../theme-provider/context'
 import { createNamespace } from '../utils/components'
 import { toSizeUnit } from '../utils/elements'
@@ -161,9 +160,12 @@ const emit = defineEmits<{
   (event: 'key-escape', value: KeyboardEvent): void
 }>()
 const slots = useSlots()
-const { t: pt } = injectLocaleProvider()
-function dialogText(key: 'dialogCancelButtonText' | 'dialogConfirmButtonText', initial: string) {
-  return (pt ? pt(key) : t(key)) ?? (defaultLocaleReady.value ? undefined : initial)
+const { message: dialogMessage } = useI18n({
+  dialogCancelButtonText: defaultDialogCancel,
+  dialogConfirmButtonText: defaultDialogConfirm,
+})
+function dialogText(key: 'dialogCancelButtonText' | 'dialogConfirmButtonText') {
+  return dialogMessage<string>(key)
 }
 const dialogRoot = ref<HTMLElement>()
 const dialogRef = ref<HTMLElement>()

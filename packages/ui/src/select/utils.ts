@@ -2,8 +2,8 @@ import { isBoolean, isFunction, isNumber, isObject, isString } from '../_utils/i
 import type { OptionSearchField } from '../utils/option-data'
 import { matchesOptionText } from '../utils/option-data'
 import type {
-  FilterOption,
   SelectFieldNames,
+  SelectFilterOption,
   SelectOption,
   SelectOptionData,
   SelectOptionGroup,
@@ -151,7 +151,7 @@ export const getValidOptions = (
     searchFields,
   }: {
     inputValue?: string
-    filterOption?: FilterOption
+    filterOption?: SelectFilterOption
     caseSensitive?: boolean
     searchFields?: readonly OptionSearchField[]
   },
@@ -184,7 +184,7 @@ export const isValidOption = (
     searchFields,
   }: {
     inputValue?: string
-    filterOption?: FilterOption
+    filterOption?: SelectFilterOption
     caseSensitive?: boolean
     searchFields?: readonly OptionSearchField[]
   },

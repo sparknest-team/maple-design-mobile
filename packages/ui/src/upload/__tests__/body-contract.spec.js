@@ -43,15 +43,15 @@ describe('Upload body contract', () => {
     wrapper.unmount()
   })
   test('nested trigger button keyboard does not invoke chooser twice', async () => {
-    const requestChoose = vi.fn()
+    const beforeChoose = vi.fn(() => false)
     const wrapper = mount(Upload, {
-      props: { editMode: 'direct', requestChoose },
+      props: { editMode: 'direct', beforeChoose },
       slots: { trigger: () => h('button', 'Choose') },
     })
     await wrapper.get('button').trigger('keydown', { key: 'Enter' })
-    expect(requestChoose).not.toHaveBeenCalled()
+    expect(beforeChoose).not.toHaveBeenCalled()
     await wrapper.get('button').trigger('click')
-    expect(requestChoose).toHaveBeenCalledTimes(1)
+    expect(beforeChoose).toHaveBeenCalledTimes(1)
     wrapper.unmount()
   })
   test('Form disabled inherits, explicit false overrides and removal validates once', async () => {

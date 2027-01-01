@@ -50,6 +50,126 @@
       "default": "./reset/index.css"
     },
     "./package.json": "./package.json",
+    "./locale/zh-CN": {
+      "import": {
+        "types": "./types-generated/locale/zh-CN.d.ts",
+        "default": "./es/locale/zh-CN.js"
+      },
+      "require": {
+        "types": "./types-generated/locale/zh-CN.d.cts",
+        "default": "./lib/locale/zh-CN.cjs"
+      }
+    },
+    "./locale/zh-cn": {
+      "import": {
+        "types": "./types-generated/locale/zh-CN.d.ts",
+        "default": "./es/locale/zh-CN.js"
+      },
+      "require": {
+        "types": "./types-generated/locale/zh-CN.d.cts",
+        "default": "./lib/locale/zh-CN.cjs"
+      }
+    },
+    "./locale/en-US": {
+      "import": {
+        "types": "./types-generated/locale/en-US.d.ts",
+        "default": "./es/locale/en-US.js"
+      },
+      "require": {
+        "types": "./types-generated/locale/en-US.d.cts",
+        "default": "./lib/locale/en-US.cjs"
+      }
+    },
+    "./locale/en-us": {
+      "import": {
+        "types": "./types-generated/locale/en-US.d.ts",
+        "default": "./es/locale/en-US.js"
+      },
+      "require": {
+        "types": "./types-generated/locale/en-US.d.cts",
+        "default": "./lib/locale/en-US.cjs"
+      }
+    },
+    "./locale/zh-TW": {
+      "import": {
+        "types": "./types-generated/locale/zh-TW.d.ts",
+        "default": "./es/locale/zh-TW.js"
+      },
+      "require": {
+        "types": "./types-generated/locale/zh-TW.d.cts",
+        "default": "./lib/locale/zh-TW.cjs"
+      }
+    },
+    "./locale/zh-tw": {
+      "import": {
+        "types": "./types-generated/locale/zh-TW.d.ts",
+        "default": "./es/locale/zh-TW.js"
+      },
+      "require": {
+        "types": "./types-generated/locale/zh-TW.d.cts",
+        "default": "./lib/locale/zh-TW.cjs"
+      }
+    },
+    "./locale/zh-HK": {
+      "import": {
+        "types": "./types-generated/locale/zh-HK.d.ts",
+        "default": "./es/locale/zh-HK.js"
+      },
+      "require": {
+        "types": "./types-generated/locale/zh-HK.d.cts",
+        "default": "./lib/locale/zh-HK.cjs"
+      }
+    },
+    "./locale/zh-hk": {
+      "import": {
+        "types": "./types-generated/locale/zh-HK.d.ts",
+        "default": "./es/locale/zh-HK.js"
+      },
+      "require": {
+        "types": "./types-generated/locale/zh-HK.d.cts",
+        "default": "./lib/locale/zh-HK.cjs"
+      }
+    },
+    "./locale/ja-JP": {
+      "import": {
+        "types": "./types-generated/locale/ja-JP.d.ts",
+        "default": "./es/locale/ja-JP.js"
+      },
+      "require": {
+        "types": "./types-generated/locale/ja-JP.d.cts",
+        "default": "./lib/locale/ja-JP.cjs"
+      }
+    },
+    "./locale/ja-jp": {
+      "import": {
+        "types": "./types-generated/locale/ja-JP.d.ts",
+        "default": "./es/locale/ja-JP.js"
+      },
+      "require": {
+        "types": "./types-generated/locale/ja-JP.d.cts",
+        "default": "./lib/locale/ja-JP.cjs"
+      }
+    },
+    "./locale/fa-IR": {
+      "import": {
+        "types": "./types-generated/locale/fa-IR.d.ts",
+        "default": "./es/locale/fa-IR.js"
+      },
+      "require": {
+        "types": "./types-generated/locale/fa-IR.d.cts",
+        "default": "./lib/locale/fa-IR.cjs"
+      }
+    },
+    "./locale/fa-ir": {
+      "import": {
+        "types": "./types-generated/locale/fa-IR.d.ts",
+        "default": "./es/locale/fa-IR.js"
+      },
+      "require": {
+        "types": "./types-generated/locale/fa-IR.d.cts",
+        "default": "./lib/locale/fa-IR.cjs"
+      }
+    },
     "./*": {
       "import": {
         "types": "./types-generated/*/index.d.ts",
@@ -113,6 +233,7 @@
     "@maple-design/icons-vue": "workspace:*",
     "@maple-design/shared-vue": "workspace:*",
     "@maple-design/use-vue": "workspace:*",
+    "@sparknest/map-core": "^1.3.1",
     "csstype": "^3.2.4",
     "dayjs": "^1.11.23",
     "decimal.js": "^10.6.0",
@@ -122,7 +243,7 @@
     "@maple-design/cli-vue": "workspace:*",
     "@maple-design/touch-emulator-vue": "workspace:*",
     "@mdit-vue/shared": "^4.0.0",
-    "@sparknest/ui-doc-preview-vue": "^1.19.1",
+    "@sparknest/ui-doc-preview-vue": "^1.19.2",
     "@types/node": "catalog:",
     "@vitejs/plugin-vue": "catalog:",
     "@vitest/coverage-istanbul": "catalog:",

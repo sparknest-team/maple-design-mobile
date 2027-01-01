@@ -1,29 +1,15 @@
 {
   "fields": [
     {
-      "name": "name",
-      "description": "file",
-      "type": "string / (file) => string",
-      "defaultValue": "'file'",
-      "kind": "callback"
-    },
-    {
-      "name": "with-credentials",
-      "description": "false",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean"
-    },
-    {
-      "name": "custom-request",
-      "description": "自定义transport，可返回abort",
-      "type": "(UploadRequestOptions) => UploadRequest / Promise / void",
+      "name": "request",
+      "description": "托管异步上传执行器（Promise + AbortSignal）",
+      "type": "(file: UploadFileItem, context: { signal: AbortSignal; onProgress: (percent: number, event?: ProgressEvent) => void }) => Promise<{ url?: string; thumbnailUrl?: string; [key: string]: unknown } | void>",
       "defaultValue": "undefined",
       "kind": "callback"
     },
     {
       "name": "auto-upload",
-      "description": "true；必须同时有action或custom-request才启动",
+      "description": "true；必须同时有request才启动",
       "type": "boolean",
       "defaultValue": "true",
       "kind": "boolean"
@@ -45,6 +31,13 @@
       "name": "create-thumbnail-url",
       "description": "自定义URL归调用方所有，不自动回收",
       "type": "(options) => string / Promise",
+      "defaultValue": "undefined",
+      "kind": "callback"
+    },
+    {
+      "name": "before-choose",
+      "description": "选择文件前异步守卫，false/reject终止打开文件框",
+      "type": "(event: Event) => boolean | void | Promise<boolean | void>",
       "defaultValue": "undefined",
       "kind": "callback"
     },
@@ -75,24 +68,6 @@
       "type": "async(item,list) => boolean",
       "defaultValue": "undefined",
       "kind": "callback"
-    },
-    {
-      "name": "is-success-response",
-      "description": "默认HTTP2xx",
-      "type": "(xhr,item) => boolean",
-      "defaultValue": "undefined",
-      "kind": "callback"
-    },
-    {
-      "name": "request-choose",
-      "description": "接管选择入口，异常不会自动打开文件框",
-      "type": "import('./interfaces').UploadRequestChoose",
-      "defaultValue": "undefined",
-      "kind": "callback",
-      "options": [
-        "./interfaces"
-      ],
-      "initial": "./interfaces"
     },
     {
       "name": "list-type",
@@ -271,35 +246,6 @@
       "kind": "boolean"
     },
     {
-      "name": "action",
-      "type": "string",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "string"
-    },
-    {
-      "name": "method",
-      "type": "string",
-      "defaultValue": "'post'",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "string"
-    },
-    {
-      "name": "headers",
-      "type": "UploadHeaders",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "callback"
-    },
-    {
-      "name": "data",
-      "type": "UploadData",
-      "defaultValue": "undefined",
-      "description": "源码公开属性 / Public source prop",
-      "kind": "json",
-      "initial": "{}"
-    },
-    {
       "name": "max-files",
       "type": "number",
       "defaultValue": "undefined",
@@ -369,30 +315,7 @@
   ],
   "scenarios": [
     {
-      "name": "name",
-      "kind": "prop",
-      "demos": [
-        "before-add.vue",
-        "before-remove.vue",
-        "custom-preview.vue",
-        "custom-render.vue",
-        "custom-surface.vue",
-        "state-lab.vue",
-        "external-state.vue",
-        "late-request.vue",
-        "metadata-request.vue",
-        "prepare-request.vue",
-        "preview.vue",
-        "queue-request.vue",
-        "read-only.vue",
-        "remove-button-slot.vue",
-        "replacement-validation.vue",
-        "state-controls.vue",
-        "state.vue"
-      ]
-    },
-    {
-      "name": "custom-request",
+      "name": "request",
       "kind": "prop",
       "demos": [
         "late-request.vue",
@@ -438,11 +361,6 @@
       ]
     },
     {
-      "name": "is-success-response",
-      "kind": "prop",
-      "demos": []
-    },
-    {
       "name": "before-commit",
       "kind": "prop",
       "demos": []
@@ -473,25 +391,10 @@
       "demos": []
     },
     {
-      "name": "headers",
+      "name": "before-choose",
       "kind": "prop",
       "demos": [
-        "metadata-request.vue"
-      ]
-    },
-    {
-      "name": "data",
-      "kind": "prop",
-      "demos": [
-        "before-remove.vue",
-        "custom-preview.vue",
-        "custom-render.vue",
-        "state-lab.vue",
-        "metadata-request.vue",
-        "preview.vue",
-        "remove-button-slot.vue",
-        "replacement-validation.vue",
-        "state-controls.vue"
+        "click-action.vue"
       ]
     }
   ],

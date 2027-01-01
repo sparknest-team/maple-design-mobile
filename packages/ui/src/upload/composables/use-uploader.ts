@@ -6,18 +6,13 @@ import type {
   UploadBeforeUpload,
   UploadCapture,
   UploadCreateThumbnailUrl,
-  UploadCustomRequest,
-  UploadData,
   UploadFileItem,
-  UploadHeaders,
-  UploadIsSuccessResponse,
   UploadListType,
+  UploadProgressEvent,
   UploadRejectedFile,
-  UploadRequest,
   UploadResolveType,
 } from '../interfaces'
 import { isAcceptedFile } from '../utils/accept'
-import { uploadRequest } from '../utils/request'
 import { resolveThumbnailUrl } from '../utils/thumbnail'
 import { createUploadUid } from '../utils/uid'
 import { isVideo, readVideoDuration } from '../utils/video-duration'
@@ -34,13 +29,15 @@ export interface UseUploaderOptions {
   draggable?: () => boolean
   disabled?: () => boolean
   readonly?: () => boolean
-  action?: () => string | undefined
-  method?: () => string
-  headers?: () => UploadHeaders | undefined
-  data?: () => UploadData | undefined
-  name?: () => string | ((file: UploadFileItem) => string)
-  withCredentials?: () => boolean
-  customRequest?: () => UploadCustomRequest | undefined
+  request?: () =>
+    | ((
+        file: UploadFileItem,
+        context: {
+          signal: AbortSignal
+          onProgress: (percent: number, event?: ProgressEvent) => void
+        },
+      ) => Promise<{ url?: string; thumbnailUrl?: string; [key: string]: unknown } | void>)
+    | undefined
   autoUpload?: () => boolean
   maxFiles?: () => number | undefined
   maxFileSize?: () => number | undefined
@@ -52,7 +49,6 @@ export interface UseUploaderOptions {
   onRead?: (file: UploadFileItem) => void
   beforeUpload?: () => UploadBeforeUpload | undefined
   beforeRemove?: () => UploadBeforeRemove | undefined
-  isSuccessResponse?: () => UploadIsSuccessResponse | undefined
   onUpdateModelValue?: (files: UploadFileItem[]) => void
   onChange?: (files: UploadFileItem[], file?: UploadFileItem) => void
   onRejected?: (files: UploadRejectedFile[]) => void
@@ -113,7 +109,7 @@ export function useUploader(options: UseUploaderOptions): UploaderResult {
   const deferredRelease = new Set<string>()
   const accepted = new Set<string>()
   const pendingAuto = new Set<string>()
-  const attempts = new Map<string, { request?: UploadRequest; resolvedFile?: File; reservedSize?: number }>()
+  const attempts = new Map<string, { controller?: AbortController; resolvedFile?: File; reservedSize?: number }>()
   const removals = new Map<string, object>()
   const identities = new Map<string, File | undefined>()
   const disabled = computed(() => !active || inactive || Boolean(options.disabled?.() || options.readonly?.()))
@@ -204,7 +200,7 @@ export function useUploader(options: UseUploaderOptions): UploaderResult {
     const attempt = attempts.get(uid)
     attempts.delete(uid)
     try {
-      attempt?.request?.abort?.()
+      attempt?.controller?.abort()
     } catch {
       /* An abort failure cannot resurrect an obsolete attempt. */
     }
@@ -245,11 +241,7 @@ export function useUploader(options: UseUploaderOptions): UploaderResult {
         }
         identities.set(file.uid, file.file)
         accepted.add(file.uid)
-        if (
-          pendingAuto.delete(file.uid) &&
-          options.autoUpload?.() !== false &&
-          (options.action?.() || options.customRequest?.())
-        ) {
+        if (pendingAuto.delete(file.uid) && options.autoUpload?.() !== false && Boolean(options.request?.())) {
           void submit(file)
         }
       }
@@ -484,7 +476,7 @@ export function useUploader(options: UseUploaderOptions): UploaderResult {
     await nextTick()
   }
   async function submit(file?: UploadFileItem) {
-    if (disabled.value || !(options.action?.() || options.customRequest?.())) {
+    if (disabled.value || !options.request?.()) {
       return
     }
     const targets = file
@@ -497,7 +489,7 @@ export function useUploader(options: UseUploaderOptions): UploaderResult {
       return
     }
     const epoch = generation
-    const attempt: { request?: UploadRequest; resolvedFile?: File; reservedSize?: number } = {}
+    const attempt: { controller?: AbortController; resolvedFile?: File; reservedSize?: number } = {}
     attempts.set(file.uid, attempt)
     const current = () =>
       active &&
@@ -540,71 +532,6 @@ export function useUploader(options: UseUploaderOptions): UploaderResult {
         attempt.reservedSize = raw.size
         item = { ...file, file: raw, size: raw.size, type: raw.type }
       }
-      queue.patch(file.uid, { ...item, status: 'uploading', percent: 0, error: undefined })
-      if (!current() || disabled.value) {
-        if (attempts.get(file.uid) === attempt) {
-          cancelAttempt(file.uid)
-        }
-        return
-      }
-      const handleProgress = (event: import('../interfaces').UploadProgressEvent) => {
-        if (!current()) {
-          return
-        }
-        const changed = { ...item, status: 'uploading' as const, percent: event.percent }
-        queue.patch(file.uid, { status: changed.status, percent: changed.percent })
-        if (valid(epoch) && current()) {
-          options.onProgress?.(changed, event)
-        }
-      }
-      const handleSuccess = (response?: unknown) => {
-        if (!current()) {
-          return
-        }
-        attempts.delete(file.uid)
-        const changed = { ...item, status: 'success' as const, percent: 100, response }
-        queue.patch(file.uid, { status: changed.status, percent: changed.percent, response })
-        if (valid(epoch)) {
-          options.onSuccess?.(changed)
-        }
-      }
-      const handleError = (error?: unknown) => {
-        if (!current()) {
-          return
-        }
-        attempts.delete(file.uid)
-        const changed = { ...item, status: 'error' as const, percent: 0, error }
-        queue.patch(file.uid, { status: changed.status, percent: changed.percent, error })
-        if (valid(epoch)) {
-          options.onError?.(changed)
-        }
-      }
-      const requestOptions = {
-        action: options.action?.(),
-        method: options.method?.() ?? 'post',
-        headers: options.headers?.(),
-        data: options.data?.(),
-        name: options.name?.() ?? 'file',
-        withCredentials: Boolean(options.withCredentials?.()),
-        isSuccessResponse: options.isSuccessResponse?.(),
-        file: item,
-        onProgress: handleProgress,
-        onSuccess: handleSuccess,
-        onError: handleError,
-      }
-      const request = await (options.customRequest?.()?.(requestOptions) ??
-        (options.customRequest?.() ? undefined : uploadRequest(requestOptions)))
-      if (request) {
-        if (current()) {
-          attempt.request = request
-        } else {
-          try {
-            request.abort?.()
-          } catch {
-            /* Obsolete transport is already detached. */
-          }
-        }
-      }
     } catch (error) {
       if (!current()) {
         return
@@ -615,6 +542,109 @@ export function useUploader(options: UseUploaderOptions): UploaderResult {
       if (valid(epoch)) {
         options.onError?.(changed)
       }
+      return
+    }
+    const requestFn = options.request?.()
+    if (!current() || disabled.value || !requestFn) {
+      if (attempts.get(file.uid) === attempt) {
+        cancelAttempt(file.uid)
+      }
+      return
+    }
+    const controller = new AbortController()
+    attempt.controller = controller
+    queue.patch(file.uid, { ...item, status: 'uploading', percent: 0, error: undefined })
+    if (!current() || disabled.value || controller.signal.aborted) {
+      if (attempts.get(file.uid) === attempt) {
+        cancelAttempt(file.uid)
+      }
+      return
+    }
+    const onProgress = (percent: number, rawEvent?: ProgressEvent) => {
+      if (!current() || controller.signal.aborted) {
+        return
+      }
+      const nextPercent = Number.isFinite(percent) ? Math.min(100, Math.max(0, percent)) : 0
+      const progressEvent: UploadProgressEvent =
+        typeof ProgressEvent !== 'undefined'
+          ? Object.assign(
+              rawEvent instanceof ProgressEvent
+                ? new ProgressEvent(rawEvent.type, {
+                    lengthComputable: rawEvent.lengthComputable,
+                    loaded: rawEvent.loaded,
+                    total: rawEvent.total,
+                  })
+                : new ProgressEvent('progress'),
+              { percent: nextPercent },
+            )
+          : ({ percent: nextPercent } as UploadProgressEvent)
+      const latest = queue.fileList.value.find((entry) => entry.uid === file.uid) ?? item
+      const changed: UploadFileItem = { ...latest, status: 'uploading', percent: nextPercent }
+      queue.patch(file.uid, { status: 'uploading', percent: nextPercent })
+      if (valid(epoch) && current()) {
+        options.onProgress?.(changed, progressEvent)
+      }
+    }
+    const requestPromise = Promise.resolve().then(() => requestFn(item, { signal: controller.signal, onProgress }))
+    requestPromise.catch(() => {})
+    let abortCleanup: (() => void) | undefined
+    const abortPromise = new Promise<never>((_, rejectAbort) => {
+      if (controller.signal.aborted) {
+        rejectAbort(controller.signal.reason)
+        return
+      }
+      const onAbort = () => rejectAbort(controller.signal.reason)
+      controller.signal.addEventListener('abort', onAbort, { once: true })
+      abortCleanup = () => controller.signal.removeEventListener('abort', onAbort)
+    })
+    let result: { url?: string; thumbnailUrl?: string; [key: string]: unknown } | void
+    try {
+      result = await Promise.race([requestPromise, abortPromise])
+    } catch (error) {
+      if (!current() || controller.signal.aborted) {
+        return
+      }
+      attempts.delete(file.uid)
+      const latest = queue.fileList.value.find((entry) => entry.uid === file.uid) ?? item
+      const changed: UploadFileItem = { ...latest, status: 'error', percent: 0, error }
+      queue.patch(file.uid, { status: 'error', percent: 0, error })
+      if (valid(epoch)) {
+        options.onError?.(changed)
+      }
+      return
+    } finally {
+      abortCleanup?.()
+    }
+    if (!current() || controller.signal.aborted) {
+      return
+    }
+    attempts.delete(file.uid)
+    const resolvedUrl =
+      result && typeof result === 'object' && typeof result.url === 'string' && result.url.trim().length > 0
+        ? result.url
+        : undefined
+    const resolvedThumb =
+      result &&
+      typeof result === 'object' &&
+      typeof result.thumbnailUrl === 'string' &&
+      result.thumbnailUrl.trim().length > 0
+        ? result.thumbnailUrl
+        : undefined
+    const latest = queue.fileList.value.find((entry) => entry.uid === file.uid) ?? item
+    const clearMirroredThumb = Boolean(
+      resolvedUrl && !resolvedThumb && latest.thumbnailUrl && latest.thumbnailUrl === latest.url,
+    )
+    const patchValues: Partial<UploadFileItem> = {
+      status: 'success',
+      percent: 100,
+      response: result,
+      ...(resolvedUrl ? { url: resolvedUrl } : {}),
+      ...(resolvedThumb ? { thumbnailUrl: resolvedThumb } : clearMirroredThumb ? { thumbnailUrl: undefined } : {}),
+    }
+    const changed: UploadFileItem = { ...latest, ...patchValues }
+    queue.patch(file.uid, patchValues)
+    if (valid(epoch)) {
+      options.onSuccess?.(changed)
     }
   }
   function abort(file?: UploadFileItem) {

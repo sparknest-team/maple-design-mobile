@@ -9,7 +9,7 @@ function previewSingle() {
 }
 
 function previewMultiple() {
-  handle = imagePreview({ images, modelValue: 1 })
+  handle = imagePreview({ images, modelValue: 0 })
 }
 
 function next() {

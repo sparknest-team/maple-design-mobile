@@ -217,7 +217,7 @@
     },
     {
       "name": "model-value",
-      "description": "当前图片序号，从 1 开始",
+      "description": "当前图片索引，从 0 开始",
       "type": "number",
       "defaultValue": "0",
       "kind": "number"
@@ -267,7 +267,7 @@
     {
       "name": "on-change",
       "description": "切换图片时的回调函数，回调参数为当前索引",
-      "type": "(imageNumber: number) => void",
+      "type": "(index: number, previousIndex: number) => void",
       "defaultValue": "-",
       "kind": "callback"
     },
@@ -302,7 +302,7 @@
     {
       "name": "on-long-press",
       "description": "长按图片时的回调函数，回调参数为当前索引",
-      "type": "(imageNumber: number) => void",
+      "type": "(index: number) => void",
       "defaultValue": "-",
       "kind": "callback"
     },

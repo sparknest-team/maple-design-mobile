@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue'
-import type { FieldEditMode, FormContentAlign, FormLayout } from '@maple-design/ui-vue'
+import type { FormContentAlign, FormFieldEditMode, FormLayout } from '@maple-design/ui-vue'
 
 const layout = ref<FormLayout>('vertical')
 const itemLayout = ref<FormLayout | 'inherit'>('inherit')
-const mode = ref<FieldEditMode>('direct')
+const mode = ref<FormFieldEditMode>('direct')
 const readPretty = ref(false)
 const contentAlign = ref<FormContentAlign>('start')
 const contentAlignOptions = (['start', 'center', 'end'] as const).map((value) => ({ label: value, value }))

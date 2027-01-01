@@ -416,7 +416,7 @@ When FormItem's `for` explicitly targets one input, unnamed range endpoints use 
 
 | Prop | Description | Type | Default behavior |
 | --- | --- | --- | --- |
-| `before-commit` | Explicit field-save guard using payload, done and context | `BeforeFieldCommit` | `undefined` |
+| `before-commit` | Explicit field-save guard using payload, done and context | `FormBeforeFieldCommit` | `undefined` |
 | `clearable` | Allow clearing with disabled, readonly and pending guards | `boolean` | `true` |
 | `date-fields` | Date wheel columns in display order, e.g. `['month', 'day']` for month and day. | `readonly DatePickerField[]`<br>`DatePickerField: 'month' \| 'year' \| 'day'` | Based on `type` |
 | `date-picker-props` | Allowlisted internal range-calendar presentation, excluding owned root state | `DateRangeCalendarOptions` | `{}` |
@@ -434,7 +434,7 @@ When FormItem's `for` explicitly targets one input, unnamed range endpoints use 
 | `disabled` | Disable all or lock start/end separately; fields inherit FormItem/Form when unset | `boolean \| boolean[]` | Inherited, finally false |
 | `disabled-date` | Return true to disable the date; side is start/end | `(date: Date, side: DateSide) => boolean`<br>`DateSide: 'end' \| 'start'` | `undefined` |
 | `disabled-time` | Return disabled hour/minute/second lists for a date and endpoint | `(date: Date, side: DateSide) => DateDisabledTime`<br>`DateSide: 'end' \| 'start'` | `undefined` |
-| `edit-mode` | Field editing mode, inherited from FormItem/Form when unset | `FieldEditMode`<br>`'direct' \| 'popup'` | Inherited, finally popup |
+| `edit-mode` | Field editing mode, inherited from FormItem/Form when unset | `FormFieldEditMode`<br>`'direct' \| 'popup'` | Inherited, finally popup |
 | `empty-text` | Empty text in read-pretty mode | `string` | Inherited, finally '-' |
 | `empty-value` | Value written on clear, or a function returning it. Defaults to `[]` when omitted | `(DateValue \| undefined)[] \| null \| (() => (DateValue \| undefined)[] \| null \| undefined)` | `undefined` |
 | `empty-values` | Empty-value recognition list, replaced rather than merged. [Empty value rules](/en-US/guide/empty-values/) | `readonly unknown[]` | Inherited/family default |

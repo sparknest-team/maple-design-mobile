@@ -29,13 +29,7 @@ export type TimelineProps = import('../_utils/public-props').CompatiblePublicPro
   typeof import('./props').timelineProps
 >
 
-export type {
-  TimelineItemContentPlacement,
-  ModeType as TimelineMode,
-  LabelPositionType as TimelineLabelPosition,
-  DotType as TimelineDotType,
-  LineType as TimelineLineType,
-} from './types'
+export type { TimelineItemContentPlacement } from './types'
 export type TimelineItemProps = InstanceType<typeof _TimelineItem>['$props']
 export interface TimelineSlots {
   default?: () => import('vue').VNodeChild

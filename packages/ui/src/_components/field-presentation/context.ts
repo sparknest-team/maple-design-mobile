@@ -11,18 +11,20 @@ import {
 import { invokeBeforeHook, type BeforeHookDone } from '../../_hooks/use-action-guard'
 
 /** Field editing mode; independent of layout and readPretty. */
-export type FieldEditMode = 'direct' | 'popup'
+export type FormFieldEditMode = 'direct' | 'popup'
+export type FieldEditMode = FormFieldEditMode
 export const fieldEditModeProp = {
-  type: String as PropType<FieldEditMode>,
+  type: String as PropType<FormFieldEditMode>,
   default: undefined,
   validator: (value: string) => ['direct', 'popup'].includes(value),
 }
-export const defaultSelectionPresentation: FieldEditMode = 'popup'
-export type BeforeFieldCommit = (
+export const defaultSelectionPresentation: FormFieldEditMode = 'popup'
+export type FormBeforeFieldCommit = (
   payload: { value: unknown; previousValue: unknown },
   done: BeforeHookDone,
   context: { signal: AbortSignal; event?: Event },
 ) => void | boolean | Promise<void | boolean>
+export type BeforeFieldCommit = FormBeforeFieldCommit
 /** Undefined waits for done; return a boolean or Promise for return-based completion. */
 export function invokeBeforeCommit(
   hook: BeforeFieldCommit | undefined,

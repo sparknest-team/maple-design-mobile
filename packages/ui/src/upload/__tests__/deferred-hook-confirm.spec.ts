@@ -113,7 +113,7 @@ test.each(['beforeRemove', 'beforeUpload'])(
         }),
     )
     const beforeCommit = vi.fn(() => true)
-    const request = vi.fn(() => ({}))
+    const request = vi.fn(async () => undefined)
     const file = new File(['data'], 'existing.txt', { type: 'text/plain' })
     const initial = { uid: 'existing', name: 'existing.txt', file, status: 'ready' as const, percent: 0 }
     const wrapper = mount(Upload, {
@@ -124,7 +124,7 @@ test.each(['beforeRemove', 'beforeUpload'])(
         popupContainer: false,
         modelValue: [initial],
         autoUpload: false,
-        customRequest: request,
+        request,
         [key]: hook,
         beforeCommit,
       },
@@ -166,7 +166,7 @@ test('overlapping beforeUpload guards keep confirmation disabled until all settl
         release.push(resolve)
       }),
   )
-  const request = vi.fn(() => ({}))
+  const request = vi.fn(async () => undefined)
   const files = ['a', 'b'].map((uid) => ({
     uid,
     name: `${uid}.txt`,
@@ -182,7 +182,7 @@ test('overlapping beforeUpload guards keep confirmation disabled until all settl
       popupContainer: false,
       modelValue: files,
       autoUpload: false,
-      customRequest: request,
+      request,
       beforeUpload,
     },
   })
@@ -214,7 +214,7 @@ test.each(['beforeRemove', 'beforeUpload'])('closing ignores late %s results', a
         release = resolve
       }),
   )
-  const request = vi.fn(() => ({}))
+  const request = vi.fn(async () => undefined)
   const beforeCommit = vi.fn(() => true)
   const initial = {
     uid: 'existing',
@@ -231,7 +231,7 @@ test.each(['beforeRemove', 'beforeUpload'])('closing ignores late %s results', a
       popupContainer: false,
       modelValue: [initial],
       autoUpload: false,
-      customRequest: request,
+      request,
       [key]: hook,
       beforeCommit,
     },

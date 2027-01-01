@@ -1,6 +1,6 @@
-import { Message } from './index'
+import type { Message } from './types'
 
-export default {
+const faIR = {
   'imagePreview.prev': 'تصویر قبلی',
   'imagePreview.next': 'تصویر بعدی',
   'imagePreview.fullScreen': 'تمام‌صفحه',
@@ -215,3 +215,6 @@ export default {
   timeRangeEnd: 'پایان',
   timeRangeNextDay: 'روز بعد',
 } satisfies Message
+
+export { faIR }
+export default faIR

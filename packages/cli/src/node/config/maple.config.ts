@@ -165,7 +165,7 @@ export interface MapleConfig {
    */
   host?: string
   /**
-   * @default `8080`
+   * @default `9992`
    * Local dev server port
    */
   port?: number

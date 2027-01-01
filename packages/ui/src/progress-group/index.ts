@@ -4,7 +4,7 @@ import { progressGroupProps } from './props'
 
 const ProgressGroup = withInstall(ProgressGroupSource)
 export type ProgressGroupInstance = InstanceType<typeof ProgressGroup>
-export type { ProgressGroupItem, ProgressGroupMode, ProgressGroupOrientation, ProgressGroupProps } from './props'
+export type { ProgressGroupItem, ProgressGroupOrientation, ProgressGroupProps } from './props'
 export { progressGroupProps }
 export const _ProgressGroupComponent: typeof ProgressGroup = ProgressGroup
 export default ProgressGroup

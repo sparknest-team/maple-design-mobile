@@ -104,6 +104,8 @@
 
 `lazy` 开启懒加载，`loading` 指定加载中占位图。失败时可用 `error` 占位图，或使用 `error` 插槽自定义内容。
 
+面对私有对象存储（OSS / S3 / MinIO 临时签名地址）时，保持 `image-url` 为纯字符串并通过 `resolve-url` 按需获取或刷新地址：有初始 `image-url` 时首屏直出，仅在图片加载失败（如 403 过期）时自动单次调用 `resolveUrl({ src })` 换签重试；未传 `image-url`（仅根据用户 ID / `fileKey` 动态取签）时展示加载态并在挂载（开启 `lazy` 时在进入视口后）调用 `resolveUrl({ src: undefined })`，重试仍失败或返回空地址时回退到 `error` 态并触发 `error` 事件。
+
 ```demo
 ../example/demos/fallback.vue
 ```
@@ -145,6 +147,7 @@
 | error | 图片加载失败的占位图地址 | `string` | `-` |
 | lazy | 是否懒加载图片 | `boolean` | `false` |
 | hoverable | 是否开启悬停放大效果 | `boolean` | `false` |
+| resolve-url | 按需解析或加载失败时单次刷新头像地址（如私有存储临时签名 URL） | `(context: { src?: string }) => string \| undefined \| Promise<string \| undefined>` | `-` |
 
 ### Avatar Events
 

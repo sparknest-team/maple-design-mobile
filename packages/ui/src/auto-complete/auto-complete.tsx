@@ -12,7 +12,7 @@ import { useSelect } from '../select/hooks/use-select'
 import Optgroup from '../select/Optgroup.vue'
 import Option from '../select/Option.vue'
 import SelectDropdown from '../select/SelectDropdown.vue'
-import type { FilterOption, SelectOptionData, SelectOptionGroupInfo, SelectOptionInfo } from '../select/types'
+import type { SelectFilterOption, SelectOptionData, SelectOptionGroupInfo, SelectOptionInfo } from '../select/types'
 import { getKeyFromValue, isGroupOptionInfo } from '../select/utils'
 import Trigger from '../trigger/trigger'
 import { createNamespace, getPrefixCls } from '../utils/components'
@@ -82,7 +82,7 @@ export default defineComponent({
     const computedValueKeys = computed(() => (computedValue.value ? [getKeyFromValue(computedValue.value)] : []))
     const component = computed(() => (props.virtualListProps ? 'div' : 'li'))
 
-    const mergedFilterOption = computed<FilterOption>(() => {
+    const mergedFilterOption = computed<SelectFilterOption>(() => {
       const filterOption = props.filterOption ?? !source.remote.value
       if (isFunction(filterOption)) {
         return (inputValue: string, option: SelectOptionData) =>

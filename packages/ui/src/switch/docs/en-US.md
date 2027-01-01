@@ -124,9 +124,9 @@ Use ordinary `v-model`. `modelValue` is the actual switch value and matches chec
 | empty-value | Value committed after clearing; accepts a value or factory | SwitchValue \| null \| (() => SwitchValue \| null) | undefined |
 | empty-values | Empty-value recognition list; fully replaces inherited configuration. [Empty value rules](/en-US/guide/empty-values/) | readonly unknown[] | Inherits the field empty-value policy |
 | empty-text | Reading placeholder; field > FormItem > Form | string | - |
-| edit-mode | Editing mode; inherits FormItem/Form when unset. See editing-mode guidance for platform-specific values | FieldEditMode<br>`'direct' \| 'popup'` | undefined |
+| edit-mode | Editing mode; inherits FormItem/Form when unset. See editing-mode guidance for platform-specific values | FormFieldEditMode<br>`'direct' \| 'popup'` | undefined |
 | read-pretty | Plain reading display, independent of readonly | boolean | undefined |
-| before-commit | Cancelable interceptor before saving the editor | BeforeFieldCommit | undefined |
+| before-commit | Cancelable interceptor before saving the editor | FormBeforeFieldCommit | undefined |
 | open | Controlled editor open state | boolean | undefined |
 | default-open | Initial uncontrolled editor state | boolean | false |
 | popup-container | Editor mount container | PopupContainer | undefined |

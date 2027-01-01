@@ -157,7 +157,7 @@ size 支持 xs/sm/md/lg/xl 的 FieldDecorator 外壳密度；文本域高度/文
 | read-pretty | 纯阅读展示；继承 FormItem/Form | `boolean` | `undefined` |
 | empty-values | 空值识别集合；显式配置完整覆盖继承值。[空值规则](/zh-CN/guide/empty-values/) | `readonly unknown[]` | 继承组件族策略 |
 | empty-text | 纯阅读空值文案；继承 FormItem/Form | `string` | `'-'` |
-| before-commit | 延迟保存审批：(payload, done, context) | `BeforeFieldCommit` | `undefined` |
+| before-commit | 延迟保存审批：(payload, done, context) | `FormBeforeFieldCommit` | `undefined` |
 | open | 延迟编辑层的受控打开状态 | `boolean` | `undefined` |
 | default-open | 非受控编辑层初始打开状态；仅创建时读取 | `boolean` | `false` |
 | popup-container | 延迟编辑层挂载目标；false 原地渲染 | `PopupContainer` | `undefined` |

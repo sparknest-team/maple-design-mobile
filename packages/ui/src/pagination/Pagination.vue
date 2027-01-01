@@ -55,10 +55,18 @@ function quickJump(page: number) {
     }),
   )
 }
-const jumperDraft = ref(String(current.value))
-watch(current, (value) => {
-  jumperDraft.value = String(value)
-})
+const jumperDraftCache: { page: number; text: string | undefined } = {
+  page: current.value,
+  text: undefined,
+}
+watch(
+  current,
+  (value) => {
+    jumperDraftCache.page = value
+    jumperDraftCache.text = undefined
+  },
+  { flush: 'sync' },
+)
 const migratingJumper = ref(false)
 let migrationGeneration = 0
 const isJumperMigrating = () => migratingJumper.value
@@ -136,7 +144,7 @@ watch(
         /></template>
       </PageItemStep>
       <PageJumper
-        v-model="jumperDraft"
+        :draft-cache="jumperDraftCache"
         :is-migrating="isJumperMigrating"
         :current="current"
         :pages="pages"
@@ -239,7 +247,7 @@ watch(
       />
       <PageJumper
         v-if="!simpleMode && showJumper"
-        v-model="jumperDraft"
+        :draft-cache="jumperDraftCache"
         :is-migrating="isJumperMigrating"
         :current="current"
         :pages="pages"

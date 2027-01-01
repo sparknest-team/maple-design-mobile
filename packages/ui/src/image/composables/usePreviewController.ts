@@ -1,5 +1,5 @@
 import { computed, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch, type Ref } from 'vue'
-import type { ImageInteraction } from '../api'
+import type { ImagePreviewProps } from '../api'
 import { useImageInteraction } from './useInteraction'
 
 export interface PreviewControllerOptions {
@@ -7,7 +7,7 @@ export interface PreviewControllerOptions {
   isRtl?: Ref<boolean>
   defaultOpen: boolean
   src: Ref<string | undefined>
-  interaction: Ref<ImageInteraction | undefined>
+  interaction: Ref<ImagePreviewProps['interaction']>
   defaultScale: Ref<number>
   minScale: Ref<number>
   maxScale: Ref<number>

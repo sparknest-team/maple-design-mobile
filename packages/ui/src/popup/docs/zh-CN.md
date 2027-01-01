@@ -100,7 +100,7 @@ Popup 的 close()/requestClose() 和外部 open=false 会经过守卫；两端 D
 | --- | --- | --- | --- |
 | `loading` | 业务等待状态；与关闭守卫等待状态合并 | `boolean` | `false` |
 | `dir` | 阅读方向；省略时继承来源作用域 | `'ltr' \| 'rtl'` | `-` |
-| `before-close` | 显式关闭守卫，接收原因、完成回调和上下文 | `PopupBeforeClose` | `-` |
+| `before-close` | 显式关闭守卫，接收原因、完成回调和上下文 | `(payload: { reason: PopupCloseReason }, done: DialogBeforeHookDone, context: DialogBeforeHookContext) => boolean \| void \| Promise<boolean \| void>` | `-` |
 | `v-model:open` | 是否显示 | `boolean` | - |
 | `default-open` | 非受控模式下是否默认显示 | `boolean` | `false` |
 | `placement` | 弹层在容器四边或中央的放置区域，默认 center；不是相对触发器的方位，不自动翻转 | `'top' \| 'bottom' \| 'right' \| 'left' \| 'center'` | `'center'` |

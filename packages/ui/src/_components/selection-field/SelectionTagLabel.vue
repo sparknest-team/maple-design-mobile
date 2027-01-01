@@ -1,11 +1,12 @@
 <template>
   <Tooltip
-    v-model:open="open"
+    :open="open"
     :restore-focus="false"
     :content="text"
     :disabled="disabled || !truncated"
     :trigger="['hover', 'focus']"
     scroll-to-close
+    @update:open="open = $event"
   >
     <span
       ref="labelRef"

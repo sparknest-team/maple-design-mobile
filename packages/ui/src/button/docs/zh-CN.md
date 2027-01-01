@@ -234,7 +234,6 @@ import {
   type ButtonShape,
   type ButtonInstance,
   type ButtonGroupProps,
-  type ButtonGroupShape,
   type ButtonGroupInstance,
 } from '@maple-design/ui-vue'
 ```

@@ -54,7 +54,7 @@ export default defineComponent({
     const uncontrolledCurrent = ref(props.defaultValue)
     const current = computed(() => {
       const value = props.modelValue ?? uncontrolledCurrent.value
-      return Number.isSafeInteger(value) && value >= 0 ? value : 1
+      return Number.isSafeInteger(value) && value >= -1 ? value : 0
     })
     const orientation = computed(() =>
       ['arrow', 'navigation'].includes(props.type) ? 'horizontal' : props.orientation,
@@ -120,8 +120,8 @@ export default defineComponent({
         isVNode(child) && (typeof child.type === 'object' || typeof child.type === 'function')
       const children = nodes.filter(isStepCandidate)
       const enabled = children
-        .map((child, index) => (child.props?.disabled !== true && child.props?.disabled !== '' ? index + 1 : -1))
-        .filter((index) => index > 0)
+        .map((child, index) => (child.props?.disabled !== true && child.props?.disabled !== '' ? index : -1))
+        .filter((index) => index >= 0)
       const tabStop =
         [focusedStep.value, current.value].find((index) => index !== undefined && enabled.includes(index)) ?? enabled[0]
       let index = 0
@@ -131,15 +131,15 @@ export default defineComponent({
         }
         const currentIndex = index++
         return cloneVNode(child, {
-          internalIndex: currentIndex + 1,
-          'data-step-index': currentIndex + 1,
-          tabindex: changeable.value && tabStop === currentIndex + 1 ? 0 : -1,
+          internalIndex: currentIndex,
+          'data-step-index': currentIndex,
+          tabindex: changeable.value && tabStop === currentIndex ? 0 : -1,
           onFocus: () => {
-            focusedStep.value = currentIndex + 1
+            focusedStep.value = currentIndex
           },
           internalNextStatus:
             currentIndex < children.length - 1
-              ? getStatus(currentIndex + 2, children[currentIndex + 1].props?.status as StepStatus | undefined)
+              ? getStatus(currentIndex + 1, children[currentIndex + 1].props?.status as StepStatus | undefined)
               : undefined,
         })
       })

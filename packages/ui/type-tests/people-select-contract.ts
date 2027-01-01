@@ -1,12 +1,12 @@
 import type {
   PeopleSelectEmits,
-  PeopleSelectReadScope,
+  PeopleSelectReadSlotProps,
   PeopleSelectSlots,
   PeopleSelectValue,
 } from '@maple-design/ui-vue'
-import type { PeopleSelectReadScope as SubScope } from '@maple-design/ui-vue/people-select'
+import type { PeopleSelectReadSlotProps as SubScope } from '@maple-design/ui-vue/people-select'
 
-export const scope: PeopleSelectReadScope = { value: null, text: 'Empty', person: { value: '', label: 'Empty' } }
+export const scope: PeopleSelectReadSlotProps = { value: null, text: 'Empty', person: { value: '', label: 'Empty' } }
 export const sub: SubScope = scope
 export const slots: PeopleSelectSlots = {
   read: ({ text, person, value }) => text + person.label + String(value),
@@ -22,7 +22,7 @@ export const failed: PeopleSelectEmits['load-error'] = [new Error('offline'), 'o
 export const invalid: PeopleSelectEmits['load-error'] = [null, 'arbitrary']
 
 export const multipleChange: PeopleSelectEmits['change'] = [['alice', 'bob']]
-export const multipleScope: PeopleSelectReadScope = {
+export const multipleScope: PeopleSelectReadSlotProps = {
   value: ['alice'],
   text: 'Alice',
   person: { value: 'alice', label: 'Alice' },

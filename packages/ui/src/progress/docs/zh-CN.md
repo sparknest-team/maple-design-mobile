@@ -106,7 +106,7 @@
 import { Progress, type ProgressProps, type ProgressInstance } from '@maple-design/ui-vue'
 ```
 
-导出 `ProgressProps`、`ProgressInstance`、`ProgressSize`、`ProgressMode`、`ProgressStatus`、`ProgressColor` 和运行时 `progressProps`。
+导出 `ProgressProps`、`ProgressInstance`、`ProgressSize`、`ProgressStatus`、`ProgressColor` 和运行时 `progressProps`。
 
 ## CSS Variables
 

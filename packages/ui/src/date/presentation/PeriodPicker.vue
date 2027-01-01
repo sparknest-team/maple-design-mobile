@@ -42,8 +42,8 @@
 import MpButton from '../../button/base'
 import { computed, watch } from 'vue'
 import { useRangeFieldIndex } from '../../_components/picker-field/range-field-context'
-import { injectLocaleProvider } from '../../locale-provider/provide'
-import { dateText } from '../../locale/date-text'
+import { dateDefaults } from '../../locale/date-text'
+import { useI18n } from '../../locale/runtime'
 import { createNamespace } from '../../utils/components'
 import { isDateDisabled } from '../date-rules'
 import { formatDateValue, outputDateValue, parseDateValue, type DateValue } from '../date-value'
@@ -55,8 +55,7 @@ const emit = defineEmits<{
   navigate: [DateValue | DateValue[]]
 }>()
 const { n } = createNamespace('date-period-picker')
-const { t } = injectLocaleProvider()
-const translate = t ?? dateText
+const { message: translate } = useI18n(dateDefaults)
 const labels = computed(() => [
   (props.period === 'quarter' && translate('quarterRangeStart')) || translate('dateRangeStart'),
   (props.period === 'quarter' && translate('quarterRangeEnd')) || translate('dateRangeEnd'),

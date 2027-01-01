@@ -21,6 +21,7 @@ const avatarPropNames = [
   'error',
   'lazy',
   'hoverable',
+  'resolveUrl',
 ]
 
 const avatarGroupPropNames = [

@@ -4,7 +4,6 @@ import type {
   CardProps,
   MenuProps,
   MenuStrategy,
-  MenuSubmenuTrigger,
   MessageProps,
   PaginationProps,
   PopupContainer,
@@ -66,7 +65,7 @@ const oldElevation: SwitchProps = { handleElevation: '4' }
 void [fractionalProgress, tonalSwitch, oldVariant, oldInterceptor, oldElevation]
 
 const menuStrategy: MenuStrategy = 'fixed'
-const submenuTrigger: MenuSubmenuTrigger = 'click'
+const submenuTrigger: MenuProps['submenuTrigger'] = 'click'
 const positionedMenu: MenuProps = { strategy: menuStrategy, submenuTrigger }
 const defaultMenu: MenuProps = {}
 // @ts-expect-error strategy is not a CSS position free-form string

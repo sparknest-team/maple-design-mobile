@@ -5,7 +5,7 @@ import { popupProps } from './props'
 const Popup = withInstall(PopupSource)
 
 export { popupProps }
-export type { PopupPlacement, PopupProps, PopupCloseReason, PopupBeforeClose } from './props'
+export type { PopupPlacement, PopupProps, PopupCloseReason } from './props'
 
 export type PopupInstance = InstanceType<typeof Popup>
 export const _PopupComponent: typeof Popup = Popup

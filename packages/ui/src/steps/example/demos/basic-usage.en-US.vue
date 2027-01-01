@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-const current = ref(2)
+const current = ref(1)
 const statuses = ['wait', 'process', 'finish', 'error'] as const
 type StepStatus = (typeof statuses)[number]
 const basicStatus = ref<StepStatus>('process')

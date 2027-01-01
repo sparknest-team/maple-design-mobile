@@ -17,26 +17,40 @@ const uploader = useUploader({
   },
   resolveType: () => 'file',
   autoUpload: () => false,
-  customRequest: () => (options) => {
-    const current = generation
-    requests.value++
-    callbacks.value = [...callbacks.value, options]
-    return new Promise((resolve) => {
-      handles.value = [
-        ...handles.value,
-        {
-          resolve: () =>
-            resolve({
-              abort: () => {
+  request:
+    () =>
+    (_file, { signal }) => {
+      const current = generation
+      requests.value++
+      let aborted = false
+      signal.addEventListener(
+        'abort',
+        () => {
+          aborted = true
+        },
+        { once: true },
+      )
+      return new Promise((resolveHandle) => {
+        handles.value = [
+          ...handles.value,
+          {
+            resolve: () => {
+              if (aborted || signal.aborted) {
                 if (current === generation) {
                   aborts.value++
                 }
-              },
-            }),
-        },
-      ]
-    })
-  },
+              }
+              resolveHandle()
+            },
+          },
+        ]
+      }).then(
+        () =>
+          new Promise((resolveDone) => {
+            callbacks.value = [...callbacks.value, { resolve: () => resolveDone({ local: true }) }]
+          }),
+      )
+    },
   onSuccess: () => {
     accepted.value++
   },
@@ -54,7 +68,7 @@ function release() {
 function complete() {
   const pending = callbacks.value
   callbacks.value = []
-  pending.forEach((options) => options.onSuccess({ local: true }))
+  pending.forEach((job) => job.resolve())
 }
 function cleanup() {
   generation++
@@ -75,7 +89,7 @@ onDeactivated(cleanup)
 
 <template>
   <section class="late-upload-demo">
-    <p>请求句柄延迟返回；先取消再返回句柄，旧句柄应立即 abort，迟到成功回调不能恢复取消项。不访问网络。</p>
+    <p>请求阶段延迟推进；先取消再继续推进，AbortSignal 已中止的旧尝试不会恢复取消项。不访问网络。</p>
     <mp-space wrap>
       <mp-button :disabled="files.length > 0" @click="add">加入本地文件</mp-button>
       <mp-button

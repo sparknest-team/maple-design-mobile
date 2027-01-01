@@ -3,7 +3,7 @@ import { renderToString } from '@vue/server-renderer'
 import { mount } from '@vue/test-utils'
 import { describe, expect, test } from 'vitest'
 import Overlay from '../../overlay'
-import { acquireScrollLock, useScrollLock } from '../../utils/scroll-lock'
+import { acquireScrollLock, resolveScrollLockTarget, useScrollLock } from '../../utils/scroll-lock'
 
 const tick = async () => {
   await nextTick()
@@ -418,6 +418,40 @@ describe('shared scroll lock contract', () => {
     } finally {
       first.unmount()
       second.unmount()
+    }
+  })
+
+  test('promotes pass-through popupContainer hosts to root scroll lock while keeping local scroll containers isolated', async () => {
+    const root = document.documentElement
+    const body = document.body
+    const rootStyle = root.style.cssText
+    const bodyStyle = body.style.cssText
+    const appHost = document.createElement('div')
+    const localScroller = document.createElement('div')
+    localScroller.style.overflowY = 'auto'
+    body.append(appHost, localScroller)
+    root.style.cssText = 'overflow-x: hidden; overflow-y: auto;'
+    body.style.cssText = ''
+    expect(resolveScrollLockTarget(appHost)).toBe(body)
+    expect(resolveScrollLockTarget(localScroller)).toBe(localScroller)
+
+    const wrapper = mount(Overlay, {
+      props: { open: true, lockScroll: true, popupContainer: appHost },
+      global: { stubs: { transition: false } },
+    })
+    try {
+      await tick()
+      expect(appHost.querySelector('.mp-overlay')).not.toBeNull()
+      expect(appHost.style.overflow).toBe('')
+      expect(root.style.overflow).toBe('hidden')
+    } finally {
+      wrapper.unmount()
+      appHost.remove()
+      localScroller.remove()
+      expect(root.style.overflowX).toBe('hidden')
+      expect(root.style.overflowY).toBe('auto')
+      root.style.cssText = rootStyle
+      body.style.cssText = bodyStyle
     }
   })
 })

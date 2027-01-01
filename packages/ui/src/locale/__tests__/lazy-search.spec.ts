@@ -2,7 +2,7 @@ import { defineComponent, h, nextTick } from 'vue'
 import { mount } from '@vue/test-utils'
 import { expect, test } from 'vitest'
 
-test('Search retains global language behavior when locale loads later', async () => {
+test('Search retains global and scoped language behavior when locale loads later', async () => {
   const Search = (await import('../../search/index')).default
   const { useSearchLocale } = await import('../../search/use-search-locale')
   const state = await import('../state')
@@ -21,6 +21,25 @@ test('Search retains global language behavior when locale loads later', async ()
   const labels = () => JSON.parse(wrapper.get('output').text())
   try {
     expect(labels()).toEqual({ search: '搜索', cancel: '取消', history: '搜索历史' })
+    const Provider = (await import('../../locale-provider/LocaleProvider.vue')).default
+    const preReadyScoped = mount({
+      render: () =>
+        h(
+          Provider,
+          { locale: 'local', messages: { local: { 'search.search': 'Find', 'search.cancel': 'Dismiss' } } },
+          { default: () => h(Inspector) },
+        ),
+    })
+    try {
+      expect(state.defaultLocaleReady.value).toBe(false)
+      expect(JSON.parse(preReadyScoped.get('output').text())).toEqual({
+        search: 'Find',
+        cancel: 'Dismiss',
+        history: '搜索历史',
+      })
+    } finally {
+      preReadyScoped.unmount()
+    }
     const locale = await import('../index')
     locale.add('en-US', locale.enUS)
     locale.use('en-US')

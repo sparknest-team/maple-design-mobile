@@ -419,7 +419,7 @@ const timeLabel = (value) => new Date(value).toLocaleString('en-US')
           ><template #title-action
             ><mp-tag>{{ project.archived ? 'Archived' : project.status }}</mp-tag></template
           ><mp-progress :percent="project.progress" /><mp-steps
-            :model-value="project.status === 'Completed' ? 3 : project.status === 'In progress' ? 2 : 1"
+            :model-value="project.status === 'Completed' ? 2 : project.status === 'In progress' ? 1 : 0"
             ><mp-step>Create project</mp-step><mp-step>Delivery</mp-step><mp-step>Delivered</mp-step></mp-steps
           ></mp-card
         ><mp-tabs default-value="info"

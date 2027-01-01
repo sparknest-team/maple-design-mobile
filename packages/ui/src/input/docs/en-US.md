@@ -244,7 +244,7 @@ InputPassword forwards all Input props, events and slots. `open` controls only t
 | `read-pretty` | Reading presentation; inherits FormItem/Form | `boolean` | `undefined` |
 | `open` | Controlled editor visibility in deferred modes | `boolean` | `undefined` |
 | `default-open` | Uncontrolled initial editor visibility; creation-only | `boolean` | `false` |
-| `before-commit` | Deferred save approval: (payload, done, context) | `BeforeFieldCommit` | `undefined` |
+| `before-commit` | Deferred save approval: (payload, done, context) | `FormBeforeFieldCommit` | `undefined` |
 | `popup-container` | Deferred editor portal target; false renders in place | `PopupContainer` | `undefined` |
 | `loading` | Manual loading presentation; remains editable | `boolean` | `false` |
 | `loading-mode` | Loading indicator style. Use default for the spinner or line for a progress line beneath the field. Loading does not implicitly disable editing or change readonly. Set those states separately. | `default / line` | `default` |

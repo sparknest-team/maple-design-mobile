@@ -96,15 +96,15 @@ Countdown 的 RAF 刷新业务剩余时间，不是视觉插值；CSS duration�
 | 事件名 | 说明 | 回调参数 |
 | ----- | -------------- | -------- |
 | `end` | 倒计时结束时触发| `-` |
-| `change` | 倒计时变化时触发| `timeData: TimeData` |
+| `change` | 倒计时变化时触发| `timeData: CountdownTimeData` |
 
 ### Countdown Slots
 
 | 名称 | 说明 | 参数 |
 | ----- | -------------- | -------- |
-| `default` | 自定义内容 | `timeData: TimeData` |
+| `default` | 自定义内容 | `timeData: CountdownTimeData` |
 
-### TimeData 格式
+### CountdownTimeData 格式
 
 | 名称 | 说明 | 类型 |
 | ---- | ------- | -------- |

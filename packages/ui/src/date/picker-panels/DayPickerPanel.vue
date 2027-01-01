@@ -57,8 +57,8 @@ import dayjs from 'dayjs'
 import { navigateTemporalGrid } from '../../_utils/temporal-keyboard'
 import type { ButtonVariant, SemanticStatus } from '../../button'
 import MpButton from '../../button/base'
-import { injectLocaleProvider } from '../../locale-provider/provide'
-import { dateText as t } from '../../locale/date-text'
+import { dateDefaults } from '../../locale/date-text'
+import { useI18n } from '../../locale/runtime'
 import { createNamespace } from '../../utils/components'
 import { calendarMonthDays } from '../../utils/picker-data'
 import {
@@ -130,7 +130,7 @@ export default defineComponent({
     const panelKey: Ref<number> = ref(0)
     const headerEl: Ref<RendererNode | null> = ref(null)
 
-    const { t: pt } = injectLocaleProvider()
+    const { message } = useI18n(dateDefaults)
 
     const isCurrent: ComputedRef<boolean> = computed(
       () => props.preview.previewYear === currentYear && props.preview.previewMonth === currentMonth,
@@ -152,7 +152,7 @@ export default defineComponent({
       return [...WEEK_HEADER.slice(index), ...WEEK_HEADER.slice(0, index)]
     })
 
-    const getDayAbbr = (key: Week): string => (pt || t)('datePickerWeekDict')?.[key].abbr ?? ''
+    const getDayAbbr = (key: Week): string => message('datePickerWeekDict')?.[key]?.abbr ?? ''
 
     const filterDay = (day: number): number | string => (day > 0 ? day : '')
 

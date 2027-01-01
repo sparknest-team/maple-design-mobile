@@ -4,7 +4,7 @@ export default defineConfig({
   name: 'Maple',
   namespace: 'mp',
   host: 'localhost',
-  port: 8080,
+  port: 9992,
   title: 'Maple Design Mobile',
   logo: 'maple_icon.png',
   defaultLanguage: 'zh-CN',

@@ -6,7 +6,10 @@ exports[`upload disabled 1`] = `
     <!--v-if-->
     <!--v-if-->
     <div class="mp-upload__list"></div>
-    <div class="mp-upload__trigger" role="button" tabindex="0" aria-disabled="false"><span aria-hidden="true">＋</span><span>上传</span></div>
+    <div class="mp-upload__trigger" role="button" tabindex="0" aria-disabled="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="mp-svg-icon mp-upload__trigger-icon" style="width: 1em; height: 1em; flex-shrink: 0;" fill="currentColor" aria-hidden="true" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter" role="img">
+        <!--v-if-->
+        <path d="M9 10v6h6v-6h4l-7-7-7 7zm3-4.2L14.2 8H13v6h-2V8H9.8zM19 18H5v2h14z"></path>
+      </svg><span class="mp-upload__trigger-text">上传</span></div>
     <!--v-if-->
   </div><!-- Keep an inline Teleport inside a fragment for Vue 3.2 hydration. -->
   <!--v-if-->
@@ -42,7 +45,10 @@ exports[`upload disabled 2`] = `
         </div>
       </div>
     </div>
-    <div class="mp-upload__trigger" role="button" aria-disabled="true"><span aria-hidden="true">＋</span><span>上传</span></div>
+    <div class="mp-upload__trigger" role="button" aria-disabled="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="mp-svg-icon mp-upload__trigger-icon" style="width: 1em; height: 1em; flex-shrink: 0;" fill="currentColor" aria-hidden="true" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter" role="img">
+        <!--v-if-->
+        <path d="M9 10v6h6v-6h4l-7-7-7 7zm3-4.2L14.2 8H13v6h-2V8H9.8zM19 18H5v2h14z"></path>
+      </svg><span class="mp-upload__trigger-text">上传</span></div>
     <!--v-if-->
   </div><!-- Keep an inline Teleport inside a fragment for Vue 3.2 hydration. -->
   <!--v-if-->
@@ -57,7 +63,10 @@ exports[`upload hideList 1`] = `
     <!--v-if-->
     <!--v-if-->
     <!--v-if-->
-    <div class="mp-upload__trigger" role="button" tabindex="0" aria-disabled="false"><span aria-hidden="true">＋</span><span>上传</span></div>
+    <div class="mp-upload__trigger" role="button" tabindex="0" aria-disabled="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="mp-svg-icon mp-upload__trigger-icon" style="width: 1em; height: 1em; flex-shrink: 0;" fill="currentColor" aria-hidden="true" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter" role="img">
+        <!--v-if-->
+        <path d="M9 10v6h6v-6h4l-7-7-7 7zm3-4.2L14.2 8H13v6h-2V8H9.8zM19 18H5v2h14z"></path>
+      </svg><span class="mp-upload__trigger-text">上传</span></div>
     <!--v-if-->
   </div><!-- Keep an inline Teleport inside a fragment for Vue 3.2 hydration. -->
   <!--v-if-->
@@ -72,7 +81,10 @@ exports[`upload length over maxFiles in multiple mode 1`] = `
     <!--v-if-->
     <!--v-if-->
     <div class="mp-upload__list"></div>
-    <div class="mp-upload__trigger" role="button" tabindex="0" aria-disabled="false"><span aria-hidden="true">＋</span><span>上传</span></div>
+    <div class="mp-upload__trigger" role="button" tabindex="0" aria-disabled="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="mp-svg-icon mp-upload__trigger-icon" style="width: 1em; height: 1em; flex-shrink: 0;" fill="currentColor" aria-hidden="true" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter" role="img">
+        <!--v-if-->
+        <path d="M9 10v6h6v-6h4l-7-7-7 7zm3-4.2L14.2 8H13v6h-2V8H9.8zM19 18H5v2h14z"></path>
+      </svg><span class="mp-upload__trigger-text">上传</span></div>
     <!--v-if-->
   </div><!-- Keep an inline Teleport inside a fragment for Vue 3.2 hydration. -->
   <!--v-if-->
@@ -107,7 +119,10 @@ exports[`upload progress 1`] = `
         </div>
       </div>
     </div>
-    <div class="mp-upload__trigger" role="button" tabindex="0" aria-disabled="false"><span aria-hidden="true">＋</span><span>上传</span></div>
+    <div class="mp-upload__trigger" role="button" tabindex="0" aria-disabled="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="mp-svg-icon mp-upload__trigger-icon" style="width: 1em; height: 1em; flex-shrink: 0;" fill="currentColor" aria-hidden="true" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter" role="img">
+        <!--v-if-->
+        <path d="M9 10v6h6v-6h4l-7-7-7 7zm3-4.2L14.2 8H13v6h-2V8H9.8zM19 18H5v2h14z"></path>
+      </svg><span class="mp-upload__trigger-text">上传</span></div>
     <!--v-if-->
   </div><!-- Keep an inline Teleport inside a fragment for Vue 3.2 hydration. -->
   <!--v-if-->
@@ -140,7 +155,10 @@ exports[`upload remove button slot 1`] = `
         </div>
       </div>
     </div>
-    <div class="mp-upload__trigger" role="button" tabindex="0" aria-disabled="false"><span aria-hidden="true">＋</span><span>上传</span></div>
+    <div class="mp-upload__trigger" role="button" tabindex="0" aria-disabled="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="mp-svg-icon mp-upload__trigger-icon" style="width: 1em; height: 1em; flex-shrink: 0;" fill="currentColor" aria-hidden="true" stroke-width="4" stroke-linecap="butt" stroke-linejoin="miter" role="img">
+        <!--v-if-->
+        <path d="M9 10v6h6v-6h4l-7-7-7 7zm3-4.2L14.2 8H13v6h-2V8H9.8zM19 18H5v2h14z"></path>
+      </svg><span class="mp-upload__trigger-text">上传</span></div>
     <!--v-if-->
   </div><!-- Keep an inline Teleport inside a fragment for Vue 3.2 hydration. -->
   <!--v-if-->

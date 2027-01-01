@@ -1,16 +1,16 @@
 import { computed } from 'vue'
-import { injectLocaleProvider } from '../locale-provider/provide'
-import { defaultLocaleReady, t } from '../locale/state'
-import { defaultPeopleSelectCall, defaultPeopleSelectChat } from '../locale/zh-CN'
+import { defaultPeopleSelectCall, defaultPeopleSelectChat } from '../locale/defaults/people-select'
+import { useI18n } from '../locale/runtime'
+
+const peopleSelectDefaults: Record<string, string> = {
+  'peopleSelect.call': defaultPeopleSelectCall,
+  'peopleSelect.chat': defaultPeopleSelectChat,
+}
 
 export function usePeopleTexts() {
-  const { t: translate } = injectLocaleProvider()
-  const globalText = (key: string, fallback: string) => {
-    const value = t(key)
-    return defaultLocaleReady.value ? value : (value ?? fallback)
-  }
+  const { message } = useI18n(peopleSelectDefaults)
   return {
-    call: computed(() => translate?.('peopleSelect.call') ?? globalText('peopleSelect.call', defaultPeopleSelectCall)),
-    chat: computed(() => translate?.('peopleSelect.chat') ?? globalText('peopleSelect.chat', defaultPeopleSelectChat)),
+    call: computed(() => message<string>('peopleSelect.call')),
+    chat: computed(() => message<string>('peopleSelect.chat')),
   }
 }

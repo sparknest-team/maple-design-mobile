@@ -1,9 +1,10 @@
-import { defaultLocaleReady, t } from './state'
 import {
   defaultFieldPickerConfirmButtonText,
   defaultFieldPickerTitle,
   defaultFieldTimeRangeEnd,
   defaultFieldTimeRangeStart,
+} from './defaults/field'
+import {
   defaultTemporalHour,
   defaultTemporalMinute,
   defaultTemporalNextDay,
@@ -11,9 +12,10 @@ import {
   defaultTemporalOrderError,
   defaultTemporalPickerCancel,
   defaultTemporalSecond,
-} from './zh-CN'
+} from './defaults/temporal'
+import { defaultLocaleReady, t } from './state'
 
-const defaults: Record<string, string> = {
+export const temporalDefaults: Record<string, string> = {
   pickerTitle: defaultFieldPickerTitle,
   pickerConfirmButtonText: defaultFieldPickerConfirmButtonText,
   timeRangeStart: defaultFieldTimeRangeStart,
@@ -26,9 +28,10 @@ const defaults: Record<string, string> = {
   datePickerColumnSecond: defaultTemporalSecond,
   timeRangeNextDay: defaultTemporalNextDay,
 }
+
 export function temporalText(key: string): ReturnType<typeof t> {
   const value = t(key)
   return defaultLocaleReady.value
     ? value
-    : (value ?? (Object.prototype.hasOwnProperty.call(defaults, key) ? defaults[key] : undefined))
+    : (value ?? (Object.prototype.hasOwnProperty.call(temporalDefaults, key) ? temporalDefaults[key] : undefined))
 }

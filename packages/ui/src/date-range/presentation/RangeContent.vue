@@ -264,8 +264,8 @@ import CalendarGrid from '../../date/presentation/CalendarGrid.vue'
 import CalendarViewport from '../../date/presentation/CalendarViewport.vue'
 import type { DisabledTime } from '../../date/time-constraints'
 import { dateWheelOptions } from '../../date/wheel-options'
-import { injectLocaleProvider } from '../../locale-provider/provide'
-import { dateText as t } from '../../locale/date-text'
+import { dateDefaults } from '../../locale/date-text'
+import { useI18n } from '../../locale/runtime'
 import MpPicker from '../../picker/base'
 import { createNamespace, formatElevation } from '../../utils/components'
 import { props } from '../presentation-props'
@@ -291,8 +291,7 @@ export default defineComponent({
   },
   emits: ['change', 'update:modelValue', 'update:pickerValue'],
   setup(props, { emit }) {
-    const { t: pt } = injectLocaleProvider()
-    const translate = (key: string) => pt?.(key) ?? t(key)
+    const { message: translate } = useI18n(dateDefaults)
     const disabledParts = useRangeDisabledParts()
     const activeIndex = useRangeFieldIndex()
     const endpointActivation = useRangeEndpointActivation()

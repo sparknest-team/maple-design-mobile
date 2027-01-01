@@ -22,6 +22,29 @@ describe('field decorator', () => {
     expect(styles).toMatch(/&:has\(input:autofill\) &__placeholder\s*\{\s*top: 0;/)
     expect(styles).toMatch(/&:has\(input:autofill\) &__legend\s*\{\s*max-width:/)
   })
+
+  test('suppresses focus class, floating hint, and hover/focus border rules when disabled or readonly', async () => {
+    const styles = readFileSync('src/field-decorator/style/field-decorator.less', 'utf8')
+    expect(styles).toContain('&--variant-outline:where(:hover):not(&--disabled):not(&--readonly) &__border-state')
+    expect(styles).toContain('&&--variant-outline&--focus:not(&--disabled):not(&--readonly) > &__border-state')
+    expect(styles).toContain('&&--variant-outline:focus-within:not(&--disabled):not(&--readonly) > &__border-state')
+    expect(styles).toContain('&&--variant-filled&--focus:not(&--disabled):not(&--readonly)')
+    expect(styles).toContain('&&--variant-standard:focus-within:not(&--disabled):not(&--readonly) > &__border-state')
+    expect(styles).toContain('&&--focus:not(&--disabled):not(&--readonly) &__placeholder')
+
+    const wrapper = mount(FieldDecorator, {
+      props: { hint: true, placeholder: 'Name', focused: true, readonly: true },
+    })
+    expect(wrapper.classes()).not.toContain(n('--focus'))
+    expect(wrapper.classes()).not.toContain(n('--floating'))
+    await wrapper.setProps({ readonly: false, disabled: true })
+    expect(wrapper.classes()).not.toContain(n('--focus'))
+    expect(wrapper.classes()).not.toContain(n('--floating'))
+    await wrapper.setProps({ disabled: false })
+    expect(wrapper.classes()).toContain(n('--focus'))
+    expect(wrapper.classes()).toContain(n('--floating'))
+    wrapper.unmount()
+  })
   test('recognizes zero as content and empty arrays as empty', async () => {
     const wrapper = mount(FieldDecorator, {
       props: { value: [], hint: true, placeholder: 'Resource', clearable: true },

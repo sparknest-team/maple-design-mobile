@@ -84,9 +84,11 @@
     z-index: 1;
   }
 
-  > *:hover:not(.mp-input-group-label):not(.mp-field-decorator--disabled):not(.mp-button--disabled):not(
-      .mp-color-picker-disabled
-    ):not(:has(.mp-field-decorator--disabled, .mp-button--disabled)) {
+  > *:hover:not(.mp-input-group-label):not(.mp-field-decorator--disabled):not(.mp-field-decorator--readonly):not(
+      .mp-button--disabled
+    ):not(.mp-color-picker-disabled):not(
+      :has(.mp-field-decorator--disabled, .mp-field-decorator--readonly, .mp-button--disabled)
+    ) {
     position: relative;
     z-index: 2;
   }
@@ -97,6 +99,8 @@
       :focus-within,
       :focus-visible,
       :has(.mp-field-decorator--focus, .mp-field-decorator:focus-within, :focus-visible)
+    ):not(.mp-field-decorator--disabled):not(.mp-field-decorator--readonly):not(
+      :has(.mp-field-decorator--disabled, .mp-field-decorator--readonly)
     ) {
     position: relative;
     z-index: 3;

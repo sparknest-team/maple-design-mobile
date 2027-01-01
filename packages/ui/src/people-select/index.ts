@@ -20,14 +20,12 @@ export default PeopleSelect
 
 export type {
   PeopleSelectValue,
-  PeopleSelectReadScope,
+  PeopleSelectReadSlotProps,
   PeopleSelectSlots,
   PeopleSelectEmits,
   PeopleSelectExpose,
   PeopleSelectOption,
-  PeopleSelectOptionsLoader,
   PeopleSelectAction,
   PeopleSelectFallbackOption,
-  PeopleSelectRenderActions,
-  PeopleSelectActionScope,
+  PeopleSelectActionSlotProps,
 } from './types'

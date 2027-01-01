@@ -1,7 +1,7 @@
 import { inject, provide } from 'vue'
 
 export interface LocaleProvider {
-  t: (id: string) => string | undefined
+  t: <T = string>(id: string) => T | undefined
 }
 
 export const LOCALE_PROVIDER_KEY = Symbol('LOCALE_PROVIDER_KEY')

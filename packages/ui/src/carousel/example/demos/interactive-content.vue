@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 
-const current = ref(1)
+const current = ref(0)
 const changes = ref(0)
 </script>
 

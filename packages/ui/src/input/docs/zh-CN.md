@@ -242,7 +242,7 @@ InputPassword 透传 Input 的全部属性、事件和插槽。`open` 仅控制�
 | `read-pretty` | 纯阅读展示；继承 FormItem/Form | `boolean` | `undefined` |
 | `open` | 延迟编辑层的受控打开状态 | `boolean` | `undefined` |
 | `default-open` | 非受控编辑层初始打开状态；仅创建时读取 | `boolean` | `false` |
-| `before-commit` | 延迟保存审批：(payload, done, context) | `BeforeFieldCommit` | `undefined` |
+| `before-commit` | 延迟保存审批：(payload, done, context) | `FormBeforeFieldCommit` | `undefined` |
 | `popup-container` | 延迟编辑层挂载目标；false 原地渲染 | `PopupContainer` | `undefined` |
 | `loading` | 手动加载展示；保持可编辑 | `boolean` | `false` |
 | `loading-mode` | 加载指示器样式。default 显示指示器，line 在底部显示进度线。 需要禁止编辑时单独设置。 | `default / line` | `default` |

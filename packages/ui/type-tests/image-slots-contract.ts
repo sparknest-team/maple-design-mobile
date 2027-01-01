@@ -28,8 +28,18 @@ const previewSlots: ImagePreviewSlots = {
 }
 const groupSlots: ImagePreviewGroupSlots = {
   indicator: (scope) => {
-    scope.imageNumber.toFixed()
+    scope.index.toFixed()
     scope.length.toFixed()
+    return []
+  },
+  extra: (scope) => {
+    scope.url?.toUpperCase()
+    scope.index.toFixed()
+    return []
+  },
+  actions: (scope) => {
+    scope.url?.toUpperCase()
+    scope.index.toFixed()
     return []
   },
 }
@@ -41,9 +51,13 @@ actualAction.$slots.default?.()
 const actualPreview = {} as InstanceType<typeof ImagePreview>
 const actualGroup = {} as InstanceType<typeof ImagePreviewGroup>
 actualPreview.$slots.image?.(previewScope)
-actualGroup.$slots.indicator?.({ imageNumber: 1, length: 2 })
-// @ts-expect-error Image numbers are numeric.
-actualGroup.$slots.indicator?.({ imageNumber: 'bad', length: 2 })
+actualGroup.$slots.indicator?.({ index: 0, length: 2 })
+actualGroup.$slots.extra?.({ url: 'a', index: 0 })
+actualGroup.$slots.actions?.({ url: 'a', index: 0 })
+// @ts-expect-error Image indices are numeric.
+actualGroup.$slots.indicator?.({ index: 'bad', length: 2 })
+// @ts-expect-error ImagePreviewGroup extra slot requires 0-based index.
+actualGroup.$slots.extra?.({ url: 'a' })
 const instance = {} as ImagePreviewInstance
 const fullscreen: Promise<void> | undefined = instance.toggleFullscreen()
 const entrySlots: EntryImageSlots = imageSlots

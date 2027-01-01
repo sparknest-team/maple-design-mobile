@@ -45,13 +45,13 @@ for (const [direction, orientation] of [
     })
     const wrapper = mount(Carousel, {
       attachTo: host,
-      props: { defaultValue: 2, loop: true, orientation, height: 200 },
+      props: { defaultValue: 1, loop: true, orientation, height: 200 },
       slots: { default: () => ['one', 'two', 'three'].map((label) => h(CarouselItem, {}, () => label)) },
     })
     try {
       await nextTick()
       await nextTick()
-      ;(wrapper.vm as unknown as CarouselExpose).to(3)
+      ;(wrapper.vm as unknown as CarouselExpose).to(2)
       await nextTick()
       const track = wrapper.get('.mp-carousel__track').element as HTMLElement
       expect(matrixReads).toBeGreaterThan(0)
@@ -59,7 +59,7 @@ for (const [direction, orientation] of [
       expect(track.style.transform).toBe(
         `translate${orientation === 'vertical' ? 'Y' : 'X'}(${direction === 'rtl' && orientation === 'horizontal' ? 400 : -400}px)`,
       )
-      expect(wrapper.emitted('change')?.at(-1)).toEqual([3, 2, true])
+      expect(wrapper.emitted('change')?.at(-1)).toEqual([2, 1, true])
     } finally {
       wrapper.unmount()
       host.remove()

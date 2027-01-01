@@ -10,7 +10,7 @@ const task = () => {
   })
   return { promise, resolve }
 }
-test.each(['beforeAdd', 'beforeRead', 'beforeUpload', 'beforeRemove'])(
+test.each(['beforeChoose', 'beforeAdd', 'beforeRead', 'beforeUpload', 'beforeRemove'])(
   '%s has visible pending and restores after rejection',
   async (key) => {
     const gate = task()
@@ -19,15 +19,18 @@ test.each(['beforeAdd', 'beforeRead', 'beforeUpload', 'beforeRemove'])(
     const initial: UploadFileItem = { uid: 'file-a', name: 'a.txt', file, status: 'ready', percent: 0 }
     const w = mount(Upload, {
       props: {
+        editMode: 'direct',
         [key]: hook,
         autoUpload: false,
-        customRequest: () => undefined,
+        request: async () => undefined,
         ...(key === 'beforeUpload' || key === 'beforeRemove' ? { defaultValue: [initial] } : {}),
       },
     })
     try {
       let work
-      if (key === 'beforeRemove') {
+      if (key === 'beforeChoose') {
+        await w.get('.mp-upload__trigger').trigger('click')
+      } else if (key === 'beforeRemove') {
         work = w.vm.remove(initial)
       } else if (key === 'beforeUpload') {
         work = w.vm.submit()
@@ -39,10 +42,12 @@ test.each(['beforeAdd', 'beforeRead', 'beforeUpload', 'beforeRemove'])(
       await flushPromises()
       expect(hook).toHaveBeenCalledTimes(1)
       expect(w.find('.mp-pending-feedback').exists()).toBe(true)
+      expect(w.get('.mp-upload').attributes('aria-busy')).toBe('true')
       gate.resolve(key === 'beforeAdd' ? [] : false)
       await work
       await flushPromises()
       expect(w.find('.mp-pending-feedback').exists()).toBe(false)
+      expect(w.get('.mp-upload').attributes('aria-busy')).toBeUndefined()
       expect(w.emitted('success')).toBeUndefined()
     } finally {
       w.unmount()

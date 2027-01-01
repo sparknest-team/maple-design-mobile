@@ -14,7 +14,7 @@ describe('Steps', () => {
     const wrapper = mount({
       setup() {
         return () =>
-          h(Steps, { modelValue: 2 }, () => [
+          h(Steps, { modelValue: 1 }, () => [
             h(Step, null, () => 'A'),
             h(Step, null, () => 'B'),
             h(Step, null, () => 'C'),
@@ -26,12 +26,14 @@ describe('Steps', () => {
     expect(items[0].classes()).toContain('mp-steps-item-finish')
     expect(items[1].classes()).toContain('mp-steps-item-process')
     expect(items[1].classes()).toContain('mp-steps-item-active')
+    expect(items[1].find('.mp-steps-icon').text()).toBe('2')
     expect(items[2].classes()).toContain('mp-steps-item-wait')
+    expect(items[2].find('.mp-steps-icon').text()).toBe('3')
   })
 
   test('changeable triggers onChange', async () => {
     const onChange = vi.fn()
-    const current = ref(1)
+    const current = ref(0)
     const wrapper = mount({
       setup() {
         return () =>
@@ -52,8 +54,8 @@ describe('Steps', () => {
     await nextTick()
     await wrapper.findAll('.mp-steps-item')[1].trigger('click')
     expect(onChange).toHaveBeenCalled()
-    expect(onChange.mock.calls[0][0]).toBe(2)
-    expect(onChange.mock.calls[0][1]).toBe(1)
+    expect(onChange.mock.calls[0][0]).toBe(1)
+    expect(onChange.mock.calls[0][1]).toBe(0)
   })
 
   test('uses the shared size and content placement API', async () => {
@@ -69,7 +71,7 @@ describe('Steps', () => {
 
   test('supports shared status icon slots', () => {
     const wrapper = mount(Steps, {
-      props: { modelValue: 2 },
+      props: { modelValue: 1 },
       slots: {
         default: () => [h(Step, null, () => 'A'), h(Step, null, () => 'B')],
         'finish-icon': () => h('span', { class: 'finish-icon' }),
@@ -82,7 +84,7 @@ describe('Steps', () => {
   test('does not select a disabled step', async () => {
     const onChange = vi.fn()
     const wrapper = mount(Steps, {
-      props: { modelValue: 1, changeable: true, onChange },
+      props: { modelValue: 0, changeable: true, onChange },
       slots: {
         default: () => [h(Step, null, () => 'A'), h(Step, { disabled: true }, () => 'B')],
       },
@@ -96,7 +98,7 @@ describe('Steps', () => {
     const wrapper = mount({
       setup() {
         return () =>
-          h(Steps, { modelValue: 2, status: 'error' }, () => [h(Step, null, () => 'A'), h(Step, null, () => 'B')])
+          h(Steps, { modelValue: 1, status: 'error' }, () => [h(Step, null, () => 'A'), h(Step, null, () => 'B')])
       },
     })
     await nextTick()

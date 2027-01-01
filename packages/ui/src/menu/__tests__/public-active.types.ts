@@ -1,7 +1,7 @@
-import type { MenuOptionLabel, MenuOptionProps, MenuOptionSlots, MenuRenderContext, MenuSlots } from '..'
+import type { MenuOptionLabel, MenuOptionProps, MenuOptionSlots, MenuSlots } from '..'
 import Menu from '..'
 
-export function checkMenuActive(context: MenuRenderContext) {
+export function checkMenuActive(context: Parameters<NonNullable<MenuSlots['option-label']>>[0]) {
   const active: boolean = context.active
   // @ts-expect-error selected is no longer a render-context field
   void context.selected

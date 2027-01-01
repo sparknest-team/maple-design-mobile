@@ -358,7 +358,7 @@ import {
 
 Public types: `CheckboxOption`, `ChoiceFieldNames`, `CheckboxSlots` and `CheckboxGroupSlots`, consistently exported from root and subentries.
 
-Public method type：`CheckboxGroupMethods`；`CheckboxGroupInstance` includes these methods.
+Public method types: `CheckboxExpose`, `CheckboxGroupExpose`; `CheckboxGroupInstance` includes these methods.
 
 ## CSS Variables
 

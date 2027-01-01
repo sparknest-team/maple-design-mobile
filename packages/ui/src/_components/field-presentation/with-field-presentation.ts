@@ -70,6 +70,7 @@ export interface FieldPresentationAdapter {
       referenceRef: any
       clear: () => Promise<void>
       size: any
+      state?: any
     },
   ) => VNodeChild
   defaultPresentation?: FieldPresentationMode
@@ -250,14 +251,16 @@ export function withFieldPresentation<T extends Component>(Base: T, adapter: Fie
       const inner = shallowRef<ComponentPublicInstance & Record<string, any>>()
       const host = ref<InstanceType<typeof FieldPresentation>>()
       const localValue = shallowRef(props.defaultValue ?? props.modelValue)
-      const value = computed(() => {
-        const controlledValue = props.modelValue
-        const raw = instance.vnode.props ?? {}
-        return Object.prototype.hasOwnProperty.call(raw, 'modelValue') ||
-          Object.prototype.hasOwnProperty.call(raw, 'model-value')
-          ? controlledValue
-          : localValue.value
-      })
+      watch(
+        () => props.modelValue,
+        (next, prev) => {
+          if (prev !== undefined && next === undefined) {
+            localValue.value = undefined
+          }
+        },
+        { flush: 'sync' },
+      )
+      const value = computed(() => (props.modelValue !== undefined ? props.modelValue : localValue.value))
       const localOpen = ref(props.defaultOpen ?? false)
       const blocked = computed(() => form.mergedDisabled.value || form.mergedReadonly.value || state.readPretty.value)
       const sourceKey = ['options', 'data'].find((key) => {
@@ -698,9 +701,11 @@ export function withFieldPresentation<T extends Component>(Base: T, adapter: Fie
           for (const key of ['ref', 'ref_for', 'ref_key', 'key', ...ownedListenerKeys]) {
             delete original[key]
           }
-          const controlled =
-            Object.prototype.hasOwnProperty.call(original, 'modelValue') ||
-            Object.prototype.hasOwnProperty.call(original, 'model-value')
+          const controlled = props.modelValue !== undefined
+          if (!controlled) {
+            delete original.modelValue
+            delete original['model-value']
+          }
           const rendered = h(
             control,
             {
@@ -793,6 +798,7 @@ export function withFieldPresentation<T extends Component>(Base: T, adapter: Fie
                         referenceRef: inner,
                         clear: clearReference,
                         size: form.mergedSize.value,
+                        state: adapterState,
                       })
                   : undefined,
                 read: slots.read ? () => slots.read?.({ value: value.value, text }) : undefined,

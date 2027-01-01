@@ -1,5 +1,11 @@
 import { createApp, h, nextTick, reactive, ref, type App } from 'vue'
-import type { ImagePreviewHandle, ImagePreviewOptions, UserImagePreviewOptions } from './api'
+import type {
+  ImageDownloadContext,
+  ImagePreviewExpose,
+  ImagePreviewOptions,
+  ImagePreviewResolveUrlContext,
+  ImagePreviewUserOptions,
+} from './api'
 import ImagePreview from './ImagePreview.vue'
 import ImagePreviewGroup from './ImagePreviewGroup.vue'
 import { normalizePreviewOptions } from './utils/normalizePreviewOptions'
@@ -7,7 +13,7 @@ import { normalizePreviewOptions } from './utils/normalizePreviewOptions'
 let singletonApp: App | null = null
 let singletonHost: HTMLElement | null = null
 let singletonOptions: ImagePreviewOptions | null = null
-let singletonHandle: ImagePreviewHandle | null = null
+let singletonHandle: ImagePreviewExpose | null = null
 let singletonFinalize: (() => void) | null = null
 let previewGeneration = 0
 let defaultOptions: ImagePreviewOptions = {}
@@ -29,7 +35,7 @@ function unmountCurrent() {
   }
 }
 
-function previewImage(options: UserImagePreviewOptions): ImagePreviewHandle | undefined {
+function previewImage(options: ImagePreviewUserOptions): ImagePreviewExpose | undefined {
   if (typeof window === 'undefined') {
     return
   }
@@ -50,10 +56,11 @@ function previewImage(options: UserImagePreviewOptions): ImagePreviewHandle | un
     normalized.onClosed?.()
   }
   const { images } = normalized
+  const isGroup = images.length > 1
   const reactiveOptions = reactive({ ...normalized, src: images[0], open: true })
   singletonOptions = reactiveOptions as unknown as ImagePreviewOptions
   const componentRef = ref<any>()
-  const component = images.length > 1 ? ImagePreviewGroup : ImagePreview
+  const component = isGroup ? ImagePreviewGroup : ImagePreview
   const host = document.createElement('div')
   document.body.appendChild(host)
   const app = createApp({
@@ -61,6 +68,26 @@ function previewImage(options: UserImagePreviewOptions): ImagePreviewHandle | un
       h(component as any, {
         ...reactiveOptions,
         ref: componentRef,
+        resolveUrl: isGroup
+          ? normalized.resolveUrl
+          : normalized.resolveUrl
+            ? (ctx: ImagePreviewResolveUrlContext) =>
+                normalized.resolveUrl!({
+                  src: ctx.src,
+                  index: 0,
+                  action: ctx.action,
+                })
+            : undefined,
+        beforeDownload: isGroup
+          ? normalized.beforeDownload
+          : normalized.beforeDownload
+            ? (ctx: ImageDownloadContext) => normalized.beforeDownload!({ ...ctx, index: 0 })
+            : undefined,
+        onDownload: isGroup
+          ? normalized.onDownload
+          : normalized.onDownload
+            ? (ctx: ImageDownloadContext) => normalized.onDownload!({ ...ctx, index: 0 })
+            : undefined,
         'onUpdate:open': (open: boolean) => {
           reactiveOptions.open = open
           normalized['onUpdate:open']?.(open)
@@ -85,13 +112,13 @@ function previewImage(options: UserImagePreviewOptions): ImagePreviewHandle | un
   app.mount(host)
 
   const call = (method: string, ...args: unknown[]) => componentRef.value?.[method]?.(...args)
-  const handle: ImagePreviewHandle = {
-    open: (imageNumber) => call('open', imageNumber),
+  const handle: ImagePreviewExpose = {
+    open: (index) => call('open', index),
     close: () => call('close'),
     reset: () => call('reset'),
     prev: () => call('prev'),
     next: () => call('next'),
-    to: (imageNumber) => call('to', imageNumber),
+    to: (index) => call('to', index),
     zoomTo: (scale) => call('zoomTo', scale),
     zoomIn: () => call('zoomIn'),
     zoomOut: () => call('zoomOut'),
@@ -125,6 +152,6 @@ previewImage.resetDefaultOptions = () => {
 
 export { previewImage }
 export { previewImage as imagePreview }
-export type { ImagePreviewOptions, UserImagePreviewOptions }
+export type { ImagePreviewOptions, ImagePreviewUserOptions }
 export default previewImage
 export { previewImage as ImagePreviewFn }

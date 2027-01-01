@@ -13,6 +13,7 @@ export interface WatermarkError {
   error: unknown
 }
 
-export interface WatermarkExposed {
+export interface WatermarkExpose {
   redraw: () => Promise<void>
 }
+export type WatermarkExposed = WatermarkExpose

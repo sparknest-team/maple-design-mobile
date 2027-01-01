@@ -83,15 +83,16 @@ export interface CascaderOptionInfo extends CascaderOptionWithTotal {
   pathValue: any[]
 }
 
-export interface CascaderReadScope {
+export interface CascaderReadSlotProps {
   value: CascaderBaseValue | undefined
   text: string
 }
+export type CascaderReadScope = CascaderReadSlotProps
 export type CascaderEmits = {
   [Event in keyof typeof import('./emits').cascaderEmits]: Parameters<(typeof import('./emits').cascaderEmits)[Event]>
 }
 export interface CascaderSlots {
-  read?(scope: CascaderReadScope): import('vue').VNodeChild
+  read?(scope: CascaderReadSlotProps): import('vue').VNodeChild
   option?(scope: { data: CascaderOptionInfo }): import('vue').VNodeChild
   label?(scope: { data: import('../_components/selection-field/props').SelectionFieldItem }): import('vue').VNodeChild
   selected?(): import('vue').VNodeChild

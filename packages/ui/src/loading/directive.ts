@@ -7,20 +7,25 @@ import {
   type Directive,
   type DirectiveBinding,
 } from 'vue'
+import { acquireScrollLock } from '../utils/scroll-lock'
 import Loading from './Loading.vue'
 import type { LoadingSize, LoadingType } from './props'
 
-const locks = new WeakMap<Document, { count: number; owned: boolean }>()
+const locks = new WeakMap<Document, { count: number; owned: boolean; releaseScrollLock: () => void }>()
 
 function acquireBodyLock(document: Document) {
   let state = locks.get(document)
   if (!state) {
-    state = { count: 0, owned: !document.body.classList.contains('mp-loading-parent--hidden') }
+    const owned = !document.body.classList.contains('mp-loading-parent--hidden')
+    const releaseScrollLock = acquireScrollLock(document.body, { reserveScrollBar: true })
+    if (owned) {
+      document.body.classList.add('mp-loading-parent--hidden')
+    }
+    state = { count: 0, owned, releaseScrollLock }
     locks.set(document, state)
   }
   const lease = state
   lease.count++
-  document.body.classList.add('mp-loading-parent--hidden')
   let released = false
   return () => {
     if (released) {
@@ -31,6 +36,7 @@ function acquireBodyLock(document: Document) {
       if (lease.owned) {
         document.body.classList.remove('mp-loading-parent--hidden')
       }
+      lease.releaseScrollLock()
       locks.delete(document)
     }
   }

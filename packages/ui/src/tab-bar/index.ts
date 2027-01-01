@@ -25,4 +25,4 @@ export type TabBarProps = import('../_utils/public-props').CompatiblePublicProps
 export type TabBarItemProps = import('../_utils/public-props').CompatiblePublicProps<
   typeof import('./item-props').props
 >
-export type { TabBarVariant, TabBarBeforeChange } from './props'
+export type { TabBarVariant } from './props'

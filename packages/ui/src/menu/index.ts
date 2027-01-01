@@ -21,9 +21,7 @@ export type {
   MenuOptionData,
   MenuFieldNames,
   MenuContent,
-  MenuRenderContext,
   MenuOptionLabel,
-  MenuOptionLabelRender,
 } from './types'
 export type { MenuSize } from './props'
 export type { MenuOptionProps } from './option-props'
@@ -36,6 +34,6 @@ export const _MenuOptionComponent: typeof _MenuOption = _MenuOption
 
 export default Menu
 
-export type { MenuStrategy, MenuSubmenuTrigger, MenuReference } from './types'
+export type { MenuStrategy, MenuReference } from './types'
 
 export type { MenuSlots, MenuOptionSlots } from './types'

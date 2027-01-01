@@ -1,6 +1,6 @@
 import { PropType } from 'vue'
 import type { ReadingDirection } from '@maple-design/use-vue'
-import { Message } from '../locale'
+import type { Message } from '../locale/types'
 
 export const props = {
   /** 阅读方向，未指定时继承父作用域或原生 DOM dir */

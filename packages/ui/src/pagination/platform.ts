@@ -1,6 +1,4 @@
 import { computed } from 'vue'
-import { injectLocaleProvider } from '../locale-provider/provide'
-import { defaultLocaleReady, t } from '../locale/state'
 import {
   defaultPaginationItem,
   defaultPaginationJump,
@@ -9,10 +7,12 @@ import {
   defaultPaginationPage,
   defaultPaginationPrevious,
   defaultPaginationTotal,
-} from '../locale/zh-CN'
+} from '../locale/defaults/pagination'
+import { useI18n } from '../locale/runtime'
 
 export { IconChevronLeft as IconPrevious, IconChevronRight as IconNext, IconMore } from '@maple-design/icons-vue'
-const defaults: Record<string, string> = {
+
+const paginationDefaults: Record<string, string> = {
   paginationItem: defaultPaginationItem,
   paginationPage: defaultPaginationPage,
   paginationNavigation: defaultPaginationNavigation,
@@ -23,14 +23,8 @@ const defaults: Record<string, string> = {
 }
 
 export function usePaginationLocale() {
-  const { t: pt } = injectLocaleProvider()
-  const localize = (key: string) => {
-    if (pt) {
-      return pt(key)
-    }
-    const value = t(key)
-    return defaultLocaleReady.value ? value : (value ?? defaults[key])
-  }
+  const { message } = useI18n(paginationDefaults)
+  const localize = (key: string) => message<string>(key)
   const translate = (key: string) => String(localize(key))
   return computed(() => ({
     navigation: String(localize('paginationNavigation') ?? 'Pagination'),

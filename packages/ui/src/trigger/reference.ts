@@ -109,7 +109,8 @@ export function bindTriggerEvents(
 
 const semanticAttribute = /^(?:aria|data)-[a-z0-9_.:-]+$/
 
-export type Reference = string | TriggerElement
+export type TriggerReference = string | TriggerElement
+export type Reference = TriggerReference
 
 /** Keep semantic attributes on the actual reference, including external references. */
 export function useTriggerReferenceAttrs(

@@ -52,20 +52,12 @@ export const peopleSelectProps = {
   name: {
     type: String,
   },
-  defaultText: {
-    type: String,
-    default: '-',
-  },
   multiple: selectProps.multiple,
   modelValue: { type: [String, Array] as PropType<PeopleSelectValue>, default: undefined },
   /** 非受控初始选中人员 ID 或 ID 数组，仅创建时读取。 */
   defaultValue: {
     type: [String, Array] as PropType<string | string[]>,
     default: (props: { multiple?: boolean }) => (props.multiple ? [] : ''),
-  },
-  isLabel: {
-    type: Boolean,
-    default: false,
   },
   clearable: {
     type: Boolean,

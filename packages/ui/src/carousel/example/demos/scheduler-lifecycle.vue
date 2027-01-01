@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 const active = ref(true)
 const mounted = ref(true)
-const current = ref(1)
+const current = ref(0)
 const playing = ref(false)
 const moves = ref(0)
 </script>

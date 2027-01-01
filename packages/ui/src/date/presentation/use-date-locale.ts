@@ -1,8 +1,5 @@
-import { computed } from 'vue'
-import { injectLocaleProvider } from '../../locale-provider/provide'
-import { dateText as t } from '../../locale/date-text'
+import { useI18n } from '../../locale/runtime'
 
 export function useDateLocale() {
-  const { t: provided } = injectLocaleProvider()
-  return computed(() => String((provided ?? t)('lang') ?? 'zh-CN'))
+  return useI18n().language
 }

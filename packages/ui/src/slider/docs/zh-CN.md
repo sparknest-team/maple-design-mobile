@@ -153,7 +153,7 @@
 | show-ticks | boolean | false | 显示步长刻度，最多 1000 个。 |
 | show-input | boolean | false | 显示附带 InputNumber；范围模式显示两个。滑块的 aria-describedby 也用于数字输入，并与表单错误说明合并。显式 aria-description 会透传给滑块及数字输入；浏览器优先使用可解析的 aria-describedby，两者不一定合并。 |
 | show-tooltip | boolean / 'always' | true | true 在悬浮、聚焦、拖动时显示；false 隐藏；always 常驻。 |
-| format-tooltip | SliderTooltipFormatter | undefined | 格式化提示及 aria-valuetext，不改变模型。 |
+| format-tooltip | `(value: number) => string \| number` | undefined | 格式化提示及 aria-valuetext，不改变模型。 |
 | aria-label | string / [string, string] | undefined | 单拇指名称或范围两个拇指的名称。 |
 | active-color | string | undefined | 已选轨道颜色。 |
 | track-color | string | undefined | 背景轨道颜色。 |
@@ -162,9 +162,9 @@
 | label-text-color | string | undefined | 提示文字颜色。 |
 | track-height | number / string | undefined | 轨道厚度，数字为 px；非法长度保留主题默认。 |
 | thumb-size | number / string | undefined | 拇指直径，数字为 px；非法长度保留主题默认。 |
-| edit-mode | FieldEditMode<br>`'direct' \| 'popup'` | undefined | 字段编辑入口，省略时继承表单，否则 direct。 |
+| edit-mode | FormFieldEditMode<br>`'direct' \| 'popup'` | undefined | 字段编辑入口，省略时继承表单，否则 direct。 |
 | read-pretty | boolean | undefined | 统一纯阅读状态，独立于只读和禁用。 |
-| before-commit | BeforeFieldCommit | undefined | 延迟确认协议 ({ value, previousValue }, done, { signal })；布尔、Promise 或 done 完成，同步 undefined 等待 done。 |
+| before-commit | FormBeforeFieldCommit | undefined | 延迟确认协议 ({ value, previousValue }, done, { signal })；布尔、Promise 或 done 完成，同步 undefined 等待 done。 |
 | open | boolean | undefined | 受控延迟编辑层状态。 |
 | default-open | boolean | false | 非受控延迟编辑层初始状态。 |
 | popup-container | PopupContainer | undefined | 延迟编辑层挂载目标：选择器、HTMLElement 或 false。 |
@@ -205,7 +205,7 @@ Pointer Events统一鼠标、触控、笔；pointerup提交最后坐标，pointe
 
 ## Types
 
-导出 SliderProps、SliderValue、SliderOrientation、SliderTooltipFormatter、SliderTooltipVisibility、SliderEmits、SliderSlots、SliderExpose、SliderInstance 和运行时 sliderProps。
+导出 SliderProps、SliderValue、SliderOrientation、SliderTooltipVisibility、SliderEmits、SliderSlots、SliderExpose、SliderInstance 和运行时 sliderProps。
 
 ```ts
 import { Slider, type SliderProps, type SliderInstance } from '@maple-design/ui-vue'

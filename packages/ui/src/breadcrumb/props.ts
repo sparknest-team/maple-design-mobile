@@ -58,4 +58,4 @@ export const breadcrumbItemProps = {
 export type BreadcrumbItemProps = import('../_utils/public-props').CompatiblePublicProps<typeof breadcrumbItemProps>
 
 export { breadcrumbProps as props }
-export type { BreadcrumbRoute, BreadcrumbMoreIconSlotData } from './types'
+export type { BreadcrumbRoute, BreadcrumbMoreIconSlotProps, BreadcrumbMoreIconSlotData } from './types'

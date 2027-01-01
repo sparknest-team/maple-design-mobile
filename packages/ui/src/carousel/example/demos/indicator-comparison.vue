@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-const current = ref(1)
+const current = ref(0)
 const groups = [
   {
     name: 'indicator-type',
@@ -31,7 +31,7 @@ const slides = [
 </script>
 <template>
   <div class="indicator-comparison">
-    <p role="status">Slide: {{ current }}</p>
+    <p role="status">Slide: {{ current + 1 }}</p>
     <section v-for="group in groups" :key="group.name" :data-comparison-scene="group.name">
       <h4>
         <span lang="zh-CN">{{ group.zh }}</span><span lang="en-US">{{ group.en }}</span>

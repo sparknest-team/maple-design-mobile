@@ -14,7 +14,6 @@ const Steps: import('../utils/components').ComponentWithInstall<typeof _Steps & 
 
 export type StepsInstance = InstanceType<typeof _Steps>
 export type StepInstance = InstanceType<typeof _StepsStep>
-export type StepsStepInstance = StepInstance
 export type { StepsProps, StepProps, StepStatus, StepsType, StepsSize, StepsContentPlacement } from './props'
 
 export { stepsProps, stepProps }

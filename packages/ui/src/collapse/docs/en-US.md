@@ -222,7 +222,7 @@ import {
 `Collapse.Item` is the same component as `mp-collapse-item`; `app.use(Collapse)` registers both.
 
 ```ts
-import type { CollapseInstance, CollapseToggleAllOptions, ExpandIconPosition } from '@maple-design/ui-vue'
+import type { CollapseInstance, CollapseToggleAllOptions, CollapseExpandIconPosition } from '@maple-design/ui-vue'
 ```
 
 ## CSS Variables

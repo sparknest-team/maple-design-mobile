@@ -56,8 +56,8 @@ import { IconClose as MIconClose } from '@maple-design/icons-vue'
 import { toNumber } from '@maple-design/shared-vue'
 import MpIcon from '../icon'
 import MpRegisteredIcon from '../icon/RegisteredIcon.vue'
-import { injectLocaleProvider } from '../locale-provider/provide'
-import { miscText as t } from '../locale/misc-text'
+import { defaultCloseText } from '../locale/defaults/common'
+import { useLocaleMessage } from '../locale/runtime'
 import { createNamespace } from '../utils/components'
 import { props } from './props'
 
@@ -73,8 +73,8 @@ export default defineComponent({
   props,
   emits: ['close', 'replay'],
   setup(props, { emit }) {
-    const { t: translate } = injectLocaleProvider()
-    const closeLabel = computed(() => String(translate?.('common.close') ?? t('common.close') ?? 'Close'))
+    const resolveLocale = useLocaleMessage()
+    const closeLabel = computed(() => String(resolveLocale('common.close', defaultCloseText, 'Close')))
     const visible = ref(true)
     const contentRef = ref<HTMLElement | null>(null)
     const textRef = ref<HTMLElement | null>(null)

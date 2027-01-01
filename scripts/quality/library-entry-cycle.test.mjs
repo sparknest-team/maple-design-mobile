@@ -10,7 +10,7 @@ test('Upload preview dependencies do not evaluate the Image public component bar
     const source = await readFile(new URL(path, import.meta.url), 'utf8')
     assert.doesNotMatch(source, /from ['"]\.\.\/image['"]/, path)
     assert.match(source, /import \{ previewImage \} from ['"]\.\.\/image\/preview(?:-api)?['"]/, path)
-    assert.match(source, /import type \{ ImagePreviewHandle \} from ['"]\.\.\/image\/api['"]/, path)
+    assert.match(source, /import type \{ ImagePreviewExpose \} from ['"]\.\.\/image\/api['"]/, path)
   }
 })
 

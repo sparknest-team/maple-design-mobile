@@ -16,7 +16,7 @@
             <icon-check v-else-if="computedStatus === 'finish'" />
             <component :is="errorIcon" v-else-if="computedStatus === 'error' && errorIcon" />
             <icon-close v-else-if="computedStatus === 'error'" />
-            <template v-else>{{ internalIndex }}</template>
+            <template v-else>{{ internalIndex + 1 }}</template>
           </slot>
         </div>
       </slot>

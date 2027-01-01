@@ -54,12 +54,9 @@ export { dialogProps, dialogStatuses }
 export type {
   DialogAction,
   DialogConfig,
-  DialogMessageAlign,
   DialogMethod,
-  DialogRenderContent,
   DialogReturn,
   DialogService,
-  DialogTitleAlign,
   DialogStatus,
   DialogUpdateConfig,
 } from './types'
@@ -72,4 +69,4 @@ export default InstalledDialog
 
 export type { DialogBeforeClose } from './types'
 
-export type { BeforeHookContext, BeforeHookDone } from '../_hooks/use-action-guard'
+export type { DialogBeforeHookContext, DialogBeforeHookDone } from '../_hooks/use-action-guard'

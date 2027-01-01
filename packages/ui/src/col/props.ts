@@ -1,7 +1,8 @@
 import { type PropType } from 'vue'
 import { isColBreakpoint, isColCount, isColFlex, isColOrder } from './validation'
 
-export type FlexType = number | string | 'initial' | 'auto' | 'none'
+export type ColFlex = number | string | 'initial' | 'auto' | 'none'
+export type FlexType = ColFlex
 
 export type ColSizeDescriptor = {
   span?: number
@@ -76,7 +77,7 @@ export const colProps = {
    * 设置 flex 布局属性
    */
   flex: {
-    type: [Number, String] as PropType<FlexType>,
+    type: [Number, String] as PropType<ColFlex>,
     validator: process.env.NODE_ENV !== 'production' ? isColFlex : undefined,
   },
 }

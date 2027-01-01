@@ -48,6 +48,7 @@ import Loading from './loading'
 import LoadingBar from './loading-bar'
 import Locale from './locale'
 import LocaleProvider from './locale-provider'
+import Map from './map'
 import Mention from './mention'
 import Menu from './menu'
 import Message from './message'
@@ -99,10 +100,10 @@ import Upload from './upload'
 import VerificationCode from './verification-code'
 import Watermark from './watermark'
 
-export const version = '1.13.0'
+export const version = '1.14.0'
 
 function install(app: App) {
-  const plugins = [ActionSheet, Affix, Alert, AutoComplete, Avatar, BackTop, Badge, Breadcrumb, Button, Card, Carousel, Cascader, Cell, Checkbox, Code, Col, Collapse, Context, CountTo, Countdown, Date, DateRange, Dialog, Divider, Drag, Ellipsis, Empty, Fab, FieldDecorator, FloatingPanel, Form, FormDetails, Grid, HighlighterProvider, Hover, Icon, Image, IndexBar, InfiniteScroll, Input, InputNumber, InputTag, Lazy, Link, List, Loading, LoadingBar, Locale, LocaleProvider, Mention, Menu, Message, NavMenu, NoticeBar, NumberKeyboard, Overlay, PageHeader, Pagination, Paper, PeopleSelect, Picker, Popover, Popup, Progress, ProgressGroup, PullRefresh, Radio, Rate, Result, Ripple, Row, SafeArea, Search, Section, Select, Signature, Skeleton, Slider, Space, SplitButton, Statistic, Steps, SwipeCell, Switch, TabBar, Table, Tabs, Tag, Textarea, ThemeProvider, Themes, Time, TimeRange, Timeline, Tooltip, Trigger, Upload, VerificationCode, Watermark]
+  const plugins = [ActionSheet, Affix, Alert, AutoComplete, Avatar, BackTop, Badge, Breadcrumb, Button, Card, Carousel, Cascader, Cell, Checkbox, Code, Col, Collapse, Context, CountTo, Countdown, Date, DateRange, Dialog, Divider, Drag, Ellipsis, Empty, Fab, FieldDecorator, FloatingPanel, Form, FormDetails, Grid, HighlighterProvider, Hover, Icon, Image, IndexBar, InfiniteScroll, Input, InputNumber, InputTag, Lazy, Link, List, Loading, LoadingBar, Locale, LocaleProvider, Map, Mention, Menu, Message, NavMenu, NoticeBar, NumberKeyboard, Overlay, PageHeader, Pagination, Paper, PeopleSelect, Picker, Popover, Popup, Progress, ProgressGroup, PullRefresh, Radio, Rate, Result, Ripple, Row, SafeArea, Search, Section, Select, Signature, Skeleton, Slider, Space, SplitButton, Statistic, Steps, SwipeCell, Switch, TabBar, Table, Tabs, Tag, Textarea, ThemeProvider, Themes, Time, TimeRange, Timeline, Tooltip, Trigger, Upload, VerificationCode, Watermark]
   for (const plugin of plugins) {
     if (plugin && typeof (plugin as { install?: unknown }).install === 'function') {
       app.use(plugin as unknown as { install: (app: App) => void })
@@ -161,6 +162,7 @@ export {
   LoadingBar,
   Locale,
   LocaleProvider,
+  Map,
   Mention,
   Menu,
   Message,
@@ -265,6 +267,7 @@ export interface MapleLibrary {
   LoadingBar: typeof LoadingBar
   Locale: typeof Locale
   LocaleProvider: typeof LocaleProvider
+  Map: typeof Map
   Mention: typeof Mention
   Menu: typeof Menu
   Message: typeof Message
@@ -370,6 +373,7 @@ const library: MapleLibrary = {
   get LoadingBar() { return LoadingBar },
   get Locale() { return Locale },
   get LocaleProvider() { return LocaleProvider },
+  get Map() { return Map },
   get Mention() { return Mention },
   get Menu() { return Menu },
   get Message() { return Message },

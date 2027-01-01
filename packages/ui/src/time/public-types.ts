@@ -26,43 +26,48 @@ export interface TimeRangeEmits {
   blur: []
   'open-change': [open: boolean]
 }
-export interface TimeReadScope {
+export interface TimeReadSlotProps {
   value: TimeModelValue
   text: string
 }
-export interface TimeRangeReadScope {
+export type TimeReadScope = TimeReadSlotProps
+export interface TimeRangeReadSlotProps {
   value: TimeRangeModelValue
   text: string
 }
-export interface TimeActionsScope {
+export type TimeRangeReadScope = TimeRangeReadSlotProps
+export interface TimeActionsSlotProps {
   confirm: () => boolean
   canConfirm: boolean
   value: TimeModelValue
 }
-export interface TimeRangeActionsScope {
+export type TimeActionsScope = TimeActionsSlotProps
+export interface TimeRangeActionsSlotProps {
   confirm: () => boolean
   canConfirm: boolean
   value: TimeRangeModelValue
 }
-export interface TimeSuffixIconScope {
+export type TimeRangeActionsScope = TimeRangeActionsSlotProps
+export interface TimeSuffixIconSlotProps {
   focus: boolean
   popupOpen: boolean
 }
+export type TimeSuffixIconScope = TimeSuffixIconSlotProps
 /** Shared field slots; actions/extra operate on the panel draft, with mode-specific forwarding. */
 export interface TimeSlots {
   extra?: () => VNodeChild
-  actions?: (scope: TimeActionsScope) => VNodeChild
+  actions?: (scope: TimeActionsSlotProps) => VNodeChild
   prefix?: () => VNodeChild
   selected?: () => VNodeChild
   suffix?: () => VNodeChild
-  'suffix-icon'?: (scope: TimeSuffixIconScope) => VNodeChild
+  'suffix-icon'?: (scope: TimeSuffixIconSlotProps) => VNodeChild
   'clear-icon'?: (scope: { clear: (event?: Event) => void }) => VNodeChild
-  read?: (scope: TimeReadScope) => VNodeChild
+  read?: (scope: TimeReadSlotProps) => VNodeChild
 }
 export interface TimeRangeSlots extends Omit<TimeSlots, 'read' | 'actions'> {
-  actions?: (scope: TimeRangeActionsScope) => VNodeChild
+  actions?: (scope: TimeRangeActionsSlotProps) => VNodeChild
   separator?: () => VNodeChild
-  read?: (scope: TimeRangeReadScope) => VNodeChild
+  read?: (scope: TimeRangeReadSlotProps) => VNodeChild
 }
 export interface TimeExpose {
   focus: (index?: number) => void

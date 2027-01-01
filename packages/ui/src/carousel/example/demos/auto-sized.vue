@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 
-const current = ref(1)
+const current = ref(0)
 const changes = ref(0)
 const wider = ref(false)
 const compact = ref(false)

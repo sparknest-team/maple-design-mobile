@@ -8,7 +8,6 @@ export { sliderProps }
 export type {
   SliderOrientation,
   SliderValue,
-  SliderTooltipFormatter,
   SliderTooltipVisibility,
   SliderEmits,
   SliderSlots,

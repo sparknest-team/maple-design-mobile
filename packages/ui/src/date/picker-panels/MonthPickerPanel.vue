@@ -42,8 +42,8 @@ import { toNumber } from '@maple-design/shared-vue'
 import { navigateTemporalGrid } from '../../_utils/temporal-keyboard'
 import type { ButtonVariant, SemanticStatus } from '../../button'
 import MpButton from '../../button/base'
-import { injectLocaleProvider } from '../../locale-provider/provide'
-import { dateText as t } from '../../locale/date-text'
+import { dateDefaults } from '../../locale/date-text'
+import { useI18n } from '../../locale/runtime'
 import { createNamespace } from '../../utils/components'
 import { dateMonthLabel } from '../date-labels'
 import { MONTH_LIST } from '../picker-props'
@@ -105,14 +105,14 @@ export default defineComponent({
     const panelKey: Ref<number> = ref(0)
     const headerEl: Ref<RendererNode | null> = ref(null)
 
-    const { t: pt } = injectLocaleProvider()
+    const { message } = useI18n(dateDefaults)
 
     const isSameYear: ComputedRef<boolean> = computed(() => props.choose.chooseYear === props.preview.previewYear)
 
     const isCurrentYear: ComputedRef<boolean> = computed(() => props.preview.previewYear === currentYear)
 
     const getMonthAbbr = (key: Month): string => {
-      const month = (pt || t)('datePickerMonthDict')?.[key]
+      const month = message('datePickerMonthDict')?.[key]
       return dateMonthLabel(props.componentProps.abbreviation, month?.abbr ?? '', month?.name ?? '')
     }
 
@@ -278,7 +278,6 @@ export default defineComponent({
       onGridKeydown: (event: KeyboardEvent) => navigateTemporalGrid(event, 'button[mp-month-picker-cover]', 3),
       n,
       nDate,
-      t,
       MONTH_LIST,
       headerEl,
       reverse,

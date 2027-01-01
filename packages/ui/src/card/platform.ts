@@ -1,7 +1,6 @@
 import { computed } from 'vue'
-import { injectLocaleProvider } from '../locale-provider/provide'
-import { defaultLocaleReady, t } from '../locale/state'
-import { defaultCloseText } from '../locale/zh-CN'
+import { defaultCloseText } from '../locale/defaults/common'
+import { useLocaleMessage } from '../locale/runtime'
 import type { CardSize } from './props'
 
 export function useCardSize(size: () => CardSize | undefined) {
@@ -9,8 +8,6 @@ export function useCardSize(size: () => CardSize | undefined) {
 }
 
 export function useCardCloseLabel() {
-  const { t: translate } = injectLocaleProvider()
-  return computed(() =>
-    String(translate?.('common.close') ?? t('common.close') ?? (defaultLocaleReady.value ? 'Close' : defaultCloseText)),
-  )
+  const resolve = useLocaleMessage()
+  return computed(() => String(resolve('common.close', defaultCloseText, 'Close')))
 }

@@ -7,11 +7,7 @@ import __apiReviewRawConfig from './api-review-mp-upload-4.config.json'
 
 const files = ref([])
 const allow = ref(false)
-const requestChoose = (chooseFile) => {
-  if (allow.value) {
-    chooseFile()
-  }
-}
+const beforeChoose = () => allow.value
 </script>
 
 <template>
@@ -20,7 +16,7 @@ const requestChoose = (chooseFile) => {
       <mp-checkbox v-model="allow">允许此操作</mp-checkbox>
       <mp-upload
         v-model="files"
-        :request-choose="requestChoose"
+        :before-choose="beforeChoose"
         v-bind="__apiReview.bindings"
         v-on="__apiReview.listeners"
       ></mp-upload>

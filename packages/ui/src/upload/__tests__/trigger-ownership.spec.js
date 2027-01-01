@@ -48,14 +48,27 @@ test('interactive custom children own one keyboard entry while decorative custom
   await flushPromises()
   expect(display.click).toHaveBeenCalledTimes(2)
 })
-test('requestChoose callback is scoped to one activation even if called twice', async () => {
-  const requestChoose = vi.fn(async (choose) => {
-    await Promise.all([choose(), choose()])
-  })
-  const { w, click } = render({ requestChoose })
+test('beforeChoose async guard vetoes on false or rejection and opens once on true/undefined, including replacement', async () => {
+  const file = { uid: 'a', name: 'a.txt', status: 'success', percent: 100 }
+  let outcome = () => false
+  const beforeChoose = vi.fn(() => outcome())
+  const { w, click } = render({ reupload: true, defaultValue: [file], beforeChoose })
+
   await w.get('.mp-upload__trigger').trigger('click')
   await flushPromises()
-  expect(requestChoose).toHaveBeenCalledTimes(1)
+  expect(beforeChoose).toHaveBeenCalledTimes(1)
+  expect(click).not.toHaveBeenCalled()
+
+  outcome = () => Promise.reject(new Error('veto'))
+  await w.get('button[aria-label="替换"]').trigger('click')
+  await flushPromises()
+  expect(beforeChoose).toHaveBeenCalledTimes(2)
+  expect(click).not.toHaveBeenCalled()
+
+  outcome = () => Promise.resolve()
+  await w.get('button[aria-label="替换"]').trigger('click')
+  await flushPromises()
+  expect(beforeChoose).toHaveBeenCalledTimes(3)
   expect(click).toHaveBeenCalledTimes(1)
 })
 test('a child can cancel the fallback and choose after an explicit asynchronous decision', async () => {
@@ -97,9 +110,9 @@ test('locally changing a custom component updates wrapper semantics', async () =
   await flushPromises()
   expect(trigger.attributes('role')).toBeUndefined()
 })
-test('a chooser retained by requestChoose cannot revive after KeepAlive retirement', async () => {
+test('a pending beforeChoose guard cannot open the native picker after KeepAlive retirement', async () => {
   const shown = ref(true)
-  let saved
+  let resolveGuard
   const w = mount(
     {
       render: () =>
@@ -108,9 +121,10 @@ test('a chooser retained by requestChoose cannot revive after KeepAlive retireme
             ? h(Upload, {
                 editMode: 'direct',
                 ripple: false,
-                requestChoose: (choose) => {
-                  saved = choose
-                },
+                beforeChoose: () =>
+                  new Promise((resolve) => {
+                    resolveGuard = resolve
+                  }),
               })
             : h('span'),
         ),
@@ -121,23 +135,24 @@ test('a chooser retained by requestChoose cannot revive after KeepAlive retireme
   const click = vi.spyOn(w.get('input[type=file]').element, 'click').mockImplementation(() => {})
   await w.get('.mp-upload__trigger').trigger('click')
   await flushPromises()
-  expect(saved).toBeTypeOf('function')
+  expect(resolveGuard).toBeTypeOf('function')
   shown.value = false
   await flushPromises()
   shown.value = true
   await flushPromises()
-  await saved()
+  resolveGuard(true)
+  await flushPromises()
   expect(click).not.toHaveBeenCalled()
 })
 
-test('a scoped chooser owns the click without also running requestChoose', async () => {
-  const requestChoose = vi.fn(async (choose) => choose())
+test('a scoped chooser owns the click without also running beforeChoose', async () => {
+  const beforeChoose = vi.fn(async () => true)
   const { w, click } = render(
-    { requestChoose },
+    { beforeChoose },
     { trigger: ({ chooseFile }) => h('button', { onClick: () => chooseFile() }, 'Own selection') },
   )
   await w.get('button').trigger('click')
   await flushPromises()
   expect(click).toHaveBeenCalledTimes(1)
-  expect(requestChoose).not.toHaveBeenCalled()
+  expect(beforeChoose).not.toHaveBeenCalled()
 })

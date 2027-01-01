@@ -1,7 +1,7 @@
 <template>
   <Overlay
     ref="overlayRef"
-    v-model:open="mergedOpen"
+    :open="mergedOpen"
     :class="n()"
     :style="wrapperStyles"
     :overlay-closable="overlayClosable"
@@ -9,6 +9,7 @@
     :lock-scroll="lockScroll"
     :popup-container="popupContainer"
     :unmount-on-close="false"
+    @update:open="mergedOpen = $event"
     @open="$emit('open')"
     @opened="$emit('opened')"
     @close="$emit('close')"
@@ -31,16 +32,19 @@
       <div
         :class="n('image-container')"
         data-image-preview-container
-        @load.capture="handlePreviewSettled"
-        @error.capture="handlePreviewSettled"
+        @load.capture="handlePreviewLoadCapture"
+        @error.capture="handlePreviewErrorCapture"
       >
-        <slot name="image" v-bind="{ src, scale, rotate, translateX, translateY, moving, previewedImgProps }">
+        <slot
+          name="image"
+          v-bind="{ src: activeSrc, scale, rotate, translateX, translateY, moving, previewedImgProps }"
+        >
           <div :class="n('image-frame')">
             <img
               v-bind="previewedImgProps"
               data-image-preview-image
-              :src="src"
-              :alt="previewedImgProps?.alt ?? src"
+              :src="activeSrc"
+              :alt="previewedImgProps?.alt ?? activeSrc"
               :draggable="false"
               :class="[
                 previewedImgProps?.class,
@@ -52,8 +56,8 @@
                 { transform: `translate(${translateX}px, ${translateY}px) rotate(${rotate}deg) scale(${scale})` },
               ]"
               @click.stop
-              @load="isPreviewLoading = false"
-              @error="isPreviewLoading = false"
+              @load="handleImgLoad"
+              @error="handleImgError"
               @dragstart.prevent
               @contextmenu="imagePreventDefault && $event.preventDefault()"
             />
@@ -84,7 +88,17 @@
 </template>
 
 <script lang="ts">
-import { computed, defineComponent, nextTick, ref, toRefs, watch, type CSSProperties, type SlotsType } from 'vue'
+import {
+  computed,
+  defineComponent,
+  nextTick,
+  onBeforeUnmount,
+  ref,
+  toRefs,
+  watch,
+  type CSSProperties,
+  type SlotsType,
+} from 'vue'
 import { useDirection } from '../_utils/direction'
 import Overlay from '../overlay'
 import { createNamespace } from '../utils/components'
@@ -127,6 +141,7 @@ export default defineComponent({
     'long-press',
     'prev',
     'next',
+    'download',
   ],
   setup(props, { emit }) {
     const refs = toRefs(props)
@@ -185,13 +200,123 @@ export default defineComponent({
       { flush: 'sync', immediate: true },
     )
 
-    const isPreviewLoading = ref(Boolean(props.src))
-    function handlePreviewSettled(event: Event) {
-      const image = event.target as HTMLImageElement
-      if (image.getAttribute('src') === props.src) {
+    const resolvedSrc = ref<string | undefined>()
+    let resolvedPreviewValid = false
+    let activeImageLoaded = false
+    let retriedPreview = false
+    const resolvingPreview = ref(false)
+    const downloading = ref(false)
+    let previewSessionGen = 0
+    let downloadGen = 0
+    let unmounted = false
+    const activeSrc = computed(() => resolvedSrc.value ?? props.src)
+    const hasPreviewResolver = () =>
+      Boolean(props.resolveUrl && !(props.resolveUrl as { __downloadOnly?: boolean }).__downloadOnly)
+
+    const isPreviewLoading = ref(Boolean(props.src || hasPreviewResolver()))
+    function checkCachedActiveImage() {
+      const target = activeSrc.value
+      if (!target) {
+        isPreviewLoading.value = false
+        return
+      }
+      if (activeImageLoaded) {
+        isPreviewLoading.value = false
+        return
+      }
+      const images = refWrapper.value?.querySelectorAll<HTMLImageElement>('[data-image-preview-image]')
+      if (images && Array.from(images).some((image) => image.getAttribute('src') === target && image.complete)) {
+        activeImageLoaded = true
         isPreviewLoading.value = false
       }
     }
+    async function runPreviewResolve(isRetry: boolean, targetSrc: string | undefined) {
+      if (!hasPreviewResolver() || unmounted || !controller.mergedOpen.value || typeof window === 'undefined') {
+        return
+      }
+      const gen = ++previewSessionGen
+      resolvingPreview.value = true
+      isPreviewLoading.value = true
+      try {
+        const next = await props.resolveUrl!({ src: targetSrc, action: 'preview' })
+        if (unmounted || gen !== previewSessionGen || !controller.mergedOpen.value) {
+          return
+        }
+        resolvingPreview.value = false
+        if (typeof next === 'string' && next.length > 0) {
+          const changed = next !== activeSrc.value
+          resolvedSrc.value = next
+          resolvedPreviewValid = true
+          if (changed) {
+            activeImageLoaded = false
+            isPreviewLoading.value = true
+            nextTick(checkCachedActiveImage)
+            return
+          }
+          if (!isRetry) {
+            checkCachedActiveImage()
+            return
+          }
+        } else if (!isRetry && activeSrc.value) {
+          resolvedPreviewValid = true
+        } else {
+          resolvedPreviewValid = false
+        }
+      } catch {
+        if (unmounted || gen !== previewSessionGen || !controller.mergedOpen.value) {
+          return
+        }
+        resolvingPreview.value = false
+        resolvedPreviewValid = false
+      }
+      if (isRetry || !activeSrc.value) {
+        resolvedPreviewValid = false
+        isPreviewLoading.value = false
+      } else {
+        checkCachedActiveImage()
+      }
+    }
+    function handlePreviewLoadCapture(event: Event) {
+      if (resolvingPreview.value) {
+        return
+      }
+      const image = event.target as HTMLImageElement
+      if (image.getAttribute('src') === activeSrc.value) {
+        activeImageLoaded = true
+        isPreviewLoading.value = false
+      }
+    }
+    function handlePreviewErrorCapture(event: Event) {
+      if (resolvingPreview.value) {
+        return
+      }
+      const image = event.target as HTMLImageElement
+      if (image.getAttribute('src') !== activeSrc.value) {
+        return
+      }
+      activeImageLoaded = false
+      resolvedPreviewValid = false
+      if (hasPreviewResolver() && !retriedPreview) {
+        retriedPreview = true
+        void runPreviewResolve(true, activeSrc.value)
+        return
+      }
+      resolvedSrc.value = undefined
+      isPreviewLoading.value = false
+    }
+    function handleImgLoad() {
+      if (!resolvingPreview.value) {
+        activeImageLoaded = true
+        isPreviewLoading.value = false
+      }
+    }
+    function handleImgError() {
+      if (!resolvingPreview.value) {
+        activeImageLoaded = false
+        isPreviewLoading.value = false
+      }
+    }
+
     const popupTarget = usePopupContainer(() => props.popupContainer)
     const wrapperStyles = computed<CSSProperties>(() => ({
       position:
@@ -220,14 +345,57 @@ export default defineComponent({
       }
       return owner.fullscreenElement ? owner.exitFullscreen?.() : element.requestFullscreen?.()
     }
-    const download = () => {
-      if (!props.src) {
+    async function download() {
+      if (downloading.value) {
         return
       }
-      const anchor = document.createElement('a')
-      anchor.href = props.src
-      anchor.download = ''
-      anchor.click()
+      const gen = downloadGen
+      const isCurrent = () => !unmounted && controller.mergedOpen.value && gen === downloadGen
+      downloading.value = true
+      try {
+        let url = activeSrc.value
+        if (props.resolveUrl) {
+          let next: string | undefined
+          try {
+            next = await props.resolveUrl({ src: url, action: 'download' })
+          } catch {
+            return
+          }
+          if (!isCurrent()) {
+            return
+          }
+          if (typeof next === 'string' && next.length > 0) {
+            url = next
+          }
+        }
+        if (props.beforeDownload) {
+          let allow: boolean | void
+          try {
+            allow = await props.beforeDownload({ url })
+          } catch {
+            return
+          }
+          if (!isCurrent() || allow === false) {
+            return
+          }
+        }
+        if (url) {
+          const doc = refWrapper.value?.ownerDocument ?? (typeof document !== 'undefined' ? document : undefined)
+          if (doc) {
+            const anchor = doc.createElement('a')
+            anchor.href = url
+            anchor.download = ''
+            anchor.target = '_blank'
+            anchor.rel = 'noopener noreferrer'
+            anchor.click()
+          }
+        }
+        emit('download', { url })
+      } finally {
+        if (gen === downloadGen) {
+          downloading.value = false
+        }
+      }
     }
     const actions = computed<ActionType[]>(() => [
       { key: 'prev', name: labels.value.prev, content: IconPrev, onClick: () => emit('prev') },
@@ -238,22 +406,69 @@ export default defineComponent({
       { key: 'originalSize', name: labels.value.originalSize, content: IconOriginalSize, onClick: controller.reset },
       { key: 'zoomOut', name: labels.value.zoomOut, content: IconZoomOut, onClick: controller.zoomOut },
       { key: 'zoomIn', name: labels.value.zoomIn, content: IconZoomIn, onClick: controller.zoomIn },
-      { key: 'download', name: labels.value.download, content: IconDownload, onClick: download },
+      {
+        key: 'download',
+        name: labels.value.download,
+        content: IconDownload,
+        disabled: downloading.value,
+        onClick: download,
+      },
       { key: 'close', name: labels.value.close, content: PreviewCloseIcon, onClick: controller.close },
     ])
 
+    function cancelOpenSession() {
+      previewSessionGen++
+      downloadGen++
+      retriedPreview = false
+      resolvingPreview.value = false
+      downloading.value = false
+    }
+
+    function clearResolvedSource() {
+      cancelOpenSession()
+      resolvedSrc.value = undefined
+      resolvedPreviewValid = false
+      activeImageLoaded = false
+    }
+
     watch(
-      () => props.src,
-      () => {
-        isPreviewLoading.value = Boolean(props.src)
-        // A group keeps its slides mounted; cached images do not emit load again.
-        const images = refWrapper.value?.querySelectorAll<HTMLImageElement>('[data-image-preview-image]')
-        if (images && Array.from(images).some((image) => image.getAttribute('src') === props.src && image.complete)) {
-          isPreviewLoading.value = false
+      controller.mergedOpen,
+      (open) => {
+        cancelOpenSession()
+        if (open) {
+          if (!resolvedPreviewValid) {
+            resolvedSrc.value = undefined
+          }
+          if (hasPreviewResolver() && !resolvedPreviewValid) {
+            void runPreviewResolve(false, props.src)
+          } else {
+            isPreviewLoading.value = Boolean(activeSrc.value) && !activeImageLoaded
+            nextTick(checkCachedActiveImage)
+          }
         }
+      },
+      { immediate: true },
+    )
+
+    watch(
+      () => [props.src, props.resolveUrl] as const,
+      () => {
+        clearResolvedSource()
+        if (controller.mergedOpen.value && hasPreviewResolver()) {
+          void runPreviewResolve(false, props.src)
+          return
+        }
+        isPreviewLoading.value = Boolean(activeSrc.value)
+        // A group keeps its slides mounted; cached images do not emit load again.
+        checkCachedActiveImage()
       },
       { flush: 'post' },
     )
+
+    onBeforeUnmount(() => {
+      unmounted = true
+      clearResolvedSource()
+    })
 
     return {
       ...controller,
@@ -261,8 +476,12 @@ export default defineComponent({
       refWrapper,
       overlayRef,
       wrapperStyles,
+      activeSrc,
       isPreviewLoading,
-      handlePreviewSettled,
+      handlePreviewLoadCapture,
+      handlePreviewErrorCapture,
+      handleImgLoad,
+      handleImgError,
       mergedActions,
       labels,
       actions,

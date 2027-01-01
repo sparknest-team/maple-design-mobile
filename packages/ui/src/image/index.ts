@@ -52,9 +52,7 @@ export type {
   ImagePreviewSlots,
   ImagePreviewGroupSlots,
   ImagePreviewActionSlots,
-  ImageFit,
   ImageProps,
-  ImageInteraction,
   ImagePreviewActionName,
   ImageInstance,
   ImagePreviewProps,
@@ -62,8 +60,8 @@ export type {
   ImagePreviewGroupProps,
   ImagePreviewGroupInstance,
   ImagePreviewOptions,
-  ImagePreviewHandle,
-  UserImagePreviewOptions,
+  ImagePreviewExpose,
+  ImagePreviewUserOptions,
 } from './api'
 
 export const _ImageComponent: typeof ImageFamily = ImageFamily

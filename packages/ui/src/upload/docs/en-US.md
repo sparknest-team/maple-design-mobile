@@ -6,7 +6,7 @@ Select files by clicking or dragging, with image lists, previews and controlled 
 
 ### Basic usage
 
-Choose one or more local files and remove them from the list. Without action / custom-request, files are read locally without requests.
+Choose one or more local files and remove them from the list. Without `request`, files are read locally without requests.
 
 ```demo
 ../example/demos/en-US/read-only.vue
@@ -104,7 +104,7 @@ Customize the trigger and remove action with slots, and use the preview event to
 
 ### Manual upload, progress and retry
 
-Choose files or add a sample, then start uploading. Cancel active uploads and retry a simulated first failure. A local timer simulates requests without sending files.
+Choose files or add a sample, then start uploading. Cancel active uploads and retry a simulated first failure. A local timer in `request` simulates async transport without sending files.
 
 `beforeUpload` returning `false` or resolving to `false` is a business veto: no transport starts, the item stays `ready`, and neither `error` nor `rejected` is emitted. Throwing or rejecting is a preparation failure: no transport starts, the item becomes `error`, and the existing `error(item)` event reports the original cause as `item.error` exactly once. This event covers preparation and transport failures; it does not imply an HTTP request was sent. Both outcomes permit a later submission with a valid hook result. Notification return Promises do not hold the preparation task open. Obsolete or canceled attempts cannot report a new `error`.
 
@@ -122,7 +122,7 @@ Removing a file opens a confirmation Dialog. Cancel keeps the file; confirm remo
 
 ### Externally managed upload state
 
-Manage progress and results through the read event. Add a sample and complete it to see the controlled list update; no built-in request is used.
+Manage progress and results through the read event. Add a sample and complete it to see the controlled list update; no `request` executor is configured.
 
 ```demo
 ../example/demos/en-US/external-state.vue
@@ -164,9 +164,9 @@ Attachment confirmation commits file-list relationships; it cannot undo complete
 
 ## Replacing attachments and video duration
 
-`reupload` defaults to `false`. When enabled, each attachment has Replace, including at `max-files`. `replace(file, replacement?)` opens a single-file chooser when replacement is omitted or directly validates/proposes a supplied `File`. The replacement chooser respects request-choose/disabled/readonly and does not support multiple selection.
+`reupload` defaults to `false`. When enabled, each attachment has Replace, including at `max-files`. `replace(file, replacement?)` opens a single-file chooser when replacement is omitted or directly validates/proposes a supplied `File`. The replacement chooser respects `before-choose`/disabled/readonly and does not support multiple selection.
 
-New files pass before-add, before-read, accept, individual/total size/count checks, then before-remove. Count/total calculations subtract the old item. Canceling selection, validation/guard rejection or externally removed targets preserve the original. Accepted replacements use a new UID at the same position and emit `replace(next, previous)` plus `change`, without remove or server-deletion requests. Controlled parents decide acceptance. Acceptance invalidates old upload callbacks. Later upload failure displays an error/retry state without restoring the old file automatically.
+New files pass before-add, before-read, accept, individual/total size/count checks, then before-remove. Count/total calculations subtract the old item. Canceling selection, validation/guard rejection or externally removed targets preserve the original. Accepted replacements use a new UID at the same position and emit `replace(next, previous)` plus `change`, without remove or server-deletion requests. Controlled parents decide acceptance. Acceptance aborts and invalidates old upload attempts. Later upload failure displays an error/retry state without restoring the old file automatically.
 
 `UploadFileItem.duration?: number` is seconds. Finite nonnegative values display `mm:ss`/`h:mm:ss`; 0 displays `00:00`, unknown/invalid values remain hidden. Local video metadata waits at most 5 seconds and cleans temporary URLs/listeners/timers on success, failure, abort or unmount. Remote records may supply duration directly; reading it does not request remote videos. Text lists show duration text; image layouts show badges.
 
@@ -175,10 +175,10 @@ New files pass before-add, before-read, accept, individual/total size/count chec
 | reupload | boolean / false |
 | replace(file, replacement?) | `Promise<void>`; a method completion, not successful remote upload |
 | replace event | next: UploadFileItem, previous: UploadFileItem; model proposal |
-| item slot replace | () => void; open this item's replacement chooser |
+| item slot replace | () => Promise\<void\>; open this item's replacement chooser |
 | duration | Optional UploadFileItem duration in seconds |
 
-The complete-form example uses data-url to retain local attachment drafts across popup switches without temporary object URLs. Production uploads should store server URLs after success. The creating component/preview references still own object-url lifetimes.
+The complete-form example uses data-url to retain local attachment drafts across popup switches without temporary object URLs. Production uploads can return `{ url, thumbnailUrl }` from `request` to merge server URLs automatically (or store them explicitly). The creating component/preview references still own object-url lifetimes.
 
 ## Async operation feedback
 
@@ -190,11 +190,18 @@ Calling `reset()` while disabled or readonly is a no-op and does not clear the p
 
 In field confirmation mode, confirmation waits for file preparation and before hooks; closing the editor still cancels the current edit.
 
+## Dynamic presigned URL resolution and preview/download interception
+
+- **Image Detection Priority**: `file.isImage` > component `is-image` > built-in inference (`type: 'image/*'` or image extensions > explicit non-image MIME/extensions like `.pdf` > extensionless ID-only items in `picture` / `picture-card` mode probe as images by default and fall back to file placeholders on load failure).
+- **On-Demand Resolution & Caching**: Images without initial URLs resolve `thumbnail` on mount and reuse resolved `preview` URLs across modal close/reopen (refreshing once on 403 `error`); non-image files make 0 mount requests, resolve only when previewed or downloaded, and never mutate `UploadFileItem`.
+- **Preview Routing**: Return `false` in `before-preview` for custom takeover (suppressing `@preview`); built-in preview prefers `url || thumbnailUrl`, routing images to `ImagePreviewGroup` (forwarding `preview-props`), videos to the video modal, and other files (such as PDFs) to a new browser tab (`window.open`).
+- **Cross-Origin Download**: Browsers ignore `<a download>` on cross-origin URLs without `Content-Disposition: attachment`; use `before-download` (`fetch/axios -> Blob -> return false`) to save cross-origin OSS or stream files locally.
+
 ## Selecting files
 
 Use `trigger-position="before"` or `trigger-position="after"` to place the built-in entry before or after the file list; the default is after. This also applies to the `trigger` slot and drag-and-drop entry. Values describe DOM order and are not rewritten in RTL. For fully external buttons, set `:show-upload-button="false"` and call the instance method `chooseFile()`.
 
-Public variable suffixes match across platforms; all defaults appear below with c/mp prefixes respectively.
+Public variable suffixes match across platforms; all defaults appear below with c / mp prefixes respectively.
 
 ## API
 
@@ -202,7 +209,7 @@ Public variable suffixes match across platforms; all defaults appear below with 
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| model-value | `UploadFileItem[] \| null` | `undefined` | Controlled file list; use with v-model |
+| model-value | `UploadFileItem[] \| null` | `undefined` | Controlled file queue (use with `v-model`), managing the full `ready -> uploading -> success/error` (and `canceled`) lifecycle |
 | default-value | `UploadFileItem[]` | `[]` | Initial uncontrolled file list |
 | accept | `string` | `undefined` | Accepted file types, e.g. image/* |
 | capture | `boolean \| 'user' \| 'environment'` | `false` | False or omitted preserves photo selection; true requests capture, user / environment requests the front / rear camera; device and browser support varies |
@@ -214,30 +221,28 @@ Public variable suffixes match across platforms; all defaults appear below with 
 | status | `SemanticStatus` | undefined | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | readonly | `boolean` | `undefined` | Read-only; inherits Form, explicit false overrides |
 | read-pretty | `boolean` | `undefined` | Pure reading mode: hides the editor and shows the field value. Inherits from FormItem / Form; explicit false overrides inheritance. Resolves to false when unset. |
-| action | `string` | `undefined` | Upload request URL |
-| method | `string` | `'post'` | Upload request method |
-| headers | `UploadHeaders` | `undefined` | Request headers object or async function; preparation remains cancelable |
-| data | `UploadData` | `undefined` | Additional request data object or async function; preparation remains cancelable |
-| name | `string \| ((file: UploadFileItem) => string)` | `'file'` | Form field name for the uploaded file |
-| with-credentials | `boolean` | `false` | Include credentials in cross-origin requests |
-| custom-request | `UploadCustomRequest` | `undefined` | Custom transport; may return an object with abort |
-| auto-upload | `boolean` | `true` | Upload automatically after selection; requires action or custom-request |
+| request | `(file: UploadFileItem, context: { signal: AbortSignal; onProgress: (percent: number, event?: ProgressEvent) => void }) => Promise<{ url?: string; thumbnailUrl?: string; [key: string]: unknown } \| void>` | `undefined` | Managed async upload executor; Upload manages `AbortController` automatically (aborting on cancel, replace, deactivation or unmount), advances to `success` on resolve (merging non-empty `url` / `thumbnailUrl` when returned), and advances to `error` on rejection or throw |
+| auto-upload | `boolean` | `true` | Upload automatically after selection; requires `request` |
 | max-files | `number` | `undefined` | Maximum file count; applies when greater than 0 |
 | max-file-size | `number` | `undefined` | Maximum size per file in bytes |
 | max-total-size | `number` | `undefined` | Maximum total file size in bytes |
 | resolve-type | `'file' \| 'data-url' \| 'object-url'` | `'object-url'` | File reading mode; object-url generates url for files and thumbnailUrl for images |
-| create-thumbnail-url | `UploadCreateThumbnailUrl` | `undefined` | Custom thumbnail URL; caller owns the URL and its cleanup |
+| create-thumbnail-url | `(options: UploadThumbnailOptions) => string \| Promise<string \| undefined> \| undefined` | `undefined` | Custom thumbnail URL; caller owns the URL and its cleanup |
+| resolve-url | `(file: UploadFileItem, context: { action: 'thumbnail' \| 'preview' \| 'download' }) => string \| undefined \| Promise<string \| undefined>` | `undefined` | On-demand or 403 single-retry URL resolver (`'thumbnail' \| 'preview' \| 'download'`) without mutating `UploadFileItem` |
+| before-choose | `(event: Event) => boolean \| void \| Promise<boolean \| void>` | `undefined` | Async guard before opening the native file picker (including replacement); shows pending feedback and prevents duplicate triggers while awaited, and aborts opening on `false` or rejection |
 | before-add | `(files: File[]) => File[] \| Promise<File[]>` | `undefined` | Filter or replace a batch of incoming files |
-| before-read | `UploadBeforeRead` | `undefined` | Validate before reading; false / rejection rejects, replacements are revalidated |
-| before-upload | `UploadBeforeUpload` | `undefined` | Validate before upload; false keeps ready, throw / rejection reports error, replacements are revalidated |
-| before-remove | `UploadBeforeRemove` | `undefined` | Validate before removal; false / rejection prevents removal |
-| is-success-response | `UploadIsSuccessResponse` | `undefined` | Custom success predicate; defaults to HTTP 2xx |
-| request-choose | `UploadRequestChoose` | `undefined` | Own the selection entry; exceptions do not automatically open a file chooser |
+| before-read | `(file: File) => boolean \| File \| Promise<boolean \| File>` | `undefined` | Validate before reading; false / rejection rejects, replacements are revalidated |
+| before-upload | `(file: UploadFileItem) => boolean \| File \| Blob \| Promise<boolean \| File \| Blob>` | `undefined` | Validate before upload; false keeps ready, throw / rejection reports error, replacements are revalidated |
+| before-remove | `(file: UploadFileItem, fileList: UploadFileItem[]) => boolean \| Promise<boolean>` | `undefined` | Validate before removal; false / rejection prevents removal |
+| before-preview | `(file: UploadFileItem, context: { url: string \| undefined }) => boolean \| void \| Promise<boolean \| void>` | `undefined` | Async guard before preview (`(file, { url })`); false / rejection aborts built-in preview and suppresses `preview` |
+| before-download | `(file: UploadFileItem, context: { url: string \| undefined }) => boolean \| void \| Promise<boolean \| void>` | `undefined` | Async guard before download (`(file, { url })`); false / rejection aborts built-in download and suppresses `download` |
 | list-type | `'text' \| 'picture' \| 'picture-card'` | `'text'` | File list appearance; supported on both platforms |
 | initial-trigger-interactive | `boolean` | `false` | The custom trigger slot provides its own interactive control on first render. After mount, Upload checks the rendered content. |
 | trigger-position | `'before' \| 'after'` | `'after'` | Place the upload entry before or after the file list; applies to every list-type, custom trigger slots and drag-and-drop entries. Values describe DOM order and are not rewritten in RTL. |
 | image-fit | `'fill' \| 'contain' \| 'cover' \| 'none' \| 'scale-down'` | `'cover'` | Thumbnail fit; item.fit overrides |
+| is-image | `boolean \| ((file: UploadFileItem) => boolean)` | `-` | Explicitly classify files as images (e.g., extensionless file streams); per-item `file.isImage` takes precedence |
 | preview | `boolean` | `true` | Enable built-in image / video preview |
+| preview-props | `Partial<ImagePreviewGroupProps>` | `undefined` | Options forwarded to the built-in `ImagePreviewGroup` viewer |
 | show-file-list | `boolean` | `true` | Show the file list |
 | show-upload-button | `boolean` | `true` | Show the file selection button |
 | show-remove-button | `boolean` | `true` | Show the remove button |
@@ -250,7 +255,7 @@ Public variable suffixes match across platforms; all defaults appear below with 
 | `empty-values` | `readonly unknown[]` | Inherited | Values treated as empty. The field overrides FormItem and Form with the entire list. Built-in required validation uses this list. [Empty-value rules](/en-US/guide/empty-values/) |
 | `empty-text` | `string` | `'-'` | Placeholder for empty values in read-pretty mode. Field settings override FormItem and Form. The read slot takes precedence. An empty string is valid. |
 
-UploadFileItem requires uid, status and percent. name/size/type/file/url/thumbnailUrl/fit/response/error are optional. status is ready/reading/uploading/success/error/canceled/removed.
+UploadFileItem requires uid, status and percent. name/size/type/file/url/thumbnailUrl/isImage/fit/duration/response/error are optional (`isImage?: boolean`, default `-`, overrides image detection per item). status is ready/reading/uploading/success/error/canceled/removed.
 
 ### Upload Events
 
@@ -266,7 +271,8 @@ UploadFileItem requires uid, status and percent. name/size/type/file/url/thumbna
 | `error` | The active upload request fails. | `file: UploadFileItem` |
 | `replace` | A new file replaces an existing file. | `file: UploadFileItem, previous: UploadFileItem` |
 | `remove` | Removal is requested after the removal guard accepts the file. | `file: UploadFileItem` |
-| `preview` | Preview is requested. Call event.preventDefault() to cancel the built-in preview. | `file: UploadFileItem, event: UploadPreviewEvent` |
+| `preview` | Emitted after the preview guard passes (`event.url` carries the resolved preview URL). Prefer `before-preview` for async interception or custom takeover; synchronous `event.preventDefault()` remains supported. | `file: UploadFileItem, event: UploadPreviewEvent` |
+| `download` | Pure post-action notification emitted after built-in download completes (from list action or built-in image preview toolbar). | `file: UploadFileItem, context: { url: string \| undefined }` |
 
 ### Upload Slots
 
@@ -279,7 +285,7 @@ UploadFileItem requires uid, status and percent. name/size/type/file/url/thumbna
 
 If your `trigger` slot renders a visible button on the server, set `initial-trigger-interactive` on Upload. The button then supplies the initial keyboard entry. Omit the prop for text or decorative content so the wrapper supplies that entry. After hydration, Upload uses the rendered controls and their visibility. The control is checked again when the viewport resizes or the reduced-motion, color-scheme, or forced-colors preference changes.
 
-Display-only content uses the wrapper button role and Enter/Space entry. Interactive custom content owns its keyboard behavior; the wrapper adds no button role or Tab stop. Bind the slot disabled value to your button. To associate the button itself with form errors and Upload's aria-describedby, bind the slot's describedBy to the button's aria-describedby; it updates as errors appear and clear. Calling chooseFile directly needs no .stop: bubbling does not choose again or also invoke requestChoose. Custom buttons relying on bubbling can still use requestChoose.
+Display-only content uses the wrapper button role and Enter/Space entry. Interactive custom content owns its keyboard behavior; the wrapper adds no button role or Tab stop. Bind the slot disabled value to your button. To associate the button itself with form errors and Upload's aria-describedby, bind the slot's describedBy to the button's aria-describedby; it updates as errors appear and clear. Calling chooseFile directly needs no .stop: bubbling does not choose again or also invoke `before-choose`. Custom buttons relying on bubbling still pass through the `before-choose` guard.
 
 ```vue
 <mp-upload aria-describedby="upload-hint">
@@ -290,26 +296,31 @@ Display-only content uses the wrapper button role and Enter/Space entry. Interac
 <p id="upload-hint">Choose files</p>
 ```
 
-Use requestChoose for asynchronous decisions, or synchronously call event.preventDefault() before awaiting and invoking chooseFile yourself. Click listener Promises are not collected. Each requestChoose callback selects at most once and expires on unmount or KeepAlive deactivation, even after reopening.
+Use `before-choose` for asynchronous pre-selection checks (preventing duplicate triggers and marking `aria-busy` while awaited, aborting on `false` or rejection, and expiring cleanly on unmount or KeepAlive deactivation), or synchronously call `event.preventDefault()` on your custom button before awaiting and invoking `chooseFile` yourself. Click listener Promises are not collected.
 
 ### Upload Methods
 
 Provides chooseFile(), replace(file,replacement?), submit(file?), abort(file?), retry(file), remove(file), reset(), clearSuccess(), clearError(), getFiles(status?), preview(file) and closePreview(). useUploader(options) provides headless upload logic, addFiles(files), and input/drag handlers.
 
-chooseFile, replace, submit, retry and remove return `Promise<void>` for their preparation stages. submit/retry await preparation hooks and request-factory creation, without guaranteeing network completion; success/error events report results. chooseFile completion does not mean the user has selected a file, and remove completion does not mean a controlled parent accepted its proposal. Item/remove-button remove, retry and replace, and trigger chooseFile retain the same Promise types.
+chooseFile, replace, submit, retry and remove return `Promise<void>`. submit/retry await `before-upload` preparation hooks and the `request` Promise lifecycle (settling cleanly on resolve, rejection or abort), while `success` / `error` events report results. chooseFile completion does not mean the user has selected a file, and remove completion does not mean a controlled parent accepted its proposal. Item/remove-button remove, retry and replace, and trigger chooseFile retain the same Promise types.
 
 All public methods are callable before the editor first mounts. When it is unmounted, closed or deactivated, getFiles(status?) returns shallow snapshots of the accepted model filtered by status; asynchronous mutations settle as no-ops and synchronous mutations are no-ops. To perform an operation, first open and mount the editor through field interaction or controlled open, or use editMode="direct". Stored method references forward to the current instance after closing/reopening; cancelling an editor preserves the accepted model.
 
 ### Controlled state and lifecycle
 
-If a controlled parent rejects an addition, only read/list proposals emit; automatic upload waits until that uid is accepted, then runs once. Same-tick proposals merge transactionally; across ticks, the actual parent list is authoritative. Rejected entries do not count toward total size. Parents own consistency of late list replacements. Explicit removal of rejected items, reset or unmount releases generated URLs; external URLs are never revoked. Built-in preview retains its own URL ownership until closing and does not close another component's later preview.
+Controlled `v-model` (`model-value`) manages the full `ready -> uploading -> success/error` (as well as `canceled` and removal) queue lifecycle: every read, progress update, cancellation, success (merging any non-empty `url` / `thumbnailUrl` returned by `request`) or failure emits immutable list proposals via `update:modelValue` and `change`. If a controlled parent rejects an addition, only read/list proposals emit; automatic upload waits until that uid is accepted, then runs once. Same-tick proposals merge transactionally; across ticks, the actual parent list is authoritative. Rejected entries do not count toward total size. Parents own consistency of late list replacements. When remote `url` / `thumbnailUrl` values returned by `request` supersede an owned local `blob:` URL, or upon explicit removal of rejected items, reset or unmount, Upload revokes its owned `blob:` URLs automatically; external URLs are never revoked. Built-in preview retains its own URL ownership until closing and does not close another component's later preview.
 
-Cancellation covers before-upload, asynchronous headers/data/name and asynchronous custom-request handles. Retrying or replacing a File under the same uid invalidates old callbacks. before-read/before-upload replacements recheck limits. max-total-size counts accepted entries and the current valid prepared batch/request only. Disabled/readonly block selection, removal, submission and other mutations; readonly allows preview/download. KeepAlive deactivation cancels preparation/requests; reactivation allows new operations.
+Cancellation (`abort()`, replacement, reset, unmount or KeepAlive deactivation) covers `before-upload` and aborts the active `request`'s `AbortController` (`context.signal`). Subsequent `AbortError` rejections, late resolutions or `onProgress` calls from an aborted attempt are ignored and never overwrite `canceled` with `error` or `success`. Retrying or replacing a File under the same uid likewise invalidates old attempts. `before-read` and `before-upload` replacements recheck limits, and `max-total-size` counts accepted entries plus the current valid prepared batch/request only. Disabled/readonly block selection, removal, submission and other mutations; readonly allows preview/download. KeepAlive deactivation cancels active preparation and upload requests; reactivation allows new operations.
 
 ## Types
 
 ```ts
-import { Upload, type UploadProps, type UploadInstance } from '@maple-design/ui-vue'
+import {
+  Upload,
+  type UploadProps,
+  type UploadInstance,
+  type UploadFileItem,
+} from '@maple-design/ui-vue'
 ```
 
 ## CSS Variables

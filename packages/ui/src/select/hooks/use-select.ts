@@ -17,7 +17,13 @@ import { getRelativeRect } from '../../_utils/dom'
 import { getKeyDownHandler, KEYBOARD_KEY } from '../../_utils/keyboard'
 import type { OptionSearchField } from '../../utils/option-data'
 import { selectInjectionKey } from '../context'
-import { FilterOption, SelectFieldNames, SelectOption, SelectOptionGroupInfo, SelectOptionInfo } from '../types'
+import type {
+  SelectFieldNames,
+  SelectFilterOption,
+  SelectOption,
+  SelectOptionGroupInfo,
+  SelectOptionInfo,
+} from '../types'
 import { isGroupOptionInfo } from '../utils'
 import { useOptions } from './use-options'
 
@@ -56,7 +62,7 @@ export const useSelect = ({
   options?: Ref<SelectOption[]>
   extraOptions?: Ref<SelectOption[]>
   inputValue?: Ref<string>
-  filterOption?: Ref<FilterOption>
+  filterOption?: Ref<SelectFilterOption>
   caseSensitive?: Ref<boolean>
   searchFields?: Ref<readonly OptionSearchField[]>
   showExtraOptions?: Ref<boolean>

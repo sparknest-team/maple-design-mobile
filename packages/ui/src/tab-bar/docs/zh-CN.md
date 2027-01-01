@@ -130,7 +130,7 @@ TabBar 使用按钮组表达状态选择，选中项通过 aria-pressed 标记�
 | `v-model` | 当前选中名称或索引；传入时为受控模式 | _number \| string_ | `undefined` |
 | `loading` | 业务显式控制的加载状态，期间禁止切换 | _boolean_ | `false` |
 | `default-value` | 非受控初始选中值，仅初始化时读取 | _number \| string_ | `0` |
-| `before-change` | 切换前校验；返回真值允许，假值、抛错或 Promise 拒绝取消；仅最后一次请求可生效 | `TabBarBeforeChange`：`(active: number \| string) => unknown`，可返回 Promise，支持函数数组 | `-` |
+| `before-change` | 切换前校验；返回真值允许，假值、抛错或 Promise 拒绝取消；仅最后一次请求可生效 | `(active: number \| string) => unknown \| Promise<unknown>`（支持函数数组） | `-` |
 | `fixed`          | 是否固定在底部         | _boolean_ | `false` |
 | `border`         | 是否显示外边框         | _boolean_ | `false` |
 | `safe-area`       | 是否开启底部及左右安全区适配 | _boolean_ | `false` |

@@ -17,26 +17,40 @@ const uploader = useUploader({
   },
   resolveType: () => 'file',
   autoUpload: () => false,
-  customRequest: () => (options) => {
-    const current = generation
-    requests.value++
-    callbacks.value = [...callbacks.value, options]
-    return new Promise((resolve) => {
-      handles.value = [
-        ...handles.value,
-        {
-          resolve: () =>
-            resolve({
-              abort: () => {
+  request:
+    () =>
+    (_file, { signal }) => {
+      const current = generation
+      requests.value++
+      let aborted = false
+      signal.addEventListener(
+        'abort',
+        () => {
+          aborted = true
+        },
+        { once: true },
+      )
+      return new Promise((resolveHandle) => {
+        handles.value = [
+          ...handles.value,
+          {
+            resolve: () => {
+              if (aborted || signal.aborted) {
                 if (current === generation) {
                   aborts.value++
                 }
-              },
-            }),
-        },
-      ]
-    })
-  },
+              }
+              resolveHandle()
+            },
+          },
+        ]
+      }).then(
+        () =>
+          new Promise((resolveDone) => {
+            callbacks.value = [...callbacks.value, { resolve: () => resolveDone({ local: true }) }]
+          }),
+      )
+    },
   onSuccess: () => {
     accepted.value++
   },
@@ -54,7 +68,7 @@ function release() {
 function complete() {
   const pending = callbacks.value
   callbacks.value = []
-  pending.forEach((options) => options.onSuccess({ local: true }))
+  pending.forEach((job) => job.resolve())
 }
 function cleanup() {
   generation++
@@ -76,8 +90,8 @@ onDeactivated(cleanup)
 <template>
   <section class="late-upload-demo">
     <p>
-      Return the request handle after cancellation: it must be aborted, and late success must not restore a canceled
-      item. No network.
+      Advance the request after cancellation: aborted attempts must be ignored, and late resolution must not restore a
+      canceled item. No network.
     </p>
     <mp-space wrap>
       <mp-button :disabled="files.length > 0" @click="add">Add local file</mp-button>

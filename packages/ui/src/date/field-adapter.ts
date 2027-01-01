@@ -5,26 +5,37 @@ import { isFieldOpenClick } from '../_components/picker-field/open-trigger'
 import PickerField from '../_components/picker-field/PickerField.vue'
 import { provideRangeField } from '../_components/picker-field/range-field-context'
 import { fieldDecoratorProps } from '../field-decorator/props'
-import { dateText as t } from '../locale/date-text'
+import { defaultDateRangePlaceholder, defaultDateTextDatePickerHint } from '../locale/defaults/date'
+import { defaultFieldDateRangeEnd, defaultFieldDateRangeStart } from '../locale/defaults/field'
+import { useI18n } from '../locale/runtime'
 import { isDateSelectionValid } from './date-rules'
 import { dateEventPayload, formatDateValue } from './date-value'
 import DatePanel from './DatePanel.vue'
 import { dateFieldPanelOptions } from './field-panel-options'
 import { provideRangeRenderer } from './range-renderer'
 
+const dateFieldDefaults: Record<string, string> = {
+  datePickerHint: defaultDateTextDatePickerHint,
+  dateRangePlaceholder: defaultDateRangePlaceholder,
+  dateRangeStart: defaultFieldDateRangeStart,
+  dateRangeEnd: defaultFieldDateRangeEnd,
+}
+
 export function dateFieldAdapter(range: boolean, renderer?: Component): FieldPresentationAdapter {
   return {
     methods: ['focus', 'blur'],
-    setup: range
-      ? () => {
-          provideRangeField()
-          if (renderer) {
-            provideRangeRenderer(renderer)
-          }
+    setup: () => {
+      if (range) {
+        provideRangeField()
+        if (renderer) {
+          provideRangeRenderer(renderer)
         }
-      : undefined,
+      }
+      const { message } = useI18n(dateFieldDefaults)
+      return { t: (key: string) => message<string>(key) }
+    },
     reference: range
-      ? ({ props, attrs, value, clear, emit, slots, disabled, readonly, open, setOpen, referenceRef, size }) =>
+      ? ({ props, attrs, value, clear, emit, slots, disabled, readonly, open, setOpen, referenceRef, size, state }) =>
           h(
             PickerField,
             {
@@ -37,11 +48,11 @@ export function dateFieldAdapter(range: boolean, renderer?: Component): FieldPre
               texts: [0, 1].map((index) => formatDateValue(value?.[index], props)),
               placeholder: Array.isArray(props.placeholder)
                 ? props.placeholder[0]
-                : (props.placeholder ?? t('dateRangePlaceholder')),
+                : (props.placeholder ?? state?.t('dateRangePlaceholder')),
               singleEmptyReference: !open && !Array.isArray(props.placeholder),
               placeholders: Array.isArray(props.placeholder)
                 ? props.placeholder
-                : [t('dateRangeStart'), t('dateRangeEnd')],
+                : [state?.t('dateRangeStart'), state?.t('dateRangeEnd')],
               range: true,
               openTriggerTarget: props.openTriggerTarget,
               separator: props.separator,
@@ -88,7 +99,7 @@ export function dateFieldAdapter(range: boolean, renderer?: Component): FieldPre
           )
       : undefined,
     defaultPresentation: 'popup',
-    placeholder: range ? undefined : () => t('datePickerHint'),
+    placeholder: range ? undefined : (_props, state) => state?.t('datePickerHint'),
     text: (value, props) =>
       (Array.isArray(value) ? value : [value])
         .map((part) => formatDateValue(part, props))

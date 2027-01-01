@@ -73,3 +73,23 @@ test('changing fullscreen migrates the overlay and restores only owned positioni
   await update(el, false)
   expect(el.classList.contains(`${prefix}-parent--relative`)).toBe(true)
 })
+
+test('fullscreen loading locks documentElement when page scrolling lives on html', async () => {
+  const root = document.documentElement
+  const rootStyle = root.style.cssText
+  root.style.cssText = 'overflow-x: hidden; overflow-y: auto;'
+  try {
+    const first = host({ loading: true, fullscreen: true })
+    const second = host({ loading: true, fullscreen: true })
+    expect(root.style.overflow).toBe('hidden')
+    expect(document.body.classList.contains(`${prefix}-parent--hidden`)).toBe(true)
+    await update(first, false)
+    expect(root.style.overflow).toBe('hidden')
+    await update(second, false)
+    expect(root.style.overflowX).toBe('hidden')
+    expect(root.style.overflowY).toBe('auto')
+    expect(document.body.classList.contains(`${prefix}-parent--hidden`)).toBe(false)
+  } finally {
+    root.style.cssText = rootStyle
+  }
+})

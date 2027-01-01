@@ -1,13 +1,13 @@
-import { injectLocaleProvider } from '../../locale-provider/provide'
-import { dateText as t } from '../../locale/date-text'
+import { dateDefaults } from '../../locale/date-text'
+import { useI18n } from '../../locale/runtime'
 
 export function useDateFieldLocale() {
-  const { t: provided } = injectLocaleProvider()
+  const { message } = useI18n(dateDefaults)
   return {
     placeholder: (_range: boolean, _type = 'date') => '',
-    nextDay: () => (provided ?? t)('timeRangeNextDay'),
-    title: () => (provided ?? t)('pickerTitle'),
-    cancel: () => (provided ?? t)('pickerCancelButtonText'),
-    confirm: () => (provided ?? t)('pickerConfirmButtonText'),
+    nextDay: () => message<string>('timeRangeNextDay'),
+    title: () => message<string>('pickerTitle'),
+    cancel: () => message<string>('pickerCancelButtonText'),
+    confirm: () => message<string>('pickerConfirmButtonText'),
   }
 }

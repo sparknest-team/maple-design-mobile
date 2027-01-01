@@ -16,7 +16,7 @@
 
     <Menu
       ref="menuRef"
-      v-model:open="computedOpen"
+      :open="computedOpen"
       :disabled="triggerDisabled"
       :trigger="trigger"
       :placement="placement"
@@ -26,6 +26,7 @@
       :offset-x="offsetX"
       :offset-y="offsetY"
       :hide-on-select="hideOnSelect"
+      @update:open="handleOpenChange"
       @select="handleSelect"
     >
       <Button
@@ -54,9 +55,8 @@ import { computed, ref } from 'vue'
 import { IconMenuDown } from '@maple-design/icons-vue'
 import Button from '../button/base'
 import ButtonGroup from '../button/ButtonGroup.vue'
-import { injectLocaleProvider } from '../locale-provider/provide'
-import { defaultLocaleReady, t } from '../locale/state'
-import { defaultMoreActions } from '../locale/zh-CN'
+import { defaultMoreActions } from '../locale/defaults/common'
+import { useLocaleMessage } from '../locale/runtime'
 import type { MenuInstance } from '../menu'
 import Menu from '../menu/Menu.vue'
 import { createNamespace } from '../utils/components'
@@ -71,7 +71,7 @@ const emit = defineEmits(['update:open', 'open-change', 'select', 'click'])
 
 const { n } = createNamespace('split-button')
 const menuRef = ref<MenuInstance>()
-const { t: localize } = injectLocaleProvider()
+const resolveLocale = useLocaleMessage()
 const triggerLabel = computed(() => {
   const attrs = props.triggerButtonProps
   if (attrs?.['aria-label'] != null) {
@@ -80,24 +80,18 @@ const triggerLabel = computed(() => {
   if (attrs?.['aria-labelledby'] != null) {
     return undefined
   }
-  return (
-    localize?.('splitButton.moreActions') ??
-    t('splitButton.moreActions') ??
-    (defaultLocaleReady.value ? 'More actions' : defaultMoreActions)
-  )
+  return String(resolveLocale('splitButton.moreActions', defaultMoreActions, 'More actions'))
 })
 const actionDisabled = computed(() => !!(props.disabled || props.buttonProps?.disabled))
 const triggerDisabled = computed(() => !!(props.disabled || props.triggerButtonProps?.disabled))
 
 const uncontrolledOpen = ref(props.defaultOpen)
-const computedOpen = computed({
-  get: () => props.open ?? uncontrolledOpen.value,
-  set: (open: boolean) => {
-    uncontrolledOpen.value = open
-    emit('update:open', open)
-    emit('open-change', open)
-  },
-})
+const computedOpen = computed(() => props.open ?? uncontrolledOpen.value)
+const handleOpenChange = (open: boolean) => {
+  uncontrolledOpen.value = open
+  emit('update:open', open)
+  emit('open-change', open)
+}
 
 const handleSelect = (value: unknown, option: Record<string, unknown>, event: Event) =>
   emit('select', value, option, event)

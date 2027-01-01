@@ -40,7 +40,7 @@ export type { CascaderTriggerOptions } from './trigger-options'
 export type {
   CascaderBaseValue,
   CascaderOptionInfo,
-  CascaderReadScope,
+  CascaderReadSlotProps,
   CascaderEmits,
   CascaderSlots,
   CascaderExpose,

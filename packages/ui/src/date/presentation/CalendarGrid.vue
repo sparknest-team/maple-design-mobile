@@ -114,8 +114,8 @@ import dayjs, { type Dayjs } from 'dayjs'
 import utc from 'dayjs/plugin/utc.js'
 import weekOfYear from 'dayjs/plugin/weekOfYear.js'
 import { navigateTemporalColumns, navigateTemporalGrid } from '../../_utils/temporal-keyboard'
-import { injectLocaleProvider } from '../../locale-provider/provide'
-import { dateText as t } from '../../locale/date-text'
+import { dateDefaults } from '../../locale/date-text'
+import { useI18n } from '../../locale/runtime'
 import MpPicker from '../../picker/base'
 import { createNamespace } from '../../utils/components'
 import { calendarGridLayout, calendarPeriodStart } from '../calendar-grid-layout'
@@ -163,8 +163,7 @@ const emit = defineEmits<{
   (event: 'navigate', value: string | string[]): void
 }>()
 
-const { t: provided } = injectLocaleProvider()
-const translate = (key: string) => (provided ?? t)(key as any)
+const { message: translate } = useI18n(dateDefaults)
 
 const civil = (value?: string) => {
   if (!value) {

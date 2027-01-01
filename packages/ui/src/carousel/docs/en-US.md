@@ -21,7 +21,7 @@ Autoplay interval is business playback cadence (business-clock), not CSS duratio
 
 ### Multiple Slides Per View
 
-The demo shows 2.5 items and lets you drag or toggle acceptance and looping. Current is the parent-accepted page index starting at 1, Proposal records requests, and Changes counts change notifications. When updates are rejected, a request or change does not mean the model changed. Accepted updates allow dragging in either direction; disabling looping prevents crossing the ends.
+The demo shows 2.5 items and lets you drag or toggle acceptance and looping. Current is the parent-accepted page index starting at 0, Proposal records requests, and Changes counts change notifications. When updates are rejected, a request or change does not mean the model changed. Accepted updates allow dragging in either direction; disabling looping prevents crossing the ends.
 
 ```demo
 ../example/demos/multi-slides.en-US.vue
@@ -35,19 +35,19 @@ The demo shows 2.5 items and lets you drag or toggle acceptance and looping. Cur
 
 ### auto-sized
 
-Reverse cards reorders the same uniquely keyed cards (their distinct widths are the Demo keys). Current is positional, not a business-card identity: slide number 2 changes from 220px to 180px without changing the index or event count. Drag left to slide number 3, restore order to show 180px there, then drag right to slide number 2. Reordering alone emits no change. Arbitrary insertion/sorting, identity-following selection, reordering during a held gesture and physical touch remain unverified.
+Reverse cards reorders the same uniquely keyed cards (their distinct widths are the Demo keys). Current is positional, not a business-card identity: index 1 changes from 220px to 180px without changing the index or event count. Drag left to index 2, restore order to show 180px there, then drag right to index 1. Reordering alone emits no change. Arbitrary insertion/sorting, identity-following selection, reordering during a held gesture and physical touch remain unverified.
 
-When the active fifth card is removed, parent Current stays 5 without another change; the view clamps it to the remaining fourth card and centers that card. A subsequent left drag wraps to 1 and updates the model once. Applications that need immediate parent-index correction must update current themselves. Arbitrary reordering and deletion during a held gesture remain unverified.
+When the active fifth card is removed, parent Current stays 4 without another change; the view clamps it to the remaining fourth card (index 3) and centers that card. A subsequent left drag wraps to 0 and updates the model once. Applications that need immediate parent-index correction must update current themselves. Arbitrary reordering and deletion during a held gesture remain unverified.
 
-Empty temporarily removes every card: navigation is disabled and dragging emits no change. Turning it off restores the configured cards without switching. Clearing and restoring from slide number 1 allows a subsequent right drag to wrap to the last item. This does not cover nonzero out-of-range controlled indices or clearing during a held gesture.
+Empty temporarily removes every card: navigation is disabled and dragging emits no change. Turning it off restores the configured cards without switching. Clearing and restoring from index 0 allows a subsequent right drag to wrap to the last item. This does not cover nonzero out-of-range controlled indices or clearing during a held gesture.
 
-Clearing from slide number 4 retains the parent Current and change count. Restoring centers the last card; the next left drag wraps to 1 and emits once. Empty content does not force the controlled parent value to 0. Active-card deletion, arbitrary invalid indices and clearing during a held gesture remain unverified.
+Clearing from index 3 retains the parent Current and change count. Restoring centers the last card; the next left drag wraps to 0 and emits once. Empty content does not force the controlled parent value to 0. Active-card deletion, arbitrary invalid indices and clearing during a held gesture remain unverified.
 
 Extra card appends a 200px fifth item without changing a valid current index or incrementing Changes. Drag right from the first item to reach it, then right again to the original last item before removing the extra card. The index and count stay unchanged; dragging left then wraps across the restored four-item boundary. This covers removing an inactive final item, not deleting the active item, arbitrary reordering, or changes during a held gesture.
 
 Drag to the last item, then enable Wider cards (80px added per item) and the 300px viewport. Resizing does not change the model or increment Changes: the current 340px card recenters, and a left drag can wrap to the first item. Restoring both switches recenters again. This paragraph describes ResizeObserver updates after a completed gesture, not resizing while holding a drag.
 
-Items have different widths. Dragging keeps the current item centered and can loop across either end. Current shows the accepted page index starting at 1; Changes counts change notifications.
+Items have different widths. Dragging keeps the current item centered and can loop across either end. Current shows the accepted page index starting at 0; Changes counts change notifications.
 
 ```demo
 ../example/demos/auto-sized.en-US.vue
@@ -119,7 +119,7 @@ The active slide uses full scale and opacity; neighboring slides are scaled down
 
 ### Autoplay
 
-The demo uses a 2000ms interval. Displayed slide numbers start at 1; API indices remain one-based. Toggle playback off/on to stop/resume. Focus inside the carousel also pauses playback.
+The demo uses a 2000ms interval. Displayed slide numbers start at 1; API indices are zero-based. Toggle playback off/on to stop/resume. Focus inside the carousel also pauses playback.
 
 Enable autoplay with `auto-play`. `true` uses a 3000ms interval; a number is the interval in milliseconds.
 
@@ -200,18 +200,18 @@ If a focused slide becomes inaccessible through navigation or removal, focus mov
 
 The autoplay example sets `auto-play=false` on focus entry and provides an external switch for an explicit restart. The component itself only pauses temporarily while focus is inside; playback resumes on blur. This differs from the WAI-ARIA APG recommendation to stop on focus until the user explicitly restarts, and is not a claim of full APG conformance; applications requiring that behavior should control playback state. Reduced motion disables transitions but does not by itself stop automatic navigation.
 
-Slide numbers start at 1; finite fractions are truncated toward zero and then wrapped or clamped according to `loop`. Finite `move-speed` values use non-negative milliseconds; non-finite values use the CSS transition duration. The root is a named region and default indicator buttons have localized slide names and current state; their container has no separate group name. `line` and `slider` share the same default bar dimensions; `slider` can grow into available container space and is not draggable.
+Slide indices start at 0; finite fractions are truncated toward zero and then wrapped or clamped according to `loop`. Finite `move-speed` values use non-negative milliseconds; non-finite values use the CSS transition duration. The root is a named region and default indicator buttons have localized slide names (1-based human display) and current state; their container has no separate group name. `line` and `slider` share the same default bar dimensions; `slider` can grow into available container space and is not draggable.
 
 ## API
 
 ### Carousel Props
 
-Use ordinary `v-model`. `modelValue` is the current slide number, starting at 1. `defaultValue` initializes uncontrolled state only on creation; later changes do not reset it. An explicit bound value takes precedence. Initialization does not emit `update:modelValue`.
+Use ordinary `v-model`. `modelValue` is the current slide index, starting at 0. `defaultValue` initializes uncontrolled state only on creation; later changes do not reset it. An explicit bound value takes precedence. Initialization does not emit `update:modelValue`.
 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `model-value` | Controlled one-based slide number | `number` | `undefined` |
-| `default-value` | Uncontrolled initial index | `number` | `1` |
+| `model-value` | Controlled zero-based slide index | `number` | `undefined` |
+| `default-value` | Uncontrolled initial zero-based index | `number` | `0` |
 | `loop` | Loop without duplicating instances | `boolean` | `true` |
 | `auto-play` | Autoplay configuration | `boolean \| number \| CarouselAutoPlayConfig` | `false` |
 | `move-speed` | Explicit duration in milliseconds | `number` | `undefined (token)` |
@@ -239,7 +239,7 @@ Use ordinary `v-model`. `modelValue` is the current slide number, starting at 1.
 | `next-button-aria-label` | Next button accessible name | `string` | Locale |
 
 ### Model and interaction
-Public slide numbers start at 1. Controlled actions emit update:model-value, then change(slideNumber, previousSlideNumber, isManual), and do not move until the parent accepts current. External assignments do not emit change. Method option event:false suppresses only change, not the model proposal. isManual is true for user actions and false for autoplay.
+Public slide indices start at 0. Controlled actions emit update:model-value, then change(index, previousIndex, isManual), and do not move until the parent accepts current. External assignments do not emit change. Method option event:false suppresses only change, not the model proposal. isManual is true for user actions and false for autoplay.
 
 loop moves existing children across boundaries without cloning component instances. Without looping or centering, the final viewport is clamped to avoid empty space; selection can move within the final visible group without moving the track. Partly visible slides remain accessible; fully offscreen slides are inert. fade displays one slide. auto uses explicit CarouselItem width horizontally or height vertically; vertical mode requires a container height. Only CarouselItem children, including those inside Vue Fragments, count as slides; comments and ordinary elements do not.
 
@@ -248,20 +248,20 @@ auto-play=true uses 3000ms and pauses on hover; a number sets milliseconds witho
 ### Carousel Events
 | Event | Arguments |
 | --- | --- |
-| update:model-value | slideNumber: number |
-| change | slideNumber: number, previousSlideNumber: number, isManual: boolean |
+| update:model-value | index: number |
+| change | index: number, previousIndex: number, isManual: boolean |
 
 ### Carousel Slots
 | Slot | Arguments |
 | --- | --- |
 | default | CarouselItem |
-| prev / next / indicator | { slideNumber, length, hovering, prev, next, to, resize } |
+| prev / next / indicator | { index, length, hovering, prev, next, to, resize } |
 
 ### Carousel Methods
 | Method | Signature |
 | --- | --- |
 | prev / next | (options?: CarouselToOptions) => void |
-| to | (slideNumber: number, options?: CarouselToOptions) => void |
+| to | (index: number, options?: CarouselToOptions) => void |
 | resize | () => void |
 
 CarouselItem has no own props, events or methods. Its default slot supplies slide content.

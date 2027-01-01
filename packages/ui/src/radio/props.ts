@@ -56,10 +56,11 @@ export const radioGroupProps = {
 }
 export type RadioProps = ExtractPublicPropTypes<typeof radioProps>
 export type RadioGroupProps = ExtractPublicPropTypes<typeof radioGroupProps>
-export interface RadioMethods {
+export interface RadioExpose {
   select(): void
   focus(options?: FocusOptions): void
   blur(): void
 }
+export type RadioMethods = RadioExpose
 
 export type { RadioEmits, RadioGroupEmits, RadioSlots, RadioGroupSlots } from './types'

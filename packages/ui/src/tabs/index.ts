@@ -46,7 +46,17 @@ export {
   _TabItem as TabItem,
   _TabsItems as TabsItems,
 }
-export * from './props'
+export { tabsProps, tabNavProps, tabItemProps, tabPaneProps, tabsNavsProps, tabsItemsProps }
+export type {
+  TabsName,
+  TabsVariant,
+  TabsProps,
+  TabNavProps,
+  TabItemProps,
+  TabPaneProps,
+  TabsNavsProps,
+  TabsItemsProps,
+} from './props'
 export type {
   TabsEmits,
   TabsSlots,

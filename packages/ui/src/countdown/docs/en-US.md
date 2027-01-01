@@ -100,15 +100,15 @@ You can change the format while paused. Call reset to start another countdown. E
 | Event | Description | Callback arguments |
 | ----- | -------------- | -------- |
 | `end` | Emitted after countdown ended | `-` |
-| `change` | Emitted after countdown changed | `timeData: TimeData` |
+| `change` | Emitted after countdown changed | `timeData: CountdownTimeData` |
 
 ### Countdown Slots
 
 | Name | Description | Arguments |
 | ----- | -------------- | -------- |
-| `default` | Custom content | `timeData: TimeData` |
+| `default` | Custom content | `timeData: CountdownTimeData` |
 
-### TimeData format
+### CountdownTimeData format
 
 | Name | Description | Type |
 | ---- | ------- | -------- |

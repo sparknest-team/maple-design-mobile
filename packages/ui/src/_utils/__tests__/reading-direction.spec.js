@@ -173,11 +173,11 @@ test('carousel next follows ArrowLeft in RTL and respects a local LTR override',
   })
   await settled()
   await wrapper.trigger('keydown', { key: 'ArrowLeft' })
-  expect(wrapper.emitted('update:modelValue').at(-1)).toEqual([2])
+  expect(wrapper.emitted('update:modelValue').at(-1)).toEqual([1])
   await wrapper.setProps({ dir: 'ltr' })
   await settled()
   await wrapper.trigger('keydown', { key: 'ArrowLeft' })
-  expect(wrapper.emitted('update:modelValue').at(-1)).toEqual([1])
+  expect(wrapper.emitted('update:modelValue').at(-1)).toEqual([0])
 })
 
 test('logical popup alignments reverse while physical sides and vertical alignment stay physical', () => {

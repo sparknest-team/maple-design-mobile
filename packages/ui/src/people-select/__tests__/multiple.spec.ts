@@ -86,7 +86,7 @@ test('multiple reading resolves fallback per identity and actions receive their 
   const action = vi.fn()
   const fallback = vi.fn((id: string) => ({ value: id, label: `Person ${id}` }))
   const owner = setup({
-    isLabel: true,
+    readPretty: true,
     modelValue: ['x', 'y'],
     options: [],
     fallbackOption: fallback,
@@ -114,7 +114,7 @@ test('deferred reference respects disabled fallback for unmatched people', async
     editMode: 'popup',
     modelValue: ['b', 'unknown-id', 'a'],
     fallbackOption: false,
-    defaultText: 'Unavailable',
+    emptyText: 'Unavailable',
   })
   const label = () => owner.get('[aria-haspopup="dialog"]').text()
   expect(label()).toContain('Bob, Unavailable, Alice')

@@ -4,8 +4,11 @@
     v-if="previewImages.length"
     ref="previewRef"
     v-bind="previewBindings"
-    v-model:open="mergedOpen"
+    :open="mergedOpen"
     :src="currentUrl"
+    :resolve-url="bridgedResolveUrl"
+    :before-download="bridgedBeforeDownload"
+    @update:open="mergedOpen = $event"
     @prev="prev"
     @next="next"
     @open="$emit('open')"
@@ -13,7 +16,8 @@
     @close="$emit('close')"
     @closed="$emit('closed')"
     @key-escape="$emit('key-escape')"
-    @long-press="$emit('long-press', mergedCurrent + 1)"
+    @long-press="$emit('long-press', mergedCurrent)"
+    @download="handleGroupDownload"
   >
     <template #image="{ scale, rotate, translateX, translateY, moving, previewedImgProps }">
       <div
@@ -38,6 +42,7 @@
             :style="[previewedImgProps?.style, slideImageStyle(index, scale, rotate, translateX, translateY)]"
             :draggable="false"
             @click.stop
+            @error="handleSlideError(index, image)"
             @dragstart.prevent
             @contextmenu="imagePreventDefault && $event.preventDefault()"
           />
@@ -70,14 +75,14 @@
       >
         ›
       </button>
-      <slot name="indicator" :image-number="mergedCurrent + 1" :length="previewImages.length">
+      <slot name="indicator" :index="mergedCurrent" :length="previewImages.length">
         <div v-if="previewImages.length > 1" :class="n('indicator')" dir="ltr">
           {{ mergedCurrent + 1 }} / {{ previewImages.length }}
         </div>
       </slot>
     </template>
-    <template v-if="$slots.extra" #extra><slot name="extra" :url="currentUrl" /></template>
-    <template v-if="$slots.actions" #actions><slot name="actions" :url="currentUrl" /></template>
+    <template v-if="$slots.extra" #extra><slot name="extra" :url="currentUrl" :index="mergedCurrent" /></template>
+    <template v-if="$slots.actions" #actions><slot name="actions" :url="currentUrl" :index="mergedCurrent" /></template>
   </ImagePreview>
 </template>
 
@@ -98,7 +103,13 @@ import {
 } from 'vue'
 import { useDirection } from '../_utils/direction'
 import { createNamespace } from '../utils/components'
-import type { ImagePreviewGroupSlots, ImagePreviewInstance } from './api'
+import type {
+  ImageBeforeDownload,
+  ImageDownloadContext,
+  ImagePreviewGroupSlots,
+  ImagePreviewInstance,
+  ImagePreviewResolveUrl,
+} from './api'
 import { useImagePreviewGroupState } from './composables/useImagePreviewGroup'
 import { PreviewGroupInjectionKey } from './context'
 import { imagePreviewGroupProps } from './groupProps'
@@ -124,10 +135,11 @@ export default defineComponent({
     'closed',
     'key-escape',
     'long-press',
+    'download',
   ],
   setup(props, { emit }) {
     const actionLabels = useActionLabels()
-    const previousImageNumber = ref(props.modelValue ?? props.defaultValue)
+    const previousIndex = ref(props.modelValue ?? props.defaultValue)
     const group = useImagePreviewGroupState({
       images: toRef(props, 'images'),
       open: toRef(props, 'open'),
@@ -138,31 +150,36 @@ export default defineComponent({
         emit('update:open', open)
         emit('open-change', open)
       },
-      onCurrentChange: (imageNumber) => {
-        const previous = previousImageNumber.value
-        previousImageNumber.value = imageNumber
-        emit('update:modelValue', imageNumber)
-        emit('change', imageNumber, previous)
+      onCurrentChange: (index) => {
+        const previous = previousIndex.value
+        previousIndex.value = index
+        emit('update:modelValue', index)
+        emit('change', index, previous)
       },
     })
     watch(
       () => props.modelValue,
       (value) => {
         if (value !== undefined) {
-          previousImageNumber.value = value
+          previousIndex.value = value
         }
       },
       { flush: 'sync' },
     )
     const previewRef = ref<ImagePreviewInstance>()
     onUpdated(() => group.refreshOrder())
-    const currentUrl = computed(() => group.previewImages.value[group.mergedCurrent.value])
+    const resolvedUrls = ref<Record<number, string>>({})
+    const retriedIndices = new Set<number>()
+    const resolvingIndices = new Set<number>()
+    let groupResolveGen = 0
+    const effectiveImages = computed(() => group.previewImages.value.map((src, idx) => resolvedUrls.value[idx] ?? src))
+    const currentUrl = computed(() => effectiveImages.value[group.mergedCurrent.value])
     const visualCurrent = ref(0)
     const trackInstant = ref(false)
     const trackImages = computed(() =>
-      props.loop && group.previewImages.value.length > 1
-        ? [...group.previewImages.value, ...group.previewImages.value, ...group.previewImages.value]
-        : group.previewImages.value,
+      props.loop && effectiveImages.value.length > 1
+        ? [...effectiveImages.value, ...effectiveImages.value, ...effectiveImages.value]
+        : effectiveImages.value,
     )
     const trackRef = ref<HTMLElement>()
     const { isRtl } = useDirection(() => trackRef.value)
@@ -178,9 +195,199 @@ export default defineComponent({
     let releaseFrame: number | undefined
     let paintFrame: number | undefined
     const previewBindings = computed(() => {
-      const { images, modelValue, defaultValue, loop, open, defaultOpen, ...shared } = props
+      const {
+        images,
+        modelValue,
+        defaultValue,
+        loop,
+        open,
+        defaultOpen,
+        resolveUrl: _resolveUrl,
+        beforeDownload: _beforeDownload,
+        ...shared
+      } = props
+      void _resolveUrl
+      void _beforeDownload
       return shared
     })
+
+    function cancelGroupInFlight() {
+      groupResolveGen++
+      resolvingIndices.clear()
+    }
+    function resetGroupResolved() {
+      cancelGroupInFlight()
+      resolvedUrls.value = {}
+      retriedIndices.clear()
+    }
+    function hasResolverAtIndex(index: number) {
+      const childResolve = !group.isDataMode.value ? group.getChildHandlers(index)?.resolveUrl : undefined
+      return Boolean(childResolve || props.resolveUrl)
+    }
+    async function resolveIndexForPreview(index: number, isRetry: boolean, failedSrc?: string) {
+      if (
+        typeof window === 'undefined' ||
+        !available() ||
+        !group.mergedOpen.value ||
+        index < 0 ||
+        index >= group.previewImages.value.length
+      ) {
+        return
+      }
+      if (!isRetry && (resolvedUrls.value[index] !== undefined || resolvingIndices.has(index))) {
+        return
+      }
+      const childResolve = !group.isDataMode.value ? group.getChildHandlers(index)?.resolveUrl : undefined
+      const groupResolve = props.resolveUrl
+      if (!childResolve && !groupResolve) {
+        return
+      }
+      const gen = groupResolveGen
+      const baseSrc = isRetry
+        ? (failedSrc ?? resolvedUrls.value[index] ?? (group.previewImages.value[index] || undefined))
+        : group.isDataMode.value
+          ? group.previewImages.value[index]
+          : group.previewImages.value[index] || undefined
+      resolvingIndices.add(index)
+      try {
+        const nextUrl = childResolve
+          ? await childResolve({ src: baseSrc, action: 'preview' })
+          : await groupResolve!({ src: baseSrc, index, action: 'preview' })
+        if (!available() || !group.mergedOpen.value || gen !== groupResolveGen) {
+          return
+        }
+        if (typeof nextUrl === 'string' && nextUrl.length > 0 && (!isRetry || nextUrl !== failedSrc)) {
+          resolvedUrls.value = { ...resolvedUrls.value, [index]: nextUrl }
+        } else if (isRetry && resolvedUrls.value[index] !== undefined) {
+          const next = { ...resolvedUrls.value }
+          delete next[index]
+          resolvedUrls.value = next
+        }
+      } catch {
+        if (isRetry && resolvedUrls.value[index] !== undefined) {
+          const next = { ...resolvedUrls.value }
+          delete next[index]
+          resolvedUrls.value = next
+        }
+      } finally {
+        if (gen === groupResolveGen) {
+          resolvingIndices.delete(index)
+        }
+      }
+    }
+    function handleSlideError(slideIndex: number, failedSrc?: string) {
+      const length = effectiveImages.value.length
+      if (!length) {
+        return
+      }
+      const realIndex = slideIndex % length
+      if (!hasResolverAtIndex(realIndex)) {
+        return
+      }
+      if (retriedIndices.has(realIndex)) {
+        if (resolvedUrls.value[realIndex] !== undefined) {
+          const next = { ...resolvedUrls.value }
+          delete next[realIndex]
+          resolvedUrls.value = next
+        }
+        return
+      }
+      retriedIndices.add(realIndex)
+      void resolveIndexForPreview(realIndex, true, failedSrc)
+    }
+
+    const bridgedResolveUrl = computed<ImagePreviewResolveUrl | undefined>(() => {
+      const index = group.mergedCurrent.value
+      const childResolve = !group.isDataMode.value ? group.getChildHandlers(index)?.resolveUrl : undefined
+      const groupResolve = props.resolveUrl
+      if (!childResolve && !groupResolve) {
+        return undefined
+      }
+      const fn: ImagePreviewResolveUrl & { __downloadOnly?: boolean } = (ctx) => {
+        if (ctx.action !== 'download') {
+          return ctx.src
+        }
+        if (childResolve) {
+          return childResolve({ src: ctx.src, action: 'download' })
+        }
+        return groupResolve!({ src: ctx.src, index, action: 'download' })
+      }
+      fn.__downloadOnly = true
+      return fn
+    })
+    const bridgedBeforeDownload = computed<ImageBeforeDownload | undefined>(() => {
+      const index = group.mergedCurrent.value
+      const childBeforeDownload = !group.isDataMode.value ? group.getChildHandlers(index)?.beforeDownload : undefined
+      const groupBeforeDownload = props.beforeDownload
+      if (!childBeforeDownload && !groupBeforeDownload) {
+        return undefined
+      }
+      return (ctx) => {
+        if (childBeforeDownload) {
+          return childBeforeDownload({ url: ctx.url })
+        }
+        return groupBeforeDownload!({ url: ctx.url, index })
+      }
+    })
+    function handleGroupDownload(ctx: ImageDownloadContext) {
+      const index = group.mergedCurrent.value
+      const childHandlers = !group.isDataMode.value ? group.getChildHandlers(index) : undefined
+      childHandlers?.onDownload?.({ url: ctx.url })
+      emit('download', { url: ctx.url, index })
+    }
+
+    watch(
+      () =>
+        [
+          group.previewImages.value,
+          props.resolveUrl,
+          group.isDataMode.value
+            ? undefined
+            : group.registeredEntries.value.map(([id, r]) => [id, r.url, r.handlers?.resolveUrl] as const),
+        ] as const,
+      ([images, resolver, childRecords], prev) => {
+        const [prevImages, prevResolver, prevChildRecords] = prev ?? []
+        const imagesChanged =
+          !prevImages || images.length !== prevImages.length || images.some((url, idx) => url !== prevImages[idx])
+        const resolverChanged = resolver !== prevResolver
+        const childrenChanged =
+          Boolean(childRecords) !== Boolean(prevChildRecords) ||
+          Boolean(
+            childRecords &&
+            prevChildRecords &&
+            (childRecords.length !== prevChildRecords.length ||
+              childRecords.some(
+                (rec, idx) =>
+                  rec[0] !== prevChildRecords[idx][0] ||
+                  rec[1] !== prevChildRecords[idx][1] ||
+                  rec[2] !== prevChildRecords[idx][2],
+              )),
+          )
+        if (imagesChanged || resolverChanged || childrenChanged) {
+          resetGroupResolved()
+          if (group.mergedOpen.value) {
+            void resolveIndexForPreview(group.mergedCurrent.value, false)
+          }
+        }
+      },
+    )
+    watch(
+      [group.mergedOpen, group.mergedCurrent],
+      ([isOpen, current], prev) => {
+        const wasOpen = prev?.[0] ?? false
+        if (!isOpen) {
+          if (wasOpen) {
+            cancelGroupInFlight()
+          }
+          return
+        }
+        if (!wasOpen) {
+          retriedIndices.clear()
+        }
+        void resolveIndexForPreview(current, false)
+      },
+      { immediate: true },
+    )
 
     provide(PreviewGroupInjectionKey, {
       registerImageUrl: group.registerImageUrl,
@@ -197,7 +404,9 @@ export default defineComponent({
       const length = group.previewImages.value.length
       return props.loop && length > 1 ? length + index : index
     }
-    const available = () => active && !disposed
+    function available() {
+      return active && !disposed
+    }
     function cancelFrames() {
       instantGeneration++
       if (releaseFrame !== undefined) {
@@ -425,6 +634,7 @@ export default defineComponent({
     })
     onBeforeUnmount(() => {
       disposed = true
+      resetGroupResolved()
       suspend()
     })
 
@@ -471,19 +681,14 @@ export default defineComponent({
       }
       scheduleRecenter()
     }
-    function to(imageNumber: number) {
-      toIndex(imageNumber - 1)
+    function to(index: number) {
+      toIndex(index)
     }
-    function open(imageNumber = 1) {
-      if (
-        !available() ||
-        !Number.isInteger(imageNumber) ||
-        imageNumber < 1 ||
-        imageNumber > group.previewImages.value.length
-      ) {
+    function open(index = 0) {
+      if (!available() || !Number.isInteger(index) || index < 0 || index >= group.previewImages.value.length) {
         return
       }
-      toIndex(imageNumber - 1)
+      toIndex(index)
       if (available()) {
         group.mergedOpen.value = true
       }
@@ -571,7 +776,11 @@ export default defineComponent({
       trackStyle,
       slideImageStyle,
       handleTrackTransitionEnd,
+      handleSlideError,
       previewBindings,
+      bridgedResolveUrl,
+      bridgedBeforeDownload,
+      handleGroupDownload,
       open,
       close,
       prev,

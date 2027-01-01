@@ -120,9 +120,9 @@
 | empty-value      | 清空后提交的值，可传值或工厂函数                             | SwitchValue \| null \| (() => SwitchValue \| null)                   | undefined |
 | empty-values | 空值识别列表；完整覆盖继承配置。[空值规则](/zh-CN/guide/empty-values/) | readonly unknown[] | 继承字段空值策略 |
 | empty-text | 阅读空文案；字段 > FormItem > Form | string | - |
-| edit-mode        | 编辑模式；未设置时继承 FormItem/Form，平台值域见编辑模式说明 | FieldEditMode<br>`'direct' \| 'popup'` | undefined |
+| edit-mode        | 编辑模式；未设置时继承 FormItem/Form，平台值域见编辑模式说明 | FormFieldEditMode<br>`'direct' \| 'popup'` | undefined |
 | read-pretty      | 纯阅读展示，独立于 readonly                                  | boolean                                                              | undefined |
-| before-commit    | 编辑层保存前的可取消拦截器                                   | BeforeFieldCommit                                                    | undefined |
+| before-commit    | 编辑层保存前的可取消拦截器                                   | FormBeforeFieldCommit                                                | undefined |
 | open             | 编辑层受控打开状态                                           | boolean                                                              | undefined |
 | default-open     | 编辑层非受控初始状态                                         | boolean                                                              | false     |
 | popup-container  | 编辑层挂载容器                                               | PopupContainer                                                       | undefined |

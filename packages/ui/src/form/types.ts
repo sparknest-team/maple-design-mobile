@@ -9,27 +9,32 @@ export interface FormRuleContext {
 /** 函数仅 true 通过，其他正常返回值转成错误文字；Promise 拒绝保持可观察。 */
 export type FormRule<Value = any> = ((value: Value, context: FormRuleContext) => unknown) | ZodType<any, Value>
 export type FormRules = Record<string, FormRule | FormRule[]>
-export interface ValidatedError extends FormFieldError {
+export interface FormValidatedError extends FormFieldError {
   label: string
   value: unknown
   type: string
   isRequiredError: boolean
 }
-export type FormValidateErrors<Error extends FormFieldError = ValidatedError> = ControllerErrors<Error>
-export interface FieldData {
+export type ValidatedError = FormValidatedError
+export type FormValidateErrors<Error extends FormFieldError = FormValidatedError> = ControllerErrors<Error>
+export interface FormFieldData {
   value?: unknown
   status?: 'success' | 'warning' | 'danger' | 'validating' | ''
   message?: string
 }
+export type FieldData = FormFieldData
 
 /** 阻止提交时的编辑会话提示，不伪装成字段规则错误。 */
 export interface FormEditingError {
   field: 'editing'
   message: string
 }
-export type FormSubmitError = ValidatedError | FormEditingError
+export type FormSubmitError = FormValidatedError | FormEditingError
 export interface FormEmits {
-  submit: [data: { values: Record<string, unknown>; errors: Record<string, ValidatedError> | undefined }, event: Event]
+  submit: [
+    data: { values: Record<string, unknown>; errors: Record<string, FormValidatedError> | undefined },
+    event: Event,
+  ]
   'submit-success': [values: Record<string, unknown>, event: Event]
   'submit-failed': [data: { values: Record<string, unknown>; errors: Record<string, FormSubmitError> }, event: Event]
   reset: [event: Event]

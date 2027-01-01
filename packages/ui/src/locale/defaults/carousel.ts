@@ -1,0 +1,5 @@
+export const defaultCarouselLabel = '轮播'
+export const defaultCarouselPrevious = '上一页'
+export const defaultCarouselNext = '下一页'
+export const defaultCarouselSlide = '第 {index} 页，共 {total} 页'
+export const defaultCarouselGoto = '切换到第 {index} 页'

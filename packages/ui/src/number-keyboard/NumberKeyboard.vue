@@ -1,6 +1,6 @@
 <template>
   <mp-popup
-    v-model:open="open"
+    :open="open"
     placement="bottom"
     :class="n('popup-radius')"
     :overlay="overlay"
@@ -16,6 +16,7 @@
     :aria-describedby="describeError($attrs['aria-describedby'])"
     :aria-label="dialogLabel()"
     :aria-labelledby="dialogLabelledby()"
+    @update:open="open = $event"
     @open="$emit('open')"
     @opened="$emit('opened')"
     @close="handlePopupClose"
@@ -90,8 +91,8 @@ import { toNumber } from '@maple-design/shared-vue'
 import { useVModel } from '@maple-design/use-vue'
 import { useFormErrorDescription } from '../form/error-description'
 import MpIcon from '../icon'
-import { injectLocaleProvider } from '../locale-provider/provide'
-import { miscText as t } from '../locale/misc-text'
+import { miscDefaults } from '../locale/misc-text'
+import { useI18n } from '../locale/runtime'
 import MpPopup from '../popup'
 import Ripple from '../ripple'
 import { createNamespace } from '../utils/components'
@@ -144,16 +145,16 @@ export default defineComponent({
   setup(props, { emit }) {
     const attrs = useAttrs()
     const { describe: describeError } = useFormErrorDescription()
-    const translate = injectLocaleProvider().t ?? t
+    const { message, t: translateText } = useI18n(miscDefaults)
     const titleId = `number-keyboard-title-${useId()}`
-    const deleteLabel = computed(() => translate('numberKeyboard.delete') ?? 'Delete')
-    const closeLabel = computed(() => translate('numberKeyboard.done') ?? 'Done')
+    const deleteLabel = computed(() => translateText('numberKeyboard.delete', 'Delete'))
+    const closeLabel = computed(() => translateText('numberKeyboard.done', 'Done'))
     const explicitLabel = () => (typeof attrs['aria-label'] === 'string' ? attrs['aria-label'] : undefined)
     const explicitLabelledby = () =>
       typeof attrs['aria-labelledby'] === 'string' ? attrs['aria-labelledby'] : undefined
     const dialogLabel = () =>
       explicitLabel() ??
-      (!explicitLabelledby() && !props.title ? (translate('numberKeyboard.label') ?? 'Number keyboard') : undefined)
+      (!explicitLabelledby() && !props.title ? translateText('numberKeyboard.label', 'Number keyboard') : undefined)
     const dialogLabelledby = () => explicitLabelledby() ?? (!explicitLabel() && props.title ? titleId : undefined)
     const contentAttrs = () =>
       Object.fromEntries(Object.entries(attrs).filter(([key]) => key !== 'aria-label' && key !== 'aria-labelledby'))
@@ -164,7 +165,7 @@ export default defineComponent({
       defaultValue: props.defaultValue,
     }) as Ref<string>
 
-    const closeText = computed(() => props.closeButtonText ?? translate('cascaderPickerDoneButtonText'))
+    const closeText = computed(() => props.closeButtonText ?? message<string>('cascaderPickerDoneButtonText'))
 
     const numberKeys = computed(() => {
       const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9']

@@ -1,12 +1,25 @@
 <template><Render /></template>
 
 <script setup lang="ts">
-import { computed, h, nextTick, onBeforeUnmount, provide, ref, useAttrs, watch, type VNode } from 'vue'
+import {
+  computed,
+  h,
+  nextTick,
+  onActivated,
+  onBeforeUnmount,
+  onDeactivated,
+  provide,
+  ref,
+  useAttrs,
+  watch,
+  type HTMLAttributes,
+  type VNode,
+} from 'vue'
 import { resolveDirection, useDirection } from '../_utils/direction'
 import { createNamespace } from '../utils/components'
 import { useId } from '../utils/vue-compat'
 import { flatten, focusScope, tabsInjectionKey, type TabEntry } from './context'
-import { tabsProps, type TabsName } from './props'
+import { tabsProps, type TabsBeforeChange, type TabsName } from './props'
 import TabNav from './TabNav.vue'
 import TabsItems from './TabsItems.vue'
 import TabsNavs from './TabsNavs.vue'
@@ -37,7 +50,33 @@ const tabStop = computed(
     [focused.value, active.value].find((key) => key !== undefined && enabled.value.includes(key)) ?? enabled.value[0],
 )
 
-function select(key: TabsName) {
+const guardPending = ref(false)
+let pendingTarget: TabsName | undefined
+let hasPendingTarget = false
+let requestId = 0
+let activeLifecycle = true
+let unmounted = false
+
+function cancelPending() {
+  requestId++
+  guardPending.value = false
+  pendingTarget = undefined
+  hasPendingTarget = false
+}
+
+watch(() => props.modelValue, cancelPending, { flush: 'sync' })
+watch(() => props.beforeChange, cancelPending, { flush: 'sync' })
+onDeactivated(() => {
+  activeLifecycle = false
+  cancelPending()
+})
+onActivated(() => {
+  if (!unmounted) {
+    activeLifecycle = true
+  }
+})
+
+function commitSelect(key: TabsName) {
   if (key === active.value || !enabled.value.includes(key)) {
     return
   }
@@ -46,6 +85,69 @@ function select(key: TabsName) {
   }
   emit('update:modelValue', key)
   emit('change', key)
+}
+
+function select(key: TabsName) {
+  if (!activeLifecycle || unmounted || !enabled.value.includes(key)) {
+    return
+  }
+  if (key === active.value) {
+    if (hasPendingTarget) {
+      cancelPending()
+    }
+    return
+  }
+  if (!props.beforeChange) {
+    commitSelect(key)
+    return
+  }
+  if (guardPending.value && hasPendingTarget && pendingTarget === key) {
+    return
+  }
+  cancelPending()
+  const currentReq = ++requestId
+  const previous = active.value
+  let result: ReturnType<TabsBeforeChange>
+  try {
+    result = props.beforeChange(key, previous)
+  } catch {
+    return
+  }
+  if (currentReq !== requestId || !activeLifecycle || unmounted) {
+    return
+  }
+  if (result && typeof (result as PromiseLike<boolean | void>).then === 'function') {
+    guardPending.value = true
+    pendingTarget = key
+    hasPendingTarget = true
+    void Promise.resolve(result).then(
+      (allowed) => {
+        if (currentReq !== requestId || !activeLifecycle || unmounted) {
+          return
+        }
+        guardPending.value = false
+        pendingTarget = undefined
+        hasPendingTarget = false
+        if (allowed === false) {
+          return
+        }
+        commitSelect(key)
+      },
+      () => {
+        if (currentReq !== requestId) {
+          return
+        }
+        guardPending.value = false
+        pendingTarget = undefined
+        hasPendingTarget = false
+      },
+    )
+    return
+  }
+  if (result === false) {
+    return
+  }
+  commitSelect(key)
 }
 function click(key: TabsName, event: Event) {
   if (!enabled.value.includes(key)) {
@@ -133,7 +235,12 @@ watch(
   },
   { flush: 'post' },
 )
-onBeforeUnmount(clearPendingClose)
+onBeforeUnmount(() => {
+  unmounted = true
+  activeLifecycle = false
+  cancelPending()
+  clearPendingClose()
+})
 
 provide(tabsInjectionKey, {
   props,
@@ -214,6 +321,7 @@ const Render = () => {
     'div',
     {
       ...attrs,
+      'aria-busy': guardPending.value ? true : (attrs['aria-busy'] as HTMLAttributes['aria-busy']),
       class: [
         classes(
           n(),

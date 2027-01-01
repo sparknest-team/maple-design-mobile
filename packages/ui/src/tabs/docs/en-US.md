@@ -96,6 +96,8 @@ Navigation props and state combinations:
 
 ### Controlled switching
 
+To confirm unsaved edits, check permissions, or run async preflight checks before switching tabs, pass the `before-change(name, previousName)` pre-action guard prop returning `boolean | void | Promise<boolean | void>`. While a `Promise` is pending, the root `.mp-tabs` sets `aria-busy="true"` and ignores duplicate requests to the same target tab; selecting a different tab supersedes the older pending request, and external `modelValue` updates, `beforeChange` replacement, KeepAlive deactivation, or unmounting cancel any in-flight guard. Returning `false` or rejecting aborts the switch and **suppresses** `update:modelValue` and `change`; returning `true` or `undefined` commits the switch and emits `change` purely for state sync and analytics.
+
 ```demo
 ../example/demos/controlled.en-US.vue
 ```
@@ -126,7 +128,7 @@ Use ordinary `v-model`. `modelValue` is the selected tab name. `defaultValue` in
 | size | `xs / sm / md / lg / xl` | Global value or md | Size |
 | tab-list-aria-label | `string` | `undefined` | Accessible name for the tab list; explicit aria-label or aria-labelledby on TabsNavs takes precedence |
 | orientation | `Orientation`<br>`'horizontal' \| 'vertical'` | `horizontal` | Navigation orientation |
-| indicator-position | `TabsIndicatorPosition`<br>`'normal' \| 'reverse'` | `normal` | Indicator on the content side or opposite side |
+| indicator-position | `'normal' \| 'reverse'` | `normal` | Indicator on the content side or opposite side |
 | editable | `boolean` | `false` | Allow closing tabs |
 | show-add-button | `boolean` | `false` | Show the add button in editable mode |
 | auto-switch | `boolean` | `false` | Switch to the last available tab after adding |
@@ -142,11 +144,12 @@ Use ordinary `v-model`. `modelValue` is the selected tab name. `defaultValue` in
 | tab-style | `StyleValue` | `undefined` | Outer navigation-label style; supports string, object or array |
 | hide-content | `boolean` | `false` | Hide the content area |
 | trigger | `click / hover` | `click` | Mouse trigger mode; touch always uses click |
-| scroll-position | `TabsScrollPosition`<br>`'start' \| 'end' \| 'center' \| 'auto' \| number` | `auto` | Selected-tab scroll position; numbers are start offsets |
+| scroll-position | `'start' \| 'end' \| 'center' \| 'auto' \| number` | `auto` | Selected-tab scroll position; numbers are start offsets |
 | scroll-buttons | `boolean / auto` | `auto` | Show arrows on overflow; auto hides them on touch devices |
 | activation-mode | `automatic / manual` | `automatic` | Whether arrow keys immediately select |
 | swipeable | `boolean` | `false` | Horizontal swipe between content panels; no looping |
 | flush | `boolean` | `false` | Remove default panel content padding; individual panels can override via `flush` |
+| before-change | `(name: TabsName, previousName: TabsName \| undefined) => boolean \| void \| Promise<boolean \| void>` | `undefined` | Pre-switch async guard; marks root `aria-busy` while pending, and aborts without emitting `change` when returning `false` or rejecting |
 
 ### Tabs Events
 
@@ -243,7 +246,7 @@ import {
 } from '@maple-design/ui-vue'
 ```
 
-Exports TabsName, TabsVariant, TabsTrigger, TabsIndicatorPosition, TabsScrollPosition, TabsActivationMode and Props/Instance/runtime props/`_XxxComponent` for all six components. Both platforms use the same prop definitions.
+Exports TabsName, TabsVariant and Props/Instance/runtime props/`_XxxComponent` for all six components. Both platforms use the same prop definitions.
 
 ## CSS Variables
 

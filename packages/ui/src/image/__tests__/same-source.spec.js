@@ -148,7 +148,7 @@ describe('Image same source', () => {
     expect(wrapper.findComponent(ImagePreview).props('src')).toBe('b.jpg')
     expect(wrapper.findAll('[data-image-preview-slide]')).toHaveLength(2)
     expect(wrapper.find('[data-image-preview-track]').attributes('style')).toContain('calc(-100% + 0px)')
-    expect(wrapper.emitted('change')?.at(-1)).toEqual([2, 1])
+    expect(wrapper.emitted('change')?.at(-1)).toEqual([1, 0])
 
     const stage = wrapper.find('[data-image-preview-stage]')
     await stage.trigger('pointerdown', { button: 0, pointerId: 2, pointerType: 'touch', clientX: 100, clientY: 20 })
@@ -159,7 +159,7 @@ describe('Image same source', () => {
     await stage.trigger('pointerup', { button: 0, pointerId: 2, pointerType: 'touch', clientX: 164, clientY: 20 })
     await wrapper.vm.$nextTick()
     expect(wrapper.findComponent(ImagePreview).props('src')).toBe('a.jpg')
-    expect(wrapper.emitted('change')?.at(-1)).toEqual([1, 2])
+    expect(wrapper.emitted('change')?.at(-1)).toEqual([0, 1])
     wrapper.vm.zoomTo(2)
     expect(wrapper.findComponent(ImagePreview).vm.scale).toBe(2)
     wrapper.unmount()
@@ -171,7 +171,7 @@ describe('Image same source', () => {
     const wrapper = mount(ImagePreviewGroup, {
       props: {
         images: ['a.jpg', 'b.jpg'],
-        defaultValue: 2,
+        defaultValue: 1,
         defaultOpen: true,
         loop: true,
         defaultScale: 1.25,

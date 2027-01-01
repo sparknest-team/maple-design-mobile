@@ -6,7 +6,6 @@ import Select from '../select/select'
 import { createNamespace } from '../utils/components'
 import { peopleSelectEmits } from './emits'
 import { peopleSelectProps } from './props'
-import { peopleText } from './selection'
 import type { PeopleSelectValue } from './types'
 
 const { name } = createNamespace('people-select')
@@ -29,7 +28,6 @@ export default defineComponent({
     })
     const options = computed(() => (Array.isArray(props.options) ? props.options : []).map((option) => ({ ...option })))
     const blocked = () => mergedDisabled.value || mergedReadonly.value || props.loading
-    const label = computed(() => peopleText(value.value, props))
     const commit = (next: unknown) => {
       if (blocked()) {
         return
@@ -50,55 +48,52 @@ export default defineComponent({
       emit('update:modelValue', text)
       emit('change', text)
     }
-    return () =>
-      props.isLabel ? (
-        <div>{label.value}</div>
-      ) : (
-        <Select
-          ref={select}
-          {...attrs}
-          {...{ name: props.name }}
-          placeholder={props.placeholder}
-          multiple={props.multiple}
-          clearable={props.clearable}
-          emptyValue={props.emptyValue}
-          filterable={props.filterable}
-          filterOption={props.filterOption}
-          caseSensitive={props.caseSensitive}
-          searchFields={props.searchFields}
-          searchDelay={props.searchDelay}
-          disabled={mergedDisabled.value}
-          readonly={mergedReadonly.value}
-          size={props.size}
-          variant={props.variant}
-          status={mergedStatus.value}
-          open={editor && !mergedDisabled.value && !mergedReadonly.value ? true : undefined}
-          modelValue={value.value}
-          options={options.value}
-          loading={props.loading}
-          loadingMode={props.loadingMode}
-          showExtraOptions={false}
-          fallbackOption={
-            props.fallbackOption === false
-              ? false
-              : (id) =>
-                  typeof props.fallbackOption === 'function'
-                    ? props.fallbackOption(String(id))
-                    : { value: id, label: props.label || String(id) }
+    return () => (
+      <Select
+        ref={select}
+        {...attrs}
+        {...{ name: props.name }}
+        placeholder={props.placeholder}
+        multiple={props.multiple}
+        clearable={props.clearable}
+        emptyValue={props.emptyValue}
+        filterable={props.filterable}
+        filterOption={props.filterOption}
+        caseSensitive={props.caseSensitive}
+        searchFields={props.searchFields}
+        searchDelay={props.searchDelay}
+        disabled={mergedDisabled.value}
+        readonly={mergedReadonly.value}
+        size={props.size}
+        variant={props.variant}
+        status={mergedStatus.value}
+        open={editor && !mergedDisabled.value && !mergedReadonly.value ? true : undefined}
+        modelValue={value.value}
+        options={options.value}
+        loading={props.loading}
+        loadingMode={props.loadingMode}
+        showExtraOptions={false}
+        fallbackOption={
+          props.fallbackOption === false
+            ? false
+            : (id) =>
+                typeof props.fallbackOption === 'function'
+                  ? props.fallbackOption(String(id))
+                  : { value: id, label: props.label || String(id) }
+        }
+        onSearch={(query: string) => {
+          if (!mergedDisabled.value && !mergedReadonly.value) {
+            emit('search', query)
           }
-          onSearch={(query: string) => {
-            if (!mergedDisabled.value && !mergedReadonly.value) {
-              emit('search', query)
-            }
-          }}
-          onChange={commit}
-          onClear={() => {
-            if (!blocked()) {
-              emit('clear')
-            }
-          }}
-          v-slots={slots}
-        />
-      )
+        }}
+        onChange={commit}
+        onClear={() => {
+          if (!blocked()) {
+            emit('clear')
+          }
+        }}
+        v-slots={slots}
+      />
+    )
   },
 })

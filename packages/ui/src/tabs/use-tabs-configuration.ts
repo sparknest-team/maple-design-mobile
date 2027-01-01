@@ -1,8 +1,14 @@
 import { computed, type ComputedRef } from 'vue'
-import { injectLocaleProvider } from '../locale-provider/provide'
-import { defaultLocaleReady, t } from '../locale/state'
-import { defaultTabsAdd, defaultTabsClose, defaultTabsNext, defaultTabsPrevious } from '../locale/zh-CN'
+import { defaultTabsAdd, defaultTabsClose, defaultTabsNext, defaultTabsPrevious } from '../locale/defaults/misc'
+import { useI18n } from '../locale/runtime'
 import type { ComponentSize } from '../utils/constants'
+
+const tabsDefaults: Record<string, string> = {
+  'tabs.close': defaultTabsClose,
+  'tabs.add': defaultTabsAdd,
+  'tabs.previous': defaultTabsPrevious,
+  'tabs.next': defaultTabsNext,
+}
 
 // Maple has no global size/RTL provider. Explicit size/default setters and DOM dir remain supported.
 export function useTabsConfiguration(size: ComputedRef<ComponentSize | undefined>) {
@@ -10,13 +16,11 @@ export function useTabsConfiguration(size: ComputedRef<ComponentSize | undefined
 }
 
 export function useTabsLocale() {
-  const { t: localize } = injectLocaleProvider()
-  const get = (key: 'tabs.close' | 'tabs.add' | 'tabs.previous' | 'tabs.next', initial: string, fallback: string) =>
-    localize?.(key) ?? t(key) ?? (defaultLocaleReady.value ? fallback : initial)
+  const { t } = useI18n(tabsDefaults)
   return computed(() => ({
-    close: get('tabs.close', defaultTabsClose, 'Close'),
-    add: get('tabs.add', defaultTabsAdd, 'Add tab'),
-    previous: get('tabs.previous', defaultTabsPrevious, 'Previous tabs'),
-    next: get('tabs.next', defaultTabsNext, 'Next tabs'),
+    close: t('tabs.close', 'Close'),
+    add: t('tabs.add', 'Add tab'),
+    previous: t('tabs.previous', 'Previous tabs'),
+    next: t('tabs.next', 'Next tabs'),
   }))
 }

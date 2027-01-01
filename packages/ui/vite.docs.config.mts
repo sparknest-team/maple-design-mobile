@@ -30,6 +30,24 @@ const base = process.env.FX_BASE || '/'
 const projRoot = fileURLToPath(new URL('./', import.meta.url))
 const localPreviewRoot = resolve(projRoot, '../../../design-ui/packages/ui-doc-preview')
 const hasLocalPreview = existsSync(resolve(localPreviewRoot, 'dist/index.js'))
+// Pre-bundle dayjs together with all locale/plugin subpaths used by src/.
+// In Vite 8 (Rolldown), chunk fileHash ignores chunk.exports, so discovering
+// dayjs/locale/*.js lazily after dayjs leaves a stale dayjs.js missing export `t`.
+const dayjsOptimizeDeps = [
+  'dayjs',
+  'dayjs/locale/zh-cn.js',
+  'dayjs/locale/zh-tw.js',
+  'dayjs/locale/zh-hk.js',
+  'dayjs/locale/ja.js',
+  'dayjs/locale/fa.js',
+  'dayjs/plugin/advancedFormat.js',
+  'dayjs/plugin/customParseFormat.js',
+  'dayjs/plugin/quarterOfYear.js',
+  'dayjs/plugin/timezone.js',
+  'dayjs/plugin/utc.js',
+  'dayjs/plugin/weekOfYear.js',
+  'dayjs/plugin/weekYear.js',
+]
 const logo = /^https?:\/\//.test(maple.logo) ? maple.logo : '/' + maple.logo.replace(/^\/+/, '')
 
 const sfcFs = {
@@ -143,10 +161,11 @@ export default defineConfig({
     preprocessorMaxWorkers: 0,
   },
   optimizeDeps: {
-    include: ['vue-router'],
+    include: ['vue-router', ...dayjsOptimizeDeps],
     ...(hasLocalPreview ? { exclude: ['@sparknest/ui-doc-preview-vue'] } : {}),
   },
   server: {
+    host: maple.host,
     port: maple.port,
     ...(hasLocalPreview ? { fs: { allow: [resolve(projRoot, '../..'), localPreviewRoot] } } : {}),
   },

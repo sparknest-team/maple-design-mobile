@@ -83,15 +83,17 @@ test('a stored chooser delegates to the current mounted editor and survives clos
   await choose()
   expect(nativeClick).toHaveBeenCalledTimes(2)
 })
-test('submit awaits preparation and request creation while network completion remains callback-driven', async () => {
+test('submit awaits preparation and Promise request lifecycle', async () => {
   let allow,
-    request,
+    finishRequest,
     settled = false
   const file = { uid: 'ready', name: 'new.txt', file: new File(['data'], 'new.txt'), status: 'ready', percent: 0 }
-  const customRequest = vi.fn((options) => {
-    request = options
-    return { abort() {} }
-  })
+  const request = vi.fn(
+    () =>
+      new Promise((resolve) => {
+        finishRequest = resolve
+      }),
+  )
   const w = render({
     editMode: 'direct',
     defaultValue: [file],
@@ -99,21 +101,25 @@ test('submit awaits preparation and request creation while network completion re
       new Promise((resolve) => {
         allow = resolve
       }),
-    customRequest,
+    request,
   })
   const pending = w.vm.submit().then(() => {
     settled = true
   })
   await flushPromises()
   expect(settled).toBe(false)
-  expect(customRequest).not.toHaveBeenCalled()
+  expect(request).not.toHaveBeenCalled()
   allow(true)
-  await pending
-  expect(customRequest).toHaveBeenCalledTimes(1)
-  expect(w.vm.getFiles()[0].status).toBe('uploading')
-  request.onSuccess('saved')
   await flushPromises()
+  expect(request).toHaveBeenCalledTimes(1)
+  expect(w.vm.getFiles()[0].status).toBe('uploading')
+  expect(settled).toBe(false)
+  finishRequest({ url: 'https://example.test/saved.txt' })
+  await pending
+  await flushPromises()
+  expect(settled).toBe(true)
   expect(w.vm.getFiles()[0].status).toBe('success')
+  expect(w.vm.getFiles()[0].url).toBe('https://example.test/saved.txt')
 })
 
 test('closing an editor retires its pending removal and stored methods use the reopened queue', async () => {

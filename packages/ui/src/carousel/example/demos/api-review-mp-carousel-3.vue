@@ -16,17 +16,17 @@ import __apiReviewRawConfig from './api-review-mp-carousel-3.config.json'
       <mp-carousel-item>
         <img class="carousel-item" :src="'cat3.jpg'" />
       </mp-carousel-item>
-      <template v-if="__apiReview.slotEnabled['indicator'] !== false" #indicator="{ slideNumber, length, to }">
+      <template v-if="__apiReview.slotEnabled['indicator'] !== false" #indicator="{ index, length, to }">
         <div class="carousel-custom-indicators">
           <mp-button
             v-for="(l, idx) in length"
             :key="l"
             size="xs"
             shape="circle"
-            :variant="idx + 1 === slideNumber ? 'default' : 'tonal'"
-            :status="idx + 1 === slideNumber ? 'primary' : 'default'"
+            :variant="idx === index ? 'default' : 'tonal'"
+            :status="idx === index ? 'primary' : 'default'"
             :aria-label="`跳转至第 ${idx + 1} 页`"
-            @click="to(idx + 1)"
+            @click="to(idx)"
             >{{ idx + 1 }}</mp-button
           >
         </div>

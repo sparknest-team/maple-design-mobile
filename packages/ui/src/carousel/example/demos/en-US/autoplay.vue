@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 
-const current = ref(1)
+const current = ref(0)
 const playing = ref(true)
 const changes = ref(0)
 const sources = ['cat.jpg', 'cat2.jpg', 'cat3.jpg']
@@ -10,7 +10,7 @@ const sources = ['cat.jpg', 'cat2.jpg', 'cat3.jpg']
 <template>
   <section class="carousel-autoplay-demo">
     <mp-checkbox v-model="playing" edit-mode="direct">Autoplay</mp-checkbox>
-    <p role="status">Current slide：{{ current }}；Changes：{{ changes }}</p>
+    <p role="status">Current slide：{{ current + 1 }}；Changes：{{ changes }}</p>
     <mp-carousel
       v-model="current"
       height="180px"

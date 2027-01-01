@@ -84,7 +84,7 @@ test('local renderActions overrides global rendering and receives disabled state
   const globalRender = vi.fn(() => 'Global')
   const localRender = vi.fn(({ disabled }: any) => h('button', { disabled }, 'Local'))
   const owner = setup(
-    { modelValue: 'a', isLabel: true, disabled: true, renderActions: localRender },
+    { modelValue: 'a', readPretty: true, disabled: true, renderActions: localRender },
     { renderActions: globalRender },
   )
   await flushPromises()
@@ -95,7 +95,7 @@ test('local renderActions overrides global rendering and receives disabled state
 test('the actions slot takes priority over the render function', async () => {
   const renderActions = vi.fn(() => 'Default')
   const owner = mount(PeopleSelect, {
-    props: { modelValue: 'a', options: people, isLabel: true, renderActions },
+    props: { modelValue: 'a', options: people, readPretty: true, renderActions },
     slots: { actions: ({ person }: any) => h('button', {}, person.label) },
   })
   owners.push(owner)
@@ -105,7 +105,7 @@ test('the actions slot takes priority over the render function', async () => {
 })
 
 test('an explicitly empty action renderer hides defaults without leaving an action wrapper', async () => {
-  const owner = setup({ modelValue: 'a', isLabel: true, renderActions: () => null })
+  const owner = setup({ modelValue: 'a', readPretty: true, renderActions: () => null })
   await flushPromises()
   expect(owner.find('[class$="__actions"]').exists()).toBe(false)
 })

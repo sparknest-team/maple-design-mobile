@@ -41,7 +41,7 @@ export const navMenuItemProps = {
 }
 export const props = navMenuItemProps
 export type NavMenuItemProps = import('../_utils/public-props').CompatiblePublicProps<typeof navMenuItemProps>
-export interface NavMenuItemSlotContext {
+export interface NavMenuItemSlotProps {
   modelValue: NavMenuKey | null
   selectedOption: NavMenuOption | undefined
   active: boolean
@@ -49,8 +49,10 @@ export interface NavMenuItemSlotContext {
   select: (key: NavMenuKey | null, event?: Event) => void
   close: () => void
 }
-export interface NavMenuItemExposed {
+export type NavMenuItemSlotContext = NavMenuItemSlotProps
+export interface NavMenuItemExpose {
   close(): void
   select(key: NavMenuKey | null, event?: Event): void
   setOpen(open: boolean): void
 }
+export type NavMenuItemExposed = NavMenuItemExpose

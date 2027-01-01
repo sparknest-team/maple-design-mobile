@@ -15,9 +15,9 @@ const Button: import('../utils/components').ComponentWithInstall<typeof _Button 
 
 export { buttonProps, buttonGroupProps, buttonShapes, buttonGroupShapes, buttonVariants, Button, ButtonGroup }
 export { componentSizes, controlShapes, semanticStatuses } from '../utils/constants'
-export type { ComponentSize, ControlShape, SemanticStatus } from '../utils/constants'
+export type { ComponentSize, SemanticStatus } from '../utils/constants'
 export type { ButtonProps, ButtonShape, ButtonVariant, ButtonLoadingMode } from './props'
-export type { ButtonGroupProps, ButtonGroupShape } from './group-props'
+export type { ButtonGroupProps } from './group-props'
 
 export type ButtonInstance = InstanceType<typeof _Button>
 export type ButtonGroupInstance = InstanceType<typeof ButtonGroup>

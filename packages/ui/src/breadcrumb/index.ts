@@ -14,7 +14,7 @@ const Breadcrumb: typeof _Breadcrumb & { Item: typeof BreadcrumbItem; install: (
   ) as typeof _Breadcrumb & { Item: typeof BreadcrumbItem; install: (app: import('vue').App) => void }
 
 export { breadcrumbProps, breadcrumbItemProps, Breadcrumb, BreadcrumbItem }
-export type { BreadcrumbProps, BreadcrumbRoute, BreadcrumbMoreIconSlotData } from './props'
+export type { BreadcrumbProps, BreadcrumbRoute, BreadcrumbMoreIconSlotProps } from './props'
 export type { BreadcrumbItemProps } from './item-props'
 
 export type BreadcrumbInstance = InstanceType<typeof _Breadcrumb>

@@ -50,8 +50,8 @@
 </template>
 <script setup lang="ts">
 import { computed } from 'vue'
-import { injectLocaleProvider } from '../locale-provider/provide'
-import { dateText as t } from '../locale/date-text'
+import { dateDefaults } from '../locale/date-text'
+import { useI18n } from '../locale/runtime'
 import { createNamespace } from '../utils/components'
 
 defineOptions({ name: createNamespace('date-panel-mode-switch').name })
@@ -69,8 +69,7 @@ const emit = defineEmits<{
   'select-custom': []
   'select-endpoint': [index: 0 | 1]
 }>()
-const { t: pt } = injectLocaleProvider()
-const translate = (key: string, fallback: string) => pt?.(key) ?? t(key) ?? fallback
+const { t: translate } = useI18n(dateDefaults)
 const quickLabel = computed(() => translate('dateQuick.tab', '快捷'))
 const customLabel = computed(() => translate('dateQuick.custom', '自定义'))
 const startLabel = computed(() => translate('fieldPresentation.rangeStart', '开始'))

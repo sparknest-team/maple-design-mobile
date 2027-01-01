@@ -1,5 +1,5 @@
 <template>
-  <Steps id="whitespace" :default-value="2" changeable><Step title="First" /> <Step title="Second" /></Steps>
+  <Steps id="whitespace" :default-value="1" changeable><Step title="First" /> <Step title="Second" /></Steps>
 </template>
 
 <script setup lang="ts">

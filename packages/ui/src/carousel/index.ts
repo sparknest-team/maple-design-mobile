@@ -11,20 +11,16 @@ export type CarouselInstance = InstanceType<typeof _Carousel>
 export type CarouselItemInstance = InstanceType<typeof _CarouselItem>
 export type { CarouselProps, CarouselItemProps } from './props'
 export type {
-  CarouselArrowType,
   CarouselAutoPlayConfig,
   CarouselIndicatorPosition,
-  CarouselIndicatorType,
-  CarouselTriggerEvent,
   CarouselOrientation,
-  CarouselEffect,
   CarouselToOptions,
   CarouselChangeData,
   CarouselEmits,
   CarouselSlots,
   CarouselItemSlots,
   CarouselExpose,
-  CarouselSlotScope,
+  CarouselSlotProps,
 } from './types'
 export { Carousel, _CarouselItem as CarouselItem, carouselProps, carouselItemProps }
 export const _CarouselComponent: typeof Carousel = Carousel

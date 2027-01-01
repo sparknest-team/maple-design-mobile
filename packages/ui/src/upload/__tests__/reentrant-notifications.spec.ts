@@ -1,7 +1,7 @@
-import { mount } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
 import { expect, test, vi } from 'vitest'
 import Upload from '..'
-import type { UploadFileItem, UploadRequestOptions } from '../interfaces'
+import type { UploadFileItem } from '../interfaces'
 
 function initial(): UploadFileItem {
   const file = new File(['a'], 'a.txt', { type: 'text/plain' })
@@ -13,7 +13,9 @@ test.each(
     (['reset', 'unmount', 'none'] as const).map((interruption) => [kind, interruption] as const),
   ),
 )('%s notification after %s', async (kind, interruption) => {
-  let request!: UploadRequestOptions
+  let reportProgress!: (percent: number, event?: ProgressEvent) => void
+  let resolveRequest!: (value?: { ok: boolean }) => void
+  let rejectRequest!: (reason?: unknown) => void
   const notify = vi.fn()
   let interrupted = false
   const wrapper = mount(Upload, {
@@ -21,9 +23,12 @@ test.each(
       editMode: 'direct',
       autoUpload: false,
       defaultValue: [initial()],
-      customRequest: (options) => {
-        request = options
-        return {}
+      request: (_file, { onProgress }) => {
+        reportProgress = onProgress
+        return new Promise((resolve, reject) => {
+          resolveRequest = resolve
+          rejectRequest = reject
+        })
       },
       onProgress: kind === 'progress' ? notify : undefined,
       onSuccess: kind === 'success' ? notify : undefined,
@@ -54,16 +59,20 @@ test.each(
     if (kind === 'remove') {
       await wrapper.vm.remove(wrapper.vm.getFiles()[0])
     } else {
-      await wrapper.vm.submit()
+      const submitting = wrapper.vm.submit()
+      await flushPromises()
       if (kind === 'progress') {
-        request.onProgress(Object.assign(new ProgressEvent('progress'), { percent: 30 }))
+        reportProgress(30, new ProgressEvent('progress'))
+        resolveRequest({ ok: true })
       }
       if (kind === 'success') {
-        request.onSuccess('ok')
+        resolveRequest({ ok: true })
       }
       if (kind === 'error') {
-        request.onError(new Error('failed'))
+        rejectRequest(new Error('failed'))
       }
+      await submitting
+      await flushPromises()
     }
     expect(interrupted).toBe(true)
     expect(notify).toHaveBeenCalledTimes(interruption === 'none' ? 1 : 0)

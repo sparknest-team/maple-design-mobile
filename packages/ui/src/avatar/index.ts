@@ -13,7 +13,7 @@ const Avatar: import('../utils/components').ComponentWithInstall<typeof _Avatar 
   )
 
 export { avatarProps, avatarGroupProps, Avatar, AvatarGroup }
-export type { AvatarGroupProps, AvatarObjectFit, AvatarProps, AvatarShape, AvatarTriggerType } from './props'
+export type { AvatarGroupProps, AvatarProps, AvatarShape } from './props'
 
 export type AvatarInstance = InstanceType<typeof _Avatar>
 export type AvatarGroupInstance = InstanceType<typeof AvatarGroup>

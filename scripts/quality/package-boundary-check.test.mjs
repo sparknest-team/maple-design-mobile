@@ -21,6 +21,7 @@ function fixture(t, change = {}) {
 }
 test('public and private names identify their framework', () => {
   validatePackageName(`@cedar-design/ui-${framework}`, 'fixture')
+  validateDependency('@sparknest/map-core', 'fixture')
   assert.throws(() => validatePackageName('@cedar-design/ui', 'fixture'), /must identify/)
   assert.throws(() => validateDependency(`@cedar-design/ui-${other}`, 'fixture'), /internal dependency/)
   assert.throws(() => validateDependency(other, 'fixture'), /cross-framework/)
@@ -150,4 +151,30 @@ test('does not classify undeclared or excluded fixture manifests as workspaces',
   assert.throws(() => auditPackages(root), /Unclassified package.json/)
   put('pnpm-workspace.yaml', "packages:\n  - 'packages/*'\n  - 'tests/vue-compat/*'\n  - '!tests/vue-compat/old'\n")
   assert.throws(() => auditPackages(root), /Unclassified package.json/)
+})
+
+test('forbids component sources from importing locale barrel or non-zh-CN language packs', (t) => {
+  const { root, put } = fixture(t)
+  put('packages/ui/src/index.ts', "export { _LocaleComponent } from './locale'")
+  put('packages/ui/src/maple-vue.ts', "import Locale from './locale'\nexport { Locale }")
+  put('packages/ui/src/locale/index.ts', "import enUS from './en-US'\nexport { enUS }")
+  put('packages/ui/src/locale/zh-HK.ts', "import zhTW from './zh-TW'\nexport default zhTW")
+  put(
+    'packages/ui/src/upload/example/basic.vue',
+    '<script setup lang="ts">import enUS from \'../../locale/en-US\'</script><template><div /></template>',
+  )
+  put('packages/ui/src/upload/use-upload-locale.ts', "import { useI18n } from '../locale/runtime'\nexport { useI18n }")
+  assert.equal(auditPackages(root).packages, 2)
+
+  put(
+    'packages/ui/src/locale-provider/LocaleProvider.vue',
+    '<script setup lang="ts">import { t } from \'../locale\'</script><template><div /></template>',
+  )
+  assert.throws(() => auditPackages(root), /must not import locale\/index/)
+
+  put(
+    'packages/ui/src/locale-provider/LocaleProvider.vue',
+    '<script setup lang="ts">import enUS from \'../locale/en-US\'</script><template><div /></template>',
+  )
+  assert.throws(() => auditPackages(root), /must not import non-zh-CN locale pack/)
 })

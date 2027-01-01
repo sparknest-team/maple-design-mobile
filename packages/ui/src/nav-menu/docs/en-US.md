@@ -60,7 +60,7 @@ Item values, open state, events, slot contexts and `select/close/setOpen` method
 | Theme | theme override | Global theme; no theme prop |
 | Tree-only methods | showOption / scrollTo / setCollapsed | — |
 
-Each library exports `NavMenuPopupLayout` with its supported values. Maple's `NavMenuMode` is horizontal only; `options-mode` supports both orientations. The default entry slot replaces the entry's inner content. Maple renders it inside a native button: use non-interactive text/icons and place forms and action buttons in the content slot.
+Each library defines `NavMenuItemProps['popupLayout']` with its supported values. Maple's `NavMenuProps['mode']` is horizontal only; `options-mode` supports both orientations. The default entry slot replaces the entry's inner content. Maple renders it inside a native button: use non-interactive text/icons and place forms and action buttons in the content slot.
 
 ## API
 

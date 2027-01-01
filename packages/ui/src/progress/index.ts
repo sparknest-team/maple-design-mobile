@@ -11,4 +11,4 @@ export const _ProgressComponent: typeof Progress = Progress
 
 export default Progress
 export type { ProgressProps, ProgressColor } from './props'
-export type { ProgressSize, ProgressStatus, ProgressMode } from './props'
+export type { ProgressSize, ProgressStatus } from './props'

@@ -1,14 +1,7 @@
 import { Upload as RootUpload } from '../src'
-import type {
-  UploadFileItem,
-  UploadInstance,
-  UploadProps,
-  UploadRequestChoose,
-  UploadSlots,
-  UploadTriggerPosition,
-} from '../src'
+import type { UploadFileItem, UploadInstance, UploadProps, UploadSlots } from '../src'
 import UploadDefault, { Upload as NamedUpload } from '../src/upload'
-import type { UploadInstance as EntryInstance, UploadTriggerPosition as EntryTriggerPosition } from '../src/upload'
+import type { UploadInstance as EntryInstance, UploadProps as EntryProps } from '../src/upload'
 
 declare const instance: UploadInstance
 declare const entry: EntryInstance
@@ -29,19 +22,24 @@ const slots: UploadSlots = {
     return String(pending)
   },
 }
-const request: UploadRequestChoose = async (chooseFile, event) => {
-  event.preventDefault()
-  const pending: Promise<void> = chooseFile()
-  await pending
+const beforeChoose: NonNullable<UploadProps['beforeChoose']> = async (event) => {
+  return !event.defaultPrevented
+}
+const request: NonNullable<UploadProps['request']> = async (item, { signal, onProgress }) => {
+  if (signal.aborted) {
+    return
+  }
+  onProgress(50)
+  return { url: item.url, thumbnailUrl: item.thumbnailUrl }
 }
 const components: (typeof UploadDefault)[] = [NamedUpload, RootUpload]
 // @ts-expect-error file status is a closed union
 instance.getFiles('unknown-status')
-void [choose, submit, retry, remove, replace, slots, request, components]
+void [choose, submit, retry, remove, replace, slots, beforeChoose, request, components]
 
-const triggerPosition: UploadTriggerPosition = 'after'
-const entryTriggerPosition: EntryTriggerPosition = 'before'
+const triggerPosition: UploadProps['triggerPosition'] = 'after'
+const entryTriggerPosition: EntryProps['triggerPosition'] = 'before'
 const uploadPosition: UploadProps['triggerPosition'] = triggerPosition
 // @ts-expect-error trigger position is a closed before/after union
-const invalidTriggerPosition: UploadTriggerPosition = 'bottom'
+const invalidTriggerPosition: UploadProps['triggerPosition'] = 'bottom'
 void [triggerPosition, entryTriggerPosition, uploadPosition, invalidTriggerPosition]

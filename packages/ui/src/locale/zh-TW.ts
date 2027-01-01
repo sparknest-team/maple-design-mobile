@@ -1,6 +1,6 @@
-import { Message } from './index'
+import type { Message } from './types'
 
-export default {
+const zhTW = {
   'imagePreview.prev': '上一張圖片',
   'imagePreview.next': '下一張圖片',
   'imagePreview.fullScreen': '全螢幕',
@@ -215,3 +215,6 @@ export default {
   timeRangeEnd: '結束時間',
   timeRangeNextDay: '次日',
 } satisfies Message
+
+export { zhTW }
+export default zhTW

@@ -449,8 +449,8 @@ const rules: FormRules = { name: nameRule }
 
 | 方法名          | 说明                                                            | 参数                                                       | 返回值                                                 |
 | --------------- | --------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------ |
-| `validate`      | 触发表单组件的校验                                              | `callback?: (errors) => void`                              | `Promise<undefined \| Record<string, ValidatedError>>` |
-| `validateField` | 触发指定表单项的校验                                            | `field: string \| string[]`、`callback?: (errors) => void` | `Promise<undefined \| Record<string, ValidatedError>>` |
+| `validate`      | 触发表单组件的校验                                              | `callback?: (errors) => void`                              | `Promise<undefined \| Record<string, FormValidatedError>>` |
+| `validateField` | 触发指定表单项的校验                                            | `field: string \| string[]`、`callback?: (errors) => void` | `Promise<undefined \| Record<string, FormValidatedError>>` |
 | `resetFields`   | 重置表单项的值和校验信息为初始值，不传 `field` 则重置所有表单项 | `field?: string \| string[]`                               | `-`                                                    |
 | `clearValidate` | 清空表单项的校验信息，不传 `field` 则清空所有表单项             | `field?: string \| string[]`                               | `-`                                                    |
 | `setFields`     | 批量设置表单项的值或错误状态                                    | `Record<string, { value?; status?; message? }>`            | `-`                                                    |
@@ -460,7 +460,7 @@ Form 与 FormItem 的默认插槽没有作用域参数；FormItem 还提供 labe
 
 `validate(callback?)` 和 `validateField(fields, callback?)` 等待对应规则，成功返回 undefined，业务失败返回按字段聚合的错误对象；回调只通知当前有效任务。错误记录包含 field、message、label、value、type、isRequiredError。value 保留原字段值，不先转换成显示文字。
 
-submit-success 先于 submit 通知，业务校验失败时 submit-failed 先于 submit。编辑会话未完成的阻止分支只通知 submit-failed，其 errors.editing 只有 field="editing" 与 message，不伪造字段校验信息；公开类型 FormSubmitError 区分该提示与完整 ValidatedError。
+submit-success 先于 submit 通知，业务校验失败时 submit-failed 先于 submit。编辑会话未完成的阻止分支只通知 submit-failed，其 errors.editing 只有 field="editing" 与 message，不伪造字段校验信息；公开类型 FormSubmitError 区分该提示与完整 FormValidatedError。
 
 这些事件是通知，不等待监听器 Promise，也不自动执行请求或切换 loading。业务异步保存自行控制 loading。原生 reset 会阻止默认行为、执行 resetFields 后通知 reset；Form 的 resetFields 会写回 model，与 FilterForm 内部 Form 的职责不同。
 
@@ -469,9 +469,9 @@ submit-success 先于 submit 通知，业务校验失败时 submit-failed 先于
 ```ts
 import type {
   FormProps, FormItemProps, FormInstance, FormItemInstance,
-  ValidatedError, FormValidateErrors, FieldData,
+  FormValidatedError, FormValidateErrors, FormFieldData,
   FormEmits, FormSlots, FormItemSlots, FormSubmitError,
-  BeforeFieldCommit,
+  FormBeforeFieldCommit,
 } from '@maple-design/ui-vue'
 ```
 
@@ -551,7 +551,7 @@ import type {
 
 | 方法名          | 说明                         | 参数 | 返回值                                 |
 | --------------- | ---------------------------- | ---- | -------------------------------------- |
-| `validate`      | 触发校验                     | `-`  | `Promise<undefined \| ValidatedError>` |
+| `validate`      | 触发校验                     | `-`  | `Promise<undefined \| FormValidatedError>` |
 | `clearValidate` | 清空校验状态                 | `-`  | `-`                                    |
 | `resetField`    | 重置字段值到初始值并清空校验 | `-`  | `-`                                    |
 

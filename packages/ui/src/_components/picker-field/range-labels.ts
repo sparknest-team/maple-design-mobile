@@ -1,7 +1,7 @@
 import { computed } from 'vue'
 import { injectLocaleProvider } from '../../locale-provider/provide'
+import { defaultFieldRangeEnd, defaultFieldRangeStart } from '../../locale/defaults/field'
 import { t as globalLocaleText } from '../../locale/state'
-import { defaultFieldRangeEnd, defaultFieldRangeStart } from '../../locale/zh-CN'
 
 export function usePickerRangeLabels(kind: () => 'date' | 'time') {
   const { t: translateEndpoint } = injectLocaleProvider()

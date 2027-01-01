@@ -78,11 +78,12 @@ export interface RateEmits {
   'hover-change': (value: number | null) => void
 }
 
-export interface RateReadScope {
+export interface RateReadSlotProps {
   value: number | null | undefined
   text: string
 }
+export type RateReadScope = RateReadSlotProps
 export interface RateSlots {
   character?: (scope: RateCharacterSlotProps) => VNodeChild
-  read?: (scope: RateReadScope) => VNodeChild
+  read?: (scope: RateReadSlotProps) => VNodeChild
 }
