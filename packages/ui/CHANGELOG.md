@@ -1,5 +1,18 @@
 # @maple-design/ui-vue
 
+## 1.15.0
+
+### Minor Changes
+
+- [#147](https://github.com/sparknest-team/maple-design-mobile/pull/147) [`28e88a8`](https://github.com/sparknest-team/maple-design-mobile/commit/28e88a8cda991864593ef5110bbbddfaa1ab9e11) Thanks [@sparknest-team](https://github.com/sparknest-team)! - feat(ui): integrate `@sparknest/map-core` Map engine, align 6 built-in locales, fix `Themes.firefly` & 16-option `Themes.fromSeed` DTCG tokens, and standardize `0`-based `index`, `before*` async guards, `resolveUrl`, and `Upload` `request` contracts
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @maple-design/icons-vue@1.15.0
+  - @maple-design/shared-vue@1.15.0
+  - @maple-design/use-vue@1.15.0
+
 ## 1.14.0
 
 ### Minor Changes
