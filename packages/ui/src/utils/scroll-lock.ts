@@ -51,7 +51,7 @@ export function resolveScrollLockTarget(element: HTMLElement | null | undefined)
       return current
     }
     const parentNode: ParentNode | null = current.parentNode
-    const host = parentNode && 'host' in parentNode ? (parentNode as ShadowRoot).host : null
+    const host: Element | null = parentNode && 'host' in parentNode ? (parentNode as ShadowRoot).host : null
     current =
       current.parentElement ??
       (host && host.namespaceURI === 'http://www.w3.org/1999/xhtml' ? (host as HTMLElement) : null)
