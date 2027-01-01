@@ -18,6 +18,7 @@ export function publicContractExports(dirs: string[]) {
     { path: 'hover', runtime: ['useHoverOverlay'], types: [] },
     { path: 'form', runtime: ['useFormItem', 'useFormErrorDescription'], types: [] },
     { path: 'field-decorator', runtime: ['fieldLoadingModes'], types: [] },
+    { path: 'map', runtime: ['createAdcodeResolver'], types: [] },
     { path: 'utils/popup-container', runtime: [], types: ['PopupContainer'] },
   ].map((item) => ({
     ...item,
