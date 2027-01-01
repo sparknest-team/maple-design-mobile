@@ -74,7 +74,7 @@ The floating hint leaves a gap in the outline, aligned with the content column. 
 | `clear` | Requests that the consumer clear the field. | `event` |
 | `mousedown` | Emitted on mouse down for focus management. | `event` |
 
-`loading-icon` replaces the indicator icon only when `loading=true` and `loading-mode=default`; `line` mode renders no icon. `fieldLoadingProps` contains `loading` and `loadingMode`; `fieldLoadingModes`, `FieldLoadingMode`, and `FieldLoadingProps` are exported from the component and root entry points.
+`loading-icon` replaces the indicator icon only when `loading=true` and `loading-mode=default`; `line` mode renders no icon. `fieldLoadingProps` contains `loading` and `loadingMode`; `fieldLoadingModes` and `FieldDecoratorLoadingProps` are exported from the component and root entry points.
 
 Style semantics use `--c-field-*` / `--mp-field-*`, declared in each library's `style/token.less`. Implementations are not shared across libraries. Consumers must not draw a second border.
 

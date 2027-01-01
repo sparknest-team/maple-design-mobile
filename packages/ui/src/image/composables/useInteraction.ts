@@ -1,7 +1,7 @@
 import { computed, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, type Ref } from 'vue'
-import type { ImageInteraction } from '../api'
+import type { ImagePreviewProps } from '../api'
 
-export function useImageInteraction(interaction: Ref<ImageInteraction | undefined>) {
+export function useImageInteraction(interaction: Ref<ImagePreviewProps['interaction']>) {
   const detected = ref<'desktop' | 'touch'>('desktop')
   let coarsePointer: MediaQueryList | undefined
   let listener: (() => void) | undefined

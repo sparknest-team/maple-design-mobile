@@ -1,6 +1,6 @@
 # Steps
 
-Steps is a navigation bar that guides users through the steps of a task. Progress is controlled by `modelValue`, counted from **1** (aligned with Pagination / PC).
+Steps is a navigation bar that guides users through the steps of a task. Progress is controlled by `modelValue` using a **0-based index** (while numbered badges visually display `1, 2, 3...` by default).
 
 ## Basic examples
 
@@ -56,7 +56,7 @@ content-placement shares side vocabulary and spelling, not an identical set acro
 
 ### Changeable
 
-The current step uses a one-based index. A step with error status can still be current.
+The current step uses a zero-based index. A step with error status can still be current.
 
 ```demo
 ../example/demos/changeable.en-US.vue
@@ -64,14 +64,14 @@ The current step uses a one-based index. A step with error status can still be c
 
 ## API
 
-Use ordinary `v-model`. `modelValue` is the current step, starting at 1. `defaultValue` initializes uncontrolled state once; later changes do not reset it. Initialization emits no `update:modelValue`. When supplied, `modelValue` is controlled by the parent.
+Use ordinary `v-model`. `modelValue` is the current step index, starting at 0. `defaultValue` initializes uncontrolled state once; later changes do not reset it. Initialization emits no `update:modelValue`. When supplied, `modelValue` is controlled by the parent.
 
 ### Steps Props
 
 | Prop | Description | Type | Default |
 | ------------------- | --------------------------- | ----------------------------------------------- | ------------ |
-| `model-value` | Current step (controlled, 1-based) | _number_ | `-` |
-| `default-value` | Default current step (uncontrolled) | _number_ | `1` |
+| `model-value` | Current step index (controlled, 0-based) | _number_ | `-` |
+| `default-value` | Default current step index (uncontrolled, 0-based) | _number_ | `0` |
 | `type` | Display type | _'default' \| 'arrow' \| 'dot' \| 'navigation'_ | `default` |
 | `orientation` | Horizontal/vertical axis of the step flow, default horizontal; arrow and navigation variants remain horizontal | _'horizontal' \| 'vertical'_ | `horizontal` |
 | `content-placement` | Content side relative to the step node: right or bottom, default bottom on mobile horizontal steps. Vertical, arrow, and navigation steps always use right | _'right' \| 'bottom'_ | `bottom` |
@@ -80,7 +80,7 @@ Use ordinary `v-model`. `modelValue` is the current step, starting at 1. `defaul
 | `show-line` | Whether to show connectors | _boolean_ | `true` |
 | `changeable` | Whether steps can be switched by click | _boolean_ | `false` |
 
-Step values are nonnegative safe integers: 0 gives every step an automatic waiting status, and values beyond the step count give every step an automatic finished status; an individual status can override it. Invalid values warn in development and render as 1. The node slot is not rendered for arrow type, and the icon slot is not rendered for dot type. Text and native decorations in the default slot do not consume step indices.
+Step values are safe integers greater than or equal to `-1`: `-1` gives every step an automatic waiting status, and values greater than or equal to the step count give every step an automatic finished status; an individual status can override it. Invalid values warn in development and render as `0`. The node slot is not rendered for arrow type, and the icon slot is not rendered for dot type. Text and native decorations in the default slot do not consume step indices.
 
 ### Step Props
 
@@ -99,8 +99,8 @@ Step has no custom events. Listen to change on Steps when a step is selected.
 
 | Event | Description | Callback arguments |
 | ---------------- | ------------------------------------- | ---------------------------------------------- |
-| `change` | Triggered when step changes (`changeable` required) | `current: number, previous: number, ev: Event` |
-| `update:modelValue` | `v-model` sync | `step: number` |
+| `change` | Triggered when step changes (`changeable` required) | `index: number, previousIndex: number, ev: Event` |
+| `update:modelValue` | `v-model` sync | `index: number` |
 
 ### Steps Slots
 

@@ -1,5 +1,4 @@
 import { computed } from 'vue'
-import { defaultLocaleReady, t } from '../locale/state'
 import {
   defaultUploadButtonText,
   defaultUploadCancel,
@@ -11,24 +10,34 @@ import {
   defaultUploadPreview,
   defaultUploadReplace,
   defaultUploadRetry,
-} from '../locale/zh-CN'
+} from '../locale/defaults/upload'
+import { useI18n } from '../locale/runtime'
 
-function text(key: string, fallback: string) {
-  const value = t(key)
-  return String(defaultLocaleReady.value ? value : (value ?? fallback))
+const uploadDefaults: Record<string, string> = {
+  'upload.replace': defaultUploadReplace,
+  'upload.duration': defaultUploadDuration,
+  'upload.buttonText': defaultUploadButtonText,
+  'upload.drag': defaultUploadDrag,
+  'upload.preview': defaultUploadPreview,
+  'upload.download': defaultUploadDownload,
+  'upload.cancel': defaultUploadCancel,
+  'upload.retry': defaultUploadRetry,
+  'upload.delete': defaultUploadDelete,
+  'upload.close': defaultUploadClose,
 }
 
 export function useUploadLocale() {
+  const { t } = useI18n(uploadDefaults)
   return computed(() => ({
-    replace: text('upload.replace', defaultUploadReplace),
-    duration: text('upload.duration', defaultUploadDuration),
-    upload: text('upload.buttonText', defaultUploadButtonText),
-    dropFiles: text('upload.drag', defaultUploadDrag),
-    preview: text('upload.preview', defaultUploadPreview),
-    download: text('upload.download', defaultUploadDownload),
-    cancel: text('upload.cancel', defaultUploadCancel),
-    retry: text('upload.retry', defaultUploadRetry),
-    remove: text('upload.delete', defaultUploadDelete),
-    close: text('upload.close', defaultUploadClose),
+    replace: t('upload.replace'),
+    duration: t('upload.duration'),
+    upload: t('upload.buttonText'),
+    dropFiles: t('upload.drag'),
+    preview: t('upload.preview'),
+    download: t('upload.download'),
+    cancel: t('upload.cancel'),
+    retry: t('upload.retry'),
+    remove: t('upload.delete'),
+    close: t('upload.close'),
   }))
 }

@@ -4,6 +4,8 @@ import { defineConfig } from '@maple-design/cli-vue/config'
 const { version: packageVersion } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
 
 export default defineConfig({
+  host: 'localhost',
+  port: 9992,
   defaultLightTheme: 'lightTheme',
   defaultDarkTheme: 'darkTheme',
   analysis: {
@@ -543,6 +545,14 @@ export default defineConfig({
           'en-US': 'PeopleSelect',
         },
         doc: 'people-select',
+        type: 2,
+      },
+      {
+        text: {
+          'zh-CN': 'Map 地图',
+          'en-US': 'Map',
+        },
+        doc: 'map',
         type: 2,
       },
       {

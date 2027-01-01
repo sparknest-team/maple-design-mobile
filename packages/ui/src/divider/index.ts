@@ -5,14 +5,7 @@ import { props as dividerProps } from './props'
 const Divider = withInstall(DividerSource)
 
 export { Divider, dividerProps }
-export type {
-  DividerProps,
-  DividerOrientation,
-  DividerTextAlign,
-  DividerType,
-  DividerSize,
-  DividerSizePreset,
-} from './props'
+export type { DividerProps, DividerOrientation, DividerSize, DividerSizePreset } from './props'
 
 export type DividerInstance = InstanceType<typeof Divider>
 export const _DividerComponent: typeof Divider = Divider

@@ -131,7 +131,7 @@ Use ordinary `v-model`. `modelValue` is the selected child name; unnamed positio
 | `v-model` | Selected name or index; controlled when provided | _number \| string_ | `undefined` |
 | `loading` | Externally controlled loading state; switching is blocked while active | _boolean_ | `false` |
 | `default-value` | Initial uncontrolled selection; read once | _number \| string_ | `0` |
-| `before-change` | Guard selection; truthy permits, falsy/throw/rejection cancels. Only the latest request may commit | `TabBarBeforeChange`: `(active: number \| string) => unknown`; may return a Promise; arrays of functions are supported | `-` |
+| `before-change` | Guard selection; truthy permits, falsy/throw/rejection cancels. Only the latest request may commit | `(active: number \| string) => unknown \| Promise<unknown>` (arrays of functions are supported) | `-` |
 | `fixed` | Whether to fixed bottom | _boolean_ | `false` |
 | `border` | Whether to show border | _boolean_ | `false` |
 | `safe-area` | Whether to adapt to the bottom, left and right safe areas | _boolean_ | `false` |

@@ -165,12 +165,12 @@
   &--variant-outline &__border {
     border-color: var(--mp-field-variant-outline-border-color);
   }
-  &--variant-outline:where(:hover):not(&--disabled) &__border-state {
+  &--variant-outline:where(:hover):not(&--disabled):not(&--readonly) &__border-state {
     opacity: 1;
     border-color: var(--mp-field-variant-outline-border-color-hover);
   }
-  &&--variant-outline&--focus > &__border-state,
-  &&--variant-outline:focus-within > &__border-state {
+  &&--variant-outline&--focus:not(&--disabled):not(&--readonly) > &__border-state,
+  &&--variant-outline:focus-within:not(&--disabled):not(&--readonly) > &__border-state {
     opacity: 1;
     border-color: var(--mp-field-variant-outline-border-color-focus);
   }
@@ -178,15 +178,15 @@
   &--variant-filled {
     background: var(--mp-field-variant-filled-background-color);
   }
-  &--variant-filled:where(:hover):not(&--disabled) {
+  &--variant-filled:where(:hover):not(&--disabled):not(&--readonly) {
     background: var(--mp-field-variant-filled-background-color-hover);
   }
-  &&--variant-filled&--focus,
-  &&--variant-filled:focus-within {
+  &&--variant-filled&--focus:not(&--disabled):not(&--readonly),
+  &&--variant-filled:focus-within:not(&--disabled):not(&--readonly) {
     background: var(--mp-field-variant-filled-background-color-focus);
   }
-  &&--variant-filled&--focus:where(:not(&--disabled)) > &__border-state,
-  &&--variant-filled:focus-within:where(:not(&--disabled)) > &__border-state {
+  &&--variant-filled&--focus:where(:not(&--disabled):not(&--readonly)) > &__border-state,
+  &&--variant-filled:focus-within:where(:not(&--disabled):not(&--readonly)) > &__border-state {
     opacity: 1;
     border-bottom-color: var(--mp-field-variant-standard-line-color-focus);
     border-bottom-width: var(--mp-field-variant-standard-line-size-focus);
@@ -209,12 +209,12 @@
       opacity: 1;
     }
   }
-  &&--variant-standard&--focus > &__border-state,
-  &&--variant-standard:focus-within > &__border-state {
+  &&--variant-standard&--focus:not(&--disabled):not(&--readonly) > &__border-state,
+  &&--variant-standard:focus-within:not(&--disabled):not(&--readonly) > &__border-state {
     transform: scaleX(1);
   }
 
-  &&--focus &__placeholder {
+  &&--focus:not(&--disabled):not(&--readonly) &__placeholder {
     color: var(--mp-field-color-focus);
   }
 

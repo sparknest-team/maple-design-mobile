@@ -4,8 +4,9 @@ import { useUploader } from '@maple-design/ui-vue'
 
 const endpoint = ref('')
 const files = ref([])
-const headers = shallowRef([])
-const data = shallowRef([])
+const signatures = shallowRef([])
+const payloads = shallowRef([])
+const sent = ref(0)
 const successes = ref(0)
 const errors = ref(0)
 const response = ref(null)
@@ -18,19 +19,28 @@ function wait(queue, file) {
 function finish(queue, kind) {
   const jobs = queue.value
   queue.value = []
-  jobs.forEach((job) =>
-    job.resolve(kind === 'headers' ? { 'X-Demo-Upload': job.file.name } : { auditMarker: 'audit-local' }),
-  )
+  jobs.forEach((job) => job.resolve(kind === 'signature' ? { token: job.file.name } : { auditMarker: 'audit-local' }))
 }
 const uploader = useUploader({
   modelValue: () => files.value,
   onUpdateModelValue: (value) => {
     files.value = value
   },
-  action: () => endpoint.value,
-  headers: () => (file) => wait(headers, file),
-  data: () => (file) => wait(data, file),
-  name: () => 'attachment',
+  request:
+    () =>
+    async (file, { signal }) => {
+      const [sig, payload] = await Promise.all([wait(signatures, file), wait(payloads, file)])
+      if (signal.aborted) {
+        throw new DOMException('Aborted', 'AbortError')
+      }
+      sent.value++
+      return {
+        local: true,
+        url: `${endpoint.value}/${file.name}`,
+        sig,
+        payload,
+      }
+    },
   autoUpload: () => false,
   resolveType: () => 'file',
   onSuccess: (file) => {
@@ -48,20 +58,20 @@ function add() {
 }
 function cleanup() {
   uploader.abort()
-  finish(headers, 'headers')
-  finish(data, 'data')
+  finish(signatures, 'signature')
+  finish(payloads, 'payload')
 }
-function finishHeaders() {
-  finish(headers, 'headers')
+function finishSignatures() {
+  finish(signatures, 'signature')
 }
-function finishData() {
-  finish(data, 'data')
+function finishPayloads() {
+  finish(payloads, 'payload')
 }
-function rejectHeaders() {
-  rejectPending(headers, 'headers')
+function rejectSignatures() {
+  rejectPending(signatures, 'signature')
 }
-function rejectData() {
-  rejectPending(data, 'data')
+function rejectPayloads() {
+  rejectPending(payloads, 'payload')
 }
 function rejectPending(queue, kind) {
   const jobs = queue.value
@@ -71,6 +81,7 @@ function rejectPending(queue, kind) {
 function reset() {
   cleanup()
   uploader.reset()
+  sent.value = 0
   successes.value = 0
   errors.value = 0
   response.value = null
@@ -81,8 +92,8 @@ onDeactivated(cleanup)
 <template>
   <section class="metadata-upload-demo">
     <p>
-      Uses the default XHR transport. Configure a local endpoint you control; headers and data await manual completion.
-      No address is configured by default.
+      Uses a managed Promise request with async metadata preparation. Signature and payload await manual completion; no
+      network address is contacted.
     </p>
     <label>Local upload endpoint <mp-input v-model="endpoint" placeholder="http://127.0.0.1:4197/upload" /></label>
     <mp-space wrap>
@@ -95,16 +106,16 @@ onDeactivated(cleanup)
       <mp-button :disabled="!files.some((file) => file.status === 'uploading')" @click="uploader.abort()"
         >Cancel metadata request</mp-button
       >
-      <mp-button :disabled="!headers.length" @click="finishHeaders">Resolve headers</mp-button>
-      <mp-button :disabled="!data.length" @click="finishData">Resolve data</mp-button>
-      <mp-button :disabled="!headers.length" @click="rejectHeaders">Reject headers</mp-button>
-      <mp-button :disabled="!data.length" @click="rejectData">Reject data</mp-button>
+      <mp-button :disabled="!signatures.length" @click="finishSignatures">Resolve signature</mp-button>
+      <mp-button :disabled="!payloads.length" @click="finishPayloads">Resolve payload</mp-button>
+      <mp-button :disabled="!signatures.length" @click="rejectSignatures">Reject signature</mp-button>
+      <mp-button :disabled="!payloads.length" @click="rejectPayloads">Reject payload</mp-button>
       <mp-button @click="reset">Reset metadata demo</mp-button>
     </mp-space>
     <mp-upload v-model="files" :show-upload-button="false" :show-retry-button="false" :preview="false" />
     <p role="status">
-      Headers pending: {{ headers.length }}; Data pending: {{ data.length }}; Success: {{ successes }}; Errors:
-      {{ errors }}
+      Signature pending: {{ signatures.length }}; Payload pending: {{ payloads.length }}; Sent: {{ sent }}; Success:
+      {{ successes }}; Errors: {{ errors }}
     </p>
     <p>Model: {{ files.map((file) => file.name + ': ' + file.status).join(', ') || 'empty' }}</p>
     <pre>{{ response }}</pre>

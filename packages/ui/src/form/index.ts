@@ -30,12 +30,12 @@ export { formProps, formItemProps, Form, FormItem }
 export { useFormItem } from './item-provide'
 export { useFormErrorDescription } from './error-description'
 export type {
-  ValidatedError,
+  FormValidatedError,
   FormValidateErrors,
   FormRule,
   FormRules,
   FormRuleContext,
-  FieldData,
+  FormFieldData,
   FormEmits,
   FormSlots,
   FormItemSlots,
@@ -56,4 +56,4 @@ export type { FormLayout, FormContentAlign, FormLabelAlign, FormColProps, FormLa
 
 export type { FormItemAsteriskPosition, FormItemValidateStatus } from './item-decoration'
 
-export type { FieldEditMode, BeforeFieldCommit } from '../_components/field-presentation/context'
+export type { FormFieldEditMode, FormBeforeFieldCommit } from '../_components/field-presentation/context'

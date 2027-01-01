@@ -13,7 +13,7 @@ export type {
   RateEmits,
   RateCharacterSlotProps,
   RateSlots,
-  RateReadScope,
+  RateReadSlotProps,
 } from './props'
 
 export type RateInstance = import('./props').RateExpose & InstanceType<typeof Rate>

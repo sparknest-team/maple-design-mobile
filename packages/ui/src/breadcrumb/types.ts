@@ -16,9 +16,11 @@ export interface BreadcrumbRoute {
   children?: BreadcrumbRoute[]
 }
 
-export interface BreadcrumbMoreIconSlotData {
+export interface BreadcrumbMoreIconSlotProps {
   omittedItems: BreadcrumbRoute[]
   count: number
   start: number
   end: number
 }
+
+export type BreadcrumbMoreIconSlotData = BreadcrumbMoreIconSlotProps

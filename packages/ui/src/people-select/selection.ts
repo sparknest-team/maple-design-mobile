@@ -8,7 +8,7 @@ export function personIds(value: PeopleSelectValue): string[] {
 }
 
 function unmatchedLabel(id: string, props: PeopleSelectProps): string {
-  const placeholder = props.defaultText ?? '-'
+  const placeholder = props.emptyText ?? '-'
   if (props.fallbackOption === false) {
     return placeholder
   }

@@ -10,7 +10,13 @@ const AutoComplete: import('../utils/components').ComponentWithInstall<typeof _A
   },
 )
 
-export * from './props'
+export type {
+  AutoCompleteOptionData,
+  AutoCompleteOption,
+  AutoCompleteOptionInfo,
+  AutoCompleteFieldNames,
+  AutoCompleteProps,
+} from './props'
 
 export type AutoCompleteInstance = InstanceType<typeof _AutoComplete> & import('./types').AutoCompleteExpose
 

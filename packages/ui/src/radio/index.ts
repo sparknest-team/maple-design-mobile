@@ -13,7 +13,7 @@ const Radio: typeof _Radio & { Group: typeof RadioGroup; install: (app: import('
 
 export { radioProps, radioGroupProps, Radio, RadioGroup }
 
-export type RadioInstance = InstanceType<typeof _Radio> & import('./props').RadioMethods
+export type RadioInstance = InstanceType<typeof _Radio> & import('./props').RadioExpose
 export type RadioGroupInstance = InstanceType<typeof RadioGroup>
 export const _RadioComponent: typeof Radio = Radio
 export const _RadioGroupComponent: typeof RadioGroup = RadioGroup
@@ -24,7 +24,7 @@ export type RadioGroupProps = import('../_utils/public-props').CompatiblePublicP
   typeof import('./props').radioGroupProps
 >
 
-export type { RadioMethods } from './props'
+export type { RadioExpose } from './props'
 
 export type { RadioOption } from './types'
 

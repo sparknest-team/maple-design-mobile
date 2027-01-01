@@ -5,7 +5,7 @@ import SwipeCellSource from './SwipeCell.vue'
 const SwipeCell = withInstall(SwipeCellSource)
 
 export { swipeCellProps }
-export type { SwipeCellBeforeCloseArgs, SwipeCellPosition, SwipeCellSide } from './props'
+export type { SwipeCellPosition, SwipeCellSide } from './props'
 
 export type SwipeCellInstance = InstanceType<typeof SwipeCell>
 export const _SwipeCellComponent: typeof SwipeCell = SwipeCell

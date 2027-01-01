@@ -342,7 +342,7 @@ open/defaultOpen、disabled、trigger、closeOnClickReference、preventFocus 和
 | 参数 | 说明 | 类型 | 缺省说明 |
 | --- | --- | --- | --- |
 | `range-grouping` | `endpoint` 每次编辑选中的一端。`part` 将起止时间列并排显示。 | `endpoint \| part` | `part` |
-| `before-commit` | 显式字段保存守卫，使用 payload、done、context | `BeforeFieldCommit` | `undefined` |
+| `before-commit` | 显式字段保存守卫，使用 payload、done、context | `FormBeforeFieldCommit` | `undefined` |
 | `clearable` | 允许清除；不会绕过禁用、只读或等待状态 | `boolean` | `false` |
 | `default-open` | 非受控初始开关，仅创建时读取 | `boolean` | `false` |
 | `default-value` | 非受控初始值，仅创建时读取 | `TimeValue[]` | `undefined` |
@@ -351,7 +351,7 @@ open/defaultOpen、disabled、trigger、closeOnClickReference、preventFocus 和
 | `disabled-hours` | 返回禁用小时，小时始终为 0–23 | `() => number[]` | `undefined` |
 | `disabled-minutes` | 按已选小时返回禁用分钟 | `(hour?: number) => number[]` | `undefined` |
 | `disabled-seconds` | 按已选小时和分钟返回禁用秒 | `(hour?: number, minute?: number) => number[]` | `undefined` |
-| `edit-mode` | 字段编辑模式；未设时继承 FormItem/Form | `FieldEditMode`<br>`'direct' \| 'popup'` | 继承，最终 popup |
+| `edit-mode` | 字段编辑模式；未设时继承 FormItem/Form | `FormFieldEditMode`<br>`'direct' \| 'popup'` | 继承，最终 popup |
 | `empty-text` | 纯阅读模式的空内容文字 | `string` | 继承，最终 '-' |
 | `empty-value` | 清空输出或工厂，不改变空值识别策略 | `TimeValue[] \| null \| (() => TimeValue[] \| null \| undefined)` | `undefined` |
 | `empty-values` | 空值识别列表，覆盖而不合并。[空值规则](/zh-CN/guide/empty-values/) | `readonly unknown[]` | 继承/组件族默认 |
@@ -450,7 +450,7 @@ open/defaultOpen、disabled、trigger、closeOnClickReference、preventFocus 和
 
 字段 update:modelValue/change 使用 TimeModelValue（范围字段为 TimeRangeModelValue）：普通选择提交格式化字符串，显式清空可保留 null、时间戳、Date 或范围数组等属性允许的配置值。清空的辅助 Date 可以是 undefined；范围为空数组时辅助值也是空数组。清空不发送 select，select 仍表示用户选择的格式化草稿，范围选择可以暂时不完整。
 
-导出 TimeEmits、TimeModelValue、TimeReadScope、TimeSuffixIconScope、TimeSlots、TimeActionsScope、TimeExpose，以及对应的 TimeRangeEmits、TimeRangeModelValue、TimeRangeReadScope、TimeRangeSlots、TimeRangeActionsScope、TimeRangeExpose。根入口与各自子入口均可导入，实例关联公开 Expose。
+导出 TimeEmits、TimeModelValue、TimeReadSlotProps、TimeSuffixIconSlotProps、TimeSlots、TimeActionsSlotProps、TimeExpose，以及对应的 TimeRangeEmits、TimeRangeModelValue、TimeRangeReadSlotProps、TimeRangeSlots、TimeRangeActionsSlotProps、TimeRangeExpose。根入口与各自子入口均可导入，实例关联公开 Expose。
 
 字段 read 接收 { value, text }，保留 nullable 模型；suffix-icon 接收 { focus, popupOpen }；clear-icon 接收受保护的 clear(event?)。范围字段还支持 separator。Cedar 的 direct 模式支持 default 自定义触发区，Maple 不支持该槽；两端尚未接通字段 loading-icon，不在类型中承诺。actions/extra 属于面板草稿：Cedar direct 转发，Maple direct 不转发、延迟编辑转发，不把内层 confirm 当作外层最终保存入口。
 

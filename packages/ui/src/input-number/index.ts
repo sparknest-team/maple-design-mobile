@@ -11,8 +11,6 @@ export type {
   InputNumberProps,
   InputNumberSize,
   InputNumberVariant,
-  InputNumberFormatter,
-  InputNumberParser,
 } from './props'
 export { InputNumber, inputNumberProps }
 

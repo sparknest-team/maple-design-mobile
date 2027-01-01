@@ -162,7 +162,7 @@ Native methods: `focus(options?: FocusOptions)`, `blur()`, `select()`; `textarea
 | read-pretty | Reading presentation; inherits FormItem/Form | `boolean` | `undefined` |
 | empty-values | Empty-value recognition set; an explicit value replaces the inherited set. [Empty value rules](/en-US/guide/empty-values/) | `readonly unknown[]` | Inherited component-family policy |
 | empty-text | Empty reading text; inherits FormItem/Form | `string` | `'-'` |
-| before-commit | Deferred save approval: (payload, done, context) | `BeforeFieldCommit` | `undefined` |
+| before-commit | Deferred save approval: (payload, done, context) | `FormBeforeFieldCommit` | `undefined` |
 | open | Controlled editor visibility in deferred modes | `boolean` | `undefined` |
 | default-open | Uncontrolled initial editor visibility; creation-only | `boolean` | `false` |
 | popup-container | Deferred editor portal target; false renders in place | `PopupContainer` | `undefined` |
@@ -205,7 +205,7 @@ Deferred `change` preserves the real confirmation event when available (for exam
 | focus | Focus the mounted editor | `focus(options?: FocusOptions): void` |
 | blur | Blur the mounted editor | `blur(): void` |
 | select | Select all text in the mounted editor | `select(): void` |
-| textareaRef | Reference to the mounted native textarea | `HTMLTextAreaElement \| undefined` |
+| textareaRef | Mounted native textarea element | `HTMLTextAreaElement \| undefined` |
 
 Public focus/blur methods are callable from initial mount. Focus opens an editable deferred editor and targets it after readiness; disabled, readonly, or reading fields do not open. Blur only blurs the current target without reopening. Stored methods never bind an old editor; closure, mode changes, deactivation, or unmount cancel queued calls.
 

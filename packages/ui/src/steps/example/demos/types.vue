@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import type { StepsType } from '@maple-design/ui-vue'
 
-const current = ref(2)
+const current = ref(1)
 const statuses = ['wait', 'process', 'finish', 'error'] as const
 const status = ref<(typeof statuses)[number]>('process')
 const types: StepsType[] = ['default', 'arrow', 'dot', 'navigation']
@@ -15,9 +15,9 @@ const types: StepsType[] = ['default', 'arrow', 'dot', 'navigation']
         v-model="current"
         aria-label="Current step"
         :options="[
-          { label: '1', value: 1 },
-          { label: '2', value: 2 },
-          { label: '3', value: 3 },
+          { label: '1', value: 0 },
+          { label: '2', value: 1 },
+          { label: '3', value: 2 },
         ]"
         variant="enclosed"
         size="sm"

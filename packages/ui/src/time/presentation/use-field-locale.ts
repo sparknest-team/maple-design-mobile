@@ -1,13 +1,13 @@
-import { injectLocaleProvider } from '../../locale-provider/provide'
-import { temporalText as t } from '../../locale/temporal-text'
+import { useI18n } from '../../locale/runtime'
+import { temporalDefaults } from '../../locale/temporal-text'
 
 export function useTimeFieldLocale() {
-  const { t: provided } = injectLocaleProvider()
+  const { message } = useI18n(temporalDefaults)
   return {
     placeholder: (_range: boolean) => '',
-    nextDay: () => (provided ?? t)('timeRangeNextDay'),
-    title: () => (provided ?? t)('pickerTitle'),
-    cancel: () => (provided ?? t)('pickerCancelButtonText'),
-    confirm: () => (provided ?? t)('pickerConfirmButtonText'),
+    nextDay: () => message<string>('timeRangeNextDay'),
+    title: () => message<string>('pickerTitle'),
+    cancel: () => message<string>('pickerCancelButtonText'),
+    confirm: () => message<string>('pickerConfirmButtonText'),
   }
 }

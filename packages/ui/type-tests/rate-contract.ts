@@ -1,7 +1,7 @@
-import type { RateCharacterSlotProps, RateInstance, RateReadScope, RateSlots } from '@maple-design/ui-vue'
-import type { RateReadScope as SubRead, RateSlots as SubSlots } from '@maple-design/ui-vue/rate'
+import type { RateCharacterSlotProps, RateInstance, RateReadSlotProps, RateSlots } from '@maple-design/ui-vue'
+import type { RateReadSlotProps as SubRead, RateSlots as SubSlots } from '@maple-design/ui-vue/rate'
 
-export const read: RateReadScope = { value: null, text: '' }
+export const read: RateReadSlotProps = { value: null, text: '' }
 export const subRead: SubRead = read
 export const character: RateCharacterSlotProps = { index: 1, value: 2, active: false }
 export const slots: RateSlots = {
@@ -14,4 +14,4 @@ export function methods(instance: RateInstance) {
   instance.blur()
 }
 // @ts-expect-error Rate read values are numeric, not arrays.
-export const wrong: RateReadScope = { value: [], text: '' }
+export const wrong: RateReadSlotProps = { value: [], text: '' }

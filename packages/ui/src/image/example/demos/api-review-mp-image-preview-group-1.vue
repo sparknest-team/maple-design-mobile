@@ -6,7 +6,7 @@ import DemoApiReviewPanel from '../../../../docs/components/ApiReviewPanel.vue'
 import __apiReviewRawConfig from './api-review-mp-image-preview-group-1.config.json'
 
 const open = ref(false)
-const current = ref(2)
+const current = ref(1)
 const images = ['/cat.jpg', '/cat2.jpg']
 </script>
 

@@ -1,0 +1,7 @@
+export const defaultTemporalPickerCancel = '取消'
+export const defaultTemporalOrderError = '结束时间不能早于开始时间，请调整起止时间'
+export const defaultTemporalNow = '此刻'
+export const defaultTemporalHour = '时'
+export const defaultTemporalMinute = '分'
+export const defaultTemporalSecond = '秒'
+export const defaultTemporalNextDay = '次日'

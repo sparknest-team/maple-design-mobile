@@ -243,15 +243,30 @@ export default defineConfig({
 ../example/demos/controller-lifecycle.vue
 ```
 
-## 图片预览组序号
+## 图片预览组索引
 
-`modelValue/defaultValue` 从 **1** 开始，`1` 表示第 1 张。`open(imageNumber = 1)`、`to(imageNumber)` 接收相同序号，无效或非整数序号会被忽略。`prev()/next()` 在循环边界也回传同一规则的序号。模型事件为 `update:modelValue(imageNumber)`，切换通知为 `change(imageNumber, previousImageNumber)`；外部赋值不补发切换通知。长按通知为 `long-press(imageNumber)`，指示器插槽参数为 `{ imageNumber, length }`。内部数组下标仍从 0 开始。
+`modelValue/defaultValue` 从 **0** 开始，`0` 表示第 1 张。`open(index = 0)`、`to(index)` 接收相同索引，无效或非整数索引会被忽略。`prev()/next()` 在循环边界也回传同一规则的索引。模型事件为 `update:modelValue(index)`，切换通知为 `change(index, previousIndex)`；外部赋值不补发切换通知。长按通知为 `long-press(index)`，指示器插槽参数为 `{ index, length }`（默认指示器文案展示从 1 开始的人类可读页码，如 `1 / 4`），`extra` 与 `actions` 作用域插槽参数为 `{ url, index }`。
 
 根节点 `class`、`style` 与 Image 容器样式合并；内部图片样式通过 `img-props.class/style` 设置。预览的 `open-change` 是 Vue 通知事件：每次状态切换只发送一次，`.once` 遵循 Vue 事件语义，返回 Promise 不控制 loading。类型中的 `onOpenChange` 监听器也走同一事件入口。
 
+## 动态签名地址解析与下载拦截闭环
+
+针对私有对象存储（OSS / S3 / MinIO 临时预签名 URL）与业务自定义下载（Blob 流 / JSBridge 保存相册）场景，`Image`、`ImagePreview`、`ImagePreviewGroup` 与 `previewImage` 遵循全库统一的「纯地址解析 `resolveUrl` + 异步前置守卫 `beforeDownload` + 事后纯通知 `download` 事件」分离规范：
+
+1. **原始地址字段保持纯字符串**：`src`、`preview-src` 与 `images` 永远保持纯字符串（`string | undefined`），无需向表单或受控 JSON 数据中混入函数。`preview-src` 用于显式区分轻量缩略图 `src` 与高清预览大图。
+2. **`resolveUrl` 按需解析、弹窗复用与 403 单次刷新**：
+   - 通过 `context.action`（`'thumbnail' | 'preview' | 'download'`，在 `ImagePreviewGroup` / `previewImage` 中额外携带 0-based `index`）区分缩略图展示、高清预览与下载换签：
+   - **有初始短期 URL 时首屏直出**（零额外请求），组件在存活及预览弹窗反复开关期间自动复用已解析的有效预览地址（零重复请求），仅在缩略图或预览图触发加载失败（如签名 403 过期）时自动单次调用 `resolveUrl` 刷新重试；若再次失败则回退到 `fallback-src` 或错误态，避免死循环。
+   - **无初始 `src`（仅存业务 `fileKey`）时**，`Image` 在挂载时（开启 `lazy` 且支持 `IntersectionObserver` 时在进入视口后）按需解析 `'thumbnail'`；打开预览或切换分组索引时按需解析 `'preview'`；点击内置下载按钮时实时解析 `'download'`。
+   - 子组件收集模式下，`ImagePreviewGroup` 优先调用当前子 `Image` 注册的 `resolveUrl` / `beforeDownload` / `onDownload`，未提供时自动回退到分组级同名属性。
+3. **`beforeDownload` 前置异步守卫与 `download` 纯通知事件分离**：
+   - 点击预览工具栏内置 `download` 动作时，按钮自动进入禁用防重锁：先经 `resolveUrl({ ..., action: 'download' })` 解析最终 `url`，再调用 `beforeDownload({ url, ... })`。
+   - `beforeDownload` 支持返回 `boolean | void | Promise<boolean | void>`：返回 `false` 或 Promise 拒绝表示否决或已由业务自定义接管（如 `fetch` Blob 强制指定文件名、水印校验或移动端 JSBridge 保存到系统相册），组件终止内置 `<a download>` 行为且**不触发** `download` 事件（防止埋点误报）；返回 `true` 或 `undefined` 则执行内置下载并触发事后纯通知事件 `@download`（供无损统计埋点）。
+   - **跨域下载避坑提示**：受浏览器安全策略限制，当图片地址跨域且服务端未返回 `Content-Disposition: attachment` 响应头时，原生 `<a download>` 属性会被浏览器忽略（内置动态 `<a>` 默认附带 `target="_blank" rel="noopener noreferrer"` 以避免覆盖当前页面）；跨域对象存储或流式下载场景建议在 `beforeDownload` 中通过 `fetch` 拉取 `Blob` 触发本地保存后返回 `false`。
+
 ## API
 
-图片预览组使用 `v-model` 绑定从 1 开始的图片序号，`defaultValue` 提供非受控初始图片序号；面板开关独立使用 `v-model:open` 与 `defaultOpen`。函数式预览配置同步使用 modelValue/defaultValue 和 onUpdate:modelValue。
+图片预览组使用 `v-model` 绑定从 0 开始的图片索引，`defaultValue` 提供非受控初始图片索引；面板开关独立使用 `v-model:open` 与 `defaultOpen`。函数式预览配置同步使用 modelValue/defaultValue 和 onUpdate:modelValue。
 
 ### Image Props
 
@@ -262,7 +277,7 @@ export default defineConfig({
 | fallback-src | string | - | 失败后尝试一次备用地址 |
 | width | string \| number | - | 根元素宽度，数字为 px |
 | height | string \| number | - | 根元素高度，数字为 px |
-| object-fit | ImageFit | fill | 图片填充方式 |
+| object-fit | 'fill' \| 'contain' \| 'cover' \| 'none' \| 'scale-down' | fill | 图片填充方式 |
 | object-position | string | 50% 50% | 图片内容位置 |
 | radius | string \| number | 0 | 根元素圆角 |
 | alt | string | - | 图片替代文本，保留空字符串 |
@@ -283,6 +298,8 @@ export default defineConfig({
 | default-open | boolean | false | 单图非受控初始状态 |
 | preview-props | `Partial<ImagePreviewProps>` | - | 单图预览配置 |
 | popup-container | string \| HTMLElement \| false | body | 预览挂载目标 |
+| resolve-url | `(context: { src?: string; action: 'thumbnail' \| 'preview' \| 'download' }) => string \| undefined \| Promise<string \| undefined>` | - | 按需获取或 403 单次刷新图片地址（区分 `'thumbnail' \| 'preview' \| 'download'`） |
+| before-download | `(context: { url: string \| undefined }) => boolean \| void \| Promise<boolean \| void>` | - | 预览下载前异步守卫；返回 `false` 或 reject 时终止内置下载且不触发 `download` 事件 |
 
 ### Image Events
 
@@ -293,6 +310,7 @@ export default defineConfig({
 | click | 图片激活 | event: Event |
 | load | 图片加载成功 | event: Event |
 | error | 图片加载失败 | event: Event |
+| download | 单图或分组中该子图完成内置下载后的纯通知事件 | `context: { url: string \| undefined }` |
 
 ### Image Slots
 
@@ -334,10 +352,12 @@ export default defineConfig({
 | show-toolbar | boolean | true | 显示工具栏及 actions 插槽 |
 | actions-layout | ImagePreviewActionName[] | desktop defaults / touch [] | 工具栏动作顺序 |
 | previewed-img-props | ImgHTMLAttributes | - | 预览图片原生属性 |
+| resolve-url | `(context: { src?: string; action: 'preview' \| 'download' }) => string \| undefined \| Promise<string \| undefined>` | - | 打开预览、403 单次重试或点击下载时按需解析地址（`'preview' \| 'download'`） |
+| before-download | `(context: { url: string \| undefined }) => boolean \| void \| Promise<boolean \| void>` | - | 下载前异步守卫；等待期间锁定下载按钮，返回 `false` 或 reject 终止内置下载 |
 
 `images` 未提供或为 `undefined` 时收集可预览的子 Image，并随实际 DOM 顺序变化；子图片地址更新不会改变其身份或顺序。显式提供数组时只使用数组，`[]` 表示空集合；切回 `undefined` 后恢复子图片模式。数组模式下请使用组的 `open` / `to` 方法选择图片，子图片不负责映射数组索引。
 
-索引对外从 1 开始。数据减少时显示索引会限制在有效范围内；子图片重排时保留当前图片身份。受控 `modelValue` 需要调整时会发出更新请求，父级可自行接受或拒绝；无图片时不显示预览内容，既有 open 状态保留，数据再次出现时可能恢复显示。
+索引对外从 0 开始。数据减少时显示索引会限制在有效范围内；子图片重排时保留当前图片身份。受控 `modelValue` 需要调整时会发出更新请求，父级可自行接受或拒绝；无图片时不显示预览内容，既有 open 状态保留，数据再次出现时可能恢复显示。
 
 可预览的图片提供具名按钮语义，支持 Tab、Enter 和 Space；预览关闭时，如果焦点仍在预览内或已回到页面主体，会尝试返回打开预览前的焦点。关闭预览功能或图片加载失败时不提供该入口。显式 `alt=""` 保持为空；可预览的装饰图仍通过独立的预览操作名称提供可访问入口。`alt` 未提供时依次使用 `imgProps.alt`、`description` 和 `loadDescription`。
 
@@ -367,9 +387,11 @@ export default defineConfig({
 | show-toolbar | boolean | true | 显示工具栏及 actions 插槽 |
 | actions-layout | ImagePreviewActionName[] | desktop defaults / touch [] | 工具栏动作顺序 |
 | images | string[] | - | 显式图片数组；undefined 收集子项，[] 为空 |
-| model-value | number | `-` | 受控图片序号，从 1 开始 支持 `v-model`。 |
-| default-value | number | 1 | 初始图片序号，从 1 开始 |
+| model-value | number | `-` | 受控图片索引，从 0 开始 支持 `v-model`。 |
+| default-value | number | 0 | 初始图片索引，从 0 开始 |
 | loop | boolean | false | 切换时循环 |
+| resolve-url | `(context: { src?: string; index: number; action: 'preview' \| 'download' }) => string \| undefined \| Promise<string \| undefined>` | - | 按从 0 开始的 `index` 与 `'preview' \| 'download'` 动态解析或 403 单次刷新地址 |
+| before-download | `(context: { url: string \| undefined; index: number }) => boolean \| void \| Promise<boolean \| void>` | - | 下载前异步守卫（接收 `{ url, index }`）；返回 `false` 或 reject 终止内置下载 |
 
 ### ImagePreviewGroup Events
 
@@ -377,21 +399,22 @@ export default defineConfig({
 | --- | --- | --- |
 | update:open | 预览状态请求 | open: boolean |
 | open-change | 预览状态请求 | open: boolean |
-| update:modelValue | 图片序号更新请求 | imageNumber: number |
-| change | 图片序号变更请求 | imageNumber: number, previousImageNumber: number |
+| update:modelValue | 图片索引更新请求 | index: number |
+| change | 图片索引变更请求 | index: number, previousIndex: number |
 | open / opened | 打开动画开始或结束 | - |
 | close / closed | 关闭动画开始或结束 | - |
 | key-escape | Escape 通知 | - |
-| long-press | 长按通知 | imageNumber: number |
+| long-press | 长按通知 | index: number |
+| download | 内置下载完成后的纯通知事件 | `context: { url: string \| undefined; index: number }` |
 
 ### ImagePreviewGroup Methods
 
 | 方法 | 说明 |
 | --- | --- |
-| open(imageNumber = 1) | 按从 1 开始的序号请求打开 |
+| open(index = 0) | 按从 0 开始的索引请求打开 |
 | close() | 请求关闭 |
 | prev() / next() | 切换上一张或下一张 |
-| to(imageNumber) | 切换到从 1 开始的序号 |
+| to(index) | 切换到从 0 开始的索引 |
 | reset() | 重置当前预览变换 |
 | zoomTo(scale) | 设置有限缩放值并限制在范围内 |
 | zoomIn() / zoomOut() | 按 scale-step 调整缩放 |
@@ -404,28 +427,31 @@ export default defineConfig({
 | --- | --- | --- |
 | default | 子图片 | - |
 | close-icon | 独立关闭按钮图标 | - |
-| indicator | 图片数量指示 | { imageNumber, length } |
-| extra | 额外预览内容 | { url } |
-| actions | 工具栏额外动作 | { url } |
+| indicator | 图片数量指示 | { index, length } |
+| extra | 额外预览内容 | { url, index } |
+| actions | 工具栏额外动作 | { url, index } |
 
 ### ImagePreview Options
 
 | 参数                  | 说明                                      | 类型                      | 默认值  |
 | --------------------- | ----------------------------------------- | ------------------------- | ------- |
 | `images`              | 需要预览的图片 URL 数组或者单个图片的 URL | _string[] \| string_      | `[]`    |
-| `model-value`             | 图片预览起始序号（从 1 开始）                        | _number_                  | `1`     |
+| `model-value`             | 图片预览起始索引（从 0 开始）                        | _number_                  | `0`     |
 | `scaleStep`           | 每次缩放增量                              | _number_                  | `0.5`   |
 | `closable`            | 是否显示关闭按钮                          | _boolean_                 | `true`  |
 | `escToClose`          | 是否支持键盘 ESC 关闭图片预览             | _boolean_                 | `true`  |
 | `loop`                | 是否开启循环播放                          | _boolean_                 | `false` |
 | `lockScroll`          | 锁定滚动                                  | _boolean_                 | `true`  |
 | `imagePreventDefault` | 是否禁止图片默认行为                      | _boolean_                 | `false` |
-| `onChange`            | 切换图片时的回调函数，回调参数为当前图片序号（从 1 开始）  | _(imageNumber: number, previousImageNumber: number) => void_ | `-`     |
+| `resolveUrl`          | 按从 0 开始的 `index` 与 `'preview' \| 'download'` 动态解析地址（单图自动适配 `index: 0`） | _(context: { src?: string; index: number; action: 'preview' \| 'download' }) => string \| undefined \| Promise<string \| undefined>_ | `-` |
+| `beforeDownload`      | 下载前异步守卫（单图自动适配 `index: 0`） | _(context: { url: string \| undefined; index: number }) => boolean \| void \| Promise<boolean \| void>_ | `-` |
+| `onDownload`          | 内置下载完成后的纯通知回调（单图自动适配 `index: 0`） | _(context: { url: string \| undefined; index: number }) => void_ | `-` |
+| `onChange`            | 切换图片时的回调函数，回调参数为当前图片索引（从 0 开始）  | _(index: number, previousIndex: number) => void_ | `-`     |
 | `onOpen`              | image-preview 开启时候的回调              | _() => void_              | `-`     |
 | `onOpened`            | image-preview 动画结束时候的回调          | _() => void_              | `-`     |
 | `onClose`             | image-preview 时关闭时候的回调            | _() => void_              | `-`     |
 | `onClosed`            | image-preview 关闭动画结束时候的回调      | _() => void_              | `-`     |
-| `onLongPress`         | 长按图片时的回调函数，回调参数为当前图片序号（从 1 开始）  | _(imageNumber: number) => void_ | `-`     |
+| `onLongPress`         | 长按图片时的回调函数，回调参数为当前图片索引（从 0 开始）  | _(index: number) => void_ | `-`     |
 | `onKeyEscape`         | 点击键盘 ESC 时触发                       | _() => void_              | `-`     |
 
 ### ImagePreview Events
@@ -439,6 +465,7 @@ export default defineConfig({
 | key-escape | Escape 通知 | - |
 | long-press | 长按通知 | - |
 | prev / next | 切换请求 | - |
+| download | 内置下载完成后的纯通知事件 | `context: { url: string \| undefined }` |
 
 ### ImagePreview Slots
 
@@ -462,7 +489,7 @@ export default defineConfig({
 | rotateLeft() / rotateRight() | 旋转 90 度 |
 | toggleFullscreen() | 切换浏览器全屏，返回浏览器 Promise；不支持时返回 undefined |
 
-`Image.showPreview()` 请求打开当前可预览图片；服务 `imagePreview`、`previewImage` 和 `ImagePreviewFn` 接受 URL、URL 数组或配置对象，返回 `ImagePreviewHandle | undefined`（例如 SSR）。返回的 handle 提供 Group 的 12 项能力，单图中不适用的翻页调用无效果。服务还提供 `close()`、`setDefaultOptions()` 和 `resetDefaultOptions()`。调用 `imagePreview({ closable: true })` 时会使用 `setDefaultOptions()` 配置的默认图片。调用时传入的非空 `images` 列表或 `src` 地址会覆盖默认图片，同时传入两者时优先使用列表。原生 `lazy` 由浏览器调度，不承诺自动重试。
+`Image.showPreview()` 请求打开当前可预览图片；服务 `imagePreview`、`previewImage` 和 `ImagePreviewFn` 接受 URL、URL 数组或配置对象，返回 `ImagePreviewExpose | undefined`（例如 SSR）。返回的 handle 提供 Group 的 12 项能力，单图中不适用的翻页调用无效果。服务还提供 `close()`、`setDefaultOptions()` 和 `resetDefaultOptions()`。调用 `imagePreview({ closable: true })` 时会使用 `setDefaultOptions()` 配置的默认图片。调用时传入的非空 `images` 列表或 `src` 地址会覆盖默认图片，同时传入两者时优先使用列表。原生 `lazy` 由浏览器调度，不承诺自动重试。
 
 缩放参数必须为有限正数；无效的 min/max/default/step 分别回退 0.5/8/1/0.5，若 max 小于 min 则按 min 处理。初始与重置缩放限制在区间内；边界变化会夹紧当前值，`zoomTo` 忽略非有限值。`actionsLayout` 中的 `close` 是工具栏关闭动作，与 `closable` 控制的独立关闭按钮分别配置。
 
@@ -493,6 +520,9 @@ import {
   type ImagePreviewGroupProps,
   type ImagePreviewGroupInstance,
   type ImagePreviewActionInstance,
+  type ImagePreviewOptions,
+  type ImagePreviewUserOptions,
+  type ImagePreviewExpose,
 } from '@maple-design/ui-vue'
 ```
 

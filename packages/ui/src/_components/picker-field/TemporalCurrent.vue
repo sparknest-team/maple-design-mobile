@@ -28,8 +28,8 @@
 import MpButton from '../../button/base'
 import { computed, type PropType } from 'vue'
 import { IconCalendar, IconClockCircle } from '@maple-design/icons-vue'
-import { injectLocaleProvider } from '../../locale-provider/provide'
-import { dateText as t } from '../../locale/date-text'
+import { defaultDateTextDatePickerHint, defaultDateTextTimePickerHint } from '../../locale/defaults/date'
+import { useI18n } from '../../locale/runtime'
 import { createNamespace } from '../../utils/components'
 
 defineOptions({ name: createNamespace('temporal-current').name })
@@ -45,6 +45,9 @@ const props = defineProps({
 const emit = defineEmits<{ 'update:view': [view: 'date' | 'time'] }>()
 const { n } = createNamespace(props.prefix)
 const { n: c } = createNamespace('temporal-current')
-const { t: pt } = injectLocaleProvider()
-const toggleLabel = computed(() => (pt ?? t)(props.view === 'date' ? 'timePickerHint' : 'datePickerHint'))
+const { message } = useI18n({
+  datePickerHint: defaultDateTextDatePickerHint,
+  timePickerHint: defaultDateTextTimePickerHint,
+})
+const toggleLabel = computed(() => message<string>(props.view === 'date' ? 'timePickerHint' : 'datePickerHint'))
 </script>

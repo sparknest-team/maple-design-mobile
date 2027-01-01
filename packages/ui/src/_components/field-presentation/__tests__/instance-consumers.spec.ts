@@ -13,13 +13,13 @@ import Textarea from '../../../textarea'
 import Time from '../../../time'
 import TimeRange from '../../../time-range'
 import VerificationCode from '../../../verification-code'
-import { fieldEditModeProp, type FieldEditMode } from '../context'
+import { fieldEditModeProp, type FormFieldEditMode } from '../context'
 import EditorPanel from '../EditorPanel.vue'
 import FieldPresentation from '../FieldPresentation.vue'
 
 // `click` was renamed to `direct`; the guarded probe keeps the test valid on both
 // spellings, so the narrowed union needs the explicit cast.
-const mode = (fieldEditModeProp.validator('click') ? 'click' : 'popup') as FieldEditMode
+const mode = (fieldEditModeProp.validator('click') ? 'click' : 'popup') as FormFieldEditMode
 const owners: ReturnType<typeof mount>[] = []
 afterEach(() => {
   owners.splice(0).forEach((owner) => owner.unmount())

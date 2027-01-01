@@ -89,10 +89,9 @@ setPropsDefaults 在挂载前配置一次，修改组件定义的默认属性；
 | multiple | boolean | false | 启用人员多选，使用 string[] 模型。 |
 | model-value | PeopleSelectValue | `undefined` | 单选为人员 ID，多选为 ID 数组；显式 null 保持为空。 支持 `v-model`。 |
 | default-value | string / string[] | '' / [] | 仅创建时读取的非受控初始标识。 |
-| options | readonly PeopleSelectOption[] / PeopleSelectOptionsLoader | undefined | 候选数组或 (query, { signal }) 加载函数；显式数组优先。 |
+| options | readonly PeopleSelectOption[] / ((query: string, context: AsyncDataContext) => readonly PeopleSelectOption[] \| Promise<readonly PeopleSelectOption[]>) | undefined | 候选数组或 (query, { signal }) 加载函数；显式数组优先。 |
 | fallback-option | PeopleSelectFallbackOption | true | 同步回显回退；可返回人员对象，false 关闭未匹配回显。 |
 | label | string | '' | 候选缺失时的响应式回显姓名。 |
-| default-text | string | '-' | 人员信息不可用时的默认姓名文本。 |
 | placeholder | string | undefined | 可编辑字段的占位内容。 |
 | size | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 控件尺寸；未设置时继承 FormItem / Form。 |
 | variant | `'filled' \| 'outline' \| 'standard'` | `'outline'` | 外观变体；未设置时继承 InputGroup。 |
@@ -102,15 +101,14 @@ setPropsDefaults 在挂载前配置一次，修改组件定义的默认属性；
 | show-chat | boolean | false | 人员阅读内容显示聊天按钮；未提供 chat 时禁用。 |
 | call | PeopleSelectAction | undefined | 显式电话任务；返回 Promise 时仅对应按钮等待，失败发送 action-error。 |
 | chat | PeopleSelectAction | undefined | 显式聊天任务；返回 Promise 时仅对应按钮等待，失败发送 action-error。 |
-| render-actions | PeopleSelectRenderActions | undefined | 阅读操作区域渲染函数；actions 插槽优先。 |
-| is-label | boolean | false | 人员阅读入口，不创建编辑字段；read 插槽与 read-pretty 使用同一参数。 |
+| render-actions | (scope: PeopleSelectActionSlotProps) => VNodeChild | undefined | 阅读操作区域渲染函数；actions 插槽优先。 |
 | read-pretty | boolean | undefined | 统一字段纯阅读状态，省略时继承表单；不请求函数候选。 |
-| edit-mode | FieldEditMode<br>`'direct' \| 'popup'` | undefined | 字段编辑入口，省略时继承 FormItem / Form，否则 direct。 |
+| edit-mode | FormFieldEditMode<br>`'direct' \| 'popup'` | undefined | 字段编辑入口，省略时继承 FormItem / Form，否则 direct。 |
 | disabled | boolean | undefined | 省略时继承表单；允许读取姓名，禁止打开、选择和清空。 |
 | status | `SemanticStatus` | undefined | 语义色彩状态；未设置时继承 FormItem / Form，省略保持默认外观 |
 | readonly | boolean | undefined | 省略时继承表单；保留回显读取，禁止编辑。 |
 | filterable | boolean | true | 显示候选搜索输入。 |
-| filter-option | FilterOption | undefined | 本地过滤策略；函数候选默认不重复过滤，数组默认过滤。 |
+| filter-option | SelectFilterOption | undefined | 本地过滤策略；函数候选默认不重复过滤，数组默认过滤。 |
 | case-sensitive | boolean | false | 内置本地搜索区分大小写。 |
 | search-fields | readonly OptionSearchField[]<br>`OptionSearchField: 'label' \| 'value'` | ['label'] | 内置本地搜索使用的候选字段，默认 label。 |
 | search-delay | number | 500 | 搜索通知与请求的防抖毫秒数。 |
@@ -120,28 +118,19 @@ setPropsDefaults 在挂载前配置一次，修改组件定义的默认属性；
 | empty-text | string | undefined | 纯阅读空文案，继承后缺省为短横线。 |
 | loading | boolean | false | 编辑字段的手动等待展示，暂停选择与清空；不覆盖人员阅读内容。 |
 | loading-mode | 'default' / 'line' | 'default' | 编辑字段加载指示形式；不改写 disabled 或 readonly。 |
-| before-commit | BeforeFieldCommit | undefined | 延迟确认协议 ({ value, previousValue }, done, { signal })；支持布尔返回、Promise 或 done，同步 undefined 等待 done。 |
+| before-commit | FormBeforeFieldCommit | undefined | 延迟确认协议 ({ value, previousValue }, done, { signal })；支持布尔返回、Promise 或 done，同步 undefined 等待 done。 |
 | open | boolean | undefined | 受控延迟编辑层打开状态。 |
 | default-open | boolean | false | 非受控延迟编辑层初始打开状态。 |
 | popup-container | PopupContainer | undefined | 编辑弹层挂载目标；选择器、HTMLElement 或 false。 |
 
-### PeopleSelectValue / PeopleSelectOptionsLoader 类型说明
+### PeopleSelectValue 与 options 加载函数类型说明
 
 ```ts
 import type { AsyncDataContext } from '@maple-design/use-vue'
+import type { PeopleSelectOption, PeopleSelectProps, PeopleSelectValue } from '@maple-design/ui-vue'
 
-// UI 包已导出以下类型，无需在业务中重复定义。
-interface PeopleSelectOption {
-  value: string
-  label: string
-  avatar?: string
-  mobile?: string
-  disabled?: boolean
-}
-
-type PeopleSelectValue = string | string[] | null
-
-type PeopleSelectOptionsLoader = (
+// options 支持传入 PeopleSelectOption[] 或以下签名的加载函数（PeopleSelectProps['options']）：
+type LoadPeople = (
   query: string,
   context: AsyncDataContext, // { signal: AbortSignal }
 ) => readonly PeopleSelectOption[] | Promise<readonly PeopleSelectOption[]>
@@ -151,9 +140,9 @@ type PeopleSelectOptionsLoader = (
 - 可同步返回数组，也可返回数组的 Promise。业务接口字段应映射为 `value`（人员 ID）和 `label`（姓名），无匹配项返回 `[]`；不能直接把 Promise 传给 `options`。
 - 将 `context.signal` 透传给请求库。新请求、更换加载函数及卸载会取消旧任务；即使请求未响应取消，旧结果也不会覆盖当前结果。
 - 组件自动管理 loading，当前请求失败触发 `load-error(error, 'options')`。函数结果默认不再本地过滤，无需另用 `@search` 重复发请求。
-- `is-label` / `read-pretty` 不调用加载函数，阅读回显可使用 `label`、`fallback-option` 或数组。局部数组（包括 `[]`）覆盖全局默认加载函数。
+- `read-pretty` 不调用加载函数，阅读回显可使用 `label`、`fallback-option` 或数组。局部数组（包括 `[]`）覆盖全局默认加载函数。
 
-`PeopleSelectOption`、`PeopleSelectOptionsLoader` 可从 UI 包根入口或 `people-select` 子入口导入；`AsyncDataContext` 从 use 包导入。
+`PeopleSelectOption`、`PeopleSelectProps` 可从 UI 包根入口或 `people-select` 子入口导入；`AsyncDataContext` 从 use 包导入。
 
 ### PeopleSelect Events
 
@@ -174,8 +163,8 @@ type PeopleSelectOptionsLoader = (
 | 插槽 | 参数 | 说明 |
 | --- | --- | --- |
 | default | — | 透传 Select 的自定义 Option 内容。 |
-| read | PeopleSelectReadScope | 两种阅读入口均为 { value, text, person }；空值也可自定义。 |
-| actions | PeopleSelectActionScope | 人员阅读操作区域，参数为 { person, disabled }。 |
+| read | PeopleSelectReadSlotProps | 两种阅读入口均为 { value, text, person }；空值也可自定义。 |
+| actions | PeopleSelectActionSlotProps | 人员阅读操作区域，参数为 { person, disabled }。 |
 | option / label | { data: PeopleSelectOption } | 候选及已选人员内容；默认渲染姓名和头像。 |
 | selected / trigger / prefix / suffix / empty / header / footer | — | 沿用 Select 同名插槽及其呈现范围。 |
 | arrow-icon | { focus, menuOpen } | 字段箭头图标状态。 |
@@ -189,17 +178,17 @@ type PeopleSelectOptionsLoader = (
 | refresh() | `Promise<void>` | 重新读取当前候选；纯阅读入口不请求，禁用或只读仍允许显式读取。 |
 | focus() / blur() | void | 操作当前真实编辑输入；纯阅读无输入，禁用延迟模式不打开编辑层。 |
 
-禁用和只读均保留初次候选读取与显式 refresh，以补全姓名；普通搜索、选择和清空被阻止。禁用同时阻止内置人员操作，只读不自动禁止阅读态业务操作。is-label / read-pretty 不加载函数候选，使用数组、label、fallback-option 或已选缓存回显。手动 loading 只控制编辑字段反馈，阅读操作各自等待 call / chat；普通事件只通知，不接管 Promise。
+禁用和只读均保留初次候选读取与显式 refresh，以补全姓名；普通搜索、选择和清空被阻止。禁用同时阻止内置人员操作，只读不自动禁止阅读态业务操作。`read-pretty` 不加载函数候选，使用数组、label、fallback-option 或已选缓存回显。手动 loading 只控制编辑字段反馈，阅读操作各自等待 call / chat；普通事件只通知，不接管 Promise。
 
 人员数据为 `{ value: string, label: string, avatar?: string, mobile?: string, disabled?: boolean }`。
 
 signal 可选地传给 fetch 取消过期请求；不是 HTTP 参数，也不会回滚服务器操作。忽略 signal 时，组件仍隔离旧结果。函数结果默认不再本地二次过滤，filter-option 只配置本地匹配策略。
 
-公开类型包含 PeopleSelectReadScope、PeopleSelectSlots、PeopleSelectEmits 及既有数据、任务和实例类型，可从根入口及 people-select 子入口导入。
+公开类型包含 PeopleSelectReadSlotProps、PeopleSelectActionSlotProps、PeopleSelectSlots、PeopleSelectEmits 及既有数据、任务和实例类型，可从根入口及 people-select 子入口导入。
 
 `empty-value` 可显式设为 `null`（或 `() => null`），清空时原样提交 null；省略时保留组件原默认值。界面把 null 显示为空，不会把普通输入的空字符串自动转成 null。确认式弹出编辑中，清空先修改草稿并在确认后提交；无需确认时清空会直接提交。
 
-`fallback-option` 与候选 options 独立，不返回 Promise、不主动发请求。回显优先使用当前候选项，不存在时读取 fallback；传入 false 关闭未匹配值的回显。编辑器未打开时，每个未匹配人员在已选顺序中的位置显示 `default-text`。候选项更新后，该位置自动显示匹配的姓名。
+`fallback-option` 与候选 options 独立，不返回 Promise、不主动发请求。回显优先使用当前候选项，不存在时读取 fallback；传入 false 关闭未匹配值的回显。编辑器未打开时，每个未匹配人员在已选顺序中的位置显示 `empty-text`（默认 `'-'`）。候选项更新后，该位置自动显示匹配的姓名。
 
 ### 业务请求如何接收取消信号
 
@@ -229,7 +218,7 @@ const loadWithKy = (query, { signal }) => ky.get('/api/people', { searchParams: 
 
 `loading-mode="line"` 使用 FieldDecorator 的共享加载线；默认模式保留本组件已有的加载展示。加载状态本身不隐式设置 disabled 或 readonly。
 
-focus()/blur() 通过当前 Select 引用操作真实输入；允许编辑的延迟模式下，focus() 先打开编辑器。延迟禁用、只读或纯阅读时不打开；direct 只读仍可聚焦。is-label 没有输入，方法不打开编辑器。关闭重开后使用当前目标，卸载后不操作其他输入。
+focus()/blur() 通过当前 Select 引用操作真实输入；允许编辑的延迟模式下，focus() 先打开编辑器。延迟禁用、只读或纯阅读时不打开；direct 只读仍可聚焦。关闭重开后使用当前目标，卸载后不操作其他输入。
 
 公开实例类型 SelectInstance/SelectExpose 与 PeopleSelectInstance/PeopleSelectExpose 对齐既有方法；PeopleSelectExpose 可从根入口及组件子入口导入。refresh() 返回 `Promise<void>`；选项为函数时按既有协议重读选项，不表示保存或业务动作完成。
 

@@ -112,6 +112,8 @@ TabNav 支持图标与纵向排列；TabsNavs 支持前后附加内容。
 
 使用 `v-model` 时，父组件可以通过按钮切换当前页，也能读取用户点选后的值。
 
+需要在切换前执行未保存表单确认、权限校验或异步数据预检时，配置 `before-change(name, previousName)` 前置守卫属性：支持返回 `boolean | void | Promise<boolean | void>`。`Promise` 等待期间根节点自动标记 `aria-busy="true"` 并忽略对同一目标标签的重复请求；若用户在等待期间点选其他标签，新请求会取代旧请求；外部修改 `modelValue`、`beforeChange` 变更、KeepAlive 停用或组件卸载会自动取消未决守卫。返回 `false` 或 Promise 拒绝时终止切换且**不触发** `update:modelValue` 与 `change` 事件；通过后才提交切换并触发纯通知事件 `change`（供业务状态同步与无损埋点）。
+
 ```demo
 ../example/demos/controlled.vue
 ```
@@ -132,7 +134,7 @@ TabPane、TabNav、TabItem 都需要唯一的 `name`；选中值及导航与面�
 | size | `xs / sm / md / lg / xl` | `全局值或 md` | 尺寸 |
 | tab-list-aria-label | `string` | `undefined` | 标签列表的无障碍名称；TabsNavs 的显式 aria-label 或 aria-labelledby 优先 |
 | orientation | `Orientation`<br>`'horizontal' \| 'vertical'` | `horizontal` | 导航方向 |
-| indicator-position | `TabsIndicatorPosition`<br>`'normal' \| 'reverse'` | `normal` | 指示器在内容侧或相反侧 |
+| indicator-position | `'normal' \| 'reverse'` | `normal` | 指示器在内容侧或相反侧 |
 | editable | `boolean` | `false` | 允许关闭标签 |
 | show-add-button | `boolean` | `false` | 编辑模式显示新增按钮 |
 | auto-switch | `boolean` | `false` | 新增后切换最后一个可用标签 |
@@ -148,11 +150,12 @@ TabPane、TabNav、TabItem 都需要唯一的 `name`；选中值及导航与面�
 | tab-style | `StyleValue` | `undefined` | 导航标签外层（含标题与关闭按钮）样式，支持字符串、对象和数组 |
 | hide-content | `boolean` | `false` | 隐藏内容区域 |
 | trigger | `click / hover` | `click` | 鼠标触发方式，触摸始终点击 |
-| scroll-position | `TabsScrollPosition`<br>`'start' \| 'end' \| 'center' \| 'auto' \| number` | `auto` | 选中标签滚动位置，数字为起点偏移 |
+| scroll-position | `'start' \| 'end' \| 'center' \| 'auto' \| number` | `auto` | 选中标签滚动位置，数字为起点偏移 |
 | scroll-buttons | `boolean / auto` | `auto` | 溢出时显示箭头，auto 在触摸设备隐藏 |
 | activation-mode | `automatic / manual` | `automatic` | 方向键是否立即选中 |
 | swipeable | `boolean` | `false` | 内容横向触摸切换；不循环 |
 | flush | `boolean` | `false` | 取消面板内容区默认内边距；子面板可通过同名属性单独覆盖 |
+| before-change | `(name: TabsName, previousName: TabsName \| undefined) => boolean \| void \| Promise<boolean \| void>` | `undefined` | 切换标签前的前置守卫；异步等待期间根节点标记 `aria-busy`，返回 `false` 或 reject 时阻止切换且不触发 `change` |
 
 ### Tabs Events
 
@@ -249,7 +252,7 @@ import {
 } from '@maple-design/ui-vue'
 ```
 
-导出 TabsName、TabsVariant、TabsTrigger、TabsIndicatorPosition、TabsScrollPosition、TabsActivationMode，以及六组件对应的 Props / Instance / 运行时 props / `_XxxComponent`。同一 props 定义用于两端。
+导出 TabsName、TabsVariant，以及六组件对应的 Props / Instance / 运行时 props / `_XxxComponent`。同一 props 定义用于两端。
 
 ## CSS Variables
 

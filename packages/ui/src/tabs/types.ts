@@ -1,5 +1,7 @@
 import type { VNode } from 'vue'
-import type { TabsName } from './props'
+import type { TabsBeforeChange, TabsName } from './props'
+
+export type { TabsBeforeChange }
 
 export interface TabsEmits {
   'update:modelValue': [name: TabsName]

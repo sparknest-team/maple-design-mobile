@@ -29,8 +29,8 @@ afterEach(() => {
 
 for (const listType of ['text', 'picture', 'picture-card']) {
   test(`${listType}: DOM order changes without replacing input, trigger or file nodes`, async () => {
-    const request = vi.fn()
-    const wrapper = render({ listType, customRequest: request })
+    const request = vi.fn(async () => undefined)
+    const wrapper = render({ listType, request })
     const input = wrapper.get('input[type=file]').element
     const trigger = wrapper.get('.mp-upload__trigger').element
     const list = wrapper.get('.mp-upload__list').element

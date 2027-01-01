@@ -375,7 +375,7 @@ The active button is highlighted. Date-only and time-only panels do not show the
 
 | Prop | Description | Type | Default behavior |
 | --- | --- | --- | --- |
-| `before-commit` | Explicit field-save guard using payload, done and context | `BeforeFieldCommit` | `undefined` |
+| `before-commit` | Explicit field-save guard using payload, done and context | `FormBeforeFieldCommit` | `undefined` |
 | `clearable` | Allow clearing with disabled, readonly and pending guards | `boolean` | `true` |
 | `date-fields` | Date wheel columns in display order, e.g. `['month', 'day']` for month and day. | `readonly DatePickerField[]`<br>`DatePickerField: 'month' \| 'year' \| 'day'` | Based on `type` |
 | `shortcuts` | Presets opened by the lightning button | `DateShortcut[]` | — |
@@ -386,7 +386,7 @@ The active button is highlighted. Date-only and time-only panels do not show the
 | `disabled` | Disable interaction; fields inherit FormItem/Form when unset | `boolean` | Inherited, finally false |
 | `disabled-date` | Return true to disable the date; side is start/end | `(date: Date, side: DateSide) => boolean`<br>`DateSide: 'end' \| 'start'` | `undefined` |
 | `disabled-time` | Return disabled hour/minute/second lists for a date and endpoint | `(date: Date, side: DateSide) => DateDisabledTime`<br>`DateSide: 'end' \| 'start'` | `undefined` |
-| `edit-mode` | Field editing mode, inherited from FormItem/Form when unset | `FieldEditMode`<br>`'direct' \| 'popup'` | Inherited, finally popup |
+| `edit-mode` | Field editing mode, inherited from FormItem/Form when unset | `FormFieldEditMode`<br>`'direct' \| 'popup'` | Inherited, finally popup |
 | `empty-text` | Empty text in read-pretty mode | `string` | Inherited, finally '-' |
 | `empty-value` | Clear output or synchronous factory, independent of emptyValues recognition | `DateValue \| null \| (() => DateValue \| null \| undefined)` | `undefined` |
 | `empty-values` | Empty-value recognition list, replaced rather than merged. [Empty value rules](/en-US/guide/empty-values/) | `readonly unknown[]` | Inherited/family default |

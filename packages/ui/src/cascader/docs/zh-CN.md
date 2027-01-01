@@ -131,7 +131,7 @@
 | `search-fields` | 内置路径搜索字段，默认 label；自定义过滤回调优先。 | `readonly OptionSearchField[]`<br>`OptionSearchField: 'label' \| 'value'` | `['label']` |
 | `read-pretty` | 统一纯阅读状态，省略时继承 FormItem / Form；独立于只读和禁用。 | `boolean` | `undefined` |
 | `empty-value` | 清空输出覆盖，不改变空值识别策略。 | `CascaderProps['emptyValue']` | `undefined` |
-| `before-commit` | 确认前调用 ({ value, previousValue }, done, { signal })；布尔、Promise 或 done 完成，同步 undefined 等待 done。 | `BeforeFieldCommit` | `undefined` |
+| `before-commit` | 确认前调用 ({ value, previousValue }, done, { signal })；布尔、Promise 或 done 完成，同步 undefined 等待 done。 | `FormBeforeFieldCommit` | `undefined` |
 | `show-tags` | 多选值以标签展示；false 改用分隔文本 | `boolean` | `true` |
 | `separator` | show-tags=false 时的多选分隔符 | `string` | `,` |
 | `text-align` | 文字对齐 left / center / right；未设置时继承 FormItem 的 content-align，独立使用默认阅读起点 start | `'left' \| 'center' \| 'right'` | `-` |

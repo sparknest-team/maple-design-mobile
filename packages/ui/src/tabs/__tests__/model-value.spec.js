@@ -39,8 +39,8 @@ const cases = [
   },
   {
     name: 'Steps',
-    initial: 1,
-    next: 2,
+    initial: 0,
+    next: 1,
     component: Steps,
     props: { changeable: true },
     children: '<Step title="A" /><Step title="B" />',

@@ -25,9 +25,9 @@ const current = ref(null)
 const remark = ref('')
 
 const orders = ref([
-  { id: 'APR-301', title: 'East Grid Peak Tariff Update', applicant: 'Emma · Operations', detail: '0.45 -> 0.38 USD/kWh', status: 'Pending', step: 2, comment: '' },
-  { id: 'APR-302', title: 'Liquid-Cooled Cable Request', applicant: 'Noah · Field Service', detail: '4 assemblies for Suzhou', status: 'Pending', step: 2, comment: '' },
-  { id: 'APR-300', title: 'OCC Viewer Role Grant', applicant: 'Liam · Platform', detail: 'Role occ:viewer', status: 'Approved', step: 3, comment: 'Approved' },
+  { id: 'APR-301', title: 'East Grid Peak Tariff Update', applicant: 'Emma · Operations', detail: '0.45 -> 0.38 USD/kWh', status: 'Pending', step: 1, comment: '' },
+  { id: 'APR-302', title: 'Liquid-Cooled Cable Request', applicant: 'Noah · Field Service', detail: '4 assemblies for Suzhou', status: 'Pending', step: 1, comment: '' },
+  { id: 'APR-300', title: 'OCC Viewer Role Grant', applicant: 'Liam · Platform', detail: 'Role occ:viewer', status: 'Approved', step: 2, comment: 'Approved' },
 ])
 
 const visible = computed(() => orders.value.filter((o) => (tab.value === 'pending' ? o.status === 'Pending' : o.status !== 'Pending')))
@@ -41,7 +41,7 @@ function decide(pass) {
   if (!current.value) {return}
   if (!pass && !remark.value.trim()) {return Message.warning('Enter a reason before rejecting')}
   current.value.status = pass ? 'Approved' : 'Rejected'
-  current.value.step = pass ? 3 : 2
+  current.value.step = pass ? 2 : 1
   current.value.comment = remark.value.trim() || 'Approved'
   popupOpen.value = false
   Message.success(`${current.value.id} ${current.value.status}`)

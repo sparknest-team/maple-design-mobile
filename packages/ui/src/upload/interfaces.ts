@@ -17,6 +17,7 @@ export type UploadRejectedReason =
 
 export interface UploadFileItem {
   fit?: UploadImageFit
+  isImage?: boolean
   uid: string
   name?: string
   size?: number
@@ -42,43 +43,6 @@ export interface UploadProgressEvent extends ProgressEvent {
   percent: number
 }
 
-export type UploadData =
-  | Record<string, string | Blob | number | boolean | undefined | null>
-  | ((
-      file: UploadFileItem,
-    ) =>
-      | Record<string, string | Blob | number | boolean | undefined | null>
-      | Promise<Record<string, string | Blob | number | boolean | undefined | null>>)
-
-export type UploadHeaders =
-  | Record<string, string | number | undefined | null>
-  | ((
-      file: UploadFileItem,
-    ) =>
-      Record<string, string | number | undefined | null> | Promise<Record<string, string | number | undefined | null>>)
-
-export interface UploadRequestOptions {
-  action?: string
-  method: string
-  headers?: UploadHeaders
-  data?: UploadData
-  name: string | ((file: UploadFileItem) => string)
-  file: UploadFileItem
-  withCredentials: boolean
-  isSuccessResponse?: (xhr: XMLHttpRequest, file: UploadFileItem) => boolean
-  onProgress: (event: UploadProgressEvent) => void
-  onSuccess: (response?: unknown, event?: ProgressEvent) => void
-  onError: (error?: unknown, event?: ProgressEvent) => void
-}
-
-export interface UploadRequest {
-  abort?: () => void
-}
-
-export type UploadCustomRequest = (
-  options: UploadRequestOptions,
-) => UploadRequest | Promise<UploadRequest | void> | void
-
 export interface UploadThumbnailOptions {
   file: File
   fileItem: UploadFileItem
@@ -94,8 +58,6 @@ export type UploadBeforeRead = (file: File) => boolean | File | Promise<boolean 
 export type UploadBeforeUpload = (file: UploadFileItem) => boolean | File | Blob | Promise<boolean | File | Blob>
 
 export type UploadBeforeRemove = (file: UploadFileItem, fileList: UploadFileItem[]) => boolean | Promise<boolean>
-
-export type UploadIsSuccessResponse = (xhr: XMLHttpRequest, file: UploadFileItem) => boolean
 
 export type UploadRenderFile = (file: UploadFileItem, index: number) => VNodeChild
 
@@ -133,12 +95,40 @@ export interface UploadStyleProps {
   style?: string | CSSProperties
 }
 
+export type UploadIsImage = boolean | ((file: UploadFileItem) => boolean)
+
+export type UploadUrlAction = 'thumbnail' | 'preview' | 'download'
+
+export interface UploadResolveUrlContext {
+  action: UploadUrlAction
+}
+
+export type UploadResolveUrl = (
+  file: UploadFileItem,
+  context: UploadResolveUrlContext,
+) => string | undefined | Promise<string | undefined>
+
+export interface UploadActionUrlContext {
+  url: string | undefined
+}
+
+export type UploadBeforePreview = (
+  file: UploadFileItem,
+  context: UploadActionUrlContext,
+) => boolean | void | Promise<boolean | void>
+
+export type UploadBeforeDownload = (
+  file: UploadFileItem,
+  context: UploadActionUrlContext,
+) => boolean | void | Promise<boolean | void>
+
 export interface UploadPreviewEvent {
   readonly defaultPrevented: boolean
+  readonly url?: string
   preventDefault: () => void
   originalEvent?: MouseEvent
 }
-export type UploadRequestChoose = (chooseFile: () => Promise<void>, event: Event) => void | Promise<void>
+
 export interface UploadEmits {
   'update:modelValue': [files: UploadFileItem[] | null]
   read: [file: UploadFileItem]
@@ -151,13 +141,16 @@ export interface UploadEmits {
   replace: [file: UploadFileItem, previous: UploadFileItem]
   remove: [file: UploadFileItem]
   preview: [file: UploadFileItem, event: UploadPreviewEvent]
+  download: [file: UploadFileItem, context: UploadActionUrlContext]
 }
+
 export interface UploadSlots {
   read?: (scope: { value: UploadFileItem[] | null; text: string }) => VNodeChild
   trigger?: (scope: UploadTriggerSlotProps) => VNodeChild
   item?: (scope: UploadItemSlotProps) => VNodeChild
   'remove-button'?: (scope: UploadItemSlotProps) => VNodeChild
 }
+
 export interface UploadExpose extends UploadPublicMethods {
   closePreview: () => void
   preview: (file: UploadFileItem) => void

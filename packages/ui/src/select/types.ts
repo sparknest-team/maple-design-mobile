@@ -106,7 +106,7 @@ export interface SelectOptionGroupInfo extends SelectOptionGroup {
  * @zh 筛选
  * @en Filter
  */
-export type FilterOption = boolean | ((inputValue: string, option: SelectOptionData) => boolean)
+export type SelectFilterOption = boolean | ((inputValue: string, option: SelectOptionData) => boolean)
 
 /** Event argument tuples derived from the runtime validators. */
 export type SelectEmits = {

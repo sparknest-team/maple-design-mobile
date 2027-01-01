@@ -1,6 +1,6 @@
 # 步骤条
 
-引导用户按照流程完成任务的导航条。进度由 `modelValue` 控制，**从 1 起计**（与 Pagination / PC 端一致）。
+引导用户按照流程完成任务的导航条。进度由 `modelValue` 控制，**索引从 0 开始**（圆形节点默认展示 `1, 2, 3...` 序号）。
 
 ## 基础示例
 
@@ -53,7 +53,7 @@ content-placement 统一的是方位词汇和拼写，不要求所有组件开�
 
 ### 可切换
 
-当前步骤由从 1 开始的序号决定。即使状态为 error，该步骤仍是当前项。
+当前步骤由从 0 开始的索引决定。即使状态为 error，该步骤仍是当前项。
 
 ```demo
 ../example/demos/changeable.vue
@@ -61,14 +61,14 @@ content-placement 统一的是方位词汇和拼写，不要求所有组件开�
 
 ## API
 
-主值使用普通 `v-model`：`modelValue` 表示当前步骤序号，从 1 开始。`defaultValue` 仅在创建时初始化非受控状态，之后修改不会重置当前值；初始化不触发 `update:modelValue`。提供 `modelValue` 时由父级控制，以受控值为准。
+主值使用普通 `v-model`：`modelValue` 表示当前步骤索引，从 0 开始。`defaultValue` 仅在创建时初始化非受控状态，之后修改不会重置当前值；初始化不触发 `update:modelValue`。提供 `modelValue` 时由父级控制，以受控值为准。
 
 ### Steps Props
 
 | 参数                | 说明                        | 类型                                            | 默认值       |
 | ------------------- | --------------------------- | ----------------------------------------------- | ------------ |
-| `model-value`           | 当前步骤（受控，从 1 起计） | _number_                                        | `-`          |
-| `default-value`   | 默认当前步骤（非受控）      | _number_                                        | `1`          |
+| `model-value`           | 当前步骤索引（受控，从 0 开始） | _number_                                        | `-`          |
+| `default-value`   | 默认当前步骤索引（非受控，从 0 开始） | _number_                                        | `0`          |
 | `type`              | 步骤条类型                  | _'default' \| 'arrow' \| 'dot' \| 'navigation'_ | `default`    |
 | `orientation`       | 步骤流程的横纵轴向，默认 horizontal；arrow 和 navigation 类型固定横向 | _'horizontal' \| 'vertical'_                    | `horizontal` |
 | `content-placement` | 正文相对步骤节点的方位，可选 right 或 bottom，移动端横向默认 bottom；纵向固定 right，dot 类型按横纵轴推导，arrow 与 navigation 固定 right | _'right' \| 'bottom'_                           | `bottom`     |
@@ -77,7 +77,7 @@ content-placement 统一的是方位词汇和拼写，不要求所有组件开�
 | `show-line`         | 是否显示连接线              | _boolean_                                       | `true`       |
 | `changeable`        | 是否可点击切换步骤          | _boolean_                                       | `false`      |
 
-步骤值采用非负安全整数：0 时自动状态均为等待，大于步骤数时自动状态均为完成，单项 status 仍可覆盖；无效数值在开发环境提示并按 1 展示。arrow 类型不渲染 node 插槽，dot 类型不渲染 icon 插槽；默认槽中的文本和原生装饰节点不占步骤编号。
+步骤值采用不小于 `-1` 的安全整数：`-1` 时自动状态均为等待，大于等于步骤总数时自动状态均为完成，单项 status 仍可覆盖；无效数值在开发环境提示并按 `0` 展示。arrow 类型不渲染 node 插槽，dot 类型不渲染 icon 插槽；默认槽中的文本和原生装饰节点不占步骤索引。
 
 ### Step Props
 
@@ -96,8 +96,8 @@ Step 没有自定义事件。选择步骤时，请在 Steps 上监听 change。
 
 | 事件名           | 说明                                  | 回调参数                                       |
 | ---------------- | ------------------------------------- | ---------------------------------------------- |
-| `change`         | 步骤切换时触发（需开启 `changeable`） | `current: number, previous: number, ev: Event` |
-| `update:modelValue` | `v-model` 同步                | `step: number`                                 |
+| `change`         | 步骤切换时触发（需开启 `changeable`） | `index: number, previousIndex: number, ev: Event` |
+| `update:modelValue` | `v-model` 同步                | `index: number`                                |
 
 ### Steps Slots
 

@@ -389,7 +389,7 @@ actions 插槽提供 `{ confirm, disabled, selectNow, nowDisabled }`。自定义
 
 | 参数 | 说明 | 类型 | 缺省说明 |
 | --- | --- | --- | --- |
-| `before-commit` | 显式字段保存守卫，使用 payload、done、context | `BeforeFieldCommit` | `undefined` |
+| `before-commit` | 显式字段保存守卫，使用 payload、done、context | `FormBeforeFieldCommit` | `undefined` |
 | `clearable` | 允许清除；不会绕过禁用、只读或等待状态 | `boolean` | `true` |
 | `date-fields` | 按数组顺序显示日期滚轮列，例如 `['month', 'day']` 显示月、日。 | `readonly DatePickerField[]`<br>`DatePickerField: 'month' \| 'year' \| 'day'` | 由 `type` 决定 |
 | `shortcuts` | 点击闪电按钮展开的快捷项 | `DateShortcut[]` | — |
@@ -400,7 +400,7 @@ actions 插槽提供 `{ confirm, disabled, selectNow, nowDisabled }`。自定义
 | `disabled` | 禁用交互；字段未设时继承 FormItem/Form | `boolean` | 继承，最终 false |
 | `disabled-date` | 返回 true 禁用当前日期，side 为 start/end | `(date: Date, side: DateSide) => boolean`<br>`DateSide: 'end' \| 'start'` | `undefined` |
 | `disabled-time` | 按日期与端点返回禁用小时、分钟、秒列表 | `(date: Date, side: DateSide) => DateDisabledTime`<br>`DateSide: 'end' \| 'start'` | `undefined` |
-| `edit-mode` | 字段编辑模式；未设时继承 FormItem/Form | `FieldEditMode`<br>`'direct' \| 'popup'` | 继承，最终 popup |
+| `edit-mode` | 字段编辑模式；未设时继承 FormItem/Form | `FormFieldEditMode`<br>`'direct' \| 'popup'` | 继承，最终 popup |
 | `empty-text` | 纯阅读模式的空内容文字 | `string` | 继承，最终 '-' |
 | `empty-value` | 清空输出或同步工厂，不改变 emptyValues 识别 | `DateValue \| null \| (() => DateValue \| null \| undefined)` | `undefined` |
 | `empty-values` | 空值识别列表，覆盖而不合并。[空值规则](/zh-CN/guide/empty-values/) | `readonly unknown[]` | 继承/组件族默认 |

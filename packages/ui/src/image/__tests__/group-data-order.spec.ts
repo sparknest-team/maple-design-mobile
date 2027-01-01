@@ -31,14 +31,14 @@ test('explicit empty data stays empty and child registrations survive mode switc
 
 test('controlled out-of-range index renders safely and proposes a valid index', async () => {
   const images = ref(['a', 'b'])
-  const model = ref<number | undefined>(2)
+  const model = ref<number | undefined>(1)
   const change = vi.fn()
   const group = useImagePreviewGroupState({ images, modelValue: model, onCurrentChange: change })
   images.value.splice(1, 1)
   await nextTick()
   expect(group.mergedCurrent.value).toBe(0)
-  expect(change).toHaveBeenCalledWith(1)
-  expect(model.value).toBe(2)
+  expect(change).toHaveBeenCalledWith(0)
+  expect(model.value).toBe(1)
 })
 
 test('child address changes and keyed reordering retain the selected image identity', async () => {
@@ -77,7 +77,7 @@ test('controlled reorder requests the selected item’s new index without mutati
     b = document.createElement('div')
   parent.append(a, b)
   document.body.append(parent)
-  const model = ref<number | undefined>(1)
+  const model = ref<number | undefined>(0)
   const change = vi.fn()
   const group = useImagePreviewGroupState({ modelValue: model, onCurrentChange: change })
   group.registerImageUrl(1, 'a', true, () => a)
@@ -88,9 +88,9 @@ test('controlled reorder requests the selected item’s new index without mutati
   await nextTick()
   expect(group.previewImages.value).toEqual(['b', 'a'])
   expect(change).toHaveBeenCalledTimes(1)
-  expect(change).toHaveBeenCalledWith(2)
-  expect(model.value).toBe(1)
-  model.value = 2
+  expect(change).toHaveBeenCalledWith(1)
+  expect(model.value).toBe(0)
+  model.value = 1
   await nextTick()
   expect(group.mergedCurrent.value).toBe(1)
 })

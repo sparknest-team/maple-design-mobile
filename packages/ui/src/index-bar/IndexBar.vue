@@ -29,9 +29,8 @@
 import { computed, defineComponent, nextTick, onActivated, onBeforeUnmount, onDeactivated, ref, watch } from 'vue'
 import { getRect, getScrollLeft, getScrollTop, isPlainObject, toNumber } from '@maple-design/shared-vue'
 import { onSmartMounted } from '@maple-design/use-vue'
-import { injectLocaleProvider } from '../locale-provider/provide'
-import { defaultLocaleReady, t } from '../locale/state'
-import { defaultIndexNavigation } from '../locale/zh-CN'
+import { defaultIndexNavigation } from '../locale/defaults/common'
+import { useLocaleMessage } from '../locale/runtime'
 import { createNamespace } from '../utils/components'
 import { getParentScroller, toPxNum } from '../utils/elements'
 import { type IndexAnchorProvider } from './anchor-provide'
@@ -55,11 +54,10 @@ export default defineComponent({
     const stickyOffsetTop = computed(() => toPxNum(props.stickyOffsetTop))
     const zIndex = computed(() => props.zIndex)
     const { length, indexAnchors, bindIndexAnchors } = useIndexAnchors()
-    const { t: localT } = injectLocaleProvider()
-    const navigationLabel = computed(() => {
-      const label = localT ? localT('indexBar.navigation') : t('indexBar.navigation')
-      return label ?? (!localT && !defaultLocaleReady.value ? defaultIndexNavigation : 'Index navigation')
-    })
+    const resolveLocale = useLocaleMessage()
+    const navigationLabel = computed(() =>
+      String(resolveLocale('indexBar.navigation', defaultIndexNavigation, 'Index navigation')),
+    )
     const anchorKeys = new WeakMap<IndexAnchorProvider, number>()
     let nextAnchorKey = 0
     let previousAnchors: Array<{ anchor: IndexAnchorProvider; name: string | number | undefined }> = []

@@ -27,14 +27,15 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { IconCheck } from '@maple-design/icons-vue'
-import { injectLocaleProvider } from '../locale-provider/provide'
+import { defaultDateQuickOpen } from '../locale/defaults/date'
+import { useI18n } from '../locale/runtime'
 import { createNamespace } from '../utils/components'
 import { useRangeQuickPanel } from './range-quick-selection'
 
 defineOptions({ name: createNamespace('date-range-quick-panel').name })
 const { n } = createNamespace('date-range-quick-panel')
-const { t } = injectLocaleProvider()
-const labelText = computed(() => t?.('dateQuick.open') ?? '快捷选择')
+const { t } = useI18n({ 'dateQuick.open': defaultDateQuickOpen })
+const labelText = computed(() => t('dateQuick.open', defaultDateQuickOpen))
 const quick = useRangeQuickPanel()
 const entries = computed(() => (quick ? quick.items.value.map((item) => ({ item, ...quick.describe(item) })) : []))
 </script>

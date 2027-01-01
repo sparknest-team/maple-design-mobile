@@ -50,13 +50,6 @@
       "kind": "string"
     },
     {
-      "name": "default-text",
-      "description": "人员信息不可用时的默认姓名文本。",
-      "type": "string",
-      "defaultValue": "'-'",
-      "kind": "string"
-    },
-    {
       "name": "placeholder",
       "description": "可编辑字段的占位内容。",
       "type": "string",
@@ -139,13 +132,6 @@
       "type": "PeopleSelectRenderActions",
       "defaultValue": "undefined",
       "kind": "scenario"
-    },
-    {
-      "name": "is-label",
-      "description": "人员阅读入口，不创建编辑字段；read 插槽与 read-pretty 使用同一参数。",
-      "type": "boolean",
-      "defaultValue": "false",
-      "kind": "boolean"
     },
     {
       "name": "read-pretty",

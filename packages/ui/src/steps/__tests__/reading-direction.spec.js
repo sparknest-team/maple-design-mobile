@@ -44,7 +44,7 @@ test('switches horizontal keyboard direction live, skips disabled steps, and sep
   expect(document.activeElement).toBe(buttons[2].element)
   expect(wrapper.emitted('change')).toBeUndefined()
   await buttons[2].trigger('keydown', { key: 'Enter' })
-  expect(wrapper.emitted('update:modelValue')).toEqual([[3]])
+  expect(wrapper.emitted('update:modelValue')).toEqual([[2]])
   hosts[0].dir = 'ltr'
   await buttons[2].trigger('keydown', { key: 'ArrowLeft' })
   expect(document.activeElement).toBe(buttons[0].element)

@@ -267,12 +267,10 @@ import type {
   MenuFieldNames,
   MenuInstance,
   MenuOptionData,
-  MenuRenderContext,
   MenuSlots,
   MenuOptionSlots,
   MenuPlacement,
   MenuProps,
-  MenuSubmenuTrigger,
   MenuOptionProps,
   MenuValue,
 } from '@maple-design/ui-vue'

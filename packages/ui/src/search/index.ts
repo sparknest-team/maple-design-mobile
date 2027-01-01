@@ -6,7 +6,7 @@ import SearchSource from './Search.vue'
 const Search = withInstall(SearchSource as WithNativeFieldAttributes<typeof SearchSource>)
 
 export { Search, searchProps, searchShapes }
-export type { SearchEditMode, SearchActionType, SearchField, SearchProps, SearchShape } from './props'
+export type { SearchEditMode, SearchField, SearchProps, SearchShape } from './props'
 export type { SearchResult } from './result'
 
 export type SearchInstance = InstanceType<typeof Search>

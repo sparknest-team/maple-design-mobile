@@ -83,7 +83,7 @@ function submitForm() {
     </mp-card>
 
     <mp-card v-if="step < 3">
-      <mp-steps :model-value="step + 1">
+      <mp-steps :model-value="step">
         <mp-step>填写资料</mp-step>
         <mp-step>周期预算</mp-step>
         <mp-step>核对提交</mp-step>
@@ -163,7 +163,7 @@ function submitForm() {
       <mp-card title="立项申请完整流程说明">
         <mp-steps
           orientation="vertical"
-          :model-value="step + 1"
+          :model-value="step"
           :status="step === 3 ? 'finish' : 'process'"
         >
           <mp-step description="录入项目全称、归属业务线与现场负责人">填写立项基础资料</mp-step>

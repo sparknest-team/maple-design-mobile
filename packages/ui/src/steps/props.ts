@@ -32,10 +32,10 @@ export const stepsProps = {
     validator: (value: unknown): value is StepsContentPlacement =>
       STEPS_CONTENT_PLACEMENTS.includes(value as StepsContentPlacement),
   },
-  /** 当前步骤，从 1 开始 */
-  modelValue: { type: Number, validator: (value: number) => Number.isSafeInteger(value) && value >= 0 },
-  /** 非受控模式的初始步骤，仅创建时读取 */
-  defaultValue: { type: Number, default: 1, validator: (value: number) => Number.isSafeInteger(value) && value >= 0 },
+  /** 当前步骤索引，从 0 开始 */
+  modelValue: { type: Number, validator: (value: number) => Number.isSafeInteger(value) && value >= -1 },
+  /** 非受控模式的初始步骤索引，仅创建时读取 */
+  defaultValue: { type: Number, default: 0, validator: (value: number) => Number.isSafeInteger(value) && value >= -1 },
   /** 当前步骤状态 */
   status: {
     type: String as PropType<StepStatus>,

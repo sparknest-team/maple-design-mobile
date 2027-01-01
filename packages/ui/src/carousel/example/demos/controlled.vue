@@ -1,9 +1,9 @@
 <script setup>
 import { ref } from 'vue'
 
-const current = ref(1)
+const current = ref(0)
 const accept = ref(true)
-const proposal = ref(1)
+const proposal = ref(0)
 function update(value) {
   proposal.value = value
   if (accept.value) {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onDeactivated, ref } from 'vue'
-import type { UploadCustomRequest, UploadFileItem, UploadInstance, UploadProgressEvent } from '@maple-design/ui-vue'
+import type { UploadFileItem, UploadInstance, UploadProps } from '@maple-design/ui-vue'
 
 const files = ref<UploadFileItem[]>([])
 const uploader = ref<UploadInstance>()
@@ -16,29 +16,38 @@ function addSample() {
     { uid: `sample-${sequence}`, name: file.name, size: file.size, type: file.type, file, status: 'ready', percent: 0 },
   ]
 }
-const request: UploadCustomRequest = ({ file, onProgress, onSuccess, onError }) => {
+const request: NonNullable<UploadProps['request']> = (file, { signal, onProgress }) => {
   const attempt = (attempts.get(file.uid) ?? 0) + 1
   attempts.set(file.uid, attempt)
-  const reject = failOnce.value && attempt === 1
+  const shouldFail = failOnce.value && attempt === 1
   let percent = 0
-  const stop = () => {
-    clearInterval(timer)
-    timers.delete(timer)
-  }
-  const timer = setInterval(() => {
-    percent += 10
-    onProgress({ percent } as UploadProgressEvent)
-    if (percent >= 100) {
-      stop()
-      if (reject) {
-        onError(new Error('模拟上传失败，请重试'))
-      } else {
-        onSuccess({ ok: true })
-      }
+  return new Promise((resolve, reject) => {
+    const stop = () => {
+      clearInterval(timer)
+      timers.delete(timer)
     }
-  }, 150)
-  timers.add(timer)
-  return { abort: stop }
+    const timer = setInterval(() => {
+      percent += 10
+      onProgress(percent)
+      if (percent >= 100) {
+        stop()
+        if (shouldFail) {
+          reject(new Error('模拟上传失败，请重试'))
+        } else {
+          resolve({ ok: true })
+        }
+      }
+    }, 150)
+    timers.add(timer)
+    signal.addEventListener(
+      'abort',
+      () => {
+        stop()
+        reject(new DOMException('Aborted', 'AbortError'))
+      },
+      { once: true },
+    )
+  })
 }
 function cleanup() {
   uploader.value?.abort()
@@ -52,7 +61,7 @@ onDeactivated(cleanup)
 <template>
   <mp-space direction="column">
     <mp-checkbox v-model="failOnce">模拟首次失败</mp-checkbox>
-    <mp-upload ref="uploader" v-model="files" multiple :auto-upload="false" :custom-request="request" />
+    <mp-upload ref="uploader" v-model="files" multiple :auto-upload="false" :request="request" />
     <mp-space wrap>
       <mp-button @click="addSample">加入示例文件</mp-button>
       <mp-button :disabled="!pending" @click="uploader?.submit()">开始上传</mp-button>

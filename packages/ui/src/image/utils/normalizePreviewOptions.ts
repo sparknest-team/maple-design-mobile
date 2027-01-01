@@ -1,8 +1,8 @@
-import type { ImagePreviewOptions, UserImagePreviewOptions } from '../api'
+import type { ImagePreviewOptions, ImagePreviewUserOptions } from '../api'
 import { resolveActionsLayout, resolveEscToClose, resolveLoop, resolvePreviewImages } from './resolvePreviewOptions'
 
 export function normalizePreviewOptions(
-  options: UserImagePreviewOptions = {},
+  options: ImagePreviewUserOptions = {},
   defaultOptions: ImagePreviewOptions = {},
 ) {
   const supplied: ImagePreviewOptions =

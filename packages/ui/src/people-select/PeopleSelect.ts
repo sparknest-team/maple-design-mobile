@@ -29,7 +29,7 @@ export default defineComponent({
     )
     const emptyPolicy = useEmptyValues(props)
     const mounted = ref(false)
-    const remote = computed(() => typeof props.options === 'function' && !props.isLabel && !editMode.readPretty.value)
+    const remote = computed(() => typeof props.options === 'function' && !editMode.readPretty.value)
     const source = useAsyncData<readonly PeopleSelectOption[]>(() => [], {
       initialData: [],
       immediate: false,
@@ -40,7 +40,7 @@ export default defineComponent({
       () =>
         selection.people.value[0] ?? {
           value: '',
-          label: props.label || props.defaultText,
+          label: props.label || emptyPolicy.emptyText.value || '-',
         },
     )
     const readScope = computed(() => ({
@@ -134,31 +134,29 @@ export default defineComponent({
       blur: () => (control.value as any)?.blur?.(),
     })
     return () =>
-      props.isLabel
-        ? (slots.read?.(readScope.value) ?? personSlots().read!())
-        : h(
-            Presented,
-            {
-              ...attrs,
-              ...props,
-              ref: control,
-              modelValue: value.value,
-              options: childOptions.value,
-              label: props.multiple ? '' : selected.value.label,
-              fallbackOption: props.fallbackOption === false ? false : selection.resolve,
-              loading: props.loading || source.loading.value,
-              filterOption: props.filterOption ?? !remote.value,
-              'onUpdate:modelValue': update,
-              'onUpdate:open': (open: boolean) => emit('update:open', open),
-              'onOpen-change': (open: boolean) => emit('open-change', open),
-              onChange: (next: PeopleSelectValue) => emit('change', next),
-              onClear: () => emit('clear'),
-              onSearch: (query: string) => {
-                emit('search', query)
-                void load(query)
-              },
-            },
-            personSlots(),
-          )
+      h(
+        Presented,
+        {
+          ...attrs,
+          ...props,
+          ref: control,
+          modelValue: value.value,
+          options: childOptions.value,
+          label: props.multiple ? '' : selected.value.label,
+          fallbackOption: props.fallbackOption === false ? false : selection.resolve,
+          loading: props.loading || source.loading.value,
+          filterOption: props.filterOption ?? !remote.value,
+          'onUpdate:modelValue': update,
+          'onUpdate:open': (open: boolean) => emit('update:open', open),
+          'onOpen-change': (open: boolean) => emit('open-change', open),
+          onChange: (next: PeopleSelectValue) => emit('change', next),
+          onClear: () => emit('clear'),
+          onSearch: (query: string) => {
+            emit('search', query)
+            void load(query)
+          },
+        },
+        personSlots(),
+      )
   },
 })

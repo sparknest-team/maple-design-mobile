@@ -11,13 +11,13 @@ test('text and native decorations do not consume indices, including in fragments
     },
   })
   const wrapper = mount(Steps, {
-    props: { defaultValue: 2, changeable: true },
+    props: { defaultValue: 1, changeable: true },
     slots: { default: () => [h(Step, { title: 'First' }), ' ', h('i', 'decoration'), h(Fragment, null, [h(Wrapped)])] },
   })
   try {
     await nextTick()
     const steps = wrapper.findAll('[data-step-index]')
-    expect(steps.map((step) => step.attributes('data-step-index'))).toEqual(['1', '2'])
+    expect(steps.map((step) => step.attributes('data-step-index'))).toEqual(['0', '1'])
     expect(steps[1].attributes('aria-current')).toBe('step')
     expect(steps[1].attributes('tabindex')).toBe('0')
     expect(wrapper.find('i').text()).toBe('decoration')
@@ -32,7 +32,7 @@ test('adding, replacing and removing global icon slots updates existing steps', 
     setup: () => () =>
       h(
         Steps,
-        { defaultValue: 3 },
+        { defaultValue: 2 },
         {
           default: () => [h(Step, { title: 'Finished' }), h(Step, { title: 'Error', status: 'error' })],
           ...(icon.value

@@ -83,7 +83,7 @@ FieldDecorator 是 Input、Textarea、Select 与日期时间控件的展示外�
 | `clear` | 请求清空字段值。 | `event` |
 | `mousedown` | 按下鼠标时触发，用于管理焦点。 | `event` |
 
-`loading-icon` 仅在 `loading=true` 且 `loading-mode=default` 时替换加载指示器的图标；`line` 模式不渲染图标。`fieldLoadingProps` 包含 `loading` 和 `loadingMode`；`fieldLoadingModes`、`FieldLoadingMode` 与 `FieldLoadingProps` 可从组件入口或根入口导入。
+`loading-icon` 仅在 `loading=true` 且 `loading-mode=default` 时替换加载指示器的图标；`line` 模式不渲染图标。`fieldLoadingProps` 包含 `loading` 和 `loadingMode`；`fieldLoadingModes` 与 `FieldDecoratorLoadingProps` 可从组件入口或根入口导入。
 
 样式语义统一使用 `--c-field-*` / `--mp-field-*`；声明集中在各自 `style/token.less`，实现不跨库共享。不要在消费者中重复绘制边框。
 

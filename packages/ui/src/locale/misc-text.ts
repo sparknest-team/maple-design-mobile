@@ -1,9 +1,7 @@
-import { defaultLocaleReady, t } from './state'
+import { defaultCloseText, defaultDialogCancel } from './defaults/common'
 import {
   defaultActionSheetTitle,
   defaultCascaderDone,
-  defaultCloseText,
-  defaultDialogCancel,
   defaultFabActions,
   defaultKeyboardDelete,
   defaultKeyboardDone,
@@ -12,9 +10,10 @@ import {
   defaultTabsClose,
   defaultTabsNext,
   defaultTabsPrevious,
-} from './zh-CN'
+} from './defaults/misc'
+import { defaultLocaleReady, t } from './state'
 
-const defaults: Record<string, string> = {
+export const miscDefaults: Record<string, string> = {
   'fab.actions': defaultFabActions,
   'tabs.close': defaultTabsClose,
   'tabs.add': defaultTabsAdd,
@@ -28,9 +27,10 @@ const defaults: Record<string, string> = {
   'numberKeyboard.done': defaultKeyboardDone,
   dialogCancelButtonText: defaultDialogCancel,
 }
+
 export function miscText(key: string): ReturnType<typeof t> {
   const value = t(key)
   return defaultLocaleReady.value
     ? value
-    : (value ?? (Object.prototype.hasOwnProperty.call(defaults, key) ? defaults[key] : undefined))
+    : (value ?? (Object.prototype.hasOwnProperty.call(miscDefaults, key) ? miscDefaults[key] : undefined))
 }

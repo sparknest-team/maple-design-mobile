@@ -49,7 +49,7 @@ const viewport = ref(0)
 const measured = ref<number[]>([])
 const measuredGap = ref(0)
 const local = ref(props.defaultValue)
-const current = computed(() => normalizeIndex(Math.trunc(props.modelValue ?? local.value) - 1, keys.value.length))
+const current = computed(() => normalizeIndex(Math.trunc(props.modelValue ?? local.value), keys.value.length))
 const vertical = computed(() => props.orientation === 'vertical')
 const layout = computed(() =>
   carouselLayout(
@@ -158,8 +158,8 @@ function schedule() {
     toIndex(current.value + 1, { isManual: false })
   }, autoConfig.value.interval)
 }
-function to(slideNumber: number, options: CarouselToOptions = {}) {
-  toIndex(Math.trunc(slideNumber) - 1, options)
+function to(index: number, options: CarouselToOptions = {}) {
+  toIndex(Math.trunc(index), options)
 }
 function toIndex(index: number, options: CarouselToOptions = {}) {
   if (!active || disposed) {
@@ -174,12 +174,12 @@ function toIndex(index: number, options: CarouselToOptions = {}) {
   }
   const previous = current.value
   if (props.modelValue === undefined) {
-    local.value = next + 1
+    local.value = next
   }
   // Controlled consumers must always receive the model proposal, even when notification is suppressed.
-  emit('update:modelValue', next + 1)
+  emit('update:modelValue', next)
   if (options.event !== false) {
-    emit('change', next + 1, previous + 1, options.isManual ?? true)
+    emit('change', next, previous, options.isManual ?? true)
   }
   schedule()
 }
@@ -694,7 +694,7 @@ const Render = () => {
     })
   }
   const scope = {
-    slideNumber: current.value + 1,
+    index: current.value,
     length: keys.value.length,
     hovering: hovering.value,
     next,

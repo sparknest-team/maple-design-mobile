@@ -1,6 +1,11 @@
 import type { ImgHTMLAttributes, PropType } from 'vue'
 import { popupContainerProp } from '../utils/popup-container'
-import type { ImageInteraction, ImagePreviewActionName } from './api'
+import type {
+  ImageInteraction,
+  ImagePreviewActionName,
+  ImagePreviewBeforeDownload,
+  ImagePreviewResolveUrl,
+} from './api'
 
 const positiveScale = (value: number) => Number.isFinite(value) && value > 0
 
@@ -26,6 +31,8 @@ export const imagePreviewProps = {
   showToolbar: { type: Boolean, default: true },
   actionsLayout: Array as PropType<ImagePreviewActionName[]>,
   previewedImgProps: Object as PropType<ImgHTMLAttributes>,
+  resolveUrl: Function as PropType<ImagePreviewResolveUrl>,
+  beforeDownload: Function as PropType<ImagePreviewBeforeDownload>,
 }
 
 export const props = imagePreviewProps

@@ -1,7 +1,7 @@
 import { type PropType } from 'vue'
 import { popupProps } from '../popup'
 import { pickProps } from '../utils/components'
-import { ActionItem } from './index'
+import type { ActionSheetItem } from './index'
 
 export const props = {
   open: { type: Boolean, default: undefined },
@@ -9,7 +9,7 @@ export const props = {
   defaultOpen: Boolean,
   title: String,
   actions: {
-    type: Array as PropType<ActionItem[]>,
+    type: Array as PropType<ActionSheetItem[]>,
     default: () => [],
   },
   closeOnClickAction: {

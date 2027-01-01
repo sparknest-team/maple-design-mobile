@@ -3,10 +3,11 @@ import defaultDark from './dark'
 
 type Brand = 'firefly'
 
-// Maple adaptation of the captured light brand. This is not a Horo dark-mode sample.
+// Maple dark-mode adaptation of the Firefly dual-accent brand preset.
 export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): StyleVars {
   const page = '#111625'
   const surface = '#1A2236'
+  const elevated = '#1F283E'
   const overlay = '#222C43'
   const muted = '#252F45'
   const text = '#EBEEFF'
@@ -31,19 +32,20 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
   }
   const aliases = (keys: string[], value: string) => keys.forEach((key) => set(key, value))
 
-  aliases(['color-body', 'sys-color-surface-page', 'color-bg-1'], page)
-  aliases(['color-bg-2', 'sys-color-surface-default'], surface)
+  set('sys-color-surface-page', page)
+  set('sys-color-surface-default', surface)
+  set('sys-color-surface-raised', muted)
+  set('sys-color-surface-elevated', elevated)
+  set('sys-color-surface-overlay', overlay)
+  set('sys-color-surface-disabled', 'rgba(197, 184, 255, 0.08)')
   set('switch-handle-background-color', text)
   set('switch-handle-color', onAction)
-  aliases(['color-bg-3', 'sys-color-surface-raised'], muted)
-  aliases(['color-bg-4', 'color-bg-5', 'sys-color-surface-overlay'], overlay)
   aliases(
     [
-      'color-fill-1',
-      'color-fill-2',
-      'color-fill-3',
-      'color-fill-4',
       'sys-color-surface-muted',
+      'sys-color-fill-subtle',
+      'sys-color-fill-default',
+      'sys-color-fill-strong',
       'switch-track-background-color',
       'slider-track-color',
       'progress-track-color',
@@ -55,13 +57,11 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
     muted,
   )
   set('sys-color-state-hover', 'rgba(197, 184, 255, 0.14)')
-  aliases(['color-text', 'color-text-1', 'sys-color-content-primary'], text)
-  aliases(['color-text-2', 'sys-color-content-secondary'], secondary)
-  aliases(['color-text-3', 'sys-color-content-tertiary', 'field-control-text-color-disabled'], tertiary)
+  set('sys-color-content-primary', text)
+  set('sys-color-content-secondary', secondary)
+  aliases(['sys-color-content-tertiary', 'field-control-text-color-disabled'], tertiary)
   aliases(
     [
-      'color-text-4',
-      'color-text-disabled',
       'sys-color-content-disabled',
       'sys-color-content-decorative',
       'checkbox-control-color-disabled',
@@ -69,14 +69,11 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
     ],
     disabled,
   )
-  aliases(
-    ['checkbox-control-color-checked', 'radio-control-color-checked', 'switch-track-active-background-color'],
-    accent,
-  )
-  aliases(['color-border-1', 'sys-color-border-subtle'], divider)
-  aliases(['color-border-2', 'sys-color-border-default'], border)
-  aliases(['color-border-3', 'color-border-4', 'sys-color-border-strong'], tertiary)
-  aliases(['color-primary', 'sys-color-action-primary'], action)
+  set('sys-color-border-subtle', divider)
+  set('sys-color-border-default', border)
+  set('sys-color-border-emphasis', border)
+  set('sys-color-border-strong', tertiary)
+  set('sys-color-action-primary', action)
   set('sys-color-content-on-action', onAction)
   set('sys-color-accent', accent)
   set('sys-color-content-accent', accent)
@@ -175,8 +172,8 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
   set('tag-variant-tonal-status-primary-text-color', 'var(--mp-sys-color-action-primary)')
   set('tag-variant-tonal-status-tertiary-background-color', 'color-mix(in srgb, #C5B8FF 18%, transparent)')
   aliases(['tag-variant-tonal-status-tertiary-text-color', 'tag-variant-outline-status-tertiary-color'], accent)
-  aliases(['button-primary-disabled-color'], border)
-  aliases(['button-disabled-solid-text-color'], secondary)
+  set('button-primary-color-disabled', border)
+  set('button-disabled-solid-text-color', secondary)
   aliases(['button-primary-state-layer-color', 'button-default-state-layer-color'], onAction)
   set('button-tertiary-state-layer-color', 'var(--mp-sys-color-content-on-dark)')
   set('button-state-opacity-active', '0.12')
@@ -187,7 +184,7 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
   set('button-tertiary-foreground-color', accent)
   set('button-tertiary-text-color', text)
   set('button-tertiary-tonal-color', 'color-mix(in srgb, var(--mp-button-tertiary-foreground-color) 18%, transparent)')
-  aliases(['radio-control-color-checked', 'checkbox-control-color-checked', 'slider-active-color'], '#CFC7FF')
+  aliases(['radio-control-color-checked', 'checkbox-control-color-checked', 'slider-color-active'], '#CFC7FF')
   set('checkbox-mark-color', onAction)
   set('switch-track-background-color-active', '#B6A8FB')
   aliases(
@@ -270,25 +267,25 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
     [
       'field-variant-outline-border-color-focus',
       'field-variant-standard-line-color-focus',
-      'field-focus-color',
-      'button-focus-color',
-      'back-top-focus-color',
-      'carousel-focus-color',
-      'ellipsis-focus-color',
-      'rate-focus-color',
-      'pagination-focus-color',
-      'nav-menu-active-color',
+      'field-color-focus',
+      'button-color-focus',
+      'back-top-color-focus',
+      'carousel-color-focus',
+      'ellipsis-color-focus',
+      'rate-color-focus',
+      'pagination-color-focus',
+      'nav-menu-color-active',
       'select-popup-option-check-color',
       'cascader-item-check-color',
       'tabs-title-text-color-active',
-      'tab-bar-item-active-color',
-      'breadcrumb-item-active-color',
+      'tab-bar-item-color-active',
+      'breadcrumb-item-color-active',
       'index-bar-list-item-color',
       'date-input-trigger-outline-color',
-      'date-range-picker-value-active-color',
+      'date-range-picker-value-color-active',
       'picker-option-check-color',
       'loading-color',
-      'loading-desc-color',
+      'loading-description-text-color',
       'loading-bar-color',
       'pull-refresh-color',
       'progress-default-color',
@@ -299,12 +296,12 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
   set('date-picker-range-preview-outline', `1px dashed ${focus}`)
   aliases(
     [
-      'menu-option-selected-background-color',
+      'menu-option-background-color-selected',
       'select-popup-option-background-color-selected',
       'select-popup-option-background-color-selected-hover',
       'cascader-item-background-color-active',
-      'tab-bar-item-variant-active-background-color',
-      'pagination-active-background-color',
+      'tab-bar-item-variant-background-color-active',
+      'pagination-background-color-active',
     ],
     'var(--mp-sys-color-state-selected)',
   )
@@ -312,7 +309,7 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
     [
       'cascader-item-background-color-hover',
       'cascader-checkbox-background-color-hover',
-      'pagination-hover-background-color',
+      'pagination-background-color-hover',
       'breadcrumb-background-color-hover',
     ],
     'var(--mp-sys-color-state-hover)',
@@ -321,15 +318,15 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
     [
       'select-popup-option-text-color-selected',
       'cascader-item-text-color-active',
-      'tab-bar-item-variant-active-color',
-      'pagination-active-color',
+      'tab-bar-item-variant-color-active',
+      'pagination-color-active',
     ],
     'var(--mp-sys-color-content-primary)',
   )
   set('field-variant-filled-background-color-hover', '#2E2B46')
   set('field-variant-filled-background-color-focus', '#3C4764')
   set('field-variant-filled-background-color-error', 'var(--mp-color-danger-light-1)')
-  aliases(['field-variant-standard-line-color'], tertiary)
+  set('field-variant-standard-line-color', tertiary)
   aliases(['field-error-color', 'field-variant-outline-border-color-error', 'field-status-danger-color'], danger)
   set('field-status-primary-color', action)
   set('field-status-secondary-color', secondary)
@@ -392,12 +389,11 @@ export function createBrandDark(light: StyleVars, _brand: Brand = 'firefly'): St
     ['warning', warning, '#3B3022'],
     ['danger', danger, '#3E2A2E'],
   ]) {
-    aliases([`color-${status}`, `sys-color-status-${status}`], color)
+    set(`sys-color-status-${status}`, color)
     set(`sys-color-content-${status}`, statusContent[status])
     set(`button-${status}-foreground-color`, statusContent[status])
-    aliases([`color-${status}-light-1`, `button-${status}-disabled-color`], weak)
+    aliases([`color-${status}-light-1`, `button-${status}-color-disabled`], weak)
   }
-  // Standard CSS #rrggbb hex palette steps (bare RGB channel tuples are retired).
   const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
   const toHex = (arr: number[]) =>
     '#' +

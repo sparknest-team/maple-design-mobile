@@ -1,17 +1,15 @@
 import { computed } from 'vue'
-import { fieldGlobalText as globalTranslate } from '../_components/field-presentation/default-texts'
-import { injectLocaleProvider } from '../locale-provider/provide'
-import { defaultLocaleReady, t } from '../locale/state'
-import { defaultFieldCommonClear } from '../locale/zh-CN'
+import { fieldDefaults } from '../_components/field-presentation/default-texts'
+import { defaultFieldCommonClear } from '../locale/defaults/field'
+import { useI18n, useLocaleMessage } from '../locale/runtime'
 
 // Field controls use the application's global / LocaleProvider locale.
 export function useFieldLocale() {
-  const { t: providerTranslate } = injectLocaleProvider()
-  return { t: (key: string): string => providerTranslate?.(key) ?? globalTranslate(key) ?? key }
+  const { t } = useI18n(fieldDefaults)
+  return { t: (key: string): string => t(key) }
 }
 
 export function useFieldClearLabel() {
-  const { t: translate } = injectLocaleProvider()
-  const key = 'common.clear'
-  return computed(() => translate?.(key) ?? t(key) ?? (defaultLocaleReady.value ? key : defaultFieldCommonClear))
+  const resolve = useLocaleMessage()
+  return computed(() => String(resolve('common.clear', defaultFieldCommonClear, 'common.clear')))
 }

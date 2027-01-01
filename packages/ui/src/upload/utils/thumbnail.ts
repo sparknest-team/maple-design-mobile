@@ -1,10 +1,11 @@
-import type { UploadCreateThumbnailUrl, UploadFileItem, UploadResolveType } from '../interfaces'
+import type { UploadFileItem } from '../interfaces'
+import type { UploadProps } from '../props'
 
 export async function resolveThumbnailUrl(options: {
   file: File
   fileItem: UploadFileItem
-  resolveType: UploadResolveType
-  createThumbnailUrl?: UploadCreateThumbnailUrl
+  resolveType: NonNullable<UploadProps['resolveType']>
+  createThumbnailUrl?: UploadProps['createThumbnailUrl']
   onOwnedUrl?: (url: string) => void
 }) {
   const custom = await options.createThumbnailUrl?.(options)

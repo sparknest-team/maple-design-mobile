@@ -459,8 +459,8 @@ const rules: FormRules = { name: nameRule }
 
 | Method | Description | Arguments | Returns |
 | --------------- | --------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------ |
-| `validate` | Trigger Form validation | `callback?: (errors) => void` | `Promise<undefined \| Record<string, ValidatedError>>` |
-| `validateField` | Validate the given form item(s) | `field: string \| string[]`、`callback?: (errors) => void` | `Promise<undefined \| Record<string, ValidatedError>>` |
+| `validate` | Trigger Form validation | `callback?: (errors) => void` | `Promise<undefined \| Record<string, FormValidatedError>>` |
+| `validateField` | Validate the given form item(s) | `field: string \| string[]`、`callback?: (errors) => void` | `Promise<undefined \| Record<string, FormValidatedError>>` |
 | `resetFields` | Reset the value and validation message of the form item(s) to their initial value, resets all items when `field` is omitted | `field?: string \| string[]` | `-` |
 | `clearValidate` | Clear `field` validation messages; omit `field` to clear all items | `field?: string \| string[]` | `-` |
 | `setFields` | Set field values or error states in batches | `Record<string, { value?; status?; message? }>` | `-` |
@@ -470,7 +470,7 @@ Form and FormItem default slots have no scoped arguments. FormItem also provides
 
 `validate(callback?)` and `validateField(fields, callback?)` await their rules, returning undefined on success or an error record by field on business failure. Callbacks only notify for a current task. Errors contain field, message, label, value, type and isRequiredError. The value remains the original field value.
 
-submit-success precedes submit; business failure sends submit-failed before submit. An unfinished editing session sends only submit-failed. Its errors.editing contains only field="editing" and message, without fabricated field-validation data. FormSubmitError distinguishes this notice from a full ValidatedError.
+submit-success precedes submit; business failure sends submit-failed before submit. An unfinished editing session sends only submit-failed. Its errors.editing contains only field="editing" and message, without fabricated field-validation data. FormSubmitError distinguishes this notice from a full FormValidatedError.
 
 These events notify only: listener Promises are not awaited and do not execute requests or control loading. Business code manages asynchronous-save loading. Native reset prevents default behavior, resets fields and then notifies reset. Form resetFields writes to model; an inner Form inside FilterForm has its own scope.
 
@@ -479,9 +479,9 @@ These events notify only: listener Promises are not awaited and do not execute r
 ```ts
 import type {
   FormProps, FormItemProps, FormInstance, FormItemInstance,
-  ValidatedError, FormValidateErrors, FieldData,
+  FormValidatedError, FormValidateErrors, FormFieldData,
   FormEmits, FormSlots, FormItemSlots, FormSubmitError,
-  BeforeFieldCommit,
+  FormBeforeFieldCommit,
 } from '@maple-design/ui-vue'
 ```
 
@@ -561,7 +561,7 @@ When rendering a list of inputs in the default slot on the server, use `v-for` w
 
 | Method | Description | Arguments | Returns |
 | --------------- | ---------------------------- | ---- | -------------------------------------- |
-| `validate` | Trigger validation | `-` | `Promise<undefined \| ValidatedError>` |
+| `validate` | Trigger validation | `-` | `Promise<undefined \| FormValidatedError>` |
 | `clearValidate` | Clear validation state | `-` | `-` |
 | `resetField` | Reset value to initial and clear validation | `-` | `-` |
 

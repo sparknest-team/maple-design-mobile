@@ -1,0 +1,7 @@
+export const defaultPaginationItem = '条'
+export const defaultPaginationPage = '页'
+export const defaultPaginationNavigation = '分页'
+export const defaultPaginationPrevious = '上一页'
+export const defaultPaginationNext = '下一页'
+export const defaultPaginationJump = '前往'
+export const defaultPaginationTotal = '共 {0} 条'

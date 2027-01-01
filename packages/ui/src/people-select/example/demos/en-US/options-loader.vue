@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { PeopleSelectOption, PeopleSelectOptionsLoader } from '@maple-design/ui-vue'
+import type { PeopleSelectOption, PeopleSelectProps } from '@maple-design/ui-vue'
 
 const personId = ref<string | null>(null)
 const errorText = ref('')
@@ -11,7 +11,7 @@ const people: readonly PeopleSelectOption[] = [
 ]
 
 // Simulate a request; pass signal to fetch in a real service.
-const loadPeople: PeopleSelectOptionsLoader = async (query, { signal }) => {
+const loadPeople: PeopleSelectProps['options'] = async (query, { signal }) => {
   errorText.value = ''
   await new Promise<void>((resolve) => setTimeout(resolve, 400))
   if (signal.aborted) {

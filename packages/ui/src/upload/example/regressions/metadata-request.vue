@@ -4,8 +4,9 @@ import { useUploader } from '@maple-design/ui-vue'
 
 const endpoint = ref('')
 const files = ref([])
-const headers = shallowRef([])
-const data = shallowRef([])
+const signatures = shallowRef([])
+const payloads = shallowRef([])
+const sent = ref(0)
 const successes = ref(0)
 const errors = ref(0)
 const response = ref(null)
@@ -18,19 +19,28 @@ function wait(queue, file) {
 function finish(queue, kind) {
   const jobs = queue.value
   queue.value = []
-  jobs.forEach((job) =>
-    job.resolve(kind === 'headers' ? { 'X-Demo-Upload': job.file.name } : { auditMarker: 'audit-local' }),
-  )
+  jobs.forEach((job) => job.resolve(kind === 'signature' ? { token: job.file.name } : { auditMarker: 'audit-local' }))
 }
 const uploader = useUploader({
   modelValue: () => files.value,
   onUpdateModelValue: (value) => {
     files.value = value
   },
-  action: () => endpoint.value,
-  headers: () => (file) => wait(headers, file),
-  data: () => (file) => wait(data, file),
-  name: () => 'attachment',
+  request:
+    () =>
+    async (file, { signal }) => {
+      const [sig, payload] = await Promise.all([wait(signatures, file), wait(payloads, file)])
+      if (signal.aborted) {
+        throw new DOMException('Aborted', 'AbortError')
+      }
+      sent.value++
+      return {
+        local: true,
+        url: `${endpoint.value}/${file.name}`,
+        sig,
+        payload,
+      }
+    },
   autoUpload: () => false,
   resolveType: () => 'file',
   onSuccess: (file) => {
@@ -48,20 +58,20 @@ function add() {
 }
 function cleanup() {
   uploader.abort()
-  finish(headers, 'headers')
-  finish(data, 'data')
+  finish(signatures, 'signature')
+  finish(payloads, 'payload')
 }
-function finishHeaders() {
-  finish(headers, 'headers')
+function finishSignatures() {
+  finish(signatures, 'signature')
 }
-function finishData() {
-  finish(data, 'data')
+function finishPayloads() {
+  finish(payloads, 'payload')
 }
-function rejectHeaders() {
-  rejectPending(headers, 'headers')
+function rejectSignatures() {
+  rejectPending(signatures, 'signature')
 }
-function rejectData() {
-  rejectPending(data, 'data')
+function rejectPayloads() {
+  rejectPending(payloads, 'payload')
 }
 function rejectPending(queue, kind) {
   const jobs = queue.value
@@ -71,6 +81,7 @@ function rejectPending(queue, kind) {
 function reset() {
   cleanup()
   uploader.reset()
+  sent.value = 0
   successes.value = 0
   errors.value = 0
   response.value = null
@@ -80,7 +91,7 @@ onDeactivated(cleanup)
 </script>
 <template>
   <section class="metadata-upload-demo">
-    <p>默认 XHR 请求；先配置你控制的本地接口。headers 与 data 分别等待手动返回，默认不访问任何地址。</p>
+    <p>托管 request 异步元数据准备；签名与附加负载分别等待手动返回，默认不访问任何网络地址。</p>
     <label
       >Local upload endpoint <mp-input v-model="endpoint" edit-mode="direct" placeholder="http://127.0.0.1:4197/upload"
     /></label>
@@ -94,10 +105,10 @@ onDeactivated(cleanup)
       <mp-button :disabled="!files.some((file) => file.status === 'uploading')" @click="uploader.abort()"
         >取消元数据请求</mp-button
       >
-      <mp-button :disabled="!headers.length" @click="finishHeaders">返回 headers</mp-button>
-      <mp-button :disabled="!data.length" @click="finishData">返回 data</mp-button>
-      <mp-button :disabled="!headers.length" @click="rejectHeaders">拒绝 headers</mp-button>
-      <mp-button :disabled="!data.length" @click="rejectData">拒绝 data</mp-button>
+      <mp-button :disabled="!signatures.length" @click="finishSignatures">返回签名</mp-button>
+      <mp-button :disabled="!payloads.length" @click="finishPayloads">返回负载</mp-button>
+      <mp-button :disabled="!signatures.length" @click="rejectSignatures">拒绝签名</mp-button>
+      <mp-button :disabled="!payloads.length" @click="rejectPayloads">拒绝负载</mp-button>
       <mp-button @click="reset">重置元数据示例</mp-button>
     </mp-space>
     <mp-upload
@@ -108,7 +119,9 @@ onDeactivated(cleanup)
       :preview="false"
     />
     <p role="status">
-      headers 等待：{{ headers.length }}；data 等待：{{ data.length }}；成功：{{ successes }}；错误：{{ errors }}
+      签名等待：{{ signatures.length }}；负载等待：{{ payloads.length }}；发送：{{ sent }}；成功：{{
+        successes
+      }}；错误：{{ errors }}
     </p>
     <p>模型：{{ files.map((file) => file.name + ': ' + file.status).join(', ') || '空' }}</p>
     <pre>{{ response }}</pre>

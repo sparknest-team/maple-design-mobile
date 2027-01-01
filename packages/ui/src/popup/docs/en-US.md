@@ -99,7 +99,7 @@ Popup close()/requestClose() and external open=false are guarded. Dialog on both
 | --- | --- | --- | --- |
 | `loading` | Business loading state, combined with the close guard pending state | `boolean` | `false` |
 | `dir` | Reading direction; inherited from the source scope when omitted | `'ltr' \| 'rtl'` | `-` |
-| `before-close` | Explicit close guard receiving the reason, completion callback, and context | `PopupBeforeClose` | `-` |
+| `before-close` | Explicit close guard receiving the reason, completion callback, and context | `(payload: { reason: PopupCloseReason }, done: DialogBeforeHookDone, context: DialogBeforeHookContext) => boolean \| void \| Promise<boolean \| void>` | `-` |
 | `v-model:open` | Visible state | `boolean` | - |
 | `default-open` | Whether to display by default in uncontrolled mode | `boolean` | `false` |
 | `placement` | Panel region at a container edge or center, default center. It is not trigger-relative and does not automatically flip | `'top' \| 'bottom' \| 'right' \| 'left' \| 'center'` | `'center'` |

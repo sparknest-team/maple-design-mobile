@@ -552,21 +552,46 @@ test('upload resolve-type as data-url when file type is not image', async () => 
   mockRestore()
 })
 
-test('upload requestChoose', async () => {
-  const requestChoose = vi.fn()
-
+test('upload beforeChoose guard and async veto', async () => {
+  let resolveGuard
+  const beforeChoose = vi.fn(
+    () =>
+      new Promise((resolve) => {
+        resolveGuard = resolve
+      }),
+  )
   const wrapper = mount(VarUpload, {
     props: {
       modelValue: [],
-      requestChoose,
+      beforeChoose,
     },
   })
+  const click = vi.spyOn(wrapper.get('input[type=file]').element, 'click').mockImplementation(() => {})
 
   await wrapper.find('.mp-upload__trigger').trigger('click')
-  expect(requestChoose).toBeCalledTimes(1)
+  await flushPromises()
+  expect(beforeChoose).toHaveBeenCalledTimes(1)
+  expect(wrapper.attributes('aria-busy')).toBe('true')
+  expect(click).not.toHaveBeenCalled()
+
+  // Duplicate click while pending is ignored
+  await wrapper.find('.mp-upload__trigger').trigger('click')
+  expect(beforeChoose).toHaveBeenCalledTimes(1)
+
+  resolveGuard(false)
+  await flushPromises()
+  expect(wrapper.attributes('aria-busy')).toBeUndefined()
+  expect(click).not.toHaveBeenCalled()
+
+  await wrapper.setProps({ beforeChoose: vi.fn(async () => true) })
+  await wrapper.find('.mp-upload__trigger').trigger('click')
+  await flushPromises()
+  expect(click).toHaveBeenCalledTimes(1)
+
   await wrapper.setProps({ disabled: true })
   await wrapper.find('.mp-upload__trigger').trigger('click')
-  expect(requestChoose).toBeCalledTimes(1)
+  await flushPromises()
+  expect(click).toHaveBeenCalledTimes(1)
   wrapper.unmount()
 })
 

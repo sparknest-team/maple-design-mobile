@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { PeopleSelectOption, PeopleSelectOptionsLoader } from '@maple-design/ui-vue'
+import type { PeopleSelectOption, PeopleSelectProps } from '@maple-design/ui-vue'
 
 const personId = ref<string | null>('alice')
 const personIds = ref<string[]>(['alice', 'bob'])
@@ -10,7 +10,7 @@ const people: readonly PeopleSelectOption[] = [
   { value: 'carol', label: 'Carol' },
   { value: 'david', label: 'David', disabled: true },
 ]
-const loadPeople: PeopleSelectOptionsLoader = async (query, { signal }) => {
+const loadPeople: PeopleSelectProps['options'] = async (query, { signal }) => {
   await new Promise<void>((resolve) => setTimeout(resolve, 200))
   if (signal.aborted) {
     return []

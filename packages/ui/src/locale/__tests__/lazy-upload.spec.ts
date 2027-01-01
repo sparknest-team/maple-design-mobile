@@ -2,7 +2,7 @@ import { defineComponent, h, nextTick } from 'vue'
 import { mount } from '@vue/test-utils'
 import { expect, test } from 'vitest'
 
-test('Upload keeps its labels before and after the public locale loads', async () => {
+test('Upload keeps its labels before and after the public locale loads and respects LocaleProvider', async () => {
   await import('../../upload/index')
   const { useUploadLocale } = await import('../../upload/use-upload-locale')
   const state = await import('../state')
@@ -28,6 +28,24 @@ test('Upload keeps its labels before and after the public locale loads', async (
       remove: '删除',
       close: '关闭',
     })
+    const Provider = (await import('../../locale-provider/LocaleProvider.vue')).default
+    const preReadyScoped = mount({
+      render: () =>
+        h(
+          Provider,
+          { locale: 'local', messages: { local: { 'upload.buttonText': 'Scoped Upload' } } },
+          { default: () => h(Inspector) },
+        ),
+    })
+    try {
+      expect(state.defaultLocaleReady.value).toBe(false)
+      expect(JSON.parse(preReadyScoped.get('output').text())).toMatchObject({
+        upload: 'Scoped Upload',
+        remove: '删除',
+      })
+    } finally {
+      preReadyScoped.unmount()
+    }
     const locale = await import('../index')
     locale.add('en-US', locale.enUS)
     locale.use('en-US')
@@ -36,7 +54,7 @@ test('Upload keeps its labels before and after the public locale loads', async (
     locale.add('upload-partial', {})
     locale.use('upload-partial')
     await nextTick()
-    expect(labels().upload).toBe('undefined')
+    expect(labels().upload).toBe('upload.buttonText')
     locale.merge('upload-partial', { 'upload.buttonText': '', 'upload.delete': 'Custom' })
     await nextTick()
     expect(labels()).toMatchObject({ upload: '', remove: 'Custom' })

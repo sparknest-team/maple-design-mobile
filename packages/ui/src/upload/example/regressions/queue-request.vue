@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onDeactivated, ref } from 'vue'
-import type { UploadFileItem, UploadInstance, UploadProgressEvent, UploadRequestOptions } from '@maple-design/ui-vue'
+import type { UploadFileItem, UploadInstance, UploadProps } from '@maple-design/ui-vue'
 
 const files = ref<UploadFileItem[]>([])
 const uploader = ref<UploadInstance>()
@@ -30,31 +30,40 @@ function addExample() {
   ]
 }
 
-function request({ file, onProgress, onSuccess, onError }: UploadRequestOptions) {
+const request: NonNullable<UploadProps['request']> = (file, { signal, onProgress }) => {
   const attempt = (attempts.get(file.uid) ?? 0) + 1
   attempts.set(file.uid, attempt)
-  const reject = failOnce.value && attempt === 1
+  const shouldFail = failOnce.value && attempt === 1
   let percent = 0
-  const stop = () => {
-    clearInterval(timer)
-    timers.delete(timer)
-    activeRequests.value = timers.size
-  }
-  const timer = setInterval(() => {
-    percent += 10
-    onProgress({ percent } as UploadProgressEvent)
-    if (percent >= 100) {
-      stop()
-      if (reject) {
-        onError(new Error('Simulated first-attempt failure'))
-      } else {
-        onSuccess({ ok: true, attempt })
-      }
+  return new Promise((resolve, reject) => {
+    const stop = () => {
+      clearInterval(timer)
+      timers.delete(timer)
+      activeRequests.value = timers.size
     }
-  }, 200)
-  timers.add(timer)
-  activeRequests.value = timers.size
-  return { abort: stop }
+    const timer = setInterval(() => {
+      percent += 10
+      onProgress(percent)
+      if (percent >= 100) {
+        stop()
+        if (shouldFail) {
+          reject(new Error('Simulated first-attempt failure'))
+        } else {
+          resolve({ ok: true, attempt })
+        }
+      }
+    }, 200)
+    timers.add(timer)
+    activeRequests.value = timers.size
+    signal.addEventListener(
+      'abort',
+      () => {
+        stop()
+        reject(new DOMException('Aborted', 'AbortError'))
+      },
+      { once: true },
+    )
+  })
 }
 
 function cleanup() {
@@ -79,14 +88,7 @@ onDeactivated(cleanup)
       <mp-button @click="addExample">加入示例文件</mp-button>
       <mp-button @click="uploader?.submit()">提交队列</mp-button>
     </mp-space>
-    <mp-upload
-      ref="uploader"
-      v-model="files"
-      edit-mode="direct"
-      multiple
-      :auto-upload="false"
-      :custom-request="request"
-    />
+    <mp-upload ref="uploader" v-model="files" edit-mode="direct" multiple :auto-upload="false" :request="request" />
     <p>队列状态：{{ files.map((file) => `${file.name}: ${file.status} (${file.percent}%)`).join('；') || '空' }}</p>
     <p>活动请求：{{ activeRequests }}</p>
   </div>

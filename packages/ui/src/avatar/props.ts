@@ -9,6 +9,12 @@ export type AvatarShape = (typeof avatarShapes)[number]
 export type AvatarTriggerType = (typeof avatarTriggerTypes)[number]
 export type AvatarObjectFit = (typeof avatarObjectFits)[number]
 
+export interface AvatarResolveUrlContext {
+  src?: string
+}
+
+export type AvatarResolveUrl = (context: AvatarResolveUrlContext) => string | undefined | Promise<string | undefined>
+
 export const avatarProps = {
   /** 头像形状 */
   shape: {
@@ -57,6 +63,8 @@ export const avatarProps = {
   lazy: Boolean,
   /** 是否开启悬停放大 */
   hoverable: Boolean,
+  /** 动态解析或刷新图片地址 */
+  resolveUrl: Function as PropType<AvatarResolveUrl>,
 }
 
 export const avatarGroupProps = {

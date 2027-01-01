@@ -1,8 +1,8 @@
 <script setup>
 import { ref } from 'vue'
 
-const current = ref(1)
-const proposal = ref(1)
+const current = ref(0)
+const proposal = ref(0)
 const changes = ref(0)
 const accept = ref(true)
 const loop = ref(true)

@@ -47,8 +47,8 @@ import {
 import { toNumber } from '@maple-design/shared-vue'
 import MpButton from '../../button/base'
 import MpIcon from '../../icon'
-import { injectLocaleProvider } from '../../locale-provider/provide'
-import { dateText as t } from '../../locale/date-text'
+import { dateDefaults } from '../../locale/date-text'
+import { useI18n } from '../../locale/runtime'
 import { createNamespace } from '../../utils/components'
 import type { PanelBtnDisabled, Preview } from '../picker-props'
 
@@ -82,11 +82,11 @@ export default defineComponent({
   setup(props, { emit }) {
     const reverse: Ref<boolean> = ref(false)
     const forwardOrBackNum: Ref<number> = ref(0)
-    const { t: pt } = injectLocaleProvider()
+    const { language, message } = useI18n(dateDefaults)
     const label = (direction: 'Previous' | 'Next') => {
       const unit = props.type === 'year' ? 'Period' : props.type === 'month' ? 'Year' : 'Month'
       const key = `datePicker${direction}${unit}`
-      return pt?.(key) ?? t(key)
+      return message<string>(key)
     }
     const previousLabel = computed(() => label('Previous'))
     const nextLabel = computed(() => label('Next'))
@@ -103,8 +103,8 @@ export default defineComponent({
         return toNumber(previewYear) + forwardOrBackNum.value
       }
 
-      const monthName = (pt || t)('datePickerMonthDict')?.[previewMonth!].name
-      return (pt || t)('lang') === 'zh-CN' ? `${previewYear} ${monthName}` : `${monthName} ${previewYear}`
+      const monthName = message('datePickerMonthDict')?.[previewMonth!]?.name
+      return language.value === 'zh-CN' ? `${previewYear} ${monthName}` : `${monthName} ${previewYear}`
     })
 
     const checkDate = (checkType: string) => {

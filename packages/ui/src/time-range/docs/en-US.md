@@ -374,7 +374,7 @@ When FormItem's `for` explicitly targets one input, unnamed range endpoints use 
 | Prop | Description | Type | Default behavior |
 | --- | --- | --- | --- |
 | `range-grouping` | Choose an endpoint to edit with `endpoint`. With `part`, edit both times side by side. | `endpoint \| part` | `part` |
-| `before-commit` | Explicit field-save guard using payload, done and context | `BeforeFieldCommit` | `undefined` |
+| `before-commit` | Explicit field-save guard using payload, done and context | `FormBeforeFieldCommit` | `undefined` |
 | `clearable` | Allow clearing with disabled, readonly and pending guards | `boolean` | `false` |
 | `default-open` | Initial uncontrolled opening, read only at creation | `boolean` | `false` |
 | `default-value` | Initial uncontrolled value, read only at creation | `TimeValue[]` | `undefined` |
@@ -383,7 +383,7 @@ When FormItem's `for` explicitly targets one input, unnamed range endpoints use 
 | `disabled-hours` | Return disabled hours in the 0–23 clock | `() => number[]` | `undefined` |
 | `disabled-minutes` | Return disabled minutes for the selected hour | `(hour?: number) => number[]` | `undefined` |
 | `disabled-seconds` | Return disabled seconds for the selected hour and minute | `(hour?: number, minute?: number) => number[]` | `undefined` |
-| `edit-mode` | Field editing mode, inherited from FormItem/Form when unset | `FieldEditMode`<br>`'direct' \| 'popup'` | Inherited, finally popup |
+| `edit-mode` | Field editing mode, inherited from FormItem/Form when unset | `FormFieldEditMode`<br>`'direct' \| 'popup'` | Inherited, finally popup |
 | `empty-text` | Empty text in read-pretty mode | `string` | Inherited, finally '-' |
 | `empty-value` | Clear output or factory, independent of empty-value recognition | `TimeValue[] \| null \| (() => TimeValue[] \| null \| undefined)` | `undefined` |
 | `empty-values` | Empty-value recognition list, replaced rather than merged. [Empty value rules](/en-US/guide/empty-values/) | `readonly unknown[]` | Inherited/family default |
@@ -482,7 +482,7 @@ With `disable-confirm`, a valid selection confirms immediately. An unchanged val
 
 Field update:modelValue/change use TimeModelValue (TimeRangeModelValue for ranges). Normal selections commit formatted strings; explicit clears retain configured null, timestamps, Date objects or range arrays accepted by the property. Auxiliary dates may be undefined; clearing a range to an empty array also yields an empty auxiliary array. Clear does not emit select. Select remains a formatted user draft, which may be incomplete for a range.
 
-Exports TimeEmits, TimeModelValue, TimeReadScope, TimeSuffixIconScope, TimeSlots, TimeActionsScope and TimeExpose, plus TimeRangeEmits, TimeRangeModelValue, TimeRangeReadScope, TimeRangeSlots, TimeRangeActionsScope and TimeRangeExpose. Import each from the root or its component entry. Instances include the public Expose contract.
+Exports TimeEmits, TimeModelValue, TimeReadSlotProps, TimeSuffixIconSlotProps, TimeSlots, TimeActionsSlotProps and TimeExpose, plus TimeRangeEmits, TimeRangeModelValue, TimeRangeReadSlotProps, TimeRangeSlots, TimeRangeActionsSlotProps and TimeRangeExpose. Import each from the root or its component entry. Instances include the public Expose contract.
 
 Field read receives { value, text } with a nullable model; suffix-icon receives { focus, popupOpen }; clear-icon receives a guarded clear(event?). Range fields also support separator. Cedar direct mode supports a default custom trigger, while Maple does not. Neither platform currently forwards field loading-icon, so types do not promise it. actions/extra operate on panel drafts: Cedar forwards them in direct mode; Maple forwards them during deferred editing, not direct mode. Inner confirm is not the outer final-save entry.
 

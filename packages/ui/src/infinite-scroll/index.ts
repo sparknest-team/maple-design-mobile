@@ -8,7 +8,7 @@ export { infiniteScrollProps }
 export type { InfiniteScrollProps, InfiniteScrollStatus } from './props'
 
 export type InfiniteScrollInstance = InstanceType<typeof InfiniteScroll>
-export interface InfiniteScrollMethods {
+export interface InfiniteScrollExpose {
   check: () => void
   retry: () => void
 }

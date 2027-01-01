@@ -16,12 +16,12 @@ test('four Steps appearances share selectable progress', async () => {
       'dot',
       'navigation',
     ])
-    wrapper.getComponent(RadioGroup).vm.$emit('update:modelValue', 3)
+    wrapper.getComponent(RadioGroup).vm.$emit('update:modelValue', 2)
     await flushPromises()
-    expect(wrapper.findAllComponents(Steps).map((control) => control.props('modelValue'))).toEqual([3, 3, 3, 3])
+    expect(wrapper.findAllComponents(Steps).map((control) => control.props('modelValue'))).toEqual([2, 2, 2, 2])
     await wrapper.get('[data-step-type="dot"] [data-step-index]').trigger('click')
     await flushPromises()
-    expect(wrapper.findAllComponents(Steps).map((control) => control.props('modelValue'))).toEqual([1, 1, 1, 1])
+    expect(wrapper.findAllComponents(Steps).map((control) => control.props('modelValue'))).toEqual([0, 0, 0, 0])
   } finally {
     wrapper.unmount()
   }

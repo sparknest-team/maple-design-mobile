@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { MenuRenderContext } from '@maple-design/ui-vue'
+import type { MenuContent, MenuOptionLabel } from '@maple-design/ui-vue'
 
 const selectedValue = ref('account')
-const status = ({ active }: MenuRenderContext) => (active ? '当前项已选中' : '当前项未选中')
+const status: MenuContent = ({ active }) => (active ? '当前项已选中' : '当前项未选中')
 const options = [
   {
     label: '设置',
@@ -16,7 +16,7 @@ const options = [
   },
   { label: '帮助', value: 'help', extra: status },
 ]
-const helpLabel = ({ active }: MenuRenderContext) => (active ? '帮助（已选中）' : '帮助（未选中，仅视觉强调）')
+const helpLabel: MenuOptionLabel = ({ active }) => (active ? '帮助（已选中）' : '帮助（未选中，仅视觉强调）')
 </script>
 
 <template>

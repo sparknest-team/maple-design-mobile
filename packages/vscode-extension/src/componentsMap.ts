@@ -9,6 +9,8 @@ export const componentsMap: Record<string, ComponentDescriptor> = {
   'nav-menu': { path: '/nav-menu' },
   'nav-menu-item': { path: '/nav-menu' },
   'people-select': { path: '/people-select' },
+  map: { path: '/map' },
+  'map-select': { path: '/map' },
   'safe-area': { path: '/safe-area' },
   button: {
     path: '/button',

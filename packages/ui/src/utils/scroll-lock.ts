@@ -14,8 +14,49 @@ const locks = new WeakMap<HTMLElement, LockState>()
 
 function hasScrollOverflow(styles?: CSSStyleDeclaration) {
   return Boolean(
-    styles && /auto|scroll|hidden|overlay/.test(`${styles.overflow} ${styles.overflowX} ${styles.overflowY}`),
+    styles && /auto|scroll|hidden|overlay|clip/.test(`${styles.overflow} ${styles.overflowX} ${styles.overflowY}`),
   )
+}
+
+function isLocalScrollContainer(element: HTMLElement, view: Window | null) {
+  const styles = view ? view.getComputedStyle(element) : element.style
+  if (!hasScrollOverflow(styles)) {
+    return false
+  }
+  // A horizontal-only clip (`#app { overflow-x: hidden }`) promotes computed overflow-y to `auto`
+  // even when height is unconstrained and vertical scrolling still belongs to the viewport.
+  if (
+    (styles.overflowX === 'hidden' || styles.overflowX === 'clip') &&
+    styles.overflowY === 'auto' &&
+    !element.style.overflowY &&
+    element.scrollHeight <= element.clientHeight
+  ) {
+    return false
+  }
+  return true
+}
+
+/** Promote pass-through mounting hosts (e.g. `#app`) to their enclosing scroll container or document body. */
+export function resolveScrollLockTarget(element: HTMLElement | null | undefined): HTMLElement | undefined {
+  if (!element) {
+    return undefined
+  }
+  if (!element.isConnected) {
+    return element
+  }
+  const { body, documentElement: root, defaultView: view } = element.ownerDocument
+  let current: HTMLElement | null = element
+  while (current && current !== body && current !== root) {
+    if (isLocalScrollContainer(current, view)) {
+      return current
+    }
+    const parentNode: ParentNode | null = current.parentNode
+    const host = parentNode && 'host' in parentNode ? (parentNode as ShadowRoot).host : null
+    current =
+      current.parentElement ??
+      (host && host.namespaceURI === 'http://www.w3.org/1999/xhtml' ? (host as HTMLElement) : null)
+  }
+  return current ?? body ?? root ?? element
 }
 
 function remember(style: CSSStyleDeclaration, property: string, state: LockState) {

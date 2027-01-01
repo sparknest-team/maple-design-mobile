@@ -34,11 +34,12 @@
     &.mp-field-decorator--status-danger {
       z-index: 1;
     }
-    &:hover:not(.mp-field-decorator--disabled) {
+    &:hover:not(.mp-field-decorator--disabled):not(.mp-field-decorator--readonly) {
       z-index: 2;
     }
-    &.mp-field-decorator--focus,
-    &:focus-within {
+    &:is(.mp-field-decorator--focus, :focus-within):not(.mp-field-decorator--disabled):not(
+        .mp-field-decorator--readonly
+      ) {
       z-index: 3;
     }
   }

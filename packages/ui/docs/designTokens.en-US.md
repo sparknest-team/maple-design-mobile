@@ -9,7 +9,7 @@ Maple organizes colors, typography, spacing, border radius, motion, and z-index 
 
 | Layer | Naming pattern | Responsibility | Application guidance |
 | --- | --- | --- | --- |
-| Foundation / Reference | `--mp-gray-*`, `--mp-primary-*`, etc. | Raw palettes, neutral ramps, and base scales ("what the raw value is") | Reserved for theme foundations; avoid referencing directly in business CSS |
+| Foundation | `--mp-gray-*`, `--mp-primary-*`, etc. | Raw palettes, neutral ramps, and base scales ("what the raw value is") | Reserved for theme foundations; avoid referencing directly in business CSS |
 | System | `--mp-sys-{category}-{role}` | Cross-component semantic roles ("where and why it is used") | Override when customizing global or scoped themes |
 | Component | `--mp-{component}-...` | Public customization entry points for a single component | **Preferred entry point for component-level styling** |
 | Internal | `--mp-internal-{component}-...` | Private node coordination, runtime measurements, and implementation details | Private implementation details; external reliance is unsupported |

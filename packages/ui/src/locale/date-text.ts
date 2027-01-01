@@ -1,6 +1,10 @@
-import { defaultLocaleReady, t } from './state'
-import { temporalText } from './temporal-text'
 import {
+  defaultDateQuickCustom,
+  defaultDateQuickOpen,
+  defaultDateQuickTab,
+  defaultDateRangeByEndpoint,
+  defaultDateRangeByPart,
+  defaultDateRangePlaceholder,
   defaultDateTextDatePickerColumnDay,
   defaultDateTextDatePickerColumnMonth,
   defaultDateTextDatePickerColumnQuarter,
@@ -22,11 +26,19 @@ import {
   defaultDateTextRangeEndPlaceholder,
   defaultDateTextRangeStartPlaceholder,
   defaultDateTextTimePickerHint,
+  defaultQuarterRangeEnd,
+  defaultQuarterRangeStart,
+} from './defaults/date'
+import {
   defaultFieldDateRangeEnd,
   defaultFieldDateRangeStart,
-} from './zh-CN'
+  defaultFieldRangeEnd,
+  defaultFieldRangeStart,
+} from './defaults/field'
+import { defaultLocaleReady, t } from './state'
+import { temporalDefaults, temporalText } from './temporal-text'
 
-const defaults: Record<string, ReturnType<typeof t>> = {
+const ownDateDefaults: Record<string, ReturnType<typeof t>> = {
   datePickerPreviousWeek: defaultDateTextDatePickerPreviousWeek,
   datePickerNextWeek: defaultDateTextDatePickerNextWeek,
   datePickerPreviousMonth: defaultDateTextDatePickerPreviousMonth,
@@ -38,34 +50,42 @@ const defaults: Record<string, ReturnType<typeof t>> = {
   datePickerSelected: defaultDateTextDatePickerSelected,
   dateRangeOrderError: defaultDateTextDateRangeOrderError,
   dateTimeRangeOrderError: defaultDateTextDateTimeRangeOrderError,
-  'dateQuick.open': '快捷选择',
-  'dateQuick.tab': '快捷',
-  'dateQuick.custom': '自定义',
-  'fieldPresentation.rangeStart': '开始',
-  'fieldPresentation.rangeEnd': '结束',
-  dateRangeByEndpoint: '按起止',
-  dateRangeByPart: '按日期和时间',
+  'dateQuick.open': defaultDateQuickOpen,
+  'dateQuick.tab': defaultDateQuickTab,
+  'dateQuick.custom': defaultDateQuickCustom,
+  'fieldPresentation.rangeStart': defaultFieldRangeStart,
+  'fieldPresentation.rangeEnd': defaultFieldRangeEnd,
+  dateRangeByEndpoint: defaultDateRangeByEndpoint,
+  dateRangeByPart: defaultDateRangeByPart,
   datePickerHint: defaultDateTextDatePickerHint,
   datePickerColumnYear: defaultDateTextDatePickerColumnYear,
   datePickerColumnMonth: defaultDateTextDatePickerColumnMonth,
   datePickerColumnQuarter: defaultDateTextDatePickerColumnQuarter,
   datePickerColumnDay: defaultDateTextDatePickerColumnDay,
   timePickerHint: defaultDateTextTimePickerHint,
-  dateRangePlaceholder: '请选择日期范围',
+  dateRangePlaceholder: defaultDateRangePlaceholder,
   rangeStartPlaceholder: defaultDateTextRangeStartPlaceholder,
   rangeEndPlaceholder: defaultDateTextRangeEndPlaceholder,
   datePickerMonthDict: defaultDateTextDatePickerMonthDict,
   datePickerWeekDict: defaultDateTextDatePickerWeekDict,
-  quarterRangeStart: '开始季度',
-  quarterRangeEnd: '结束季度',
+  quarterRangeStart: defaultQuarterRangeStart,
+  quarterRangeEnd: defaultQuarterRangeEnd,
   dateRangeStart: defaultFieldDateRangeStart,
   dateRangeEnd: defaultFieldDateRangeEnd,
   lang: 'zh-CN',
 }
+
+export const dateDefaults: Record<string, ReturnType<typeof t>> = {
+  ...temporalDefaults,
+  ...ownDateDefaults,
+}
+
 export function dateText(key: string): ReturnType<typeof t> {
   const value = t(key)
   if (defaultLocaleReady.value) {
     return value
   }
-  return value ?? (Object.prototype.hasOwnProperty.call(defaults, key) ? defaults[key] : temporalText(key))
+  return (
+    value ?? (Object.prototype.hasOwnProperty.call(ownDateDefaults, key) ? ownDateDefaults[key] : temporalText(key))
+  )
 }

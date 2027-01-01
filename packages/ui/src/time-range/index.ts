@@ -31,8 +31,8 @@ export type { TimePickerField } from '../_components/picker-field/fields'
 export type {
   TimeRangeModelValue,
   TimeRangeEmits,
-  TimeRangeReadScope,
-  TimeRangeActionsScope,
+  TimeRangeReadSlotProps,
+  TimeRangeActionsSlotProps,
   TimeRangeExpose,
 } from '../time/public-types'
 export type { TimeRangeSlots } from './slots'

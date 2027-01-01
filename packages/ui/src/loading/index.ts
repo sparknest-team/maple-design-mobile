@@ -16,4 +16,4 @@ export type LoadingInstance = InstanceType<typeof Loading>
 export const _LoadingComponent: typeof Loading = Loading
 
 export default Loading
-export type { LoadingProps, LoadingSize, LoadingType } from './props'
+export type { LoadingProps, LoadingSize } from './props'

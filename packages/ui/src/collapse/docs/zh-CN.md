@@ -219,7 +219,7 @@ import {
 组件导出以下类型定义。`Collapse.Item` 与 `mp-collapse-item` 为同一组件，`app.use(Collapse)` 会同时注册两者。
 
 ```ts
-import type { CollapseInstance, CollapseToggleAllOptions, ExpandIconPosition } from '@maple-design/ui-vue'
+import type { CollapseInstance, CollapseToggleAllOptions, CollapseExpandIconPosition } from '@maple-design/ui-vue'
 ```
 
 ## CSS Variables

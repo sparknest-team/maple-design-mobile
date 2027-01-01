@@ -1,9 +1,12 @@
-import type { TabBarBeforeChange, TabBarProps } from '@maple-design/ui-vue'
-import type { TabBarBeforeChange as SubpathGuard } from '@maple-design/ui-vue/tab-bar'
+import type { TabBarProps } from '@maple-design/ui-vue'
+import type { TabBarProps as SubpathProps } from '@maple-design/ui-vue/tab-bar'
 
-const guard: TabBarBeforeChange = async (value) => value === 'allowed'
+type SingleGuard = Exclude<NonNullable<TabBarProps['beforeChange']>, readonly unknown[]>
+type SubpathGuard = Exclude<NonNullable<SubpathProps['beforeChange']>, readonly unknown[]>
+
+const guard: SingleGuard = async (value) => value === 'allowed'
 const subpath: SubpathGuard = guard
 const props: TabBarProps = { beforeChange: [guard, () => 1] }
 // @ts-expect-error Guard values are names or indices.
-const wrong: TabBarBeforeChange = (value: boolean) => value
+const wrong: SingleGuard = (value: boolean) => value
 void [subpath, props, wrong]

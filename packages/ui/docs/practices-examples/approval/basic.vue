@@ -14,7 +14,7 @@ const orders = ref([
     applicant: '陈琳 · 场站运营组',
     detail: '0.45 → 0.38 元/kWh',
     status: '待审批',
-    step: 2,
+    step: 1,
     comment: '',
   },
   {
@@ -23,7 +23,7 @@ const orders = ref([
     applicant: '吴甲明 · 现场排障组',
     detail: '申领 4 套液冷终端组件',
     status: '待审批',
-    step: 2,
+    step: 1,
     comment: '',
   },
   {
@@ -32,7 +32,7 @@ const orders = ref([
     applicant: '孟帅 · 平台架构组',
     detail: '角色 occ:viewer',
     status: '已通过',
-    step: 3,
+    step: 2,
     comment: '同意授权',
   },
 ])
@@ -52,7 +52,7 @@ function decide(pass) {
     return Message.warning('驳回时请填写修改意见')
   }
   current.value.status = pass ? '已通过' : '已驳回'
-  current.value.step = pass ? 3 : 2
+  current.value.step = pass ? 2 : 1
   current.value.comment = remark.value.trim() || '同意执行'
   popupOpen.value = false
   Message.success(`${current.value.id} ${current.value.status}`)

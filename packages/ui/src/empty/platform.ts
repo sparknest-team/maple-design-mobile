@@ -1,20 +1,13 @@
 import { computed, type VNode } from 'vue'
 import { IconEmpty as DefaultEmptyIcon } from '@maple-design/icons-vue'
-import { injectLocaleProvider } from '../locale-provider/provide'
-import { defaultLocaleReady, t } from '../locale/state'
-import { defaultEmptyDescription } from '../locale/zh-CN'
+import { defaultEmptyDescription } from '../locale/defaults/common'
+import { useLocaleMessage } from '../locale/runtime'
 
 export { DefaultEmptyIcon }
 
 export function useDefaultDescription() {
-  const { t: pt } = injectLocaleProvider()
-  return computed(() => {
-    if (pt) {
-      return pt('emptyDescription')
-    }
-    const description = t('emptyDescription')
-    return defaultLocaleReady.value ? description : (description ?? defaultEmptyDescription)
-  })
+  const resolve = useLocaleMessage()
+  return computed(() => resolve('emptyDescription', defaultEmptyDescription))
 }
 
 // Maple renders its local empty state; global empty slots belong to Cedar's ConfigProvider.

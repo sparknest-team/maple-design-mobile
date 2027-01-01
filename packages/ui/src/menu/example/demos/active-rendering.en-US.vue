@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { MenuRenderContext } from '@maple-design/ui-vue'
+import type { MenuContent, MenuOptionLabel } from '@maple-design/ui-vue'
 
 const selectedValue = ref('account')
-const status = ({ active }: MenuRenderContext) => (active ? 'Current item selected' : 'Current item unselected')
+const status: MenuContent = ({ active }) => (active ? 'Current item selected' : 'Current item unselected')
 const options = [
   {
     label: 'Settings',
@@ -16,7 +16,7 @@ const options = [
   },
   { label: 'Help', value: 'help', extra: status },
 ]
-const helpLabel = ({ active }: MenuRenderContext) =>
+const helpLabel: MenuOptionLabel = ({ active }) =>
   active ? 'Help (selected)' : 'Help (unselected, visually highlighted)'
 </script>
 

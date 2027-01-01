@@ -5,7 +5,6 @@ import type {
   NoticeBarProps,
   PopoverInstance as PopoverRootInstance,
   PopoverProps as PopoverRootProps,
-  PopupBeforeClose,
   PopupCloseReason,
   PopupInstance,
   PopupProps,
@@ -28,7 +27,7 @@ const subpathNotice: NoticeBarSubProps = pausedNotice
 const invalidPausedNotice: NoticeBarProps = { paused: 'yes' }
 void [subpathNotice, invalidPausedNotice]
 
-const popupGuard: PopupBeforeClose = ({ reason }, done, { signal }) => {
+const popupGuard: NonNullable<PopupProps['beforeClose']> = ({ reason }, done, { signal }) => {
   const currentReason: PopupCloseReason = reason
   void [currentReason, signal]
   done(true)

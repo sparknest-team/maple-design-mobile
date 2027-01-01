@@ -11,6 +11,8 @@ import FireflyScenes from './FireflyScenes.vue'
 import FireflyScenesEn from './en-US/FireflyScenes.vue'
 import LocalTheme from './LocalTheme.vue'
 import LocalThemeEnglish from './LocalTheme.en-US.vue'
+import SeedTheme from './SeedTheme.vue'
+import SeedThemeEnglish from './SeedTheme.en-US.vue'
 import ThemeDetails from './ThemeDetails.vue'
 import ThemeDetailsEnglish from './ThemeDetails.en-US.vue'
 
@@ -50,6 +52,11 @@ function setTheme(theme) {
   <section data-demo="theme-2">
     <app-type>{{ english ? 'Local customization' : '局部定制' }}</app-type>
     <component :is="english ? LocalThemeEnglish : LocalTheme" />
+  </section>
+
+  <section data-demo="theme-seed">
+    <app-type>{{ english ? 'Dynamic seed themes (fromSeed)' : '动态种子主题（fromSeed）' }}</app-type>
+    <component :is="english ? SeedThemeEnglish : SeedTheme" />
   </section>
 
   <h2 class="mobile-demo-group-heading" data-demo-group="brands-and-states">

@@ -107,6 +107,8 @@ Set `imageUrl` and provide `alt`. You can also put `img` / `picture` in the defa
 
 `lazy` enables lazy loading. `loading` is the placeholder. Failed loads can use an `error` image or the `error` slot.
 
+For private object storage (OSS / S3 / MinIO expiring presigned URLs), keep `image-url` as a pure string and supply `resolve-url` to resolve or refresh addresses on demand: when an initial `image-url` is present, it renders directly and calls `resolveUrl({ src })` once only if loading fails (e.g., an expired 403 URL); when `image-url` is omitted (resolving by user ID or `fileKey`), the avatar shows its loading state and calls `resolveUrl({ src: undefined })` on mount (or upon viewport intersection when `lazy` is enabled), falling back to the `error` state and emitting `error` if resolution fails or returns empty.
+
 ```demo
 ../example/demos/fallback.en-US.vue
 ```
@@ -149,6 +151,7 @@ When `trigger-icon` contains no interactive control, the avatar exposes button s
 | error | Fallback image URL when image loading fails | `string` | `-` |
 | lazy | Whether to lazy-load the image | `boolean` | `false` |
 | hoverable | Whether to scale on hover | `boolean` | `false` |
+| resolve-url | On-demand or single-retry URL resolver for dynamic/presigned avatar URLs | `(context: { src?: string }) => string \| undefined \| Promise<string \| undefined>` | `-` |
 
 ### Avatar Events
 

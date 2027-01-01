@@ -1,6 +1,6 @@
 <template>
   <mp-popup
-    v-model:open="open"
+    :open="open"
     placement="bottom"
     :class="n('popup-radius')"
     :before-close="beforeClose"
@@ -19,6 +19,7 @@
     :aria-label="dialogLabel()"
     :aria-labelledby="dialogLabelledby()"
     close-on-route-change
+    @update:open="handleOpenChange"
     @close-error="(error, reason) => $emit('close-error', error, reason)"
     @open="$emit('open')"
     @close="$emit('close')"
@@ -32,11 +33,11 @@
         <div data-popup-swipe-handle :class="n('header')">
           <div :id="titleId">
             <slot name="title">
-              <div :class="n('title')">{{ title ?? (pt ? pt : t)('actionSheetTitle') }}</div>
+              <div :class="n('title')">{{ title ?? translate('actionSheetTitle') }}</div>
             </slot>
           </div>
           <button type="button" :class="n('close')" :disabled="pending" @click="close('close', $event)">
-            {{ (pt ? pt : t)('dialogCancelButtonText') }}
+            {{ translate('dialogCancelButtonText') }}
           </button>
         </div>
 
@@ -61,15 +62,15 @@
 <script lang="ts">
 import { computed, defineComponent, ref, watch } from 'vue'
 import { call } from '@maple-design/shared-vue'
-import { injectLocaleProvider } from '../locale-provider/provide'
-import { miscText as t } from '../locale/misc-text'
+import { miscDefaults } from '../locale/misc-text'
+import { useI18n } from '../locale/runtime'
 import MpPopup from '../popup'
 import Ripple from '../ripple'
 import { createNamespace } from '../utils/components'
 import { useId } from '../utils/vue-compat'
 import MpActionItemComponent from './ActionItem.vue'
 import type { WithNativeListeners } from '../_utils/native-listener-types'
-import { type ActionItem } from './index'
+import { type ActionSheetItem } from './index'
 import { props } from './props'
 
 const MpActionItem = MpActionItemComponent as WithNativeListeners<typeof MpActionItemComponent, 'onClick'>
@@ -104,18 +105,16 @@ export default defineComponent({
       },
       { flush: 'sync' },
     )
-    const open = computed({
-      get: () => props.open ?? internalOpen.value,
-      set: (value: boolean) => {
-        if (props.open === undefined) {
-          internalOpen.value = value
-        }
-        emit('update:open', value)
-      },
-    })
-    const { t: pt } = injectLocaleProvider()
+    const open = computed(() => props.open ?? internalOpen.value)
+    function handleOpenChange(value: boolean) {
+      if (props.open === undefined) {
+        internalOpen.value = value
+      }
+      emit('update:open', value)
+    }
+    const { message: translate } = useI18n(miscDefaults)
 
-    function handleSelect(action: ActionItem) {
+    function handleSelect(action: ActionSheetItem) {
       if (action.disabled) {
         return
       }
@@ -124,18 +123,18 @@ export default defineComponent({
       emit('select', action)
 
       if (closeOnClickAction) {
-        open.value = false
+        handleOpenChange(false)
       }
     }
 
     return {
       open,
+      handleOpenChange,
       titleId,
       dialogLabel,
       dialogLabelledby,
       contentAttrs,
-      pt,
-      t,
+      translate,
       n,
       classes,
       handleSelect,

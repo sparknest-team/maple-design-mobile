@@ -1,6 +1,6 @@
 import type { ImgHTMLAttributes, PropType } from 'vue'
 import { popupContainerProp } from '../utils/popup-container'
-import type { ImageFit, ImagePreviewProps } from './api'
+import type { ImageBeforeDownload, ImageFit, ImagePreviewProps, ImageResolveUrl } from './api'
 
 export const imageProps = {
   src: String,
@@ -31,6 +31,8 @@ export const imageProps = {
   defaultOpen: { type: Boolean, default: false },
   previewProps: Object as PropType<Partial<ImagePreviewProps>>,
   popupContainer: popupContainerProp,
+  resolveUrl: Function as PropType<ImageResolveUrl>,
+  beforeDownload: Function as PropType<ImageBeforeDownload>,
 }
 
 export const props = imageProps

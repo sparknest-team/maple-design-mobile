@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { UploadFileItem, UploadListType, UploadTriggerPosition } from '@maple-design/ui-vue'
+import type { UploadFileItem, UploadProps } from '@maple-design/ui-vue'
 
 const files = ref<UploadFileItem[]>([
   {
@@ -16,8 +16,8 @@ const files = ref<UploadFileItem[]>([
     percent: 100,
   },
 ])
-const listType = ref<UploadListType>('picture')
-const triggerPosition = ref<UploadTriggerPosition>('after')
+const listType = ref<NonNullable<UploadProps['listType']>>('picture')
+const triggerPosition = ref<NonNullable<UploadProps['triggerPosition']>>('after')
 </script>
 
 <template>

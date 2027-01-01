@@ -8,8 +8,8 @@ import type {
   FormRules,
   FormSlots,
   FormSubmitError,
+  FormValidatedError,
   FormValidateErrors,
-  ValidatedError,
 } from '@maple-design/ui-vue'
 import { Form, FormItem } from '@maple-design/ui-vue'
 import type { FormEmits as SubEmits } from '@maple-design/ui-vue/form'
@@ -26,7 +26,7 @@ export const itemSlots: FormItemSlots = {
 }
 // @ts-expect-error Form default slot has no model scope.
 export const invalidSlots: FormSlots = { default: (scope: { model: object }) => String(scope.model) }
-export function rich(error: ValidatedError) {
+export function rich(error: FormValidatedError) {
   const label: string = error.label
   const value: unknown = error.value
   const type: string = error.type

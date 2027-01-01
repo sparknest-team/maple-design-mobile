@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 
 const open = ref(false)
-const current = ref(2)
+const current = ref(1)
 const images = ['/cat.jpg', '/cat2.jpg']
 </script>
 

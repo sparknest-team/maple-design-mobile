@@ -66,10 +66,10 @@ import { IconTrashCan } from '@maple-design/icons-vue'
 import ButtonComponent from '../../button/base'
 import type { WithNativeListeners } from '../../_utils/native-listener-types'
 import { provideEditorErrorDescription } from '../../form/error-description'
-import { injectLocaleProvider } from '../../locale-provider/provide'
+import { useI18n } from '../../locale/runtime'
 import { createNamespace } from '../../utils/components'
 import { fieldEditorBoundary, fieldEditorPanel } from './context'
-import { fieldGlobalText as t } from './default-texts'
+import { fieldDefaults } from './default-texts'
 import {
   editorAuxiliaryActions,
   editorAuxiliaryFeedback,
@@ -140,8 +140,8 @@ provide(editorAuxiliaryFeedback, auxiliaryFeedback)
 provide(fieldEditorBoundary, true)
 provide(fieldEditorPanel, true)
 isolateEditorForm()
-const { t: translate } = injectLocaleProvider()
-const confirmText = computed(() => translate?.('pickerConfirmButtonText') ?? t('pickerConfirmButtonText'))
+const { message } = useI18n(fieldDefaults)
+const confirmText = computed(() => message<string>('pickerConfirmButtonText'))
 const texts = useFieldTexts()
 const closeText = texts.close
 const clearText = texts.clear

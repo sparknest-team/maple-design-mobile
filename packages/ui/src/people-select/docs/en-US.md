@@ -87,10 +87,9 @@ Type “Test” in the bottom popup to load 20 sample people. With the keyboard 
 | multiple | boolean | false | Enable multiple person selection using a string[] model. |
 | model-value | PeopleSelectValue | `undefined` | A person ID in single mode or an ID array in multiple mode; explicit null remains empty. Supports `v-model`. |
 | default-value | string / string[] | '' / [] | Uncontrolled initial identity, read only at creation. |
-| options | readonly PeopleSelectOption[] / PeopleSelectOptionsLoader | undefined | Candidate array or (query, { signal }) loader; explicit arrays take precedence. |
+| options | readonly PeopleSelectOption[] / ((query: string, context: AsyncDataContext) => readonly PeopleSelectOption[] \| Promise<readonly PeopleSelectOption[]>) | undefined | Candidate array or (query, { signal }) loader; explicit arrays take precedence. |
 | fallback-option | PeopleSelectFallbackOption | true | Synchronous display fallback; may return a person object; false hides unmatched values. |
 | label | string | '' | Reactive display name when the candidate is absent. |
-| default-text | string | '-' | Default name text when person information is unavailable. |
 | placeholder | string | undefined | Placeholder for the editable field. |
 | size | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Control size; inherits FormItem / Form when omitted. |
 | variant | `'filled' \| 'outline' \| 'standard'` | `'outline'` | Visual variant; inherits InputGroup when omitted. |
@@ -100,15 +99,14 @@ Type “Test” in the bottom popup to load 20 sample people. With the keyboard 
 | show-chat | boolean | false | Show the chat button in person reading content; disabled without chat. |
 | call | PeopleSelectAction | undefined | Explicit phone task; a returned Promise keeps that button waiting; failures emit action-error. |
 | chat | PeopleSelectAction | undefined | Explicit chat task; a returned Promise keeps that button waiting; failures emit action-error. |
-| render-actions | PeopleSelectRenderActions | undefined | Reading action renderer; the actions slot takes precedence. |
-| is-label | boolean | false | Person reading entry without an editor field; read uses the same scope as read-pretty. |
+| render-actions | (scope: PeopleSelectActionSlotProps) => VNodeChild | undefined | Reading action renderer; the actions slot takes precedence. |
 | read-pretty | boolean | undefined | Common field reading state, inherited from the form when omitted; does not fetch function candidates. |
-| edit-mode | FieldEditMode<br>`'direct' \| 'popup'` | undefined | Field editing entry, inherited from FormItem / Form when omitted, otherwise direct. |
+| edit-mode | FormFieldEditMode<br>`'direct' \| 'popup'` | undefined | Field editing entry, inherited from FormItem / Form when omitted, otherwise direct. |
 | disabled | boolean | undefined | Inherited from the form when omitted; allows name reads but blocks opening, selection and clearing. |
 | status | `SemanticStatus` | undefined | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance |
 | readonly | boolean | undefined | Inherited from the form when omitted; retains display reads and blocks editing. |
 | filterable | boolean | true | Show the candidate search input. |
-| filter-option | FilterOption | undefined | Local filtering policy; function candidates are not filtered again by default; arrays are filtered. |
+| filter-option | SelectFilterOption | undefined | Local filtering policy; function candidates are not filtered again by default; arrays are filtered. |
 | case-sensitive | boolean | false | Use case-sensitive built-in local search. |
 | search-fields | readonly OptionSearchField[]<br>`OptionSearchField: 'label' \| 'value'` | ['label'] | Candidate fields used by built-in local search; defaults to label. |
 | search-delay | number | 500 | Debounce delay in milliseconds for search notifications and requests. |
@@ -118,28 +116,19 @@ Type “Test” in the bottom popup to load 20 sample people. With the keyboard 
 | empty-text | string | undefined | Empty reading text; defaults to a dash after inheritance. |
 | loading | boolean | false | Manual waiting feedback for the editor field; pauses selection and clearing without covering person reading content. |
 | loading-mode | 'default' / 'line' | 'default' | Editor loading indicator; does not rewrite disabled or readonly. |
-| before-commit | BeforeFieldCommit | undefined | Deferred confirmation protocol ({ value, previousValue }, done, { signal }); supports boolean returns, Promises or done; a synchronous undefined waits for done. |
+| before-commit | FormBeforeFieldCommit | undefined | Deferred confirmation protocol ({ value, previousValue }, done, { signal }); supports boolean returns, Promises or done; a synchronous undefined waits for done. |
 | open | boolean | undefined | Controlled open state of the deferred editor. |
 | default-open | boolean | false | Initial uncontrolled open state of the deferred editor. |
 | popup-container | PopupContainer | undefined | Editor popup mount target: selector, HTMLElement or false. |
 
-### PeopleSelectValue / PeopleSelectOptionsLoader types
+### PeopleSelectValue and options loader types
 
 ```ts
 import type { AsyncDataContext } from '@maple-design/use-vue'
+import type { PeopleSelectOption, PeopleSelectProps, PeopleSelectValue } from '@maple-design/ui-vue'
 
-// The UI package exports these types; do not redefine them in business code.
-interface PeopleSelectOption {
-  value: string
-  label: string
-  avatar?: string
-  mobile?: string
-  disabled?: boolean
-}
-
-type PeopleSelectValue = string | string[] | null
-
-type PeopleSelectOptionsLoader = (
+// options accepts PeopleSelectOption[] or a loader matching PeopleSelectProps['options']:
+type LoadPeople = (
   query: string,
   context: AsyncDataContext, // { signal: AbortSignal }
 ) => readonly PeopleSelectOption[] | Promise<readonly PeopleSelectOption[]>
@@ -149,9 +138,9 @@ type PeopleSelectOptionsLoader = (
 - Return an array synchronously or a Promise of an array. Map service fields to `value` (person ID) and `label` (name), and return `[]` when nothing matches. Do not pass a Promise directly to `options`.
 - Forward `context.signal` to the request library. A new request, loader replacement or unmount cancels the previous task. Even if cancellation is ignored by the request, stale results cannot overwrite current results.
 - The component manages loading automatically. A current request failure emits `load-error(error, 'options')`. Loader results are not filtered locally by default; there is no need to send a duplicate request through `@search`.
-- `is-label` / `read-pretty` does not invoke the loader. Use `label`, `fallback-option` or an array for read-mode display. A local array, including `[]`, overrides a global default loader.
+- `read-pretty` does not invoke the loader. Use `label`, `fallback-option` or an array for read-mode display. A local array, including `[]`, overrides a global default loader.
 
-Import `PeopleSelectOption` and `PeopleSelectOptionsLoader` from the UI package root or the `people-select` entry; import `AsyncDataContext` from the use package.
+Import `PeopleSelectOption` and `PeopleSelectProps` from the UI package root or the `people-select` entry; import `AsyncDataContext` from the use package.
 
 ### PeopleSelect Events
 
@@ -172,8 +161,8 @@ In multiple mode, the `read` slot also receives `people` in model order; `person
 | Slot | Arguments | Description |
 | --- | --- | --- |
 | default | — | Forward custom Select Option content. |
-| read | PeopleSelectReadScope | Both reading entries receive { value, text, person }; empty content can also be customized. |
-| actions | PeopleSelectActionScope | Person reading actions with { person, disabled }. |
+| read | PeopleSelectReadSlotProps | Both reading entries receive { value, text, person }; empty content can also be customized. |
+| actions | PeopleSelectActionSlotProps | Person reading actions with { person, disabled }. |
 | option / label | { data: PeopleSelectOption } | Candidate and selected person content; renders name and avatar by default. |
 | selected / trigger / prefix / suffix / empty / header / footer | — | Use the same Select slots and their presentation scope. |
 | arrow-icon | { focus, menuOpen } | Field arrow icon state. |
@@ -187,17 +176,17 @@ In multiple mode, the `read` slot also receives `people` in model order; `person
 | refresh() | `Promise<void>` | Reload current candidates; pure reading does not fetch; disabled and readonly states allow explicit reads. |
 | focus() / blur() | void | Operate the current real editor input; pure reading has no input; disabled deferred fields do not open. |
 
-Disabled and readonly states retain initial candidate reads and explicit refresh to resolve names; ordinary searching, selection and clearing are blocked. Disabled also blocks built-in person actions; readonly does not automatically block business actions in reading content. is-label / read-pretty do not fetch function candidates and use arrays, label, fallback-option or selected cache for display. Manual loading controls editor feedback; reading actions wait for their explicit call / chat functions independently. Ordinary events only notify and do not collect Promises.
+Disabled and readonly states retain initial candidate reads and explicit refresh to resolve names; ordinary searching, selection and clearing are blocked. Disabled also blocks built-in person actions; readonly does not automatically block business actions in reading content. `read-pretty` does not fetch function candidates and uses arrays, label, fallback-option or selected cache for display. Manual loading controls editor feedback; reading actions wait for their explicit call / chat functions independently. Ordinary events only notify and do not collect Promises.
 
 Person data is `{ value: string, label: string, avatar?: string, mobile?: string, disabled?: boolean }`.
 
 Optionally pass signal to fetch to cancel stale requests. It is not an HTTP parameter and cannot roll back server operations. Even if signal is ignored, the component isolates stale results. Function results skip secondary local filtering by default; filter-option configures only local matching.
 
-Public types include PeopleSelectReadScope, PeopleSelectSlots, PeopleSelectEmits and existing data, task and instance types, available from the root and people-select entry points.
+Public types include PeopleSelectReadSlotProps, PeopleSelectActionSlotProps, PeopleSelectSlots, PeopleSelectEmits and existing data, task and instance types, available from the root and people-select entry points.
 
 `empty-value` accepts explicit `null` (or `() => null`). Clearing publishes `null` unchanged; omission preserves the existing default. The UI displays null as blank without converting ordinary empty-string input to null. In confirmation mode, clearing changes the draft and confirm commits it; without confirmation, clearing commits directly.
 
-`fallback-option` is independent of options, returns no Promise and sends no requests. Display prefers a current option, then fallback; false disables display of unmatched values. While the deferred editor is closed, each unmatched person is shown as `default-text` in selection order. The name appears when a matching option becomes available.
+`fallback-option` is independent of options, returns no Promise and sends no requests. Display prefers a current option, then fallback; false disables display of unmatched values. While the deferred editor is closed, each unmatched person is shown as `empty-text` (default `'-'`) in selection order. The name appears when a matching option becomes available.
 
 ### Receiving cancellation signals in business requests
 
@@ -227,7 +216,7 @@ const loadWithKy = (query, { signal }) => ky.get('/api/people', { searchParams: 
 
 `loading-mode="line"` uses FieldDecorator's shared loading line; default mode retains the component's existing indicator. Loading does not imply disabled or readonly.
 
-Focus/blur delegate through the current Select reference to the real input. In an editable deferred mode, focus opens the editor first. Disabled, readonly, or reading deferred fields do not open; direct readonly fields remain focusable. is-label has no input and methods do not open an editor. Reopening uses the current target, and disposed methods do not affect other inputs.
+Focus/blur delegate through the current Select reference to the real input. In an editable deferred mode, focus opens the editor first. Disabled, readonly, or reading deferred fields do not open; direct readonly fields remain focusable. Reopening uses the current target, and disposed methods do not affect other inputs.
 
 Public SelectInstance/SelectExpose and PeopleSelectInstance/PeopleSelectExpose reflect the existing methods. PeopleSelectExpose is available from the root and component subentry. refresh() returns `Promise<void>` and reloads function-based options through the existing protocol; it does not represent completion of saving or business actions.
 

@@ -18,7 +18,8 @@ export const fieldLoadingProps = {
   },
 }
 
-export type FieldLoadingProps = ExtractPublicPropTypes<typeof fieldLoadingProps>
+export type FieldDecoratorLoadingProps = ExtractPublicPropTypes<typeof fieldLoadingProps>
+export type FieldLoadingProps = FieldDecoratorLoadingProps
 
 export const fieldDecoratorProps = {
   ...fieldLoadingProps,

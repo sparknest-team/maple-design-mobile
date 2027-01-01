@@ -136,6 +136,7 @@ test('a nested preview request wins over the older preview event', async () => {
     expect(previewImage).toHaveBeenCalledTimes(1)
     const options = vi.mocked(previewImage).mock.calls[0][0]
     expect(typeof options === 'object' && !Array.isArray(options) && options.images).toEqual([second.url])
+    expect(typeof options === 'object' && !Array.isArray(options) && options.modelValue).toBe(0)
   } finally {
     wrapper.vm.closePreview()
     wrapper.unmount()

@@ -1,7 +1,5 @@
 import { computed, defineComponent, h } from 'vue'
 import { IconCloseCircleFill as PreviewCloseIcon } from '@maple-design/icons-vue'
-import { injectLocaleProvider } from '../locale-provider/provide'
-import { defaultLocaleReady, t } from '../locale/state'
 import {
   defaultImageImagePreview,
   defaultImageImagePreviewClose,
@@ -14,12 +12,13 @@ import {
   defaultImageImagePreviewRotateRight,
   defaultImageImagePreviewZoomIn,
   defaultImageImagePreviewZoomOut,
-} from '../locale/zh-CN'
+} from '../locale/defaults/image'
+import { useI18n } from '../locale/runtime'
 import { createNamespace } from '../utils/components'
 import { toSizeUnit } from '../utils/elements'
 import type { ImagePreviewActionName } from './api'
 
-const defaultImageTexts = {
+const defaultImageTexts: Record<string, string> = {
   'imagePreview.prev': defaultImageImagePreviewPrev,
   'imagePreview.next': defaultImageImagePreviewNext,
   'imagePreview.fullScreen': defaultImageImagePreviewFullScreen,
@@ -31,7 +30,7 @@ const defaultImageTexts = {
   'imagePreview.download': defaultImageImagePreviewDownload,
   'imagePreview.close': defaultImageImagePreviewClose,
   'image.preview': defaultImageImagePreview,
-} as const
+}
 
 function glyph(char: string) {
   return defineComponent({ setup: () => () => h('span', char) })
@@ -64,30 +63,22 @@ export const DefaultLoader = defineComponent({
 })
 
 export function useActionLabels() {
-  const { t: localT } = injectLocaleProvider()
-  const label = (key: ImagePreviewActionName, fallback: string) => {
-    const localeKey = `imagePreview.${key}` as keyof typeof defaultImageTexts
-    const value = localT ? localT(localeKey) : t(localeKey)
-    return value ?? (!localT && !defaultLocaleReady.value ? defaultImageTexts[localeKey] : fallback)
-  }
+  const { t } = useI18n(defaultImageTexts)
   return computed<Record<ImagePreviewActionName, string>>(() => ({
-    prev: label('prev', 'Previous image'),
-    next: label('next', 'Next image'),
-    fullScreen: label('fullScreen', 'Fullscreen'),
-    rotateLeft: label('rotateLeft', 'Rotate left'),
-    rotateRight: label('rotateRight', 'Rotate right'),
-    originalSize: label('originalSize', 'Original size'),
-    zoomOut: label('zoomOut', 'Zoom out'),
-    zoomIn: label('zoomIn', 'Zoom in'),
-    download: label('download', 'Download image'),
-    close: label('close', 'Close image preview'),
+    prev: t('imagePreview.prev', 'Previous image'),
+    next: t('imagePreview.next', 'Next image'),
+    fullScreen: t('imagePreview.fullScreen', 'Fullscreen'),
+    rotateLeft: t('imagePreview.rotateLeft', 'Rotate left'),
+    rotateRight: t('imagePreview.rotateRight', 'Rotate right'),
+    originalSize: t('imagePreview.originalSize', 'Original size'),
+    zoomOut: t('imagePreview.zoomOut', 'Zoom out'),
+    zoomIn: t('imagePreview.zoomIn', 'Zoom in'),
+    download: t('imagePreview.download', 'Download image'),
+    close: t('imagePreview.close', 'Close image preview'),
   }))
 }
 
 export function useImagePreviewLabel() {
-  const { t: localT } = injectLocaleProvider()
-  return computed(() => {
-    const value = localT ? localT('image.preview') : t('image.preview')
-    return value ?? (!localT && !defaultLocaleReady.value ? defaultImageTexts['image.preview'] : 'Preview image')
-  })
+  const { t } = useI18n(defaultImageTexts)
+  return computed(() => t('image.preview', 'Preview image'))
 }

@@ -5,7 +5,6 @@ import { props as numberKeyboardProps } from './props'
 const NumberKeyboard = withInstall(NumberKeyboardSource)
 
 export { numberKeyboardProps }
-export type { NumberKeyboardTheme } from './props'
 
 export type NumberKeyboardInstance = InstanceType<typeof NumberKeyboard>
 export const _NumberKeyboardComponent: typeof NumberKeyboard = NumberKeyboard

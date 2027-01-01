@@ -1,6 +1,6 @@
 import { createApp } from 'vue'
 import { mount } from '@vue/test-utils'
-import dayjs from 'dayjs/esm'
+import dayjs from 'dayjs'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 import Date from '../..'
 import { delay, mockConsole, mockScrollIntoView } from '../../../utils/test'

@@ -1,18 +1,19 @@
 import { computed } from 'vue'
-import { defaultLocaleReady, t } from '../locale/state'
-import { defaultSearchCancel, defaultSearchHistory, defaultSearchSearch } from '../locale/zh-CN'
+import { defaultSearchCancel, defaultSearchHistory, defaultSearchSearch } from '../locale/defaults/search'
+import { useI18n } from '../locale/runtime'
 
-/** Read the existing global Locale; no component-local dictionary. */
+const searchDefaults: Record<string, string> = {
+  'search.search': defaultSearchSearch,
+  'search.cancel': defaultSearchCancel,
+  'search.history': defaultSearchHistory,
+}
+
+/** Read the nearest LocaleProvider or global Locale; no component-local dictionary. */
 export function useSearchLocale() {
+  const { t } = useI18n(searchDefaults)
   return {
-    searchText: computed(() =>
-      String(t('search.search') ?? (defaultLocaleReady.value ? 'Search' : defaultSearchSearch)),
-    ),
-    cancelText: computed(() =>
-      String(t('search.cancel') ?? (defaultLocaleReady.value ? 'Cancel' : defaultSearchCancel)),
-    ),
-    historyText: computed(() =>
-      String(t('search.history') ?? (defaultLocaleReady.value ? 'Search history' : defaultSearchHistory)),
-    ),
+    searchText: computed(() => t('search.search', 'Search')),
+    cancelText: computed(() => t('search.cancel', 'Cancel')),
+    historyText: computed(() => t('search.history', 'Search history')),
   }
 }

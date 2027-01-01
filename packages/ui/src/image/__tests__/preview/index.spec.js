@@ -46,10 +46,10 @@ test('image preview onChange callback', async () => {
   await delay(200)
 
   await trigger(document.querySelector('[data-image-preview-arrow-right]'), 'click')
-  expect(onChange).toHaveBeenLastCalledWith(2, 1)
+  expect(onChange).toHaveBeenLastCalledWith(1, 0)
 
   await trigger(document.querySelector('[data-image-preview-arrow-left]'), 'click')
-  expect(onChange).toHaveBeenLastCalledWith(1, 2)
+  expect(onChange).toHaveBeenLastCalledWith(0, 1)
 
   imagePreview.close()
   await delay(16)
@@ -127,7 +127,7 @@ test('image preview onLongPress callback', async () => {
 test('image preview current', async () => {
   imagePreview({
     images: ['https://maplejs.org/cat.jpg', 'https://maplejs.org/cat2.jpg'],
-    modelValue: 2,
+    modelValue: 1,
   })
 
   await delay(200)

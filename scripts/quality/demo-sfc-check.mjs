@@ -40,6 +40,8 @@ const programmaticApis = new Set([
   'SafeArea',
   'LoadingBar',
   'Form',
+  'Map',
+  'MapSelect',
   'useFormItem',
   'useFormErrorDescription',
   'useUploader',

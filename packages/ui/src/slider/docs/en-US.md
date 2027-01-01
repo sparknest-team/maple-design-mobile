@@ -158,7 +158,7 @@ Steps align to a decimal grid anchored at min, retaining exact endpoints and ran
 | show-ticks | boolean | false | Display step ticks, capped at 1000. |
 | show-input | boolean | false | Show an accompanying InputNumber, or two in range mode. The slider’s aria-describedby also applies to the number inputs and is combined with form error descriptions. An explicit aria-description is forwarded to both the slider and number inputs. Browsers prioritize a resolvable aria-describedby, so the two descriptions are not necessarily combined. |
 | show-tooltip | boolean / 'always' | true | True shows on hover, focus or drag; false hides; always remains visible. |
-| format-tooltip | SliderTooltipFormatter | undefined | Format tooltips and aria-valuetext without changing the model. |
+| format-tooltip | `(value: number) => string \| number` | undefined | Format tooltips and aria-valuetext without changing the model. |
 | aria-label | string / [string, string] | undefined | Single-thumb name or names for the two range thumbs. |
 | active-color | string | undefined | Selected track color. |
 | track-color | string | undefined | Background track color. |
@@ -167,9 +167,9 @@ Steps align to a decimal grid anchored at min, retaining exact endpoints and ran
 | label-text-color | string | undefined | Tooltip text color. |
 | track-height | number / string | undefined | Track thickness, with numeric values in px; invalid lengths preserve theme defaults. |
 | thumb-size | number / string | undefined | Thumb diameter, with numeric values in px; invalid lengths preserve theme defaults. |
-| edit-mode | FieldEditMode<br>`'direct' \| 'popup'` | undefined | Field editing entry, inherited from the form when omitted, otherwise direct. |
+| edit-mode | FormFieldEditMode<br>`'direct' \| 'popup'` | undefined | Field editing entry, inherited from the form when omitted, otherwise direct. |
 | read-pretty | boolean | undefined | Common pure-reading state, independent of readonly and disabled. |
-| before-commit | BeforeFieldCommit | undefined | Deferred confirmation protocol ({ value, previousValue }, done, { signal }); complete with a boolean, Promise or done; synchronous undefined waits for done. |
+| before-commit | FormBeforeFieldCommit | undefined | Deferred confirmation protocol ({ value, previousValue }, done, { signal }); complete with a boolean, Promise or done; synchronous undefined waits for done. |
 | open | boolean | undefined | Controlled deferred editor state. |
 | default-open | boolean | false | Initial uncontrolled deferred editor state. |
 | popup-container | PopupContainer | undefined | Deferred editor mount target: selector, HTMLElement or false. |

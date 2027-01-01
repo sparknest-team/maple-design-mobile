@@ -1,4 +1,3 @@
-import { defaultLocaleReady, t } from '../../locale/state'
 import {
   defaultFieldCommonClear,
   defaultFieldCommonDecrease,
@@ -17,9 +16,10 @@ import {
   defaultFieldFieldPresentationSelectionRemove,
   defaultFieldPickerConfirmButtonText,
   defaultFieldPickerTitle,
-} from '../../locale/zh-CN'
+} from '../../locale/defaults/field'
+import { defaultLocaleReady, t } from '../../locale/state'
 
-const defaults: Record<string, string> = {
+export const fieldDefaults: Record<string, string> = {
   'fieldPresentation.input': defaultFieldFieldPresentationInput,
   'fieldPresentation.selectionCount': defaultFieldFieldPresentationSelectionCount,
   'fieldPresentation.selectionRemove': defaultFieldFieldPresentationSelectionRemove,
@@ -44,5 +44,5 @@ export function fieldGlobalText(key: string): ReturnType<typeof t> {
   const value = t(key)
   return defaultLocaleReady.value
     ? value
-    : (value ?? (Object.prototype.hasOwnProperty.call(defaults, key) ? defaults[key] : undefined))
+    : (value ?? (Object.prototype.hasOwnProperty.call(fieldDefaults, key) ? fieldDefaults[key] : undefined))
 }

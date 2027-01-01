@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 import { Message } from '@maple-design/ui-vue'
 
-const step = ref(2)
+const step = ref(1)
 const checks = ref([
   { id: 'c1', label: 'BMS 电池管理系统通讯报文自检正常', done: true },
   { id: 'c2', label: '高压防震箱体锁扣与运输铅封完好无损', done: true },
@@ -22,8 +22,8 @@ function toggleItem(item, val) {
 }
 function advance() {
   if (!allDone.value) {return Message.warning('请先勾选完成全部现场安全核验项')}
-  if (step.value < 3) {
-    step.value = 3
+  if (step.value < 2) {
+    step.value = 2
     logs.value.unshift({ time: '刚刚', text: '现场确认签收完毕，电池包已入站上架' })
     Message.success('已完成入站签收')
   }
@@ -35,8 +35,8 @@ function advance() {
     <mp-card>
       <mp-page-header title="电池跨仓调拨流转单详情" :show-back="false">
         <template #extra>
-          <mp-tag :color="step === 3 ? 'green' : 'brand'" size="sm">
-            {{ step === 3 ? '已入站签收' : '待现场核验' }}
+          <mp-tag :color="step === 2 ? 'green' : 'brand'" size="sm">
+            {{ step === 2 ? '已入站签收' : '待现场核验' }}
           </mp-tag>
         </template>
         单据编号 BAT-2026-0892 · 100kWh 长续航电池资产调拨
@@ -48,7 +48,7 @@ function advance() {
         <mp-steps
           orientation="vertical"
           :model-value="step"
-          :status="step === 3 ? 'finish' : 'process'"
+          :status="step === 2 ? 'finish' : 'process'"
         >
           <mp-step description="上海嘉定中心仓已完成出库扫码与装车">调拨单立项与出库复检</mp-step>
           <mp-step description="接收站工程师核对 BMS 状态、铅封与随车单据">到达场站现场安全核验</mp-step>
@@ -84,8 +84,8 @@ function advance() {
     </mp-card>
 
     <mp-safe-area :edges="['bottom']">
-      <mp-button status="primary" variant="default" block :disabled="step >= 3" @click="advance">
-        {{ step >= 3 ? '已完成场站入库签收' : '确认核验通过并入站签收' }}
+      <mp-button status="primary" variant="default" block :disabled="step >= 2" @click="advance">
+        {{ step >= 2 ? '已完成场站入库签收' : '确认核验通过并入站签收' }}
       </mp-button>
     </mp-safe-area>
   </mp-space>

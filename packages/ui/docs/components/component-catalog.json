@@ -9783,7 +9783,7 @@
           "label": "受控值与默认值",
           "status": "documented",
           "demos": [],
-          "documentation": "| `model-value`           | 当前步骤（受控，从 1 起计） | _number_                                        | `-`          |",
+          "documentation": "| `model-value`           | 当前步骤索引（受控，从 0 开始） | _number_                                        | `-`          |",
           "evidence": [
             {
               "library": "chakra-ui",
@@ -21129,6 +21129,107 @@
           ]
         }
       ]
+    },
+    {
+      "coreStrengths": [],
+      "featurePoints": [
+        {
+          "id": "disabled",
+          "label": "禁用与只读",
+          "status": "demo",
+          "demos": [
+            {
+              "title": "表单状态与纯阅读态",
+              "anchor": "表单状态与纯阅读态",
+              "source": "src/map/example/demos/form-states.vue",
+              "enTitle": "Form states and read-pretty mode",
+              "enAnchor": "form-states-and-read-pretty-mode"
+            }
+          ],
+          "documentation": "| `disabled` | 是否禁用交互 | `boolean` | `false` |",
+          "evidence": []
+        },
+        {
+          "id": "controlled",
+          "label": "受控值与默认值",
+          "status": "demo",
+          "demos": [
+            {
+              "title": "基础用法",
+              "anchor": "基础用法",
+              "source": "src/map/example/demos/basic.vue",
+              "enTitle": "Basic usage",
+              "enAnchor": "basic-usage"
+            },
+            {
+              "title": "字段别名与范围映射",
+              "anchor": "字段别名与范围映射",
+              "source": "src/map/example/demos/field-alias.vue",
+              "enTitle": "Field alias and scope mapping",
+              "enAnchor": "field-alias-and-scope-mapping"
+            }
+          ],
+          "documentation": "| `model-value` (`v-model`) | 受控位置对象（组件永不原地修改外部引用） | `MapValue \\| null` | `undefined` |",
+          "evidence": []
+        }
+      ],
+      "id": "map",
+      "name": "Map 地图",
+      "group": "selection",
+      "route": "/components/map/",
+      "feature": "基于 @sparknest/map-core 的多厂商地图选点、逆地理回填、字段映射与表单弹层选点。",
+      "members": [
+        "MapSelect"
+      ],
+      "topics": [
+        "受控值",
+        "异步加载"
+      ],
+      "demos": [
+        {
+          "title": "本地调试密钥配置",
+          "anchor": "本地调试密钥配置",
+          "source": "src/map/example/demos/sdk-config.vue",
+          "enTitle": "Local debug credential setup",
+          "enAnchor": "local-debug-credential-setup"
+        },
+        {
+          "title": "基础用法",
+          "anchor": "基础用法",
+          "source": "src/map/example/demos/basic.vue",
+          "enTitle": "Basic usage",
+          "enAnchor": "basic-usage"
+        },
+        {
+          "title": "底部抽屉选点与异步检索",
+          "anchor": "底部抽屉选点与异步检索",
+          "source": "src/map/example/demos/picker.vue",
+          "enTitle": "Bottom-sheet picker and async search",
+          "enAnchor": "bottom-sheet-picker-and-async-search"
+        },
+        {
+          "title": "原生 SDK 覆盖物",
+          "anchor": "原生-sdk-覆盖物",
+          "source": "src/map/example/demos/overlays.vue",
+          "enTitle": "Native SDK overlays",
+          "enAnchor": "native-sdk-overlays"
+        },
+        {
+          "title": "字段别名与范围映射",
+          "anchor": "字段别名与范围映射",
+          "source": "src/map/example/demos/field-alias.vue",
+          "enTitle": "Field alias and scope mapping",
+          "enAnchor": "field-alias-and-scope-mapping"
+        },
+        {
+          "title": "表单状态与纯阅读态",
+          "anchor": "表单状态与纯阅读态",
+          "source": "src/map/example/demos/form-states.vue",
+          "enTitle": "Form states and read-pretty mode",
+          "enAnchor": "form-states-and-read-pretty-mode"
+        }
+      ],
+      "references": []
     },
     {
       "coreStrengths": [
@@ -36472,7 +36573,7 @@
               "enAnchor": "controlled"
             }
           ],
-          "documentation": "| `model-value` | 受控页序号，从 1 开始 | `number` | `undefined` |",
+          "documentation": "| `model-value` | 受控页索引，从 0 开始 | `number` | `undefined` |",
           "evidence": [
             {
               "library": "chakra-ui",
@@ -36991,7 +37092,7 @@
               "enAnchor": "preview-entry"
             }
           ],
-          "documentation": "| model-value | number | `-` | 受控图片序号，从 1 开始 支持 `v-model`。 |",
+          "documentation": "| model-value | number | `-` | 受控图片索引，从 0 开始 支持 `v-model`。 |",
           "evidence": []
         },
         {

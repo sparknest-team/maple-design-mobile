@@ -2,7 +2,8 @@
 import { computed, defineComponent, h, inject } from 'vue'
 import { call, hasOwn } from '@maple-design/shared-vue'
 import { provideDirection, readingDirectionKey } from '@maple-design/use-vue'
-import { t as globalTranslate, type Message } from '../locale'
+import { t as globalTranslate } from '../locale/state'
+import type { Message } from '../locale/types'
 import { createNamespace } from '../utils/components'
 import { props } from './props'
 import { injectLocaleProvider, provideLocaleProvider } from './provide'
@@ -33,11 +34,16 @@ export default defineComponent({
       t,
     })
 
-    function t(id: string) {
-      if (hasOwn(messages.value, props.locale) && hasOwn(messages.value[props.locale], id)) {
-        const value = messages.value[props.locale][id]
-        if (value != null) {
-          return value
+    function t(id: string): any {
+      if (hasOwn(messages.value, props.locale)) {
+        if (hasOwn(messages.value[props.locale], id)) {
+          const value = messages.value[props.locale][id]
+          if (value != null) {
+            return value
+          }
+        }
+        if (id === 'lang') {
+          return props.locale
         }
       }
       return parentLocale.t?.(id) ?? globalTranslate(id)

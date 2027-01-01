@@ -4,7 +4,7 @@ import type {
   CascaderEmits,
   CascaderExpose,
   CascaderOptionInfo,
-  CascaderReadScope,
+  CascaderReadSlotProps,
   CascaderSlots,
   OptionProps,
   SelectOptionTagProps,
@@ -37,7 +37,7 @@ export const option: OptionProps = { value: 'a', label: 'Alpha' }
 export const privateOption: OptionProps = { internal: true }
 // @ts-expect-error The unused extra prop has been removed.
 export const extra: OptionProps = { extra: {} }
-export const reading: CascaderReadScope = { value: null, text: 'Empty' }
+export const reading: CascaderReadSlotProps = { value: null, text: 'Empty' }
 export const cleared: CascaderEmits['change'] = [null]
 export const slots: CascaderSlots = {
   read: ({ text }) => text,

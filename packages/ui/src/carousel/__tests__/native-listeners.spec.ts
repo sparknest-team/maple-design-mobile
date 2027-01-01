@@ -27,7 +27,7 @@ test('Carousel retains native listeners alongside keyboard, hover and focus beha
     await owner.trigger('keydown', { key: 'ArrowRight' })
     expect(keydown).toHaveBeenCalledTimes(2)
     expect(once).toHaveBeenCalledTimes(1)
-    expect(owner.emitted('update:modelValue')).toEqual([[2], [3]])
+    expect(owner.emitted('update:modelValue')).toEqual([[1], [2]])
     await owner.trigger('mouseenter')
     await owner.trigger('mouseleave')
     await owner.trigger('focusin')
@@ -55,7 +55,7 @@ test('a drag keeps its pointer when another device starts or loses capture', asy
     await pointer('lostpointercapture', 2, 140)
     await pointer('pointermove', 1, 30)
     await pointer('pointerup', 1, 30)
-    expect(wrapper.emitted('update:modelValue')).toEqual([[2]])
+    expect(wrapper.emitted('update:modelValue')).toEqual([[1]])
   } finally {
     wrapper.unmount()
   }

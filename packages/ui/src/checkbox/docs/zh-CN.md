@@ -360,7 +360,7 @@ import {
 
 公开导出类型：`CheckboxOption`、`ChoiceFieldNames`、`CheckboxSlots`、`CheckboxGroupSlots`；根入口和子入口保持一致。
 
-公开方法类型：`CheckboxGroupMethods`；`CheckboxGroupInstance` 包含上述方法。
+公开方法类型：`CheckboxExpose`、`CheckboxGroupExpose`；`CheckboxGroupInstance` 包含上述方法。
 
 ## CSS Variables
 

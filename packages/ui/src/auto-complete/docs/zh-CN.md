@@ -154,7 +154,7 @@ import type { AutoCompleteTriggerOptions } from '@maple-design/ui-vue'
 | `options`            | 候选；支持分组，value 唯一，选择后转为字符串        | `(AutoCompleteOption \| SelectOptionGroup)[]` / `(query, { signal }) => Array / Promise` | `undefined`                  |
 | `field-names`        | 映射 value、label、disabled 等字段                  | `AutoCompleteFieldNames`                                                                 | `—`                          |
 | `should-open`        | 允许展开的条件，不负责过滤候选                      | `(value: string) => boolean`                                                             | `value.length > 0`           |
-| `filter-option`      | 按标签过滤；false 用于远程筛选                      | `AutoCompleteFilterOption`                                                               | 自动：数组开启，加载函数关闭 |
+| `filter-option`      | 按标签过滤；false 用于远程筛选                      | `boolean \| ((inputValue: string, option: AutoCompleteOptionData) => boolean)`           | 自动：数组开启，加载函数关闭 |
 | `case-sensitive`     | 内置过滤是否区分大小写                              | `boolean`                                                                                | `false`                      |
 | `popup-container`    | 弹层挂载容器，与 Trigger 一致                       | `PopupContainer`                                                                         | `—`                          |
 | `trigger-props`      | 弹层配置；不能覆盖内部 open / disabled / 容器优先级 | `TriggerProps`                                                                           | `—`                          |

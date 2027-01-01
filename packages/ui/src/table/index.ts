@@ -40,7 +40,7 @@ export type TableColumnInstance = InstanceType<typeof _Column>
 
 export type {
   TablePaginationConfig,
-  TablePaginationScope,
+  TablePaginationSlotProps,
   TableData,
   TableSortable,
   TableFilterData,

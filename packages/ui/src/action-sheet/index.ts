@@ -5,9 +5,9 @@ import { mountInstance, withInstall } from '../utils/components'
 import VarActionSheetSource from './ActionSheet.vue'
 import { props as actionSheetProps } from './props'
 
-export type ActionSheetActions = ActionItem | 'close'
+export type ActionSheetActions = ActionSheetItem | 'close'
 
-export interface ActionItem {
+export interface ActionSheetItem {
   name: string
   color?: string
   icon?: string
@@ -18,7 +18,7 @@ export interface ActionItem {
 }
 
 export interface ActionSheetOptions extends Pick<PopupProps, 'beforeClose' | 'swipeToClose' | 'swipeThreshold'> {
-  actions?: ActionItem[]
+  actions?: ActionSheetItem[]
   open?: boolean
   title?: string
   overlay?: boolean
@@ -34,7 +34,7 @@ export interface ActionSheetOptions extends Pick<PopupProps, 'beforeClose' | 'sw
   onClose?: () => void
   onClosed?: () => void
   onClickOverlay?: (event: MouseEvent) => void
-  onSelect?: (action: ActionItem) => void
+  onSelect?: (action: ActionSheetItem) => void
   onKeyEscape?: (event: KeyboardEvent) => void
   onCloseError?: (error: unknown, reason: PopupCloseReason) => void
   // internal
@@ -66,7 +66,7 @@ function ActionSheet(options?: ActionSheetOptions): Promise<ActionSheetActions |
       VarActionSheet,
       reactiveActionSheetOptions,
       {
-        onSelect: (action: ActionItem) => {
+        onSelect: (action: ActionSheetItem) => {
           if (disposed) {
             return
           }

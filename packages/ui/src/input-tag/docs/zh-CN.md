@@ -154,10 +154,10 @@
 | variant                   | 输入框的变体                       | `'filled' \| 'outline' \| 'standard'`             | `'outline'` |
 | max-tag-count             | 有限非负整数；0 不限，非法值诊断后按不限展示 | `number`                                          |    `0`     |
 | retain-input-value        | 是否保留输入框的内容               | `boolean \| { create?: boolean; blur?: boolean }` |  `false`   |
-| format-label                | 格式化标签内容                     | `(data: TagData) => string`                       |    `-`     |
-| fallback-option | 同步解析原始值的展示数据；不返回结果时显示原始值 | `(value: string \| number) => TagData \| null \| undefined` | `-` |
+| format-label                | 格式化标签内容                     | `(data: InputTagData) => string`                  |    `-`     |
+| fallback-option | 同步解析原始值的展示数据；不返回结果时显示原始值 | `(value: string \| number) => InputTagData \| null \| undefined` | `-` |
 | unique-value              | 是否仅创建唯一的值                 | `boolean`                                         |  `false`   |
-| field-names               | 自定义 `TagData` 中的字段          | `InputTagFieldNames`                              |    `-`     |
+| field-names               | 自定义 `InputTagData` 中的字段     | `InputTagFieldNames`                              |    `-`     |
 | tag-nowrap                | 标签内容不换行                     | `boolean`                                         |  `false`   |
 | loading | 业务控制的加载状态，不禁止输入 | `boolean` | `false` |
 | loading-mode | 共享字段反馈形态，不是 Loading 动画类型 | `'default' \| 'line'` | `'default'` |
@@ -203,7 +203,7 @@
 
 | 插槽名 |         描述         | 参数            |
 | ------ | :------------------: | --------------- |
-| label  | 已选标签的显示内容 | data: `TagData` |
+| label  | 已选标签的显示内容 | data: `InputTagData` |
 | prefix |       前缀元素       | -               |
 | suffix |       后缀元素       | -               |
 | clear-icon | 自定义清空入口 | clear: `(event?: Event) => void` |
@@ -215,7 +215,7 @@
 import { InputTag, type InputTagProps, type InputTagInstance } from '@maple-design/ui-vue'
 ```
 
-### TagData
+### InputTagData
 
 | 参数名   | 描述       | 类型               | 默认值  |
 | -------- | ---------- | ------------------ | :-----: |
@@ -227,7 +227,7 @@ import { InputTag, type InputTagProps, type InputTagInstance } from '@maple-desi
 组件导出以下类型定义
 
 ```ts
-import type { InputTagProps, InputTagValue, InputTagEmits, InputTagSlots, InputTagExpose, InputTagInstance, InputTagFieldNames, TagData } from "@maple-design/ui-vue";
+import type { InputTagProps, InputTagValue, InputTagEmits, InputTagSlots, InputTagExpose, InputTagInstance, InputTagFieldNames, InputTagData } from "@maple-design/ui-vue";
 ```
 
 ## InputTag 外壳与内容职责

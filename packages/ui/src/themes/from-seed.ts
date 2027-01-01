@@ -55,6 +55,54 @@ const clamp = (v: number, min: number, max: number): number => (v < min ? min : 
 const srgbToLinear = (c: number): number => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
 const linearToSrgb = (c: number): number => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055)
 
+function parseHueAngle(raw: string, unit = 'deg'): number {
+  const value = Number.parseFloat(raw)
+  let deg = value
+  const u = unit.toLowerCase()
+  if (u === 'turn') {
+    deg = value * 360
+  } else if (u === 'rad') {
+    deg = (value * 180) / Math.PI
+  } else if (u === 'grad') {
+    deg = value * 0.9
+  }
+  return ((deg % 360) + 360) % 360
+}
+
+function hslToSrgb(hDeg: number, s: number, l: number): { r: number; g: number; b: number } {
+  const h = ((hDeg % 360) + 360) % 360
+  const c = (1 - Math.abs(2 * l - 1)) * s
+  const x = c * (1 - Math.abs(((h / 60) % 2) - 1))
+  const m = l - c / 2
+  let r1 = 0
+  let g1 = 0
+  let b1 = 0
+  if (h < 60) {
+    r1 = c
+    g1 = x
+  } else if (h < 120) {
+    r1 = x
+    g1 = c
+  } else if (h < 180) {
+    g1 = c
+    b1 = x
+  } else if (h < 240) {
+    g1 = x
+    b1 = c
+  } else if (h < 300) {
+    r1 = x
+    b1 = c
+  } else {
+    r1 = c
+    b1 = x
+  }
+  return {
+    r: clamp(r1 + m, 0, 1),
+    g: clamp(g1 + m, 0, 1),
+    b: clamp(b1 + m, 0, 1),
+  }
+}
+
 function rawOklchToLinearSrgb({ l, c, h }: Oklch) {
   const rad = (h * Math.PI) / 180
   const a = c * Math.cos(rad)
@@ -111,6 +159,13 @@ export function oklchToSrgb({ l, c, h }: Oklch): { r: number; g: number; b: numb
 
 export function parseCssColor(input: string): Rgba {
   const str = input.trim()
+  const parseAlpha = (raw?: string) =>
+    raw === undefined
+      ? 1
+      : raw.endsWith('%')
+        ? clamp(Number.parseFloat(raw) / 100, 0, 1)
+        : clamp(Number.parseFloat(raw), 0, 1)
+
   const hexMatch = /^#([0-9a-f]{3,8})$/i.exec(str)
   if (hexMatch) {
     const h = hexMatch[1]
@@ -137,12 +192,6 @@ export function parseCssColor(input: string): Rgba {
   if (rgbMatch) {
     const parseChannel = (raw: string) =>
       raw.endsWith('%') ? clamp(Number.parseFloat(raw) / 100, 0, 1) : clamp(Number.parseFloat(raw) / 255, 0, 1)
-    const parseAlpha = (raw?: string) =>
-      raw === undefined
-        ? 1
-        : raw.endsWith('%')
-          ? clamp(Number.parseFloat(raw) / 100, 0, 1)
-          : clamp(Number.parseFloat(raw), 0, 1)
     return {
       r: parseChannel(rgbMatch[1]),
       g: parseChannel(rgbMatch[2]),
@@ -151,19 +200,29 @@ export function parseCssColor(input: string): Rgba {
     }
   }
 
-  const oklchMatch = /^oklch\(\s*([0-9.]+%?)\s+([0-9.]+)\s+([0-9.]+)(?:deg)?(?:\s*\/\s*([0-9.]+%?))?\s*\)$/i.exec(str)
+  const hslMatch =
+    /^hsla?\(\s*([+-]?[0-9.]+)(deg|rad|grad|turn)?\s*[\s,]\s*([0-9.]+)%\s*[\s,]\s*([0-9.]+)%(?:\s*[,/]\s*([0-9.]+%?))?\s*\)$/i.exec(
+      str,
+    )
+  if (hslMatch) {
+    const h = parseHueAngle(hslMatch[1], hslMatch[2])
+    const s = clamp(Number.parseFloat(hslMatch[3]) / 100, 0, 1)
+    const l = clamp(Number.parseFloat(hslMatch[4]) / 100, 0, 1)
+    return { ...hslToSrgb(h, s, l), a: parseAlpha(hslMatch[5]) }
+  }
+
+  const oklchMatch =
+    /^oklch\(\s*([0-9.]+%?)\s+([0-9.]+)\s+([+-]?[0-9.]+)(deg|rad|grad|turn)?(?:\s*\/\s*([0-9.]+%?))?\s*\)$/i.exec(str)
   if (oklchMatch) {
     const lRaw = oklchMatch[1]
     const l = lRaw.endsWith('%') ? Number.parseFloat(lRaw) / 100 : Number.parseFloat(lRaw)
     const c = Number.parseFloat(oklchMatch[2])
-    const h = Number.parseFloat(oklchMatch[3])
-    const aRaw = oklchMatch[4]
-    const a = aRaw === undefined ? 1 : aRaw.endsWith('%') ? Number.parseFloat(aRaw) / 100 : Number.parseFloat(aRaw)
-    return { ...oklchToSrgb({ l, c, h }), a: clamp(a, 0, 1) }
+    const h = parseHueAngle(oklchMatch[3], oklchMatch[4])
+    return { ...oklchToSrgb({ l, c, h }), a: parseAlpha(oklchMatch[5]) }
   }
 
   throw new Error(
-    `Unsupported CSS color format: "${input}". Bare RGB channel tuples are forbidden; pass #hex, rgb(), or oklch().`,
+    `Unsupported CSS color format: "${input}". Bare RGB channel tuples are forbidden; pass #hex, rgb(), hsl(), or oklch().`,
   )
 }
 
@@ -174,6 +233,10 @@ export function formatHex({ r, g, b, a = 1 }: { r: number; g: number; b: number;
       .padStart(2, '0')
   const base = `#${toByte(r)}${toByte(g)}${toByte(b)}`
   return a < 0.999 ? `${base}${toByte(a)}` : base
+}
+
+function formatOpaqueHex({ r, g, b }: { r: number; g: number; b: number }): string {
+  return formatHex({ r, g, b, a: 1 })
 }
 
 export function formatRgba({ r, g, b }: { r: number; g: number; b: number }, alpha: number): string {
@@ -206,7 +269,7 @@ export function srgbToOklch({ r, g, b }: { r: number; g: number; b: number }): O
 }
 
 function oklchToHex(lch: Oklch): string {
-  return formatHex(oklchToSrgb(lch))
+  return formatOpaqueHex(oklchToSrgb(lch))
 }
 
 function relativeLuminance(color: string | { r: number; g: number; b: number }): number {
@@ -232,42 +295,46 @@ export function generateOklchScale(
   { mode = 'light', surfaceColor }: { mode?: 'light' | 'dark'; surfaceColor?: string } = {},
 ): string[] {
   const seedRgb = parseCssColor(seedColor)
-  const seedHex = formatHex(seedRgb)
+  const seedHex = formatOpaqueHex(seedRgb)
   const seedLch = srgbToOklch(seedRgb)
 
   if (mode === 'light') {
+    const hiL = clamp(Math.max(0.972, seedLch.l + (0.994 - seedLch.l) * 0.88), seedLch.l, 1)
     const lightTargets: Array<{ l: number; cScale: number } | null> = [
-      { l: Math.max(0.965, seedLch.l + (0.985 - seedLch.l) * 0.88), cScale: 0.16 },
-      { l: Math.max(0.925, seedLch.l + (0.96 - seedLch.l) * 0.72), cScale: 0.32 },
-      { l: Math.max(0.865, seedLch.l + (0.92 - seedLch.l) * 0.54), cScale: 0.52 },
-      { l: Math.max(0.8, seedLch.l + (0.88 - seedLch.l) * 0.36), cScale: 0.72 },
-      { l: clamp(seedLch.l + (0.84 - seedLch.l) * 0.18, seedLch.l, 0.92), cScale: 0.88 },
+      { l: seedLch.l + (hiL - seedLch.l) * 0.94, cScale: 0.16 },
+      { l: seedLch.l + (hiL - seedLch.l) * 0.8, cScale: 0.32 },
+      { l: seedLch.l + (hiL - seedLch.l) * 0.63, cScale: 0.52 },
+      { l: seedLch.l + (hiL - seedLch.l) * 0.43, cScale: 0.72 },
+      { l: seedLch.l + (hiL - seedLch.l) * 0.22, cScale: 0.88 },
       null,
-      { l: clamp(seedLch.l * 0.88, 0.22, 0.85), cScale: 0.96 },
-      { l: clamp(seedLch.l * 0.75, 0.18, 0.74), cScale: 0.9 },
-      { l: clamp(seedLch.l * 0.61, 0.14, 0.6), cScale: 0.8 },
-      { l: clamp(seedLch.l * 0.47, 0.1, 0.46), cScale: 0.68 },
+      { l: clamp(seedLch.l * 0.88, 0, seedLch.l), cScale: 0.96 },
+      { l: clamp(seedLch.l * 0.75, 0, seedLch.l), cScale: 0.9 },
+      { l: clamp(seedLch.l * 0.61, 0, seedLch.l), cScale: 0.8 },
+      { l: clamp(seedLch.l * 0.47, 0, seedLch.l), cScale: 0.68 },
     ]
     return lightTargets.map((step) =>
       step === null ? seedHex : oklchToHex({ l: step.l, c: seedLch.c * step.cScale, h: seedLch.h }),
     )
   }
 
-  const baseL = surfaceColor ? srgbToOklch(parseCssColor(surfaceColor)).l : 0.19
-  const anchorL = clamp(Math.max(seedLch.l, 0.64), 0.58, 0.92)
-  const darkTargets = [
-    { l: clamp(baseL + (anchorL - baseL) * 0.14, 0.18, 0.34), cScale: 0.34 },
-    { l: clamp(baseL + (anchorL - baseL) * 0.26, 0.22, 0.42), cScale: 0.48 },
-    { l: clamp(baseL + (anchorL - baseL) * 0.4, 0.28, 0.52), cScale: 0.64 },
-    { l: clamp(baseL + (anchorL - baseL) * 0.56, 0.36, 0.64), cScale: 0.8 },
-    { l: clamp(baseL + (anchorL - baseL) * 0.76, 0.46, 0.78), cScale: 0.92 },
-    { l: anchorL, cScale: 1 },
-    { l: clamp(anchorL + (0.97 - anchorL) * 0.24, anchorL, 0.95), cScale: 0.84 },
-    { l: clamp(anchorL + (0.97 - anchorL) * 0.48, anchorL, 0.96), cScale: 0.64 },
-    { l: clamp(anchorL + (0.98 - anchorL) * 0.72, anchorL, 0.98), cScale: 0.4 },
-    { l: clamp(anchorL + (0.99 - anchorL) * 0.9, anchorL, 0.99), cScale: 0.2 },
+  const baseL = clamp(surfaceColor ? srgbToOklch(parseCssColor(surfaceColor)).l : 0.19, 0.08, 0.45)
+  const anchorL = clamp(Math.max(seedLch.l, 0.64), 0.64, 1)
+  const preserveDarkSeed = seedLch.l >= 0.64
+  const darkTargets: Array<{ l: number; cScale: number } | null> = [
+    { l: clamp(baseL + (anchorL - baseL) * 0.14, baseL, anchorL), cScale: 0.34 },
+    { l: clamp(baseL + (anchorL - baseL) * 0.26, baseL, anchorL), cScale: 0.48 },
+    { l: clamp(baseL + (anchorL - baseL) * 0.4, baseL, anchorL), cScale: 0.64 },
+    { l: clamp(baseL + (anchorL - baseL) * 0.56, baseL, anchorL), cScale: 0.8 },
+    { l: clamp(baseL + (anchorL - baseL) * 0.76, baseL, anchorL), cScale: 0.92 },
+    preserveDarkSeed ? null : { l: anchorL, cScale: 1 },
+    { l: clamp(anchorL + (Math.max(anchorL, 0.97) - anchorL) * 0.24, anchorL, 1), cScale: 0.84 },
+    { l: clamp(anchorL + (Math.max(anchorL, 0.975) - anchorL) * 0.48, anchorL, 1), cScale: 0.64 },
+    { l: clamp(anchorL + (Math.max(anchorL, 0.985) - anchorL) * 0.72, anchorL, 1), cScale: 0.4 },
+    { l: clamp(anchorL + (Math.max(anchorL, 0.992) - anchorL) * 0.9, anchorL, 1), cScale: 0.2 },
   ]
-  return darkTargets.map((step) => oklchToHex({ l: step.l, c: seedLch.c * step.cScale, h: seedLch.h }))
+  return darkTargets.map((step) =>
+    step === null ? seedHex : oklchToHex({ l: step.l, c: seedLch.c * step.cScale, h: seedLch.h }),
+  )
 }
 
 function generateNeutralScale({
@@ -375,7 +442,7 @@ function ensureReadableForeground(colorHex: string, surfaceHex: string, mode: 'l
   if (mode === 'dark' && surfL < 0.35 && lch.l < 0.56) {
     return oklchToHex({ l: 0.74, c: Math.min(lch.c, 0.2), h: lch.h })
   }
-  return formatHex(parseCssColor(colorHex))
+  return formatOpaqueHex(parseCssColor(colorHex))
 }
 
 export function fromSeed(seed: ThemeSeed = {}, options: FromSeedOptions = {}): StyleVars {
@@ -386,10 +453,29 @@ export function fromSeed(seed: ThemeSeed = {}, options: FromSeedOptions = {}): S
     seed.mode ?? (seed.surface && relativeLuminance(seed.surface) < 0.22 ? 'dark' : 'light')
   const isDark = inferredMode === 'dark'
 
-  const pageSurface = formatHex(parseCssColor(seed.surface ?? (isDark ? '#17171a' : '#ffffff')))
-  const primaryInk = formatHex(parseCssColor(seed.content ?? (isDark ? '#f2f3f5' : '#1d2129')))
-  const inkRgb = parseCssColor(primaryInk)
+  const pageSurface = formatOpaqueHex(parseCssColor(seed.surface ?? (isDark ? '#17171a' : '#ffffff')))
   const surfLch = srgbToOklch(parseCssColor(pageSurface))
+
+  let primaryInk: string
+  let rawDarkSeedInk: string | undefined
+  if (seed.content) {
+    const rawInkRgb = parseCssColor(seed.content)
+    const rawInkHex = formatOpaqueHex(rawInkRgb)
+    const rawInkLch = srgbToOklch(rawInkRgb)
+    if (rawInkLch.l < 0.5) {
+      rawDarkSeedInk = rawInkHex
+    }
+    if (isDark && surfLch.l < 0.45 && rawInkLch.l < 0.55) {
+      primaryInk = oklchToHex({ l: 0.94, c: Math.min(rawInkLch.c * 0.35, 0.035), h: rawInkLch.h })
+    } else if (!isDark && surfLch.l > 0.55 && rawInkLch.l > 0.6) {
+      primaryInk = oklchToHex({ l: 0.22, c: Math.min(rawInkLch.c * 0.5, 0.04), h: rawInkLch.h })
+    } else {
+      primaryInk = rawInkHex
+    }
+  } else {
+    primaryInk = isDark ? '#f2f3f5' : '#1d2129'
+  }
+  const inkRgb = parseCssColor(primaryInk)
 
   const defaultSurface = isDark
     ? oklchToHex({ l: Math.min(surfLch.l + 0.045, 0.32), c: surfLch.c, h: surfLch.h })
@@ -397,19 +483,22 @@ export function fromSeed(seed: ThemeSeed = {}, options: FromSeedOptions = {}): S
   const raisedSurface = isDark
     ? oklchToHex({ l: Math.min(surfLch.l + 0.075, 0.36), c: surfLch.c, h: surfLch.h })
     : pageSurface
+  const elevatedSurface = isDark
+    ? oklchToHex({ l: Math.min(surfLch.l + 0.095, 0.39), c: surfLch.c, h: surfLch.h })
+    : pageSurface
   const overlaySurface = isDark
     ? oklchToHex({ l: Math.min(surfLch.l + 0.115, 0.42), c: surfLch.c, h: surfLch.h })
     : pageSurface
 
-  const darkContrastInk = isDark ? pageSurface : primaryInk
+  const darkContrastInk = isDark ? (rawDarkSeedInk ?? pageSurface) : primaryInk
   const lightContrastInk = '#ffffff'
 
-  const primaryHex = formatHex(parseCssColor(seed.primary ?? '#00bebe'))
-  const accentHex = formatHex(parseCssColor(seed.accent ?? primaryHex))
-  const infoHex = formatHex(parseCssColor(seed.info ?? '#3491fa'))
-  const successHex = formatHex(parseCssColor(seed.success ?? '#00b42a'))
-  const warningHex = formatHex(parseCssColor(seed.warning ?? '#ff7d00'))
-  const dangerHex = formatHex(parseCssColor(seed.danger ?? '#f53f3f'))
+  const primaryHex = formatOpaqueHex(parseCssColor(seed.primary ?? '#00bebe'))
+  const accentHex = formatOpaqueHex(parseCssColor(seed.accent ?? primaryHex))
+  const infoHex = formatOpaqueHex(parseCssColor(seed.info ?? '#3491fa'))
+  const successHex = formatOpaqueHex(parseCssColor(seed.success ?? '#00b42a'))
+  const warningHex = formatOpaqueHex(parseCssColor(seed.warning ?? '#ff7d00'))
+  const dangerHex = formatOpaqueHex(parseCssColor(seed.danger ?? '#f53f3f'))
 
   const vars: Record<string, string> = {}
   const set = (name: string, value: string) => {
@@ -441,49 +530,38 @@ export function fromSeed(seed: ThemeSeed = {}, options: FromSeedOptions = {}): S
   })
   grayScale.forEach((stepHex, idx) => {
     set(`gray-${idx + 1}`, stepHex)
-    set(`color-neutral-${idx + 1}`, stepHex)
   })
 
   set('sys-color-surface-page', pageSurface)
-  set('sys-color-surface-page', pageSurface)
   set('sys-color-surface-default', defaultSurface)
   set('sys-color-surface-raised', raisedSurface)
-  set('sys-color-surface-elevated', overlaySurface)
-  set('sys-color-surface-overlay', overlaySurface)
-  set('sys-color-surface-page', pageSurface)
-  set('sys-color-surface-default', defaultSurface)
-  set('sys-color-surface-raised', raisedSurface)
+  set('sys-color-surface-elevated', elevatedSurface)
   set('sys-color-surface-overlay', overlaySurface)
 
   const fillAlphas = isDark ? [0.05, 0.09, 0.13, 0.18] : [0.04, 0.08, 0.12, 0.16]
-  fillAlphas.forEach((alpha, idx) => {
-    set(`color-fill-${idx + 1}`, formatRgba(inkRgb, alpha))
-  })
-  set('sys-color-surface-muted', `var(--${prefix}-color-fill-1)`)
+  set('sys-color-surface-muted', formatRgba(inkRgb, fillAlphas[0]))
+  set('sys-color-surface-disabled', isDark ? formatRgba(inkRgb, fillAlphas[1]) : grayScale[2])
+  set('sys-color-fill-subtle', formatRgba(inkRgb, fillAlphas[1]))
+  set('sys-color-fill-default', formatRgba(inkRgb, fillAlphas[2]))
+  set('sys-color-fill-strong', formatRgba(inkRgb, fillAlphas[3]))
 
   const textAlphas = isDark ? [0.92, 0.72, 0.52, 0.32] : [1, 0.7, 0.46, 0.28]
-  set('sys-color-content-primary', isDark ? formatRgba({ r: 1, g: 1, b: 1 }, textAlphas[0]) : primaryInk)
-  set('sys-color-content-secondary', formatRgba(isDark ? { r: 1, g: 1, b: 1 } : inkRgb, textAlphas[1]))
-  set('sys-color-content-tertiary', formatRgba(isDark ? { r: 1, g: 1, b: 1 } : inkRgb, textAlphas[2]))
-  set('sys-color-content-decorative', formatRgba(isDark ? { r: 1, g: 1, b: 1 } : inkRgb, textAlphas[3]))
-  set('sys-color-content-disabled', formatRgba(isDark ? { r: 1, g: 1, b: 1 } : inkRgb, isDark ? 0.3 : 0.28))
-  set('sys-color-content-primary', `var(--${prefix}-color-text-1)`)
-
-  set('sys-color-content-primary', `var(--${prefix}-color-text-1)`)
-  set('sys-color-content-secondary', `var(--${prefix}-color-text-2)`)
-  set('sys-color-content-tertiary', `var(--${prefix}-color-text-3)`)
-  set('sys-color-content-decorative', `var(--${prefix}-color-text-4)`)
-  set('sys-color-content-disabled', `var(--${prefix}-color-text-disabled)`)
+  set(
+    'sys-color-content-primary',
+    isDark && !seed.content ? formatRgba({ r: 1, g: 1, b: 1 }, textAlphas[0]) : primaryInk,
+  )
+  set('sys-color-content-secondary', formatRgba(inkRgb, textAlphas[1]))
+  set('sys-color-content-tertiary', formatRgba(inkRgb, textAlphas[2]))
+  set('sys-color-content-decorative', formatRgba(inkRgb, textAlphas[3]))
+  set('sys-color-content-disabled', formatRgba(inkRgb, isDark ? 0.3 : 0.28))
   set('sys-color-content-on-dark', lightContrastInk)
   set('sys-color-content-on-bright', darkContrastInk)
 
-  const borderAlphas = isDark ? [0.09, 0.14, 0.24, 0.38] : [0.08, 0.15, 0.28, 0.48]
-  borderAlphas.forEach((alpha, idx) => {
-    set(`color-border-${idx + 1}`, formatRgba(isDark ? { r: 1, g: 1, b: 1 } : inkRgb, alpha))
-  })
-  set('sys-color-border-subtle', `var(--${prefix}-color-border-1)`)
-  set('sys-color-border-default', `var(--${prefix}-color-border-2)`)
-  set('sys-color-border-strong', `var(--${prefix}-color-border-4)`)
+  const borderAlphas = isDark ? [0.09, 0.14, 0.22, 0.34] : [0.08, 0.15, 0.24, 0.42]
+  set('sys-color-border-subtle', formatRgba(inkRgb, borderAlphas[0]))
+  set('sys-color-border-default', formatRgba(inkRgb, borderAlphas[1]))
+  set('sys-color-border-emphasis', formatRgba(inkRgb, borderAlphas[2]))
+  set('sys-color-border-strong', formatRgba(inkRgb, borderAlphas[3]))
 
   const activePrimary = vars[`--${prefix}-primary-6`]
   const activeAccent =
@@ -496,13 +574,10 @@ export function fromSeed(seed: ThemeSeed = {}, options: FromSeedOptions = {}): S
   const activeDanger = vars[`--${prefix}-danger-6`]
 
   set('sys-color-action-primary', activePrimary)
-  set('sys-color-status-info', activeInfo)
-  set('sys-color-status-success', activeSuccess)
-  set('sys-color-status-warning', activeWarning)
-  set('sys-color-status-danger', activeDanger)
-
-  set('sys-color-action-primary', activePrimary)
   set('sys-color-accent', activeAccent)
+  set('sys-color-status-default', isDark ? grayScale[8] : '#000000')
+  set('sys-color-status-secondary', isDark ? grayScale[3] : grayScale[6])
+  set('sys-color-status-tertiary', isDark ? grayScale[1] : grayScale[5])
   set('sys-color-status-info', activeInfo)
   set('sys-color-status-success', activeSuccess)
   set('sys-color-status-warning', activeWarning)
@@ -515,6 +590,9 @@ export function fromSeed(seed: ThemeSeed = {}, options: FromSeedOptions = {}): S
   set('sys-color-content-warning', ensureReadableForeground(activeWarning, defaultSurface, inferredMode))
   set('sys-color-content-danger', ensureReadableForeground(activeDanger, defaultSurface, inferredMode))
 
+  set('sys-color-content-on-default', isDark ? darkContrastInk : lightContrastInk)
+  set('sys-color-content-on-secondary', lightContrastInk)
+  set('sys-color-content-on-tertiary', isDark ? `var(--${prefix}-sys-color-content-primary)` : lightContrastInk)
   set(
     'sys-color-content-on-action',
     pickReadableOnSolid(activePrimary, { lightInk: lightContrastInk, darkInk: darkContrastInk }),
@@ -543,10 +621,9 @@ export function fromSeed(seed: ThemeSeed = {}, options: FromSeedOptions = {}): S
   const accentRgb = parseCssColor(activeAccent)
   set(
     'sys-color-state-hover',
-    accentHex !== primaryHex ? formatRgba(accentRgb, isDark ? 0.14 : 0.12) : `var(--${prefix}-color-fill-2)`,
+    accentHex !== primaryHex ? formatRgba(accentRgb, isDark ? 0.14 : 0.12) : `var(--${prefix}-sys-color-fill-subtle)`,
   )
   set('sys-color-state-selected', formatRgba(accentRgb, isDark ? 0.22 : 0.14))
-  set('color-primary-light-1', `var(--${prefix}-sys-color-state-selected)`)
 
   const recipe = seed.recipe ?? {}
   set('sys-recipe-tonal-mix', recipe.tonalMix ?? (isDark ? '18%' : '12%'))
@@ -579,6 +656,9 @@ export function fromSeed(seed: ThemeSeed = {}, options: FromSeedOptions = {}): S
     if (rad.pill) {
       set('sys-radius-pill', rad.pill)
     }
+    if (seed.radius === 'pill') {
+      set('sys-control-border-radius', `var(--${prefix}-sys-radius-pill)`)
+    }
   }
 
   if (seed.borderWidth) {
@@ -599,11 +679,13 @@ export function fromSeed(seed: ThemeSeed = {}, options: FromSeedOptions = {}): S
   }
 
   if (seed.backdropBlur) {
+    const rawBlur = seed.backdropBlur.trim()
     const blurVal =
-      (BLUR_PRESETS as Record<string, string | undefined>)[seed.backdropBlur] ??
-      (seed.backdropBlur.includes('(') ? seed.backdropBlur : `blur(${seed.backdropBlur})`)
-    set('sys-backdrop-filter-popup', blurVal)
-    if (blurVal !== 'none') {
+      (BLUR_PRESETS as Record<string, string | undefined>)[rawBlur] ??
+      (rawBlur.includes('(') ? rawBlur : `blur(${rawBlur})`)
+    const hasBlur = !/^(?:none|0(?:px)?|blur\(\s*0(?:px)?\s*\))$/i.test(blurVal.trim())
+    set('sys-backdrop-filter-popup', hasBlur ? blurVal : 'none')
+    if (hasBlur) {
       set('sys-color-surface-overlay', formatRgba(parseCssColor(overlaySurface), isDark ? 0.76 : 0.82))
       set('sys-color-surface-raised', formatRgba(parseCssColor(raisedSurface), isDark ? 0.8 : 0.86))
     }

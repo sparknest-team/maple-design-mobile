@@ -39,9 +39,9 @@ export type { TimePickerField } from '../_components/picker-field/fields'
 export type {
   TimeModelValue,
   TimeEmits,
-  TimeReadScope,
-  TimeSuffixIconScope,
-  TimeActionsScope,
+  TimeReadSlotProps,
+  TimeSuffixIconSlotProps,
+  TimeActionsSlotProps,
   TimeExpose,
 } from './public-types'
 export type { TimeSlots } from './slots'

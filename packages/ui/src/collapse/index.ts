@@ -25,7 +25,7 @@ export type {
   CollapseName,
   CollapseProps,
   CollapseToggleAllOptions,
-  ExpandIconPosition,
+  CollapseExpandIconPosition,
 } from './props'
 export const _CollapseComponent: typeof Collapse = Collapse
 export const _CollapseItemComponent: typeof CollapseItem = CollapseItem

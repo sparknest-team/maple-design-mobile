@@ -24,16 +24,16 @@
     },
     {
       "name": "model-value",
-      "description": "当前图片序号，从 1 开始",
+      "description": "当前图片索引，从 0 开始",
       "type": "number",
       "defaultValue": "-",
       "kind": "number"
     },
     {
       "name": "default-value",
-      "description": "非受控初始图片序号，从 1 开始",
+      "description": "非受控初始图片索引，从 0 开始",
       "type": "number",
-      "defaultValue": "1",
+      "defaultValue": "0",
       "kind": "number"
     },
     {

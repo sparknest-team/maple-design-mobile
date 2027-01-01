@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { PeopleSelectOptionsLoader } from '@maple-design/ui-vue'
+import type { PeopleSelectProps } from '@maple-design/ui-vue'
 
 const open = ref(false)
 const personId = ref<string | null>(null)
@@ -10,7 +10,7 @@ const people = Array.from({ length: 20 }, (_, index) => {
   return { value: `demo-${number}`, label: `Test person ${number} (demo-${number})` }
 })
 
-const loadPeople: PeopleSelectOptionsLoader = async (query, { signal }) => {
+const loadPeople: PeopleSelectProps['options'] = async (query, { signal }) => {
   const keyword = query.trim().toLowerCase()
   if (!keyword) {
     return []

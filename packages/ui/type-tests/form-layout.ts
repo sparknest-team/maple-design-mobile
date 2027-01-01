@@ -58,8 +58,8 @@ const badAsterisk: FormItemProps = { asteriskPosition: 'left' }
 const badStatus: FormItemProps = { validateStatus: 'primary' }
 // @ts-expect-error Validation status uses 'danger', not 'error'.
 const legacyErrorStatus: FormItemProps = { validateStatus: 'error' }
-// @ts-expect-error FieldData.status uses 'danger', not 'error'.
-const legacyFieldStatus: import('@maple-design/ui-vue').FieldData = { status: 'error' }
+// @ts-expect-error FormFieldData.status uses 'danger', not 'error'.
+const legacyFieldStatus: import('@maple-design/ui-vue').FormFieldData = { status: 'error' }
 // @ts-expect-error Controls no longer accept boolean error prop.
 const legacyInputError: import('@maple-design/ui-vue').InputProps = { error: true }
 // @ts-expect-error FieldDecorator no longer accepts boolean error prop.
@@ -88,7 +88,7 @@ void contentAlignType
 
 const directForm: FormProps = { editMode: 'direct', readPretty: false }
 const overlayItem: FormItemProps = { editMode: 'popup', readPretty: true }
-const editingType: import('@maple-design/ui-vue').FieldEditMode = 'direct'
+const editingType: import('@maple-design/ui-vue').FormFieldEditMode = 'direct'
 // @ts-expect-error New edit-mode calls the direct mode direct, not inline.
 const invalidEditMode: FormProps = { editMode: 'inline' }
 void [directForm, overlayItem, editingType, invalidEditMode]

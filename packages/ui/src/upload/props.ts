@@ -3,19 +3,19 @@ import { fieldPresentationProps } from '../_components/field-presentation/props'
 import { semanticStatuses, type SemanticStatus } from '../utils/constants'
 import { emptyValueProp } from '../utils/empty-value'
 import type {
+  UploadBeforeDownload,
+  UploadBeforePreview,
   UploadBeforeRead,
   UploadBeforeRemove,
   UploadBeforeUpload,
   UploadCapture,
   UploadCreateThumbnailUrl,
-  UploadCustomRequest,
-  UploadData,
   UploadFileItem,
-  UploadHeaders,
   UploadImageFit,
-  UploadIsSuccessResponse,
+  UploadIsImage,
   UploadListType,
   UploadResolveType,
+  UploadResolveUrl,
   UploadTriggerPosition,
 } from './interfaces'
 
@@ -42,20 +42,15 @@ export const uploadProps = {
   },
   elevation: { type: [Boolean, Number], default: false },
   ripple: { type: Boolean, default: true },
-  requestChoose: Function as PropType<import('./interfaces').UploadRequestChoose>,
-  action: String,
-  method: {
-    type: String,
-    default: 'post',
-  },
-  headers: [Object, Function] as PropType<UploadHeaders>,
-  data: [Object, Function] as PropType<UploadData>,
-  name: {
-    type: [String, Function] as PropType<string | ((file: UploadFileItem) => string)>,
-    default: 'file',
-  },
-  withCredentials: Boolean,
-  customRequest: Function as PropType<UploadCustomRequest>,
+  request: Function as PropType<
+    (
+      file: UploadFileItem,
+      context: {
+        signal: AbortSignal
+        onProgress: (percent: number, event?: ProgressEvent) => void
+      },
+    ) => Promise<{ url?: string; thumbnailUrl?: string; [key: string]: unknown } | void>
+  >,
   autoUpload: {
     type: Boolean,
     default: true,
@@ -112,12 +107,20 @@ export const uploadProps = {
     type: Boolean,
     default: true,
   },
+  isImage: {
+    type: [Boolean, Function] as PropType<UploadIsImage>,
+    default: undefined,
+  },
+  previewProps: Object as PropType<Partial<import('../image/api').ImagePreviewGroupProps>>,
+  resolveUrl: Function as PropType<UploadResolveUrl>,
   createThumbnailUrl: Function as PropType<UploadCreateThumbnailUrl>,
+  beforeChoose: Function as PropType<(event: Event) => boolean | void | Promise<boolean | void>>,
   beforeAdd: Function as PropType<(files: File[]) => File[] | Promise<File[]>>,
   beforeRead: Function as PropType<UploadBeforeRead>,
   beforeUpload: Function as PropType<UploadBeforeUpload>,
   beforeRemove: Function as PropType<UploadBeforeRemove>,
-  isSuccessResponse: Function as PropType<UploadIsSuccessResponse>,
+  beforePreview: Function as PropType<UploadBeforePreview>,
+  beforeDownload: Function as PropType<UploadBeforeDownload>,
 }
 
 export type UploadProps = import('../_utils/public-props').CompatiblePublicProps<typeof uploadProps>

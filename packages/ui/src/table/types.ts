@@ -12,13 +12,14 @@ export type TablePaginationConfig = Omit<PaginationProps, 'total'> & {
 }
 
 /** Business pagination content inside the table-managed footer. */
-export interface TablePaginationScope {
+export interface TablePaginationSlotProps {
   page: number
   pageSize: number
   total: number
   onChange: (page: number) => void
   onPageSizeChange: (pageSize: number) => void
 }
+export type TablePaginationScope = TablePaginationSlotProps
 
 export interface TableData {
   /**

@@ -5,7 +5,7 @@ import { defineReviewConfig, ReviewSlot as DemoReviewSlot } from '@sparknest/ui-
 import DemoApiReviewPanel from '../../../../docs/components/ApiReviewPanel.vue'
 import __apiReviewRawConfig from './api-review-mp-carousel-1.config.json'
 
-const current = ref(1)
+const current = ref(0)
 const changes = ref(0)
 const wider = ref(false)
 const compact = ref(false)

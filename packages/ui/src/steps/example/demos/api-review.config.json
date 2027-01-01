@@ -2,16 +2,16 @@
   "fields": [
     {
       "name": "model-value",
-      "description": "当前步骤（受控，从 1 起计）",
+      "description": "当前步骤索引（受控，从 0 开始）",
       "type": "number",
       "defaultValue": "undefined",
       "kind": "number"
     },
     {
       "name": "default-value",
-      "description": "默认当前步骤（非受控）",
+      "description": "默认当前步骤索引（非受控，从 0 开始）",
       "type": "number",
-      "defaultValue": "1",
+      "defaultValue": "0",
       "kind": "number"
     },
     {

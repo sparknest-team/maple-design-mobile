@@ -2,16 +2,16 @@
   "fields": [
     {
       "name": "model-value",
-      "description": "受控页序号，从 1 开始",
+      "description": "受控页索引，从 0 开始",
       "type": "number",
       "defaultValue": "undefined",
       "kind": "number"
     },
     {
       "name": "default-value",
-      "description": "非受控初始页序号（从 1 开始）",
+      "description": "非受控初始页索引（从 0 开始）",
       "type": "number",
-      "defaultValue": "1",
+      "defaultValue": "0",
       "kind": "number"
     },
     {

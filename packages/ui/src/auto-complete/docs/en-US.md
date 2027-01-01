@@ -152,7 +152,7 @@ AutoCompleteTriggerOptions is an opt-in configuration subset that excludes inter
 | `options` | Suggestions, including groups; unique values become strings on selection | `(AutoCompleteOption \| SelectOptionGroup)[]` / `(query, { signal }) => Array / Promise` | `undefined` |
 | `field-names` | Map value, label, disabled and other fields | `AutoCompleteFieldNames` | `—` |
 | `should-open` | Opening policy; does not filter candidates | `(value: string) => boolean` | `value.length > 0` |
-| `filter-option` | Filter by label; false for remote filtering | `AutoCompleteFilterOption` | Automatic: enabled for arrays, disabled for loader functions |
+| `filter-option` | Filter by label; false for remote filtering | `boolean \| ((inputValue: string, option: AutoCompleteOptionData) => boolean)` | Automatic: enabled for arrays, disabled for loader functions |
 | `case-sensitive` | Case-sensitive built-in matching | `boolean` | `false` |
 | `popup-container` | Popup container; same contract as Trigger | `PopupContainer` | `—` |
 | `trigger-props` | Trigger configuration; cannot override owned opening and disabled state | `TriggerProps` | `—` |

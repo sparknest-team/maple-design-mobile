@@ -164,8 +164,8 @@ Public focus/blur methods are callable from initial mount. Focus opens an editab
 | status | Semantic status color; inherits FormItem / Form when omitted and preserves default appearance | `SemanticStatus` | undefined |
 | max | Maximum commit bound, allowing positive infinity | `number` | `Infinity` |
 | min | Minimum commit bound, allowing negative infinity | `number` | `-Infinity` |
-| formatter | Editor display formatter without changing the numeric model | `InputNumberFormatter` | `undefined` |
-| parser | Parse user-edited text once per edit | `InputNumberParser` | `undefined` |
+| formatter | Editor display formatter without changing the numeric model | `(value: string) => string` | `undefined` |
+| parser | Parse user-edited text once per edit | `(value: string) => string` | `undefined` |
 | placeholder | Placeholder or floating hint text | `string` | `-` |
 | size | `xs`, `sm`, `md`, `lg`, or `xl` | `ComponentSize`<br>`'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `md` |
 | variant | `filled`, `outline`, or `standard` | `string` | `outline` |
@@ -177,7 +177,7 @@ Public focus/blur methods are callable from initial mount. Focus opens an editab
 | read-pretty | Reading presentation; inherits FormItem/Form | `boolean` | `undefined` |
 | empty-values | Empty-value recognition set; an explicit set replaces inherited values. [Empty value rules](/en-US/guide/empty-values/) | `readonly unknown[]` | Inherited component-family policy |
 | empty-text | Empty reading text, inherited from FormItem/Form | `string` | `'-'` |
-| before-commit | Direct commit and deferred save approval: (payload, done, context) | `BeforeFieldCommit` | `undefined` |
+| before-commit | Direct commit and deferred save approval: (payload, done, context) | `FormBeforeFieldCommit` | `undefined` |
 | open | Controlled editor visibility in deferred modes | `boolean` | `undefined` |
 | default-open | Uncontrolled initial editor visibility; creation-only | `boolean` | `false` |
 | popup-container | Deferred editor portal target; false renders in place | `PopupContainer` | `undefined` |
@@ -226,7 +226,7 @@ Approved clearing notifies **clear → input → update:modelValue → change**.
 | focus | `focus(options?: FocusOptions): void` | Focus the mounted editor |
 | blur | `blur(): void` | Blur the mounted editor |
 | select | `select(): void` | Select all text in the mounted editor |
-| inputRef | `HTMLInputElement \| undefined` | Reference to the mounted native numeric input |
+| inputRef | `HTMLInputElement \| undefined` | Mounted native numeric input element |
 
 ## Types
 

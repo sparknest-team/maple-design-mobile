@@ -3,7 +3,7 @@ import { Message } from '@maple-design/ui-vue'
 </script>
 
 <template>
-  <mp-carousel class="carousel" @change="(slideNumber) => Message(String(slideNumber))">
+  <mp-carousel class="carousel" @change="(index) => Message(String(index))">
     <mp-carousel-item>
       <img class="carousel-item" :src="'cat.jpg'" alt="" />
     </mp-carousel-item>

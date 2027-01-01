@@ -36,11 +36,11 @@
             :text-color="cancelButtonTextColor"
             @click="cancel"
           >
-            {{ cancelButtonText ?? (pt ? pt : t)('pickerCancelButtonText') }}
+            {{ cancelButtonText ?? translate('pickerCancelButtonText') }}
           </mp-button>
         </slot>
         <slot name="title">
-          <div :class="n('title')">{{ title ?? (pt ? pt : t)('pickerTitle') }}</div>
+          <div :class="n('title')">{{ title ?? translate('pickerTitle') }}</div>
         </slot>
         <slot name="confirm">
           <mp-button
@@ -51,7 +51,7 @@
             :text-color="confirmButtonTextColor"
             @click="confirm"
           >
-            {{ confirmButtonText ?? (pt ? pt : t)('pickerConfirmButtonText') }}
+            {{ confirmButtonText ?? translate('pickerConfirmButtonText') }}
           </mp-button>
         </slot>
       </div>
@@ -64,7 +64,7 @@
           :aria-describedby="describeError($attrs['aria-describedby'])"
           :aria-invalid="mergedStatus === 'danger' ? true : ($attrs['aria-invalid'] as HTMLAttributes['aria-invalid'])"
           :tabindex="!disabled && c.column.some((option) => !isOptionDisabled(option)) ? 0 : -1"
-          :aria-label="`${title ?? (pt ? pt : t)('pickerTitle')} ${columnIndex + 1}`"
+          :aria-label="`${title ?? translate('pickerTitle')} ${columnIndex + 1}`"
           :aria-disabled="disabled || c.column.every(isOptionDisabled) || undefined"
           :aria-activedescendant="
             !disabled && c.column[c.index] && !isOptionDisabled(c.column[c.index])
@@ -148,8 +148,8 @@ import MpButton from '../button/base'
 import { useFormErrorDescription } from '../form/error-description'
 import { useFormItem } from '../form/item-provide'
 import MpIcon from '../icon'
-import { injectLocaleProvider } from '../locale-provider/provide'
-import { temporalText as t } from '../locale/temporal-text'
+import { useI18n } from '../locale/runtime'
+import { temporalDefaults } from '../locale/temporal-text'
 import MpPopup from '../popup'
 import { createNamespace } from '../utils/components'
 import { getTranslateY, toPxNum } from '../utils/elements'
@@ -309,7 +309,7 @@ export default defineComponent({
     const center = computed(() => (optionCount.value * optionHeight.value) / 2 - optionHeight.value / 2)
     const columnHeight = computed(() => optionCount.value * optionHeight.value)
     const { prevY, moveY, dragging, startTouch, moveTouch, endTouch } = useTouch()
-    const { t: pt } = injectLocaleProvider()
+    const { message: translate } = useI18n(temporalDefaults)
     const fieldNames = useFieldNames(props, { label: 'text' })
 
     let prevIndexes: number[] = []
@@ -818,8 +818,7 @@ export default defineComponent({
       confirmButtonDisabled,
       Transition,
       toRaw,
-      pt,
-      t,
+      translate,
       n,
       classes,
       isOptionSelected,

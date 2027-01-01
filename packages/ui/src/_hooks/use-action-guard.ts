@@ -89,8 +89,10 @@ export function useActionGuard(): ActionGuardRunner {
 }
 
 /** Callback completion is explicit; no inference from function arity. */
-export type BeforeHookContext = ActionGuardContext
-export type BeforeHookDone = (allowed?: boolean) => void
+export type DialogBeforeHookContext = ActionGuardContext
+export type DialogBeforeHookDone = (allowed?: boolean) => void
+export type BeforeHookContext = DialogBeforeHookContext
+export type BeforeHookDone = DialogBeforeHookDone
 export type BeforeHookResult = boolean | void | Promise<boolean | void>
 export function invokeBeforeHook(
   invoke: (done: BeforeHookDone) => BeforeHookResult,

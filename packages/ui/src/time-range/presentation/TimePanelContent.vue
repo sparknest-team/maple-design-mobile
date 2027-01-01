@@ -61,8 +61,8 @@ import { computed, defineComponent, inject, toRefs, type ExtractPropTypes, type 
 import { editorAuxiliaryActions, useEditorFeedback } from '../../_components/field-presentation/editor-actions'
 import { navigateTemporalColumns } from '../../_utils/temporal-keyboard'
 import MpButton from '../../button/base'
-import { injectLocaleProvider } from '../../locale-provider/provide'
-import { temporalText as t } from '../../locale/temporal-text'
+import { useI18n } from '../../locale/runtime'
+import { temporalDefaults } from '../../locale/temporal-text'
 import PairedTimeWheel from '../../_components/temporal-panel/PairedTimeWheel.vue'
 import { getTimePickerColumnLabels } from '../../time/picker-columns'
 import type { TimeValue } from '../../time/time-value'
@@ -82,8 +82,8 @@ export default defineComponent({
     state: { type: Object as PropType<ContentState>, required: true },
   },
   setup(props) {
-    const { t: pt } = injectLocaleProvider()
-    const translate = (pt || t) as (key: string) => any
+    const { t } = useI18n(temporalDefaults)
+    const translate = (key: string) => t(key, '')
     const columnLabels = computed(() => getTimePickerColumnLabels(props.options, translate))
     const confirmHosted = Boolean(inject(editorAuxiliaryActions, undefined))
     const feedbackHosted = useEditorFeedback(() =>

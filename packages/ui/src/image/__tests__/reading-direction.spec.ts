@@ -41,7 +41,7 @@ describe('image preview reading direction', () => {
     document.body.append(host)
     const wrapper = mount(ImagePreviewGroup, {
       attachTo: host,
-      props: { images: ['a.jpg', 'b.jpg', 'c.jpg'], defaultValue: 2, defaultOpen: true, popupContainer: false },
+      props: { images: ['a.jpg', 'b.jpg', 'c.jpg'], defaultValue: 1, defaultOpen: true, popupContainer: false },
     })
     try {
       await settle()
@@ -52,7 +52,7 @@ describe('image preview reading direction', () => {
       await stage.trigger('pointerup', { button: 0, pointerId: 1, pointerType: 'touch', clientX: 165, clientY: 20 })
       await settle()
       expect(wrapper.findComponent(ImagePreview).props('src')).toBe('c.jpg')
-      expect(wrapper.emitted('change')?.at(-1)).toEqual([3, 2])
+      expect(wrapper.emitted('change')?.at(-1)).toEqual([2, 1])
       host.dir = 'ltr'
       await settle()
       expect(wrapper.get('[data-image-preview-track]').attributes('style')).toContain('calc(-200% + 0px)')

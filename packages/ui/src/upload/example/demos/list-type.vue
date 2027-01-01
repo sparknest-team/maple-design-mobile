@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { UploadFileItem, UploadListType } from '@maple-design/ui-vue'
+import type { UploadFileItem, UploadProps } from '@maple-design/ui-vue'
 
 const files = ref<UploadFileItem[]>([
   {
@@ -16,7 +16,7 @@ const files = ref<UploadFileItem[]>([
     percent: 100,
   },
 ])
-const listType = ref<UploadListType>('picture')
+const listType = ref<NonNullable<UploadProps['listType']>>('picture')
 </script>
 
 <template>

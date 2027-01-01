@@ -5,8 +5,8 @@ import { useClickOutside } from '@maple-design/use-vue'
 import Button from '../button/base'
 import Drag from '../drag'
 import Icon from '../icon'
-import { injectLocaleProvider } from '../locale-provider/provide'
-import { miscText as t } from '../locale/misc-text'
+import { defaultFabActions } from '../locale/defaults/misc'
+import { useLocaleMessage } from '../locale/runtime'
 import { createNamespace, flatFragment } from '../utils/components'
 import { toSizeUnit } from '../utils/elements'
 import { resolvePopupContainer } from '../utils/popup-container'
@@ -49,7 +49,7 @@ export default defineComponent({
     const host = ref<null | HTMLElement>(null)
     const actions = ref<null | HTMLElement>(null)
     const actionsId = `fab-actions-${useId()}`
-    const { t: localT } = injectLocaleProvider()
+    const resolveLocale = useLocaleMessage()
     let pointerInside = false
     let lastTrigger: HTMLElement | null = null
     const dragRef = ref<InstanceType<typeof Drag> | null>(null)
@@ -141,7 +141,7 @@ export default defineComponent({
             typeof explicitLabel === 'string'
               ? explicitLabel
               : labelledby == null
-                ? ((localT || t)('fab.actions') ?? 'Actions')
+                ? String(resolveLocale('fab.actions', defaultFabActions, 'Actions'))
                 : undefined
           }
           class={n('trigger')}

@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 import type { StepStatus, StepsSize, StepsType } from '@maple-design/ui-vue'
 
-const current = ref(2)
+const current = ref(1)
 const stepType = ref<StepsType>('default')
 const stepSize = ref<StepsSize>('md')
 const currentStatus = ref<StepStatus>('process')
@@ -16,7 +16,7 @@ const items = computed(() => [
   {
     title: 'Automated Policy Check',
     description:
-      currentStatus.value === 'error' && current.value === 2
+      currentStatus.value === 'error' && current.value === 1
         ? 'Blocked: Overlapping time window detected on 2 stations'
         : '10:16 · Rule engine verified power caps and billing intervals',
     detail: 'Validates kW thresholds, billing precision and contiguous time windows automatically.',
@@ -33,7 +33,7 @@ const items = computed(() => [
   },
 ])
 
-const activeItem = computed(() => items.value[current.value - 1] ?? items.value[0])
+const activeItem = computed(() => items.value[current.value] ?? items.value[0])
 </script>
 
 <template>
@@ -83,7 +83,7 @@ const activeItem = computed(() => items.value[current.value - 1] ?? items.value[
       </mp-steps>
     </mp-card>
 
-    <mp-card :title="`Stage ${current} / ${items.length} · ${activeItem.title}`" :description="activeItem.detail">
+    <mp-card :title="`Stage ${current + 1} / ${items.length} · ${activeItem.title}`" :description="activeItem.detail">
       <template #title-action>
         <mp-tag :color="currentStatus === 'error' ? 'red' : currentStatus === 'finish' ? 'green' : 'brand'" size="sm">
           {{ currentStatus }}
@@ -91,8 +91,8 @@ const activeItem = computed(() => items.value[current.value - 1] ?? items.value[
       </template>
       <template #footer>
         <mp-space block>
-          <mp-button variant="outline" :disabled="current <= 1" @click="current -= 1">Previous</mp-button>
-          <mp-button status="primary" variant="default" :disabled="current >= items.length" @click="current += 1">
+          <mp-button variant="outline" :disabled="current <= 0" @click="current -= 1">Previous</mp-button>
+          <mp-button status="primary" variant="default" :disabled="current >= items.length - 1" @click="current += 1">
             Next
           </mp-button>
         </mp-space>

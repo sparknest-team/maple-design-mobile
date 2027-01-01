@@ -11,7 +11,7 @@
         [status, n(`--status-${status}`)],
         [disabled, n('--disabled')],
         [readonly, n('--readonly')],
-        [focused, n('--focus')],
+        [focused && !disabled && !readonly, n('--focus')],
         [hasHint, n('--hint')],
         [floating, n('--floating')],
         [!hintCenter, n('--multiline')],
@@ -82,7 +82,9 @@ const hasValue = computed(() =>
   Array.isArray(props.value) ? props.value.length > 0 : props.value != null && props.value !== '',
 )
 const hasHint = computed(() => props.hint && Boolean(props.placeholder))
-const floating = computed(() => hasHint.value && (props.focused || props.composing || hasValue.value))
+const floating = computed(
+  () => hasHint.value && ((props.focused && !props.disabled && !props.readonly) || props.composing || hasValue.value),
+)
 const showClear = computed(() => props.clearable && hasValue.value && !props.disabled && !props.readonly)
 const cursorStyle = computed(() => ({
   cursor: props.disabled ? undefined : props.cursor,

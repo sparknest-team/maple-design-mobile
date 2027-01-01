@@ -108,6 +108,8 @@ const mapleComponents = new Set([
   'LoadingBar',
   'Locale',
   'LocaleProvider',
+  'Map',
+  'MapSelect',
   'MenuOption',
   'Message',
   'NavMenu',
@@ -223,6 +225,7 @@ const styleDirAliases: Record<string, string> = {
   TimePicker: 'time',
   TimeRangePicker: 'time-range',
   HoverOverlay: 'hover',
+  MapSelect: 'map',
   SkeletonLine: 'skeleton',
   SkeletonShape: 'skeleton',
 }

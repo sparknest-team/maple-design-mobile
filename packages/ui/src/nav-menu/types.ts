@@ -40,8 +40,9 @@ export interface NavMenuNode {
 export type NavMenuProps = import('../_utils/public-props').CompatiblePublicProps<typeof import('./props').navMenuProps>
 
 export type NavMenuPopupLayout = 'full-width' | 'full'
-export interface NavMenuExposed {
+export interface NavMenuExpose {
   close(): void
   resize(): void
   setActiveItem(value: NavMenuKey | null): void
 }
+export type NavMenuExposed = NavMenuExpose

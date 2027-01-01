@@ -19,6 +19,7 @@ import { API, ScriptKind } from 'typescript/sync'
 
 const framework = 'vue'
 const internalScope = /^@(cedar-design|maple-design|sparknest)\//
+const frameworkNeutralInternalPackages = new Set(['@sparknest/map-core'])
 const opposite =
   framework === 'vue'
     ? /^(react(?:-dom)?(?:\/|$)|@types\/react(?:-dom)?(?:\/|$)|@vitejs\/plugin-react(?:-|$))/
@@ -56,7 +57,12 @@ export function validateDependency(name, where) {
   if (opposite.test(name)) {
     throw new Error(`${where}: cross-framework dependency ${name}`)
   }
-  if (internalScope.test(name) && !packageName(name).endsWith(`-${framework}`)) {
+  const pkgName = packageName(name)
+  if (
+    internalScope.test(name) &&
+    !frameworkNeutralInternalPackages.has(pkgName) &&
+    !pkgName.endsWith(`-${framework}`)
+  ) {
     throw new Error(`${where}: internal dependency must end in -${framework}: ${name}`)
   }
   if (/^@(?:cedarjs|maplejs|cedar|maple)\//.test(name) || name === '@bfehub/vuepress-plugin-code-block') {
@@ -70,6 +76,49 @@ function validateFrameworkReference(value, where) {
       : /(?:^|\/)(?:design-ui-react|cedar-design-web-react|maple-design-mobile-react)(?:\/|$)/
   if (other.test(value)) {
     throw new Error(`${where}: cross-framework repository reference ${value}`)
+  }
+}
+const allowedLocaleBarrelImporters = new Set([
+  'packages/ui/src/index.ts',
+  'packages/ui/src/maple-vue.ts',
+  'packages/ui/src/locale/index.ts',
+])
+const nonDefaultLocalePattern = /^packages\/ui\/src\/locale\/(?:en-US|fa-IR|ja-JP|zh-TW|zh-HK)$/i
+const packageNonDefaultLocalePattern =
+  /^@(?:maple-design|cedar-design)\/ui-(?:vue|react)\/locale(?:$|\/index$|\/(?:en-US|fa-IR|ja-JP|zh-TW|zh-HK)$)/i
+export function validateLocaleBoundary(specifier, file, root) {
+  const normalizedFile = relative(root, file).replaceAll('\\', '/')
+  if (!normalizedFile.startsWith('packages/ui/src/')) {
+    return
+  }
+  const segments = normalizedFile.split('/')
+  if (segments.some((seg) => seg === '__tests__' || seg === 'example' || seg === '__demos__' || seg === 'docs')) {
+    return
+  }
+  if (allowedLocaleBarrelImporters.has(normalizedFile)) {
+    return
+  }
+  if (packageNonDefaultLocalePattern.test(specifier)) {
+    throw new Error(
+      `${normalizedFile}: component source must not import locale barrel or non-default locale pack (${specifier})`,
+    )
+  }
+  if (!specifier.startsWith('.')) {
+    return
+  }
+  const resolvedTarget = relative(root, resolve(dirname(file), specifier))
+    .replaceAll('\\', '/')
+    .replace(/(?:\.d\.ts|\.[cm]?[jt]sx?)$/, '')
+  if (resolvedTarget === 'packages/ui/src/locale' || resolvedTarget === 'packages/ui/src/locale/index') {
+    throw new Error(
+      `${normalizedFile}: component source must not import locale/index (${specifier}); use locale/runtime, locale/state, or locale/types`,
+    )
+  }
+  if (nonDefaultLocalePattern.test(resolvedTarget)) {
+    if (normalizedFile === 'packages/ui/src/locale/zh-HK.ts' && resolvedTarget === 'packages/ui/src/locale/zh-TW') {
+      return
+    }
+    throw new Error(`${normalizedFile}: component source must not import non-zh-CN locale pack (${specifier})`)
   }
 }
 function excluded(root, folder) {
@@ -324,6 +373,7 @@ export function auditPackages(root) {
     for (const specifier of sourceImports(file, readFileSync(file, 'utf8'), api, root)) {
       validateDependency(specifier, label)
       validateFrameworkReference(specifier, label)
+      validateLocaleBoundary(specifier, file, root)
     }
   })
   const result = { packages: workspaceNames.size, templates: Object.keys(templates).length, sourceCount }

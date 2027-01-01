@@ -1,6 +1,6 @@
 import { ref, type Ref } from 'vue'
 import { hasOwn } from '@maple-design/shared-vue'
-import type { Message } from './index'
+import type { Message } from './types'
 
 type ValueOf<T> = T[keyof T]
 

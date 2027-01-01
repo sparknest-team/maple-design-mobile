@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { reactive as __demoReactive, computed as demoComputed, ref as demoRef, ref } from 'vue'
 
-const current = ref(1)
+const current = ref(0)
 const __demoAppearance = __demoReactive({ status: 'wait', size: 'md' })
 const demoCompareFields = [
   { name: 'status', values: ['wait', 'process', 'finish', 'error'] },
@@ -60,7 +60,7 @@ const demoComparedOptions = demoComputed(
           <code>{{ demoCompareAxis }}={{ sample }}</code>
         </p>
         <mp-steps
-          :model-value="2"
+          :model-value="1"
           content-placement="bottom"
           v-bind="{ ...__demoAppearance, [demoCompareAxis]: sample }"
         >

@@ -153,51 +153,29 @@ const sourceAliasesPlugin = {
       continue
     }
     const inc = Object.entries(output.inputs).filter(([, x]) => x.bytesInOutput > 0)
-    if (
-      [
-        'alert',
-        'loading',
-        'card',
-        'tag',
-        'empty',
-        'page-header',
-        'breadcrumb',
-        'index-bar',
-        'image',
-        'upload',
-        'split-button',
-        'infinite-scroll',
-        'field-decorator',
-        'input',
-        'input-number',
-        'textarea',
-        'select',
-        'cascader',
-        'checkbox',
-        'radio',
-        'pagination',
-        'search',
-        'people-select',
-        'picker',
-        'time',
-        'time-range',
-        'date',
-        'date-range',
-        'table',
-        'dialog',
-        'carousel',
-        'action-sheet',
-        'fab',
-        'notice-bar',
-        'number-keyboard',
-        'tabs',
-      ].includes(name)
-    ) {
+    if (name !== 'locale') {
       assert.equal(
-        inc.some(([filename]) => /[/\\]locale[/\\]index\.ts$/.test(filename)),
+        inc.some(([filename]) => /[/\\]locale[/\\](?:index|en-US|fa-IR|ja-JP|zh-TW|zh-HK)\.ts$/.test(filename)),
         false,
-        `${name} must not pull in the public locale module for its default text`,
+        `${name} must not pull in the 6-language locale barrel or non-zh-CN language packs`,
       )
+      const localeSentinels = [
+        'انتخاب تاریخ',
+        '日付を選択',
+        '搜尋歷史',
+        'Load failed. Tap to retry',
+        'The end date cannot be earlier than the start date',
+      ]
+      if (name !== 'breadcrumb') {
+        localeSentinels.push('Omitted breadcrumb items')
+      }
+      for (const sentinel of localeSentinels) {
+        assert.equal(
+          file.text.includes(sentinel),
+          false,
+          `${name} bundle leaked non-default locale sentinel: ${sentinel}`,
+        )
+      }
     }
     const loadingDirective = inc.some(([filename]) => /[/\\]loading[/\\]directive\.ts$/.test(filename))
     if (['pagination', 'people-select', 'search'].includes(name)) {

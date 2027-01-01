@@ -122,8 +122,8 @@ import { IconChevronLeft, IconChevronRight } from '@maple-design/icons-vue'
 import dayjs, { type Dayjs } from 'dayjs'
 import utc from 'dayjs/plugin/utc.js'
 import weekOfYear from 'dayjs/plugin/weekOfYear.js'
-import { injectLocaleProvider } from '../../locale-provider/provide'
-import { dateText as t } from '../../locale/date-text'
+import { dateDefaults } from '../../locale/date-text'
+import { useI18n } from '../../locale/runtime'
 import { navigateTemporalGrid } from '../../_utils/temporal-keyboard'
 import { createNamespace } from '../../utils/components'
 import {
@@ -233,8 +233,7 @@ const total = computed(() => Math.max(0, maxBound.value.startOf('month').diff(ba
 const weekStartsOn = computed(() => props.dayStartOfWeek ?? 0)
 const weekStart = computed(() => anchor.value.subtract((anchor.value.day() - weekStartsOn.value + 7) % 7, 'day'))
 const weekEnd = computed(() => weekStart.value.add(6, 'day'))
-const { t: provided } = injectLocaleProvider()
-const translate = (key: string) => (provided ?? t)(key as any)
+const { message: translate } = useI18n(dateDefaults)
 
 function weekdayLabel(dayIndex: number): string {
   const dict = translate('datePickerWeekDict') as Record<Week, { abbr: string; name: string }> | undefined

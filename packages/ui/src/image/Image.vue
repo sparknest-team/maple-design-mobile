@@ -79,11 +79,15 @@
 
     <ImagePreview
       v-if="showStandalonePreview"
-      v-model:open="previewOpenState"
-      :src="previewUrl"
-      v-bind="previewProps"
+      :open="previewOpenState"
+      :src="standalonePreviewSrc"
+      v-bind="standalonePreviewProps"
       :previewed-img-props="previewedImgProps"
       :popup-container="mergedPopupContainer"
+      :resolve-url="mergedPreviewResolveUrl"
+      :before-download="mergedBeforeDownload"
+      @update:open="previewOpenState = $event"
+      @download="handlePreviewDownload"
     >
       <template v-if="$slots['preview-actions']" #actions>
         <slot name="preview-actions" />
@@ -97,7 +101,14 @@ import type { HTMLAttributes, SlotsType } from 'vue'
 import { computed, defineComponent, inject, onBeforeUnmount, onMounted, onUpdated, ref, watch } from 'vue'
 import Ripple from '../ripple'
 import { createNamespace } from '../utils/components'
-import type { ImageSlots } from './api'
+import type {
+  ImageChildHandlers,
+  ImageDownloadContext,
+  ImagePreviewResolveUrl,
+  ImageResolveUrl,
+  ImageResolveUrlContext,
+  ImageSlots,
+} from './api'
 import { PreviewGroupInjectionKey } from './context'
 import ImageFooter from './ImageFooter.vue'
 import ImagePreview from './ImagePreview.vue'
@@ -122,7 +133,7 @@ export default defineComponent({
   },
   inheritAttrs: false,
   props: imageProps,
-  emits: ['update:open', 'open-change', 'click', 'load', 'error'],
+  emits: ['update:open', 'open-change', 'click', 'load', 'error', 'download'],
   setup(props, { attrs, emit, slots }) {
     const rootAttrs = () => ({ class: attrs.class, style: attrs.style }) as Pick<HTMLAttributes, 'class' | 'style'>
     const loadStatus = ref<'loading' | 'loaded' | 'error'>('loading')
@@ -130,7 +141,13 @@ export default defineComponent({
     const isLoaded = computed(() => loadStatus.value === 'loaded')
     const isError = computed(() => loadStatus.value === 'error')
     const usingFallback = ref(false)
-    const displaySrc = computed(() => (usingFallback.value ? props.fallbackSrc : props.src))
+    const resolvedThumbSrc = ref<string | undefined>()
+    let retriedResolve = false
+    let resolveGeneration = 0
+    let mounted = false
+    let unmounted = false
+    let intersectionObserver: IntersectionObserver | undefined
+    const displaySrc = computed(() => (usingFallback.value ? props.fallbackSrc : (resolvedThumbSrc.value ?? props.src)))
     const groupContext = inject(PreviewGroupInjectionKey, undefined)
     const localPreviewOpen = ref(props.defaultOpen)
     const currentImageId = imageId++
@@ -148,7 +165,34 @@ export default defineComponent({
       },
     })
 
-    const previewUrl = computed(() => props.previewSrc || props.src || '')
+    const previewUrl = computed(() => props.previewSrc || resolvedThumbSrc.value || props.src || '')
+    const standalonePreviewSrc = computed(() => props.previewSrc || resolvedThumbSrc.value || props.src)
+    const standalonePreviewProps = computed(() => {
+      if (!props.previewProps) {
+        return undefined
+      }
+      const {
+        resolveUrl: _resolveUrl,
+        beforeDownload: _beforeDownload,
+        onDownload: _onDownload,
+        ...rest
+      } = props.previewProps
+      void _resolveUrl
+      void _beforeDownload
+      void _onDownload
+      return rest
+    })
+    const mergedPreviewResolveUrl = computed<ImagePreviewResolveUrl | undefined>(() => {
+      if (props.resolveUrl) {
+        return (ctx) => props.resolveUrl!({ src: ctx.src, action: ctx.action })
+      }
+      return props.previewProps?.resolveUrl
+    })
+    const mergedBeforeDownload = computed(() => props.beforeDownload ?? props.previewProps?.beforeDownload)
+    function handlePreviewDownload(ctx: ImageDownloadContext) {
+      props.previewProps?.onDownload?.(ctx)
+      emit('download', ctx)
+    }
     const mergedPopupContainer = computed(() => props.popupContainer ?? props.previewProps?.popupContainer)
     const mergedImgProps = computed(() => {
       const { class: _className, style: _style, ...restAttrs } = attrs
@@ -171,7 +215,11 @@ export default defineComponent({
     )
     const basePreviewLabel = useImagePreviewLabel()
     const canPreview = computed(
-      () => previewEnabled.value && !!previewUrl.value && !isError.value && (groupContext?.canPreviewImage?.() ?? true),
+      () =>
+        previewEnabled.value &&
+        Boolean(previewUrl.value || props.resolveUrl) &&
+        !isError.value &&
+        (groupContext?.canPreviewImage?.() ?? true),
     )
     const previewLabel = computed(() => {
       const explicit = mergedImgProps.value['aria-label']
@@ -223,28 +271,144 @@ export default defineComponent({
         ;(event.currentTarget as HTMLElement).click()
       }
     }
-    const showStandalonePreview = computed(() => previewEnabled.value && !groupContext && !!previewUrl.value)
-
-    watch(
-      () => [props.src, props.fallbackSrc, props.lazy],
-      () => {
-        usingFallback.value = false
-        loadStatus.value = 'loading'
-      },
+    const showStandalonePreview = computed(
+      () => previewEnabled.value && !groupContext && Boolean(previewUrl.value || props.resolveUrl),
     )
 
     const imageRoot = ref<HTMLElement | null>(null)
-    const element = () => imageRoot.value
-    const unregister = groupContext?.registerImageUrl(currentImageId, previewUrl.value, previewEnabled.value, element)
-    watch([previewUrl, previewEnabled], ([url, enabled]) => {
-      groupContext?.registerImageUrl(currentImageId, url, enabled, element)
-    })
-    onMounted(() => groupContext?.refreshOrder?.())
-    onUpdated(() => groupContext?.refreshOrder?.())
-    onBeforeUnmount(() => unregister?.())
+    function disconnectObserver() {
+      intersectionObserver?.disconnect()
+      intersectionObserver = undefined
+    }
+    async function runInitialResolve(gen: number) {
+      if (unmounted || gen !== resolveGeneration || props.src || !props.resolveUrl) {
+        return
+      }
+      try {
+        const url = await props.resolveUrl({ src: undefined, action: 'thumbnail' })
+        if (unmounted || gen !== resolveGeneration) {
+          return
+        }
+        if (typeof url === 'string' && url.length > 0) {
+          resolvedThumbSrc.value = url
+          return
+        }
+      } catch {
+        if (unmounted || gen !== resolveGeneration) {
+          return
+        }
+      }
+      if (props.fallbackSrc) {
+        usingFallback.value = true
+        loadStatus.value = 'loading'
+      } else {
+        loadStatus.value = 'error'
+        emit('error', new Event('error'))
+      }
+    }
+    function scheduleInitialResolve() {
+      disconnectObserver()
+      if (unmounted || props.src || !props.resolveUrl) {
+        return
+      }
+      const gen = resolveGeneration
+      if (props.lazy && typeof IntersectionObserver !== 'undefined' && imageRoot.value) {
+        intersectionObserver = new IntersectionObserver((entries) => {
+          if (entries.some((entry) => entry.isIntersecting || entry.intersectionRatio > 0)) {
+            disconnectObserver()
+            void runInitialResolve(gen)
+          }
+        })
+        intersectionObserver.observe(imageRoot.value)
+        return
+      }
+      void runInitialResolve(gen)
+    }
 
-    function handleError(e: Event) {
-      if (!usingFallback.value && props.fallbackSrc && props.fallbackSrc !== props.src) {
+    watch(
+      () => [props.src, props.fallbackSrc, props.lazy, props.resolveUrl],
+      () => {
+        resolveGeneration++
+        disconnectObserver()
+        resolvedThumbSrc.value = undefined
+        retriedResolve = false
+        usingFallback.value = false
+        loadStatus.value = 'loading'
+        if (mounted) {
+          scheduleInitialResolve()
+        }
+      },
+    )
+
+    const element = () => imageRoot.value
+    const childResolveUrl = computed<ImageResolveUrl | undefined>(() => {
+      if (props.resolveUrl) {
+        return props.resolveUrl
+      }
+      const previewResolver = props.previewProps?.resolveUrl
+      if (previewResolver) {
+        return (ctx: ImageResolveUrlContext) =>
+          ctx.action === 'thumbnail' ? undefined : previewResolver({ src: ctx.src, action: ctx.action })
+      }
+      return undefined
+    })
+    const childHandlers: ImageChildHandlers = {
+      get resolveUrl() {
+        return childResolveUrl.value
+      },
+      get beforeDownload() {
+        return props.beforeDownload ?? props.previewProps?.beforeDownload
+      },
+      onDownload: (ctx) => {
+        props.previewProps?.onDownload?.(ctx)
+        emit('download', ctx)
+      },
+    }
+    const unregister = groupContext?.registerImageUrl(
+      currentImageId,
+      previewUrl.value,
+      previewEnabled.value,
+      element,
+      childHandlers,
+    )
+    watch([previewUrl, previewEnabled], ([url, enabled]) => {
+      groupContext?.registerImageUrl(currentImageId, url, enabled, element, childHandlers)
+    })
+    onMounted(() => {
+      mounted = true
+      scheduleInitialResolve()
+      groupContext?.refreshOrder?.()
+    })
+    onUpdated(() => groupContext?.refreshOrder?.())
+    onBeforeUnmount(() => {
+      unmounted = true
+      resolveGeneration++
+      disconnectObserver()
+      unregister?.()
+    })
+
+    async function handleError(e: Event) {
+      if (props.resolveUrl && !retriedResolve && !usingFallback.value) {
+        retriedResolve = true
+        loadStatus.value = 'loading'
+        const gen = resolveGeneration
+        const currentSrc = displaySrc.value
+        try {
+          const nextUrl = await props.resolveUrl({ src: currentSrc, action: 'thumbnail' })
+          if (unmounted || gen !== resolveGeneration) {
+            return
+          }
+          if (typeof nextUrl === 'string' && nextUrl.length > 0 && nextUrl !== currentSrc) {
+            resolvedThumbSrc.value = nextUrl
+            return
+          }
+        } catch {
+          if (unmounted || gen !== resolveGeneration) {
+            return
+          }
+        }
+      }
+      if (!usingFallback.value && props.fallbackSrc && props.fallbackSrc !== displaySrc.value) {
         usingFallback.value = true
         loadStatus.value = 'loading'
         emit('error', e)
@@ -302,6 +466,11 @@ export default defineComponent({
       mergePreview: showStandalonePreview,
       previewOpenState,
       previewUrl,
+      standalonePreviewSrc,
+      standalonePreviewProps,
+      mergedPreviewResolveUrl,
+      mergedBeforeDownload,
+      handlePreviewDownload,
       mergedPopupContainer,
       mergedImgProps,
       rootAttrs,

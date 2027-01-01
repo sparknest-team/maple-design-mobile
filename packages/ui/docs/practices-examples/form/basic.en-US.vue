@@ -284,7 +284,7 @@ function resetForm() {
         ><mp-button @click="go('card')">Card view</mp-button
         ><mp-button status="primary" @click="go('form')">New request</mp-button></mp-space
       ><mp-card
-        ><mp-steps :model-value="step + 1"
+        ><mp-steps :model-value="step"
           ><mp-step>Project information</mp-step><mp-step>Plan and budget</mp-step><mp-step>Review</mp-step
           ><mp-step>Complete</mp-step></mp-steps
         ></mp-card

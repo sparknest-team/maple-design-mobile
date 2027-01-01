@@ -185,9 +185,9 @@ test('carousel indicator comparisons share the active slide', async () => {
   try {
     const carousels = owner.findAllComponents({ name: 'MpCarousel' })
     expect(carousels.length).toBeGreaterThan(3)
-    carousels[0].vm.$emit('update:modelValue', 2)
+    carousels[0].vm.$emit('update:modelValue', 1)
     await flushPromises()
-    expect(carousels.every((carousel) => carousel.props('modelValue') === 2)).toBe(true)
+    expect(carousels.every((carousel) => carousel.props('modelValue') === 1)).toBe(true)
     expect(owner.get('[role=status]').text()).toContain('2')
   } finally {
     owner.unmount()
@@ -226,9 +226,9 @@ test('step type comparisons share progress and status', async () => {
   try {
     const steps = owner.findAllComponents({ name: 'MpSteps' })
     expect(steps).toHaveLength(4)
-    steps[0].vm.$emit('update:modelValue', 3)
+    steps[0].vm.$emit('update:modelValue', 2)
     await flushPromises()
-    expect(steps.every((step) => step.props('modelValue') === 3)).toBe(true)
+    expect(steps.every((step) => step.props('modelValue') === 2)).toBe(true)
     const status = owner.findAllComponents({ name: 'MpRadioGroup' }).at(-1)
     status.vm.$emit('update:modelValue', 'error')
     await flushPromises()

@@ -15,7 +15,7 @@
       :class="n('open-trigger')"
       type="button"
       :disabled="mergedDisabled"
-      :aria-label="label || placeholder || t('pickerTitle')"
+      :aria-label="label || placeholder || selectText"
       :aria-labelledby="typeof $attrs['aria-labelledby'] === 'string' ? $attrs['aria-labelledby'] : undefined"
       :aria-describedby="describeError($attrs['aria-describedby'])"
       :aria-expanded="open"
@@ -56,10 +56,11 @@ import { fieldsetDisablesControl, useFieldsetDisabled } from '../../_utils/use-f
 import { useFormErrorDescription } from '../../form/error-description'
 import { createNamespace } from '../../utils/components'
 import PendingFeedback from '../pending-feedback/PendingFeedback.vue'
-import { fieldGlobalText as t } from './default-texts'
+import { useFieldTexts } from './texts'
 
 defineOptions({ name: createNamespace('field-reference').name, inheritAttrs: false })
 const { describe: describeError } = useFormErrorDescription()
+const { select: selectText } = useFieldTexts()
 const props = defineProps<{
   openTriggerTarget?: 'field' | 'icon'
   id?: string

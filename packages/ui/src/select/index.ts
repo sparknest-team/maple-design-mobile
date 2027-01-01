@@ -31,7 +31,7 @@ export type {
   SelectOptionTagProps,
   SelectOptionGroup,
   SelectFieldNames,
-  FilterOption,
+  SelectFilterOption,
 } from './types'
 export type SelectInstance = InstanceType<typeof SelectComponent> & import('./types').SelectExpose
 export type OptionInstance = InstanceType<typeof OptionComponent>

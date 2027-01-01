@@ -9,6 +9,10 @@ export type TabsTrigger = 'click' | 'hover'
 export type TabsIndicatorPosition = 'normal' | 'reverse'
 export type TabsScrollPosition = 'start' | 'end' | 'center' | 'auto' | number
 export type TabsActivationMode = 'automatic' | 'manual'
+export type TabsBeforeChange = (
+  name: TabsName,
+  previousName: TabsName | undefined,
+) => boolean | void | Promise<boolean | void>
 
 export const tabsProps = {
   /** 当前选中 name，受控状态。 */
@@ -100,6 +104,8 @@ export const tabsProps = {
   swipeable: Boolean,
   /** 清除标签面板内容区的内边距，使内部列表、单元格或表格贴边铺满。 */
   flush: Boolean,
+  /** 切换标签前的钩子，返回 false 或 Promise reject 时阻止切换。 */
+  beforeChange: Function as PropType<TabsBeforeChange>,
 }
 const navigationProps = () => ({
   /** 业务唯一标识，与 modelValue 对应；不使用 Vue key 作为选中值。 */

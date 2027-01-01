@@ -152,32 +152,39 @@ function reset() {
   form.value?.reset()
   result.value = ''
 }
-function uploadRequest({ file, onProgress, onSuccess, onError }) {
+function uploadRequest(file, { signal, onProgress }) {
   // Local transport exercises the actual uploader lifecycle; no file is transmitted.
   const shouldFail = uploadScenario.value === 'retry' && !failedUploads.has(file.uid)
   let percent = 0
-  const timer = setInterval(() => {
-    percent = Math.min(100, percent + (uploadScenario.value === 'slow' ? 5 : 25))
-    onProgress({ percent })
-    if (percent < 100) {
-      return
-    }
-    clearInterval(timer)
-    uploadTimers.delete(timer)
-    if (shouldFail) {
-      failedUploads.add(file.uid)
-      onError(new Error('Simulated failure. Try again.'))
-    } else {
-      onSuccess({ local: true })
-    }
-  }, 200)
-  uploadTimers.add(timer)
-  return {
-    abort: () => {
+  return new Promise((resolve, reject) => {
+    const stop = () => {
       clearInterval(timer)
       uploadTimers.delete(timer)
-    },
-  }
+    }
+    const timer = setInterval(() => {
+      percent = Math.min(100, percent + (uploadScenario.value === 'slow' ? 5 : 25))
+      onProgress(percent)
+      if (percent < 100) {
+        return
+      }
+      stop()
+      if (shouldFail) {
+        failedUploads.add(file.uid)
+        reject(new Error('Simulated failure. Try again.'))
+      } else {
+        resolve({ local: true })
+      }
+    }, 200)
+    uploadTimers.add(timer)
+    signal.addEventListener(
+      'abort',
+      () => {
+        stop()
+        reject(new DOMException('Aborted', 'AbortError'))
+      },
+      { once: true },
+    )
+  })
 }
 function addDemoVideo() {
   if (disabled.value || readonly.value || readPretty.value || model.files.length >= 3) {
@@ -787,7 +794,7 @@ defineExpose({
                     resolve-type="data-url"
                     :popup-container="previewRoot || undefined"
                     :list-type="uploadLayout"
-                    :custom-request="uploadRequest"
+                    :request="uploadRequest"
                     :max-files="3"
                     :max-file-size="5 * 1024 * 1024"
                     multiple
