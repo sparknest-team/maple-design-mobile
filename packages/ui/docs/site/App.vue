@@ -172,6 +172,14 @@ watch(
       :hide-toc="isLanding"
     >
       <template #navbar-end>
+        <a
+          class="ds-nav-link"
+          href="https://themes.maple.show/vue/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {{ lang === 'en-US' ? 'Themes' : '主题广场' }}
+        </a>
         <MapleThemeMenu />
       </template>
       <Landing v-if="isLanding" />
