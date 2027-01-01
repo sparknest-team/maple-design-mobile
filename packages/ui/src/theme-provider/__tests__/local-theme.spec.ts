@@ -5,7 +5,7 @@ import { afterEach, expect, it } from 'vitest'
 import Dialog from '../../dialog'
 import Overlay from '../../overlay'
 import Trigger from '../../trigger'
-import type { ThemeProviderTheme } from '../props'
+import type { ThemeProviderProps } from '../props'
 import ThemeProvider from '../ThemeProvider.vue'
 
 const owners: Array<ReturnType<typeof mount>> = []
@@ -15,8 +15,8 @@ afterEach(() => {
 })
 
 it('inherits theme and overrides through nested providers and real body Teleports', async () => {
-  const theme = ref<ThemeProviderTheme | undefined>('dark')
-  const innerTheme = ref<ThemeProviderTheme>()
+  const theme = ref<ThemeProviderProps['theme']>('dark')
+  const innerTheme = ref<ThemeProviderProps['theme']>()
   const vars = ref<Record<string, string> | null>({ '--mp-test-color': 'coral' })
   const owner = mount(
     {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { Themes, type ThemeRadiusPreset } from '@maple-design/ui-vue'
+import { Themes, type ThemeSeed } from '@maple-design/ui-vue'
 
 const seeds = {
   indigo: { primary: '#6366f1', accent: undefined },
@@ -9,7 +9,7 @@ const seeds = {
 } as const
 
 const presetKey = ref<keyof typeof seeds>('indigo')
-const radius = ref<ThemeRadiusPreset>('lg')
+const radius = ref<Extract<ThemeSeed['radius'], string>>('lg')
 const dark = ref(false)
 const checked = ref(true)
 const enabled = ref(true)
