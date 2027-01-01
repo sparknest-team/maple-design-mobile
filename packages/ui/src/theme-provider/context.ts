@@ -1,6 +1,8 @@
 import { computed, inject, provide, type ComputedRef, type InjectionKey } from 'vue'
 import { formatStyleVars } from '../utils/elements'
-import type { ThemeProviderMode, ThemeProviderProps } from './props'
+import type { ThemeProviderProps } from './props'
+
+type ThemeProviderMode = 'light' | 'dark'
 
 interface ThemeScope {
   theme: ThemeProviderMode | undefined

@@ -1,19 +1,8 @@
 import type { StyleVars } from '../theme-provider'
 
-export type ThemeRadiusPreset = 'none' | 'sharp' | 'sm' | 'md' | 'lg' | 'xl' | 'pill'
-export type ThemeShadowPreset = 'none' | 'flat' | 'crisp' | 'soft' | 'brutal'
-export type ThemeDensityPreset = 'compact' | 'default' | 'comfortable'
-export type ThemeBlurPreset = 'none' | 'sm' | 'md' | 'lg'
-
-export interface ThemeSeedRecipe {
-  tonalMix?: string
-  standardBgMix?: string
-  standardBorderMix?: string
-  hoverOpacity?: number | string
-  activeOpacity?: number | string
-  plainHoverOpacity?: number | string
-  plainActiveOpacity?: number | string
-}
+type RadiusPreset = 'none' | 'sharp' | 'sm' | 'md' | 'lg' | 'xl' | 'pill'
+type BlurPreset = 'none' | 'sm' | 'md' | 'lg'
+type DensityPreset = 'compact' | 'default' | 'comfortable'
 
 export interface ThemeSeed {
   primary?: string
@@ -25,17 +14,22 @@ export interface ThemeSeed {
   warning?: string
   danger?: string
   mode?: 'light' | 'dark'
-  radius?: ThemeRadiusPreset | { sm?: string; md?: string; lg?: string; pill?: string }
+  radius?:
+    'none' | 'sharp' | 'sm' | 'md' | 'lg' | 'xl' | 'pill' | { sm?: string; md?: string; lg?: string; pill?: string }
   borderWidth?: string
-  shadow?: ThemeShadowPreset | { sm?: string; md?: string; lg?: string }
-  backdropBlur?: ThemeBlurPreset | string
-  density?: ThemeDensityPreset | Partial<Record<'xs' | 'sm' | 'md' | 'lg' | 'xl', string>>
+  shadow?: 'none' | 'flat' | 'crisp' | 'soft' | 'brutal' | { sm?: string; md?: string; lg?: string }
+  backdropBlur?: 'none' | 'sm' | 'md' | 'lg' | (string & {})
+  density?: 'compact' | 'default' | 'comfortable' | Partial<Record<'xs' | 'sm' | 'md' | 'lg' | 'xl', string>>
   fontFamily?: string
-  recipe?: ThemeSeedRecipe
-}
-
-export interface FromSeedOptions {
-  prefix?: 'c' | 'mp' | string
+  recipe?: {
+    tonalMix?: string
+    standardBgMix?: string
+    standardBorderMix?: string
+    hoverOpacity?: number | string
+    activeOpacity?: number | string
+    plainHoverOpacity?: number | string
+    plainActiveOpacity?: number | string
+  }
 }
 
 interface Rgba {
@@ -365,7 +359,7 @@ function generateNeutralScale({
   )
 }
 
-const RADIUS_PRESETS: Record<ThemeRadiusPreset, { sm: string; md: string; lg: string; pill: string }> = {
+const RADIUS_PRESETS: Record<RadiusPreset, { sm: string; md: string; lg: string; pill: string }> = {
   none: { sm: '0px', md: '0px', lg: '0px', pill: '0px' },
   sharp: { sm: '0px', md: '2px', lg: '4px', pill: '999px' },
   sm: { sm: '2px', md: '4px', lg: '6px', pill: '999px' },
@@ -375,20 +369,20 @@ const RADIUS_PRESETS: Record<ThemeRadiusPreset, { sm: string; md: string; lg: st
   pill: { sm: '12px', md: '24px', lg: '32px', pill: '999px' },
 }
 
-const BLUR_PRESETS: Record<ThemeBlurPreset, string> = {
+const BLUR_PRESETS: Record<BlurPreset, string> = {
   none: 'none',
   sm: 'blur(8px)',
   md: 'blur(14px)',
   lg: 'blur(24px)',
 }
 
-const DESKTOP_DENSITY: Record<ThemeDensityPreset, Record<'xs' | 'sm' | 'md' | 'lg' | 'xl', string>> = {
+const DESKTOP_DENSITY: Record<DensityPreset, Record<'xs' | 'sm' | 'md' | 'lg' | 'xl', string>> = {
   compact: { xs: '24px', sm: '28px', md: '32px', lg: '36px', xl: '40px' },
   default: { xs: '28px', sm: '32px', md: '36px', lg: '40px', xl: '44px' },
   comfortable: { xs: '32px', sm: '36px', md: '40px', lg: '44px', xl: '50px' },
 }
 
-const MOBILE_DENSITY: Record<ThemeDensityPreset, Record<'xs' | 'sm' | 'md' | 'lg' | 'xl', string>> = {
+const MOBILE_DENSITY: Record<DensityPreset, Record<'xs' | 'sm' | 'md' | 'lg' | 'xl', string>> = {
   compact: { xs: '38px', sm: '42px', md: '46px', lg: '50px', xl: '54px' },
   default: { xs: '44px', sm: '48px', md: '52px', lg: '56px', xl: '60px' },
   comfortable: { xs: '48px', sm: '52px', md: '56px', lg: '60px', xl: '66px' },
@@ -445,7 +439,7 @@ function ensureReadableForeground(colorHex: string, surfaceHex: string, mode: 'l
   return formatOpaqueHex(parseCssColor(colorHex))
 }
 
-export function fromSeed(seed: ThemeSeed = {}, options: FromSeedOptions = {}): StyleVars {
+export function fromSeed(seed: ThemeSeed = {}, options: { prefix?: 'c' | 'mp' | (string & {}) } = {}): StyleVars {
   const prefix = options.prefix ?? 'mp'
   const isMobile = prefix === 'mp'
 

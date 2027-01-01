@@ -44,14 +44,6 @@ const Themes = {
 
 export const _ThemesComponent: null = null
 
-export type {
-  FromSeedOptions,
-  ThemeBlurPreset,
-  ThemeDensityPreset,
-  ThemeRadiusPreset,
-  ThemeSeed,
-  ThemeSeedRecipe,
-  ThemeShadowPreset,
-} from './from-seed'
+export type { ThemeSeed } from './from-seed'
 export { fromSeed }
 export default Themes
